@@ -9,7 +9,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     AccountRepository accountRepo;
     OpportunityRepository opportunityRepo;
     CaseRepository caseRepo;
-    ResgateRepository resgateRepo;
     GanharOportunidadeCallOut ganharOpCallout;
     Log log;
 
@@ -19,7 +18,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.caseRepo = new CaseRepository();
-        this.resgateRepo = new ResgateRepository();
     }
 
     public void execute(WebHookData webhookData) {
@@ -45,8 +43,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                 }
             }
 
-            registrarPagamentoRecebidoComplemento(data);
-
             Case casoAbertoDeInadimplencia = this.caseRepo.obterCasoDeInadimplenciaViaIdFatura(data.bill.id);
 
             if (casoAbertoDeInadimplencia != null) {
@@ -68,26 +64,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             this.log.setContaId(conta?.Id);
             this.log.salvar();
         }
-    }
-
-    private void registrarPagamentoRecebidoComplemento(Data data) {
-        List<ComplementoReservaAsync__e> eventsAsync = new List<ComplementoReservaAsync__e>();
-        Product2 produtoComplemento = new ProductRepository().obterPorProductCode('COMPLEMENTO_RESERVA');
-
-        for (BillItem billItem : data.bill.bill_items) {
-            if (billItem.product.id == produtoComplemento.IdVindi__c) {
-                String idVindiComplemento = billItem.product_item.id;
-                List<Resgate__c> resgates = this.resgateRepo.obterResgatePeloIdVindiComplemento(idVindiComplemento);
-                if (!resgates.isEmpty()) {
-                    ComplementoReservaAsync__e event = new ComplementoReservaAsync__e();
-                    event.ResgateId__c = resgates[0].Id;
-                    event.ValorPagoComplemento__c = Decimal.valueOf(billItem.amount);
-                    eventsAsync.add(event);
-                }
-            }
-        }
-
-        if (!eventsAsync.isEmpty()) { EventBus.publish(eventsAsync); }
     }
 
     public class Data {

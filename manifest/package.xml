@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>telaConsultaDetalhesReserva</members>
-		<name>LightningComponentBundle</name>
+		<members>ComplementoReservaAsyncEventHandlerTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ComplementoReservaAsyncEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Resgate__c.DocEntryParcelaoComplemento__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>60.0</version>
 </Package>
