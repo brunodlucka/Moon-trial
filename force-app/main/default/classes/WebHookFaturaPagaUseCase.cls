@@ -75,7 +75,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         public Subscription subscription { get; set; }
         public Period period { get; set; }
         public Customer customer { get; set; }
-        public List<BillItem> bill_items { get; set; }
     }
 
     public class Period {
@@ -88,23 +87,5 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
 
     public class Customer {
         public String id { get; set; }
-    }
-
-    public class BillItem {
-        public String id { get; set; }
-        public String amount { get; set; }
-        public Product product { get; set; }
-        public ProductItem product_item { get; set; }
-    }
-
-    public class Product {
-        public String id { get; set; }
-        public String name { get; set; }
-        public String code { get; set; }
-    }
-
-    public class ProductItem {
-        public String id { get; set; }
-        public Product product { get; set; }
     }
 }
