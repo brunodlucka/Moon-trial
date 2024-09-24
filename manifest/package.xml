@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Resgate__c.DocEntryParcelaoComplemento__c</members>
-		<name>CustomField</name>
+		<members>Lead.Leads_com_Email_Duplicados</members>
+		<name>DuplicateRule</name>
+	</types>
+	<types>
+		<members>Lead.LeadsComEmailDuplicados_MatchingRule</members>
+		<name>MatchingRule</name>
 	</types>
 	<version>60.0</version>
 </Package>
