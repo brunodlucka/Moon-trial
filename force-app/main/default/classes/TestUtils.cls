@@ -599,7 +599,7 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Básico Duplo',
             ProductCode = 'BASICODUPLO',
-            Family = 'Montreal Facilita',
+            Family = 'Duplo',
             SBQQ__DefaultQuantity__c = 7,
             SBQQ__NonDiscountable__c = true,
             SBQQ__SubscriptionTerm__c = 12,
@@ -622,7 +622,7 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Completo Duplo',
             ProductCode = 'COMPLETODUPLO',
-            Family = 'Montreal Facilita',
+            Family = 'Duplo',
             SBQQ__DefaultQuantity__c = 7,
             SBQQ__NonDiscountable__c = true,
             SBQQ__SubscriptionTerm__c = 12,
@@ -664,7 +664,6 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Taxa de Adesão',
             ProductCode = ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO,
-            Family = 'Montreal Facilita',
             SBQQ__DefaultQuantity__c = 1,
             SBQQ__Component__c = true,
             SBQQ__NonDiscountable__c = false,
@@ -683,7 +682,6 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Taxas Administrativo',
             ProductCode = ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO,
-            Family = 'Montreal Facilita',
             SBQQ__DefaultQuantity__c = 1,
             SBQQ__Component__c = true,
             SBQQ__NonDiscountable__c = false,
@@ -702,7 +700,6 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Taxa de Prorrogação',
             ProductCode = ConfiguracaoEmpresaUtils.PRODUTO_TAXA_PRORROGACAO,
-            Family = 'Montreal Facilita',
             SBQQ__DefaultQuantity__c = 1,
             SBQQ__Component__c = true,
             SBQQ__NonDiscountable__c = false,
@@ -722,7 +719,6 @@ public without sharing class TestUtils {
         return new Product2(
             Name = 'Taxa de Conversão',
             ProductCode = ConfiguracaoEmpresaUtils.PRODUTO_TAXA_CONVERSAO,
-            Family = 'Montreal Facilita',
             SBQQ__DefaultQuantity__c = 1,
             SBQQ__Component__c = true,
             SBQQ__NonDiscountable__c = false,
@@ -1245,7 +1241,13 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
-                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
+                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__ProductSubscriptionType__c,
+                        (
+                            SELECT Id, Status, Resgate__c, Valor_de_resgate__c
+                            FROM SBQQ__CoveredAssets__r
+                            WHERE Status IN ('Reservado', 'Em conversão')
+                        )
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     

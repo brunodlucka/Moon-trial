@@ -60,6 +60,7 @@ public class PricebookEntryRepository extends AbstractRepository {
         List<PricebookEntry> produtos = [SELECT 
                                             Id,
                                             Product2.IdVindi__c,
+                                            Product2Id,
                                             UnitPrice
                                         FROM PricebookEntry
                                         WHERE IsActive = true 

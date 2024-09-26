@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>10/09/2024 - Leonardo Barão
+
+Big Object utilizado para armazenar a base de cálculo da migração de planos. Esse Big Object será utilizado para alimentar o Preview.</description>
+    <label>Migração Plano - Base de Cálculo</label>
+    <pluralLabel>Migração Plano - Base de Cálculo</pluralLabel>
+</CustomObject>
