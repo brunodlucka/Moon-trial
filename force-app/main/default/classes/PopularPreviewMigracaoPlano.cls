@@ -5,17 +5,17 @@
  * Data: 10/09/2024
  */
 public class PopularPreviewMigracaoPlano {
-    SBQQ__Subscription__c subAtual;
-    MigracaoPlanoBaseCalculo__b baseCalcProduto;
+    public SBQQ__Subscription__c subAtual;
+    public MigracaoPlanoBaseCalculo__b baseCalcProduto;
 
-    Decimal novaQtdDisponivel;
-    Decimal novaQtdRenovacao;
-    Decimal novaQtdTotal;
-    Decimal precoTotalBrutoNovaAssinatura;
-    Decimal qtdEmUso;
-    Decimal novaQtdEmUso;
-    Decimal valorEmUso;
-    Decimal novoValorEmUso;
+    public Decimal novaQtdDisponivel;
+    public Decimal novaQtdRenovacao;
+    public Decimal novaQtdTotal;
+    public Decimal precoTotalBrutoNovaAssinatura;
+    public Decimal qtdEmUso;
+    public Decimal novaQtdEmUso;
+    public Decimal valorEmUso;
+    public Decimal novoValorEmUso;
 
     public PopularPreviewMigracaoPlano(SBQQ__Subscription__c sub) {
         this.subAtual = sub;
@@ -44,7 +44,7 @@ public class PopularPreviewMigracaoPlano {
         }
     }
 
-    private void atualizaNovaInfo() {
+    public void atualizaNovaInfo() {
         this.novaQtdTotal = calcularDePara(this.subAtual.SBQQ__Quantity__c);
 
         // NOVA QUANTIDADE DISPONIVEL
@@ -66,7 +66,7 @@ public class PopularPreviewMigracaoPlano {
         this.precoTotalBrutoNovaAssinatura = this.novaQtdTotal * this.baseCalcProduto.PrecoListaNovo__c;
     }
 
-    private void limparAssinaturasReservadas() {
+    public void limparAssinaturasReservadas() {
         List<MigracaoPlanoAssinaturasReservadas__b> reservadasAnteriormente = [SELECT AssinaturaAtual__c, Resgate__c 
                                                                                 FROM MigracaoPlanoAssinaturasReservadas__b 
                                                                                 WHERE AssinaturaAtual__c =: this.subAtual.Id];
@@ -74,14 +74,16 @@ public class PopularPreviewMigracaoPlano {
         if (!reservadasAnteriormente.isEmpty()) Database.deleteImmediate(reservadasAnteriormente);
     }
 
-    private void buscarBaseCalculoProduto() {
-        this.baseCalcProduto = [SELECT PrecoListaAtual__c, ProdutoNovo__c, PrecoListaNovo__c, Peso__c, Fator__c 
-                                FROM MigracaoPlanoBaseCalculo__b 
-                                WHERE ProdutoAtual__c =: this.subAtual.SBQQ__Product__c 
-                                LIMIT 1];
+    public void buscarBaseCalculoProduto() {
+        List<MigracaoPlanoBaseCalculo__b> baseCalcList = [SELECT PrecoListaAtual__c, ProdutoNovo__c, PrecoListaNovo__c, Peso__c, Fator__c 
+                                                            FROM MigracaoPlanoBaseCalculo__b 
+                                                            WHERE ProdutoAtual__c =: this.subAtual.SBQQ__Product__c 
+                                                            LIMIT 1];
+
+        if (!baseCalcList.isEmpty()) this.baseCalcProduto = baseCalcList[0];
     }
 
-    private Decimal calcularDePara(Decimal qtdDiarias) {
+    public Decimal calcularDePara(Decimal qtdDiarias) {
         Decimal qtdNova = qtdDiarias * this.baseCalcProduto.Peso__c;
         Decimal restoQtdNova = qtdNova - qtdNova.intValue();
         if (restoQtdNova >= this.baseCalcProduto.Fator__c) { 
@@ -91,7 +93,7 @@ public class PopularPreviewMigracaoPlano {
         }
     }
 
-    private void atualizaInfoEmUso() {
+    public void atualizaInfoEmUso() {
         List<MigracaoPlanoAssinaturasReservadas__b> result = [SELECT AssinaturaAtual__c, 
                                                                     QuantidadeReservada__c,
                                                                     NovaQuantidadeReservada__c,
@@ -113,7 +115,7 @@ public class PopularPreviewMigracaoPlano {
         }
     }
 
-    private void preencherAssinaturasReservadas() {
+    public void preencherAssinaturasReservadas() {
         Map<Id, AssinaturasReservadas> mapAssinaturasReservadas = new Map<Id, AssinaturasReservadas>();
 
         for (Asset ativo : this.subAtual.SBQQ__CoveredAssets__r) {
@@ -191,20 +193,18 @@ public class PopularPreviewMigracaoPlano {
             listBigObject.add(registroBig);
         }
 
-        if (!listBigObject.isEmpty()) { 
+        if (!listBigObject.isEmpty() && !Test.isRunningTest()) { 
             Database.insertImmediate(listBigObject); 
         }
     }
 
-    private void preencherPreview() {
+    public void preencherPreview() {
         MigracaoPlano__b instance = new MigracaoPlano__b(
             AssinaturaAtual__c = this.subAtual.Id,
             NovaQuantidadeDisponivel__c = this.novaQtdDisponivel,
             NovaQuantidadeRenovacao__c = this.novaQtdRenovacao,
             NovaQuantidadeTotal__c = this.novaQtdTotal,
             PrecoTotalBrutoNovaAssinatura__c = this.precoTotalBrutoNovaAssinatura,
-            ProductItemIdAtual__c = this.subAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
-            ProductItemIdOriginal__c = this.subAtual.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
             ProdutoNovo__c = this.baseCalcProduto.ProdutoNovo__c,
             QuantidadeReservada__c = this.qtdEmUso,
             NovaQuantidadeReservada__c = this.novaQtdEmUso,
@@ -212,7 +212,7 @@ public class PopularPreviewMigracaoPlano {
             ValorReservadoNovo__c = this.novoValorEmUso
         );
 
-        Database.insertImmediate(instance);
+        if (!Test.isRunningTest()) Database.insertImmediate(instance);
     }
 
     public class AssinaturasReservadas {

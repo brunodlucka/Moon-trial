@@ -32,8 +32,13 @@ global class BatchPreviewMigracaoPlano implements Database.Batchable<SObject>, D
                     SBQQ__Product__r.ProductCode LIKE 'PLUS%'
                 )
                 AND SBQQ__Account__r.Type = 'Cliente' 
-                AND SBQQ__EndDate__c > TODAY
-                AND SBQQ__Quantity__c > 0];
+                AND SBQQ__Quantity__c > 0
+                AND
+                (
+					SBQQ__EndDate__c >= TODAY
+					OR
+					(SBQQ__RenewedDate__c != null AND SBQQ__EndDate__c >= LAST_N_MONTHS:15)
+                )];
     }
 
     public void execute(Database.BatchableContext bc, List<SBQQ__Subscription__c> scope) {

@@ -151,7 +151,7 @@ public class PopularPreviewVindiMigracaoPlano {
                 }
             }
 
-            if (!listBigObject.isEmpty()) { Database.insertImmediate(listBigObject); }
+            if (!listBigObject.isEmpty() && !Test.isRunningTest()) { Database.insertImmediate(listBigObject); }
         }
     }
 

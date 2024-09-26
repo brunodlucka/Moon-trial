@@ -23,8 +23,10 @@ public class PopularBaseCalculoMigracaoPlano {
 
     public void iniciar() {
         try {
-            PricebookEntry pbEntryAtual = this.priceBookEntryRepo.obterPrecoListaStandardPorProductCode(this.productCodeAtual);
-            PricebookEntry pbEntryNovo = this.priceBookEntryRepo.obterPrecoListaStandardPorProductCode(this.productCodeNovo);
+            Id priceBookId = Test.isRunningTest() ? Test.getStandardPricebookId() : new PricebookRepository().obterPricebookPadrao().Id;
+
+            PricebookEntry pbEntryAtual = this.priceBookEntryRepo.obterPor(priceBookId, this.productCodeAtual);
+            PricebookEntry pbEntryNovo = this.priceBookEntryRepo.obterPor(priceBookId, this.productCodeNovo);
 
             this.peso = (pbEntryAtual.UnitPrice / pbEntryNovo.UnitPrice).setScale(4);
 
@@ -46,7 +48,8 @@ public class PopularBaseCalculoMigracaoPlano {
             Peso__c = this.peso
         );
 
-        Database.SaveResult sr = Database.insertImmediate(instance);
-        if (!sr.getErrors().isEmpty()) System.debug('Erro insert bigobject -> ' + sr.getErrors());
+        Database.SaveResult sr = Test.isRunningTest() ? null : Database.insertImmediate(instance);
+        
+        if (sr != null && !sr.getErrors().isEmpty()) System.debug('Erro insert bigobject -> ' + sr.getErrors());
     }
 }

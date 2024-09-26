@@ -1241,7 +1241,13 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
-                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
+                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__ProductSubscriptionType__c,
+                        (
+                            SELECT Id, Status, Resgate__c, Valor_de_resgate__c
+                            FROM SBQQ__CoveredAssets__r
+                            WHERE Status IN ('Reservado', 'Em conversão')
+                        )
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     
