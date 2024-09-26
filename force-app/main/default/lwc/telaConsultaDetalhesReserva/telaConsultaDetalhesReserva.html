@@ -62,24 +62,26 @@
                         <lightning-layout-item size="2" small-device-size="2" medium-device-size="2" large-device-size="2"
                         class="slds-p-bottom_x-small slds-grid slds-grid_vertical" data-id="dados-Reserva">
                             <template if:true={botaoCancelarAlterarVisivel}>
-                                <template if:false={usuarioComunidade}>
-                                    <template if:false={legado}>
-                                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
-                                            title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
-                                                {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
-                                            </button>
-                                        </lightning-layout-item>
+                                <template if:true={exibirAlterar}>
+                                    <template if:false={usuarioComunidade}>
+                                        <template if:false={legado}>
+                                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
+                                                title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
+                                                    {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
+                                                </button>
+                                            </lightning-layout-item>
+                                        </template>
                                     </template>
-                                </template>
-                                <template if:true={usuarioComunidade}>
-                                    <template if:false={resgate.Legado__c}>
-                                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
-                                            title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
-                                                {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
-                                            </button>
-                                        </lightning-layout-item>
+                                    <template if:true={usuarioComunidade}>
+                                        <template if:false={resgate.Legado__c}>
+                                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
+                                                title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
+                                                    {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
+                                                </button>
+                                            </lightning-layout-item>
+                                        </template>
                                     </template>
                                 </template>
                                 <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
@@ -603,24 +605,26 @@
                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
                             class="slds-p-bottom_x-small slds-grid slds-grid_vertical botoesAlterarCancelarVoucher" data-id="dados-Reserva">
                             <template if:true={botaoCancelarAlterarVisivel}>
-                                <template if:false={usuarioComunidade}>
-                                    <template if:false={legado}>
-                                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile" 
-                                            title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
-                                                {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
-                                            </button>
-                                        </lightning-layout-item>
+                                <template if:true={exibirAlterar}>
+                                    <template if:false={usuarioComunidade}>
+                                        <template if:false={legado}>
+                                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile" 
+                                                title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
+                                                    {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
+                                                </button>
+                                            </lightning-layout-item>
+                                        </template>
                                     </template>
-                                </template>
-                                <template if:true={usuarioComunidade}>
-                                    <template if:false={resgate.Legado__c}>
-                                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile" 
-                                            title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
-                                                {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
-                                            </button>
-                                        </lightning-layout-item>
+                                    <template if:true={usuarioComunidade}>
+                                        <template if:false={resgate.Legado__c}>
+                                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile" 
+                                                title="ALTERAR RESERVA" onclick={alterarReservaOnclick}>
+                                                    {labels.telaDeDetalhesDaReservaBotaoAlterarReserva}
+                                                </button>
+                                            </lightning-layout-item>
+                                        </template>
                                     </template>
                                 </template>
                                 <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">

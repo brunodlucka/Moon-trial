@@ -101,6 +101,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     validadeDasDiarias = [];
     erroAlteracao;
 
+    reservaReembolsavel;
+    exibirAlterar;
+
     listaDeAssinaturasVisivel = true;
     
     isModalOpen = false;
@@ -303,6 +306,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.atribuirOcupacaDosQuartos();
             this.atribuirListaIconeDeHospedesPorQuarto();
             this.obterDescricaoDeHoteis();
+            this.exibirAlterarReserva();
             this.hotel = {
                 nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
                 enderecoDoHotel: this.resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c
@@ -361,6 +365,14 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
     }
 
+    exibirAlterarReserva(){
+        if(this.reservaReembolsavel == false || this.isMenorIgualHoje(this.resgate.Data_Cancelamento_Gratis__c)){            
+            this.exibirAlterar = false;
+        }else{
+            this.exibirAlterar = true;
+        }
+    }
+
     verificarStatusDaReserva() {
         if(this.resgate.Status__c.includes("Confirmado")){
             this.StatusClass = 'confirmadoStatusClass';
@@ -382,14 +394,20 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             quarto.tarifas.forEach(tarifa =>{
                 if(tarifa.politicaDeCancelamento.includes('Cancelamento grátis')){
                     tarifa.reembolsavel = true;
+
+                    this.reservaReembolsavel = true;
                 }
                 else if(tarifa.politicaDeCancelamento.includes('não reembolsável')){
                     tarifa.naoReembolsavel = true;
+
+                    this.reservaReembolsavel = false;
                 }
                 if(this.isMenorIgualHoje(this.resgate.Data_Cancelamento_Gratis__c)) {
                     tarifa.politicaDeCancelamento = 'Reserva não reembolsável. Em caso de cancelamento ou alteração, será cobrado o valor integral da sua reserva.';
                     tarifa.naoReembolsavel = true;
                     tarifa.reembolsavel = false;
+
+                    this.reservaReembolsavel = false;
                 }
             })
         })
@@ -397,7 +415,13 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     isMenorIgualHoje(date) {
         const today = new Date();
-        return date <= today;
+        const [year, month, day] = date.split('-');
+        const inputDate = new Date(year, month - 1, day); // (0 = Janeiro, por isso -1)
+
+        today.setHours(0, 0, 0, 0);
+        inputDate.setHours(0, 0, 0, 0);
+
+        return inputDate <= today;
     }
 
     obterDescricaoDeHoteis() {
