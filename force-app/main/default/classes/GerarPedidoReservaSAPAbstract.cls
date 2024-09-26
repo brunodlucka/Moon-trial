@@ -126,12 +126,16 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.UnitPrice = assinatura.SBQQ__ListPrice__c;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_VENDA;
-                item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
+
+                if (assinatura.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
+                    item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+                    item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
+                }
+
                 itens.add(item);
 
                 AgreementRowNumber++;
@@ -189,9 +193,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
             item.CostingCode = COSTING_CODE_COMPRA;
-            // item.AgreementNo = resgate.IdVindiComplemento__c; // Não impactou não passar esse campo
-            item.ItemCode = this.produtoComplemento.IdSAP__c; // idSAP informado não funcionou
-            //item.ItemCode = '000000'; // mockando pra conseguir o sucesso
+            item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
             itens.add(item);
@@ -221,7 +223,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
-                item.U_Mon_Codigo_Ativo = ativo.Id; // verificar se esse campo pode quebrar no teste.
+                item.U_Mon_Codigo_Ativo = ativo.Id;
                 itens.add(item);
             }
         }

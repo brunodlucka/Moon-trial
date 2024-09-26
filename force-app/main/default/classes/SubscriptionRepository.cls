@@ -46,6 +46,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__r.Meses_de_congelamento__c,
         SBQQ__Contract__r.Data_inicio_congelamento__c,
         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+        SBQQ__Contract__r.Status,
         SBQQ__SubscriptionType__c,
         SBQQ__RenewalQuantity__c,
         SBQQ__SubscriptionEndDate__c,
