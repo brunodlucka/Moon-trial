@@ -194,6 +194,11 @@ public class CancelarReservaOmnibeesUseCase {
             event.ResgateId__c = this.resgate.Id;
             event.CartaDeCreditoId__c = this.resgate.CartaDeCredito__c;
             EventBus.publish(event);
+        } else if (this.resgate.ValorComplemento__c > 0 && this.semMulta) {
+            ComplementoReservaAsync__e event = new ComplementoReservaAsync__e();
+            event.ResgateId__c = this.resgate.Id;
+            event.PossuiComplemento__c = true;
+            EventBus.publish(event);
         }
     }
 

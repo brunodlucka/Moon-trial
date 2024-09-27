@@ -1,6 +1,6 @@
 @isTest
-public class CartaCreditoComplementoSAPUseCaseTest {
-
+public class CancelarComplementoSAPUseCaseTest {
+    
     @isTest
     public static void deveCriarCreditNotesNoSAPComSucessoTest() {
         inserirParametrosDeRequisicao();
@@ -10,6 +10,7 @@ public class CartaCreditoComplementoSAPUseCaseTest {
 
         Resgate__c resgate = new Resgate__c();
         resgate.ValorComplemento__c = 2000;
+        resgate.QuantidadeParcelasComplemento__c = 1;
         insert resgate;
 
         Carta_de_Credito__c carta = new Carta_de_Credito__c();
@@ -22,7 +23,7 @@ public class CartaCreditoComplementoSAPUseCaseTest {
         insert produtoComplemento;
 
         Test.startTest();
-        new CartaCreditoComplementoSAPUseCase.CartaCreditoComplementoSAP(resgate.Id, carta.Id).executar();
+        new CancelarComplementoSAPUseCase.CancelarComplementoSAP(resgate.Id, carta.Id).executar();
         Test.stopTest();
 
         Carta_de_Credito__c cartaAtualizada = [SELECT Id, DocEntry_SAP__c FROM Carta_de_Credito__c LIMIT 1];
