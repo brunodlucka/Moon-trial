@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PossuiComplemento__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Se não tiver valor pago de complemento e não possui multa de cancelamento, marcar esse campo para que o CreditNotes seja gerado no SAP dando baixa no parcelão de complemento de reserva.</description>
+    <externalId>false</externalId>
+    <isFilteringDisabled>false</isFilteringDisabled>
+    <isNameField>false</isNameField>
+    <isSortingDisabled>false</isSortingDisabled>
+    <label>Possui complemento?</label>
+    <type>Checkbox</type>
+</CustomField>
