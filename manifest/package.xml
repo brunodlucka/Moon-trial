@@ -1,21 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EnviarContratoBotUseCase</members>
-		<members>EnviarContratoBotUseCaseTest</members>
-		<members>ExtratoDiariasUseCase</members>
-		<members>ExtratoDiariasUseCaseTest</members>
-		<members>GerenciaTokenBotUseCase</members>
-		<members>GerenciaTokenBotUseCaseTest</members>
+		<members>CarrinhoDeReservaRepository</members>
+		<members>CarrinhoDeReservaRepositoryTest</members>
+		<members>CarrinhoDeReservaUseCase</members>
+		<members>CarrinhoDeReservaUseCaseTest</members>
+		<members>CarrinhoWebhookController</members>
+		<members>CarrinhoWebhookControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ModeloDeEmailDescontoManual</members>
-		<members>ModeloDeEnvioDeExtratoFinaneiro</members>
-		<members>ModeloDoEmailDeBoletoEmLotePai</members>
-		<members>ModeloDoEmailDeBoletoUnico</members>
-		<members>ModeloDoEmailDeReserva</members>
-		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
 </Package>
