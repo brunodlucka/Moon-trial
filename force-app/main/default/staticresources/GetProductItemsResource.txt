@@ -34,7 +34,7 @@
             "updated_at": "2022-05-18T11:17:21.000-03:00",
             "product": {
                 "id": 169377,
-                "name": "Taxa de Adesão",
+                "name": "Taxa de Adesï¿½o",
                 "code": null
             },
             "pricing_schema": {
@@ -104,6 +104,39 @@
                 "created_at": "2022-06-20T10:33:44.000-03:00"
             },
             "discounts": []
-        }
+        },
+        {
+            "id": 799524,
+            "status": "active",
+            "uses": 0,
+            "cycles": 10,
+            "quantity": 2,
+            "created_at": "2022-06-20T10:33:44.000-03:00",
+            "updated_at": "2022-06-20T10:33:44.000-03:00",
+            "product": {
+                "id": 172758,
+                "name": "Black Duplo",
+                "code": null
+            },
+            "pricing_schema": {
+                "id": 598458,
+                "short_format": "R$ 155,00 / unidade",
+                "price": "155.0",
+                "minimum_price": null,
+                "schema_type": "per_unit",
+                "pricing_ranges": [],
+                "created_at": "2022-06-20T10:33:44.000-03:00"
+            },
+            "discounts": [
+                {
+                    "id": 69587,
+                    "discount_type": "amount",
+                    "percentage": null,
+                    "amount": "54.49",
+                    "quantity": 1,
+                    "cycles": 10
+                }
+            ]
+        }        
     ]
 }

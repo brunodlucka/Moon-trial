@@ -239,6 +239,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
     }
 
     public class Discount {
+        public String id { get; set; }
         public String discount_type { get; set; }
         public Decimal amount { get; set; }
         public Decimal percentage { get; set; }
