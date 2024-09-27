@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ComplementoPagoSAPUseCase</members>
-		<members>ComplementoPagoSAPUseCaseTest</members>
+		<members>CartaCreditoComplementoSAPUseCase</members>
+		<members>CartaCreditoComplementoSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>ComplementoReservaAsync__e.ValorPagoComplemento__c</members>
-		<members>Resgate__c.ParcelaoComplementoCriadoSAP__c</members>
-        <members>Resgate__c.DocEntryComplemento__c</members>
-		<name>CustomField</name>
-	</types>    
 	<version>60.0</version>
 </Package>

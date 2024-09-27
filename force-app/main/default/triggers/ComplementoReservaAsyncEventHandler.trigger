@@ -5,10 +5,12 @@ trigger ComplementoReservaAsyncEventHandler on ComplementoReservaAsync__e (after
 
         // integração do complemento no cancelamento da reserva
         if (cartaDeCreditoId != null) {
-            if (!Test.isRunningTest()) CartaCreditoComplementoSAPUseCase.executarAsync(resgateId, cartaDeCreditoId);
+            if (!Test.isRunningTest()) CancelarComplementoSAPUseCase.executarAsync(resgateId, cartaDeCreditoId);
+        } else if (event.PossuiComplemento__c) {
+            if (!Test.isRunningTest()) CancelarComplementoSAPUseCase.executarAsync(resgateId, null);
         }
         // integração do complemento na marcação da reserva
-        else if (cartaDeCreditoId == null) {
+        else {
             if (!Test.isRunningTest()) CriarComplementoVindiUseCase.executarAsync(resgateId);
             if (!Test.isRunningTest()) GerarParcelaComplementoSAPUseCase.executarAsync(resgateId);  
         }
