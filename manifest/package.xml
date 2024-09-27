@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.Leads_com_Email_Duplicados</members>
-		<name>DuplicateRule</name>
+		<members>EnviarContratoBotUseCase</members>
+		<members>EnviarContratoBotUseCaseTest</members>
+		<members>ExtratoDiariasUseCase</members>
+		<members>ExtratoDiariasUseCaseTest</members>
+		<members>GerenciaTokenBotUseCase</members>
+		<members>GerenciaTokenBotUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Lead.LeadsComEmailDuplicados_MatchingRule</members>
-		<name>MatchingRule</name>
+		<members>ModeloDeEmailDescontoManual</members>
+		<members>ModeloDeEnvioDeExtratoFinaneiro</members>
+		<members>ModeloDoEmailDeBoletoEmLotePai</members>
+		<members>ModeloDoEmailDeBoletoUnico</members>
+		<members>ModeloDoEmailDeReserva</members>
+		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
 </Package>
