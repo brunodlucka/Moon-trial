@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_CARRINHO_TokenOuContaObrigatorios</fullName>
+    <active>true</active>
+    <description>Os campos de Token ou Conta precisam estar preenchidos.</description>
+    <errorConditionFormula>ISBLANK(Token__c) &amp;&amp;  ISBLANK(Conta__c)</errorConditionFormula>
+    <errorMessage>É necessário preencher o campo Conta ou o campo Token! [VR01_CARRINHO]</errorMessage>
+</ValidationRule>

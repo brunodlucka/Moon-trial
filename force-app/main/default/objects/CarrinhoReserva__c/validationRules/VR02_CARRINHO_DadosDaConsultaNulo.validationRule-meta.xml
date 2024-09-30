@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_CARRINHO_DadosDaConsultaNulo</fullName>
+    <active>true</active>
+    <description>O campo de dados de consulta não pode ser nulo.</description>
+    <errorConditionFormula>ISBLANK(DadosConsulta__c)</errorConditionFormula>
+    <errorMessage>O campo de dados de consulta não pode ser nulo [VR02_CARRINHO].</errorMessage>
+</ValidationRule>
