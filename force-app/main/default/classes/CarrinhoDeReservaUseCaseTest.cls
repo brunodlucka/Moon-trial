@@ -36,7 +36,7 @@ public class CarrinhoDeReservaUseCaseTest {
         String dadosConsulta = '{ "checkIn": "2024-09-25", "checkOut": "2024-09-26", "quartos": [ { "quantidadeAdultos": 0, "menores": [ 0 ], "codigoQuarto": 0 } ], "codigoHotel": 0 }';
 
         test.startTest();
-            CarrinhoDeReservaUseCase carrinhoUseCase = new CarrinhoDeReservaUseCase('token','436815f2-41ac-4366-9461-715b87913ec2',null,dadosConsulta);
+            CarrinhoDeReservaUseCase carrinhoUseCase = new CarrinhoDeReservaUseCase('todos','436815f2-41ac-4366-9461-715b87913ec2',null,dadosConsulta);
             String teste = carrinhoUseCase.criarAtualizarCarrinho();
         test.stopTest();
 

@@ -9,5 +9,22 @@
 		<members>CarrinhoWebhookControllerTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>CarrinhoReserva__c.Token__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>CarrinhoReserva__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>CarrinhoReserva__c-Layout de página - Carrinho Reserva - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>CarrinhoReserva__c.VR01_CARRINHO_TokenOuContaObrigatorios</members>
+		<members>CarrinhoReserva__c.VR02_CARRINHO_DadosDaConsultaNulo</members>
+		<name>ValidationRule</name>
+	</types>
 	<version>60.0</version>
 </Package>

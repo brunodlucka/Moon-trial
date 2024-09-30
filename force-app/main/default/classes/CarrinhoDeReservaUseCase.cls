@@ -29,7 +29,7 @@ public with sharing class CarrinhoDeReservaUseCase {
     
                         carrinhoLista.add(carrinho);
                     }else {
-                        if(carrinho.Conta__c == this.idConta || carrinho.Conta__c == null){
+                        if((carrinho.Conta__c == this.idConta || carrinho.Conta__c == null) && (this.dadosConsulta != carrinho.DadosConsulta__c && this.dadosConsulta != null)){
                             carrinho.DataExpiracao__c = System.today().addDays(1);
                             carrinho.DadosConsulta__c = this.dadosConsulta;
     
@@ -75,6 +75,9 @@ public with sharing class CarrinhoDeReservaUseCase {
             }
             when 'conta' {
                 this.carrinhos = this.carrinhoRepo.obterPorConta(this.idConta);
+            }
+            when 'todos' {
+                this.carrinhos = this.carrinhoRepo.obterPorContaOuToken(this.idConta, this.token);
             }
         }
     }

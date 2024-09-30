@@ -40,4 +40,17 @@ public class CarrinhoDeReservaRepositoryTest {
 
         System.Assert(carrinho.size() > 0);
     }
+
+    @isTest 
+    static void obterPorContaOuTokenTest(){
+        CarrinhoDeReservaRepository carrinhoRepo = new CarrinhoDeReservaRepository();
+
+        String contaId = [SELECT Id FROM Account LIMIT 1].Id;
+
+        test.startTest();
+            List<CarrinhoReserva__c> carrinho = carrinhoRepo.obterPorContaOuToken(contaId,'436815f2-41ac-4366-9461-715b87913ec2');
+        test.stopTest();
+
+        System.Assert(carrinho.size() > 0);
+    }
 }
