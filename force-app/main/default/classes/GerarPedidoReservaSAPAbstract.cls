@@ -75,9 +75,14 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected Decimal calcularValorUnitarioDiaria(Resgate__c resgate, Decimal valorTotalLiquido, Decimal valorDiariaLiquida ) {
         // agora esse valor vai gerar um valor rateado com o valor pago por diária no cliente
         Decimal valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
-        Decimal valorUnitario =  (valorDiariaLiquida / valorTotalLiquido) * (resgate.Valor__c - valorSemComplemento);
 
-        return valorUnitario.setScale(2, RoundingMode.DOWN);
+        if (valorTotalLiquido != null && valorTotalLiquido > 0) {
+            Decimal valorUnitario =  (valorDiariaLiquida / valorTotalLiquido) * (resgate.Valor__c - valorSemComplemento);
+
+            return valorUnitario.setScale(2, RoundingMode.DOWN);
+        }
+
+        return 0;
     }
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
@@ -155,7 +160,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             
             for(Asset ativo : ativos) {
                 totalDiariasUtilizadas++;
-                valorTotalPagoPeloCliente += ativo.SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c;
+                valorTotalPagoPeloCliente += ativo.SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c ?? 0;
             }
         }
 
