@@ -36,6 +36,13 @@ global class BatchPreviewVindiMigracaoPlano implements Database.Batchable<SObjec
     }
 
     private List<SBQQ__Subscription__c> obterSubsParaProcessamento() {
+        /** obter as assinaturas que estão no PreviewVindi */
+        Set<Id> subsIds = new Set<Id>();
+        List<MigracaoPlanoVindi__b> subsPreviewVindi = [SELECT Assinatura__c FROM MigracaoPlanoVindi__b];
+        for (MigracaoPlanoVindi__b itemPreview : subsPreviewVindi) {
+            subsIds.add(itemPreview.Assinatura__c);
+        }
+
         return [SELECT Id,
                         Name,
                         SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
@@ -54,7 +61,7 @@ global class BatchPreviewVindiMigracaoPlano implements Database.Batchable<SObjec
                 AND SBQQ__Account__r.Type = 'Cliente' 
                 AND SBQQ__Quantity__c > 0
                 AND (SBQQ__QuoteLine__r.IdVindiItemAssinatura__c != null OR SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c != null)
-                AND Id NOT IN (SELECT Assinatura__c FROM MigracaoPlanoVindi__b)
+                AND Id NOT IN: subsIds
                 AND
                 (
 					SBQQ__EndDate__c >= TODAY
