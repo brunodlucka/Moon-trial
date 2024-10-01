@@ -65,8 +65,8 @@ public class PopularPreviewVindiMigracaoPlanoTest {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c();
-        request.name = 'ConsultaItensAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions';
+        request.name = 'ConsultaItemAssinaturaVindi';
+        request.Endpoint__c = '/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -91,10 +91,9 @@ public class PopularPreviewVindiMigracaoPlanoTest {
 
         MultiHttpCalloutMock multiMock = new MultiHttpCalloutMock();
 
-        StaticResourceCalloutMock mockItem = new StaticResourceCalloutMock();
-        mockItem.setStatusCode(200);
-        mockItem.setStaticResource('GetProductItemsResource');
-        multiMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items', mockItem);
+        StaticResourceCalloutMock mockProductItem = new StaticResourceCalloutMock();
+        mockProductItem.setStaticResource('GetProductItemResource2');
+        multiMock.addRequestMock('callout:Vindi/product_items/799524', mockProductItem);
 
         StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
         mockBills.setStaticResource('GetBillsResource');
