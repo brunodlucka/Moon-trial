@@ -34,7 +34,7 @@ public class PopularPreviewVindiMigracaoPlano {
         public void executar() {
             try {
                 if (String.isNotEmpty(this.assinaturaVindiId) && !this.mapPreviewVindi.isEmpty()) {
-                    consultarAssinaturaNaVindi();
+                    consultarProductItemNaVindi();
                     consultarFaturasPagasPorProductItem();
                     preencherPreview();
                 }
@@ -46,22 +46,22 @@ public class PopularPreviewVindiMigracaoPlano {
             }
         }
 
-        private void consultarAssinaturaNaVindi() {
-            ProdutoAssinaturaVindiCallout.ProductItemsResponse productItemsResponse = this.produtoAssinaturaVindiCallout.obterPorAssinatura(this.assinaturaVindiId);
+        private void consultarProductItemNaVindi() {
+            for (String productItemId : this.mapPreviewVindi.keySet()) {
+                ProdutoAssinaturaVindiCallout.ProductItemResponse itemResp = this.produtoAssinaturaVindiCallout.obterPorItemDaAssinatura(productItemId);
 
-            for (ProdutoAssinaturaVindiCallout.ProductItem itemResp : productItemsResponse.product_items) {
-                if (this.mapPreviewVindi.containsKey(itemResp.id)) {
+                if (itemResp.integrouComSucesso()) {
                     PreviewVindi previewVindi = new PreviewVindi();
-                    previewVindi.productItemId = itemResp.id;
-                    previewVindi.valorProductItem = itemResp.pricing_schema.price * itemResp.quantity;
-                    previewVindi.ciclosUtilizados = itemResp.uses;
-                    previewVindi.ciclos = itemResp.cycles;
+                    previewVindi.productItemId = itemResp.product_item.id;
+                    previewVindi.valorProductItem = itemResp.product_item.pricing_schema.price * itemResp.product_item.quantity;
+                    previewVindi.ciclosUtilizados = itemResp.product_item.uses;
+                    previewVindi.ciclos = itemResp.product_item.cycles;
                     previewVindi.ciclosPagos = 0;
                     previewVindi.valorPago = 0;
                     previewVindi.mapItensDesconto = new Map<String, PreviewVindiItem>();
 
-                    if (!itemResp.discounts.isEmpty()) {
-                        for (ProdutoAssinaturaVindiCallout.Discount itemDesc : itemResp.discounts) {
+                    if (!itemResp.product_item.discounts.isEmpty()) {
+                        for (ProdutoAssinaturaVindiCallout.Discount itemDesc : itemResp.product_item.discounts) {
                             PreviewVindiItem previewVindiItem = new PreviewVindiItem();
                             previewVindiItem.descontoItemId = itemDesc.id;
                             previewVindiItem.ciclosDesconto = itemDesc.cycles;
@@ -80,7 +80,7 @@ public class PopularPreviewVindiMigracaoPlano {
                         }
                     }
 
-                    this.mapPreviewVindi.put(itemResp.id, previewVindi);
+                    this.mapPreviewVindi.put(itemResp.product_item.id, previewVindi);
                 }
             }
         }
@@ -93,22 +93,24 @@ public class PopularPreviewVindiMigracaoPlano {
                 for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
                     if (this.mapPreviewVindi.containsKey(billItem.product_item.id)) {
                         PreviewVindi pv = this.mapPreviewVindi.get(billItem.product_item.id);
-                        
-                        if (billItem.discount != null) {
-                            if (pv.mapItensDesconto.containsKey(billItem.discount.id)) {
-                                PreviewVindiItem pvItem = pv.mapItensDesconto.get(billItem.discount.id);
-    
-                                pvItem.ciclosDescontoUtilizado++;
-                                pvItem.valorDescontoUtilizado += Decimal.valueOf(billItem.amount) * -1;
-                                pv.mapItensDesconto.put(billItem.discount.id, pvItem);
+
+                        if (pv != null) {
+                            if (billItem.discount != null) {
+                                if (pv.mapItensDesconto.containsKey(billItem.discount.id)) {
+                                    PreviewVindiItem pvItem = pv.mapItensDesconto.get(billItem.discount.id);
+        
+                                    pvItem.ciclosDescontoUtilizado++;
+                                    pvItem.valorDescontoUtilizado += Decimal.valueOf(billItem.amount) * -1;
+                                    pv.mapItensDesconto.put(billItem.discount.id, pvItem);
+        
+                                    this.mapPreviewVindi.put(billItem.product_item.id, pv);
+                                }
+                            } else {
+                                pv.ciclosPagos++;
+                                pv.valorPago += Decimal.valueOf(billItem.amount);
     
                                 this.mapPreviewVindi.put(billItem.product_item.id, pv);
                             }
-                        } else {
-                            pv.ciclosPagos++;
-                            pv.valorPago += Decimal.valueOf(billItem.amount);
-
-                            this.mapPreviewVindi.put(billItem.product_item.id, pv);
                         }
                     }
                 }
@@ -125,7 +127,7 @@ public class PopularPreviewVindiMigracaoPlano {
                     throw new GenericException(String.format('O productItem {0} da assinatura {1} não foi encontrado na Vindi.', new List<String> { key, this.assinatura.Name }));
                 }
 
-                MigracaoPlanoVindi__b instance = new MigracaoPlanoVindi__b(
+                MigracaoPlanoVindi__b instanceDefault = new MigracaoPlanoVindi__b(
                     Assinatura__c = this.assinatura.Id,
                     ProductItemId__c = itemProduto.productItemId,
                     Ciclos__c = itemProduto.ciclos,
@@ -137,6 +139,7 @@ public class PopularPreviewVindiMigracaoPlano {
 
                 if (!itemProduto.mapItensDesconto.isEmpty()) {
                     for (PreviewVindiItem itemDesconto : itemProduto.mapItensDesconto.values()) {
+                        MigracaoPlanoVindi__b instance = instanceDefault.clone(false, true, false, false);
                         instance.DescontoItemId__c = itemDesconto.descontoItemId;
                         instance.ValorDescontoTotal__c = itemDesconto.valorDescontoTotal;
                         instance.ValorDescontoUtilizado__c = itemDesconto.valorDescontoUtilizado;
@@ -146,8 +149,8 @@ public class PopularPreviewVindiMigracaoPlano {
                         listBigObject.add(instance);
                     }
                 } else {
-                    instance.DescontoItemId__c = 'SEM DESCONTO';
-                    listBigObject.add(instance);
+                    instanceDefault.DescontoItemId__c = 'SEM DESCONTO';
+                    listBigObject.add(instanceDefault);
                 }
             }
 
