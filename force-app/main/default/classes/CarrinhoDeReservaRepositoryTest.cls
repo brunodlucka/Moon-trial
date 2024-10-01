@@ -11,10 +11,14 @@ public class CarrinhoDeReservaRepositoryTest {
         carrinho.DadosConsulta__c   = dadosConsulta;
         carrinho.Token__c           = '436815f2-41ac-4366-9461-715b87913ec2';
         carrinho.Conta__c           = conta.Id;
-
         insert carrinho;
 
-        
+        CarrinhoReserva__c carrinhoExpirado = new CarrinhoReserva__c();
+        carrinhoExpirado.DataExpiracao__c   = System.today().addDays(-1);
+        carrinhoExpirado.DadosConsulta__c   = dadosConsulta;
+        carrinhoExpirado.Token__c           = '436815f2-41ac-4366-9461-715b87913ec3';
+        carrinhoExpirado.Conta__c           = conta.Id;
+        insert carrinhoExpirado;
     }
 
     @isTest 
@@ -49,6 +53,17 @@ public class CarrinhoDeReservaRepositoryTest {
 
         test.startTest();
             List<CarrinhoReserva__c> carrinho = carrinhoRepo.obterPorContaOuToken(contaId,'436815f2-41ac-4366-9461-715b87913ec2');
+        test.stopTest();
+
+        System.Assert(carrinho.size() > 0);
+    }
+
+    @isTest 
+    static void obterCarrinhosParaExcluirTest(){
+        CarrinhoDeReservaRepository carrinhoRepo = new CarrinhoDeReservaRepository();
+
+        test.startTest();
+            List<CarrinhoReserva__c> carrinho = carrinhoRepo.obterCarrinhosParaExcluir();
         test.stopTest();
 
         System.Assert(carrinho.size() > 0);
