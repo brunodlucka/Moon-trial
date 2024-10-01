@@ -31,7 +31,7 @@ global class BatchPreviewVindiMigracaoPlano implements Database.Batchable<SObjec
         List<SBQQ__Subscription__c> subsParaProcessamento = obterSubsParaProcessamento();
 
         if (!subsParaProcessamento.isEmpty()) {
-            if (!Test.isRunningTest()) System.scheduleBatch(new BatchPreviewVindiMigracaoPlano(), 'Job Migracao Planos Vindi - Dinamico', 1, 1);
+            if (!Test.isRunningTest()) System.scheduleBatch(new BatchPreviewVindiMigracaoPlano(), 'Job Migracao Planos Vindi - Dinamico', 2, 1);
         }
     }
 
@@ -68,6 +68,6 @@ global class BatchPreviewVindiMigracaoPlano implements Database.Batchable<SObjec
 					OR
 					(SBQQ__RenewedDate__c != null AND SBQQ__EndDate__c >= LAST_N_MONTHS:15)
                 )                
-                LIMIT 20];
+                LIMIT 40];
     }
 }
