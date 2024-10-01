@@ -4,7 +4,7 @@
  * @Data: 01/02/2022
  */
 
-trigger ResgateTrigger on Resgate__c (before update, after update) {
+trigger ResgateTrigger on Resgate__c (before update, after update, after insert) {
 
     if(!TriggerSupport.resgateTriggerAtivada()){
         return;
@@ -20,5 +20,9 @@ trigger ResgateTrigger on Resgate__c (before update, after update) {
 
     if(Trigger.isBefore && Trigger.isUpdate){
         handler.onBeforeUpdate();
+    }
+
+    if(Trigger.isAfter && Trigger.isInsert){
+        handler.onAfterInsert();
     }
 }
