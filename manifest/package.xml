@@ -70,8 +70,8 @@
 		<name>CustomObject</name>
 	</types>
 	<types>
-		<members>GetProductItemsResource</members>
+		<members>GetProductItemResource2</members>
 		<name>StaticResource</name>
 	</types>
-	<version>60.0</version>
+    <version>60.0</version>
 </Package>
