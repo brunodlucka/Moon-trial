@@ -209,7 +209,10 @@ public class PopularPreviewMigracaoPlano {
             QuantidadeReservada__c = this.qtdEmUso,
             NovaQuantidadeReservada__c = this.novaQtdEmUso,
             ValorReservado__c = this.valorEmUso,
-            ValorReservadoNovo__c = this.novoValorEmUso
+            ValorReservadoNovo__c = this.novoValorEmUso,
+            ProdutoAtual__c = this.subAtual.SBQQ__Product__c,
+            QuantidadeTotal__c = this.subAtual.SBQQ__Quantity__c,
+            QuantidadeDisponivel__c = this.subAtual.DiariasNaoUtilizadas__c
         );
 
         if (!Test.isRunningTest()) Database.insertImmediate(instance);
