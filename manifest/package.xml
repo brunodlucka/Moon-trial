@@ -56,8 +56,11 @@
 		<members>MigracaoPlano__b.NovaQuantidadeReservada__c</members>
 		<members>MigracaoPlano__b.NovaQuantidadeTotal__c</members>
 		<members>MigracaoPlano__b.PrecoTotalBrutoNovaAssinatura__c</members>
+		<members>MigracaoPlano__b.ProdutoAtual__c</members>
 		<members>MigracaoPlano__b.ProdutoNovo__c</members>
+		<members>MigracaoPlano__b.QuantidadeDisponivel__c</members>
 		<members>MigracaoPlano__b.QuantidadeReservada__c</members>
+		<members>MigracaoPlano__b.QuantidadeTotal__c</members>
 		<members>MigracaoPlano__b.ValorReservadoNovo__c</members>
 		<members>MigracaoPlano__b.ValorReservado__c</members>
 		<name>CustomField</name>
@@ -73,5 +76,5 @@
 		<members>GetProductItemResource2</members>
 		<name>StaticResource</name>
 	</types>
-    <version>60.0</version>
+	<version>60.0</version>
 </Package>
