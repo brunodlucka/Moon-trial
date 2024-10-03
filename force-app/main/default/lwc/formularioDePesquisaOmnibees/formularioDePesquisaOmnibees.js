@@ -2,12 +2,15 @@ import { LightningElement, api, wire } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
+import obterDadosConsulta from '@salesforce/apex/CarrinhoDeReservaDadosUseCase.obterDadosDeConsulta';
 
 import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
 import msgInformeQtdHospedesFiltroPesquisaOmnibees from '@salesforce/label/c.msgInformeQtdHospedesFiltroPesquisaOmnibees';
+
+import { CurrentPageReference } from 'lightning/navigation';
 
 const INICIAR = 'iniciar';
 const SCROLL = 'scroll';
@@ -60,10 +63,51 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
     }
 
+    // Armazena a referência da página
+    currentPageReference = null;
+    tokenSite = null;
+    urlParams = {};
+
+    @wire(CurrentPageReference)
+    setCurrentPageReference(pageRef) {
+        this.currentPageReference = pageRef;
+    }
+
     connectedCallback() {
+
+        console.log('<<<<<<< connectedCallback >>>>>>>');
+
+        if (this.currentPageReference) {
+            this.urlParams = this.currentPageReference.state;
+            this.tokenSite = this.urlParams.token;
+            console.log('tokenSite:', this.tokenSite);
+        }
+
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagemDoScrollInifito();
         this.inscreverNoCanalDeMensagemDeFiltros();
+
+
+        if(this.tokenSite != undefined){
+
+            console.log('this.tokenSite --> ' + this.tokenSite);
+
+            this.obterDadosConsulta({ token: this.tokenSite })
+            .then(result => {
+                
+                console.log('result --> ' + result);
+
+                this.codigoDoHotel = result.codigoHotel;
+                this.dataDeCheckIn = this.converterParaData(result.checkIn);
+                this.dataDeCheckOut = this.converterParaData(result.checkOut);
+                this.quartos = result.quartos;
+                this.botaoPesquisarFoiClicado();
+                
+            })
+            .catch(error => {
+                console.error('Erro ao obter carrinho: ', error);
+            });
+        }
 
         if (this.camposParaPreenchimentoAutomaticoPesquisa && 
             this.camposParaPreenchimentoAutomaticoPesquisa.site && 
@@ -273,6 +317,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     botaoPesquisarFoiClicado() {
+        console.log(' <<<< botaoPesquisarFoiClicado >>>>');
         if(this.validarFormulario()) {
             this.definirHoteis(null);
             this.definirInformacoesDePaginacao(null);
@@ -284,6 +329,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
         this.carregandoHoteis = carregarSpinner;
+
+        console.log(' <<<< obterDisponibilidadeDeHoteis >>>>');
 
         try {
             if(this.ultrapassouAUltimaPagina()) {
