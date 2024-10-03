@@ -197,6 +197,38 @@
         return Assets;
     }
 
+    public List<Asset> obterPorResgatesParaPedidos(List<String> resgatesIds, List<String> status) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Resgate__c,
+                                    Data_de_Utilizacao__c,
+                                    Valor_de_resgate__c,
+                                    Product2Id,
+                                    Product2.IdSAP__c,
+                                    Product2.Categoria_SAP__c,
+                                    Product2.Control_Account__c,
+                                    DocEntry__c,
+                                    DocEntry_PC__c
+                            FROM Asset
+                            WHERE Resgate__c IN: resgatesIds
+                            AND Status IN: status
+                            AND (DocEntry__c = null OR DocEntry_PC__c = null)];
+                            
+        return Assets;
+    }
+
     public List<Asset> obterDaConta(Id contaId, Date dataInicio, Date dataFim) {
         Time horaInicio = Time.newInstance(0, 0, 0, 0);
         Time horaFim = Time.newInstance(23, 59, 59, 0);
