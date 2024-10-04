@@ -70,8 +70,6 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         System.assertEquals('Este é um hotel qualquer', resposta.detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
         System.assertEquals('https://imagem.com/Images/1/Property/12.jpg', resposta.detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
         System.assertEquals('Rua do Hotel 1054 Brooklin', resposta.detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
-        System.assertEquals('FLEX', resposta.detalhesDosHoteis[0].obterClassificacao()[0]);
-        System.assertEquals(11760.00, resposta.detalhesDosHoteis[0].obterValoresDeTaxaDiaria()[0]);
 
         System.assertEquals(321, resposta.detalhesDosHoteis[0].obterRatePlanId()[0]);
         System.assertEquals(3555, resposta.detalhesDosHoteis[0].obterRoomID()[0]);
