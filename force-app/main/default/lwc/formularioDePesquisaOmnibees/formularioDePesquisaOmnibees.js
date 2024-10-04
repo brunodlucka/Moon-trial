@@ -67,6 +67,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     currentPageReference = null;
     tokenSite = null;
     urlParams = {};
+    siteCodigoDoHotel;
 
     @wire(CurrentPageReference)
     setCurrentPageReference(pageRef) {
@@ -92,15 +93,16 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
             console.log('this.tokenSite --> ' + this.tokenSite);
 
-            this.obterDadosConsulta({ token: this.tokenSite })
+            obterDadosConsulta({ token: this.tokenSite })
             .then(result => {
                 
                 console.log('result --> ' + result);
 
-                this.codigoDoHotel = result.codigoHotel;
+                this.siteCodigoDoHotel = result.codigoHotel;
                 this.dataDeCheckIn = this.converterParaData(result.checkIn);
                 this.dataDeCheckOut = this.converterParaData(result.checkOut);
                 this.quartos = result.quartos;
+                this.destino = result.destino;
                 this.botaoPesquisarFoiClicado();
                 
             })
@@ -160,6 +162,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     quartosEvent(event) {
+
+        console.log('event --> ' + JSON.stringify(event, null, 2));
+        console.log('event.detail --> ' + JSON.stringify(event.detail, null, 2));
+        console.log('event.detail.listaQuartos --> ' + JSON.stringify(event.detail.listaQuartos, null, 2));
+
         this.quartos = event.detail.listaQuartos.map(quarto => ({
             adultos: quarto.adulto,
             criancas: quarto.criancas.map(crianca => ({
@@ -167,9 +174,16 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 numero: crianca.numero
             }))
         }));
+
+        console.log('this.quartos --> ' + JSON.stringify(this.quartos, null, 2));
     }
 
     validarFormulario() {
+
+        if(this.tokenSite != undefined) return true;
+
+        console.log('this.destino --> ' + JSON.stringify(this.destino, null, 2));
+
         if (this.destino == null) {
             this.exibirMensagemDeDestinoObrigatorio();
             return false;
@@ -340,21 +354,47 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
             let identificadorDaRespostaAux = !this.informacoesDePaginacao ? null : this.informacoesDePaginacao.identificadorDaResposta;
 
-            var result  = await obterDisponibilidadeDeHoteis({
-                requisicao: {
-                    codigoDaCidade: this.codigoDaCidade,
-                    codigoDoHotel: this.codigoDoHotel,
-                    dataDeCheckIn: this.dataDeCheckIn,
-                    dataDeCheckOut: this.dataDeCheckOut,
-                    quartos: this.quartos,
-                    numeroDaPagina: this.numeroDaPagina,
-                    identificadorDaResposta: identificadorDaRespostaAux,
-                    amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
-                    amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
-                    regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
-                },
-                idCaso : this.recordId
-            });
+            if(this.tokenSite != undefined){
+                console.log('<<<obterDisponibilidadeDeHoteis IF>>>');
+                var result  = await obterDisponibilidadeDeHoteis({
+                    requisicao: {
+                        codigoDaCidade: null,
+                        codigoDoHotel: this.siteCodigoDoHotel,
+                        dataDeCheckIn: this.dataDeCheckIn,
+                        dataDeCheckOut: this.dataDeCheckOut,
+                        quartos: this.quartos,
+                        numeroDaPagina: this.numeroDaPagina,
+                        identificadorDaResposta: identificadorDaRespostaAux,
+                        amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
+                        amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
+                        regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
+                    },
+                    idCaso : this.recordId
+                });
+
+                console.log('<<<obterDisponibilidadeDeHoteis result>>> ' + result);
+            }else{
+                var result  = await obterDisponibilidadeDeHoteis({
+                    requisicao: {
+                        codigoDaCidade: this.codigoDaCidade,
+                        codigoDoHotel: this.codigoDoHotel,
+                        dataDeCheckIn: this.dataDeCheckIn,
+                        dataDeCheckOut: this.dataDeCheckOut,
+                        quartos: this.quartos,
+                        numeroDaPagina: this.numeroDaPagina,
+                        identificadorDaResposta: identificadorDaRespostaAux,
+                        amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
+                        amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
+                        regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
+                    },
+                    idCaso : this.recordId
+                });
+            }
+
+            console.log('<<<obterDisponibilidadeDeHoteis result>>> ' + JSON.stringify(result, null, 2));
+            console.log('<<<obterDisponibilidadeDeHoteis result hoteis>>> ' + JSON.stringify(result.hoteis, null, 2));
+            console.log('<<<result.erro>>> ' + result.erro);
+            
             if(result.erro) {
                 toastErro(result.erro, this);
                 this.carregandoHoteis = false;
@@ -363,12 +403,17 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
             this.definirHoteis(result.hoteis);
 
+            console.log('<<<this.informacoesDePaginacao>>> ' + this.informacoesDePaginacao);
+
             if(!this.informacoesDePaginacao) {
+                console.log('<<<result.informacoesDePaginacao>>> ' + result.informacoesDePaginacao);
                 this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
             }
-
+            console.log('DEBUG TESTE 1');
             this.definirAmenidadesDosHoteis(result.amenidadesDosHoteis);
+            console.log('DEBUG TESTE 2');
             this.definirAmenidadesDosQuartos(result.amenidadesDosQuartos);
+            console.log('DEBUG TESTE 3');
 
             this.lancarEventoDeHoteisEncontrados();
 
@@ -382,9 +427,36 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     lancarEventoDeHoteisEncontrados() {
+
+        console.log(' <<<<<<<<<<<<< lancarEventoDeHoteisEncontrados >>>>>>>>>>>>>>');
+
         let hoteis = this.hoteis;
 
+        console.log(' <<<<<<<<<<<<< hoteis >>>>>>>>>>>>>> ' + hoteis);
+
         this.obterClassificacaoMinimaHotel(hoteis);
+
+        console.log(' <<<<<<<<<<<<< depois obterClassificacaoMinimaHotel >>>>>>>>>>>>>> ');
+
+
+                console.log(' <<<<<<<<<<<<< 1 >>>>>>>>>>>>>> ' + hoteis);
+                console.log(' <<<<<<<<<<<<< 2 >>>>>>>>>>>>>> ' + this.numeroDaPagina);
+                console.log(' <<<<<<<<<<<<< 3 >>>>>>>>>>>>>> ' + this.informacoesDePaginacao);
+                console.log(' <<<<<<<<<<<<< 4 >>>>>>>>>>>>>> ' + this.acao);
+                console.log(' <<<<<<<<<<<<< 5 >>>>>>>>>>>>>> ' + this.amenidadesDosHoteis);
+                console.log(' <<<<<<<<<<<<< 6 >>>>>>>>>>>>>> ' + this.amenidadesDosQuartos);
+                console.log(' <<<<<<<<<<<<< 7 >>>>>>>>>>>>>> ' + this.categoriasSelecionadas);
+                console.log(' <<<<<<<<<<<<< 8 >>>>>>>>>>>>>> ' + this.amenidadesDosHoteisSelecionadas);
+                console.log(' <<<<<<<<<<<<< 9 >>>>>>>>>>>>>> ' + this.amenidadesDosQuartosSelecionadas);
+                console.log(' <<<<<<<<<<<<< 10 >>>>>>>>>>>>>> ' + this.regimesDeAlimentacaoSelecionados);
+                console.log(' <<<<<<<<<<<<< 11 >>>>>>>>>>>>>> ' + this.quartos);
+                console.log(' <<<<<<<<<<<<< 12 >>>>>>>>>>>>>> ' + this.destino);
+                console.log(' <<<<<<<<<<<<< 13 >>>>>>>>>>>>>> ' + this.dataDeCheckIn);
+                console.log(' <<<<<<<<<<<<< 14 >>>>>>>>>>>>>> ' + this.dataDeCheckOut);
+                console.log(' <<<<<<<<<<<<< 15 >>>>>>>>>>>>>> ' + this.minDataDeCheckIn);
+                console.log(' <<<<<<<<<<<<< 16 >>>>>>>>>>>>>> ' + this.maxDataDeCheckIn);
+                console.log(' <<<<<<<<<<<<< 17 >>>>>>>>>>>>>> ' + this.minDataDeCheckOut);
+                console.log(' <<<<<<<<<<<<< 18 >>>>>>>>>>>>>> ' + this.maxDataDeCheckOut);
 
         this.dispatchEvent(new CustomEvent('hoteisencontrados', {
             bubbles: true,
@@ -427,6 +499,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     definirHoteis(hoteis) {
+        console.log('<<<DEFINIR HOTEIS hoteis >>> ' + JSON.stringify(hoteis, null, 2));
         this.hoteis = hoteis;
     }
 
