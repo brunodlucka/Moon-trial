@@ -3,10 +3,26 @@
 	<types>
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoReservaSAPUseCase</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>ObterDispHoteisOmnibeesController</members>
+		<members>ObterDispHoteisOmnibeesControllerTest</members>
+		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
+		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
+		<members>ProductRepository</members>
+		<members>ProductRepositoryTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>CasoFlowBonificacaoDeDiarias</members>
+		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
+		<members>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>formularioDePesquisaOmnibees</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
