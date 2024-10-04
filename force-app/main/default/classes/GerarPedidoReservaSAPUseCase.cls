@@ -1,7 +1,15 @@
 public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract {
 
+    Map<Id, List<Asset>> mapAtivosPV;
+    Map<Id, List<Asset>> mapAtivosPC;
+
+    String docEntryPV;
+    String docEntryPC;
+
     public GerarPedidoReservaSAPUseCase(List<Resgate__c> resgates) {
         super(resgates);
+        this.mapAtivosPV = new Map<Id, List<Asset>>();
+        this.mapAtivosPC = new Map<Id, List<Asset>>();
     }
 
     public override void executar() {
@@ -32,46 +40,80 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
-        Account conta = contaRepo.obterPorId(resgate.Conta__c);
-        List<Asset> ativos = assetRepo.obterPorResgates(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
-        Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
+        List<Asset> ativos = assetRepo.obterPorResgatesParaPedidos(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
-        List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
 
-        PedidoSAPCallout.Pedido pedidoVenda = new PedidoSAPCallout.Pedido();
-        PedidoSAPCallout.Pedido pedidoCompra = new PedidoSAPCallout.Pedido();
+        Boolean ocorreuFalhaPC = false;
+        Boolean ocorreuFalhaPV = false;
 
-        if (diariasUtilizadasPorAssinaturaIdMap.size() > 0) {
-            // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-            pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
+        if (!diariasUtilizadasPorAssinaturaIdMap.isEmpty()) {
+            Account conta = contaRepo.obterPorId(resgate.Conta__c);
+            Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
+            List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
+            preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaIdMap);
 
-            if (pedidoVenda.pedidoCriado()) {
-                if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
-
+            if (!this.mapAtivosPC.isEmpty()) {
                 // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
+                PedidoSAPCallout.Pedido pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
 
                 if (pedidoCompra.pedidoCriado()) {
+                    this.docEntryPC = pedidoCompra.DocEntry;
+
                     if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
+                } else {
+                    ocorreuFalhaPC = true;
                 }
-            } 
-
-            for (Asset ativo : ativos) {
-                Asset ativoAAtualizar = new Asset(
-                    Id = ativo.Id,
-                    DocEntry__c = pedidoVenda.DocEntry,
-                    DocEntry_PC__c = pedidoCompra.DocEntry
-                );
-                this.ativosAAtualizar.add(ativoAAtualizar);
             }
 
-            if (pedidoVenda.pedidoCriado() && pedidoCompra.pedidoCriado()) {
-                Resgate__c resgateAAtualizar = new Resgate__c(
-                    Id = resgate.Id,
-                    CriadoNoSAP__c = true
-                );
-                this.resgatesAAtualizar.add(resgateAAtualizar);
+            if (!this.mapAtivosPV.isEmpty()) {
+                // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+                PedidoSAPCallout.Pedido pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
+
+                if (pedidoVenda.pedidoCriado()) {
+                    this.docEntryPV = pedidoVenda.DocEntry;
+
+                    if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
+                } else {
+                    ocorreuFalhaPV = true;
+                }
             }
+        }
+
+        for (Asset ativo : ativos) {
+            if (String.isEmpty(ativo.DocEntry__c) && String.isNotEmpty(this.docEntryPV)) {
+                ativo.DocEntry__c = this.docEntryPV;
+            }
+            if (String.isEmpty(ativo.DocEntry_PC__c) && String.isNotEmpty(this.docEntryPC)) {
+                ativo.DocEntry_PC__c = this.docEntryPC;
+            }
+
+            this.ativosAAtualizar.add(ativo);
+        }
+
+        if (!ocorreuFalhaPV && !ocorreuFalhaPC) {
+            Resgate__c resgateAAtualizar = new Resgate__c(
+                Id = resgate.Id,
+                CriadoNoSAP__c = true
+            );
+
+            this.resgatesAAtualizar.add(resgateAAtualizar);
+        }
+    }
+
+    private void preencherMapsDeAtivos(Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap) {
+        for (Id subId : diariasUtilizadasPorAssinaturaMap.keySet()) {
+            List<Asset> ativosDoMap = diariasUtilizadasPorAssinaturaMap.get(subId);
+            
+            List<Asset> ativosPV = new List<Asset>();
+            List<Asset> ativosPC = new List<Asset>();
+
+            for (Asset ativo : ativosDoMap) {
+                if (ativo.DocEntry__c == null) ativosPV.add(ativo);
+                if (ativo.DocEntry_PC__c == null) ativosPC.add(ativo);
+            }
+
+            if (!ativosPV.isEmpty()) this.mapAtivosPV.put(subId, ativosPV);
+            if (!ativosPC.isEmpty()) this.mapAtivosPC.put(subId, ativosPC);
         }
     }
 
