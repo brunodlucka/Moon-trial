@@ -86,4 +86,19 @@ public class PricebookEntryRepository extends AbstractRepository {
             return produtos.get(0);
         return null;
     }
+
+    public PricebookEntry obterPrecoListaStandardPorProductCode(String productCode) {
+        List<PricebookEntry> produtos = [SELECT 
+                                            Id,
+                                            Product2Id,
+                                            UnitPrice
+                                        FROM PricebookEntry
+                                        WHERE IsActive = true
+                                        AND Pricebook2.IsStandard = true
+                                        AND ProductCode =: productCode];
+
+        if(produtos.size() > 0)
+            return produtos.get(0);
+        return null;
+    }
 }

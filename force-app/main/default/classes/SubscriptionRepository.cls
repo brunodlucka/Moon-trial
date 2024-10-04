@@ -543,8 +543,7 @@ public class SubscriptionRepository extends AbstractRepository {
         AND SBQQ__ListPrice__c > 0
         AND SBQQ__StartDate__c > 2022-02-01
         AND SBQQ__Contract__r.ID_Assinatura_SAP__c != NULL
-        AND (SBQQ__Product__r.name LIKE '%duplo%'
-        OR SBQQ__Product__r.name LIKE '%triplo%')
+        AND SBQQ__Product__r.SBQQ__SortOrder__c != null
       ORDER BY SBQQ__StartDate__c
     ];
   }

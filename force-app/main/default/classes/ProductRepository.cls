@@ -43,6 +43,7 @@ public class ProductRepository extends AbstractRepository {
                 Valor_Minimo__c 
             FROM Product2 
             WHERE Valor_Maximo__c != null AND Valor_Minimo__c != null AND IsActive = true
+            AND SBQQ__SortOrder__c != null
             ORDER BY SBQQ__SortOrder__c asc];
     }
 }

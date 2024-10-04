@@ -212,50 +212,32 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     atribuirOrdemDeClassificacaoDoHotel(classificacaoMinima){
-        if(classificacaoMinima == 'Básico Duplo'){
+        if(classificacaoMinima == 'Tranquilidade Duplo'){
             return 1;
         }
-        else if(classificacaoMinima == 'Básico Triplo'){
+        else if(classificacaoMinima == 'Tranquilidade Família'){
             return 2;
         }
-        else if(classificacaoMinima == 'Completo Duplo'){
+        else if(classificacaoMinima == 'Conforto Duplo'){
             return 3;
         }
-        else if(classificacaoMinima == 'Completo Triplo'){
+        else if(classificacaoMinima == 'Conforto Família'){
             return 4;
         }
-        else if(classificacaoMinima == 'Ideal Duplo'){
+        else if(classificacaoMinima == 'Premium Duplo'){
             return 5;
         }
-        else if(classificacaoMinima == 'Ideal Triplo'){
+        else if(classificacaoMinima == 'Premium Família'){
             return 6;
         }
-        else if(classificacaoMinima == 'Exclusivo Duplo'){
+        else if(classificacaoMinima == 'Black Duplo'){
             return 7;
         }
-        else if(classificacaoMinima == 'Exclusivo Triplo'){
+        else if(classificacaoMinima == 'Black Família'){
             return 8;
         }
-        else if(classificacaoMinima == 'Requinte Duplo'){
-            return 9;
-        }
-        else if(classificacaoMinima == 'Requinte Triplo'){
-            return 10;
-        }
-        else if(classificacaoMinima == 'Plus Duplo'){
-            return 11;
-        }
-        else if(classificacaoMinima == 'Plus Triplo'){
-            return 11;
-        }
-        else if(classificacaoMinima == 'Black Duplo'){
-            return 13;
-        }
-        else if(classificacaoMinima == 'Black Triplo'){
-            return 14;
-        }
         else if(classificacaoMinima == 'Flex'){
-            return 15;
+            return 9;
         }
     }
 

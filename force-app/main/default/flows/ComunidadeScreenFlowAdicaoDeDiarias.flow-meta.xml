@@ -173,7 +173,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>16/02/2024 - 
+    <description>18/09/2024 - Leonardo Barão
+Ajustando filtro de obter produtos do catálogo com o nome &apos;Família&apos; ao invés de &apos;Triplo&apos; (Migração de planos #8103).
+
+16/02/2024 - 
 Alterado a condição para buscar oportunidades em aberto e remoção da promoção black travel
 
 
@@ -311,7 +314,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <field>Name</field>
             <operator>Contains</operator>
             <value>
-                <stringValue>Triplo</stringValue>
+                <stringValue>Família</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

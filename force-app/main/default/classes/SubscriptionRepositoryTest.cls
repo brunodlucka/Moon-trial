@@ -5,6 +5,7 @@ public class SubscriptionRepositoryTest {
     static void makeData(){
         Account conta = TestUtils.criarConta(true);
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.SBQQ__SortOrder__c = 1;
         insert produto;
 
         Id priceBookId = Test.getStandardPricebookId();
