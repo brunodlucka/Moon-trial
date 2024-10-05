@@ -15,6 +15,11 @@ public class SubscriptionRepository extends AbstractRepository {
         UnitPrice_SAP__c,
         SBQQ__ProductName__c,
         SBQQ__QuoteLine__r.SBQQ__Quantity__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
+        SBQQ__QuoteLine__r.SBQQ__Product__r.Control_Account__c,
+        SBQQ__QuoteLine__r.SBQQ__Product__r.Categoria_SAP__c,
+        SBQQ__QuoteLine__r.SBQQ__Product__r.IdSAP__c,
+        SBQQ__QuoteLine__r.SBQQ__ListTotal__c,
         DiariasUtilizadas__c,
         Quant_total_de_prorrogacoes__c,
         Quant_total_de_meses_prorrogados__c,
@@ -25,6 +30,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__OriginalQuoteLine__c,
         Valor_do_desconto_por_diaria__c,
         SBQQ__QuoteLine__r.SBQQ__ListPrice__c,
+        SBQQ__QuoteLine__r.SBQQ__NetPrice__c,
         Status__c,
         SBQQ__Product__r.IdVindi__c,
         SBQQ__Product__r.Name,
@@ -49,6 +55,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__r.Status,
         SBQQ__SubscriptionType__c,
         SBQQ__RenewalQuantity__c,
+        SBQQ__RenewedDate__c,
         SBQQ__SubscriptionEndDate__c,
         SBQQ__SubscriptionStartDate__c,
         SBQQ__Quantity__c,
@@ -59,6 +66,7 @@ public class SubscriptionRepository extends AbstractRepository {
         Valor_Total_Bruto_da_Assinatura__c,
         Valor_Mensal_da_Assinatura__c,
         Multa__c,
+        SBQQ__QuoteLine__r.CiclosDePagamento__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
         SBQQ__QuoteLine__r.SBQQ__DefaultSubscriptionTerm__c,
@@ -629,4 +637,63 @@ public class SubscriptionRepository extends AbstractRepository {
                 FROM SBQQ__Subscription__c
                 WHERE Id =: assinaturaId];
     }
+
+    public SBQQ__Subscription__c obterPorIdComAtivosNaoUtilizados(Id subscriptionId) {
+        List<SBQQ__Subscription__c> subs = [
+                SELECT
+                    Id,
+                    Name,
+                    SBQQ__Account__c,
+                    SBQQ__Contract__c,
+                    SBQQ__Contract__r.StartDate,
+                    SBQQ__Contract__r.EndDate,
+                    SBQQ__Product__c,
+                    SBQQ__QuoteLine__c,
+                    SBQQ__QuoteLine__r.Name,
+                    SBQQ__OriginalQuoteLine__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewedDate__c,
+                    SBQQ__Quantity__c,
+                    (
+                        SELECT Id, Status, Resgate__c, Valor_de_resgate__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Status IN ('Disponível', 'Indisponível', 'Reservado', 'Em conversão')
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id =: subscriptionId
+        ];
+
+        if (!subs.isEmpty()) return subs[0];
+
+        return null;
+    }    
+
+    public SBQQ__Subscription__c obterPorIdComAtivosLiberados(Id subscriptionId) {
+        List<SBQQ__Subscription__c> subs = [
+                SELECT
+                    Id,
+                    Name,
+                    SBQQ__Account__c,
+                    SBQQ__Contract__c,
+                    SBQQ__Product__c,
+                    SBQQ__QuoteLine__c,
+                    SBQQ__OriginalQuoteLine__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewedDate__c,
+                    SBQQ__Quantity__c,
+                    (
+                        SELECT Id, Status, Resgate__c, Valor_de_resgate__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Status IN ('Disponível', 'Indisponível')
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id =: subscriptionId
+        ];
+
+        if (!subs.isEmpty()) return subs[0];
+
+        return null;
+    }  
 }

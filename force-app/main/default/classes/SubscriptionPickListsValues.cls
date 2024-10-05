@@ -2,6 +2,7 @@ public class SubscriptionPickListsValues {
     //Status
     public static final String CANCELADO_POR_UPGRADE = 'Cancelado por Upgrade';
     public static final String CANCELADO_POR_DOWNGRADE = 'Cancelado por Downgrade';
+    public static final String CANCELADO_POR_MIGRACAO = 'Cancelado por migração de plano';
     public static final String ATIVO = 'Ativo';
     public static final String EXPIRADO = 'Expirado';
     public static final String CANCELAMENTO_CREDITO = 'Cancelamento voluntário crédito';

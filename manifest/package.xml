@@ -1,28 +1,52 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>ObterDispHoteisOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesControllerTest</members>
-		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
-		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
-		<members>ProductRepository</members>
-		<members>ProductRepositoryTest</members>
+		<members>AssetPickListsValues</members>
+		<members>AssetPickListsValuesTest</members>
+		<members>BatchExecutarMigracaoPlano</members>
+		<members>BatchExecutarMigracaoPlanoTest</members>
+		<members>ExecutarMigracaoPlano</members>
+		<members>ExecutarMigracaoPlanoTest</members>
+		<members>FinalizarMigracaoPlanoEventHandlerTest</members>
+		<members>FinalizarMigracaoPlanoUseCase</members>
+		<members>FinalizarMigracaoPlanoUseCaseTest</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>PricebookEntryRepository</members>
+		<members>PricebookEntryRepositoryTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>QuotePickListsValues</members>
+		<members>QuotePickListsValuesTest</members>
+		<members>SubscriptionPickListsValues</members>
+		<members>SubscriptionPickListsValuesTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CasoFlowBonificacaoDeDiarias</members>
-		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
-		<members>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</members>
-		<name>Flow</name>
+		<members>FinalizarMigracaoPlanoEventHandler</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
-		<members>formularioDePesquisaOmnibees</members>
-		<name>LightningComponentBundle</name>
+		<members>FinalizarMigracaoPlano__e.AssinaturaAtual__c</members>
+		<members>FinalizarMigracaoPlano__e.AssinaturaNova__c</members>
+		<members>FinalizarMigracaoPlano__e.Caso__c</members>
+		<members>MigracaoPlanoRealizado__b.AssinaturaAtual__c</members>
+		<members>MigracaoPlanoRealizado__b.AssinaturaNova__c</members>
+		<members>MigracaoPlanoRealizado__b.Caso__c</members>
+		<members>MigracaoPlanoRealizado__b.ManutencaoRealizadaSAP__c</members>
+		<members>MigracaoPlanoRealizado__b.ManutencaoRealizadaVindi__c</members>
+		<members>MigracaoPlanoRealizado__b.PrecisaProcessarVindi__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>FinalizarMigracaoPlano__e</members>
+		<members>MigracaoPlanoRealizado__b</members>
+		<name>CustomObject</name>
 	</types>
 	<version>60.0</version>
 </Package>

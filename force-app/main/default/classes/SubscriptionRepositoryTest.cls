@@ -167,4 +167,26 @@ public class SubscriptionRepositoryTest {
 
         System.assert(assinaturas != null);
     }
+
+    @isTest
+    static void obterPorIdComAtivosNaoUtilizadosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        SBQQ__Subscription__c sub = new SubscriptionRepository().obterPorIdComAtivosNaoUtilizados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(sub != null);
+    }
+
+    @isTest
+    static void obterPorIdComAtivosLiberadosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        SBQQ__Subscription__c sub = new SubscriptionRepository().obterPorIdComAtivosLiberados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(sub != null);
+    }
 }

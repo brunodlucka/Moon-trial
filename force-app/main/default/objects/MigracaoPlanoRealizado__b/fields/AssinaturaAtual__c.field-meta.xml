@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AssinaturaAtual__c</fullName>
+    <externalId>false</externalId>
+    <label>Assinatura atual</label>
+    <referenceTo>SBQQ__Subscription__c</referenceTo>
+    <relationshipLabel>Migração Plano - Realizado</relationshipLabel>
+    <relationshipName>MigracaoPlanoRealizadoDe</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

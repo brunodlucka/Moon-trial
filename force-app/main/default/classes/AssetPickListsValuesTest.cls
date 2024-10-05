@@ -13,5 +13,6 @@ public class AssetPickListsValuesTest {
         System.assertEquals(AssetPickListsValues.CANCELADO, 'Cancelado');
         System.assertEquals(AssetPickListsValues.RESERVADO, 'Reservado');
         System.assertEquals(AssetPickListsValues.EM_PROCESSAMENTO, 'Em Processamento');
+        System.assertEquals(AssetPickListsValues.CANCELADO_POR_MIGRACAO, 'Cancelado por migração de plano');
     }
 }
