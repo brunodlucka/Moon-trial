@@ -180,6 +180,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
     private class DisponibilidadeHoteisMapper {
 
+        Integer qtdDias;
+        Decimal fatorCambio;
+        List<Product2> produtos;
+
         public DisponibilidadeDeHoteisDTO mapear (ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
             AdministracaoHotelariaRepository hotelRepo = new AdministracaoHotelariaRepository();
             List<String> idsHotel = new List<String>();
@@ -196,6 +200,8 @@ public without sharing class ObterDispHoteisOmnibeesController {
             if(resposta.detalhesDosHoteis.isEmpty()) {
                 return disponibilidadeDTO;
             }
+
+            this.produtos = obterProdutosParaDeterminarClassificacao();
             
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : resposta.detalhesDosHoteis) {
                 HotelDTO hotelDTO = new HotelDTO();
@@ -206,6 +212,9 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = numeroHoteis;
                     continue;
                 }
+
+                this.qtdDias = detalhesDoHotel.obterQuantidadeDeDias();
+                this.fatorCambio = detalhesDoHotel.obterFatorCambio();
 
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
                 hotelDTO.nomeDoHotel = detalhesDoHotel.obterNomeDoHotel();
@@ -286,7 +295,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 }
                 hotelDTO.ratePlans = ratePlans;
 
-                hotelDTO.quartos = mapearRoomTypes(hotelDTO.roomTypes,hotelDTO.roomRates,hotelDTO.ratePlans,hotelDTO.classificacao, hotelDTO.pontuacao);
+                hotelDTO.quartos = mapearRoomTypes(hotelDTO.roomTypes,hotelDTO.roomRates,hotelDTO.ratePlans);
 
                 hotelDTO.latitude = detalhesDoHotel.obterLatitudeDoHotel();
                 hotelDTO.longitude = detalhesDoHotel.obterLongitudeDoHotel();
@@ -333,12 +342,14 @@ public without sharing class ObterDispHoteisOmnibeesController {
             return menorDataCancelamento;
         }
 
+        private List<Product2> obterProdutosParaDeterminarClassificacao() {
+            return new ProductRepository().obterTodosProdutosValidos();
+        }
+
         private List<RoomTypeDTO> mapearRoomTypes(
             List<RoomTypeDTO> roomTypes,
             List<RoomRateDTO> roomRates,
-            List<RatePlanDTO> ratePlans,
-            List<String> classificacao,
-            List<Decimal> listaPontuacao
+            List<RatePlanDTO> ratePlans
         ){
             Map<Integer,RoomTypeDTO> roomTypeMap = new Map<Integer, RoomTypeDTO>();
 
@@ -361,7 +372,22 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 if(roomTypeMap.containsKey(roomRate.RoomID)){
                     RoomRateDTO taxaQuarto = new RoomRateDTO();
                     taxaQuarto.RatePlanID = roomRate.RatePlanID;
-                    taxaQuarto.classificacao = classificacao[index];
+
+                    // procura a classificação do quarto de acordo com os ranges dos valores de produtos Montreal
+                    for (Integer i = 0; i < this.produtos.size(); i++) {
+                        Decimal valorMinimoDiario = (roomRate.TotalAfterTax / this.qtdDias).setScale(2) * this.fatorCambio;
+                        Decimal valorMinProduto = produtos[i].Valor_Minimo__c;
+                        Decimal valorMaxProduto = produtos[i].Valor_Maximo__c;
+                        String planoEnquadrado = produtos[i].Name;
+
+                        if (valorMinimoDiario >= valorMinProduto && valorMinimoDiario <= valorMaxProduto ||
+                            (valorMinimoDiario < valorMinProduto && i == 0)) {
+                            taxaQuarto.classificacao = planoEnquadrado;
+                            break;
+                        }
+                    }
+                    taxaQuarto.classificacao = taxaQuarto.classificacao ?? 'FLEX';
+
                     taxaQuarto.Adults = roomRate.Adults;
                     for(Integer i = 0; i<roomRate.Adults; i++) {
                         adultoList.add(i);
@@ -404,7 +430,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                         }
                     }
                 }
-                index++;
             }
             return roomTypeMap.values();
         }

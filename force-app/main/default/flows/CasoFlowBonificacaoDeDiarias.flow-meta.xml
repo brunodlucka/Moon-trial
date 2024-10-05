@@ -260,6 +260,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>18/09/2024 - Leonardo Barão
+Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranquilidade&apos; e &apos;Conforto&apos; (Migração de planos #8103).</description>
     <dynamicChoiceSets>
         <name>MotivoDaBonificacaoOpcoes</name>
         <dataType>Picklist</dataType>
@@ -389,14 +391,14 @@
             <field>Name</field>
             <operator>Contains</operator>
             <value>
-                <stringValue>Completo</stringValue>
+                <stringValue>Tranquilidade</stringValue>
             </value>
         </filters>
         <filters>
             <field>Name</field>
             <operator>Contains</operator>
             <value>
-                <stringValue>Ideal</stringValue>
+                <stringValue>Conforto</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
