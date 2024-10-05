@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>23/09/2024 - Leonardo Barão
+
+Evento de plataforma utilizado para registrar as assinaturas que foram migradas pela classe ExecutarMigracaoPlano. 
+
+O EventHandler desse evento realiza a migração na Vindi da assinatura e também registra no Big Object MigracaoPlanoRealizado. #8103</description>
+    <eventType>HighVolume</eventType>
+    <label>Finalizar migração de plano</label>
+    <pluralLabel>Finalizar migração de plano</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

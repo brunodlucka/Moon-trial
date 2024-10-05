@@ -87,15 +87,17 @@ public class PricebookEntryRepository extends AbstractRepository {
         return null;
     }
 
-    public PricebookEntry obterPrecoListaStandardPorProductCode(String productCode) {
+    public PricebookEntry obterPorProdutoNoCatalogoStandard(Id produtoId) {
         List<PricebookEntry> produtos = [SELECT 
                                             Id,
+                                            Pricebook2Id,
+                                            Product2.IdVindi__c,
                                             Product2Id,
                                             UnitPrice
                                         FROM PricebookEntry
-                                        WHERE IsActive = true
+                                        WHERE IsActive = true 
                                         AND Pricebook2.IsStandard = true
-                                        AND ProductCode =: productCode];
+                                        AND Product2Id =: produtoId];
 
         if(produtos.size() > 0)
             return produtos.get(0);

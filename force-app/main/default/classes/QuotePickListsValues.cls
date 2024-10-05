@@ -13,5 +13,6 @@ public class QuotePickListsValues {
     public static final String ADICAO_DE_DIARIAS = 'Adição de Diárias';
     public static final String UPGRADE = 'Upgrade de Plano';
     public static final String DOWNGRADE = 'Downgrade';
+    public static final String MIGRACAO = 'Migração';
     // SBQQ__Type__c
 }
