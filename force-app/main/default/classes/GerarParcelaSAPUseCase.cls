@@ -25,6 +25,8 @@ public class GerarParcelaSAPUseCase {
 
     private Boolean checarSeExisteParcelaCriada = false;
 
+    Boolean evitarSaveLog = false;
+
     public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token) {
         this.conta = conta;
         this.linhas = linhas;
@@ -38,6 +40,10 @@ public class GerarParcelaSAPUseCase {
         checarSeExisteParcelaCriada = true;
 
         return this;
+    }
+
+    public void evitarSaveDoLog() {
+        this.evitarSaveLog = true;
     }
 
     public void iniciar() {
@@ -61,7 +67,11 @@ public class GerarParcelaSAPUseCase {
                 }
             }
         } catch (Exception ex) {
-            new Log().excecao(ex);
+            if (this.evitarSaveLog) {
+                throw ex;
+            } else {
+                new Log().excecao(ex);
+            }
         }
     }
 
@@ -154,12 +164,16 @@ public class GerarParcelaSAPUseCase {
     }
 
     private Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
-        switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
-            when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
-                return linha.SBQQ__NetTotal__c;
-            }
-            when else {		  
-                return linha.SBQQ__ListTotal__c;
+        if (linha.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.MIGRACAO) {
+            return linha.SBQQ__ListTotal__c;
+        } else {
+            switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
+                when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                    return linha.SBQQ__NetTotal__c;
+                }
+                when else {		 
+                    return linha.SBQQ__ListTotal__c;
+                }
             }
         }
     }

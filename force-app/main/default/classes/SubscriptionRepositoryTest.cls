@@ -5,6 +5,7 @@ public class SubscriptionRepositoryTest {
     static void makeData(){
         Account conta = TestUtils.criarConta(true);
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.SBQQ__SortOrder__c = 1;
         insert produto;
 
         Id priceBookId = Test.getStandardPricebookId();
@@ -165,5 +166,27 @@ public class SubscriptionRepositoryTest {
         Test.stopTest();
 
         System.assert(assinaturas != null);
+    }
+
+    @isTest
+    static void obterPorIdComAtivosNaoUtilizadosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        SBQQ__Subscription__c sub = new SubscriptionRepository().obterPorIdComAtivosNaoUtilizados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(sub != null);
+    }
+
+    @isTest
+    static void obterPorIdComAtivosLiberadosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        SBQQ__Subscription__c sub = new SubscriptionRepository().obterPorIdComAtivosLiberados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(sub != null);
     }
 }

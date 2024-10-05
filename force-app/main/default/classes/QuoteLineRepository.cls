@@ -52,6 +52,7 @@ public class QuoteLineRepository extends AbstractRepository {
     
     public SBQQ__QuoteLine__c obterPorId(Id quoteLineId) {
         List<SBQQ__QuoteLine__c> linhasCotacao = [SELECT Id,
+                                                Name,
                                                 SBQQ__Quote__c,
                                                 SBQQ__Quote__r.Cliente_deseja_ser_fidelizado__c,
                                                 SBQQ__TotalDiscountAmount__c,

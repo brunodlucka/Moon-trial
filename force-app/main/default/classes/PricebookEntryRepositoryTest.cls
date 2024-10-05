@@ -73,4 +73,17 @@ public class PricebookEntryRepositoryTest {
         Assert.isNotNull(priceBookresposta);
     }
 
+    
+    @IsTest
+    public static void obterPorProdutoNoCatalogoStandardTest() {
+        Product2 produto = [SELECT Id FROM Product2];
+
+        Test.startTest();
+        PricebookEntry priceBookresposta = new PricebookEntryRepository().obterPorProdutoNoCatalogoStandard(produto.Id);
+        Test.stopTest();
+
+        Assert.isNull(priceBookresposta);
+    }
+    
+
 }
