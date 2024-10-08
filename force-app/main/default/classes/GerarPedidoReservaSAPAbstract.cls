@@ -153,12 +153,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
         Decimal valorTotalPagoPeloCliente = 0;
         Integer totalDiariasUtilizadas = 0;
+
         for (Id key : diariasUtilizadasPorAssinatura.keySet()) {
             List<Asset> ativos = diariasUtilizadasPorAssinatura.get(key);
             
             for(Asset ativo : ativos) {
                 totalDiariasUtilizadas++;
-                valorTotalPagoPeloCliente += ativo.SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c ?? 0;
+                valorTotalPagoPeloCliente += ativo.Valor_de_resgate__c ?? 0;
             }
         }
 
@@ -211,7 +212,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 if (hotelPool(resgate)) {
                     valorUnitarioDiaria = 1.00;
                 } else {
-                    valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c);
+                    valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
                     valorTotalResgateRateado += valorUnitarioDiaria;
                 }
 
