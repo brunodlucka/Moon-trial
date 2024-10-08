@@ -8,8 +8,9 @@ import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialContr
 import limiteMaximoCheckIn from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckIn';
 import limiteMaximoCheckOut from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut';
 import FORM_FACTOR from '@salesforce/client/formFactor';
+import { NavigationMixin } from 'lightning/navigation';
 
-export default class TelaInicialOmnibees extends LightningElement {
+export default class TelaInicialOmnibees extends NavigationMixin(LightningElement) {
     @track hoje;
     @track dataLimiteDisponivel;
 
@@ -24,6 +25,16 @@ export default class TelaInicialOmnibees extends LightningElement {
     recordId;
 
     userName;
+
+    handleClickCarrinho() {
+
+        console.log('<<<<<< handleClickCarrinho >>>>>>>');
+
+        const buscarCarrinho = new CustomEvent('buscarcarrinho', {
+            detail: { message: 'Buscar Carrinho!' }
+        });
+        this.dispatchEvent(buscarCarrinho);
+    }
 
     get isMobile() {
         return FORM_FACTOR === 'Small';

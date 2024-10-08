@@ -1,5 +1,27 @@
 <template>
     <lightning-card>
+
+        <h1 slot="title" class="custom-header">
+
+            <div class="grid-cart-icon-container">
+                <!--<lightning-helptext content="Você possui uma reserva em andamento, clique no carrinho para ser direcionado!" position="top"></lightning-helptext>-->
+
+                <lightning-button-icon 
+                    icon-name="utility:cart" 
+                    alternative-text="Você possui uma reserva em andamento, clique para ser direcionado!"
+                    title="Você possui uma reserva em andamento, clique para ser direcionado!"
+                    onclick={handleClickCarrinho}
+                    size="large"
+                    style="zoom: 250%">
+                </lightning-button-icon>
+                    <!--<lightning-icon icon-name="utility:cart" size="large"></lightning-icon>-->
+                    <lightning-badge label="1" variant="base" class="badge"></lightning-badge>
+                
+            </div>
+
+
+        </h1>
+
         <lightning-layout multiple-rows>
             <div class={classeEstruturaTela}>
                 <div class="slds-col slds-size_11-of-12 slds-grid slds-grid_align-center slds-wrap">

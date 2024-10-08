@@ -78,38 +78,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
         console.log('<<<<<<< connectedCallback >>>>>>>');
 
-        if (this.currentPageReference) {
-            this.urlParams = this.currentPageReference.state;
-            this.tokenSite = this.urlParams.token;
-            console.log('tokenSite:', this.tokenSite);
-        }
-
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagemDoScrollInifito();
         this.inscreverNoCanalDeMensagemDeFiltros();
-
-
-        if(this.tokenSite != undefined){
-
-            console.log('this.tokenSite --> ' + this.tokenSite);
-
-            obterDadosConsulta({ token: this.tokenSite })
-            .then(result => {
-                
-                console.log('result --> ' + result);
-
-                this.siteCodigoDoHotel = result.codigoHotel;
-                this.dataDeCheckIn = this.converterParaData(result.checkIn);
-                this.dataDeCheckOut = this.converterParaData(result.checkOut);
-                this.quartos = result.quartos;
-                this.destino = result.destino;
-                this.botaoPesquisarFoiClicado();
-                
-            })
-            .catch(error => {
-                console.error('Erro ao obter carrinho: ', error);
-            });
-        }
 
         if (this.camposParaPreenchimentoAutomaticoPesquisa && 
             this.camposParaPreenchimentoAutomaticoPesquisa.site && 
@@ -131,6 +102,47 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             return this.destino.hotelId;
         } else {
             return null;
+        }
+    }
+
+    @api
+    set carrinho(value) {
+        console.log('carrinho ----> ' + value);
+        if(value){
+            this.handleCarrinho();
+        }
+    }
+
+    handleCarrinho(){
+
+        console.log('<<< handleCarrinho >>> ');
+
+        if (this.currentPageReference) {
+            this.urlParams = this.currentPageReference.state;
+            this.tokenSite = this.urlParams.token;
+            console.log('tokenSite:', this.tokenSite);
+        }
+
+        if(this.tokenSite != undefined){
+
+            console.log('this.tokenSite --> ' + this.tokenSite);
+
+            obterDadosConsulta({ token: this.tokenSite })
+            .then(result => {
+                
+                console.log('result --> ' + result);
+
+                this.siteCodigoDoHotel = result.codigoHotel;
+                this.dataDeCheckIn = this.converterParaData(result.checkIn);
+                this.dataDeCheckOut = this.converterParaData(result.checkOut);
+                this.quartos = result.quartos;
+                this.destino = result.destino;
+                this.botaoPesquisarFoiClicado();
+                
+            })
+            .catch(error => {
+                console.error('Erro ao obter carrinho: ', error);
+            });
         }
     }
 

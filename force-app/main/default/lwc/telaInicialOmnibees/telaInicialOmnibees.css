@@ -81,6 +81,30 @@
     border-color: #BF0000;
 }
 
+.grid-cart-icon-container {
+    display: grid;
+    place-items: center;
+    position: relative; /* Permite que o badge seja posicionado em relação ao ícone */
+    display: inline-block; /* Garante que o container do ícone não ocupe toda a linha */
+    height: 100px; 
+}
+
+.badge {
+    position: absolute;
+    top: -1px; /* Ajuste conforme necessário para posicionar o badge */
+    right: -1px; /* Ajuste conforme necessário para posicionar o badge */
+    z-index: 1; /* Garante que o badge fique sobre o ícone */
+    color:#BF0000;
+}
+
+.custom-header {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3c3c3c;
+    text-align: right; /* Alinha o conteúdo à direita */
+    height: 100px; 
+}
+
 @media screen and (max-width: 1200px) and (min-width: 1000px) {
     .botaoPesquisa {
         font-size: xx-small;
