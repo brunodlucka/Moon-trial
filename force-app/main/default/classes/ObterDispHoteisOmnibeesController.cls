@@ -375,7 +375,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
                     // procura a classificação do quarto de acordo com os ranges dos valores de produtos Montreal
                     for (Integer i = 0; i < this.produtos.size(); i++) {
-                        Decimal valorMinimoDiario = (roomRate.TotalAfterTax / this.qtdDias).setScale(2) * this.fatorCambio;
+                        Decimal valorMinimoDiario = (roomRate.TotalAfterTax / this.qtdDias).setScale(2);
                         Decimal valorMinProduto = produtos[i].Valor_Minimo__c;
                         Decimal valorMaxProduto = produtos[i].Valor_Maximo__c;
                         String planoEnquadrado = produtos[i].Name;
