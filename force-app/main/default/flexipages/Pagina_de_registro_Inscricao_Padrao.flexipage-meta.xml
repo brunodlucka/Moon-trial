@@ -168,7 +168,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>query</name>
-                    <value>SELECT COUNT() FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND Name LIKE &apos;Diária%&apos;</value>
+                    <value>SELECT SUM(SBQQ__Quantity__c) FROM SBQQ__Subscription__c WHERE Id =:recordId</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>queryData</name>
