@@ -83,6 +83,7 @@
 
 .grid-cart-icon-container {
     display: grid;
+    justify-content: end;
     place-items: center;
     position: relative; /* Permite que o badge seja posicionado em relação ao ícone */
     display: inline-block; /* Garante que o container do ícone não ocupe toda a linha */
@@ -98,11 +99,31 @@
 }
 
 .custom-header {
+    display: flex;         
+    justify-content: flex-end;
     font-size: 20px;
     font-weight: bold;
     color: #3c3c3c;
     text-align: right; /* Alinha o conteúdo à direita */
     height: 100px; 
+}
+
+.hidden-component {
+    display: none;   /* O componente estará no DOM, mas não será visível na tela */
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.responsive-span {
+    display: inline-block; /* Permite que o elemento se comporte como um bloco para controlar a largura */
+    white-space: normal;  /* Permite a quebra de linha no texto */
+    overflow-wrap: break-word; /* Permite quebra de palavra */
+    word-wrap: break-word; /* Para compatibilidade com navegadores mais antigos */
+    max-width: 100%; /* Opcional: Limita a largura máxima ao contêiner pai */
+    font-size: 18px;
 }
 
 @media screen and (max-width: 1200px) and (min-width: 1000px) {

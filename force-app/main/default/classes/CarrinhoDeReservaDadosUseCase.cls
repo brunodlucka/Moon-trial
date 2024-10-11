@@ -1,22 +1,11 @@
 public without sharing class CarrinhoDeReservaDadosUseCase {
 
-    public static void teste(){
-        String token = '436815f2-41ac-4366-9461-715b87913ec2';
-        Resultado resultado = obterDadosDeConsulta(token);
-        System.debug('resultado QUARTOS --> ' + System.JSON.serialize(resultado.quartos));
-        
-    }
-
     @AuraEnabled(cacheable=true)
     public static Resultado obterDadosDeConsulta(String token){
-
-        System.debug('CarrinhoDeReservaDadosUseCase -> obterDadosDeConsulta');
 
         CarrinhoDeReservaRepository carrinhoRepo = new CarrinhoDeReservaRepository();
         AdministracaoHotelariaRepository admHotelariaRepo = new AdministracaoHotelariaRepository();
         List<CarrinhoReserva__c> carrinho = carrinhoRepo.obterPorToken(token);
-
-        System.debug('carrinho --> ' + carrinho);
 
         if(carrinho.size() > 0){
 
@@ -72,9 +61,6 @@ public without sharing class CarrinhoDeReservaDadosUseCase {
             
             resultado.quartos = quartoLista;
             resultado.destino = destino;
-
-            System.debug('resultado --> ' + resultado);
-
             return resultado;
         }else {
             return null;
@@ -95,11 +81,17 @@ public without sharing class CarrinhoDeReservaDadosUseCase {
         public Destino destino { get; set; }
     }
     public class Destino{
+        @AuraEnabled
         public String cidadeId { get; set; }
+        @AuraEnabled
         public String estadoId { get; set; }
+        @AuraEnabled
         public String paisId { get; set; }
+        @AuraEnabled
         public String hotelId { get; set; }
+        @AuraEnabled
         public String tipoRegistro { get; set; }
+        @AuraEnabled
         public String nome { get; set; }
     }
     public class Quarto{

@@ -1,25 +1,37 @@
 <template>
-    <lightning-card>
 
-        <h1 slot="title" class="custom-header">
+    <h2 slot="title" class="custom-header">
 
+        <template if:true={carrinhoIdentificado}>
             <div class="grid-cart-icon-container">
-                <!--<lightning-helptext content="Você possui uma reserva em andamento, clique no carrinho para ser direcionado!" position="top"></lightning-helptext>-->
 
-                <lightning-button-icon 
+                <div class="tooltip-wrapper" onmouseover={showTooltip} onmouseout={hideTooltip}>
+                    <lightning-button-icon 
                     icon-name="utility:cart" 
-                    alternative-text="Você possui uma reserva em andamento, clique para ser direcionado!"
-                    title="Você possui uma reserva em andamento, clique para ser direcionado!"
+                    alternative-text="Carrinho"
+                    title="Carrinho"
                     onclick={handleClickCarrinho}
                     size="large"
                     style="zoom: 250%">
-                </lightning-button-icon>
-                    <!--<lightning-icon icon-name="utility:cart" size="large"></lightning-icon>-->
-                    <lightning-badge label="1" variant="base" class="badge"></lightning-badge>
+                    </lightning-button-icon>
+                </div>
+                
+                <lightning-badge label="1" variant="base" class="badge"></lightning-badge>
                 
             </div>
 
+            <template if:true={buscarCarrinho}>
+                <c-formulario-de-pesquisa-omnibees carrinho={buscarCarrinho}></c-formulario-de-pesquisa-omnibees>
+            </template>
+        </template>
+    </h2>
 
+    <lightning-card>
+        <h1 slot="title" class="custom-header">
+            <template if:true={carrinhoIdentificado}>
+                <span class="responsive-span">Você possui uma reserva em andamento. CLIQUE no icone do carrinho para ser direcionado.</span>
+            </template>
+            
         </h1>
 
         <lightning-layout multiple-rows>

@@ -1,4 +1,5 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
 
 const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
@@ -23,6 +24,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     valorTotalReserva;
 
     grupoDeFiltrosSelecionados = {};
+
+    currentPageReference = null;
+    urlParams = {};
+
+    @wire(CurrentPageReference)
+    setCurrentPageReference(pageRef) {
+        this.currentPageReference = pageRef;
+    }
 
     /*Campos da busca de hoteis/cidades */
     camposParaPreenchimentoAutomaticoPesquisa;
@@ -51,6 +60,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     }
 
     navegarPara(telaAtual) {
+
+        if (this.currentPageReference) {
+            this.urlParams = this.currentPageReference.state;
+            if(this.urlParams.token != undefined && telaAtual == 'TELA_DETALHES_DO_HOTEL'){
+                telaAtual = 'TELA_LISTAGEM_DE_HOTEIS';
+            }
+        }
+
         switch (telaAtual) {
             case 'TELA_LISTAGEM_DE_HOTEIS':
                 this.definirTela(TELA_INICIAL);
@@ -106,7 +123,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
             // Barra o evento disparado no formulário de pesquisa
             // de se propagar para fora do container LWC
             event.stopPropagation();
-
+            
             const detalhesDoEvento = event.detail;
 
             this.definirCheckin(detalhesDoEvento.dataDeCheckIn);

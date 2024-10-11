@@ -10,6 +10,8 @@ import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChan
 import msgAguardeCarregarQuartos from '@salesforce/label/c.msgAguardeCarregarQuartos';
 import msgAguardeAplicarFiltros from '@salesforce/label/c.msgAguardeAplicarFiltros';
 
+import { CurrentPageReference } from 'lightning/navigation';
+
 
 const SCROLL = 'scroll';
 
@@ -35,6 +37,17 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     inscricaoFiltrosHoteis = null;
 
+    @api carrinho = false;
+
+    currentPageReference = null;
+    identificadorCarrinho = null;
+    urlParams = {};
+
+    @wire(CurrentPageReference)
+    setCurrentPageReference(pageRef) {
+        this.currentPageReference = pageRef;
+    }
+
     @api 
     get informacoesDePaginacao() {
         return this.informacoesPagina;
@@ -51,6 +64,14 @@ export default class ListarHoteisOmnibees extends LightningElement {
         if(this.grupoDeFiltrosSelecionados && this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
             this.filtroCategoria = this.grupoDeFiltrosSelecionados.categoriasSelecionadas;
             this.exibirQuantidadeTotalDeHoteis = false;
+        }
+
+        if (this.currentPageReference) {
+            this.urlParams = this.currentPageReference.state;
+            this.identificadorCarrinho = this.urlParams.token;
+            if(this.identificadorCarrinho != undefined){
+                this.verquartos();
+            }
         }
     }
 
@@ -161,6 +182,16 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     redefinirQuantidadeDeHoteis(quantidadeTotalDeEstadiaEmQuartos) {
         this.setLabelQuantidadeDeHoteisEncontrados(quantidadeTotalDeEstadiaEmQuartos);
+    }
+
+    verquartos(){
+        if(this.hoteis.length > 0){
+            this.definirMensagemDoSpinner(msgAguardeCarregarQuartos);
+            this.loadSpinner = true;
+            let hotelIndex = 0;
+            let hotel = this.hoteis[hotelIndex];
+            this.obterDescricaoDeHoteis(hotel);
+        }  
     }
 
     get temHoteis() {
