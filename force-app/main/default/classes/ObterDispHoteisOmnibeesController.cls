@@ -286,9 +286,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                         if (dataCancelamentoGratis == null || dataCancelamentoGratis > menorDataCancelamento) {
                             dataCancelamentoGratis = menorDataCancelamento;
                         }
-
-                        ratePlan.naoReembolsavel = politicaCancelamento.isNonRefundable();
-                        ratePlan.dtCancelamentoGratis = dataCancelamentoGratis;
                         cancelPenalties.dataCancelamentoGratis = dataCancelamentoGratis;
                         cancelPenaltiesList.add(cancelPenalties);
                     }
@@ -428,7 +425,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                             taxaQuarto.ratePlan.CancelPenalties = cancelPenaltiesList;
                             taxaQuarto.ratePlan.regimeAlimentacao = rp.regimeAlimentacao;
                             taxaQuarto.ratePlan.extrasIncluidos = rp.extrasIncluidos;
-                            taxaQuarto.ratePlan.dtCancelamentoGratis = rp.dtCancelamentoGratis;
                             roomTypeMap.get(roomRate.RoomID).roomRates.add(taxaQuarto);
                         }
                     }
@@ -447,27 +443,31 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 List<RoomRateDTO> roomRatesFilter = new List<RoomRateDTO>();
 
                 for (RoomRateDTO rrDto : itemDto.roomRates) {
-                    String chave = roomId.toString() + '_' + rrDto.NumeroQuarto;
+                    String chave = roomId.toString() + '_' + rrDto.NumeroQuarto.toString();
 
                     if (!mapTarifas.containsKey(chave)) {
                         mapTarifas.put(chave, new List<RoomRateDTO> { rrDto });
                         roomRatesFilter.add(rrDto);
                     } else {
                         List<RoomRateDTO> roomRatesAtribuidos = mapTarifas.get(chave);
+
+                        Boolean jaExisteTarifa = false;
+
                         for (RoomRateDTO rrDtoSub : roomRatesAtribuidos) {
                             if (rrDto.Adults == rrDtoSub.Adults &&
                                 rrDto.Childs == rrDtoSub.Childs &&
                                 rrDto.ratePlan?.regimeAlimentacao == rrDtoSub.ratePlan?.regimeAlimentacao &&
                                 rrDto.ratePlan?.extrasIncluidos == rrDtoSub.ratePlan?.extrasIncluidos &&
-                                rrDto.ratePlan?.dtCancelamentoGratis == rrDtoSub.ratePlan?.dtCancelamentoGratis &&
-                                rrDto.ratePlan?.naoReembolsavel == rrDtoSub.ratePlan?.naoReembolsavel
+                                rrDto.ratePlan?.CancelPenalties[0].dataCancelamentoGratis == rrDtoSub.ratePlan?.CancelPenalties[0].dataCancelamentoGratis &&
+                                rrDto.ratePlan?.CancelPenalties[0].naoReembolsavel == rrDtoSub.ratePlan?.CancelPenalties[0].naoReembolsavel
                             ) {
-                                continue;
-                            } else {
-                                mapTarifas.get(chave).add(rrDto);
-                                roomRatesFilter.add(rrDto);
-                                break;
-                            }                            
+                                jaExisteTarifa = true;
+                            }
+                        }
+
+                        if (!jaExisteTarifa) {
+                            mapTarifas.get(chave).add(rrDto);
+                            roomRatesFilter.add(rrDto);
                         }
                     }
                 }
@@ -619,8 +619,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Integer AlimentacaoCode;
         @AuraEnabled public List<CancelPenaltiesDTO> CancelPenalties;
         @AuraEnabled public String extrasIncluidos;
-        @AuraEnabled public Date dtCancelamentoGratis;
-        @AuraEnabled public Boolean naoReembolsavel;
     }
 
     public class CancelPenaltiesDTO {
