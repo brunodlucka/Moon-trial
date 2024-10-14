@@ -1,4 +1,4 @@
-public with sharing class CarrinhoDeReservaUseCase {
+public without sharing class CarrinhoDeReservaUseCase {
 
     public List<CarrinhoReserva__c> carrinhos;
     public CarrinhoDeReservaRepository carrinhoRepo;

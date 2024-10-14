@@ -2,12 +2,15 @@ import { LightningElement, api, wire } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
+import obterDadosConsulta from '@salesforce/apex/CarrinhoDeReservaDadosUseCase.obterDadosDeConsulta';
 
 import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
 import msgInformeQtdHospedesFiltroPesquisaOmnibees from '@salesforce/label/c.msgInformeQtdHospedesFiltroPesquisaOmnibees';
+
+import { CurrentPageReference } from 'lightning/navigation';
 
 const INICIAR = 'iniciar';
 const SCROLL = 'scroll';
@@ -20,10 +23,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDataDeCheckOutValidoObrigatoria = 'Por favor, selecione valor de check-out válido.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro ao carregar os hotéis.';
     mensagemDeErroDeIdadeDaCriancaObrigatoria = 'Por favor, indique a idade das crianças.';
+    mensagemDeCarregamento = 'Aguarde, carregando hotéis...';
     mensagemDeErroDeQuantidadeDeHospedesObrigatoria = msgInformeQtdHospedesFiltroPesquisaOmnibees;
     @api estruturaVertical = false;
     @api recordId;
     @api camposParaPreenchimentoAutomaticoPesquisa;
+    mostrarEstrutura = true;
 
     dataDeCheckIn;
     dataDeCheckOut;
@@ -60,6 +65,22 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
     }
 
+    // Armazena a referência da página
+    currentPageReference = null;
+    tokenSite = null;
+    urlParams = {};
+    siteCodigoDoHotel;
+    exibirTelaDeDetalhesDoHotel = false;
+    hotelToSet;
+    informacoesAdicionaisDoHotelToSet;
+
+    @api carrinho = false;
+
+    @wire(CurrentPageReference)
+    setCurrentPageReference(pageRef) {
+        this.currentPageReference = pageRef;
+    }
+
     connectedCallback() {
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagemDoScrollInifito();
@@ -69,6 +90,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.camposParaPreenchimentoAutomaticoPesquisa.site && 
             !this.camposParaPreenchimentoAutomaticoPesquisa.renderizou) {
                 this.botaoPesquisarFoiClicado();
+        }
+        if(this.carrinho){
+            this.mostrarEstrutura = false;
+            this.handleCarrinho();
         }
     }
 
@@ -85,6 +110,34 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             return this.destino.hotelId;
         } else {
             return null;
+        }
+    }
+
+
+    handleCarrinho(){
+        this.mensagemDeCarregamento = 'Aguarde, carregando carrinho e disponibilidade...';
+
+        if (this.currentPageReference) {
+            this.urlParams = this.currentPageReference.state;
+            this.tokenSite = this.urlParams.token;
+        }
+
+        if(this.tokenSite != undefined){
+
+            obterDadosConsulta({ token: this.tokenSite })
+            .then(result => {
+                this.siteCodigoDoHotel = result.codigoHotel;
+                this.dataDeCheckIn = this.converterParaData(result.checkIn);
+                this.dataDeCheckOut = this.converterParaData(result.checkOut);
+                this.quartos = result.quartos;
+                this.destino = result.destino;
+
+                this.botaoPesquisarFoiClicado();
+                
+            })
+            .catch(error => {
+                console.error('Erro ao obter carrinho: ', error);
+            });
         }
     }
 
@@ -126,6 +179,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     validarFormulario() {
+
+        if(this.tokenSite != undefined) return true;
+
         if (this.destino == null) {
             this.exibirMensagemDeDestinoObrigatorio();
             return false;
@@ -275,21 +331,40 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
             let identificadorDaRespostaAux = !this.informacoesDePaginacao ? null : this.informacoesDePaginacao.identificadorDaResposta;
 
-            var result  = await obterDisponibilidadeDeHoteis({
-                requisicao: {
-                    codigoDaCidade: this.codigoDaCidade,
-                    codigoDoHotel: this.codigoDoHotel,
-                    dataDeCheckIn: this.dataDeCheckIn,
-                    dataDeCheckOut: this.dataDeCheckOut,
-                    quartos: this.quartos,
-                    numeroDaPagina: this.numeroDaPagina,
-                    identificadorDaResposta: identificadorDaRespostaAux,
-                    amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
-                    amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
-                    regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
-                },
-                idCaso : this.recordId
-            });
+            if(this.tokenSite != undefined){
+                var result  = await obterDisponibilidadeDeHoteis({
+                    requisicao: {
+                        codigoDaCidade: null,
+                        codigoDoHotel: this.siteCodigoDoHotel,
+                        dataDeCheckIn: this.dataDeCheckIn,
+                        dataDeCheckOut: this.dataDeCheckOut,
+                        quartos: this.quartos,
+                        numeroDaPagina: this.numeroDaPagina,
+                        identificadorDaResposta: identificadorDaRespostaAux,
+                        amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
+                        amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
+                        regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
+                    },
+                    idCaso : this.recordId
+                });
+            }else{
+                var result  = await obterDisponibilidadeDeHoteis({
+                    requisicao: {
+                        codigoDaCidade: this.codigoDaCidade,
+                        codigoDoHotel: this.codigoDoHotel,
+                        dataDeCheckIn: this.dataDeCheckIn,
+                        dataDeCheckOut: this.dataDeCheckOut,
+                        quartos: this.quartos,
+                        numeroDaPagina: this.numeroDaPagina,
+                        identificadorDaResposta: identificadorDaRespostaAux,
+                        amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
+                        amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
+                        regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
+                    },
+                    idCaso : this.recordId
+                });
+            }
+            
             if(result.erro) {
                 toastErro(result.erro, this);
                 this.carregandoHoteis = false;
@@ -306,6 +381,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.definirAmenidadesDosQuartos(result.amenidadesDosQuartos);
 
             this.lancarEventoDeHoteisEncontrados();
+
+            if(this.tokenSite != undefined){
+                this.dispatchEvent(new CustomEvent('verquartos', {
+                    detail: {},
+                }));
+            }
+            
 
         } catch (error) {
             console.error(error);
@@ -342,7 +424,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 minDataDeCheckIn : this.minDataDeCheckIn,
                 maxDataDeCheckIn : this.maxDataDeCheckIn,
                 minDataDeCheckOut : this.minDataDeCheckOut,
-                maxDataDeCheckOut : this.maxDataDeCheckOut
+                maxDataDeCheckOut : this.maxDataDeCheckOut,
+                carrinho : this.carrinho
             },
         }));
     }

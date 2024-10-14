@@ -7,9 +7,12 @@ import AccountName from '@salesforce/schema/Case.Account.Name';
 import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialController.obter';
 import limiteMaximoCheckIn from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckIn';
 import limiteMaximoCheckOut from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut';
+import agendarUpdateDoCarrinho from '@salesforce/apex/CarrinhoDeReservaAgendarUpdateUseCase.agendarUpdateCarrinho';
 import FORM_FACTOR from '@salesforce/client/formFactor';
+import { NavigationMixin } from 'lightning/navigation';
+import { CurrentPageReference } from 'lightning/navigation';
 
-export default class TelaInicialOmnibees extends LightningElement {
+export default class TelaInicialOmnibees extends NavigationMixin(LightningElement) {
     @track hoje;
     @track dataLimiteDisponivel;
 
@@ -19,11 +22,33 @@ export default class TelaInicialOmnibees extends LightningElement {
     classeEstruturaTela;
     limiteCheckIn;
     limiteCheckOut;
+    buscarCarrinho = false;
+    currentPageReference = null;
+    urlParams = {};
+    carrinhoIdentificado = false;
+    enviadoParaAgendamento = false;
+
+    @wire(CurrentPageReference)
+    setCurrentPageReference(pageRef) {
+        this.currentPageReference = pageRef;
+    }
 
     @api
     recordId;
 
     userName;
+
+    handleClickCarrinho() {
+        this.buscarCarrinho = true;
+    }
+
+    showTooltip() {
+        this.template.querySelector('.custom-tooltip').hidden = false;
+    }
+
+    hideTooltip() {
+        this.template.querySelector('.custom-tooltip').hidden = true;
+    }
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
@@ -52,13 +77,33 @@ export default class TelaInicialOmnibees extends LightningElement {
 
     connectedCallback() {
         try {
+
+            if (this.currentPageReference) {
+                this.urlParams = this.currentPageReference.state;
+                if(this.urlParams.token != undefined){
+                    this.carrinhoIdentificado = true;
+                    if(this.enviadoParaAgendamento == false){
+                        this.enviarParaAgendamento(this.urlParams.token);
+                        this.enviadoParaAgendamento = true;
+                    }   
+                }
+            }
+
             this.obterDataAtual();
             this.obterLimiteMaximoCheckIn();
             this.obterInformacoesDaTela();
             this.verificarTipoDeTela();
+
         } catch (erro) {
             toastErro("Erro innesperado", this, erro);
         }
+    }
+
+    enviarParaAgendamento(token){
+        agendarUpdateDoCarrinho({ token: token })
+                    .then(() => {})
+                    .catch(error => {
+                    });
     }
 
     obterLimiteMaximoCheckIn() {
