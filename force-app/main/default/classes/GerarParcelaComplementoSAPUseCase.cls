@@ -72,7 +72,7 @@ public class GerarParcelaComplementoSAPUseCase {
             parcela.BPL_IDAssignedToInvoice = UM;
             parcela.DocType = DOC_TYPE;
             parcela.SequenceCode = SEQUENCECODE;
-            parcela.CardCode = this.resgate.Conta__r.Id_SAP__c;
+            parcela.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
             parcela.DocDate = this.resgate.CreatedDate.format('yyyy-MM-dd');
             parcela.DocDueDate = this.resgate.Check_out__c.format('yyyy-MM-dd');        
             parcela.SequenceSerial = this.resgate.Conta__r.Id_Assinatura_Vindi__c;

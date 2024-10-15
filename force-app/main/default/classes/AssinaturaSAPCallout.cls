@@ -142,7 +142,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.U_TitNumber = Integer.valueOf(contrato.Contrato_Pai__r.Name.remove('CP'));
             this.U_PeriodSeq = Integer.valueOf(contrato.ContractNumber.remove('CF'));
             this.Description = 'CP'+this.U_TitNumber + ' - ' + 'CF'+this.U_PeriodSeq;
-            this.BPCode = conta.Id_SAP__c;
+            this.BPCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.U_StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.U_EndDate = String.valueOf(contrato.EndDate.addYears(2));
 

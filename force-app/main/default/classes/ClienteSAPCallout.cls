@@ -53,9 +53,11 @@ public class ClienteSAPCallout extends BaseCallOut {
         
         HttpRestBuilder builder = new HttpRestBuilder();
         
+        String idSAP = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+
         response = builder
             .setCustomSettings('AtualizaClienteSAP')
-            .addPath(montarPath(conta.Id_SAP__c))
+            .addPath(montarPath(idSAP))
             .setBody(JSON.serialize(cliente))
             .setHeader(header)
             .send();
@@ -75,9 +77,11 @@ public class ClienteSAPCallout extends BaseCallOut {
         
         HttpRestBuilder builder = new HttpRestBuilder();
         
+        String idSAP = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+
         response = builder
             .setCustomSettings('AtualizaClienteSAP')
-            .addPath(montarPath(conta.Id_SAP__c))
+            .addPath(montarPath(idSAP))
             .setBody(JSON.serialize(cliente))
             .setHeader(header)
             .send();
@@ -214,6 +218,8 @@ public class ClienteSAPCallout extends BaseCallOut {
             
             List<BPAddress> enderecos = new List<BPAddress>();
 
+            String idSAP = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+
             BPAddress enderecoBilling = new BPAddress();
             enderecoBilling.AddressName = COBRANCA;
             enderecoBilling.Street = conta.BillingStreet;
@@ -225,7 +231,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.State = conta.BillingState;
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
             enderecoBilling.Country = PAIS;
-            enderecoBilling.BPCode = (String)conta.Id_SAP__c;
+            enderecoBilling.BPCode = idSAP;
             enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
@@ -262,18 +268,17 @@ public class ClienteSAPCallout extends BaseCallOut {
         public List<BPFiscalTaxIDCollection> BPFiscalTaxIDCollection { get; set; }
 
         public void converterDa (Account conta, String formaPagamento, String banco) {
-
             this.GroupCode = 113;
             this.CardType = CARD_TYPE;
             this.Phone1 = conta.Phone;
-            this.CardCode = conta.Id_SAP__c;
+            this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.Cellular = conta.Celular__c;
             this.EmailAddress = conta.Email__c;
             this.CardName = StringUtils.removerCaracterEspecial(conta?.Name?.toUpperCase());
             this.U_SBZ_CodCart = ContratoPaiPickListsValues.getCodigoOperacao(formaPagamento, banco);
 
             List<BPAddress> enderecos = new List<BPAddress>();
-            
+
             BPAddress enderecoBilling = new BPAddress();
             enderecoBilling.AddressName = COBRANCA;
             enderecoBilling.Street = StringUtils.removerCaracterEspecial(conta?.BillingStreet?.toUpperCase());
@@ -285,7 +290,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.State = StringUtils.removerCaracterEspecial(conta?.BillingState?.toUpperCase());
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
             enderecoBilling.Country = PAIS;
-            enderecoBilling.BPCode = (String)conta.Id_SAP__c;
+            enderecoBilling.BPCode = this.CardCode;
             enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
@@ -299,10 +304,10 @@ public class ClienteSAPCallout extends BaseCallOut {
             this.BPAddresses = enderecos;
 
             List<BPFiscalTaxIDCollection> dadosFiscais = new List<BPFiscalTaxIDCollection>();
-            
+
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
-            dadoFiscal.BPCode = (String)conta.Id_SAP__c;
+            dadoFiscal.BPCode = this.CardCode;
             dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
             dadosFiscais.add(dadoFiscal);
 
@@ -311,7 +316,7 @@ public class ClienteSAPCallout extends BaseCallOut {
 
         public void converterAtualizarDa (Account conta, String formaPagamento, String banco) {
 
-            this.CardCode = conta.Id_SAP__c;
+            this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.CardName = conta.Name;
             this.CardType = CARD_TYPE;
             this.GroupCode = 113;
@@ -324,7 +329,7 @@ public class ClienteSAPCallout extends BaseCallOut {
 
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
-            dadoFiscal.BPCode = (String)conta.Id_SAP__c;
+            dadoFiscal.BPCode = this.CardCode;
             dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
             dadosFiscais.add(dadoFiscal);
 

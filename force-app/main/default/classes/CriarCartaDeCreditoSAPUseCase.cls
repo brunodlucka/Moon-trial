@@ -221,7 +221,7 @@ public class CriarCartaDeCreditoSAPUseCase {
         }
 
         public String obterIdDoSAP () {
-            return cartaDeCredito.Conta__r.Id_SAP__c;
+            return cartaDeCredito.Conta__r.Id_SAP_txt__c ?? cartaDeCredito.Conta__r.Id_SAP__c;
         }
 
         public Date obterDataDeEmissao () {

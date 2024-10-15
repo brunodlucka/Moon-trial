@@ -38,7 +38,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
         PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
 
-        desconto.CardCode = conta.Id_SAP__c;
+        desconto.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         desconto.BPLID = UM;
         desconto.DocType  = DOC_TYPE;
         desconto.DocDate = String.valueOf(Datetime.now());

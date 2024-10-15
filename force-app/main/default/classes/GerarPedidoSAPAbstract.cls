@@ -77,7 +77,7 @@ public abstract class GerarPedidoSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
+        pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         String numeroDoContrato = assinatura.SBQQ__Contract__r.ContractNumber;
         String sequenceSerial = numeroDoContrato.contains('CF') ? numeroDoContrato.substringAfter('CF') : numeroDoContrato;
         pedido.SequenceSerial = sequenceSerial;
@@ -131,7 +131,7 @@ public abstract class GerarPedidoSAPAbstract {
         Integer agreementRowNumber = 1;
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
-        pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
+        pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
         pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
