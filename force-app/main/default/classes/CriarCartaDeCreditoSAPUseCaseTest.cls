@@ -30,6 +30,7 @@ public class CriarCartaDeCreditoSAPUseCaseTest {
                 Data_de_emissao__c,
                 Data_de_validade__c,
                 Conta__r.Id_SAP__c,
+                Conta__r.Id_SAP_txt__c,
                 Caso__r.Assinatura__r.UnitPrice_SAP__c,
                 Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
                 Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c,

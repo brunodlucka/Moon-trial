@@ -36,7 +36,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
         parcela.ControlAccount = String.valueOf(this.parametros.assinatura.SBQQ__Product__r.Control_Account__c);
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-        parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
+        parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.Comments = montarComentario();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();

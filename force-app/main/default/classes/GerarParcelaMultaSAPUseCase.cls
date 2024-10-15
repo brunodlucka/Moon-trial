@@ -33,7 +33,7 @@ public class GerarParcelaMultaSAPUseCase {
 
     private ParcelaSAPCallout.Parcela montarParcelaParaMultas() {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-        parcela.CardCode = this.parametros.conta.Id_SAP__c;
+        parcela.CardCode = this.parametros.conta.Id_SAP_txt__c ?? this.parametros.conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());

@@ -88,7 +88,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         SBQQ__Subscription__c subPadrao = lstAssinaturas[0]; 
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        pedido.CardCode = conta.Id_SAP__c;
+        pedido.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber;
         pedido.DocDueDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
         pedido.DocDate = resgate.Check_out__c.format('yyyy-MM-dd'); 

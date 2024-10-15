@@ -120,7 +120,7 @@ public class GerarParcelaSAPUseCase {
 
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-        parcela.CardCode = conta.Id_SAP__c;
+        parcela.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
 

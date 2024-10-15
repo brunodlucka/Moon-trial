@@ -94,7 +94,7 @@ public class CancelarComplementoSAPUseCase {
             CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
             CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
-            request.CardCode = this.resgate.Conta__r.Id_SAP__c;
+            request.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
             request.ControlAccount = String.valueOf(this.produtoComplemento.Control_Account__c);
 
             if (possuiCarta()) {
