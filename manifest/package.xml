@@ -1,8 +1,53 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ObterDispHoteisOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesControllerTest</members>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>AssinaturaSAPCallout</members>
+		<members>AssinaturaSAPCalloutTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CancelarComplementoSAPUseCase</members>
+		<members>CancelarComplementoSAPUseCaseTest</members>
+		<members>CartaDeCreditoRepository</members>
+		<members>CartaDeCreditoRepositoryTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ClienteSAPCallout</members>
+		<members>ClienteSAPCalloutTest</members>
+		<members>CriarCartaDeCreditoSAPUseCase</members>
+		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>EfetuarDescontoManualAssUseCase</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>GerarDescontoDeRetencaoSAPUseCase</members>
+		<members>GerarDescontoDeRetencaoSAPUseCaseTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>GerarParcelaDiariasUtilizadasUseCase</members>
+		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
+		<members>GerarParcelaMultaSAPUseCase</members>
+		<members>GerarParcelaMultaSAPUseCaseTest</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>ItemDeManutencaoGerarCCSAPUseCase</members>
+		<members>ItemDeManutencaoGerarCCSAPUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>

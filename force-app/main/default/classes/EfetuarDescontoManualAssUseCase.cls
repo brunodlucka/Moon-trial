@@ -102,7 +102,7 @@ public class EfetuarDescontoManualAssUseCase {
 
     private ComandoReconciliacao montarComando() {
         ComandoReconciliacao comando = new ComandoReconciliacao();
-        comando.shortName = this.caso.Account.Id_SAP__c;
+        comando.shortName = this.caso.Account.Id_SAP_txt__c ?? this.caso.Account.Id_SAP__c;
         comando.reconcileAmount = obterValorResgatado();
 
         /*Parcela Única*/        

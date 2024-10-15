@@ -246,7 +246,7 @@ public class ItemDeManutencaoGerarCCSAPUseCase {
         }
 
         public String obterIdSAP() {
-            return itemDeManutencao.Conta__r.Id_SAP__c;
+            return itemDeManutencao.Conta__r.Id_SAP_txt__c ?? itemDeManutencao.Conta__r.Id_SAP__c;
         }
 
         public Id obterContaId() {

@@ -40,7 +40,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
     
     private ParcelaSAPCallout.Parcela montarParcelaParaDiariaUtilizadaEmCancelamento(SBQQ__QuoteLine__c linha) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-        parcela.CardCode = entrada.conta.Id_SAP__c;
+        parcela.CardCode = entrada.conta.Id_SAP_txt__c ?? entrada.conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());

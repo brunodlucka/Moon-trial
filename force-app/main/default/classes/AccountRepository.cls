@@ -42,6 +42,7 @@ public class AccountRepository extends AbstractRepository {
                                 Validade_da_Analise_de_Credito__c,
                                 Retorno_Serasa__c,
                                 Id_SAP__c,
+                                Id_SAP_txt__c,
                                 Data_de_Ativacao__c,
                                 Informacoes_complemt_desatualizadas__c,
                                 Marcacao_De_Reserva_Em_Processamento__c
@@ -85,6 +86,7 @@ public class AccountRepository extends AbstractRepository {
                                 Extensao__c,
                                 Id_Assinatura_Vindi__c,
                                 Id_SAP__c,
+                                Id_SAP_txt__c,
                                 Validade_da_Analise_de_Credito__c,
                                 Retorno_Serasa__c,
                                 (SELECT Id, RecordType.DeveloperName, firstName FROM Contacts WHERE Principal__c = true)
@@ -123,6 +125,7 @@ public class AccountRepository extends AbstractRepository {
                                 Type,
                                 Extensao__c,
                                 Id_SAP__c,
+                                Id_SAP_txt__c,
                                 Id_Assinatura_Vindi__c
         FROM Account
         WHERE Numero_do_Documento_1__c =: cpf];
