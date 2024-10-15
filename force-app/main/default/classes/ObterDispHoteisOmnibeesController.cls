@@ -447,13 +447,14 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
                     if (!mapTarifas.containsKey(chave)) {
                         mapTarifas.put(chave, new List<RoomRateDTO> { rrDto });
-                        roomRatesFilter.add(rrDto);
                     } else {
                         List<RoomRateDTO> roomRatesAtribuidos = mapTarifas.get(chave);
+                        Integer indiceParaRemover = -1;
+                        RoomRateDTO roomRateIgual;
 
-                        Boolean jaExisteTarifa = false;
+                        for (Integer i = 0; i < roomRatesAtribuidos.size(); i++) {
+                            RoomRateDTO rrDtoSub = roomRatesAtribuidos[i];
 
-                        for (RoomRateDTO rrDtoSub : roomRatesAtribuidos) {
                             if (rrDto.Adults == rrDtoSub.Adults &&
                                 rrDto.Childs == rrDtoSub.Childs &&
                                 rrDto.ratePlan?.regimeAlimentacao == rrDtoSub.ratePlan?.regimeAlimentacao &&
@@ -461,15 +462,25 @@ public without sharing class ObterDispHoteisOmnibeesController {
                                 rrDto.ratePlan?.CancelPenalties[0].dataCancelamentoGratis == rrDtoSub.ratePlan?.CancelPenalties[0].dataCancelamentoGratis &&
                                 rrDto.ratePlan?.CancelPenalties[0].naoReembolsavel == rrDtoSub.ratePlan?.CancelPenalties[0].naoReembolsavel
                             ) {
-                                jaExisteTarifa = true;
+                                indiceParaRemover = i;
+                                roomRateIgual = rrDtoSub;
+                                break;
                             }
                         }
 
-                        if (!jaExisteTarifa) {
-                            mapTarifas.get(chave).add(rrDto);
-                            roomRatesFilter.add(rrDto);
+                        if (roomRateIgual == null) {
+                            roomRatesAtribuidos.add(rrDto);
+                        } else if (roomRateIgual.TotalAfterTax > rrDto.TotalAfterTax) {
+                            roomRatesAtribuidos.remove(indiceParaRemover);
+                            roomRatesAtribuidos.add(rrDto);
                         }
+
+                        mapTarifas.put(chave, roomRatesAtribuidos);
                     }
+                }
+
+                for (String chave : mapTarifas.keySet()) {
+                    roomRatesFilter.addAll(mapTarifas.get(chave));
                 }
 
                 itemDto.roomRates = roomRatesFilter;
