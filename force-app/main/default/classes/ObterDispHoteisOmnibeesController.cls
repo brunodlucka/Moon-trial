@@ -475,6 +475,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                             roomRatesAtribuidos.add(rrDto);
                         }
 
+                        roomRatesAtribuidos.sort();
                         mapTarifas.put(chave, roomRatesAtribuidos);
                     }
                 }
@@ -602,7 +603,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public List<RoomRateDTO> roomRates;
     }
 
-    public class RoomRateDTO {
+    public class RoomRateDTO implements Comparable {
         @AuraEnabled public Datetime EffectiveDate;
         @AuraEnabled public Datetime ExpireDate;
         @AuraEnabled public Decimal TotalAfterTax;
@@ -620,6 +621,14 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Decimal pontuacao;
         @AuraEnabled public Integer RoomStayCandidateRPH;
         @AuraEnabled public Integer NumeroQuarto;
+
+        public Integer compareTo(Object compareTo) {
+            RoomRateDTO compareToRoomRate = (RoomRateDTO) compareTo;
+
+            if (this.TotalAfterTax == compareToRoomRate.TotalAfterTax) return 0;
+            if (this.TotalAfterTax > compareToRoomRate.TotalAfterTax) return 1;
+            return -1;
+        }
     }
 
     public class RatePlanDTO {
