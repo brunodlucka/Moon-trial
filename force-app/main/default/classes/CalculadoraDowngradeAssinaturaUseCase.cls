@@ -14,6 +14,7 @@ public class CalculadoraDowngradeAssinaturaUseCase extends CalculadoraValoresAss
         this.faturaCallOut = new FaturaVindiCallout();
 
         atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
+        checarCasoDeMigracaoNovosPlanos();
     }
 
     public override Resultado calcular() {
