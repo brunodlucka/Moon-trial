@@ -286,7 +286,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                         if (dataCancelamentoGratis == null || dataCancelamentoGratis > menorDataCancelamento) {
                             dataCancelamentoGratis = menorDataCancelamento;
                         }
-
                         cancelPenalties.dataCancelamentoGratis = dataCancelamentoGratis;
                         cancelPenaltiesList.add(cancelPenalties);
                     }
@@ -431,6 +430,65 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     }
                 }
             }
+
+            /**
+             * feat #8519 - Considerar tarifa mais barata de acordo com a igualdade entre as politicas. 
+             * Autor: Leonardo Barão
+             * Data: 10/10/2024
+             */            
+            for (Integer roomId : roomTypeMap.keySet()) {
+                RoomTypeDTO itemDto = roomTypeMap.get(roomId);
+                Map<String, List<RoomRateDTO>> mapTarifas = new Map<String, List<RoomRateDTO>>(); 
+
+                List<RoomRateDTO> roomRatesFilter = new List<RoomRateDTO>();
+
+                for (RoomRateDTO rrDto : itemDto.roomRates) {
+                    String chave = roomId.toString() + '_' + rrDto.NumeroQuarto.toString();
+
+                    if (!mapTarifas.containsKey(chave)) {
+                        mapTarifas.put(chave, new List<RoomRateDTO> { rrDto });
+                    } else {
+                        List<RoomRateDTO> roomRatesAtribuidos = mapTarifas.get(chave);
+                        Integer indiceParaRemover = -1;
+                        RoomRateDTO roomRateIgual;
+
+                        for (Integer i = 0; i < roomRatesAtribuidos.size(); i++) {
+                            RoomRateDTO rrDtoSub = roomRatesAtribuidos[i];
+
+                            if (rrDto.Adults == rrDtoSub.Adults &&
+                                rrDto.Childs == rrDtoSub.Childs &&
+                                rrDto.ratePlan?.regimeAlimentacao == rrDtoSub.ratePlan?.regimeAlimentacao &&
+                                rrDto.ratePlan?.extrasIncluidos == rrDtoSub.ratePlan?.extrasIncluidos &&
+                                rrDto.ratePlan?.CancelPenalties[0].dataCancelamentoGratis == rrDtoSub.ratePlan?.CancelPenalties[0].dataCancelamentoGratis &&
+                                rrDto.ratePlan?.CancelPenalties[0].naoReembolsavel == rrDtoSub.ratePlan?.CancelPenalties[0].naoReembolsavel
+                            ) {
+                                indiceParaRemover = i;
+                                roomRateIgual = rrDtoSub;
+                                break;
+                            }
+                        }
+
+                        if (roomRateIgual == null) {
+                            roomRatesAtribuidos.add(rrDto);
+                        } else if (roomRateIgual.TotalAfterTax > rrDto.TotalAfterTax) {
+                            roomRatesAtribuidos.remove(indiceParaRemover);
+                            roomRatesAtribuidos.add(rrDto);
+                        }
+
+                        roomRatesAtribuidos.sort();
+                        mapTarifas.put(chave, roomRatesAtribuidos);
+                    }
+                }
+
+                for (String chave : mapTarifas.keySet()) {
+                    roomRatesFilter.addAll(mapTarifas.get(chave));
+                }
+
+                itemDto.roomRates = roomRatesFilter;
+
+                roomTypeMap.put(roomId, itemDto);
+            }
+
             return roomTypeMap.values();
         }
 
@@ -545,7 +603,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public List<RoomRateDTO> roomRates;
     }
 
-    public class RoomRateDTO {
+    public class RoomRateDTO implements Comparable {
         @AuraEnabled public Datetime EffectiveDate;
         @AuraEnabled public Datetime ExpireDate;
         @AuraEnabled public Decimal TotalAfterTax;
@@ -563,6 +621,14 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Decimal pontuacao;
         @AuraEnabled public Integer RoomStayCandidateRPH;
         @AuraEnabled public Integer NumeroQuarto;
+
+        public Integer compareTo(Object compareTo) {
+            RoomRateDTO compareToRoomRate = (RoomRateDTO) compareTo;
+
+            if (this.TotalAfterTax == compareToRoomRate.TotalAfterTax) return 0;
+            if (this.TotalAfterTax > compareToRoomRate.TotalAfterTax) return 1;
+            return -1;
+        }
     }
 
     public class RatePlanDTO {
