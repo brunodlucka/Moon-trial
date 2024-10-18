@@ -41,5 +41,6 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Anual - BB Realiza', OpportunityPickListsValues.ANUAL_BB_REALIZA);
         System.assertEquals('Não pagamento da primeira parcela', OpportunityPickListsValues.NAO_PAGAMENTO_PRIMEIRA_PARCELA);
         System.assertEquals('Falha na Vindi', OpportunityPickListsValues.FALHA_VINDI);
+        System.assertEquals('CPF com valores em aberto junto a Montreal', OpportunityPickListsValues.CPF_COM_VALORES_EM_ABERTO);
     }
 }

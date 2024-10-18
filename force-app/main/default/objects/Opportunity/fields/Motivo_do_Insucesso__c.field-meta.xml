@@ -84,6 +84,11 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <label>Não pagamento da primeira parcela</label>
             </value>
             <value>
+                <fullName>CPF com valores em aberto junto a Montreal</fullName>
+                <default>false</default>
+                <label>CPF com valores em aberto junto a Montreal</label>
+            </value>
+            <value>
                 <fullName>Segurança</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

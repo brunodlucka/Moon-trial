@@ -34,6 +34,20 @@ public class ControleAdimplenciaVindiUseCaseTest {
     }
 
     @isTest
+    public static void consultarPeloIdDaContaTest() {
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        FaturaVindiCalloutBuilderTest.declare().configureHttpResouceMock();
+
+        Test.startTest();
+            Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultarPeloIdDaConta(conta.Id);
+        Test.stopTest();
+    
+        System.assertEquals(true, adimplente, 'Deveria ser adimplente');
+    }
+
+    @isTest
     public static void clienteDeveSerInadimplenteSeFaturaSePossuirUmaOuMaisFaturasEmCartaoDeCreditoAbertas() {
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
