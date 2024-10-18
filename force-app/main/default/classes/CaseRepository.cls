@@ -287,4 +287,21 @@ public class CaseRepository extends AbstractRepository {
                 WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
                 LIMIT 1];
     }
+
+    public Case obterCasoRelacionadoMigracaoNovosPlanos(String assinaturaGeradaId) {
+        List<Case> casos = [SELECT Id,
+                                    Assinatura__c,
+                                    Assinatura__r.SBQQ__Quantity__c,
+                                    Assinatura__r.Valor_Total_Liquido_da_Assinatura__c,
+                                    Assinatura__r.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c
+                            FROM Case 
+                            WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
+                            AND Assinatura__c !=: assinaturaGeradaId
+                            AND Assunto__r.Id_externo__c =: IdExternoDeAdministracaodeAssuntos.MIGRACAO_PLANO
+                            LIMIT 1];
+
+        if (!casos.isEmpty()) return casos[0];
+
+        return null;
+    }
 }

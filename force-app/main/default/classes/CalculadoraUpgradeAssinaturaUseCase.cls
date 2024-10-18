@@ -15,6 +15,7 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
         this.cartaDeCreditoRepo = new CartaDeCreditoRepository();
 
         atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
+        checarCasoDeMigracaoNovosPlanos();
     }
 
     public override Resultado calcular() {

@@ -31,6 +31,8 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
 
         for (CalculadoraCancelamentoModel calcModel : this.calculadoraCancelamentoListModel) {
             this.assinatura = calcModel.assinatura;
+            checarCasoDeMigracaoNovosPlanos();
+            
             this.diariasAlteradas = diariasNaoUtilizadas();
             this.fatura = new Fatura();
             this.resultado = new Resultado(mapAssinaturasCiclos.get(calcModel.assinatura.Id), 0);

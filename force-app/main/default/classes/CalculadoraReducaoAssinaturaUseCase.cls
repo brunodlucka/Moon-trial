@@ -11,6 +11,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         this.fatura = new Fatura();
         this.productItem = productItem;
         atualizaCicloAtualETotalMigracao(assinatura, productItem.uses);
+        checarCasoDeMigracaoNovosPlanos();
     }
 
     public override Resultado calcular() {

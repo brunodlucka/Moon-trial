@@ -12,6 +12,14 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected Boolean isentarMultaNaoCompensatoria {get; protected set;}
     protected Boolean isentarMultaPermanenciaMinima {get; protected set;}
     private final Decimal percentualMultaNaoCompensatoria = ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria();
+
+    protected CaseRepository caseRepo;
+    protected Case casoMigracao;
+
+    public void checarCasoDeMigracaoNovosPlanos() {
+        this.caseRepo = new CaseRepository();
+        this.casoMigracao = this.caseRepo.obterCasoRelacionadoMigracaoNovosPlanos(this.assinatura.Id);
+    }
     
     public void isentarMultaNaoCompensatoria() {
         this.isentarMultaNaoCompensatoria = true;
@@ -99,7 +107,8 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                if(produtoExistente(billItem, this.assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c)) {
+                if(produtoExistente(billItem, this.assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c) ||
+                    (String.isNotEmpty(obterIdVindiItemAssinaturaMigrada()) && produtoExistente(billItem, obterIdVindiItemAssinaturaMigrada()))) {
                     incrementarCiclosPagos(billItem);
                     this.fatura.valorPago += Decimal.valueOf(billItem.amount);
                 }
@@ -108,7 +117,8 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     }
 
     private void setSaldoDevedor() {
-        this.resultado.saldoDevedor = this.assinatura.Valor_Total_Liquido_da_Assinatura__c - this.fatura.valorPago;
+        Decimal valorLiquidoAssinatura = this.casoMigracao?.Assinatura__r?.Valor_Total_Liquido_da_Assinatura__c ?? this.assinatura.Valor_Total_Liquido_da_Assinatura__c;
+        this.resultado.saldoDevedor = valorLiquidoAssinatura - this.fatura.valorPago;
     }
 
     protected void calcularSaldoDevedor() {
@@ -126,10 +136,17 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         return billItem.product_item.id == idItemQuoteLine;
     }
 
+    protected String obterIdVindiItemAssinaturaMigrada() {
+        return this.casoMigracao?.Assinatura__r?.SBQQ__QuoteLine__r?.IdVindiItemAssinatura__c;
+    }
+
     private Boolean cancelamentoDeLegado() { return this.assinatura.SBQQ__OriginalQuoteLine__r?.Ciclos_totais_Legado__c != null;}
     protected Decimal valorDiaria() {return this.assinatura.SBQQ__NetPrice__c;}
     protected Decimal valorDiariaMensal() {return valorDiaria() / 12;}
-    protected Decimal diariasContratadas() {return this.assinatura.SBQQ__Quantity__c;}
+    
+    protected Decimal diariasContratadas() {
+        return this.casoMigracao?.Assinatura__r?.SBQQ__Quantity__c ?? this.assinatura.SBQQ__Quantity__c;
+    }
 
     protected void atualizaCicloAtualETotalMigracao(SBQQ__Subscription__c assinatura, Integer cicloAtualVindi) {
         Integer cicloCongelado = assinatura.SBQQ__Contract__r?.Meses_de_congelamento__c == null ? 0 : Integer.valueOf(assinatura.SBQQ__Contract__r.Meses_de_congelamento__c);
