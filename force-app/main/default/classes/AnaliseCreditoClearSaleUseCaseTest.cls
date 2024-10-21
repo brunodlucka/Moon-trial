@@ -77,4 +77,53 @@ public class AnaliseCreditoClearSaleUseCaseTest {
         Assert.isNotNull(opUpdated.ClearSale_Localidade__c);
     }
 
+    @isTest 
+    static void atualizarOportunidadeAtualComConsultaExistenteTest(){
+        Opportunity op = [SELECT Id FROM Opportunity LIMIT 1];
+        Account conta = [SELECT Id FROM Account LIMIT 1];
+        Contact contato = [SELECT Id FROM Contact LIMIT 1];
+        Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, false);
+
+        opp.ClearSale_Potencial_de_Consumo__c = 'g';
+        opp.ClearSale_Engajamento_Digital__c  = true;
+        opp.ClearSale_DataDaConsulta__c       = System.today();
+        opp.ClearSale_Relacionados__c         = 1;
+        opp.ClearSale_Score_Geral__c          = 2;
+        opp.ClearSale_Dispositivo__c          = 3;
+        opp.ClearSale_Demografia__c           = 4;
+        opp.ClearSale_Localidade__c           = 5;
+        opp.ClearSale_Pagamento__c            = 6;
+        opp.ClearSale_Compra__c               = 7;
+
+        test.startTest();
+            AnaliseCreditoClearSaleUseCase useCase = new AnaliseCreditoClearSaleUseCase(null,null);
+            useCase.atualizarOportunidadeAtualComConsultaExistente(op,opp);
+        test.stopTest();
+
+        Opportunity oportunidadeAtualizada = [SELECT 
+                                                    Id, 
+                                                    StageName,
+                                                    ClearSale_Score_Geral__c,
+                                                    ClearSale_Engajamento_Digital__c,
+                                                    ClearSale_Potencial_de_Consumo__c,
+                                                    ClearSale_Compra__c,
+                                                    ClearSale_Pagamento__c,
+                                                    ClearSale_Relacionados__c,
+                                                    ClearSale_Dispositivo__c,
+                                                    ClearSale_Demografia__c,
+                                                    ClearSale_Localidade__c
+                                                FROM Opportunity 
+                                                WHERE Id =: op.Id];
+
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Score_Geral__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Engajamento_Digital__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Potencial_de_Consumo__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Compra__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Pagamento__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Relacionados__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Dispositivo__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Demografia__c);
+        Assert.isNotNull(oportunidadeAtualizada.ClearSale_Localidade__c);
+    }
+
 }

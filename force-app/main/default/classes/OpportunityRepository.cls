@@ -103,6 +103,26 @@ public class OpportunityRepository extends AbstractRepository {
             AND Tipo_da_Oportunidade__c IN: tipos];
     }
 
+    public List<Opportunity> obterPorCPF(String CPF) {
+        return [SELECT 
+                        Id,
+                        CPF__c,
+                        ClearSale_Score_Geral__c,
+                        ClearSale_Engajamento_Digital__c,
+                        ClearSale_Potencial_de_Consumo__c,
+                        ClearSale_Compra__c,
+                        ClearSale_Pagamento__c,
+                        ClearSale_Relacionados__c,
+                        ClearSale_Dispositivo__c,
+                        ClearSale_Demografia__c,
+                        ClearSale_Localidade__c,
+                        ClearSale_DataDaConsulta__c
+                FROM Opportunity
+                WHERE CPF__c =: CPF 
+                AND ClearSale_DataDaConsulta__c = LAST_N_DAYS:60
+                    ORDER BY ClearSale_DataDaConsulta__c DESC LIMIT 1];
+    }
+
     public List<Opportunity> oportunidadesRenovacaoQueEncerraramOntem() {
         return [SELECT Id, 
                     StageName,

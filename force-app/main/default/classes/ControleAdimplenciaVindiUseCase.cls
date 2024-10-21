@@ -1,6 +1,8 @@
 public class ControleAdimplenciaVindiUseCase {
     private AccountRepository repositiorioDeConta;
     private FaturaVindiCallout faturaVindiCallout;
+    private ClienteVindiCallout clienteVindiCallout;
+    Log log;
 
     private static final Boolean ADIMPLENTE = true;
     private static final Boolean INADIMPLENTE = false;
@@ -9,6 +11,22 @@ public class ControleAdimplenciaVindiUseCase {
         
         repositiorioDeConta = new AccountRepository();
         faturaVindiCallout = new FaturaVindiCallout();
+        log = new Log();
+        clienteVindiCallout = new ClienteVindiCallout(log);
+    }
+
+    public Boolean consultarPeloCPF(String CPF){
+
+        ClienteVindiCallOut.CustomerResponse customerResponse = clienteVindiCallout.consultarPorCpf(CPF);
+        if(customerResponse.falhaNaChamada()) return ADIMPLENTE;
+
+        for (ClienteVindiCallOut.Customer cliente : customerResponse.customers) {
+            if(!consultar(cliente.id)){
+                return INADIMPLENTE;
+            }
+        }
+        return ADIMPLENTE;
+
     }
 
     public Boolean consultarPeloIdDaConta (String idDaConta) {
@@ -54,13 +72,6 @@ public class ControleAdimplenciaVindiUseCase {
         DateTime dataLimiteAdmplencia = CSUtils.offsetToLocalDateTime(cobranca.due_at.addHours(compensacaoBancaria));
 
         return dataLimiteAdmplencia < Datetime.now();
-    }
-
-    private Datetime obterDataDeVencimentoParametrizada() {
-        Datetime dataHoraAtual = Datetime.now(); 
-        Datetime dataHoraAtualLocal = Datetime.newInstanceGMT(dataHoraAtual.date(), dataHoraAtual.time()); 
-
-        return dataHoraAtualLocal.addDays(-ConfiguracaoEmpresaUtils.obterDiaParaConsultarAdimplencia());
     }
 
     public class ContaSemIdVindiException extends Exception {}

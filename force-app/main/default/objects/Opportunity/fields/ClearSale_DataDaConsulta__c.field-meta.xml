@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ClearSale_DataDaConsulta__c</fullName>
+    <description>Junior Zandrowski  - 16/10/2024
+Campo criado para armazenar a data da ultima consulta na Clear Sale (US 8534).</description>
+    <externalId>false</externalId>
+    <label>Clear Sale - Data da Consulta</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>
