@@ -216,6 +216,23 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         ];
     }
 
+    public List<Administracao_Hotelaria__c> obterDadosDeDestinoPeloCodigoDoHotel(String codigoDoHotel) {
+        return [
+            SELECT Id,
+                    Hotel_Omnibees__c,
+                    Localizacao__r.RecordType.DeveloperName, 
+                    Localizacao__r.Id_da_cidade_Omnibees__c,
+                    Localizacao__r.Id_do_estado_Omnibees__c,
+                    Localizacao__r.Id_do_pais_Omnibees__c, 
+                    Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Id_do_estado_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Id_do_pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND Id_do_hotel_Omnibees__c =: codigoDoHotel
+        ];
+    }
+
     public List<Administracao_Hotelaria__c> obterPorCodigosDosHoteisAtivos(List<String> codigosDosHoteis) {
         return [
             SELECT Id,

@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCarrinhoDeReservaExclusao</members>
-		<members>BatchCarrinhoDeReservaExclusaoTest</members>
-		<members>CarrinhoDeReservaRepository</members>
-		<members>CarrinhoDeReservaRepositoryTest</members>
-		<members>ExcluirCarrinhosDeReservaUseCase</members>
-		<members>ExcluirCarrinhosDeReservaUseCaseTest</members>
-		<members>ResgateTriggerHandler</members>
-		<members>ResgateTriggerHandlerTest</members>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>CarrinhoDeReservaAgendarUpdateTest</members>
+		<members>CarrinhoDeReservaAgendarUpdateUseCase</members>
+		<members>CarrinhoDeReservaDadosUseCase</members>
+		<members>CarrinhoDeReservaDadosUseCaseTest</members>
+		<members>CarrinhoDeReservaUseCase</members>
+		<members>CarrinhoDeReservaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ResgateTrigger</members>
-		<name>ApexTrigger</name>
+		<members>containerTelaDePesquisaOmnibees</members>
+		<members>formularioDePesquisaOmnibees</members>
+		<members>listarHoteisOmnibees</members>
+		<members>telaInicialOmnibees</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
