@@ -92,9 +92,8 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
 
         MultiHttpCalloutMock multiMock = new MultiHttpCalloutMock();
         multiMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1283328+AND+status!=paid+AND+status!=canceled&per_page=50', this);
+        multiMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', mock);
         multiMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', mock);
-
-        System.debug('multiMock ->>>>>> ' + multiMock);
 
         Test.setMock(HttpCalloutMock.class, multiMock);
     }
