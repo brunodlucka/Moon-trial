@@ -157,9 +157,10 @@
     <gender>Feminine</gender>
     <label>Carrinho de Reserva</label>
     <nameField>
+        <displayFormat>CR-{0000}</displayFormat>
         <label>Carrinho Reserva Name</label>
         <trackHistory>false</trackHistory>
-        <type>Text</type>
+        <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Carrinhos de Reserva</pluralLabel>
     <searchLayouts></searchLayouts>
