@@ -10,7 +10,9 @@ public class ItemdeResgateRepository extends AbstractRepository{
                                     Item__c,
                                     Inicio_de_viagem__c,
                                     Final_de_viagem__c,
-                                    Descricao__c
+                                    Descricao__c,
+                                    Check_in__c,
+                                    Check_out__c
                             FROM Item_de_resgate__c
                             WHERE Resgate__c =: resgateId];
         return itens;

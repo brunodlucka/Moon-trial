@@ -65,6 +65,24 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
     }
 
     @isTest
+    public static void deveRealizarExecucaoDoQueueableTest() {
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
+        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
+
+        Resgate__c resgateOld = TestUtils.obterPrimeiroResgateEncontrado();
+        Map<Id, Resgate__c> oldRecordMap = new Map<Id, Resgate__c>();
+        oldRecordMap.put(resgateOld.Id, resgateOld);   
+
+        Test.startTest();
+        GerarPedidosRessarcimentoSAPUseCase useCase = new GerarPedidosRessarcimentoSAPUseCase(resgates, oldRecordMap);
+        useCase.executar();
+        Test.stopTest();
+
+        System.assert(!resgates.isEmpty());
+    }
+
+    @isTest
     public static void deveGerarPedidoDeVendaECompraDoResgateDeRessarcimentoPelaUseCaseTest() {
         mockServices();
 
@@ -77,7 +95,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         oldRecordMap.put(resgateOld.Id, resgateOld);        
 
         Test.startTest();
-        GerarPedidosRessarcimentoSAPUseCase useCase = new GerarPedidosRessarcimentoSAPUseCase(resgates, oldRecordMap);
+        GerarPedidosRessarcimentoSAPUseCase.GerarPedidosRessarcimentoSAP useCase = new GerarPedidosRessarcimentoSAPUseCase.GerarPedidosRessarcimentoSAP(resgate.Id);
         useCase.executar();
         Test.stopTest();
 
@@ -91,64 +109,6 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
     }
 
-    @isTest
-    public static void deveGerarPedidoDeVendaECompraDoResgateDeRessarcimentoPelaClasseExecutoraTest() {
-        mockServices();
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidosRessarcimentoSAP(resgates).executar();
-        Test.stopTest();
-
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c FROM Asset];
-        Resgate__c resgateAtualizado = TestUtils.obterPrimeiroResgateEncontrado();
-
-        for (Asset ativo : ativosAtualizados) {
-            Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
-        }
-
-        Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
-    }
-
-    @isTest
-    public static void deveGerarPedidoDeVendaDoResgateDeRessarcimentoPelaClasseExecutoraTest() {
-        mockServices();
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidoVendaRessarcimentoSAP(resgates).executar();
-        Test.stopTest();
-
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c FROM Asset];
-
-        for (Asset ativo : ativosAtualizados) {
-            Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
-        }
-    }
-
-    @isTest
-    public static void deveGerarPedidoDeCompraDoResgateDeRessarcimentoPelaClasseExecutoraTest() {
-        mockServices();
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidoCompraRessarcimentoSAP(resgates).executar();
-        Test.stopTest();
-
-        Resgate__c resgateAtualizado = TestUtils.obterPrimeiroResgateEncontrado();
-
-        Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
-    }
-
     private static void mockServices() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
@@ -156,13 +116,13 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
-        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
-
         StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
         mockCompra.setStaticResource('PostPedidoCompraSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
+        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

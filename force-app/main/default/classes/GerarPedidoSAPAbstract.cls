@@ -53,6 +53,18 @@ public abstract class GerarPedidoSAPAbstract {
         this.resgates = resgates;
     }
 
+    public GerarPedidoSAPAbstract(Id resgateId) {
+        this.log = new Log();
+        this.itemResgateRepo = new ItemdeResgateRepository();
+        this.resgateRepo = new ResgateRepository();
+        this.assetRepo = new AssetRepository();
+        this.subscriptionRepo = new SubscriptionRepository();
+        this.pedidoSAPCallout = new PedidoSAPCallout(log);
+        this.resgatesAAtualizar = new List<Resgate__c>();
+        this.ativosAAtualizar = new List<Asset>();
+        this.resgates = new List<Resgate__c> { this.resgateRepo.obterPorId(resgateId) };
+    }
+
     public abstract void executar();
 
     protected abstract void gerarPedidosDo(Resgate__c resgate);
@@ -127,60 +139,79 @@ public abstract class GerarPedidoSAPAbstract {
         return pedido;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(SBQQ__Subscription__c assinatura, List<Asset> diariasUtilizadas, Resgate__c resgate) {
-        Integer agreementRowNumber = 1;
+    protected PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(List<SBQQ__Subscription__c> assinaturas, Map<Id, List<Asset>> mapAtivosPV, Resgate__c resgate) {
+        SBQQ__Subscription__c subPadrao = assinaturas[0];
+
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
-        pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
-        pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
-        pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+        pedido.CardCode = subPadrao.SBQQ__Account__r.Id_SAP_txt__c ?? subPadrao.SBQQ__Account__r.Id_SAP__c;
+        pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
+        pedido.ControlAccount = subPadrao.SBQQ__Product__r.Control_Account__c.toString();
+
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_VENDA_RESSARCIMENTO;
         pedido.TaxExtension = taxExtension;
 
-        for(Asset ativo : diariasUtilizadas) {
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-            item.Quantity = 1;
-            item.UnitPrice = assinatura.SBQQ__ListPrice__c;
-            item.LineTotal = item.UnitPrice;
-            item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-            item.Usage = USAGE_VENDA_RESSARCIMENTO;
-            item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
-            item.CostingCode = COSTING_CODE_VENDA;
-            item.U_TypeId = UM;
-            item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
-            itens.add(item);
+        List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
+        Integer agreementRowNumber = 1;
 
-            agreementRowNumber += 1;
+        for (Id subId : mapAtivosPV.keySet()) {
+            List<Asset> ativosDaAssinatura = mapAtivosPV.get(subId);
+            
+            for (Asset ativoSub : ativosDaAssinatura) {
+                PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+                item.ItemCode = ativoSub.Product2.IdSAP__c;
+                item.Quantity = 1;
+                item.UnitPrice = ativoSub.SBQQ__CurrentSubscription__r.SBQQ__ListPrice__c;
+                item.LineTotal = item.UnitPrice;
+                item.Usage = USAGE_VENDA_RESSARCIMENTO;
+                item.U_BookingId = resgate.Name.substringAfter('RGT-');
+                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
+                item.CostingCode = COSTING_CODE_VENDA;
+                item.U_TypeId = UM;
+
+                if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
+                    item.AgreementNo = ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+                    item.AgreementRowNumber = agreementRowNumber.toString();
+                }
+
+                itens.add(item);
+    
+                agreementRowNumber++;
+            }
         }
 
         return montarPedidoRessarcimento(resgate, pedido, itens);
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, List<Asset> diariasUtilizadas) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
         pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParaHotelNaoConveniado(); 
-        pedido.ControlAccount = String.valueOf(diariasUtilizadas.get(0).Product2.Control_Account__c);
+
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_COMPRA_RESSARCIMENTO;
         pedido.TaxExtension = taxExtension;
 
-        for (Asset ativo : diariasUtilizadas) {
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.ItemCode = ativo.Product2.IdSAP__c;
-            item.Quantity = 1;
-            item.FreeText = RESSARCIMENTO;
-            item.Usage = USAGE_COMPRA_RESSARCIMENTO;
-            item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_Category = ativo.Product2.Categoria_SAP__c;
-            item.UnitPrice = valorUnitarioDiariaReembolso(resgate, diariasUtilizadas.size());
-            item.LineTotal = item.UnitPrice;
-            item.CostingCode = COSTING_CODE_VENDA;
-            item.U_TypeId = UM;
-            itens.add(item);
+        List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
+        
+        for (Id subId : mapAtivosPC.keySet()) {
+            List<Asset> ativosDaAssinatura = mapAtivosPC.get(subId);
+            
+            for (Asset ativoSub : ativosDaAssinatura) {
+                if (String.isEmpty(pedido.CardCode)) ativoSub.Product2.Control_Account__c.toString();
+
+                PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+                item.ItemCode = ativoSub.Product2.IdSAP__c;
+                item.Quantity = 1;
+                item.FreeText = RESSARCIMENTO;
+                item.Usage = USAGE_COMPRA_RESSARCIMENTO;
+                item.U_BookingId = resgate.Name.substringAfter('RGT-');
+                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
+                item.UnitPrice = valorUnitarioDiariaReembolso(resgate, totalDiarias);
+                item.LineTotal = item.UnitPrice;
+                item.CostingCode = COSTING_CODE_VENDA;
+                item.U_TypeId = UM;
+                itens.add(item);
+            }
         }
 
         return montarPedidoRessarcimento(resgate, pedido, itens);
