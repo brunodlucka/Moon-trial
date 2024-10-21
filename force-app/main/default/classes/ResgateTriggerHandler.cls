@@ -24,4 +24,8 @@ public class ResgateTriggerHandler {
     public void onBeforeUpdate() {
         new FinalizarProcessoConversaoUseCase(newRecordList, oldRecordMap).executar();
     }
+
+    public void onAfterInsert() {
+        new ExcluirCarrinhosDeReservaUseCase(newRecordList).executar();
+    }
 }
