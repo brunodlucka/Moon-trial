@@ -227,7 +227,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
-                item.U_Mon_Codigo_Ativo = ativo.Id;
+                item.U_AssetCode = ativo.Id;
                 itens.add(item);
             }
         }
