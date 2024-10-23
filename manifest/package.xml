@@ -16,6 +16,8 @@
 	</types>
 	<types>
 		<members>ASSETTS</members>
+		<members>IconeCamaLaranja</members>
+		<members>IconeCamaVerde</members>
 		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
