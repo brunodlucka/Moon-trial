@@ -503,6 +503,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             return 'Rua do Hotel 1054 Brooklin';
         }
 
+        public Integer obterRating() {
+            return 5;
+        }
+
         public Integer obterCodigoDoHotel() {
             return 1234;
         }
@@ -570,6 +574,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         public Integer obterRoomID() {return 3555;}
         public Integer obterMaxOccupancy() {return 3;}
+        public Integer obterNumberOfUnits() { return 2; }
         public String obterRoomName() {return 'King Execute';}
         public ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomDescription obterRoomDescription() {return new RoomDescriptionStub();}
     }
@@ -757,6 +762,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             return 5678;
         }
 
+        public Integer obterRating() {
+            return 5;
+        }
+
         public Decimal obterAmountAfterTaxMinimo() {
             return 5644.84;
         }
@@ -821,6 +830,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         public Integer obterCodigoDoHotel() {
             return 9876;
+        }
+
+        public Integer obterRating() {
+            return 5;
         }
         
         public Decimal obterAmountAfterTaxMinimo() {
@@ -887,6 +900,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         public Integer obterCodigoDoHotel() {
             return 1054;
+        }
+
+        public Integer obterRating() {
+            return 5;
         }
         
         public Decimal obterAmountAfterTaxMinimo() {
@@ -984,6 +1001,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         public Integer obterCodigoDoHotel() {
             return 9581;
+        }
+
+        public Integer obterRating() {
+            return 5;
         }
         
         public Decimal obterAmountAfterTaxMinimo() {

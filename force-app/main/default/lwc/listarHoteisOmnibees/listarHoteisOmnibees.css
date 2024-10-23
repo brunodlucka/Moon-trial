@@ -1,8 +1,39 @@
+.textoCategoria {
+    text-align: end;
+    font-size: 18px;
+    color: #717572;
+    font-family: "PoppinsBold";
+}
+
+.textoFixoQuartos {
+    text-align: end;
+    font-size: 10px;
+    font-family: "PoppinsBold";
+}
+
+.containerCentro {
+	margin-top: 25px;
+	display: flex;
+}
+
+.itemContainerCentro {
+	flex: 1;
+	margin: 5px;
+	padding: 0 5px;
+}
+
+.colunaCentro {
+	flex-direction: column;
+}
+
+.quantidade-quartos {
+    font-size: 12px;
+    font-family: "PoppinsBold";
+}
+
 .nome-hotel {
-    font-style: normal;
-    font-weight: 700;
+    font-family: "PoppinsBold";
     font-size: 20px;
-    line-height: 29px;
     color: #000000;
 }
 
@@ -15,15 +46,25 @@
     white-space: nowrap;
 }
 
+.icone-star {
+    --slds-c-icon-color-foreground-default: goldenrod;
+    --slds-c-input-color-border: goldenrod;
+    fill: var(--slds-c-icon-color-foreground, goldenrod);
+}
+
+.icone-nostar {
+    --slds-c-icon-color-foreground-default: lightgray;
+    --slds-c-input-color-border: lightgray;
+    fill: var(--slds-c-icon-color-foreground, lightgray);
+}
+
 .icone-destino {
     --sds-c-icon-color-foreground-default: #BF0000;
 }
 
 .local-hotel {
-    font-style: normal;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 24px;
+    font-family: "PoppinsBold";
+    font-size: 12px;
     color: #000000;
 }
 
@@ -62,16 +103,14 @@
 }
 
 .botao-ver-quartos {
-    border-radius: 8px;
-    background-color: #BF0000;
+    border-radius: 5px;
+    border-color: #007048;
+    background-color: #007048;
+    color: white;
     width: 100%;
-    height: 50px;
-    font-style: normal;
+    height: 35px;
     font-size: 14px;
-}
-
-.botao-ver-quartos:hover {
-    background-color: #9b0101;
+    font-family: "PoppinsBold";
 }
 
 .botao-trocar-pagina {
@@ -147,5 +186,9 @@ img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+    }
+
+    .containerCentro {
+        margin-top: 0px;
     }
 }

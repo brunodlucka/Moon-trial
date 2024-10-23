@@ -229,6 +229,8 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.hotelCode = detalhesDoHotel.obterHotelCode();
                 hotelDTO.ratePlanIds = detalhesDoHotel.obterRatePlanId();
                 hotelDTO.amenidadesHotel = detalhesDoHotel.obterAmenidadesDoHotel();
+                hotelDTO.rating = detalhesDoHotel.obterRating();
+                hotelDTO.totalQuartosDisponiveis = 0;
 
                 List<RoomTypeDTO> roomTypes = new List<RoomTypeDTO>();
                 for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType rommTypeInterface : detalhesDoHotel.obterRoomTypes()) {
@@ -237,7 +239,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     roomType.MaxOccupancy = rommTypeInterface.obterMaxOccupancy();
                     roomType.RoomID = rommTypeInterface.obterRoomID();
                     roomType.RoomName = rommTypeInterface.obterRoomName();
+                    roomType.NumberOfUnits = rommTypeInterface.obterNumberOfUnits();
                     roomTypes.add(roomType);
+
+                    hotelDTO.totalQuartosDisponiveis += roomType.NumberOfUnits;
                 }
                 hotelDTO.roomTypes = roomTypes;
 
@@ -599,6 +604,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Integer RoomID;
         @AuraEnabled public String RoomName;
         @AuraEnabled public Integer MaxOccupancy;
+        @AuraEnabled public Integer NumberOfUnits;
         @AuraEnabled public String Description;
         @AuraEnabled public List<RoomRateDTO> roomRates;
     }
@@ -670,5 +676,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public String latitude;
         @AuraEnabled public String longitude;
         @AuraEnabled public List<AdministracaoHotelariaWrapper.HotelAmenity> amenidadesHotel;
+        @AuraEnabled public Integer rating;
+        @AuraEnabled public Integer totalQuartosDisponiveis;
     }
 }

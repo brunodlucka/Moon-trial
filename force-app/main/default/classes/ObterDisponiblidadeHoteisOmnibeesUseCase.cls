@@ -207,11 +207,13 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         String obterLatitudeDoHotel();
         String obterLongitudeDoHotel();
         Integer obterCodigoPais();
+        Integer obterRating();
     }
 
     public interface IRoomType {
         Integer obterRoomID();
         Integer obterMaxOccupancy();
+        Integer obterNumberOfUnits();
         String obterRoomName();
         IRoomDescription obterRoomDescription();
     }
@@ -419,6 +421,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         public Integer obterQuantidadeDeDias() {
             return this.plano.qntDias;
+        }
+
+        public Integer obterRating() {
+            return this.estadiaEmQuarto.obterRating();
         }
     }
 

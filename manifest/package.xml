@@ -1,32 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AnaliseCreditoClearSaleUseCase</members>
-		<members>AnaliseCreditoClearSaleUseCaseTest</members>
-		<members>ControleAdimplenciaVindiUseCase</members>
-		<members>ControleAdimplenciaVindiUseCaseTest</members>
-		<members>FaturaVindiCalloutBuilderTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>PerderOppPorInadimplenciaUseCase</members>
-		<members>PerderOppPorInadimplenciaUseCaseTest</members>
+		<members>ObterDispHoteisOmnibeesController</members>
+		<members>ObterDispHoteisOmnibeesControllerTest</members>
+		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
+		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
+		<members>OmnibeesData</members>
+		<members>OmnibeesDataTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Opportunity.ClearSale_DataDaConsulta__c</members>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
-		<name>CustomField</name>
+		<members>listarHoteisOmnibees</members>
+		<members>selecionarQuartosOmnibees</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
-	</types>
-	<types>
-		<members>GetCustomerResourceInadimplente</members>
+		<members>ASSETTS</members>
 		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
