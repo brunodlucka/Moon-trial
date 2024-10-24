@@ -1,0 +1,9 @@
+@font-face {
+    font-family: "Poppins";
+    src: url('/resource/ASSETTS/ASSETTS/Poppins-Regular.ttf') format("truetype");
+}
+
+@font-face {
+    font-family: "PoppinsBold";
+    src: url('/resource/ASSETTS/ASSETTS/Poppins-Bold.ttf') format("truetype");
+}

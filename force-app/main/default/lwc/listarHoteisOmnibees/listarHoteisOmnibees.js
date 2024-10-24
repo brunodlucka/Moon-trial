@@ -1,6 +1,7 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
+import isCommunity from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.isCommunity';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
 import { publish, MessageContext, subscribe, unsubscribe } from 'lightning/messageService';
@@ -15,11 +16,15 @@ import iconeCamaLaranja from '@salesforce/resourceUrl/IconeCamaLaranja';
 
 import { CurrentPageReference } from 'lightning/navigation';
 
+import { loadStyle } from 'lightning/platformResourceLoader';
+import FontFacePoppins from '@salesforce/resourceUrl/FontFacePoppins';
 
 const SCROLL = 'scroll';
 
 export default class ListarHoteisOmnibees extends LightningElement {
     hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
+
+    acessoComunidade;
 
     @api acao;
     @api grupoDeFiltrosSelecionados;
@@ -60,7 +65,15 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.informacoesPagina = value;
     }
 
-    connectedCallback(){
+    async connectedCallback(){
+        this.acessoComunidade = await isCommunity();
+
+        if (!this.acessoComunidade) {
+            Promise.all([
+                loadStyle(this, FontFacePoppins)
+            ])
+        }
+
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
