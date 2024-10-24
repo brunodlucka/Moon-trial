@@ -101,7 +101,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }
         public String U_BookingId { get; set; }
-        public String U_Mon_Codigo_Ativo { get; set; }
+        public String U_AssetCode { get; set; }
     }
 
     public class Tax {
