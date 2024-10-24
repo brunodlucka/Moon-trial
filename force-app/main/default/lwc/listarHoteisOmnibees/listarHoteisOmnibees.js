@@ -108,11 +108,16 @@ export default class ListarHoteisOmnibees extends LightningElement {
                 iconeCama = iconeCamaVerde;
                 textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
                 styleTextoQuartos = 'color: #007048';
-            } else {
+            } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
                 iconeCama = iconeCamaVerde;
                 textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
                 styleTextoQuartos = 'color: #007048';
+            } else  {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = 'Muitos quartos disponíveis';
+                styleTextoQuartos = 'color: #007048';
             }
+
 
             // rating
             let star1 = 1 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
