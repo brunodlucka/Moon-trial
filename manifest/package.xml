@@ -3,31 +3,41 @@
 	<types>
 		<members>AnaliseCreditoClearSaleUseCase</members>
 		<members>AnaliseCreditoClearSaleUseCaseTest</members>
-		<members>ControleAdimplenciaVindiUseCase</members>
-		<members>ControleAdimplenciaVindiUseCaseTest</members>
-		<members>FaturaVindiCalloutBuilderTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>PerderOppPorInadimplenciaUseCase</members>
-		<members>PerderOppPorInadimplenciaUseCaseTest</members>
+		<members>CalculadoraLimiteDeCreditoController</members>
+		<members>CalculadoraLimiteDeCreditoControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Opportunity.ClearSale_DataDaConsulta__c</members>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
+		<members>Opportunity.StatusDaBiometriaFacial__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.LimiteDeCredito__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoCompra__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoDispositivo__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoPagamento__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoPotencialDeConsumo__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoRelacionados__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PesoScoreGeral__c</members>
+		<members>ParametrosLimiteDeCredito__mdt.PotencialDeConsumo__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
+		<members>ParametrosLimiteDeCredito.LimiteDeCreditoPadrao</members>
+		<name>CustomMetadata</name>
 	</types>
 	<types>
-		<members>GetCustomerResourceInadimplente</members>
-		<name>StaticResource</name>
+		<members>ParametrosLimiteDeCredito__mdt</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>OportunidadeScreenFlowCalcularLimiteDeCredito</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Opportunity.CalcularLimiteDeCredito</members>
+		<name>QuickAction</name>
 	</types>
 	<version>60.0</version>
 </Package>

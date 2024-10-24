@@ -54,6 +54,8 @@ public class AnaliseCreditoClearSaleUseCase {
         oportunidadeParaAtualizar.ClearSale_Localidade__c           = oportunidadeExistente.ClearSale_Localidade__c;
         oportunidadeParaAtualizar.ClearSale_Pagamento__c            = oportunidadeExistente.ClearSale_Pagamento__c;
         oportunidadeParaAtualizar.ClearSale_Compra__c               = oportunidadeExistente.ClearSale_Compra__c;
+
+        CalculadoraLimiteDeCreditoController.calcularLimiteDeCredito(oportunidadeParaAtualizar);
             
         opportunityRepository.atualizar(oportunidadeParaAtualizar);
     }
@@ -108,6 +110,8 @@ public class AnaliseCreditoClearSaleUseCase {
             oportunidadeParaAtualizar.ClearSale_Localidade__c           = respostaClearSale.postalIndex;
             oportunidadeParaAtualizar.ClearSale_Pagamento__c            = respostaClearSale.behaviourIndex;
             oportunidadeParaAtualizar.ClearSale_Compra__c               = respostaClearSale.varietyIndex;
+
+            CalculadoraLimiteDeCreditoController.calcularLimiteDeCredito(oportunidadeParaAtualizar);
             
             this.opportunityRepository.atualizar(oportunidadeParaAtualizar);
         }        
