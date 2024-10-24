@@ -20,6 +20,13 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>txtDetalhesPreAnalise1Parcela</members>
+		<members>txtDetalhesPreAnalise3Parcelas</members>
+		<members>txtDetalhesPreAnalise6Parcelas</members>
+		<members>txtDetalhesPreAnalise6ParcelasComLimite</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
 		<members>ParametrosLimiteDeCredito.LimiteDeCreditoPadrao</members>
 		<name>CustomMetadata</name>
 	</types>
