@@ -1,27 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ObterDescHotelOmnibeesControllerTest</members>
-		<members>ObterDescricaoHotelOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesControllerTest</members>
-		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
-		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
-		<members>OmnibeesData</members>
-		<members>OmnibeesDataTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>listarHoteisOmnibees</members>
-		<members>selecionarQuartosOmnibees</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>ASSETTS</members>
-		<members>FontFacePoppins</members>
-		<members>IconeCamaLaranja</members>
-		<members>IconeCamaVerde</members>
-		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
 </Package>

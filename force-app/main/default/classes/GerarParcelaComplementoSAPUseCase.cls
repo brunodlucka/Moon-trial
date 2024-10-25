@@ -87,6 +87,7 @@ public class GerarParcelaComplementoSAPUseCase {
             item.CostingCode = COSTING_CODE;
             item.Quantity = 1;
             item.UnitPrice = this.resgate.ValorComplemento__c;
+            item.U_Category = '28';
             
             parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
     
