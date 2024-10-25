@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>CarrinhoDeReservaAgendarUpdateTest</members>
-		<members>CarrinhoDeReservaAgendarUpdateUseCase</members>
-		<members>CarrinhoDeReservaDadosUseCase</members>
-		<members>CarrinhoDeReservaDadosUseCaseTest</members>
-		<members>CarrinhoDeReservaUseCase</members>
-		<members>CarrinhoDeReservaUseCaseTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>containerTelaDePesquisaOmnibees</members>
-		<members>formularioDePesquisaOmnibees</members>
-		<members>listarHoteisOmnibees</members>
-		<members>telaInicialOmnibees</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
