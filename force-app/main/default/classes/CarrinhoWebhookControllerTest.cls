@@ -82,7 +82,9 @@ public class CarrinhoWebhookControllerTest {
         request.addHeader('Content-Type', 'application/json');
         request.requestUri = '/services/apexrest/carrinho';
         request.params.put('token', '436815f2-41ac-4366-9461-715b57913ec2');
-        request.params.put('dadosConsulta', dadosConsulta);
+
+        request.requestBody = Blob.valueOf(dadosConsulta);
+
         RestContext.request = request;
         RestContext.response = response;
         test.startTest();

@@ -31,13 +31,16 @@ global with sharing class CarrinhoWebhookController {
 
         RestRequest request = RestContext.request;
         String token = request.params.get('token');
-        String dadosConsulta = request.params.get('dadosConsulta');
+        Blob requestBody = RestContext.request.requestBody;
+
         String bodyRetorno;
 
-        if(String.isEmpty(token) || String.isEmpty(dadosConsulta)){
+        if(String.isEmpty(token) || requestBody == null){
             bodyRetorno = 'Erro: Os parâmetros de token e dados de consulta não podem ser nulos!';
             RestResponse response = obterRestResponse(400,Blob.valueOf(bodyRetorno));
         }else{
+            
+            string dadosConsulta = requestBody.toString();
 
             CarrinhoDeReservaUseCase carrinhoUseCase = new CarrinhoDeReservaUseCase('token',token,null,dadosConsulta);
             String retorno = carrinhoUseCase.criarAtualizarCarrinho();
