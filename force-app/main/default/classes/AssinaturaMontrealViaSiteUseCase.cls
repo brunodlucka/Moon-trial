@@ -84,7 +84,7 @@
             }            
             if(ex.getMessage().contains('DUPLICATES_DETECTED')){
                 assinaturaResponse.mensagem = 'Erro: O cliente já está cadastrado na base de dados.';
-                response.statusCode = 400;
+                response.statusCode = 403;
             }
         }
         return assinaturaResponse;
