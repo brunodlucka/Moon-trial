@@ -62,6 +62,24 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
     }
 
+    public PaymentProfileResponse obterPerfilDePagamento(String paymentProfileId){
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('CriaPerfilPagamentoVindi')
+        .addPath('/' + paymentProfileId)
+        .setMethod('GET')
+        .send();
+
+        if(sucesso()){
+            PaymentProfileResponse paymentResponse = (PaymentProfileResponse)JSON.deserialize(response.getBody(), PaymentProfileResponse.class);
+            System.debug('paymentResponse ----> ' + paymentResponse);
+            System.debug('response.getBody() ----> ' + response.getBody());
+            return paymentResponse;
+        }
+        return null;        
+    }
+
     public void salvarLogs(SBQQ__Quote__c quote) {
         if(quote != null) {
             this.log.setCotacao(quote.Id);
@@ -111,6 +129,8 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
 
     public class PaymentProfile {
         public String id { get; set; }
+        public String card_number_first_six { get; set; }
+        public String card_number_last_four { get; set; }
     }
 
     public class PaymentProfileVerify {
