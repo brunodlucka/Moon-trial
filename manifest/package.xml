@@ -5,7 +5,7 @@
 		<name>DuplicateRule</name>
 	</types>
 	<types>
-		<members>Lead.LeadsComEmailDuplicados_MatchingRule</members>
+		<members>Lead.LeadsComTelefonesDuplicados_MatchingRule</members>
 		<name>MatchingRule</name>
 	</types>
 	<version>60.0</version>
