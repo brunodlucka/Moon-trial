@@ -11,7 +11,7 @@ Não pode haver mais de um Lead com o mesmo Telefone criado.</description>
         <matchingRule>LeadsComTelefonesDuplicados_MatchingRule</matchingRule>
         <objectMapping xsi:nil="true"/>
     </duplicateRuleMatchRules>
-    <isActive>true</isActive>
+    <isActive>false</isActive>
     <masterLabel>Leads com Telefones Duplicados</masterLabel>
     <securityOption>BypassSharingRules</securityOption>
     <sortOrder>3</sortOrder>
