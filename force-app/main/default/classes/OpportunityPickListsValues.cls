@@ -49,8 +49,13 @@ public class OpportunityPickListsValues {
     public static final String FALHA_VINDI = 'Falha na Vindi';
     //Tipo de Pendência//
 
+    //Motivo da Pendência//
+    public static final String METODO_DE_PAGAMENTO = 'Método de pagamento';
+    //Motivo da Pendência//
+
     //Parecer do Analista//
     public static final String APROVADO = 'Aprovado';
+    public static final String COM_PENDENCIAS = 'Com Pendências';
     //Parecer do Analista//
 
     //Assinatura_Para_Renovacao_Escolhida__c
