@@ -75,4 +75,20 @@ public class OpportunityPickListsValues {
     public static final String ANUAL_PIX = 'Anual - PIX';
     public static final String ANUAL_BB_REALIZA = 'Anual - BB Realiza';
     public static final String MENSAL = 'Mensal';
+    //Recorrencia
+
+    //Status da Biometria Facial
+    public static final String ENVIADA = 'Enviada';
+    public static final String CONCLUIDA = 'Concluída';
+    public static final String FALHA_NO_ENVIO = 'Falha no Envio';
+    //Status da Biometria Facial
+
+    //Score Biométrico
+    public static final String RESULTADO_PENDENTE = 'Pendente';
+    public static final String FALHA_AO_CONSULTAR = 'Falha ao Consultar';
+    public static final String FALHA_NA_BIOMETRIA = 'Falha na Biometria';
+    public static final String BAIXA_PROBABILIDADE = 'Baixa probabilidade';
+    public static final String MEDIA_PROBABILIDADE = 'Média probabilidade';
+    public static final String ALTA_PROBABILIDADE = 'Alta probabilidade';
+    //Score Biométrico
 }

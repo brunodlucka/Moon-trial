@@ -29,31 +29,36 @@ public class LimiteDeCreditoPosValorUseCase {
         Boolean deveAtualizarOportunidade  = false;
 
         if(oportunidade.Amount > oportunidade.Limite_de_Credito__c){
-            oportunidade.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
+
+            oportunidade.Descricao_de_Pendencia__c = 'Valor da oportunidade é menor que o Limite de Crédito. Realizar análise manual!';
+            oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
             deveAtualizarOportunidade = true;
             return deveAtualizarOportunidade;
+
         }else {
 
-            switch on oportunidade.Forma_de_Pagamento__c {
+            switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
 
-                when OpportunityPickListsValues.BB_REALIZA {
-                    oportunidade.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
+                when 'BB REALIZA' {
+
+                    oportunidade.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
                     deveAtualizarOportunidade = true;
                     return deveAtualizarOportunidade;
+
                 }
-                when OpportunityPickListsValues.PIX {
+                when 'PIX' {
+
                     oportunidade.Carencia__c = '1 parcela';
                     deveAtualizarOportunidade = true;
+                    return deveAtualizarOportunidade;
+
                 }
-                when OpportunityPickListsValues.CARTAO_CREDITO {
+                when 'CARTÃO DE CRÉDITO' {
 
                     deveConsultarCartaoNaVindi = true;
-
-                    switch on oportunidade.Recorrencia__c {
-                        when OpportunityPickListsValues.ANUAL_CARTAO_CREDITO {
-                            oportunidade.Carencia__c = '1 parcela';
-                            deveAtualizarOportunidade = true;
-                        }
+                    if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
+                        oportunidade.Carencia__c = '1 parcela';
+                        deveAtualizarOportunidade = true;
                     }
                 }
             }
@@ -61,14 +66,14 @@ public class LimiteDeCreditoPosValorUseCase {
             if(deveConsultarCartaoNaVindi){
                 validarAdimplenciaNoCartao(oportunidade.Id);
             }else {
-                // BIOMETRIA
+                System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
             }
             return deveAtualizarOportunidade;
         }
     }
 
     @future (callout = true)
-    private void validarAdimplenciaNoCartao(String oportunidadeId){
+    private static void validarAdimplenciaNoCartao(String oportunidadeId){
         OpportunityRepository opportunityRepo = new OpportunityRepository();
         Opportunity oportunidade = opportunityRepo.obterPorId(oportunidadeId);
         String vindiId = oportunidade.Account.Id_Vindi__c;
@@ -87,25 +92,25 @@ public class LimiteDeCreditoPosValorUseCase {
 
             if(!listaPerfisDePagamento.falhaNaChamada()){
 
-                for (PaymentProfilesResponse perfil : listaPerfisDePagamento.payment_profiles) {
+                for (PerfilPagamentoVindiCallOut.PaymentProfilesResponse perfil : listaPerfisDePagamento.payment_profiles) {
 
                     if(vindiId == perfil.customer.id) continue;
     
                     ControleAdimplenciaVindiUseCase controleAdimplenciaVindiUseCase = new ControleAdimplenciaVindiUseCase();
            
-                    Boolean adimplente = controleAdimplenciaVindiUseCase.consultar(perfil.customer.id);
+                    adimplente = controleAdimplenciaVindiUseCase.consultar(perfil.customer.id);
 
                     if(!adimplente){
 
-                        Opportunity oportunidade = new Opportunity();
-                        oportunidade.Id = oportunidadeId;
-                        oportunidade.StageName = OpportunityPickListsValues.PENDENTE;
-                        oportunidade.Motivo_da_Pendencia__c = OpportunityPickListsValues.METODO_DE_PAGAMENTO;
-                        oportunidade.Bypass_Validacao__c = true;
-                        oportunidade.Descricao_de_Pendencia__c = 'Método de pagamento cadastrado não autorizado pela análise de crédito';
-                        oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
-                        update oportunidade;
-                        break;
+                        Opportunity oportunidadeParaAtualizar = new Opportunity();
+                        oportunidadeParaAtualizar.Id = oportunidadeId;
+                        oportunidadeParaAtualizar.StageName = OpportunityPickListsValues.PENDENTE;
+                        oportunidadeParaAtualizar.Motivo_da_Pendencia__c = OpportunityPickListsValues.METODO_DE_PAGAMENTO;
+                        oportunidadeParaAtualizar.Bypass_Validacao__c = true;
+                        oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de pagamento cadastrado não autorizado pela análise de crédito';
+                        oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+                        update oportunidadeParaAtualizar;
+                        return;
                     }
                 }
 
@@ -117,22 +122,22 @@ public class LimiteDeCreditoPosValorUseCase {
         }
 
         if(atualizarOportunidadeErroValidacao){
-            Opportunity oportunidade = new Opportunity();
-                        oportunidade.Id = oportunidadeId;
-                        oportunidade.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
-                        oportunidade.Bypass_Validacao__c = true;
-                        oportunidade.Description = 'Ocorreu um erro ao tentar validar a adimplência do cartão de crédito na Vindi. Realizar validação manual!';
-                        oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
-                        update oportunidade;
+            Opportunity oportunidadeParaAtualizar = new Opportunity();
+                        oportunidadeParaAtualizar.Id = oportunidadeId;
+                        oportunidadeParaAtualizar.Bypass_Validacao__c = true;
+                        oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Não foi possível validar a adimplência do cartão de crédito na Vindi. Realizar validação manual!';
+                        oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+                        update oportunidadeParaAtualizar;
         }else {
-            // BIOMETRIA;
+            System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
         }
     }
 
 
     private Boolean devePassarPeloFluxo(Opportunity oportunidade){
-        return oportunidade.Amount != null 
-            && oldRecordMap.get(oportunidade.Id).Amount == null
+        return oportunidade.Amount != null
+            && oportunidade.StageName == OpportunityPickListsValues.ANALISE_CREDITO
+            && oldRecordMap.get(oportunidade.Id).StageName != OpportunityPickListsValues.ANALISE_CREDITO
             && oportunidade.Limite_de_Credito__c != null
             && ( 
                 (oportunidade.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO && oportunidade.IdVindiPerfilPagamento__c != null) 

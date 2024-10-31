@@ -215,4 +215,16 @@ public class OpportunityRepository extends AbstractRepository {
                 AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
                 LIMIT 1];
     }
+
+    public List<Opportunity> obterOportunidadesParaCosultaDeBiometria() {
+        return [SELECT 
+                        Id,
+                        DataDeConsultaDaBiometria__c,
+                        ScoreBiometrico__c,
+                        StatusDaBiometriaFacial__c,
+                        ClearSaleTransactionId__c
+                FROM Opportunity
+                WHERE ScoreBiometrico__c = :OpportunityPickListsValues.RESULTADO_PENDENTE
+                      AND ClearSaleTransactionId__c != null];
+    }
 }
