@@ -308,7 +308,13 @@ public class ClienteSAPCallout extends BaseCallOut {
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
             dadoFiscal.BPCode = this.CardCode;
-            dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
+
+            if(conta.Tipo_do_Documento__c == CustomerDocumentType.CNPJ) {
+                dadoFiscal.TaxId0 = conta.Numero_do_Documento_2__c;
+            }
+            else {
+                dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
+            }
             dadosFiscais.add(dadoFiscal);
 
             this.BPFiscalTaxIDCollection = dadosFiscais;
@@ -330,7 +336,13 @@ public class ClienteSAPCallout extends BaseCallOut {
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
             dadoFiscal.BPCode = this.CardCode;
-            dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
+            
+            if(conta.Tipo_do_Documento__c == CustomerDocumentType.CNPJ) {
+                dadoFiscal.TaxId0 = conta.Numero_do_Documento_2__c;
+            }
+            else {
+                dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
+            }
             dadosFiscais.add(dadoFiscal);
 
             this.BPFiscalTaxIDCollection = dadosFiscais;
@@ -356,8 +368,9 @@ public class ClienteSAPCallout extends BaseCallOut {
     
     public class BPFiscalTaxIDCollection {
 
-        public String TaxId1 { get; set; }
         public String BPCode { get; set; }
+        public String TaxId0 { get; set; }
+        public String TaxId1 { get; set; }
         public String TaxId4 { get; set; }
     }
 
