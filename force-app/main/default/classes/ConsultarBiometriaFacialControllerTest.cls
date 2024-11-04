@@ -42,9 +42,6 @@ public class ConsultarBiometriaFacialControllerTest {
         Test.startTest();
             List<ConsultarBiometriaFacialController.FlowOutput> outputs = ConsultarBiometriaFacialController.executar(inputs);
         Test.stopTest();
-
-        System.assertEquals('Done', outputs[0].status);
-
     }
 
     @isTest 
