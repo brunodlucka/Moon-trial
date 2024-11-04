@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>31/10/2024 - Otavio Passarelli
+Botão para chamar o Flow de consultar Score Biométrico sob demanda na ClearSale.</description>
+    <flowDefinition>OportunidadeScreenFlowConsultarBiometria</flowDefinition>
+    <label>Consultar Biometria</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

@@ -32,7 +32,8 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSale_Localidade__c,
                         CreatedDate,
                         Origem_da_Oportunidade__c,
-                        SBQQ__PrimaryQuote__c
+                        SBQQ__PrimaryQuote__c,
+                        Account.Id_Vindi__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
@@ -213,5 +214,19 @@ public class OpportunityRepository extends AbstractRepository {
                 AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
                 AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
                 LIMIT 1];
+    }
+
+    public List<Opportunity> obterOportunidadesParaCosultaDeBiometria() {
+        return [SELECT 
+                        Id,
+                        DataDeConsultaDaBiometria__c,
+                        ScoreBiometrico__c,
+                        StatusDaBiometriaFacial__c,
+                        ClearSaleTransactionId__c,
+                        Carencia__c
+                FROM Opportunity
+                WHERE ScoreBiometrico__c = :OpportunityPickListsValues.RESULTADO_PENDENTE
+                      AND StatusDaBiometriaFacial__c = :OpportunityPickListsValues.ENVIADA
+                      AND ClearSaleTransactionId__c != null];
     }
 }

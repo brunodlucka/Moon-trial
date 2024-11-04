@@ -49,8 +49,13 @@ public class OpportunityPickListsValues {
     public static final String FALHA_VINDI = 'Falha na Vindi';
     //Tipo de Pendência//
 
+    //Motivo da Pendência//
+    public static final String METODO_DE_PAGAMENTO = 'Método de pagamento';
+    //Motivo da Pendência//
+
     //Parecer do Analista//
     public static final String APROVADO = 'Aprovado';
+    public static final String COM_PENDENCIAS = 'Com Pendências';
     //Parecer do Analista//
 
     //Assinatura_Para_Renovacao_Escolhida__c
@@ -63,6 +68,7 @@ public class OpportunityPickListsValues {
     public static final String FALHA_PROCESSO_UPGRADE = 'Falha no processo de upgrade do plano';
     public static final String NAO_PAGAMENTO_PRIMEIRA_PARCELA = 'Não pagamento da primeira parcela';
     public static final String CPF_COM_VALORES_EM_ABERTO = 'CPF com valores em aberto junto a Montreal';
+    public static final String RECUSADO_PELA_ANALISE_CREDITO = 'Recusado pela análise de crédito';
     //Motivo do Insucesso
 
     //Recorrencia
@@ -70,4 +76,20 @@ public class OpportunityPickListsValues {
     public static final String ANUAL_PIX = 'Anual - PIX';
     public static final String ANUAL_BB_REALIZA = 'Anual - BB Realiza';
     public static final String MENSAL = 'Mensal';
+    //Recorrencia
+
+    //Status da Biometria Facial
+    public static final String ENVIADA = 'Enviada';
+    public static final String CONCLUIDA = 'Concluída';
+    public static final String FALHA_NO_ENVIO = 'Falha no Envio';
+    //Status da Biometria Facial
+
+    //Score Biométrico
+    public static final String RESULTADO_PENDENTE = 'Pendente';
+    public static final String FALHA_AO_CONSULTAR = 'Falha ao Consultar';
+    public static final String FALHA_NA_BIOMETRIA = 'Falha na Biometria';
+    public static final String BAIXA_PROBABILIDADE = 'Baixa probabilidade';
+    public static final String MEDIA_PROBABILIDADE = 'Média probabilidade';
+    public static final String ALTA_PROBABILIDADE = 'Alta probabilidade';
+    //Score Biométrico
 }

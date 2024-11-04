@@ -62,6 +62,40 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
     }
 
+    public PaymentProfileResponse obterPerfilDePagamento(String paymentProfileId){
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('CriaPerfilPagamentoVindi')
+        .addPath('/' + paymentProfileId)
+        .setMethod('GET')
+        .send();
+
+        if(sucesso()){
+            PaymentProfileResponse paymentResponse = (PaymentProfileResponse)JSON.deserialize(response.getBody(), PaymentProfileResponse.class);
+            System.debug('paymentResponse ----> ' + paymentResponse);
+            System.debug('response.getBody() ----> ' + response.getBody());
+            return paymentResponse;
+        }
+        return null;        
+    }
+
+    public PaymentProfileList obterPerfisDePagamentoPorCartao(String primeirosSeis, String ultimosQuatro){
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('CriaPerfilPagamentoVindi')
+        .addPath('?card_number_first_six=' + primeirosSeis + '&card_number_last_four=' + ultimosQuatro)
+        .setMethod('GET')
+        .send();
+
+        if(sucesso()){
+            PaymentProfileList paymentsResponse = (PaymentProfileList)JSON.deserialize(response.getBody(), PaymentProfileList.class);
+            return paymentsResponse;
+        }
+        return null;        
+    }
+
     public void salvarLogs(SBQQ__Quote__c quote) {
         if(quote != null) {
             this.log.setCotacao(quote.Id);
@@ -73,6 +107,22 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
     public void salvarLogs(Id contaId) {
         this.log.setContaId(contaId);
         this.log.salvar();
+    }
+
+    public class PaymentProfileList{
+        public List<PaymentProfilesResponse> payment_profiles { get; set; }
+        public List<Error> errors { get; set; }
+
+        public Boolean falhaNaChamada() {return errors?.size() > 0;}
+    }
+
+    public class PaymentProfilesResponse{
+        public String id { get; set; }
+        public Customer customer { get; set; }
+    }
+
+    public class Customer{
+        public String id { get; set; }
     }
 
     public class PaymentProfileResponse {
@@ -111,6 +161,8 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
 
     public class PaymentProfile {
         public String id { get; set; }
+        public String card_number_first_six { get; set; }
+        public String card_number_last_four { get; set; }
     }
 
     public class PaymentProfileVerify {

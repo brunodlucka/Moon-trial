@@ -85,7 +85,7 @@ global without sharing class CalculadoraLimiteDeCreditoController {
 
     // Método utilizado pela automação ClearSale (AnaliseCreditoClearSaleUseCase)
     public static void calcularLimiteDeCredito(Opportunity oportunidade){
-
+        if(!deveCalcularLimite(oportunidade)) return;
         List<CalculadoraLimiteDeCreditoController.FlowOutput> resultado = new List<CalculadoraLimiteDeCreditoController.FlowOutput>();
         List<CalculadoraLimiteDeCreditoController.FlowInput> inputs = new List<CalculadoraLimiteDeCreditoController.FlowInput>();
 
@@ -121,6 +121,11 @@ global without sharing class CalculadoraLimiteDeCreditoController {
             oportunidade.Data_da_Analise__c = System.today();
         }
         
+    }
+
+    private static Boolean deveCalcularLimite(Opportunity oportunidade){
+        return oportunidade.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO ||
+               oportunidade.Tipo_da_Oportunidade__c == OpportunityPickListsValues.REATIVACAO;
     }
 
     private static ParametrosLimiteDeCredito__mdt obterParametros(){

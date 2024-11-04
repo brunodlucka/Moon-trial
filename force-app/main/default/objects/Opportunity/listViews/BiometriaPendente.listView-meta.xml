@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BiometriaPendente</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>StatusDaBiometriaFacial__c</columns>
+    <columns>ScoreBiometrico__c</columns>
+    <columns>CORE.USERS.FIRST_NAME</columns>
+    <columns>OPPORTUNITY.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>StatusDaBiometriaFacial__c</field>
+        <operation>equals</operation>
+        <value>Enviada,Falha no Envio</value>
+    </filters>
+    <filters>
+        <field>ScoreBiometrico__c</field>
+        <operation>equals</operation>
+        <value>Pendente,Falha ao Consultar,Falha na Biometria</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>Fechado Ganho</value>
+    </filters>
+    <label>Biometria Pendente</label>
+    <sharedTo>
+        <group>Analista_de_Credito</group>
+        <role>Gerente_Financeiro</role>
+    </sharedTo>
+</ListView>
