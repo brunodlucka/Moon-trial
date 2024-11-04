@@ -32,7 +32,7 @@ public class ConsultarBiometriaFacialControllerTest {
     @isTest 
     static void executarTest(){
 
-        Opportunity oportunidade = [SELECT Id, ClearSaleTransactionId__c FROM Opportunity LIMIT 1];
+        Opportunity oportunidade = [SELECT Id, ClearSaleTransactionId__c, Carencia__c FROM Opportunity LIMIT 1];
         List<ConsultarBiometriaFacialController.FlowInput> inputs = new List<ConsultarBiometriaFacialController.FlowInput>();
         ConsultarBiometriaFacialController.FlowInput input = new ConsultarBiometriaFacialController.FlowInput();
         input.oportunidade = oportunidade;
