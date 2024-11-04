@@ -26,6 +26,7 @@
 	</types>
 	<types>
 		<members>Opportunity.Biolink__c</members>
+		<members>Opportunity.ClearSaleTransactionId__c</members>
 		<members>Opportunity.DataDeConsultaDaBiometria__c</members>
 		<members>Opportunity.DataDeEnvioDoBioLink__c</members>
 		<members>Opportunity.IgnorarAdimplenciaDoCartao__c</members>
