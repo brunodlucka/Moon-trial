@@ -28,6 +28,10 @@ public class BatchConsultaBiometriaFacialTest {
         request2.Named_Credential__c = 'ClearSaleBiometria';
         insert request2;
 
+        TriggerFlow__c tf = new TriggerFlow__c();
+        tf.Oportunidade_Trigger__c = true;  
+        insert tf;
+
    }
 
    @isTest 
