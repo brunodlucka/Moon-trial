@@ -106,7 +106,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
         
         StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
@@ -149,7 +149,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
 
         StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
@@ -180,7 +180,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
 
         StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoVerificacaoPostMock.setStaticResource('Unprocessable422Resource');
@@ -211,7 +211,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
 
         StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifyFailResource');
@@ -246,7 +246,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('CustomerResourceBadRequest');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         

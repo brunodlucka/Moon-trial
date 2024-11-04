@@ -89,6 +89,11 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <label>CPF com valores em aberto junto a Montreal</label>
             </value>
             <value>
+                <fullName>Recusado pela análise de crédito</fullName>
+                <default>false</default>
+                <label>Recusado pela análise de crédito</label>
+            </value>
+            <value>
                 <fullName>Segurança</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

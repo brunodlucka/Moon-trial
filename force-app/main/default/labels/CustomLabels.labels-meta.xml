@@ -1,35 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtDetalhesPreAnalise1Parcela</fullName>
-        <categories>DetalhesPreAnalise</categories>
-        <language>en_US</language>
+        <fullName>txtAjudaBBRealiza</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto Detalhes Pré-Análise 1 Parcela</shortDescription>
-        <value>Cliente apto para recorrência, com alta probabilidade de aprovação sem carência.</value>
-    </labels>
-    <labels>
-        <fullName>txtDetalhesPreAnalise3Parcelas</fullName>
-        <categories>DetalhesPreAnalise</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Texto Detalhes Pré-Análise 3 Parcelas</shortDescription>
-        <value>Cliente apto para recorrência, mas com alta probabilidade de aprovação com carência de 3 parcelas. Para maior chance de aprovação sem carência, ofertar pagamento via PIX ou cartão parcelado.</value>
-    </labels>
-    <labels>
-        <fullName>txtDetalhesPreAnalise6Parcelas</fullName>
-        <categories>DetalhesPreAnalise</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Texto Detalhes Pré-Análise 6 Parcelas</shortDescription>
-        <value>Cliente não está apto para a recorrência. Oferecer as formas de pagamento PIX à vista ou cartão parcelado.</value>
-    </labels>
-    <labels>
-        <fullName>txtDetalhesPreAnalise6ParcelasComLimite</fullName>
-        <categories>DetalhesPreAnalise</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Texto Detalhes Pré-Análise 6 Parcelas Com Limite</shortDescription>
-        <value>Oferecer as formas de pagamento PIX ou cartão parcelado para o cliente, pois não deverá conseguir aprovação na recorrência.</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>Exclusivo para clientes Banco do Brasil. Ao selecionar esta forma de pagamento e finalizar, será necessária uma tratativa diferenciada da nossa equipe e em alguns dias você receberá um e-mail com as instruções para realizar o pagamento.</value>
     </labels>
 </CustomLabels>
