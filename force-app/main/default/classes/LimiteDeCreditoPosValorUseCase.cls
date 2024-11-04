@@ -13,9 +13,8 @@ public class LimiteDeCreditoPosValorUseCase {
 
         for (Opportunity oportunidade : newRecordList) {
             if(devePassarPeloFluxo(oportunidade)){
-                if(calcularNovaCarencia(oportunidade)){
-                    oportunidadesParaAtualizar.add(oportunidade);
-                }
+                Opportunity oportunidadeParaAtualizar = calcularNovaCarencia(oportunidade);
+                if(oportunidadeParaAtualizar != null) oportunidadesParaAtualizar.add(oportunidadeParaAtualizar);
             }
         }
 
@@ -23,17 +22,18 @@ public class LimiteDeCreditoPosValorUseCase {
 
     }
 
-    private Boolean calcularNovaCarencia(Opportunity oportunidade){
+    private Opportunity calcularNovaCarencia(Opportunity oportunidade){
 
         Boolean deveConsultarCartaoNaVindi = false;
         Boolean deveAtualizarOportunidade  = false;
+        Opportunity oportunidadeParaAtualizar = new Opportunity();
+        oportunidadeParaAtualizar.id = oportunidade.Id;
 
         if(oportunidade.Amount > oportunidade.Limite_de_Credito__c){
 
-            oportunidade.Descricao_de_Pendencia__c = 'Valor da oportunidade é menor que o Limite de Crédito. Realizar análise manual!';
-            oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é menor que o Limite de Crédito. Realizar análise manual!';
+            oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
             deveAtualizarOportunidade = true;
-            return deveAtualizarOportunidade;
 
         }else {
 
@@ -41,23 +41,21 @@ public class LimiteDeCreditoPosValorUseCase {
 
                 when 'BB REALIZA' {
 
-                    oportunidade.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
+                    oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
                     deveAtualizarOportunidade = true;
-                    return deveAtualizarOportunidade;
 
                 }
                 when 'PIX' {
 
-                    oportunidade.Carencia__c = '1 parcela';
+                    oportunidadeParaAtualizar.Carencia__c = '1 parcela';
                     deveAtualizarOportunidade = true;
-                    return deveAtualizarOportunidade;
 
                 }
                 when 'CARTÃO DE CRÉDITO' {
 
-                    deveConsultarCartaoNaVindi = true;
+                    if(!oportunidade.IgnorarAdimplenciaDoCartao__c) deveConsultarCartaoNaVindi = true;
                     if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
-                        oportunidade.Carencia__c = '1 parcela';
+                        oportunidadeParaAtualizar.Carencia__c = '1 parcela';
                         deveAtualizarOportunidade = true;
                     }
                 }
@@ -68,8 +66,10 @@ public class LimiteDeCreditoPosValorUseCase {
             }else {
                 System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
             }
-            return deveAtualizarOportunidade;
         }
+
+        if(deveAtualizarOportunidade) return oportunidadeParaAtualizar;
+        return null;
     }
 
     @future (callout = true)
@@ -109,6 +109,7 @@ public class LimiteDeCreditoPosValorUseCase {
                         oportunidadeParaAtualizar.Bypass_Validacao__c = true;
                         oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de pagamento cadastrado não autorizado pela análise de crédito';
                         oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+                        oportunidadeParaAtualizar.Tipo_de_Pendencia__c = OpportunityPickListsValues.ANALISE_DE_CREDITO;
                         update oportunidadeParaAtualizar;
                         return;
                     }

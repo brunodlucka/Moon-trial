@@ -222,9 +222,11 @@ public class OpportunityRepository extends AbstractRepository {
                         DataDeConsultaDaBiometria__c,
                         ScoreBiometrico__c,
                         StatusDaBiometriaFacial__c,
-                        ClearSaleTransactionId__c
+                        ClearSaleTransactionId__c,
+                        Carencia__c
                 FROM Opportunity
                 WHERE ScoreBiometrico__c = :OpportunityPickListsValues.RESULTADO_PENDENTE
+                      AND StatusDaBiometriaFacial__c = :OpportunityPickListsValues.ENVIADA
                       AND ClearSaleTransactionId__c != null];
     }
 }

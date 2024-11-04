@@ -30,7 +30,7 @@ public without sharing class BatchConsultaBiometriaFacial implements Database.Ba
             for (Opportunity oportunidade : oportunidades) {
                 
                 ConsultaBiometriaFacialUseCase.ResultadoBiometria resultado = consultaBiometria.consultar(oportunidade.ClearSaleTransactionId__c, this.token);
-                oportunidadesParaAtualizar.add(consultaBiometria.atualizaOportunidadeComResultadoBiometria(resultado, oportunidade.Id));
+                oportunidadesParaAtualizar.add(consultaBiometria.atualizaOportunidadeComResultadoBiometria(resultado, oportunidade));
 
             }
 

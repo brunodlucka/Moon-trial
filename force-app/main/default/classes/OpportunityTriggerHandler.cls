@@ -21,6 +21,7 @@ public class OpportunityTriggerHandler {
         new ReprovarOppUpgradeComunidadeUseCase(oldRecordMap,newRecordList).executar();
         new PerderOppPorInadimplenciaUseCase(oldRecordMap,newRecordList).executar();
         new LimiteDeCreditoPosValorUseCase(oldRecordMap,newRecordList).executar();
+        new AprovarOportunidadeAutomacaoUseCase(oldRecordMap,newRecordList).executar();
         
     }
 

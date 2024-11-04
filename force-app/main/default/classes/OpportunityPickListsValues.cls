@@ -68,6 +68,7 @@ public class OpportunityPickListsValues {
     public static final String FALHA_PROCESSO_UPGRADE = 'Falha no processo de upgrade do plano';
     public static final String NAO_PAGAMENTO_PRIMEIRA_PARCELA = 'Não pagamento da primeira parcela';
     public static final String CPF_COM_VALORES_EM_ABERTO = 'CPF com valores em aberto junto a Montreal';
+    public static final String RECUSADO_PELA_ANALISE_CREDITO = 'Recusado pela análise de crédito';
     //Motivo do Insucesso
 
     //Recorrencia

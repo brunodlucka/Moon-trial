@@ -1,3 +1,4 @@
+// Test: BatchConsultaBiometriaFacialTest, ConsultarBiometriaFacialControllerTest
 public class ConsultaBiometriaFacialUseCase {
     
     public ResultadoBiometria consultar(String transactionId, String token){
@@ -23,10 +24,10 @@ public class ConsultaBiometriaFacialUseCase {
         return null;
     }
 
-    public Opportunity atualizaOportunidadeComResultadoBiometria(ResultadoBiometria resultado, String oportunidadeId){
+    public Opportunity atualizaOportunidadeComResultadoBiometria(ResultadoBiometria resultado, Opportunity oportunidade){
 
         Opportunity oportunidadeParaAtualizar = new Opportunity();
-        oportunidadeParaAtualizar.Id = oportunidadeId;
+        oportunidadeParaAtualizar.Id = oportunidade.Id;
         oportunidadeParaAtualizar.DataDeConsultaDaBiometria__c = Datetime.now();
 
         if(resultado != null){
@@ -40,8 +41,23 @@ public class ConsultaBiometriaFacialUseCase {
                     oportunidadeParaAtualizar.Descricao_de_Pendencia__c = resultado.message;
                 }
                 when 'DONE' {
-                    oportunidadeParaAtualizar.ScoreBiometrico__c = OpportunityPickListsValues.ALTA_PROBABILIDADE;
+                    oportunidadeParaAtualizar.ScoreBiometrico__c = obterScoreBiometrico(resultado.score);
                     oportunidadeParaAtualizar.StatusDaBiometriaFacial__c = OpportunityPickListsValues.CONCLUIDA;
+
+                    switch on oportunidadeParaAtualizar.ScoreBiometrico__c.toUpperCase() {
+                        when 'ALTA PROBABILIDADE' {}
+                        when 'MÉDIA PROBABILIDADE' {
+                            if(oportunidade.Carencia__c == '1 parcela'){
+                                oportunidadeParaAtualizar.Carencia__c = '3 parcelas';
+                            }
+                        }
+                        when 'BAIXA PROBABILIDADE' {
+                            oportunidadeParaAtualizar.Motivo_do_Insucesso__c = OpportunityPickListsValues.RECUSADO_PELA_ANALISE_CREDITO;
+                            oportunidadeParaAtualizar.Description = 'Biometria não aprovada';
+                            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Biometria não aprovada';
+                            oportunidadeParaAtualizar.StageName = OpportunityPickListsValues.FECHADOPERDIDO;
+                        }
+                    }
                 }
             }
 
@@ -50,6 +66,18 @@ public class ConsultaBiometriaFacialUseCase {
         }
 
         return oportunidadeParaAtualizar;
+
+    }
+
+    private String obterScoreBiometrico(Decimal score){
+
+        if(score <= 40){
+            return OpportunityPickListsValues.BAIXA_PROBABILIDADE;
+        }
+        if(score > 40 && score < 80){
+            return OpportunityPickListsValues.MEDIA_PROBABILIDADE;
+        }
+        return OpportunityPickListsValues.ALTA_PROBABILIDADE;
 
     }
 

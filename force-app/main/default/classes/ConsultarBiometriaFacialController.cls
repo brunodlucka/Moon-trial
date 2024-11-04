@@ -12,7 +12,7 @@ global without sharing class ConsultarBiometriaFacialController {
             Opportunity oportunidade = input.oportunidade;
 
             ConsultaBiometriaFacialUseCase.ResultadoBiometria resultado = consultaBiometria.consultar(oportunidade.ClearSaleTransactionId__c, token);
-            Opportunity oportunidadeParaAtualizar = consultaBiometria.atualizaOportunidadeComResultadoBiometria(resultado, oportunidade.Id);
+            Opportunity oportunidadeParaAtualizar = consultaBiometria.atualizaOportunidadeComResultadoBiometria(resultado, oportunidade);
 
             update oportunidadeParaAtualizar;
 
