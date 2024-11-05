@@ -74,7 +74,7 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         PricebookEntry entradaRenovacao = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1];
 
         Test.startTest();
-        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id).executar();
+        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id, true).executar();
         Test.stopTest();
 
         assinaturaAdesao = obterAssinaturaDeAdesao(assinaturaAdesao.Id);
@@ -116,7 +116,7 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         PricebookEntry entradaRenovacao = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1];
 
         Test.startTest();
-        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id).executar();
+        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id, false).executar();
         Test.stopTest();
 
         assinaturaAdesao = obterAssinaturaDeAdesao(assinaturaAdesao.Id);
@@ -150,7 +150,7 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         Exception excecao;
         Test.startTest();
         try {
-            new AnteciparRenovacaoAssinaturaUseCase(null, caso, entradaRenovacao.Id).executar();
+            new AnteciparRenovacaoAssinaturaUseCase(null, caso, entradaRenovacao.Id, true).executar();
         } catch (Exception ex) {
             excecao = ex;
         }
@@ -169,7 +169,8 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         return [SELECT Id,
                         Name,
                         StageName,
-                        Tipo_da_Oportunidade__c 
+                        Tipo_da_Oportunidade__c,
+                        Amount
                     FROM Opportunity 
                     WHERE Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ANTECIPACAO_RENOVACAO 
                     LIMIT 1];
@@ -189,7 +190,8 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
     private static SBQQ__Quote__c obterCotacaoDaAntecipacaoRenovacao(Id oportunidadeId) {
         return [SELECT Id,
                         SBQQ__Opportunity2__c,
-                        SBQQ__Status__c
+                        SBQQ__Status__c,
+                        SBQQ__NetAmount__c
                     FROM SBQQ__Quote__c 
                     WHERE SBQQ__Opportunity2__c =: oportunidadeId];
     }

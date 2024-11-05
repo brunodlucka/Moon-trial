@@ -10,7 +10,8 @@ public without sharing class AnteciparRenovacaoAssinaturaController {
             AnteciparRenovacaoAssinaturaUseCase.Saida saida = new AnteciparRenovacaoAssinaturaUseCase (
                 input.assinatura, 
                 input.caso, 
-                input.pricebookEntryId).executar();
+                input.pricebookEntryId,
+                input.adimplente).executar();
 
             output.converterDa(saida);
             outputs.add(output);
@@ -34,6 +35,9 @@ public without sharing class AnteciparRenovacaoAssinaturaController {
 
         @InvocableVariable (label='Id do Pricebook Entry' required=true)
         public String pricebookEntryId;
+
+        @InvocableVariable (label='Adimplente' required=true)
+        public Boolean adimplente;
     }
 
     public class FlowOutput {
