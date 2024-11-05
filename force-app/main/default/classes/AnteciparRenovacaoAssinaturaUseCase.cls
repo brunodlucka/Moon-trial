@@ -3,6 +3,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     SBQQ__Subscription__c assinatura;
     Case caso;
     String pricebookEntryId;
+    Boolean adimplente;
 
     ContractRepository contractRepo;
     AccountRepository accountRepo;
@@ -14,10 +15,11 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     PricebookRepository pricebookRepo;
     ContactRepository contactRepo;
 
-    public AnteciparRenovacaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case caso, String pricebookEntryId) {
+    public AnteciparRenovacaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case caso, String pricebookEntryId, Boolean adimplente) {
         this.assinatura = assinatura;
         this.caso = caso;
         this.pricebookEntryId = pricebookEntryId;
+        this.adimplente = adimplente;
         this.accountRepo = new AccountRepository();
         this.subscriptionRepo = new SubscriptionRepository();
         this.caseRepo = new CaseRepository();
@@ -33,17 +35,27 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         Account conta = this.accountRepo.obterPorId(this.caso.AccountId);
         Pricebook2 pricebook = this.pricebookRepo.obterPricebookDeRenovacao();
         Contact contato = this.contactRepo.obterContatoPrincipalDa(conta);
+        Decimal limiteDeCredito = conta.Limite_de_Credito__c;
 
         Savepoint sp = Database.setSavepoint();
         try {
             Opportunity oportunidade = criarOportunidade(conta, contato, pricebook);
             SBQQ__Quote__c cotacao = criarCotacao(conta, contato, oportunidade, pricebook);
             criarLinhaDeCotacao(cotacao);
-            aprovarCotacao(cotacao, oportunidade.Id);
+
+            SBQQ__Quote__c cotacaoComAmount = this.quoteRepo.obterPorId(cotacao.Id);
+
+            if(deveAjustarLimite(conta, cotacaoComAmount)){
+                limiteDeCredito = conta.Limite_de_Credito_Utilizado__c + (cotacaoComAmount.SBQQ__NetAmount__c > 0 ? cotacaoComAmount.SBQQ__NetAmount__c : this.assinatura.SBQQ__NetPrice__c);
+                conta.Limite_de_Credito__c = limiteDeCredito;
+                update conta;
+            }
+
+            aprovarCotacao(cotacaoComAmount, oportunidade.Id);
 
             atualizarCaso();
 
-            return montarSaida(conta, oportunidade);
+            return montarSaida(limiteDeCredito, oportunidade, cotacaoComAmount);
         }
         catch (Exception ex) {
             Database.rollback(sp);
@@ -51,12 +63,9 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         }
     }
 
-    private Saida montarSaida(Account conta, Opportunity oportunidade) {
+    private Saida montarSaida(Decimal limiteDeCredito, Opportunity oportunidade, SBQQ__Quote__c cotacao) {
         Saida saida = new Saida();
-        System.debug('Valor líquido da assinatura >>> ' + this.assinatura.SBQQ__NetPrice__c);
-        System.debug('Limite de crédito disponível na conta >>> ' + conta.Limite_Credito_Disponivel__c);
-        saida.limiteCreditoSuficiente = conta.Limite_Credito_Disponivel__c >= this.assinatura.SBQQ__NetPrice__c;
-        System.debug('Limite de crédito suficiente? ' + saida.limiteCreditoSuficiente);
+        saida.limiteCreditoSuficiente = limiteDeCredito >= (cotacao.SBQQ__NetAmount__c > 0 ? cotacao.SBQQ__NetAmount__c : this.assinatura.SBQQ__NetPrice__c);
         saida.oportunidadeId = oportunidade.Id;
         return saida;
     }
@@ -121,7 +130,6 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     }
 
     private void aprovarCotacao(SBQQ__Quote__c cotacao, Id oportunidadeId) {
-        cotacao = this.quoteRepo.obterPorId(cotacao.Id);
         cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__Opportunity2__c = oportunidadeId;
@@ -137,6 +145,10 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         this.caso.Status = CasePickListsValues.FINALIZADO;
 
         this.caseRepo.atualizar(this.caso);
+    }
+
+    private Boolean deveAjustarLimite(Account conta, SBQQ__Quote__c cotacao){
+        return (conta.Limite_Credito_Disponivel__c < cotacao.SBQQ__NetAmount__c) && this.adimplente;
     }
 
     public class Saida {
