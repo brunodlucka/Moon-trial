@@ -104,13 +104,13 @@ Flow criado para possibilitar a consulta manual da Biometria Facial (US 8536).</
     <formulas>
         <name>minutosDesdeAUltimaConsulta</name>
         <dataType>Number</dataType>
-        <expression>IF({!obterOportunidade.DataDeConsultaDaBiometria__c} != null, (NOW() - {!obterOportunidade.DataDeConsultaDaBiometria__c}) * 1440, 31)</expression>
+        <expression>(NOW() - {!obterOportunidade.DataDeConsultaDaBiometria__c}) * 1440</expression>
         <scale>0</scale>
     </formulas>
     <formulas>
         <name>validoParaNovaConsulta</name>
         <dataType>Boolean</dataType>
-        <expression>{!minutosDesdeAUltimaConsulta}  &gt; 30</expression>
+        <expression>OR(ISBLANK({!obterOportunidade.DataDeConsultaDaBiometria__c}), {!minutosDesdeAUltimaConsulta}  &gt; 30 )</expression>
     </formulas>
     <interviewLabel>Oportunidade - Screen Flow - Consultar Biometria {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Screen Flow - Consultar Biometria</label>
