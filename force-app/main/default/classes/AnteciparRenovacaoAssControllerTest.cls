@@ -72,6 +72,7 @@ public class AnteciparRenovacaoAssControllerTest {
         entrada.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         entrada.caso = TestUtils.obterPrimeiroCasoEncontrado();
         entrada.pricebookEntryId = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1].Id;
+        entrada.adimplente = true;
 
         Test.startTest();
         List<AnteciparRenovacaoAssinaturaController.FlowOutput> outputs = AnteciparRenovacaoAssinaturaController.executar (
