@@ -7,6 +7,10 @@
 		<members>AnteciparRenovacaoAssinaturaUseCaseTest</members>
 		<members>LimiteDeCreditoPosValorUseCase</members>
 		<members>LimiteDeCreditoPosValorUseCaseTest</members>
+		<members>AtualizarStageNameOportunidadeUseCase</members>
+		<members>AtualizarStageNameOptUseCaseTest</members>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

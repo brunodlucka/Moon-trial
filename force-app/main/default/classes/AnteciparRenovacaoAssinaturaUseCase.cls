@@ -43,11 +43,13 @@ public class AnteciparRenovacaoAssinaturaUseCase {
             SBQQ__Quote__c cotacao = criarCotacao(conta, contato, oportunidade, pricebook);
             criarLinhaDeCotacao(cotacao);
 
+            if(this.adimplente) sleep(2000); // Pausa de 2 segundo para tentar obter o resultado do CPQ durante a execução do Flow.
             SBQQ__Quote__c cotacaoComAmount = this.quoteRepo.obterPorId(cotacao.Id);
 
             if(deveAjustarLimite(conta, cotacaoComAmount)){
                 limiteDeCredito = conta.Limite_de_Credito_Utilizado__c + (cotacaoComAmount.SBQQ__NetAmount__c > 0 ? cotacaoComAmount.SBQQ__NetAmount__c : this.assinatura.SBQQ__NetPrice__c);
                 conta.Limite_de_Credito__c = limiteDeCredito;
+                System.debug('Novo limite --> ' + limiteDeCredito + ' | limite antigo --> ' + conta.Limite_de_Credito_Utilizado__c + ' | Net Amount Cotacao --> ' + cotacaoComAmount.SBQQ__NetAmount__c);
                 update conta;
             }
 
@@ -149,6 +151,14 @@ public class AnteciparRenovacaoAssinaturaUseCase {
 
     private Boolean deveAjustarLimite(Account conta, SBQQ__Quote__c cotacao){
         return (conta.Limite_Credito_Disponivel__c < cotacao.SBQQ__NetAmount__c) && this.adimplente;
+    }
+
+    private static void sleep(Integer milliseconds) {
+        Long startTime = System.now().getTime();
+        Long endTime = startTime + milliseconds;
+        while (System.now().getTime() < endTime) {
+            // Apenas espera enquanto o tempo atual é menor que o tempo final
+        }
     }
 
     public class Saida {
