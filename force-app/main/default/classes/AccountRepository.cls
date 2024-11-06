@@ -62,7 +62,6 @@ public class AccountRepository extends AbstractRepository {
                                 Codigo_IBGE__c,
                                 Data_Ulitma_Analise_Credito__c,
                                 Limite_Credito_Disponivel__c,
-                                Limite_de_Credito_Utilizado__c,
                                 Numero_do_Documento_1__c,
                                 Data_de_Nascimento__c,
                                 Numero_do_Documento_2__c,

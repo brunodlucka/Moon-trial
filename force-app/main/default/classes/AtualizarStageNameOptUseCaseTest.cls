@@ -259,7 +259,7 @@ public class AtualizarStageNameOptUseCaseTest {
         Boolean booleanTest;
 
         Test.startTest();
-        booleanTest = handler.cotacaoComValorDentroDoLimiteDoCliente(cotacoes[0], contaTeste, true);
+        booleanTest = handler.cotacaoComValorDentroDoLimiteDoCliente(cotacoes[0], contaTeste);
         Test.stopTest();
 
         System.assertEquals(true, booleanTest);

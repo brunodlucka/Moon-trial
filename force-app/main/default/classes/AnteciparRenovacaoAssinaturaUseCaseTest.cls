@@ -3,6 +3,9 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
 
     @TestSetup
     public static void criarDados() {
+
+        FaturaVindiCalloutBuilderTest.setupMockInitializer();
+
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Contrato_Trigger__c = true;
         checkBoxTrigger.SBQQ_Quote_Trigger__c = true;
@@ -109,6 +112,19 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         conta.Limite_de_Credito__c = 1;
         update conta;
+
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
+
 
         SBQQ__Subscription__c assinaturaAdesao = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
