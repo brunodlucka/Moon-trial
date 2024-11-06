@@ -43,7 +43,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
             SBQQ__Quote__c cotacao = criarCotacao(conta, contato, oportunidade, pricebook);
             criarLinhaDeCotacao(cotacao);
 
-            if(this.adimplente) sleep(2000); // Pausa de 2 segundo para tentar obter o resultado do CPQ durante a execução do Flow.
+            if(this.adimplente && !Test.isRunningTest()) sleep(2000); // Pausa de 2 segundo para tentar obter o resultado do CPQ durante a execução do Flow.
             SBQQ__Quote__c cotacaoComAmount = this.quoteRepo.obterPorId(cotacao.Id);
 
             if(deveAjustarLimite(conta, cotacaoComAmount)){
