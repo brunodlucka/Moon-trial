@@ -144,6 +144,9 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
 
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.Id = oportunidade.Id;
+        String remetente = ConfiguracaoEmpresaUtils.obterRemetente();
+
+        List<OrgWideEmailAddress> emailRemetenteId = [SELECT Id FROM OrgWideEmailAddress WHERE Address = :remetente];
 
         Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
 
@@ -152,6 +155,10 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
         mensagem.setWhatId(oportunidade.Id);
         mensagem.setTemplateId(templateId);
         mensagem.setSaveAsActivity(true);
+
+        if(emailRemetenteId.size() > 0){
+            mensagem.setOrgWideEmailAddressId(emailRemetenteId[0].Id);
+        }
 
         try {
             Messaging.sendEmail(new Messaging.SingleEmailMessage[] {mensagem});
