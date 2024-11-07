@@ -48,6 +48,11 @@
                 <label>Outros</label>
             </value>
             <value>
+                <fullName>Biometria não aprovada</fullName>
+                <default>false</default>
+                <label>Biometria não aprovada</label>
+            </value>
+            <value>
                 <fullName>Score baixo</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

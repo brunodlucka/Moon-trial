@@ -51,6 +51,7 @@ public class OpportunityPickListsValues {
 
     //Motivo da Pendência//
     public static final String METODO_DE_PAGAMENTO = 'Método de pagamento';
+    public static final String BIOMETRIA_NAO_APROVADA = 'Biometria não aprovada';
     //Motivo da Pendência//
 
     //Parecer do Analista//
