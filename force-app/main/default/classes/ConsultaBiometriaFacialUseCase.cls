@@ -56,7 +56,6 @@ public class ConsultaBiometriaFacialUseCase {
                             oportunidadeParaAtualizar.Description = 'Biometria não aprovada';
                             oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Biometria não aprovada';
                             oportunidadeParaAtualizar.StageName = OpportunityPickListsValues.FECHADOPERDIDO;
-                            oportunidadeParaAtualizar.Motivo_da_Pendencia__c = OpportunityPickListsValues.BIOMETRIA_NAO_APROVADA;
                             oportunidadeParaAtualizar.Motivo_da_Recusa__c = OpportunityPickListsValues.BIOMETRIA_NAO_APROVADA;
                         }
                     }
