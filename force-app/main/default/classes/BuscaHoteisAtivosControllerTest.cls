@@ -12,6 +12,18 @@ public class BuscaHoteisAtivosControllerTest {
         hotel.Amenidades__c = '{"RoomAmenities":[{"RoomAmenity":"Cofre","Code":"92"},{"RoomAmenity":"Internet Wireless","Code":"123"},{"RoomAmenity":"Frigobar","Code":"88"},{"RoomAmenity":"TV a Cabo","Code":"18"},{"RoomAmenity":"Ar Condicionado","Code":"2"},{"RoomAmenity":"220V","Code":"115"},{"RoomAmenity":"Banheiro privado","Code":"85"}],"HotelAmenities":[{"HotelAmenity":"Recepção 24 horas","Code":"1"},{"HotelAmenity":"Estacionamento Gratuito","Code":"42"},{"HotelAmenity":"Internet sem fio","Code":"10021"},{"HotelAmenity":"Wifi Gratuito","Code":"10007"}]}';
         insert hotel;
 
+        Amenidade__c amenidadeNormalizada = new Amenidade__c();
+        amenidadeNormalizada.RecordTypeId = AmenidadeTipoDeRegistro.HOTEL_NORMALIZADO;
+        amenidadeNormalizada.Name = 'Wifi';
+        insert amenidadeNormalizada;
+
+        Amenidade__c amenidade = new Amenidade__c();
+        amenidade.RecordTypeId = AmenidadeTipoDeRegistro.HOTEL;
+        amenidade.Codigo__c = 10007;
+        amenidade.Name = 'Wifi Gratuito';
+        amenidade.AmenidadeNormalizada__c = amenidadeNormalizada.Id;
+        insert amenidade;
+
     }
 
     @isTest

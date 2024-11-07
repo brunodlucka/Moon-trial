@@ -10,8 +10,12 @@ public class AmenidadeTipoDeRegistroTest {
     public static void deveConterTiposDeRegistroValidos () {
         RecordType hotel = obterTipoDeRegistro('Hotel');
         RecordType quarto = obterTipoDeRegistro('Quarto');
+        RecordType hotelNormalizado = obterTipoDeRegistro('HotelNormalizado');
+        RecordType quartoNormalizado = obterTipoDeRegistro('QuartoNormalizado');
 
         System.assertEquals(AmenidadeTipoDeRegistro.HOTEL, hotel.Id);
         System.assertEquals(AmenidadeTipoDeRegistro.QUARTO, quarto.Id);
+        System.assertEquals(AmenidadeTipoDeRegistro.HOTEL_NORMALIZADO, hotelNormalizado.Id);
+        System.assertEquals(AmenidadeTipoDeRegistro.QUARTO_NORMALIZADO, quartoNormalizado.Id);
     }
 }
