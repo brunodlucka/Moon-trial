@@ -31,7 +31,7 @@ public class LimiteDeCreditoPosValorUseCase {
 
         if(oportunidade.Amount > oportunidade.Limite_de_Credito__c){
 
-            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é menor que o Limite de Crédito. Realizar análise manual!';
+            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é maior que o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
             oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
             deveAtualizarOportunidade = true;
 
