@@ -30,6 +30,7 @@
 		<members>Opportunity.DataDeConsultaDaBiometria__c</members>
 		<members>Opportunity.DataDeEnvioDoBioLink__c</members>
 		<members>Opportunity.IgnorarAdimplenciaDoCartao__c</members>
+		<members>Opportunity.Motivo_da_Recusa__c</members>
 		<members>Opportunity.Motivo_do_Insucesso__c</members>
 		<members>Opportunity.ScoreBiometrico__c</members>
 		<members>Opportunity.StatusDaBiometriaFacial__c</members>

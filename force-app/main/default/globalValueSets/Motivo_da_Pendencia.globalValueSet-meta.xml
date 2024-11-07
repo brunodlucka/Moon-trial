@@ -26,6 +26,11 @@
         <label>Método de pagamento</label>
     </customValue>
     <customValue>
+        <fullName>Biometria não aprovada</fullName>
+        <default>false</default>
+        <label>Biometria não aprovada</label>
+    </customValue>
+    <customValue>
         <fullName>Análise de Crédito</fullName>
         <default>false</default>
         <isActive>false</isActive>
