@@ -2,8 +2,10 @@
 global with sharing class BuscaHoteisAtivosController {
 
     private static AdministracaoHotelariaRepository administracaoHotelariaRepo = new AdministracaoHotelariaRepository();
-    private static List<Integer> codigosAmenidadesGeral = new List<Integer>();
-    private static Map<Integer,Amenidade__c> amenidadesMap = new Map<Integer,Amenidade__c>();
+    private static List<Integer> codigosAmenidadesHotelGeral = new List<Integer>();
+    private static List<Integer> codigosAmenidadesQuartoGeral = new List<Integer>();
+    private static Map<Integer,Amenidade__c> amenidadesHotelMap = new Map<Integer,Amenidade__c>();
+    private static Map<Integer,Amenidade__c> amenidadesQuartoMap = new Map<Integer,Amenidade__c>();
 
     @HttpGet
     global static void obterRegistros() {
@@ -104,14 +106,19 @@ global with sharing class BuscaHoteisAtivosController {
 
         List<Amenidade__c> amenidadesLista = [SELECT Codigo__c, 
                                           AmenidadeNormalizada__r.Name,
-                                          AmenidadeNormalizada__r.CodigoUnico__c
+                                          AmenidadeNormalizada__r.CodigoUnico__c,
+                                          RecordTypeId
                                    FROM Amenidade__c 
                                    WHERE Codigo__c != null
-                                    AND RecordTypeId = :AmenidadeTipoDeRegistro.HOTEL 
+                                    AND (RecordTypeId = :AmenidadeTipoDeRegistro.HOTEL OR RecordTypeId = :AmenidadeTipoDeRegistro.QUARTO)
                                     AND AmenidadeNormalizada__c != null];
 
         for(Amenidade__c amenidade : amenidadesLista){
-            amenidadesMap.put(Integer.valueOf(amenidade.Codigo__c),amenidade);
+            if(amenidade.RecordTypeId == AmenidadeTipoDeRegistro.HOTEL){
+                amenidadesHotelMap.put(Integer.valueOf(amenidade.Codigo__c),amenidade);
+            }else {
+                amenidadesQuartoMap.put(Integer.valueOf(amenidade.Codigo__c),amenidade);
+            }
         }
     }
 
@@ -119,21 +126,32 @@ global with sharing class BuscaHoteisAtivosController {
 
         if(String.isEmpty(json)) return null;
         
-        List<Integer> codigoAmenidadesLista = new List<Integer>();
+        List<Integer> codigoAmenidadesHotelLista = new List<Integer>();
+        List<Integer> codigoAmenidadesQuartoLista = new List<Integer>();
         List<Integer> codigoUnicoSalesforceLista = new List<Integer>();
-
 
         Amenidades hotelAmenidades = (Amenidades) System.JSON.deserialize(json.stripHtmlTags(), Amenidades.class);
 
         for(HotelAmenities amenidade : hotelAmenidades.HotelAmenities){
-            codigoAmenidadesLista.add(Integer.ValueOf(amenidade.code));
-            if(amenidadesMap.get(Integer.ValueOf(amenidade.code)) != null){
+            
+            codigoAmenidadesHotelLista.add(Integer.ValueOf(amenidade.code));
+            if(amenidadesHotelMap.get(Integer.ValueOf(amenidade.code)) != null){
                 codigoUnicoSalesforceLista.add(
-                Integer.ValueOf(amenidadesMap.get(Integer.ValueOf(amenidade.code)).AmenidadeNormalizada__r.CodigoUnico__c));
+                Integer.ValueOf(amenidadesHotelMap.get(Integer.ValueOf(amenidade.code)).AmenidadeNormalizada__r.CodigoUnico__c));
             }
         }
 
-        if(codigoAmenidadesLista.size() > 0) codigosAmenidadesGeral.addAll(codigoAmenidadesLista);
+        for(RoomAmenities amenidadeQuarto : hotelAmenidades.RoomAmenities){
+
+            codigoAmenidadesQuartoLista.add(Integer.ValueOf(amenidadeQuarto.code));
+            if(amenidadesQuartoMap.get(Integer.ValueOf(amenidadeQuarto.code)) != null){
+                codigoUnicoSalesforceLista.add(
+                Integer.ValueOf(amenidadesQuartoMap.get(Integer.ValueOf(amenidadeQuarto.code)).AmenidadeNormalizada__r.CodigoUnico__c));
+            }
+        }
+
+        if(codigoAmenidadesHotelLista.size() > 0) codigosAmenidadesHotelGeral.addAll(codigoAmenidadesHotelLista);
+        if(codigoAmenidadesQuartoLista.size() > 0) codigosAmenidadesQuartoGeral.addAll(codigoAmenidadesQuartoLista);
 
         return codigoUnicoSalesforceLista;
     }
@@ -143,16 +161,33 @@ global with sharing class BuscaHoteisAtivosController {
         List<AmenidadesGeral> amenidadesGeralLista = new List<AmenidadesGeral>();
         Map<Integer,Integer> controleDuplicados = new Map<Integer,Integer>();
 
-        if(codigosAmenidadesGeral.size() > 0){
-            for (Integer codigo : codigosAmenidadesGeral) {
-                if(amenidadesMap.get(codigo) != null){
+        if(codigosAmenidadesHotelGeral.size() > 0 || codigosAmenidadesQuartoGeral.size() > 0){
+            for (Integer codigo : codigosAmenidadesHotelGeral) {
+                if(amenidadesHotelMap.get(codigo) != null){
 
-                    Integer codigoUnico = Integer.valueOf(amenidadesMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+                    Integer codigoUnico = Integer.valueOf(amenidadesHotelMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
 
                     if(!controleDuplicados.containsKey(codigoUnico)){
                         AmenidadesGeral amenidadeGeral = new AmenidadesGeral();
-                        amenidadeGeral.nome = amenidadesMap.get(codigo).AmenidadeNormalizada__r.Name;
-                        amenidadeGeral.codigo = Integer.valueOf(amenidadesMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+                        amenidadeGeral.nome = amenidadesHotelMap.get(codigo).AmenidadeNormalizada__r.Name;
+                        amenidadeGeral.codigo = Integer.valueOf(amenidadesHotelMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+                        amenidadesGeralLista.add(amenidadeGeral);
+
+                        controleDuplicados.put(codigoUnico,codigoUnico);
+                    }
+                    
+                }                
+            }
+
+            for (Integer codigo : codigosAmenidadesQuartoGeral) {
+                if(amenidadesQuartoMap.get(codigo) != null){
+
+                    Integer codigoUnico = Integer.valueOf(amenidadesQuartoMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+
+                    if(!controleDuplicados.containsKey(codigoUnico)){
+                        AmenidadesGeral amenidadeGeral = new AmenidadesGeral();
+                        amenidadeGeral.nome = amenidadesQuartoMap.get(codigo).AmenidadeNormalizada__r.Name;
+                        amenidadeGeral.codigo = Integer.valueOf(amenidadesQuartoMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
                         amenidadesGeralLista.add(amenidadeGeral);
 
                         controleDuplicados.put(codigoUnico,codigoUnico);
@@ -210,7 +245,7 @@ global with sharing class BuscaHoteisAtivosController {
     }
 
     public class Amenidades{
-        //public List<RoomAmenities> RoomAmenities;
+        public List<RoomAmenities> RoomAmenities;
         public List<HotelAmenities> HotelAmenities;
     }
 
@@ -218,8 +253,8 @@ global with sharing class BuscaHoteisAtivosController {
         public String Code;
     }
 
-    //public class RoomAmenities {
-    //    public String RoomAmenity;
-    //    public String Code;
-    //}
+    public class RoomAmenities {
+        public String RoomAmenity;
+        public String Code;
+    }
 }
