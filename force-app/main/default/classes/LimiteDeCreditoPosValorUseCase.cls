@@ -26,12 +26,14 @@ public class LimiteDeCreditoPosValorUseCase {
 
         Boolean deveConsultarCartaoNaVindi = false;
         Boolean deveAtualizarOportunidade  = false;
+        Boolean deveEnviarBiometria = true;
+        Boolean origemSite = oportunidade.Origem_da_Oportunidade__c == OpportunityPickListsValues.SITE;
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.id = oportunidade.Id;
 
         if(oportunidade.Amount > oportunidade.Limite_de_Credito__c){
 
-            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é maior que o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
+            if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é maior que o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
             oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
             deveAtualizarOportunidade = true;
 
@@ -40,8 +42,8 @@ public class LimiteDeCreditoPosValorUseCase {
             switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
 
                 when 'BB REALIZA' {
-
-                    oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
+                    deveEnviarBiometria = false;
+                    if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
                     deveAtualizarOportunidade = true;
 
                 }
@@ -64,7 +66,7 @@ public class LimiteDeCreditoPosValorUseCase {
             if(deveConsultarCartaoNaVindi){
                 validarAdimplenciaNoCartao(oportunidade.Id);
             }else {
-                System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
+                if(deveEnviarBiometria) System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
             }
         }
 
