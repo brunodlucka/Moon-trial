@@ -42,5 +42,13 @@ public without sharing class BatchConsultaBiometriaFacial implements Database.Ba
         
     }
 
-    public void finish(Database.BatchableContext bc) {}
+    public void finish(Database.BatchableContext bc) {
+
+        Datetime dataAtual = Datetime.now();
+        Integer hora = dataAtual.hour();
+
+        if(hora >= 8 && hora <= 23){
+            String cronID = System.scheduleBatch(this, 'BatchConsultaBiometriaFacial', 10);   
+        }
+    }
 }
