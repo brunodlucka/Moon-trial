@@ -74,10 +74,14 @@ public class ConsultaBiometriaFacialUseCase {
 
         System.debug(' <<<<<<< score ------>>>>> '+ score);
 
-        if(score <= 40){
+        //Se o resultado for menor ou igual a 39: Baixa probabilidade
+        //Se o resultado for maior ou igual a 40 e menor ou igual a 59: Média probabilidade
+        //Se o resultado for maior ou igual a 60: Alta probabilidade
+
+        if(score <= 39){
             return OpportunityPickListsValues.BAIXA_PROBABILIDADE;
         }
-        if(score > 40 && score < 80){
+        if(score >= 40 && score <= 59){
             return OpportunityPickListsValues.MEDIA_PROBABILIDADE;
         }
         return OpportunityPickListsValues.ALTA_PROBABILIDADE;
