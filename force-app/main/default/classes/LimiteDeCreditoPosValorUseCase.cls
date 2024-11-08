@@ -26,7 +26,7 @@ public class LimiteDeCreditoPosValorUseCase {
 
         Boolean deveConsultarCartaoNaVindi = false;
         Boolean deveAtualizarOportunidade  = false;
-        Boolean deveEnviarBiometria = true;
+        Boolean deveEnviarBiometria = (oportunidade.Biolink__c == null);
         Boolean origemSite = oportunidade.Origem_da_Oportunidade__c == OpportunityPickListsValues.SITE;
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.id = oportunidade.Id;
