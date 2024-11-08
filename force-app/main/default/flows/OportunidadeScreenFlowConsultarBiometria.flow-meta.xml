@@ -80,13 +80,6 @@
                     <stringValue>Enviada</stringValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>validoParaNovaConsulta</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>ConsultarBiometriaFacial</targetReference>
             </connector>
@@ -213,7 +206,7 @@ Flow criado para possibilitar a consulta manual da Biometria Facial (US 8536).</
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtOportunidadeInvalida</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;ATENÇÃO&lt;/strong&gt;: A Oportunidade não possui os critérios para consulta.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;É necessário que o BioLink tenha sido enviado ao cliente e o Transaction Id precisa estar preenchido.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Além disso, o intervalo entre consultas deve ser de ao menos 30 minutos.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;ATENÇÃO&lt;/strong&gt;: A Oportunidade &lt;strong&gt;não &lt;/strong&gt;possui os critérios para consulta.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;É necessário que o BioLink tenha sido enviado ao cliente e o Transaction Id precisa estar preenchido.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -226,60 +219,6 @@ Flow criado para possibilitar a consulta manual da Biometria Facial (US 8536).</
             </fields>
             <fields>
                 <name>InvalidoParaConsulta_Section1_Column3</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <fields>
-            <name>InvalidoParaConsulta_Section2</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>InvalidoParaConsulta_Section2_Column1</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>InvalidoParaConsulta_Section2_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txtMinutos</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Minutos desde a última consulta&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;: &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!minutosDesdeAUltimaConsulta}&lt;/strong&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>validoParaNovaConsulta</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <booleanValue>false</booleanValue>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>InvalidoParaConsulta_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
