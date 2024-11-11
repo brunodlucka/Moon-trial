@@ -52,7 +52,8 @@ public class OpportunityRepository extends AbstractRepository {
                         CPF__c,
                         Tipo_da_Oportunidade__c,
                         SBQQ__Contracted__c,
-                        Data_do_Limite_de_Credito__c
+                        Data_do_Limite_de_Credito__c,
+                        AdimplenteNaAntecipacaoRenovacao__c
                 FROM Opportunity
                 WHERE Id IN : opportunityIds];
     }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AdimplenteNaAntecipacaoRenovacao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>11/11/2024 - Junior Zandrowski
+Campo de controle para fluxos automáticos de análise de crédito (US 8539).</description>
+    <externalId>false</externalId>
+    <label>Adimplente na Antecipação Renovação</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
