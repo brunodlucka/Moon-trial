@@ -257,9 +257,12 @@ public class AtualizarStageNameOptUseCaseTest {
         Account contaTeste = TestUtils.obterPrimeiraContaEncontrada();
         AtualizarStageNameOportunidadeUseCase handler = new AtualizarStageNameOportunidadeUseCase(cotacoes);
         Boolean booleanTest;
+        Opportunity opt = new Opportunity();
+        opt.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+        opt.AdimplenteNaAntecipacaoRenovacao__c = true;
 
         Test.startTest();
-        booleanTest = handler.cotacaoComValorDentroDoLimiteDoCliente(cotacoes[0], contaTeste);
+        booleanTest = handler.cotacaoComValorDentroDoLimiteDoCliente(cotacoes[0], contaTeste, opt);
         Test.stopTest();
 
         System.assertEquals(true, booleanTest);
