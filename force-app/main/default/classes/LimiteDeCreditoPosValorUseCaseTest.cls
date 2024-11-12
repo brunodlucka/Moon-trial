@@ -99,7 +99,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
 
         List<Opportunity> oportunidadeListaResultado = [SELECT Id, Descricao_de_Pendencia__c FROM Opportunity];
 
-        System.assertEquals('Método de Pagamento BB Realiza. Realizar análise manual!', oportunidadeListaResultado[0].Descricao_de_Pendencia__c);
+        System.assertEquals('Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.', oportunidadeListaResultado[0].Descricao_de_Pendencia__c);
 
     }
 
