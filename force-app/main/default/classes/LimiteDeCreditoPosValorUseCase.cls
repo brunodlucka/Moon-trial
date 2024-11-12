@@ -43,7 +43,7 @@ public class LimiteDeCreditoPosValorUseCase {
 
                 when 'BB REALIZA' {
                     deveEnviarBiometria = false;
-                    if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Realizar análise manual!';
+                    if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.';
                     deveAtualizarOportunidade = true;
 
                 }
