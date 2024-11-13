@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Junior Zandrowski - 18/10/2024
+
+MDT criado para guardar os valores padrão para o cálculo de limite de crédito (US 8535).</description>
+    <label>Parâmetros Limite de Crédito</label>
+    <pluralLabel>Parâmetros Limites de Crédito</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

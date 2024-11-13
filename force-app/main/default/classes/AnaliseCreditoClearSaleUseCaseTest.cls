@@ -79,7 +79,7 @@ public class AnaliseCreditoClearSaleUseCaseTest {
 
     @isTest 
     static void atualizarOportunidadeAtualComConsultaExistenteTest(){
-        Opportunity op = [SELECT Id FROM Opportunity LIMIT 1];
+        Opportunity op = [SELECT Id,Tipo_da_Oportunidade__c FROM Opportunity LIMIT 1];
         Account conta = [SELECT Id FROM Account LIMIT 1];
         Contact contato = [SELECT Id FROM Contact LIMIT 1];
         Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, false);
