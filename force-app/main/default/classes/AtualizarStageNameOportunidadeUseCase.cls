@@ -9,12 +9,14 @@ public class AtualizarStageNameOportunidadeUseCase {
     private List<Opportunity> listaOportunidadesToUpdate;
     private OpportunityRepository opportunityRepo;
     private AccountRepository accountRepo;
+    private List<Account> contasParaAtualizarLimite;
 
     public AtualizarStageNameOportunidadeUseCase(List<SBQQ__Quote__c> newRecordList) {
         this.newRecordList = newRecordList;
         this.listaOportunidadesToUpdate = new List<Opportunity>();
         this.opportunityRepo = new OpportunityRepository();
         this.accountRepo = new AccountRepository();
+        this.contasParaAtualizarLimite = new List<Account>();
     }
 
     public List<String> getIdsOportunidades(List<SBQQ__Quote__c> quotes) {
@@ -59,7 +61,7 @@ public class AtualizarStageNameOportunidadeUseCase {
             Account conta = contasMap.get(quote.SBQQ__Account__c);
 
             if((verificarSeTipoDaOportunidadeEIgualAdicaoDeDiarias(op,quote) || verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(op, quote)) && cpqTerminouCalculos(quote)) {
-                if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta) && dataVigenteDaAnaliseDeCredito(conta)) {
+                if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta, op) && dataVigenteDaAnaliseDeCredito(conta)) {
                     System.debug('tudo esta dentro do limite do cliente');
                     ganharOportunidade(op, conta, quote, true);
                 }else{
@@ -68,7 +70,7 @@ public class AtualizarStageNameOportunidadeUseCase {
                 }
                 listaOportunidadesToUpdate.add(op);
             }else if(verificarSeTipoDaOportunidadeEIgualUpgradePlano(op, quote)){
-                if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta) && dataVigenteDaAnaliseDeCredito(conta)) {
+                if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta, op) && dataVigenteDaAnaliseDeCredito(conta)) {
                     ganharOportunidade(op, conta, quote, false);
                 }else{
                     passarParaAnaliseDeCredito(op, conta, quote);
@@ -80,6 +82,7 @@ public class AtualizarStageNameOportunidadeUseCase {
             if(listaOportunidadesToUpdate.size() > 0) {
                 opportunityRepo.atualizar(listaOportunidadesToUpdate);
             }
+            if(this.contasParaAtualizarLimite.size() > 0) this.accountRepo.atualizar(this.contasParaAtualizarLimite);
         }catch(Exception e) {
             new Log().excecao(e);
         }
@@ -110,9 +113,22 @@ public class AtualizarStageNameOportunidadeUseCase {
             cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
     }
 
-    public Boolean cotacaoComValorDentroDoLimiteDoCliente(SBQQ__Quote__c cotacao, Account conta) {
-        Boolean resp = cotacao.SBQQ__NetAmount__c <= conta.Limite_Credito_Disponivel__c;
-        return cotacao.SBQQ__NetAmount__c <= conta.Limite_Credito_Disponivel__c;
+    public Boolean cotacaoComValorDentroDoLimiteDoCliente(SBQQ__Quote__c cotacao, Account conta, Opportunity opt) {
+
+        Boolean possuiLimite = cotacao.SBQQ__NetAmount__c <= conta.Limite_Credito_Disponivel__c;
+
+        if(deveAjustarLimite(possuiLimite,opt)){
+            Account contaParaAtualizarLimite = new Account();
+            contaParaAtualizarLimite.Id = conta.Id;
+            contaParaAtualizarLimite.Limite_de_Credito__c = conta.Limite_de_Credito_Utilizado__c + cotacao.SBQQ__NetAmount__c;
+            this.contasParaAtualizarLimite.add(contaParaAtualizarLimite);
+            return true;
+        }
+        return possuiLimite;
+    }
+
+    private Boolean deveAjustarLimite(Boolean possuiLimite, Opportunity opt){
+        return possuiLimite == false && opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO && opt.AdimplenteNaAntecipacaoRenovacao__c == true;
     }
 
     public Boolean dataVigenteDaAnaliseDeCredito(Account conta) {

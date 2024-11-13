@@ -52,7 +52,8 @@ public class OpportunityRepository extends AbstractRepository {
                         CPF__c,
                         Tipo_da_Oportunidade__c,
                         SBQQ__Contracted__c,
-                        Data_do_Limite_de_Credito__c
+                        Data_do_Limite_de_Credito__c,
+                        AdimplenteNaAntecipacaoRenovacao__c
                 FROM Opportunity
                 WHERE Id IN : opportunityIds];
     }
@@ -227,7 +228,6 @@ public class OpportunityRepository extends AbstractRepository {
                 FROM Opportunity
                 WHERE ScoreBiometrico__c = :OpportunityPickListsValues.RESULTADO_PENDENTE
                       AND StatusDaBiometriaFacial__c = :OpportunityPickListsValues.ENVIADA
-                      AND ClearSaleTransactionId__c != null
-                      AND StageName = :OpportunityPickListsValues.ANALISE_CREDITO];
+                      AND ClearSaleTransactionId__c != null];
     }
 }
