@@ -55,6 +55,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>CPF com valores em aberto junto a Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Cancelamento do contrato filho</fullName>
             <default>false</default>
         </values>

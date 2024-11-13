@@ -1,13 +1,32 @@
 public class ControleAdimplenciaVindiUseCase {
-    public AccountRepository repositiorioDeConta;
-    public CobrancaVindiCallout cobrancaVindiCallout;
+    private AccountRepository repositiorioDeConta;
+    private FaturaVindiCallout faturaVindiCallout;
+    private ClienteVindiCallout clienteVindiCallout;
+    Log log;
 
     private static final Boolean ADIMPLENTE = true;
     private static final Boolean INADIMPLENTE = false;
 
-    public ControleAdimplenciaVindiUseCase () {
+    public ControleAdimplenciaVindiUseCase() {
+        
         repositiorioDeConta = new AccountRepository();
-        cobrancaVindiCallout = new CobrancaVindiCallout();
+        faturaVindiCallout = new FaturaVindiCallout();
+        log = new Log();
+        clienteVindiCallout = new ClienteVindiCallout(log);
+    }
+
+    public Boolean consultarPeloCPF(String CPF){
+
+        ClienteVindiCallOut.CustomerResponse customerResponse = clienteVindiCallout.consultarPorCpf(CPF);
+        if(customerResponse.falhaNaChamada()) return ADIMPLENTE;
+
+        for (ClienteVindiCallOut.Customer cliente : customerResponse.customers) {
+            if(!consultar(cliente.id)){
+                return INADIMPLENTE;
+            }
+        }
+        return ADIMPLENTE;
+
     }
 
     public Boolean consultarPeloIdDaConta (String idDaConta) {
@@ -25,34 +44,48 @@ public class ControleAdimplenciaVindiUseCase {
     }
 
     public Boolean consultar(String idVindi) {
-        CobrancaVindiCallout.ChargeResponse resposta = cobrancaVindiCallout.consultarCobrancasAbertasPeloIdDoCliente(idVindi);
+        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarFaturasEmAberto(idVindi);
 
-        if (resposta.naoTemCobrancas()) {return ADIMPLENTE;}
-
-        for(CobrancaVindiCallout.Charge cobranca : resposta.charges) {
-            if(atendeuRequisitosParaSerConsideradoInadimplente(cobranca)) {
+        if (resposta.bills?.size() == 0) {return ADIMPLENTE;}
+        // Optei por manter essa regra aqui, mesmo tentado a trazer ela pra dentro do FaturaVindiCallout.BillResponse 
+        
+        resposta.bills.sort(new AscBillExtensionComparator());
+        
+        for(FaturaVindiCallout.BillExtension fatura : resposta.bills) {
+            if(atendeuRequisitosParaSerConsideradoInadimplente(fatura)) {
                 return INADIMPLENTE;
             }
         }
         return ADIMPLENTE;
     }
 
-    private Boolean atendeuRequisitosParaSerConsideradoInadimplente(CobrancaVindiCallout.Charge cobranca) {
-        return 
-        cobranca.isCartaoDeCredito()
-        ||
-        cobranca.isBoleto()
-        ||
-        (cobranca.isDebitoEmConta() && cobranca.due_at < obterDataDeVencimentoParametrizada());
-    }
+    private Boolean atendeuRequisitosParaSerConsideradoInadimplente(FaturaVindiCallout.BillExtension fatura) {
+        
+        if(fatura?.period?.end_at < fatura.created_at) return true; // fatura foi gerada no futuro para um período no passado.
 
-    private Datetime obterDataDeVencimentoParametrizada() {
-        Datetime dataHoraAtual = Datetime.now(); 
-        Datetime dataHoraAtualLocal = Datetime.newInstanceGMT(dataHoraAtual.date(), dataHoraAtual.time()); 
+        FaturaVindiCallout.Charge cobranca = fatura.getOriginalCharge();
 
-        return dataHoraAtualLocal.addDays(-ConfiguracaoEmpresaUtils.obterDiaParaConsultarAdimplencia());
+        if(cobranca?.isCartaoDeCredito()) return true;
+
+        Integer compensacaoBancaria = cobranca.isCartaoDeCredito() ? 0 : ConfiguracaoEmpresaUtils.obterHorasParaCompensacaoBancaria();
+
+        DateTime dataLimiteAdmplencia = CSUtils.offsetToLocalDateTime(cobranca.due_at.addHours(compensacaoBancaria));
+
+        return dataLimiteAdmplencia < Datetime.now();
     }
 
     public class ContaSemIdVindiException extends Exception {}
     public class ContaNaoEncontradaException extends Exception {}
+
+    public class AscBillExtensionComparator implements Comparator<FaturaVindiCallout.BillExtension> {
+   
+        public Integer compare(FaturaVindiCallout.BillExtension billLeft, FaturaVindiCallout.BillExtension billRight) { 
+
+            return (Integer)(billLeft.created_at.getTime() - billRight.created_at.getTime());
+
+        }
+   
+    }
+
+  
 }

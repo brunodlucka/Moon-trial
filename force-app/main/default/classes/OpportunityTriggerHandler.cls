@@ -19,6 +19,7 @@ public class OpportunityTriggerHandler {
         new AnaliseCreditoClearSaleUseCase(oldRecordMap,newRecordList).executar();
         new FinalizarLeadsDuplicadosUseCase(oldRecordMap,newRecordList).executar();
         new ReprovarOppUpgradeComunidadeUseCase(oldRecordMap,newRecordList).executar();
+        new PerderOppPorInadimplenciaUseCase(oldRecordMap,newRecordList).executar();
     }
 
     public void onBeforeUpdate(){
