@@ -6,7 +6,6 @@
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
-    <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
@@ -46,6 +45,11 @@
                 <fullName>Outros</fullName>
                 <default>false</default>
                 <label>Outros</label>
+            </value>
+            <value>
+                <fullName>Biometria não aprovada</fullName>
+                <default>false</default>
+                <label>Biometria não aprovada</label>
             </value>
             <value>
                 <fullName>Score baixo</fullName>

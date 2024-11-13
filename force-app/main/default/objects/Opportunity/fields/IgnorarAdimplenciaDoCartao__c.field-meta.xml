@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IgnorarAdimplenciaDoCartao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>04/11/2024 - Junior Zandrowski. 
+Campo criado para validação de fluxos em sandbox, pois os cartões de teste da Vindi possuem diversas contas inadimplentes.</description>
+    <externalId>false</externalId>
+    <label>Ignorar Adimplencia do Cartão</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

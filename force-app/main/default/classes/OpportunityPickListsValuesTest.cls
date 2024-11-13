@@ -42,5 +42,14 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Não pagamento da primeira parcela', OpportunityPickListsValues.NAO_PAGAMENTO_PRIMEIRA_PARCELA);
         System.assertEquals('Falha na Vindi', OpportunityPickListsValues.FALHA_VINDI);
         System.assertEquals('CPF com valores em aberto junto a Montreal', OpportunityPickListsValues.CPF_COM_VALORES_EM_ABERTO);
-    }
+        System.assertEquals('Enviada', OpportunityPickListsValues.ENVIADA);
+        System.assertEquals('Concluída', OpportunityPickListsValues.CONCLUIDA);
+        System.assertEquals('Falha no Envio', OpportunityPickListsValues.FALHA_NO_ENVIO);
+        System.assertEquals('Pendente', OpportunityPickListsValues.RESULTADO_PENDENTE);
+        System.assertEquals('Falha ao Consultar', OpportunityPickListsValues.FALHA_AO_CONSULTAR);
+        System.assertEquals('Falha na Biometria', OpportunityPickListsValues.FALHA_NA_BIOMETRIA);
+        System.assertEquals('Baixa probabilidade', OpportunityPickListsValues.BAIXA_PROBABILIDADE);
+        System.assertEquals('Média probabilidade', OpportunityPickListsValues.MEDIA_PROBABILIDADE);
+        System.assertEquals('Alta probabilidade', OpportunityPickListsValues.ALTA_PROBABILIDADE);
+    }  
 }

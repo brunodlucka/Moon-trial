@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>30/10/2024 - Junior Zandrowski. Template para envio de Biometria ao cliente na automação de Análise de Crédito.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email de Solicitação de Biometria</name>
+    <style>freeForm</style>
+    <subject>[Montreal Viagens] Queremos garantir que sua experiência conosco seja ainda mais segura!</subject>
+    <textOnly>Olá, {!Opportunity.Name}!
+
+Aqui é a Mel, Assistente Virtual da Montreal Viagens e a sua parceira de viagem. Estamos sempre em busca de inovar e oferecer um ambiente seguro para os nossos clientes, por isso implementamos um sistema de validação biométrica.
+
+Para seguirmos, pedimos que cadastre sua biometria pelo botão abaixo:
+
+
+{!Opportunity.Biolink__c}
+
+
+
+É bem rápido e fácil! Após a realização do cadastro, é só aguardar. Caso necessário, entraremos em contato. Se tiver alguma dúvida, pode me chamar pelo 0800 610 3311 ou WhatsApp (61)99686-3311.
+
+
+
+Agradecemos sua confiança!</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

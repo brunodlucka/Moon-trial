@@ -60,6 +60,7 @@ public class CalculadoraLimiteDeCreditoControllerTest {
     static void calcularLimiteDeCreditoTest(){
 
         Opportunity oportunidade = new Opportunity();
+        oportunidade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
         oportunidade.ClearSale_Potencial_de_Consumo__c = 'a';   
         oportunidade.ClearSale_Relacionados__c         = 200;
         oportunidade.ClearSale_Score_Geral__c          = 500; 
