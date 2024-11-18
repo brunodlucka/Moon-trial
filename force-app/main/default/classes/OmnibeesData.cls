@@ -295,6 +295,10 @@ public class OmnibeesData {
         public Decimal obterValorAposTaxas() {
             return this.Total.getAmountAfterTax();
         }
+
+        public Integer obterRating() {
+            return this.BasicPropertyInfo?.Award?.Rating;
+        }
     }
 
     public class RoomType implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType {
@@ -323,6 +327,10 @@ public class OmnibeesData {
 
         public RoomDescription obterRoomDescription() {
             return this.RoomDescription;
+        }
+
+        public Integer obterNumberOfUnits() {
+            return this.NumberOfUnits;
         }
     }
 
