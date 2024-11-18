@@ -1,6 +1,7 @@
 public class ObterDescricaoHoteisOmnibeesUseCase {
     private IDescricaoDeHoteisOmnibeesCallout obterDescricaoDeHoteisOmnibees;
     private HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisOmnibeesCallOut;
+    private Integer codigoDoHotel;
 
     public ObterDescricaoHoteisOmnibeesUseCase (
         IDescricaoDeHoteisOmnibeesCallout obterDescricaoDeHoteisOmnibees, 
@@ -12,6 +13,7 @@ public class ObterDescricaoHoteisOmnibeesUseCase {
 
     public DetalhesDoHotel executar(IRequisicao requisicao) {
         System.debug('requisicao EDU ' + requisicao);
+        this.codigoDoHotel = requisicao.getCodigoDoHotel();
         IDescricaoDeHoteisOmnibeesResponse response = this.obterDescricaoDeHoteisOmnibees.obter(requisicao);
 
         if(response == null) {
@@ -19,25 +21,27 @@ public class ObterDescricaoHoteisOmnibeesUseCase {
             throw new ObterDescricaoHoteisOmnibeesUseCaseException('Ocorreu um erro ao obter informações do hotel');
         }
 
-        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse horariosOmnibeesResponse = this.horariosDeHoteisOmnibeesCallOut.pesquisarPorCodigoDoHotel(requisicao.getCodigoDoHotel());
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse horariosOmnibeesResponse = this.horariosDeHoteisOmnibeesCallOut.pesquisarPorCodigoDoHotel(this.codigoDoHotel);
         this.horariosDeHoteisOmnibeesCallOut.salvarLog();
 
         if(horariosOmnibeesResponse == null) {
             throw new ObterDescricaoHoteisOmnibeesUseCaseException('Ocorreu um erro ao buscar os horários de check-in e check-out');
         }
 
-        return new DetalhesDoHotel(response, horariosOmnibeesResponse.obterHorariosOmnibees());
+        return new DetalhesDoHotel(response, horariosOmnibeesResponse.obterHorariosOmnibees(),this.codigoDoHotel);
     }
 
     public class DetalhesDoHotel {
         private List<IQuartoOmnibees> descricaoQuartos;
         private HorariosDeHoteisOmnibees.IHorariosOmnibees horariosOmnibees;
         private IDescricaoDeHoteisOmnibeesResponse descricaoDeHoteisOmnibeesResponse;
+        private Integer codigoDoHotel;
 
-        public DetalhesDoHotel(IDescricaoDeHoteisOmnibeesResponse descricaoDeHoteisOmnibeesResponse, HorariosDeHoteisOmnibees.IHorariosOmnibees horariosOmnibees) {
+        public DetalhesDoHotel(IDescricaoDeHoteisOmnibeesResponse descricaoDeHoteisOmnibeesResponse, HorariosDeHoteisOmnibees.IHorariosOmnibees horariosOmnibees, Integer codigoDoHotel) {
             this.descricaoDeHoteisOmnibeesResponse = descricaoDeHoteisOmnibeesResponse;
             this.descricaoQuartos = this.descricaoDeHoteisOmnibeesResponse.obterDescricaoQuartos();
             this.horariosOmnibees = horariosOmnibees;
+            this.codigoDoHotel = codigoDoHotel;
         }
 
         public List<IQuartoOmnibees> obterDescricaoQuartos() {
@@ -45,7 +49,20 @@ public class ObterDescricaoHoteisOmnibeesUseCase {
         }
 
         public List<String> obterUrlsDeImagensDoHotel() {
-            return this.descricaoDeHoteisOmnibeesResponse.obterUrlsDeImagensDoHotel();
+
+            List<String> URLsImagens = this.descricaoDeHoteisOmnibeesResponse.obterUrlsDeImagensDoHotel();
+
+            String imagemParaIgnorar = ParametrosHotelaria__mdt.getInstance('Hotel'+ String.valueOf(this.codigoDoHotel))?.ImagemParaIgnorar__c;
+
+            if(imagemParaIgnorar != null){
+                
+                Integer index = URLsImagens.indexOf(imagemParaIgnorar);
+                if (index != -1) {
+                    URLsImagens.remove(index);
+                }
+            }
+
+            return URLsImagens;
         }
 
         public String obterHoraDeCheckIn() {
