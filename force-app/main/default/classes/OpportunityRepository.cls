@@ -33,7 +33,8 @@ public class OpportunityRepository extends AbstractRepository {
                         CreatedDate,
                         Origem_da_Oportunidade__c,
                         SBQQ__PrimaryQuote__c,
-                        Account.Id_Vindi__c
+                        Account.Id_Vindi__c,
+                        DataDeNascimentoDoCliente__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
