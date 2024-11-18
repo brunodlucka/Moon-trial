@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AmenidadeTipoDeRegistro</members>
-		<members>AmenidadeTipoDeRegistroTest</members>
-		<members>BuscaHoteisAtivosController</members>
-		<members>BuscaHoteisAtivosControllerTest</members>
+		<members>ObterDescricaoHoteisOmnibeesUseCase</members>
+		<members>ObterDescricaoHoteisOmnibeesUseCaseTest</members>
+		<members>OmnibeesData</members>
+		<members>OmnibeesDataTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ParametrosHotelaria__mdt.ImagemParaIgnorar__c</members>
+		<members>ParametrosHotelaria__mdt.ImagemParaSubstituir__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ParametrosHotelaria.Hotel17001</members>
+		<members>ParametrosHotelaria.Hotel18475</members>
+		<members>ParametrosHotelaria.Hotel18477</members>
+		<members>ParametrosHotelaria.Hotel18479</members>
+		<members>ParametrosHotelaria.Hotel18481</members>
+		<members>ParametrosHotelaria.Hotel19455</members>
+		<members>ParametrosHotelaria.Hotel19874</members>
+		<members>ParametrosHotelaria.Hotel19875</members>
+		<members>ParametrosHotelaria.Hotel19876</members>
+		<members>ParametrosHotelaria.Hotel19893</members>
+		<members>ParametrosHotelaria.Hotel19897</members>
+		<members>ParametrosHotelaria.Hotel8476</members>
+		<members>ParametrosHotelaria.Hotel8477</members>
+		<name>CustomMetadata</name>
 	</types>
 	<version>60.0</version>
 </Package>

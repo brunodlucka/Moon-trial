@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ImagemParaIgnorar__c</fullName>
+    <description>Imagem que não deve ser exibida ao cliente na busca de Hoteis US 8553</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Imagem Para Ignorar</label>
+    <required>false</required>
+    <type>TextArea</type>
+</CustomField>

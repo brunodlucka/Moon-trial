@@ -185,7 +185,25 @@ public class OmnibeesData {
         }
 
         public String obterUrlDaImagemDoHotel() {
-            return this.BasicPropertyInfo.ImageURL;
+
+            String URL = this.BasicPropertyInfo.ImageURL;
+            String imagemParaIgnorar;
+            String imagemParaSubstituir;
+
+            if(URL == null) return URL;
+            try {
+                String codigoDoHotel = URL.substringafter('Images/');
+                codigoDoHotel = codigoDoHotel.substringbefore('/Property');
+                imagemParaIgnorar = ParametrosHotelaria__mdt.getInstance('Hotel'+ String.valueOf(codigoDoHotel))?.ImagemParaIgnorar__c;
+                imagemParaSubstituir = ParametrosHotelaria__mdt.getInstance('Hotel'+ String.valueOf(codigoDoHotel))?.ImagemParaSubstituir__c;
+            } catch (Exception ex) {}
+            
+
+            if(imagemParaIgnorar != null && imagemParaIgnorar == URL){
+                return imagemParaSubstituir;
+            }
+
+            return URL;
         }
 
         public String obterEnderecoDoHotel() {
@@ -277,6 +295,10 @@ public class OmnibeesData {
         public Decimal obterValorAposTaxas() {
             return this.Total.getAmountAfterTax();
         }
+
+        public Integer obterRating() {
+            return this.BasicPropertyInfo?.Award?.Rating;
+        }
     }
 
     public class RoomType implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType {
@@ -305,6 +327,10 @@ public class OmnibeesData {
 
         public RoomDescription obterRoomDescription() {
             return this.RoomDescription;
+        }
+
+        public Integer obterNumberOfUnits() {
+            return this.NumberOfUnits;
         }
     }
 
