@@ -291,6 +291,8 @@ public class CaseRepository extends AbstractRepository {
     public Case obterCasoRelacionadoMigracaoNovosPlanos(String assinaturaGeradaId) {
         List<Case> casos = [SELECT Id,
                                     Assinatura__c,
+                                    Assinatura__r.DiariasUtilizadas__c,
+                                    Assinatura__r.SBQQ__NetPrice__c,
                                     Assinatura__r.SBQQ__Quantity__c,
                                     Assinatura__r.Valor_Total_Liquido_da_Assinatura__c,
                                     Assinatura__r.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c

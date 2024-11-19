@@ -15,6 +15,8 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
     Map<Id, Integer> mapAssinaturasCiclos;
     String assinaturaVindiId;
 
+    Map<Integer, Integer> mapSubsCiclos;
+
     public CalculadoraCancelamentoUseCase(Log log, List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel, Map<Id, Integer> mapAssinaturasCiclos, Boolean isentarMultaNaoCompensatoria, String assinaturaVindiId) {
         this.log = log;
         this.calculadoraCancelamentoListModel = calculadoraCancelamentoListModel;
@@ -23,6 +25,10 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
         this.assinaturaVindiId = assinaturaVindiId;
         this.faturaCallOut = new FaturaVindiCallout(log);
         this.subscriptionRepo = new SubscriptionRepository();
+    }
+
+    public void setMapSubsCiclos(Map<Integer, Integer> mapSubsCiclos) {
+        this.mapSubsCiclos = mapSubsCiclos;
     }
 
     public override void calcularCancelamento() {
@@ -35,7 +41,17 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
             
             this.diariasAlteradas = diariasNaoUtilizadas();
             this.fatura = new Fatura();
-            this.resultado = new Resultado(mapAssinaturasCiclos.get(calcModel.assinatura.Id), 0);
+
+            // utilizando total de ciclos da assinatura que foi migrada pelos novos planos
+            String productItemSubMigrada = obterIdVindiItemAssinaturaMigrada();
+            if (String.isNotEmpty(productItemSubMigrada)) {
+                Integer totalCiclosSubMigrada = this.mapSubsCiclos.get(Integer.valueOf(productItemSubMigrada)) ?? 0;
+
+                this.resultado = new Resultado(totalCiclosSubMigrada, 0);
+            } else {
+                this.resultado = new Resultado(mapAssinaturasCiclos.get(calcModel.assinatura.Id), 0);
+            }
+            
             this.resultado.multaNaoCompensatoria = 0;
 
             verificarPagamentoDaAssinatura(billResponse);
@@ -54,8 +70,28 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
     }
 
     private Integer diariasNaoUtilizadas() { return this.assinatura?.DiariasNaoUtilizadas__c != null ? Integer.valueOf(this.assinatura.DiariasNaoUtilizadas__c) : 0; }
-    private Integer diariasUtilizadas() { return this.assinatura?.DiariasUtilizadas__c != null ? Integer.valueOf(this.assinatura.DiariasUtilizadas__c) : 0; }
-    private Decimal valorDiariasUtilizadas() { return diariasUtilizadas() * this.assinatura.SBQQ__NetPrice__c; }
+    
+    private Decimal valorDiariasUtilizadas() { 
+        Decimal valorDiariasUtilizadas = 0;
+
+        if (this.casoMigracao != null) {
+            valorDiariasUtilizadas += this.casoMigracao.Assinatura__r.DiariasUtilizadas__c * this.casoMigracao.Assinatura__r.SBQQ__NetPrice__c;
+
+            List<Asset> ativosUtilizadosSubMigrada = [SELECT Id 
+                                                        FROM Asset 
+                                                        WHERE Status IN ('Reservado' , 'Utilizado' , 'Convertido') 
+                                                        AND Resgate__c != null
+                                                        AND SBQQ__CurrentSubscription__c =: this.assinatura.Id];
+            
+            valorDiariasUtilizadas += ativosUtilizadosSubMigrada.size() * this.assinatura.SBQQ__NetPrice__c;
+        } else {
+            Integer diariasUtilizadas = this.assinatura?.DiariasUtilizadas__c?.intValue() ?? 0;
+            Decimal valorLiquidoSub = this.assinatura?.SBQQ__NetPrice__c ?? 0;
+            valorDiariasUtilizadas = diariasUtilizadas * valorLiquidoSub;
+        }
+
+        return valorDiariasUtilizadas;
+    }
 
     private void calcularDebitosPendentes() {
         this.resultado.debitosPendentes = this.fatura.valorMultas - this.fatura.multasPagas;

@@ -44,6 +44,11 @@ public with sharing class CalculadoraCancelamentoController {
 
             AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
 
+            Map<Integer, Integer> mapSubsCiclos = new Map<Integer, Integer>();
+            for (AssinaturaVindiCallout.ProductItem prdItem : response.product_items) {
+                mapSubsCiclos.put(prdItem.id, prdItem.cycles);
+            }
+
             for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
                 SBQQ__Subscription__c assinatura = mapAssinaturas.get(calcModel.assinatura.Id);
                 String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
@@ -58,7 +63,8 @@ public with sharing class CalculadoraCancelamentoController {
                 mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
             }
 
-            CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoUseCase(log, input.calculadoraCancelamentoListModel, mapAssinaturasCiclos, input.isentarMultaNaoCompensatoria, assinaturaVindiId);
+            CalculadoraCancelamentoUseCase calculadora = new CalculadoraCancelamentoUseCase(log, input.calculadoraCancelamentoListModel, mapAssinaturasCiclos, input.isentarMultaNaoCompensatoria, assinaturaVindiId);
+            calculadora.setMapSubsCiclos(mapSubsCiclos);
             calculadora.calcularCancelamento();
 
             FlowOutputs flowOutputs = preencheTotaisDaCalculadoraDeCancelamento(input.calculadoraCancelamentoListModel);
