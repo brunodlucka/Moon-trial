@@ -116,9 +116,12 @@ global without sharing class CalculadoraLimiteDeCreditoController {
             oportunidade.Carencia__c = resultado[0].carencia;
             oportunidade.Limite_de_Credito__c = resultado[0].limiteDeCredito;
             oportunidade.Parecer_do_Analista__c = 'Com Pendências';
-            oportunidade.StageName = OpportunityPickListsValues.NEGOCIACAO;
             oportunidade.Descricao_de_Pendencia__c = resultado[0].detalhes;
             oportunidade.Data_da_Analise__c = System.today();
+
+            if(oportunidade.StageName != OpportunityPickListsValues.ANALISE_CREDITO){
+                oportunidade.StageName = OpportunityPickListsValues.NEGOCIACAO;
+            }
         }
         
     }
