@@ -59,4 +59,22 @@ public class CarrinhoDeReservaUseCaseTest {
         System.assert(carrinho != null);
 
     }
+
+    @isTest 
+    static void deveIgnorarAtualizacaoSeDadosDaConsultaEAtual(){
+
+        List<CarrinhoReserva__c> carrinhos = [SELECT Id, DadosConsulta__c FROM CarrinhoReserva__c WHERE Token__c = '436815f2-41ac-4366-9461-715b87913ec2' LIMIT 1];
+
+        test.startTest();
+            CarrinhoDeReservaUseCase carrinhoUseCase = new CarrinhoDeReservaUseCase('token','436815f2-41ac-4366-9461-715b87913ec2',null,carrinhos.get(0).DadosConsulta__c);
+            String teste = carrinhoUseCase.criarAtualizarCarrinho();
+        test.stopTest();
+
+        System.assert(teste != null);
+        CarrinhoReserva__c carrinho = [SELECT Id, DadosConsulta__c FROM CarrinhoReserva__c WHERE Token__c = '436815f2-41ac-4366-9461-715b87913ec2' LIMIT 1];
+        System.assert(carrinho != null);
+
+    }
+
+
 }

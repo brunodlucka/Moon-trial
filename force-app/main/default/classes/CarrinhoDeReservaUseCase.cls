@@ -29,12 +29,17 @@ public without sharing class CarrinhoDeReservaUseCase {
     
                         carrinhoLista.add(carrinho);
                     }else {
-                        if((carrinho.Conta__c == this.idConta || carrinho.Conta__c == null) && (this.dadosConsulta != carrinho.DadosConsulta__c && this.dadosConsulta != null)){
+                        if((carrinho.Conta__c == this.idConta || carrinho.Conta__c == null) && (this.dadosConsulta == carrinho.DadosConsulta__c)){
+                            // assume que está enviando mesma requisição várias vezes
+                            return carrinho.DadosConsulta__c;
+                        }
+                        if((carrinho.Conta__c == this.idConta || carrinho.Conta__c == null) && (this.dadosConsulta != carrinho.DadosConsulta__c)){
                             carrinho.DataExpiracao__c = System.today().addDays(1);
                             carrinho.DadosConsulta__c = this.dadosConsulta;
     
                             carrinhoLista.add(carrinho);
                         }
+                        
                     }
                 }
     
