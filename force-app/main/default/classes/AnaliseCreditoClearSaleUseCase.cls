@@ -44,6 +44,8 @@ public class AnaliseCreditoClearSaleUseCase {
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.Id = oportunidadeNova.Id;
         oportunidadeParaAtualizar.Tipo_da_Oportunidade__c = oportunidadeNova.Tipo_da_Oportunidade__c;
+        oportunidadeParaAtualizar.Origem_da_Oportunidade__c = oportunidadeNova.Origem_da_Oportunidade__c;
+        oportunidadeParaAtualizar.StageName = oportunidadeNova.StageName;
         
         oportunidadeParaAtualizar.ClearSale_Potencial_de_Consumo__c = oportunidadeExistente.ClearSale_Potencial_de_Consumo__c;   
         oportunidadeParaAtualizar.ClearSale_Engajamento_Digital__c  = oportunidadeExistente.ClearSale_Engajamento_Digital__c; 
