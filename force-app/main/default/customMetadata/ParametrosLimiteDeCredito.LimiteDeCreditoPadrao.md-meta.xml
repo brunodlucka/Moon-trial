@@ -5,15 +5,15 @@
     <values>
         <field>LimiteDeCredito__c</field>
         <value xsi:type="xsd:string">{
-    &quot;entre0e350&quot;: 0,
-    &quot;entre351e400&quot;: 2000,
-    &quot;entre401e500&quot;: 3000,
-    &quot;entre501e600&quot;: 5000,
-    &quot;entre601e700&quot;: 9000,
-    &quot;entre701e800&quot;: 12000,
-    &quot;entre801e900&quot;: 15000,
+    &quot;entre0e350.99&quot;: 0,
+    &quot;entre351e400.99&quot;: 2000,
+    &quot;entre401e500.99&quot;: 3000,
+    &quot;entre501e600.99&quot;: 5000,
+    &quot;entre601e700.99&quot;: 9000,
+    &quot;entre701e800.99&quot;: 12000,
+    &quot;entre801e900.99&quot;: 15000,
     &quot;maiorQue900&quot;: 20000
-  }</value>
+}</value>
     </values>
     <values>
         <field>PesoCompra__c</field>
