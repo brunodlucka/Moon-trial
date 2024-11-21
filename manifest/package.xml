@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CalculadoraCancelamentoController</members>
-		<members>CalculadoraCancelamentoControllerTest</members>
-		<members>CalculadoraCancelamentoUseCase</members>
-		<members>CalculadoraCancelamentoUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<name>ApexClass</name>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
 	<version>60.0</version>
 </Package>
