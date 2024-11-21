@@ -53,8 +53,8 @@ global without sharing class CalculadoraLimiteDeCreditoController {
         for (String chave : chaves) {
             if(chave == 'maiorQue900') continue;
             String[] partes = chave.replace('entre', '').split('e');
-            Integer limiteInferior = Integer.valueOf(partes[0]);
-            Integer limiteSuperior = Integer.valueOf(partes[1]);
+            Decimal limiteInferior = Decimal.valueOf(partes[0]);
+            Decimal limiteSuperior = Decimal.valueOf(partes[1]);
 
             if (pontuacaoAgregada >= limiteInferior && pontuacaoAgregada <= limiteSuperior) {
                 limiteDeCredito = dePara.get(chave);
