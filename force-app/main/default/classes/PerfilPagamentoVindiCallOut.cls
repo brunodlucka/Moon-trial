@@ -85,7 +85,7 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
         .setCustomSettings('CriaPerfilPagamentoVindi')
-        .addPath('?card_number_first_six=' + primeirosSeis + '&card_number_last_four=' + ultimosQuatro)
+        .addPath('?query=card_number_first_six=' + primeirosSeis + ' and card_number_last_four=' + ultimosQuatro)
         .setMethod('GET')
         .send();
 
