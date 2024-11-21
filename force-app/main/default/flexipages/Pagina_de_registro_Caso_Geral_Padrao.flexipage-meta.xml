@@ -193,7 +193,7 @@
                         <valueListItems>
                             <value>Case.BonificacaoDeDiarias</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND (2 OR 3 OR 4) AND 5</booleanFilter>
+                                <booleanFilter>1 AND (2 OR 3 OR 4 OR 6) AND 5</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
@@ -218,6 +218,11 @@
                                     <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>AS-0100</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Atendente Chat</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
