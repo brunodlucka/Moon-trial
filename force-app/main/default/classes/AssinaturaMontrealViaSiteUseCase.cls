@@ -18,6 +18,7 @@
     QuoteLineRepository quoteLineRepo;
     Response assinaturaResponse;
     PricebookRepository pricebookRepo;
+    
     Id standardPricebookId;
 
     public AssinaturaMontrealViaSiteUseCase() {
@@ -30,7 +31,6 @@
         this.log = new Log();
         this.assinaturaResponse = new Response();
         this.pricebookRepo = new PricebookRepository();
-
         this.standardPricebookId = pricebookRepo.obterPricebookPadrao().Id;
     }
 
@@ -84,7 +84,7 @@
             }            
             if(ex.getMessage().contains('DUPLICATES_DETECTED')){
                 assinaturaResponse.mensagem = 'Erro: O cliente já está cadastrado na base de dados.';
-                response.statusCode = 400;
+                response.statusCode = 403;
             }
         }
         return assinaturaResponse;
@@ -104,6 +104,18 @@
         assinaturaResponse.idOportunidade = oportunidade.Id;
         assinaturaResponse.idContato = contato.Id;
         assinaturaResponse.idCotacao = cotacao.Id;
+
+        try {
+            if(assinaturaRequest.idCarrinho != null) {
+
+                CarrinhoDeReservaUseCase carrinhos = new CarrinhoDeReservaUseCase('token', assinaturaRequest.idCarrinho, conta.Id, null);
+
+                carrinhos.criarAtualizarCarrinho();
+            }
+        } catch (Exception ex) {
+            
+        }
+
         gravarLog(JSON.serialize(assinaturaRequest), cotacao.Id, JSON.serialize(assinaturaResponse));
     }
 
@@ -250,6 +262,7 @@
     global class Request {
         public DadosCliente dadosCliente;
         public DadosProduto dadosProduto;
+        public String idCarrinho;
     }
 
     global class DadosCliente {
