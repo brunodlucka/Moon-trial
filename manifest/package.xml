@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>PaginaDeRegistroOportunidadeGeral</members>
-		<name>FlexiPage</name>
+		<members>Inscricao_Subflow_Soma_dos_Valores_das_Inscricoes</members>
+		<name>Flow</name>
 	</types>
 	<version>60.0</version>
 </Package>
