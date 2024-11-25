@@ -141,6 +141,11 @@
                 <label>Ganhar Oportunidade</label>
             </value>
             <value>
+                <fullName>Integração Parceiro Externo</fullName>
+                <default>false</default>
+                <label>Integração Parceiro Externo</label>
+            </value>
+            <value>
                 <fullName>Upgrade plano comunidade</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

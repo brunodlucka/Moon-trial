@@ -42,7 +42,7 @@ global with sharing class AssinaturaMontrealController {
     }
 
     @HttpPost
-    global static AssinaturaMontrealViaSiteUseCase.Response realizarAssinatura(AssinaturaMontrealViaSiteUseCase.Request assinaturaRequest) {
-        return new AssinaturaMontrealViaSiteUseCase().iniciar(assinaturaRequest);
+    global static AssinaturaMontrealUseCase.Response realizarAssinatura(AssinaturaMontrealUseCase.Request assinaturaRequest) {
+        return new AssinaturaMontrealUseCase().iniciar(assinaturaRequest);
     }
 }

@@ -11,6 +11,8 @@ public class AssinaturaMontrealControllerTest {
         insert basico;
         PricebookEntry bookBasico = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), basico, 300.90);
         insert bookBasico;
+        Pricebook2 standardPricebook = new Pricebook2(Id = Test.getStandardPricebookId(), IsActive = true);
+        update standardPricebook;
     }
 
     @isTest
@@ -128,25 +130,34 @@ public class AssinaturaMontrealControllerTest {
 
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
+
+        RestRequest request = new RestRequest();
+        RestResponse response = new RestResponse();
+        request.httpMethod = 'POST';
+        request.addHeader('Content-Type', 'application/json');
+        request.requestUri = '/services/apexrest/montreal/assinatura/';
+        RestContext.request = request;
+        RestContext.response = response;
+        
         Product2 produtoBasico = [SELECT Id FROM Product2];
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
         Test.startTest();
-        AssinaturaMontrealViaSiteUseCase.Request assinaturaRequest = (AssinaturaMontrealViaSiteUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealViaSiteUseCase.Request.class);
-        AssinaturaMontrealViaSiteUseCase.Response assinaturaResponse = AssinaturaMontrealController.realizarAssinatura(assinaturaRequest);
+        AssinaturaMontrealUseCase.Request assinaturaRequest = (AssinaturaMontrealUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealUseCase.Request.class);
+        AssinaturaMontrealUseCase.Response assinaturaResponse = AssinaturaMontrealController.realizarAssinatura(assinaturaRequest);
         Test.stopTest();
 
-        Account conta = [SELECT Id FROM Account WHERE Name =: 'Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase'];
+        Account conta = [SELECT Id FROM Account WHERE Name =: 'Gabriel Teste 32 AssinaturaMontrealUseCase'];
         Contact contato = [SELECT Id FROM Contact WHERE Email =: 'gabrieltesteint32@teste.com'];
-        Opportunity opp = [SELECT Id FROM Opportunity WHERE Name =: 'Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase'];
-        SBQQ__Quote__c cotacao = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__PricebookId__c =: '01s4x000007IXQ1AAO' AND SBQQ__Account__r.Name =: 'Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase'];
+        Opportunity opp = [SELECT Id FROM Opportunity WHERE Name =: 'Gabriel Teste 32 AssinaturaMontrealUseCase'];
+        SBQQ__Quote__c cotacao = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__PricebookId__c =: '01s4x000007IXQ1AAO' AND SBQQ__Account__r.Name =: 'Gabriel Teste 32 AssinaturaMontrealUseCase'];
 
         System.assert(conta != null, 'Deveria ter cadastrado uma conta com este nome');
         System.assert(contato != null, 'Deveria ter cadastrado um contato com este email');
         System.assert(opp != null, 'Deveria ter cadastrado uma oportunidade com este nome');
         System.assert(cotacao != null, 'Deveria ter cadastrado uma cotação com este Id de Pricebook');
-        System.assertequals(AssinaturaMontrealViaSiteUseCase.MENSAGEM_SUCESSO, assinaturaResponse.mensagem, 'Deveria ter retornado uma mensagem de sucesso');
+        System.assertequals(AssinaturaMontrealUseCase.MENSAGEM_SUCESSO, assinaturaResponse.mensagem, 'Deveria ter retornado uma mensagem de sucesso');
     }
 }
