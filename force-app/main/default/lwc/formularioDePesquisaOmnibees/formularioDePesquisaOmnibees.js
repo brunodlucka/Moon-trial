@@ -169,12 +169,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     quartosEvent(event) {
-        this.quartos = event.detail.listaQuartos.map(quarto => ({
+        this.quartos = event.detail.listaQuartos.map((quarto, index) => ({
             adultos: quarto.adulto,
             criancas: quarto.criancas.map(crianca => ({
                 idade: crianca.idade,
                 numero: crianca.numero
-            }))
+            })),
+            rph: index
         }));
     }
 
