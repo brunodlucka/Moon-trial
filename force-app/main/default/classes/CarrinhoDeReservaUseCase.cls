@@ -11,7 +11,7 @@ public without sharing class CarrinhoDeReservaUseCase {
         this.carrinhoRepo = new CarrinhoDeReservaRepository();
         this.token = token;
         this.idConta = conta;
-        this.dadosConsulta = dadosConsulta;
+        this.dadosConsulta = dadosConsulta.replaceAll('T00:00:00','');
         obterRegistrosDeCarrinho(tipo);
         
     }
