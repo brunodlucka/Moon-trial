@@ -404,7 +404,7 @@
 
      public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
      {
-         return [SELECT Id, AccountId, SBQQ__CurrentSubscription__c, SBQQ__CurrentSubscription__r.SBQQ__Account__c FROM Asset
+         return [SELECT Id, AccountId, SBQQ__CurrentSubscription__c, SBQQ__CurrentSubscription__r.SBQQ__Account__c, Product2.Valor_Maximo__c FROM Asset
          WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
          AND Data_de_validade_projetada__c >= :dataDeCheckIn
          AND (Status = :AssetPickListsValues.DISPONIVEL OR Status = :AssetPickListsValues.INDISPONIVEL)];
