@@ -43,7 +43,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         );
     }
 
-    private static List<Asset> criarAtivosDisponiveis (Id idDaConta, Integer quantidadeDeAtivos, Id idDaAssinatura) {
+    private static List<Asset> criarAtivosDisponiveis (Id idDaConta, Integer quantidadeDeAtivos, Id idDaAssinatura, Product2 produto) {
         List<Asset> ativos = new List<Asset>();
 
         for (Integer indice = 0; indice < quantidadeDeAtivos; indice++) {
@@ -52,7 +52,8 @@ public class MarcarReservaOmnibeesUseCaseTest {
                 Status = 'Disponível',
                 Name = 'Diária disponível ' + indice,
                 SBQQ__CurrentSubscription__c = idDaAssinatura,
-                Data_Validade_Fim__c = Date.Today().addDays(5)
+                Data_Validade_Fim__c = Date.Today().addDays(5),
+                Product2Id = produto.Id
             );
 
             ativos.add(ativo);
@@ -89,7 +90,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         SBQQ__Subscription__c assinatura = criarAssinatura(conta.Id);
         insert assinatura;
 
-        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7, assinatura.Id);
+        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7, assinatura.Id, produto);
         insert ativos;
 
         Administracao_Hotelaria__c cidade = criarCidade();
@@ -126,7 +127,12 @@ public class MarcarReservaOmnibeesUseCaseTest {
         SBQQ__Subscription__c assinatura = criarAssinatura(conta.Id);
         insert assinatura;
 
-        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7, assinatura.Id);
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.Valor_Minimo__c = 0;
+        produto.Valor_Maximo__c = 9999;
+        insert produto;   
+
+        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7, assinatura.Id, produto);
         insert ativos;
 
         Administracao_Hotelaria__c cidade = criarCidade();

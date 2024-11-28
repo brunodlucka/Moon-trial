@@ -126,6 +126,11 @@ public class MarcarReservaOmnibeesFacade {
             throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
         }
 
+        // adicionando trava para caso valor consumido selecionado no front seja menor que o valor retornado da disponibilidade 
+        if (entrada.valorConsumidoReserva < valorDaReservaDisponibilidade) {
+            throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva, pois o valor consumido da reserva é inferior ao valor da disponibilidade. Valor consumido: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.valorConsumidoReserva), String.valueOf(valorDaReservaDisponibilidade) }));
+        }
+
         Integer moeda;
 
         for(MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva : quartosParaReserva) {
@@ -410,6 +415,7 @@ public class MarcarReservaOmnibeesFacade {
         private List<HospedesOmnibees> hospedesDosQuartos;
         private List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos;
         private List<QuartoTarifadoOmnibees> quartosTarifados;
+        private Decimal valorConsumidoReserva;
 
         public void definirUniqueID (String uniqueID) {
             this.uniqueID = uniqueID;
@@ -457,6 +463,10 @@ public class MarcarReservaOmnibeesFacade {
 
         public void definirQuartosTarifados(List<QuartoTarifadoOmnibees> quartosTarifados) {
             this.quartosTarifados = quartosTarifados;
+        }
+
+        public void definirValorConsumidoReserva(Decimal valorConsumidoReserva) {
+            this.valorConsumidoReserva = valorConsumidoReserva;
         }
 
         public Integer obterCodigoDoHotel(){
