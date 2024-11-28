@@ -113,6 +113,12 @@ public without sharing class ConfirmarReservaController
                 marcarReservaOmnibeesUseCase.definirDataProximoVencimento(entrada.dataProximoVencimento);
                 
                 marcarReservaOmnibeesUseCase.executar(entradaUseCase);
+
+                //registrar log com os parametros de entrada
+                Log__c logEntrada = new Log__c();
+                logEntrada.Tipo__c = LogTipo.PONTUACAO_RESERVA_OMNIBEES;
+                logEntrada.Dados_Requisicao__c = JSON.serialize(entrada);
+                log.logs.add(logEntrada);
                 
                 log.setContaId(conta.Id);
                 log.salvar();

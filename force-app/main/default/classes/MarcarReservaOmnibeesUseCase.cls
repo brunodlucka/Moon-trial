@@ -26,6 +26,7 @@ public class MarcarReservaOmnibeesUseCase
     private Date dataProximoVencimento;
 
     Account conta;
+    Decimal valorConsumidoReserva;
 
     private static void marcarAtivosComoReservados(Id idDoResgate, List<Asset> ativos) {
 
@@ -137,6 +138,8 @@ public class MarcarReservaOmnibeesUseCase
         }
 
         Administracao_Hotelaria__c hotel = obterHotel(entrada.obterCodigoDoHotel());
+
+        this.valorConsumidoReserva = this.valorTotalComplemento ?? 0;
 
         List<Asset> ativos = obterAtivos(entrada.obterAssinaturasAtivas());
 
@@ -266,6 +269,7 @@ public class MarcarReservaOmnibeesUseCase
         entradaMarcarReservaOmnibeesFacade.definirQuartosTarifados(entrada.obterQuartosTarifados());
         entradaMarcarReservaOmnibeesFacade.definirHospedesNomeadosDosQuartos(hospedesNomeadosDosQuartos);
  		entradaMarcarReservaOmnibeesFacade.definirUniqueID(gerarUniqueID());
+        entradaMarcarReservaOmnibeesFacade.definirValorConsumidoReserva(this.valorConsumidoReserva);
         return entradaMarcarReservaOmnibeesFacade;
     }
     
@@ -407,6 +411,8 @@ public class MarcarReservaOmnibeesUseCase
                 if(ativosAdicionados < qtdDiariasUtilizadasDeUmaAssinatura) {
                     lstAtivos.add(ativo);
                     ativosAdicionados++;
+
+                    this.valorConsumidoReserva += ativo.Product2?.Valor_Maximo__c ?? 0;
                 }
             }
         }
