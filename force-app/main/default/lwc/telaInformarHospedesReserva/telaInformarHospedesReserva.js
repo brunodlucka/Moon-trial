@@ -72,14 +72,14 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     }
 
     inicializarObjetoPrincipal() {
-        let indiceQuarto = 0;
-
         this.quartosComHospedes = this.quartosescolhidos.map(q => {
             return {
                 ...q,
                 tarifas : q.tarifas.map(t => {
-                    let adultos = t.Adultos;
-                    let criancas = t.Criancas;
+                    let hosps = this.hospedes.filter((h) => h.rph == t.Rph)[0];
+
+                    let adultos = hosps.adultos;
+                    let criancas = hosps.criancas;
         
                     let hospedesArray = [];
         
@@ -91,9 +91,9 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         
                         hospedesArray.push(hospede);
                     }
-        
-                    for (let j = 0; j < criancas; j++) {
-                        let Idade = this.hospedes[indiceQuarto].criancas[j].idade;
+
+                    criancas.forEach((cri) => {
+                        let Idade = cri.idade;
 
                         let hospede = {
                             Label : `Hóspede (Criança - ${Idade} ${Idade == 1 ? 'ano' : 'anos'} de idade)`,
@@ -102,7 +102,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         }
         
                         hospedesArray.push(hospede);
-                    }
+                    });
 
                     let dataAtual = Date.parse(new Date().toJSON().slice(0, 10)); 
                     let dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis ? Date.parse(t.politicas[0].dataCancelamentoGratis) : null;
@@ -118,8 +118,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                     } else {
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2])));
                     }
-
-                    indiceQuarto++;
 
                     return {
                         ...t,

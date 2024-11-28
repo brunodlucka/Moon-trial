@@ -127,8 +127,6 @@ public without sharing class ConfirmarReservaController
             String tipoErro = 'OUTROSERROS';
 
             if (msgErro.startsWith('O quarto') && msgErro.contains('não está disponível')) {
-                ConfirmarReservaController.reservaEmProcessamento(caso.Id,isCommunity, false);
-                ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
                 tipoErro = 'QUARTOINDISPONIVEL';
             }
 

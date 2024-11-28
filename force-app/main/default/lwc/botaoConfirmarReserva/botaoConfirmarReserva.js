@@ -257,14 +257,22 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
 
     atualizaObjetoHospedes() {
         if (this.quartosComHospedes) {
+            let tarifas = [];
             this.hospedes = [];
+            
             this.quartosComHospedes.forEach(quarto => {
                 quarto.tarifas.forEach(tarifa => {
-                    this.hospedes.push({
-                        hospedes : tarifa.hospedes
-                    });
+                    tarifas.push(tarifa);
                 });
             });
+
+            tarifas.sort((a, b) => a.Rph - b.Rph);
+
+            tarifas.forEach(tar => {
+                this.hospedes.push({
+                    hospedes: tar.hospedes
+                });
+            })
         }
     }
 
