@@ -96,6 +96,11 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         AssinaturaVindiCallout.ProductItemResponse response = this.assinaturaVindiCallout.obterProductItems(assinaturaVindiId);
 
+        Map<Integer, Integer> mapSubsCiclos = new Map<Integer, Integer>();
+        for (AssinaturaVindiCallout.ProductItem prdItem : response.product_items) {
+            mapSubsCiclos.put(prdItem.id, prdItem.cycles);
+        }
+
         List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
         for (SBQQ__Subscription__c assinatura : assinaturas) {
             if (String.IsEmpty(obterProductItemVindiId(assinatura))) { 
@@ -117,7 +122,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             calculadoraCancelamentoListModel.add(calcModel);
         }
 
-        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoUseCase(this.log, calculadoraCancelamentoListModel, mapAssinaturasCiclos, false, assinaturaVindiId);
+        CalculadoraCancelamentoUseCase calculadora = new CalculadoraCancelamentoUseCase(this.log, calculadoraCancelamentoListModel, mapAssinaturasCiclos, false, assinaturaVindiId);
+        calculadora.setMapSubsCiclos(mapSubsCiclos);
         calculadora.calcularCancelamento();
 
         for (CalculadoraCancelamentoModel calcModelCalculado : calculadoraCancelamentoListModel) {
