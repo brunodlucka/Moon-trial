@@ -103,22 +103,12 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
         for (SBQQ__Subscription__c assinatura : assinaturas) {
-            if (String.IsEmpty(obterProductItemVindiId(assinatura))) { 
-                throw new GenericException(String.format('Não foi possível obter o Id Vindi Item da assinatura [{0}]', 
-                                            new List<String> { assinatura.Name })); 
-            }
-
             String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
-            AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
-
-            if (productItem == null) { 
-                throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi', 
-                                            new List<String> { productItemVindiId, assinatura.Name }));
-            }
+            AssinaturaVindiCallout.ProductItem productItem = String.isNotEmpty(productItemVindiId) ? response.obterProductItem(productItemVindiId) : null;
 
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
-            mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
+            mapAssinaturasCiclos.put(assinatura.Id, productItem != null ? productItem.cycles : 0);
             calculadoraCancelamentoListModel.add(calcModel);
         }
 
