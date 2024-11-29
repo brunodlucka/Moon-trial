@@ -46,7 +46,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>23/01/2024 - Leonardo Barão
+    <description>21/11/2024 - Otavio Passarelli
+
+Adicionando um novo filtro no loop, agora também deve ser considerada a Renewed Date = null para que a Assinatura seja elegível ao cálculo do limite disponível.
+
+23/01/2024 - Leonardo Barão
 
 Retirada da decisão inicial a condição de mudar de Ativo para outro status diferente de Ativo, pois quando ocorre rollback da assinatura de Cancelado por Upgrade para Ativo é necessário recalcular o limite utilizado pela conta novamente.
 
@@ -118,6 +122,13 @@ Inclusão de decisão no começo do processamento para recalcular o limite de cr
             <operator>GreaterThanOrEqualTo</operator>
             <value>
                 <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewedDate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
