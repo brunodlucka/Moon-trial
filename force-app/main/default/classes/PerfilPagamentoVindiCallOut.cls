@@ -82,10 +82,12 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
 
     public PaymentProfileList obterPerfisDePagamentoPorCartao(String primeirosSeis, String ultimosQuatro){
 
+        String query = EncodingUtil.urlEncode('card_number_first_six='+primeirosSeis+' and card_number_last_four=' + ultimosQuatro, 'UTF-8'); 
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
         .setCustomSettings('CriaPerfilPagamentoVindi')
-        .addPath('?query=card_number_first_six=' + primeirosSeis + ' and card_number_last_four=' + ultimosQuatro)
+        .addPath('?query=' + query)
         .setMethod('GET')
         .send();
 
