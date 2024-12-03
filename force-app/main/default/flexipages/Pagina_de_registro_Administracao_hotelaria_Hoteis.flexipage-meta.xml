@@ -65,6 +65,16 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MontrealIndica__c</fieldItem>
+                <identifier>RecordMontrealIndica_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Hotel_Omnibees__c</fieldItem>
@@ -106,6 +116,12 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
@@ -121,8 +137,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.HotelDestaque__c</fieldItem>
-                <identifier>RecordHotelDestaque_cField</identifier>
+                <fieldItem>Record.Pool__c</fieldItem>
+                <identifier>RecordPool_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -131,8 +147,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Pool__c</fieldItem>
-                <identifier>RecordPool_cField</identifier>
+                <fieldItem>Record.HotelDestaque__c</fieldItem>
+                <identifier>RecordHotelDestaque_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
