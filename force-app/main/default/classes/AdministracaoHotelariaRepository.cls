@@ -316,6 +316,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
             AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
             AND Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.BAIRROS
             AND Localizacao__r.Id = :idBairro
+            ORDER BY HotelDestaque__c DESC
         ];
     }
 
@@ -357,6 +358,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 OR 
                 (Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.CIDADES
                 AND Localizacao__r.Localizacao__r.Id = :idCidade))
+            ORDER BY HotelDestaque__c DESC
         ];
     }
 
