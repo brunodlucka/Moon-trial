@@ -101,6 +101,45 @@ public class ClienteSAPCalloutTest {
         System.assert(callout.responseSucesso());
     }
     
+    @isTest static void cadastrarClienteJuridicoSapSucesso(){
+        Log log = new Log();
+        Account acc = TestUtils.obterPrimeiraContaEncontrada();
+        acc.Numero_do_Documento_1__c = '58552245000101';
+        acc.Tipo_do_Documento__c = CustomerDocumentType.CNPJ;
+
+        update acc;
+
+        ClienteSAPCallout callout = new ClienteSAPCallout(log);
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        MockBusinessPaternRequest mockCadastro = new MockBusinessPaternRequest(200);
+
+        multiStaticMock.addRequestMock('callout:SAP/BusinessPartners', mockCadastro);
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        String formaPagamento = 'Débito em Conta';
+        String banco = 'itau';
+        callout.cadastrar(acc, formaPagamento, banco);
+        Test.stopTest();
+
+        System.assert(callout.responseSucesso());
+        Assert.isNotNull(mockCadastro.requestBody);
+        Assert.isTrue(mockCadastro.requestBody.BPFiscalTaxIDCollection.size() == 1);
+        Assert.isTrue(mockCadastro.requestBody.BPFiscalTaxIDCollection.get(0).TaxId0 == acc.Numero_do_Documento_2__c);
+        
+    }
+    
 
     @isTest static void cadastrarClienteSapFalha(){
         Log log = new Log();
@@ -247,5 +286,46 @@ public class ClienteSAPCalloutTest {
 
 		System.assert(!hotelEnviadoSAP.Pendente_sincronizacao_SAP__c, 'Deveria ser falso, o registro não foi atualizado no SAP');
         System.assert(hotelEnviadoSAP.Registro_inserido_SAP__c, 'Deveria ser verdadeiro, o registro não foi cadastrado no SAP');
-    }    
+    }
+    
+    public class MockBusinessPaternRequest implements HttpCalloutMock {
+
+        public List<HttpResponse> responses {get; private set;}
+        public Integer httpStatusCode {get; private set;}
+        public ClienteSAPCallout.Customer requestBody {get; private set;}
+
+
+        private StaticResourceRepository staticResourceRepo;
+       
+       public  MockBusinessPaternRequest(Integer httpStatusCode) {
+
+            this.responses = new List<HttpResponse>();
+            this.httpStatusCode = httpStatusCode;
+            this.staticResourceRepo = new StaticResourceRepository();
+       }
+
+        public System.HttpResponse respond(System.HttpRequest httpRequest) {
+
+            HttpResponse res =  new HttpResponse();
+
+            this.requestBody = (ClienteSAPCallout.Customer)JSON.deserialize(httpRequest.getBody(), ClienteSAPCallout.Customer.class);
+
+            res.setHeader('Content-Type', 'application/json');
+            res.setStatusCode(this.httpStatusCode);
+
+            if(this.httpStatusCode == 200) {
+
+                StaticResource modelo = this.staticResourceRepo.obterPeloNome('PostCadastroSapResource');
+                res.setBody(modelo.Body.toString());
+                
+            }
+
+            this.responses.add(res);
+
+            return res;
+        
+        }
+
+        
+    }
 }
