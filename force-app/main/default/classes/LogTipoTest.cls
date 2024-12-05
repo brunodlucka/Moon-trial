@@ -11,6 +11,7 @@ public class LogTipoTest {
         System.assertEquals('Integração SAP', LogTipo.INTEGRACAO_SAP);
         System.assertEquals('Integração Parcela SAP', LogTipo.INTEGRACAO_PARCELA_SAP);
         System.assertEquals('Integração Cliente Adimplente SAP', LogTipo.INTEGRACAO_ADIMPLENCIA_SAP);
+        System.assertEquals('Integração Parceiro Externo', LogTipo.INTEGRACAO_PARCEIRO_EXTERNO);
         System.assertEquals('Integração Cliente Adimplente Vindi', LogTipo.INTEGRACAO_ADIMPLENCIA_VINDI);
         System.assertEquals('Integração Atualização Oportunidade', LogTipo.INTEGRACAO_ATUALIZACAO_OPORTUNIDADE);
         System.assertEquals('WebHook Fatura Emitida', LogTipo.WEBHOOK_FATURA_EMITIDA);

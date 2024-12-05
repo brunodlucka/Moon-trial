@@ -90,6 +90,11 @@
                 <default>false</default>
                 <label>Quiosque</label>
             </value>
+            <value>
+                <fullName>Parceiro Externo</fullName>
+                <default>false</default>
+                <label>Parceiro Externo</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

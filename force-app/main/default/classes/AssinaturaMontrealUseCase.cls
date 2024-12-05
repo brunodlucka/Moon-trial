@@ -1,10 +1,4 @@
-/**
- * @Author: Gabriel Oliveira / John Soares
- * @Descrição: Web Service para criação de Conta, Contato, Oportunidade e Cotação via Site Montreal. 
- * @Data: 08/10/2021
- */
-
- global class AssinaturaMontrealViaSiteUseCase {
+global class AssinaturaMontrealUseCase {
 
     Log log;
     public static final String MENSAGEM_SUCESSO = 'Informações inseridas com sucesso';
@@ -21,7 +15,7 @@
     
     Id standardPricebookId;
 
-    public AssinaturaMontrealViaSiteUseCase() {
+    public AssinaturaMontrealUseCase() {
         this.cupomRepo = new CupomRepository();
         this.contactRepo = new ContactRepository();
         this.accountRepo = new AccountRepository();
@@ -59,7 +53,7 @@
                 if (oportunidadesExistentes.size() >= 1) {
                     assinaturaResponse.mensagem = MENSAGEM_ANALISE_DE_CREDITO;
                     assinaturaResponse.idOportunidade = oportunidadesExistentes[0].Id;
-                    gravarLog(JSON.serialize(assinaturaRequest), null, JSON.serialize(assinaturaResponse));
+                    gravarLog(assinaturaRequest, null, JSON.serialize(assinaturaResponse));
                     return assinaturaResponse;
                 }
 
@@ -116,13 +110,15 @@
             
         }
 
-        gravarLog(JSON.serialize(assinaturaRequest), cotacao.Id, JSON.serialize(assinaturaResponse));
+        gravarLog(assinaturaRequest, cotacao.Id, JSON.serialize(assinaturaResponse));
     }
 
     private Boolean isProspect(Account conta){return conta != null && conta.Type == AccountPickListsValues.PROSPECT;}
 
-    private void gravarLog(String body, Id quote, String bodyResposta) {
-        log.add(LogTipo.INTEGRACAO_SITE_MONTREAL, body, quote, bodyResposta);
+    private void gravarLog(Request assinaturaRequest, Id quote, String bodyResposta) {
+        String body = JSON.serialize(assinaturaRequest);
+        String tipo = assinaturaRequest.dadosOrigem != null ? LogTipo.INTEGRACAO_PARCEIRO_EXTERNO : LogTipo.INTEGRACAO_SITE_MONTREAL;
+        log.add(tipo, body, quote, bodyResposta);
         log.salvar();
     }
 
@@ -217,11 +213,20 @@
         oportunidade.ContactId = contato.Id;
         oportunidade.StageName = OpportunityPickListsValues.COTACAO_CRIADA;
         oportunidade.CloseDate = Date.today() + 10;
-        oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
         oportunidade.Pricebook2Id = standardPricebookId;
+        preencherDadosDeOrigem(oportunidade,assinaturaRequest);
         opportunityRepo.cadastrar(oportunidade);
         return oportunidade;
+    }
+
+    private void preencherDadosDeOrigem(Opportunity oportunidade, Request assinaturaRequest){
+        oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
+        if(assinaturaRequest.dadosOrigem != null){
+            oportunidade.Origem_da_Oportunidade__c = assinaturaRequest.dadosOrigem.codigoOrigem;
+            oportunidade.Id_parceiro_externo__c = assinaturaRequest.dadosOrigem.codigoParceiro;
+            oportunidade.Id_vendedor_externo__c = assinaturaRequest.dadosOrigem.codigoVendedor;
+        }
     }
 
     private SBQQ__Quote__c criarCotacao(Request assinaturaRequest, Opportunity opp) {
@@ -262,6 +267,7 @@
     global class Request {
         public DadosCliente dadosCliente;
         public DadosProduto dadosProduto;
+        public DadosOrigem dadosOrigem;
         public String idCarrinho;
     }
 
@@ -288,6 +294,12 @@
         public Integer quantidadeDiarias;
         public Boolean fidelizacaoCliente;
         public String idCupom;
+    }
+
+    global class DadosOrigem {
+        public String codigoParceiro;
+        public String codigoVendedor;
+        public String codigoOrigem;
     }
 
     global class Response {

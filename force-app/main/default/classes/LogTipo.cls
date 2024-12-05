@@ -7,6 +7,7 @@ public class LogTipo {
     public static final String INTEGRACAO_SAP = 'Integração SAP';
     public static final String INTEGRACAO_PARCELA_SAP = 'Integração Parcela SAP';
     public static final String INTEGRACAO_ADIMPLENCIA_SAP = 'Integração Cliente Adimplente SAP';
+    public static final String INTEGRACAO_PARCEIRO_EXTERNO = 'Integração Parceiro Externo';
     public static final String INTEGRACAO_ADIMPLENCIA_VINDI = 'Integração Cliente Adimplente Vindi';
     public static final String INTEGRACAO_ATUALIZACAO_OPORTUNIDADE = 'Integração Atualização Oportunidade';
     public static final String WEBHOOK_FATURA_EMITIDA = 'WebHook Fatura Emitida';
