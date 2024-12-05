@@ -23,6 +23,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected final String CONVERSAO = 'Reserva Omnibees';
     protected final String USAGE_MARCACAO_RESERVA = '28';
     protected final String USAGE_COMPRA = '39';
+    protected final String USAGE_COMPLEMENTO_RESERVA = '52';
     protected final String USAGE_COMPRA_HOTEL_POOL = '37';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
@@ -114,6 +115,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.CostingCode = COSTING_CODE_VENDA;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
+            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.U_AssetCode = resgate.Id;
             item.U_TypeId = UM;
             itens.add(item);
         }
@@ -131,6 +134,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.U_AssetCode = ativo.Id;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
 
@@ -192,7 +196,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         // se tiver complemento, insere o primeiro item no PC
         if (resgate.ValorComplemento__c != null) {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = usage;
+            item.Usage = USAGE_COMPLEMENTO_RESERVA;
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
@@ -200,6 +204,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
+            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.U_AssetCode = resgate.Id;
             itens.add(item);
         }
 
