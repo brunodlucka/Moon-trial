@@ -10,15 +10,12 @@ public class TokenSAP extends BaseCallOut {
     public String obter() {
 
         if(possuiAutenticacaoValida()) {
-            System.debug('usou token guardado');
          	return cookie;   
         }
 
         cookie = CacheTokenController.obterDoCache(CACHE_KEY);
 
         if(possuiAutenticacaoValida()){
-            System.debug('usou token  em cache de plataforma');
-            System.debug('cookie --> ' + cookie);
             return cookie;
         }
        
@@ -26,8 +23,6 @@ public class TokenSAP extends BaseCallOut {
         cookie = res.getCookie();
 
         Datetime dataLimite = Datetime.now().addMinutes(res.SessionTimeout - 1);
-
-        System.debug('dataLimite --> ' + dataLimite);
 
         CacheTokenController.armazenarToken(cookie, dataLimite);
 
@@ -43,10 +38,6 @@ public class TokenSAP extends BaseCallOut {
             .setCustomSettings('LoginSAP')
             .setBody((JSON.serialize(requisicao)))
             .send();
-
-        System.debug('response.getBody() --> ' + response.getBody());
-        
-        System.debug('chamou api');
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_LOGIN_SAP);
 
