@@ -1,27 +1,18 @@
 public class ClearSaleBiometriaCacheTokenManager {
     public static final String CACHE_KEY = 'apiTokenBio';
-    public static final String CACHE_PARTITION = 'local.DefaultPartition';
-
-    public static void storeToken(String token, Datetime expiryDate) {
-        Cache.OrgPartition cache = Cache.Org.getPartition(CACHE_PARTITION);
-        cache.put(CACHE_KEY, token);
-        cache.put(CACHE_KEY + 'Expiry', expiryDate);
-    }
 
     public static String getValidToken() {
         
-        Cache.OrgPartition cache = Cache.Org.getPartition(CACHE_PARTITION);
-        String token = (String) cache.get(CACHE_KEY);
-        Datetime expiryDate = (Datetime) cache.get(CACHE_KEY + 'Expiry');
+        String token = CacheTokenController.obterDoCache(CACHE_KEY);
 
-        if (token != null && expiryDate != null && expiryDate > Datetime.now()) {
+        if (token != null) {
             return token;
         }else {
             Resposta dadosToken = obterToken();
 
             Datetime dataLimite = Datetime.now().addSeconds(dadosToken.expiresInSeconds - 1000); // - 1000 para não correr o risco do token expirar durante o processamento do batch!
 
-            storeToken(dadosToken.token, dataLimite);
+            CacheTokenController.armazenarToken(dadosToken.token, dataLimite);
 
             return dadosToken.token;
         }

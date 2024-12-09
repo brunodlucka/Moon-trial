@@ -1,6 +1,7 @@
 public class TokenSAP extends BaseCallOut {
     Log log;
     private String cookie;
+    public static final String CACHE_KEY = 'apiTokenSAP';
 
     public TokenSAP (Log log) {
         this.log = log;
@@ -9,11 +10,26 @@ public class TokenSAP extends BaseCallOut {
     public String obter() {
 
         if(possuiAutenticacaoValida()) {
-            System.debug('usou token guardado');
          	return cookie;   
         }
+
+        cookie = CacheTokenController.obterDoCache(CACHE_KEY);
+
+        if(possuiAutenticacaoValida()){
+            return cookie;
+        }
        
-        System.debug('chamou api');
+        Response res = (Response) JSON.deserialize(obterCookieViaAPI(), Response.class);
+        cookie = res.getCookie();
+
+        Datetime dataLimite = Datetime.now().addMinutes(res.SessionTimeout - 1);
+
+        CacheTokenController.armazenarToken(cookie, dataLimite);
+
+        return cookie;
+    }
+
+    private String obterCookieViaAPI(){
 
         Request requisicao = new Request();
         requisicao.montarCorpo();
@@ -25,9 +41,7 @@ public class TokenSAP extends BaseCallOut {
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_LOGIN_SAP);
 
-        Response res = (Response) JSON.deserialize(response.getBody(), Response.class);
-        cookie = res.getCookie();
-        return cookie;
+        return response.getBody();
     }
 
     public void salvarLogs() {
@@ -52,6 +66,7 @@ public class TokenSAP extends BaseCallOut {
 
     public class Response {
         public String SessionId { get; set; }
+        public Integer SessionTimeout { get; set; }
 
         public String getCookie() {
             return string.format('B1SESSION={0}; CompanyDB=SBOMONTREAL; ROUTEID=.node4', new string[]{SessionId});
