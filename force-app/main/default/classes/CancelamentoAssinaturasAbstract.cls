@@ -371,7 +371,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         if (temValorPago(parametros)) {
             Item_de_manutencao__c itemValoresPagos = itemDefault.clone(false, true, false, false);
             itemValoresPagos.RecordTypeId = ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS;
-            itemValoresPagos.Valor_primario__c = parametros.valorPago;
+            itemValoresPagos.Valor__c = parametros.valorPago;
             this.listaItemDeManut.add(itemValoresPagos);
         }
 

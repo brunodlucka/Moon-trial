@@ -166,7 +166,7 @@ public class ProrrogacaoContratoUseCase {
             this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.itemDeManutencao.Valor__c = this.valorTotal;
             this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-            this.itemDeManutencao.IdProductItemVindi__c = this.idProductItemVindi;
+            this.itemDeManutencao.IdVindi__c = this.idProductItemVindi;
         }
 
         private void salvarItemDeManutencaoTaxaDeProrrogacao() {

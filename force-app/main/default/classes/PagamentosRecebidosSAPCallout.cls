@@ -26,6 +26,9 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
     public class Desconto {
         public String CardCode { get; set; }
         public Integer BPLID {get; set;}
+        public String DocEntry { get; set; }
+        public String DocNum { get; set; }
+        public String TransNum { get; set; }
         public String DocType { get; set; }
         public String DocDate { get; set; }
         public String DueDate { get; set; }
