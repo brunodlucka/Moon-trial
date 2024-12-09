@@ -1,12 +1,65 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Contrato_pai_Padrao</members>
+		<members>ItemDeManutencaoFactory</members>
+		<members>ItemDeManutencaoFactoryTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c.Assinatura__c</members>
+		<members>Item_de_manutencao__c.Assunto__c</members>
+		<members>Item_de_manutencao__c.CartaDeCredito__c</members>
+		<members>Item_de_manutencao__c.Caso__c</members>
+		<members>Item_de_manutencao__c.CiclosTotais__c</members>
+		<members>Item_de_manutencao__c.CiclosUtilizados__c</members>
+		<members>Item_de_manutencao__c.Conta__c</members>
+		<members>Item_de_manutencao__c.DocEntryRef__c</members>
+		<members>Item_de_manutencao__c.DocEntry__c</members>
+		<members>Item_de_manutencao__c.DocNumRef__c</members>
+		<members>Item_de_manutencao__c.DocNum__c</members>
+		<members>Item_de_manutencao__c.IdFaturaVindi__c</members>
+		<members>Item_de_manutencao__c.IdVindi__c</members>
+		<members>Item_de_manutencao__c.QuoteLine__c</members>
+		<members>Item_de_manutencao__c.TransNumRef__c</members>
+		<members>Item_de_manutencao__c.TransNum__c</members>
+		<members>Item_de_manutencao__c.ValorPercentual__c</members>
+		<members>Item_de_manutencao__c.ValorTotal__c</members>
+		<members>Item_de_manutencao__c.ValorUtilizado__c</members>
+		<members>Item_de_manutencao__c.Valor__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Item_de_manutencao_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Permissoes_de_objeto_Contrato_pai_RU</members>
-		<name>PermissionSet</name>
+		<members>Item_de_manutencao__c.All</members>
+		<members>Item_de_manutencao__c.DescontoManual</members>
+		<members>Item_de_manutencao__c.DescontoRetencao</members>
+		<members>Item_de_manutencao__c.DiariasUtilizadas</members>
+		<members>Item_de_manutencao__c.Multa</members>
+		<members>Item_de_manutencao__c.MultaNaoCompensatoria</members>
+		<members>Item_de_manutencao__c.TaxaDeProrrogacao</members>
+		<members>Item_de_manutencao__c.ValoresPagos</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c.Desconto_manual</members>
+		<members>Item_de_manutencao__c.Desconto_retencao</members>
+		<members>Item_de_manutencao__c.Diarias_utilizadas</members>
+		<members>Item_de_manutencao__c.Multa</members>
+		<members>Item_de_manutencao__c.Multa_nao_compensatoria</members>
+		<members>Item_de_manutencao__c.Taxa_de_prorrogacao</members>
+		<members>Item_de_manutencao__c.Valores_pagos</members>
+		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>

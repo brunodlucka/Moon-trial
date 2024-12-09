@@ -6,31 +6,14 @@ public class ItemDeManutencaoTipoDeRegistroTest {
         ];
     }
 
-    @isTest
-    public static void deveRetornarRecordTypeIdValoresPagosTest() {
-        RecordType valoresPagos = obterTipoDeRegistro('Valores_pagos');
-
-        System.assertEquals(ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS, valoresPagos.Id);
-    }
-
-    @isTest
-    public static void deveRetornarRecordTypeIdMultaNaoCompensatoriaTest() {
-        RecordType multaNaoCompensatoria = obterTipoDeRegistro('Multa_nao_compensatoria');
-
-        System.assertEquals(ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, multaNaoCompensatoria.Id);
-    }
-
-    @isTest
-    public static void deveRetornarRecordTypeIdDiariasUtilizadasTest() {
-        RecordType diariasUtilizadas = obterTipoDeRegistro('Diarias_utilizadas');
-
-        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS, diariasUtilizadas.Id);
-    }
-    
-    @isTest
-    public static void deveRetornarRecordTypeIdTaxaProrrogacaoTest() {
-        RecordType diariasUtilizadas = obterTipoDeRegistro('Taxa_de_prorrogacao');
-
-        System.assertEquals(ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, diariasUtilizadas.Id);
+    @isTest 
+    public static void deveValidarTodosRecordTypeIds() {
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS, obterTipoDeRegistro('Diarias_utilizadas').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, obterTipoDeRegistro('Multa_nao_compensatoria').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS, obterTipoDeRegistro('Valores_pagos').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, obterTipoDeRegistro('Taxa_de_prorrogacao').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.MULTA, obterTipoDeRegistro('Multa').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL, obterTipoDeRegistro('Desconto_manual').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, obterTipoDeRegistro('Desconto_retencao').Id);
     }
 }

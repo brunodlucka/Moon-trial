@@ -4,7 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <description>25/06/2023 - Léo Araujo
 Indica a assinatura que sofreu a manutenção responsável por criar esse registro,</description>
-    <externalId>false</externalId>
     <inlineHelpText>Indica a assinatura que sofreu a manutenção responsável por criar esse registro</inlineHelpText>
     <label>Assinatura</label>
     <referenceTo>SBQQ__Subscription__c</referenceTo>
