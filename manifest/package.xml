@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<members>Pagina_de_registro_Contrato_pai_Padrao</members>
 		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Permissoes_de_objeto_Contrato_pai_RU</members>
+		<name>PermissionSet</name>
 	</types>
 	<version>62.0</version>
 </Package>
