@@ -41,6 +41,10 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Geral - Admin</members>
+		<name>Layout</name>
+	</types>
+	<types>
 		<members>Item_de_manutencao__c.All</members>
 		<members>Item_de_manutencao__c.DescontoManual</members>
 		<members>Item_de_manutencao__c.DescontoRetencao</members>

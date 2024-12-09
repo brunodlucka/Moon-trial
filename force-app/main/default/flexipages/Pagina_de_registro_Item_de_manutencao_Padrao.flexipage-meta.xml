@@ -57,7 +57,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Assunto__c</fieldItem>
                 <identifier>RecordAssunto_cField</identifier>
@@ -71,7 +71,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Caso__c</fieldItem>
                 <identifier>RecordCaso_cField</identifier>
@@ -81,7 +81,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Conta__c</fieldItem>
                 <identifier>RecordConta_cField</identifier>
@@ -91,7 +91,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Assinatura__c</fieldItem>
                 <identifier>RecordAssinatura_cField</identifier>
@@ -101,7 +101,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.QuoteLine__c</fieldItem>
                 <identifier>RecordQuoteLine_cField</identifier>
@@ -139,7 +139,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Valor__c</fieldItem>
                 <identifier>RecordValor_cField2</identifier>
@@ -181,7 +181,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Valor__c</fieldItem>
                 <identifier>RecordValor_cField</identifier>
@@ -223,7 +223,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.CiclosTotais__c</fieldItem>
                 <identifier>RecordCiclosTotais_cField</identifier>
@@ -233,7 +233,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.CiclosUtilizados__c</fieldItem>
                 <identifier>RecordCiclosUtilizados_cField</identifier>
@@ -243,7 +243,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorUtilizado__c</fieldItem>
                 <identifier>RecordValorUtilizado_cField</identifier>
@@ -257,7 +257,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorPercentual__c</fieldItem>
                 <identifier>RecordValorPercentual_cField</identifier>
@@ -267,7 +267,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorTotal__c</fieldItem>
                 <identifier>RecordValorTotal_cField</identifier>
@@ -305,7 +305,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorTotal__c</fieldItem>
                 <identifier>RecordValorTotal_cField2</identifier>
@@ -319,7 +319,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorUtilizado__c</fieldItem>
                 <identifier>RecordValorUtilizado_cField2</identifier>
@@ -357,7 +357,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.DocEntry__c</fieldItem>
                 <identifier>RecordDocEntry_cField</identifier>
@@ -367,7 +367,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.DocNum__c</fieldItem>
                 <identifier>RecordDocNum_cField</identifier>
@@ -377,7 +377,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.TransNum__c</fieldItem>
                 <identifier>RecordTransNum_cField</identifier>
@@ -449,7 +449,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.IdVindi__c</fieldItem>
                 <identifier>RecordIdVindi_cField4</identifier>
@@ -463,7 +463,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.IdFaturaVindi__c</fieldItem>
                 <identifier>RecordIdFaturaVindi_cField2</identifier>
@@ -728,28 +728,6 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>showActionBar</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentName>force:relatedListContainer</componentName>
-                <identifier>force_relatedListContainer</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-13b6d974-4fec-470c-aa45-7179db1bfded</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -763,20 +741,6 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab2</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-13b6d974-4fec-470c-aa45-7179db1bfded</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>title</name>
-                    <value>Standard.Tab.relatedLists</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-2e06679d-9857-4586-bfc6-8c75f0c7d7a6</name>

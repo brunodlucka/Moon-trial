@@ -4,6 +4,7 @@ public class ItemDeManutencaoFactoryTest {
     @TestSetup
     static void makeData() {
         Account conta = new Account();
+        conta.Name = 'Teste';
         conta.Celular__c = '11987875454';
         insert conta;
 
