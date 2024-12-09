@@ -16,7 +16,7 @@ public class GerarParcTxProrrogacaoSAPTest {
         itemDeManutencao.Assinatura__c = idAssinatura;
         itemDeManutencao.Valor__c = valorTotal;
         itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-        itemDeManutencao.IdProductItemVindi__c = idProductItemVindi;
+        itemDeManutencao.IdVindi__c = idProductItemVindi;
 
         repository.cadastrar(itemDeManutencao);
         return itemDeManutencao;

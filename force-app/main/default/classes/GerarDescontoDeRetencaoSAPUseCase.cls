@@ -14,6 +14,8 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     String categoriaSap;
     EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros;
 
+    public PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+
     public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros) {
         this.assinatura = assinatura;
         this.log = log;
@@ -26,8 +28,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     public void iniciar() {
         try {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
-            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__c);
-            PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
             desconto = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosDescontados, parametros.cycles, linha));
         } catch (Exception ex) {
             new Log().excecao(ex);
@@ -45,7 +46,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.DueDate = String.valueOf(Datetime.now());
         desconto.Remarks = REMARKS;
         desconto.CashAccount = CASHACCOUNT;
-        desconto.CashSum = ((descontoAplicado/100) * (ciclosDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
+        desconto.CashSum = assinatura.Valor_Total_Liquido_da_Assinatura__c / linha.CiclosDePagamento__c * (descontoAplicado / 100) * ciclosDescontados;
         desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
         paymentInvoices.DocEntry = linha.DocEntry__c;

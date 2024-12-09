@@ -119,7 +119,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             novoSubscription.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             novoSubscription.SBQQ__Product__c = this.quoteLineUpgrade.SBQQ__Product__c;
             novoSubscription.SBQQ__Quantity__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
-            novoSubscription.SBQQ__SubscriptionEndDate__c = this.subscriptionAntiga.SBQQ__EndDate__c;
+            // novoSubscription.SBQQ__SubscriptionEndDate__c = this.subscriptionAntiga.SBQQ__EndDate__c;
             novoSubscription.SBQQ__SubscriptionStartDate__c = Date.today();
             novoSubscription.SBQQ__QuoteLine__c = this.quoteLineUpgrade.Id;
             novoSubscription.SBQQ__OriginalQuoteLine__c = this.quoteLineUpgrade.Id;
