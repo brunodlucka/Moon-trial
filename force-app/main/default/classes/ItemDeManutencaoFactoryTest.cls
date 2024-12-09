@@ -3,6 +3,9 @@ public class ItemDeManutencaoFactoryTest {
 
     @TestSetup
     static void makeData() {
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        insert produto;
+
         Account conta = new Account();
         conta.Name = 'Teste';
         conta.Celular__c = '11987875454';
@@ -14,6 +17,11 @@ public class ItemDeManutencaoFactoryTest {
 
         SBQQ__QuoteLine__c quoteline = new SBQQ__QuoteLine__c();
         quoteLine.SBQQ__Quote__c = quote.Id;
+        quoteLine.SBQQ__Product__c = produto.Id;
+        quoteLine.SBQQ__PricebookEntryId__c = Test.getStandardPricebookId();
+        quoteLine.SBQQ__Quantity__c  = 7;
+        quoteLine.SBQQ__ListPrice__c = 700;
+        quoteLine.SBQQ__NetPrice__c = 700;
         insert quoteLine;
 
         SBQQ__Subscription__c assinatura = new SBQQ__Subscription__c();
