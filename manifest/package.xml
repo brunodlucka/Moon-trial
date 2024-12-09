@@ -13,6 +13,7 @@
 		<members>GerarDescontoDeRetencaoSAPUseCase</members>
 		<members>GerarDescontoDeRetencaoSAPUseCaseTest</members>
 		<members>GerarParcTxProrrogacaoSAPTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPScheduler</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
 		<members>ItemDeManutencaoTriggerHandler</members>
 		<members>ItemDeManutencaoTriggerHandlerTest</members>
