@@ -4,7 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <description>25/06/2023 - Léo Araujo
 Indica o caso de manutenção de assinaturas responsável por criar esse registro,</description>
-    <externalId>false</externalId>
     <inlineHelpText>Indica o caso de manutenção de assinaturas responsável por criar esse registro</inlineHelpText>
     <label>Caso</label>
     <referenceTo>Case</referenceTo>

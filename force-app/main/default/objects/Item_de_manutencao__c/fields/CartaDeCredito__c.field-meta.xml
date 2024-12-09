@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CartaDeCredito__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Campo utilizado para referenciar carta de crédito gerada pela manutenção da assinatura em todos os itens de manutenção correspondetes.</description>
+    <label>Carta de Crédito</label>
+    <referenceTo>Carta_de_Credito__c</referenceTo>
+    <relationshipLabel>Itens de manutenção</relationshipLabel>
+    <relationshipName>ItensDeManutencao</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

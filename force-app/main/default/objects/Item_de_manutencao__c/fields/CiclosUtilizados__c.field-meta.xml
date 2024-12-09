@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CiclosUtilizados__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Campo utilizado para informar a quantidade de ciclos utilizados pelo produto na Vindi relacionado ao item de manutenção. Inicialmente utilizado apenas para os descontos.</description>
+    <externalId>false</externalId>
+    <label>Ciclos utilizados</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

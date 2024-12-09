@@ -8,22 +8,11 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                                                 Conta__c,
                                                 Conta__r.Id_SAP__c,
                                                 Conta__r.Id_SAP_txt__c,
-                                                Assinatura_reconciliada__c,
-                                                Diarias_utilizadas_reconciliadas__c,
-                                                Multa_nao_compensatoria_reconciliada__c,
                                                 DocEntry__c,
-                                                DocEntry_primario__c,
-                                                DocEntry_secundario__c,
                                                 DocNum__c,
-                                                DocNum_primario__c,
-                                                DocNum_secundario__c,
                                                 RecordTypeId,
                                                 TransNum__c,
-                                                TransNum_primario__c,
-                                                TransNum_secundario__c,
-                                                Valor__c,
-                                                Valor_primario__c,
-                                                Valor_secundario__c
+                                                Valor__c
                                             FROM Item_de_manutencao__c
                                             WHERE Id =: itemDeManutencaoId];  
         
@@ -39,22 +28,11 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     Assinatura__c,
                     Caso__c,
                     Conta__c,
-                    Assinatura_reconciliada__c,
-                    Diarias_utilizadas_reconciliadas__c,
-                    Multa_nao_compensatoria_reconciliada__c,
                     DocEntry__c,
-                    DocEntry_primario__c,
-                    DocEntry_secundario__c,
                     DocNum__c,
-                    DocNum_primario__c,
-                    DocNum_secundario__c,
                     RecordTypeId,
                     TransNum__c,
-                    TransNum_primario__c,
-                    TransNum_secundario__c,
-                    Valor__c,
-                    Valor_primario__c,
-                    Valor_secundario__c
+                    Valor__c
                 FROM Item_de_manutencao__c
                 WHERE Assinatura__c =: assinaturaId
                 AND Conta__c =: contaId
@@ -83,7 +61,6 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 FROM Item_de_manutencao__c
                 WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO
                 AND (DocEntry__c = null or DocEntry__c = '0')
-                AND IdProductItemVindi__c != null];
-
+                AND IdVindi__c != null];
     }
 }

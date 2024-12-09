@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DocEntryRef__c</fullName>
+    <description>Campo utilizado para mostrar o DocEntry de referência relacionado ao item de manutenção criado.</description>
+    <externalId>false</externalId>
+    <formula>QuoteLine__r.DocEntry__c</formula>
+    <label>DocEntry referência</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

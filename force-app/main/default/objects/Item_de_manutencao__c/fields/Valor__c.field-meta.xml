@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Valor__c</fullName>
-    <description>25/06/2023 - Léo Araujo
-Indica o valor da multa não compensatória ou das diárias utilizadas (a depender do tipo de registro).</description>
-    <externalId>false</externalId>
-    <inlineHelpText>Indica o valor da multa não compensatória ou das diárias utilizadas (a depender do tipo de registro)</inlineHelpText>
+    <description>Campo utilizado para informar o valor gerado do item de manutenção específico.</description>
     <label>Valor</label>
     <precision>18</precision>
     <required>false</required>

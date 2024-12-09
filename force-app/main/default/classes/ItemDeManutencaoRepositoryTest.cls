@@ -38,7 +38,7 @@ public class ItemDeManutencaoRepositoryTest {
         itemDeManutencaoSemRelacionamentoSap.Caso__c = caso.Id;
         itemDeManutencaoSemRelacionamentoSap.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
         itemDeManutencaoSemRelacionamentoSap.Valor__c = 500;
-        itemDeManutencaoSemRelacionamentoSap.IdProductItemVindi__c = '12345678';
+        itemDeManutencaoSemRelacionamentoSap.IdVindi__c = '12345678';
         listItensDeManutencao.add(itemDeManutencaoSemRelacionamentoSap);
 
         insert listItensDeManutencao;
