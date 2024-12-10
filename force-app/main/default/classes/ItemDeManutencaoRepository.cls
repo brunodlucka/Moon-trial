@@ -63,4 +63,17 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 AND (DocEntry__c = null or DocEntry__c = '0')
                 AND IdVindi__c != null];
     }
+
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorIdVindi(Set<String> Ids){
+        return [SELECT Id,
+                    Assinatura__c,
+                    Assinatura__r.SBQQ__AdditionalDiscountAmount__c,
+                    Caso__c,
+                    Conta__c,
+                    CiclosUtilizados__c,
+                    ValorUtilizado__c,
+                    IdVindi__c
+                FROM Item_de_manutencao__c
+                WHERE IdVindi__c IN: Ids];
+    }
 }
