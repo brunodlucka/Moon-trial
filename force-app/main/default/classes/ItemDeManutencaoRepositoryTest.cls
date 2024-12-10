@@ -100,6 +100,20 @@ public class ItemDeManutencaoRepositoryTest {
         Assert.isTrue(itens.size() > 0);
     }
 
+    @isTest
+    public static void obterItensDeManutencaoPorIdVindiTest() {
+
+        ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
+        Set<String> ids = new Set<String>{'12345678'};
+
+        Test.startTest();
+            List<Item_de_manutencao__c> itens = repo.obterItensDeManutencaoPorIdVindi(Ids);
+        Test.stopTest();
+
+        Assert.isNotNull(itens);
+        Assert.isTrue(itens.size() > 0);
+    }
+
     private static Item_de_manutencao__c obterPrimeiroItemDeManutencao() {
         return [SELECT Id FROM Item_de_manutencao__c LIMIT 1];
     }
