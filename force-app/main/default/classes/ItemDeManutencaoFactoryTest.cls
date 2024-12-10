@@ -84,6 +84,23 @@ public class ItemDeManutencaoFactoryTest {
         System.assertEquals(100, itemDeManutencao.Valor__c);
     }
 
+    @isTest
+    public static void deveCriarItemDeManutencaoDeProrrogacao() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Item_de_manutencao__c itemDeManutencao;
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        factory.definirItemDeProrrogacao(2, 270, 45, '12345');
+        itemDeManutencao = factory.obterItemDeManutencao();
+        Test.stopTest();
+
+        System.assertEquals(2, itemDeManutencao.CiclosTotais__c);
+        System.assertEquals(270, itemDeManutencao.ValorTotal__c);
+    }
+
     private static Case obterPrimeiroCaso() {
         return [SELECT Id, Assunto__c FROM Case LIMIT 1];
     }

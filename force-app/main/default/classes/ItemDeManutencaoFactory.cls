@@ -29,6 +29,14 @@ public class ItemDeManutencaoFactory {
             this.itemDeManutencao.Valor__c = desconto;
     }
 
+    public void definirItemDeProrrogacao(Decimal ciclos, Decimal valorTotal, Decimal valorMensal, String idVindi){
+        this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
+        this.itemDeManutencao.Valor__c = valorMensal;
+        this.itemDeManutencao.ValorTotal__c = valorTotal;
+        this.itemDeManutencao.IdVindi__c = idVindi;
+        this.itemDeManutencao.CiclosTotais__c = ciclos;
+    }
+
     public void definirQuoteLineReferencia(Id quoteLineId) {
         this.itemDeManutencao.QuoteLine__c = quoteLineId;
     }

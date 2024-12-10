@@ -160,13 +160,9 @@ public class ProrrogacaoContratoUseCase {
         }
 
         private void popularItemDeManutencaoTaxaDeProrrogacao() {
-            this.itemDeManutencao = new Item_de_manutencao__c();
-            this.itemDeManutencao.Caso__c = this.casoProrrogacao.Id;
-            this.itemDeManutencao.Conta__c = this.casoProrrogacao.AccountId;
-            this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
-            this.itemDeManutencao.Valor__c = this.valorTotal;
-            this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-            this.itemDeManutencao.IdVindi__c = this.idProductItemVindi;
+            ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(this.assinaturaProrrogacao, this.casoProrrogacao);
+            factoryItem.definirItemDeProrrogacao(this.mesesProrrogados, this.valorTotal, this.valorMensal, this.idProductItemVindi);
+            this.itemDeManutencao = factoryItem.obterItemDeManutencao();
         }
 
         private void salvarItemDeManutencaoTaxaDeProrrogacao() {
