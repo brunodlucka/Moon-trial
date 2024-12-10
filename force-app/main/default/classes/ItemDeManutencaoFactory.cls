@@ -16,13 +16,25 @@ public class ItemDeManutencaoFactory {
         );
     }
 
-    public void definirItemDeDesconto(Id tipoRegistroDescontoId, Decimal ciclos, Decimal porcentagemDesconto, Decimal valorTotalDesconto) {
+    public void definirItemDeDesconto(Id tipoRegistroDescontoId, Decimal ciclos, Decimal desconto, Decimal valorTotalDesconto) {
         this.itemDeManutencao.RecordTypeId = tipoRegistroDescontoId;
         this.itemDeManutencao.CiclosTotais__c = ciclos;
         this.itemDeManutencao.CiclosUtilizados__c = 0;
         this.itemDeManutencao.ValorUtilizado__c = 0;
-        this.itemDeManutencao.ValorPercentual__c = porcentagemDesconto;
         this.itemDeManutencao.ValorTotal__c = valorTotalDesconto;
+
+        if (tipoRegistroDescontoId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) 
+            this.itemDeManutencao.ValorPercentual__c = desconto;
+        else if (tipoRegistroDescontoId == ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL) 
+            this.itemDeManutencao.Valor__c = desconto;
+    }
+
+    public void definirQuoteLineReferencia(Id quoteLineId) {
+        this.itemDeManutencao.QuoteLine__c = quoteLineId;
+    }
+
+    public void definirCartaDeCredito(Id cartaDeCreditoId) {
+        this.itemDeManutencao.CartaDeCredito__c = cartaDeCreditoId;
     }
 
     public Item_de_manutencao__c obterItemDeManutencao() {

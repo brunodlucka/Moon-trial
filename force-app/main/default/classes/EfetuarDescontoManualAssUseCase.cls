@@ -19,6 +19,9 @@ public class EfetuarDescontoManualAssUseCase {
     Case caso;
     Log log = new Log();
 
+    Item_de_manutencao__c itemDeManutencao;
+    Decimal valorTotalDesconto;
+
     public EfetuarDescontoManualAssUseCase(Parametros parametros) {
         this.parametros = parametros;
         this.descontoAssinaturaVindiCallout = new DescontoAssinaturaVindiCallout(this.log);
@@ -33,10 +36,12 @@ public class EfetuarDescontoManualAssUseCase {
 
     public void iniciar() {
         obterObjetos();
+        inicializarItemDeManutencao();
         efetuarDescontoNaVindi(montarCorpoRequisicaoVindi());
         efetuarReconciliacaoNoSAP();
         efetuarProcessosSalesforce();
         enviarEmailDeDescontoAplicado();
+        this.log.setContaId(this.assinatura.SBQQ__Account__c);
         this.log.salvar();
     }
 
@@ -46,17 +51,35 @@ public class EfetuarDescontoManualAssUseCase {
         this.cartaCredito = this.cartaRepo.obterPorId(this.parametros.idCartaDeCredito);
     }
 
+    private void inicializarItemDeManutencao() {
+        this.valorTotalDesconto = obterValorResgatado();
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(this.assinatura, this.caso);
+        factoryItem.definirCartaDeCredito(this.parametros.idCartaDeCredito);
+        factoryItem.definirQuoteLineReferencia(this.assinatura.SBQQ__OriginalQuoteLine__c);
+        factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL, 
+                                            (Decimal) this.parametros.ciclosDescontados, 
+                                            obterAmount(),
+                                            this.valorTotalDesconto);
+
+        this.itemDeManutencao = factoryItem.obterItemDeManutencao();
+    }
+
     private void efetuarProcessosSalesforce() {
         Savepoint sp = Database.setSavepoint();
         try{
-            persistirDescontoNaAssinatura();
             definirStatusDoCaso();
+            criarItemDeManutencao();
             Resgate__c resgate = criarResgate();
             criarResgateDeCredito(resgate);
         }catch(Exception ex) {
             Database.rollback(sp);
             throw ex;
         }
+    }
+
+    private void criarItemDeManutencao() {
+        insert this.itemDeManutencao;
     }
 
     private void enviarEmailDeDescontoAplicado() {
@@ -86,18 +109,9 @@ public class EfetuarDescontoManualAssUseCase {
                 });
     }
 
-    private void persistirDescontoNaAssinatura() {
-        if (this.assinatura.SBQQ__Discount__c == null) {
-            this.assinatura.SBQQ__Discount__c = 0;
-        }
-
-        this.assinatura.SBQQ__Discount__c = (this.assinatura.SBQQ__Discount__c + obterValorResgatado() / this.assinatura.Valor_Total_Bruto_da_Assinatura__c * 100).setScale(2);
-        this.assinatura.SBQQ__NetPrice__c = (this.assinatura.SBQQ__ListPrice__c - this.assinatura.SBQQ__ListPrice__c * this.assinatura.SBQQ__Discount__c / 100).setScale(2);
-        this.subRepo.atualizar(this.assinatura);
-    }
-
     private void efetuarReconciliacaoNoSAP() {
-        this.reconciliacaoSAPCallOut.criar(montarComando());
+        ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarComResposta(montarComando());
+        this.itemDeManutencao.ReconNum__c = response?.ReconNum;
     }
 
     private ComandoReconciliacao montarComando() {
@@ -187,7 +201,8 @@ public class EfetuarDescontoManualAssUseCase {
     }
 
     private void efetuarDescontoNaVindi(DescontoAssinaturaVindiCallout.Discount discount) {
-        this.descontoAssinaturaVindiCallout.adicionarDescontoNaAssinatura(discount);
+        DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = this.descontoAssinaturaVindiCallout.adicionarDescontoNaAssinatura(discount);
+        this.itemDeManutencao.IdVindi__c = descontoResponse?.discount?.id;
     }
 
     public class Parametros {

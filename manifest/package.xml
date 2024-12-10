@@ -8,6 +8,8 @@
 		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
 		<members>DowngradeAssinaturaUseCase</members>
 		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarDescontoManualAssUseCase</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
 		<members>EfetuarDescontoRetencaoUseCaseTest</members>
 		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
 		<members>GerarDescontoDeRetencaoSAPUseCase</members>
@@ -15,6 +17,8 @@
 		<members>GerarParcTxProrrogacaoSAPTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPScheduler</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>ItemDeManutencaoFactory</members>
+		<members>ItemDeManutencaoFactoryTest</members>
 		<members>ItemDeManutencaoTriggerHandler</members>
 		<members>ItemDeManutencaoTriggerHandlerTest</members>
 		<members>PagamentosRecebidosSAPCallout</members>
@@ -23,6 +27,8 @@
 		<members>ProrrogacaoContratoUseCaseTest</members>
 		<members>QuoteLineRepository</members>
 		<members>QuoteLineRepositoryTest</members>
+		<members>ReconciliacaoSAPCallOut</members>
+		<members>ReconciliacaoSAPCallOutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
