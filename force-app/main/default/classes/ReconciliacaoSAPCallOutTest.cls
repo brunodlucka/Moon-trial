@@ -56,4 +56,26 @@ public class ReconciliacaoSAPCallOutTest {
 
         System.assertEquals(2, quantidadeDeCalloutsEnviados, 'Deveria ter enviado 2 callouts');
     }
+
+    @isTest
+    public static void criarReconciliacaoComRespostaTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('callout:SAP/Login', mockLogin);
+
+        StaticResourceCalloutMock mockReconciliacao = new StaticResourceCalloutMock();
+        mockReconciliacao.setStaticResource('PostReconciliacaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/InternalReconciliations', mockReconciliacao);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        new ReconciliacaoSAPCallOut(new Log()).criarComResposta(new ReconciliacaoSAPCallOutFixtures.ComandoStub());
+        Integer quantidadeDeCalloutsEnviados = Limits.getCallouts();
+        Test.stopTest();
+
+        System.assertEquals(2, quantidadeDeCalloutsEnviados, 'Deveria ter enviado 2 callouts');
+    }
 }

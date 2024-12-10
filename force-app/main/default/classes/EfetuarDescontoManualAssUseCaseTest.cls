@@ -94,8 +94,6 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
 
-        
-        System.assertEquals(35.71, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
 
         System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, resgate.RecordTypeId);

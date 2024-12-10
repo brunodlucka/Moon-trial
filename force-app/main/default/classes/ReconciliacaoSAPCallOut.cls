@@ -75,6 +75,21 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return sucesso();
     }
 
+    public ReconciliationResponse criarComResposta(ComandoInterface comando) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(montarCorpo(comando)))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
     public interface ComandoInterface {
         String getShortName();
         Integer getSrcObjAbsParcelaUnica();
@@ -82,6 +97,10 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         Integer getTransIdParcelaUnica();
         Integer getTransIdCartaCredito();
         Decimal getReconcileAmount();
+    }
+
+    public class ReconciliationResponse {
+        public String ReconNum { get; set; }
     }
 
     public class Reconciliation {
