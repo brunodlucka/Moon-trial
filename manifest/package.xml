@@ -31,5 +31,9 @@
 		<members>ReconciliacaoSAPCallOutTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>Item_de_manutencao__c.ReconNum__c</members>
+		<name>CustomField</name>
+	</types>
 	<version>62.0</version>
 </Package>
