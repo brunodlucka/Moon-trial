@@ -1,39 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelamentoAssinaturasAbstract</members>
-		<members>CancelamentoInvoluntarioTest</members>
-		<members>CancelamentoVoluntarioUseCaseTest</members>
-		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
-		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
-		<members>DowngradeAssinaturaUseCase</members>
-		<members>DowngradeAssinaturaUseCaseTest</members>
-		<members>EfetuarDescontoManualAssUseCase</members>
-		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>AplicarDescontoAssinaturaUseCase</members>
+		<members>AplicarDescontoAssinaturaUseCaseTest</members>
 		<members>EfetuarDescontoRetencaoUseCaseTest</members>
 		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
 		<members>GerarDescontoDeRetencaoSAPUseCase</members>
 		<members>GerarDescontoDeRetencaoSAPUseCaseTest</members>
-		<members>GerarParcTxProrrogacaoSAPTest</members>
-		<members>GerarParcelaTaxaProrrogacaoSAPScheduler</members>
-		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
-		<members>ItemDeManutencaoFactory</members>
-		<members>ItemDeManutencaoFactoryTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
 		<members>ItemDeManutencaoTriggerHandler</members>
 		<members>ItemDeManutencaoTriggerHandlerTest</members>
-		<members>PagamentosRecebidosSAPCallout</members>
-		<members>PagamentosRecebidosSAPCalloutTest</members>
-		<members>ProrrogacaoContratoUseCase</members>
-		<members>ProrrogacaoContratoUseCaseTest</members>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
-		<members>ReconciliacaoSAPCallOut</members>
-		<members>ReconciliacaoSAPCallOutTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Item_de_manutencao__c.ReconNum__c</members>
+		<members>Asset.ValorBrutoDiaria__c</members>
+		<members>Asset.ValorLiquidoDiaria__c</members>
+		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
 		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Inscricao_Subflow_Criacao_de_ativos</members>
+		<name>Flow</name>
 	</types>
 	<version>62.0</version>
 </Package>

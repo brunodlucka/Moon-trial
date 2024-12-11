@@ -15,7 +15,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         Log log;
 
         Item_de_manutencao__c itemDeManutencao;
-        Decimal valorTotalDesconto;
 
         public GerarDesconto(ParametrosProcesso parametroProcesso) {
             this.caseRepo = new CaseRepository();
@@ -48,13 +47,19 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
-            this.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
+            Decimal valorDescontoJaAplicado = 0;
+            AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(assinatura.Id);
+            if (!aggResult.isEmpty()) {
+                valorDescontoJaAplicado = (Decimal) aggResult[0].get('valorTotal');
+            }
+
+            this.parametroProcesso.valorTotalDesconto = (assinatura.Valor_Total_Liquido_da_Assinatura__c - valorDescontoJaAplicado) / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
 
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
             factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 
                                                 this.parametroProcesso.ciclosDescontados, 
                                                 this.parametroProcesso.descontoAplicado,
-                                                this.valorTotalDesconto);
+                                                this.parametroProcesso.valorTotalDesconto);
 
             this.itemDeManutencao = factoryItem.obterItemDeManutencao();
         }
@@ -110,5 +115,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         public Decimal ciclosDescontados;
         public Integer cycles;
         public String idCaso;
+        public Decimal valorTotalDesconto;
     }
 }

@@ -114,6 +114,19 @@ public class ItemDeManutencaoRepositoryTest {
         Assert.isTrue(itens.size() > 0);
     }
 
+    @isTest
+    public static void obterValorTotalDescontoAdicionalAssinaturaTest() {
+        SBQQ__Subscription__c sub = new SBQQ__Subscription__c();
+        sub.SBQQ__Quantity__c = 7;
+        insert sub;
+
+        ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
+
+        Test.startTest();
+        AggregateResult[] result = repo.obterValorTotalDescontoAdicionalAssinatura(sub.Id);
+        Test.stopTest();
+    }
+
     private static Item_de_manutencao__c obterPrimeiroItemDeManutencao() {
         return [SELECT Id FROM Item_de_manutencao__c LIMIT 1];
     }

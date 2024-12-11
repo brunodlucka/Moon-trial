@@ -76,4 +76,15 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 FROM Item_de_manutencao__c
                 WHERE IdVindi__c IN: Ids];
     }
+
+    public AggregateResult[] obterValorTotalDescontoAdicionalAssinatura(Id assinaturaId) {
+        Set<Id> tiposRegistroDesconto = new Set<Id> { ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL };
+
+        return [SELECT Assinatura__c, 
+                        SUM(ValorTotal__c) valorTotal
+                FROM Item_de_manutencao__c
+                WHERE Assinatura__c =: assinaturaId
+                AND RecordTypeId IN: tiposRegistroDesconto
+                GROUP BY Assinatura__c];
+    }
 }

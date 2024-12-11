@@ -12,5 +12,7 @@ public class ItemDeManutencaoTriggerHandler {
         this.newRecordList = new List<Item_de_manutencao__c>();
     }
 
-    public void onAfterInsert() { }
+    public void onAfterInsert() { 
+        new AplicarDescontoAssinaturaUseCase(this.oldRecordMap, this.newRecordList).executar();
+    }
 }
