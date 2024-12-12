@@ -5,7 +5,9 @@ public class EfetuarCongelamentoAssinaturaUseCase {
     CaseRepository caseRepo;
     ProdutoAssinaturaVindiCallout produtoCallout;
     DescontoAssinaturaVindiCallout descontoCallout;
+    AssinaturaVindiCallout assinaturaCallout;
     Log log;
+    AssetRepository assetRepo;
 
     public EfetuarCongelamentoAssinaturaUseCase() {
         this.subRepo = new SubscriptionRepository();
@@ -14,6 +16,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         this.log = new Log();
         this.produtoCallout = new ProdutoAssinaturaVindiCallout(log);
         this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
+        this.assinaturaCallout =  new AssinaturaVindiCallout(log);
+        this.assetRepo = new AssetRepository();
     }
 
     public void executar(ParametrosProcesso parametroProcesso) {
@@ -23,8 +27,22 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<Contract> contratos = conRepo.obterPor(idsContrato);
         Map<Id, Contract> mapContrato = obterContratosPorId(contratos);
         List<Contract> listaContratos = new List<Contract>();
+        Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
 
         for(SBQQ__Subscription__c ass : assinaturas) {
+
+            Date dataFimCongelamento;
+            String vindiId = ass.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+
+            if(String.isNotEmpty(vindiId) && !vindiIdDataVencimentoMap.containsKey(vindiId)){
+
+                AssinaturaVindiCallout.SubscriptionResponse subResponse = assinaturaCallout.obterAssinatura(vindiId);
+                if(subResponse?.subscription?.obterDataVencimentoFormatada() != null){
+                    vindiIdDataVencimentoMap.put(vindiId,subResponse.subscription.obterDataVencimentoFormatada());
+                }
+                
+            }
+
             ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
             ProdutoAssinaturaVindiCallout.ProductItemResponse resposta = produtoCallout.obterPorItemDaAssinatura(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
             productItem.cycles = resposta.product_item.cycles + parametroProcesso.quantidadeDeMesesParaCongelamento;
@@ -43,11 +61,12 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             Contract contrato = mapContrato.get(ass.SBQQ__Contract__c);
             contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
             contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Data_inicio_congelamento__c = Date.today().toStartOfMonth().addMonths(1);
+            contrato.Data_inicio_congelamento__c = Date.today();
 
-            Date calculoFimCongelamento = contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
-            Integer numberOfDays = Date.daysInMonth(calculoFimCongelamento.year(), calculoFimCongelamento.month());
-            contrato.Data_fim_congelamento__c = Date.newInstance(calculoFimCongelamento.year(), calculoFimCongelamento.month(), numberOfDays);
+            dataFimCongelamento = vindiIdDataVencimentoMap.get(vindiId)?.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento) 
+                                ?? contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+
+            contrato.Data_fim_congelamento__c = dataFimCongelamento;
 
             if(!listaContratos.Contains(contrato)){
                 listaContratos.add(contrato);
@@ -60,8 +79,59 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             caso.Toggle__c = true;
             caseRepo.atualizar(caso);
             conRepo.atualizar(listaContratos);
+            atualizarAtivos(parametroProcesso.idsAssinatura);
+            EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura);
+        }
+    }
+
+    public void atualizarAtivos(List<Id> idAssinaturas){
+        
+        List<Asset> ativos = assetRepo.obterDisponiveisEReservadosPorAssinatura(new Set<Id>(idAssinaturas));
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+
+        for (Asset ativo : ativos) {
+            ativo.Data_Validade_Fim__c = ativo.SBQQ__CurrentSubscription__r.SBQQ__EndDate__c;
+            ativosParaAtualizar.add(ativo);
         }
 
+        if(ativosParaAtualizar.size() > 0 ) assetRepo.atualizar(ativosParaAtualizar);
+
+    }
+    
+    @future(callout=true)
+    public static void atualizarNoSAP(List<Id> idAssinaturas) {
+
+        System.debug('<<<<< atualizarNoSAP >>>>>>>');
+
+        SubscriptionRepository subRepo = new SubscriptionRepository();
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idAssinaturas);
+
+        try {
+            for(SBQQ__Subscription__c assinatura : assinaturas) {
+
+                String contaId = assinatura.SBQQ__Account__c;
+                String docEntryId = assinatura.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+                if(docEntryId == null) continue;
+
+                ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log,token);
+                Data dueDate = new Data();
+                dueDate.DocDueDate = assinatura.SBQQ__Contract__r.EndDate;
+                Integer statusCode = parcelaSAPCallout.atualizar(docEntryId, JSON.serialize(dueDate,true));
+
+                log.setContaId(contaId);
+            }
+        }
+        catch (Exception ex) {
+            log.excecaoSemSalvar(ex);
+        }finally {
+            log.salvar();
+        }
+    }
+
+    public class Data{
+        public Date DocDueDate {get; set;}
     }
 
     public class ParametrosProcesso {

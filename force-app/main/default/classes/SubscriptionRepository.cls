@@ -80,6 +80,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
+        SBQQ__QuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
@@ -597,6 +598,7 @@ public class SubscriptionRepository extends AbstractRepository {
         return [SELECT 
                     Id,
                     Name,
+                    SBQQ__Account__c,
                     SBQQ__ProductName__c,
                     SBQQ__Quantity__c,
                     DiariasNaoUtilizadas__c,
@@ -605,8 +607,16 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__RenewalQuantity__c,
                     SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
                     SBQQ__RenewedDate__c,
+                    Valor_Total_Liquido_da_Assinatura__c,
+                    DescontoAdicionalProvisao__c,
                     (
-                        SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
+                        SELECT Id, 
+                                Name, 
+                                Status, 
+                                Data_Validade_Inicio__c, 
+                                Data_Validade_Fim__c, 
+                                ValorBrutoDiaria__c,
+                                ValorLiquidoDiaria__c
                         FROM SBQQ__CoveredAssets__r
                         WHERE Data_Validade_Fim__c >= TODAY
                     )
