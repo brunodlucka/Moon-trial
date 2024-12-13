@@ -33,6 +33,15 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         request3.Named_Credential__c = 'Vindi';
         insert request3;
 
+        Request_Parameters__c request4 = new Request_Parameters__c();
+        request4.name = 'ConsultaAssinaturaVindi';
+        request4.Endpoint__c = '/subscriptions/';
+        request4.Content_Type__c = 'Application/json';
+        request4.Method__c = 'GET';
+        request4.TimeOut__c = 20000;
+        request4.Named_Credential__c = 'Vindi';
+        insert request4;
+
         Account conta = TestUtils.criarConta(true);
 
         Contact contato = TestUtils.criarContato(conta, true);
@@ -68,20 +77,27 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
 
     @isTest
     public static void EfetuarCongelamentoAssinaturaUseCaseTest(){
+
+        String idVindi = [SELECT Id_Assinatura_Vindi__c FROM Account LIMIT 1].Id_Assinatura_Vindi__c;
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 		multiStaticMock.validarOrdemChamada();
+
+        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
+        mockAssinatura.setStaticResource('GetAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+idVindi+'{1}', mockAssinatura);
         
         StaticResourceCalloutMock getProduct = new StaticResourceCalloutMock();
         getProduct.setStaticResource('GetProductItemResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/872082{1}', getProduct);
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/872082{2}', getProduct);
         
         StaticResourceCalloutMock putProduct = new StaticResourceCalloutMock();
         putProduct.setStaticResource('PutProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/872082{2}', putProduct);
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/872082{3}', putProduct);
         
         StaticResourceCalloutMock postDicount = new StaticResourceCalloutMock();
         postDicount.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('callout:Vindi/discounts{3}', postDicount);
+        multiStaticMock.addRequestMock('callout:Vindi/discounts{4}', postDicount);
         
 		Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -96,7 +112,7 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         
         Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
         System.assertEquals(2, contrato.Meses_de_congelamento__c);
-        System.assertEquals(Date.today().toStartOfMonth().addMonths(1), contrato.Data_inicio_congelamento__c);
+        System.assertEquals(Date.today(), contrato.Data_inicio_congelamento__c);
         
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);

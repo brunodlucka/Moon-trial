@@ -47,13 +47,13 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
-            Decimal valorDescontoJaAplicado = 0;
-            AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(assinatura.Id);
-            if (!aggResult.isEmpty()) {
-                valorDescontoJaAplicado = (Decimal) aggResult[0].get('valorTotal');
-            }
+            // Decimal valorDescontoJaAplicado = 0;
+            // AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(assinatura.Id);
+            // if (!aggResult.isEmpty()) {
+            //     valorDescontoJaAplicado = (Decimal) aggResult[0].get('valorTotal');
+            // }
 
-            this.parametroProcesso.valorTotalDesconto = (assinatura.Valor_Total_Liquido_da_Assinatura__c - valorDescontoJaAplicado) / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
+            this.parametroProcesso.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
 
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
             factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 
