@@ -111,7 +111,7 @@ global with sharing class BuscaHotelariaController {
                                                    Administracao_Hotelaria__r.Cidade_Omnibees__c, Administracao_Hotelaria__r.RecordType.DeveloperName, 
                                                    Administracao_Hotelaria__r.Estado_Omnibees__c, Administracao_Hotelaria__r.Bairro__c
                                             FROM Sinonimo__c 
-                                            WHERE NomeNormalizado__c like :palavraChaveFormatada AND Ativo__c = true 
+                                            WHERE NomeNormalizado__c like :palavraChaveFormatada
                                                 AND Administracao_Hotelaria__r.Ativo__c = true 
                                                    ORDER BY Administracao_Hotelaria__r.RecordType.DeveloperName, 
                                                             Administracao_Hotelaria__r.MontrealIndica__c DESC, 
