@@ -455,4 +455,18 @@
                 WHERE SBQQ__CurrentSubscription__c =: assinaturaId
                 AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.INDISPONIVEL)];
     }
+
+    public List<Asset> obterDisponiveisEReservadosPorAssinatura(Set<Id> assinaturaIds) {
+        return [SELECT Id, 
+                    Data_Validade_Fim__c,
+                    Status,
+                    AccountId,
+                    SBQQ__CurrentSubscription__c,
+                    SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
+                    SBQQ__CurrentSubscription__r.SBQQ__Contract__r.EndDate,
+                    SBQQ__CurrentSubscription__r.SBQQ__QuoteLine__r.DocEntry__c
+                FROM Asset
+                WHERE SBQQ__CurrentSubscription__c IN :assinaturaIds
+                AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.RESERVADO)];
+    }
 }

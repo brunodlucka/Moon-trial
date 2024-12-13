@@ -65,6 +65,22 @@ public class ParcelaSAPCallout extends BaseCallOut{
         return getResult?.value;
     }
 
+    public Integer atualizar(String DocEntry, String payload){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+                .setCustomSettings('AtualizarParcelaSAP')
+                .addPath('(' + DocEntry + ')')
+                .setHeader(header)
+                .setBody(payload)
+                .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return response.getStatusCode();
+    }
+
     public List<Parcela> recuperarParcelas() {
        return recuperarParcelas(null, null);
     }
