@@ -595,34 +595,25 @@ public class SubscriptionRepository extends AbstractRepository {
     }
 
     public List<SBQQ__Subscription__c> obterAssinaturasComDiariasVigentes(Set<Id> assinaturaIds) {
-        return [SELECT 
-                    Id,
-                    Name,
-                    SBQQ__Account__c,
-                    SBQQ__ProductName__c,
-                    SBQQ__Quantity__c,
-                    DiariasNaoUtilizadas__c,
-                    SBQQ__ProductSubscriptionType__c,
-                    SBQQ__SubscriptionType__c,
-                    SBQQ__RenewalQuantity__c,
-                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
-                    SBQQ__RenewedDate__c,
-                    Valor_Total_Liquido_da_Assinatura__c,
-                    DescontoAdicionalProvisao__c,
-                    (
-                        SELECT Id, 
-                                Name, 
-                                Status, 
-                                Data_Validade_Inicio__c, 
-                                Data_Validade_Fim__c, 
-                                ValorBrutoDiaria__c,
-                                ValorLiquidoDiaria__c
-                        FROM SBQQ__CoveredAssets__r
-                        WHERE Data_Validade_Fim__c >= TODAY
-                    )
-                FROM SBQQ__Subscription__c
-                WHERE Id IN : assinaturaIds];
-    }
+      return [SELECT 
+                  Id,
+                  Name,
+                  SBQQ__ProductName__c,
+                  SBQQ__Quantity__c,
+                  DiariasNaoUtilizadas__c,
+                  SBQQ__ProductSubscriptionType__c,
+                  SBQQ__SubscriptionType__c,
+                  SBQQ__RenewalQuantity__c,
+                  SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                  SBQQ__RenewedDate__c,
+                  (
+                      SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
+                      FROM SBQQ__CoveredAssets__r
+                      WHERE Data_Validade_Fim__c >= TODAY
+                  )
+              FROM SBQQ__Subscription__c
+              WHERE Id IN : assinaturaIds];
+  }
 
     public List<SBQQ__Subscription__c> obterAssinaturaComAtivosExpirados(Id assinaturaId) {
         return [SELECT 
