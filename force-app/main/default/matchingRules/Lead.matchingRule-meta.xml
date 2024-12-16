@@ -7,7 +7,7 @@ Não pode haver mais de um Lead com o mesmo telefone criado.</description>
         <label>Leads com Telefones Duplicados matching rule</label>
         <matchingRuleItems>
             <blankValueBehavior>NullNotAllowed</blankValueBehavior>
-            <fieldName>MobilePhone</fieldName>
+            <fieldName>Phone</fieldName>
             <matchingMethod>Exact</matchingMethod>
         </matchingRuleItems>
         <ruleStatus>Inactive</ruleStatus>
