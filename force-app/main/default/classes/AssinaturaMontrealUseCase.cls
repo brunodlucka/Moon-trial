@@ -44,8 +44,9 @@ global class AssinaturaMontrealUseCase {
             }
 
             Account contaExistente = accountRepo.obterPeloCPF(cpfRecebido);
+            Boolean parceiroExterno = (assinaturaRequest.dadosOrigem != null);
 
-            if (isProspect(contaExistente)) {
+            if (prospectOUCliente(contaExistente, parceiroExterno)) {
                 Contact contatoPrincipalDaContaExistente = contactRepo.obterContatoPrincipalDa(contaExistente);
                 List<String> fases = new List<String>{OpportunityPickListsValues.ANALISE_CREDITO, OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS, OpportunityPickListsValues.PENDENTE};
                 List<Opportunity> oportunidadesExistentes = opportunityRepo.obterPor(contaExistente.Id, fases);
@@ -113,7 +114,9 @@ global class AssinaturaMontrealUseCase {
         gravarLog(assinaturaRequest, cotacao.Id, JSON.serialize(assinaturaResponse));
     }
 
-    private Boolean isProspect(Account conta){return conta != null && conta.Type == AccountPickListsValues.PROSPECT;}
+    private Boolean prospectOUCliente(Account conta, Boolean parceiroExterno){
+        return conta != null && (conta.Type == AccountPickListsValues.PROSPECT || (conta.Type == AccountPickListsValues.CLIENTE && parceiroExterno));
+    }
 
     private void gravarLog(Request assinaturaRequest, Id quote, String bodyResposta) {
         String body = JSON.serialize(assinaturaRequest);
