@@ -406,7 +406,8 @@ class CamposParaPreenchimentoAutomaticoPesquisa {
                 adultos: reserva.adultos,
                 number: index + 1,
                 crianca: reserva.criancas.length,
-                criancas: []
+                criancas: [],
+                rph: index
             };
             
             reserva.criancas.forEach((crianca, index) => {
