@@ -41,8 +41,6 @@ $RECYCLE.BIN/
 
 # Componentes não versionados Montreal
 objectTranslations/
-roles/
-profiles/
 components/
 
 .idea/

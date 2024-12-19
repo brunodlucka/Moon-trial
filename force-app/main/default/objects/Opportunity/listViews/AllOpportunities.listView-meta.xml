@@ -11,15 +11,8 @@
     <columns>Forma_de_Pagamento__c</columns>
     <columns>OPPORTUNITY.CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
-    <filters>
-        <field>Tipo_da_Oportunidade__c</field>
-        <operation>equals</operation>
-        <value>Adesão</value>
-    </filters>
-    <filters>
-        <field>OPPORTUNITY.STAGE_NAME</field>
-        <operation>equals</operation>
-        <value>Aguardando Aceite</value>
-    </filters>
     <label>Todas as oportunidades</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

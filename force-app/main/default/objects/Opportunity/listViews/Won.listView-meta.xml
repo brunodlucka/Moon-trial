@@ -15,9 +15,17 @@
         <value>1</value>
     </filters>
     <filters>
-        <field>OPPORTUNITY.CLOSED</field>
+        <field>Forma_de_Pagamento__c</field>
         <operation>equals</operation>
-        <value>1</value>
+        <value>Débito em Conta</value>
+    </filters>
+    <filters>
+        <field>Tipo_da_Oportunidade__c</field>
+        <operation>equals</operation>
+        <value>Adesão</value>
     </filters>
     <label>Ganhos</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

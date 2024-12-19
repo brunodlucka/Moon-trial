@@ -23,4 +23,7 @@
         <value>Opportunity.Padrao</value>
     </filters>
     <label>Análise de Crédito</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>
