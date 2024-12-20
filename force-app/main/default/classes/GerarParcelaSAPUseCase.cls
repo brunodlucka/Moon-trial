@@ -152,6 +152,30 @@ public class GerarParcelaSAPUseCase {
         item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 
+        if(linha.CiclosDePagamento__c > 1 && linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL){
+
+            parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
+
+            System.debug('linha.CiclosDePagamento__c >>>> ' + linha.CiclosDePagamento__c);
+
+            Decimal valorMensal = linha.Valor_Mensal__c;
+            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+
+            List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+
+            for(integer i = 0; i < linha.CiclosDePagamento__c; i++){
+                ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+                parcelinha.Total = valorMensal;
+                parcelinha.DueDate = dataVencimento.addMonths(i);
+
+                parcelinhas.add(parcelinha);
+            }
+
+            System.debug('parcelinhas >>>> ' + parcelinhas);
+
+            parcela.DocumentInstallments = parcelinhas;
+        }
+
         return parcela;
     }
 
@@ -159,8 +183,12 @@ public class GerarParcelaSAPUseCase {
         return linha.SBQQ__Product__r?.Control_Account__c != null && linha.SBQQ__Product__r.Categoria_SAP__c != null;
     }
     
-    private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
-        return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
+    private String montarComentario(String numeroContrato, Datetime startDate, Datetime endDate) {
+        return String.format('Contrato filho {0}. Validade de {1} à {2}', new List<String> {
+            numeroContrato,
+            startDate.format('dd/MM/yyyy'),
+            endDate.format('dd/MM/yyyy')
+        });
     }
 
     private Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
@@ -168,7 +196,13 @@ public class GerarParcelaSAPUseCase {
             return linha.SBQQ__ListTotal__c;
         } else {
             switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
-                when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                when 'Adesão' {
+                    if(linha.SBQQ__Quote__r.Recorrencia__c == OpportunityPickListsValues.MENSAL){
+                        return linha.Valor_Mensal__c * linha.CiclosDePagamento__c; // Incluso esta linha pois no SAP ocorre divergência com o valor das parcelinhas ao lançar o NetTotal;
+                    }
+                    return linha.SBQQ__NetTotal__c;
+                }
+                when 'Adição de Diárias', 'Renovação', 'Reativação' {		
                     return linha.SBQQ__NetTotal__c;
                 }
                 when else {		 

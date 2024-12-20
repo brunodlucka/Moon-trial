@@ -124,6 +124,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         public List<BlanketAgreementsItemsLine> BlanketAgreements_ItemsLines { get; set; }
         public String U_StartDate { get; set; }
         public String U_EndDate { get; set; }
+        public String PaymentTerms { get; set; }
 
         public Subscription converterItensRecebidosPeloGetDa(List<SBQQ__QuoteLine__c> quoteLines, Account conta, ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse, Contract contrato) {
             List<BlanketAgreementsItemsLine> listaItemsLine = new List<BlanketAgreementsItemsLine>();
@@ -132,6 +133,10 @@ public class AssinaturaSAPCallout extends BaseCallOut{
                 mapLines.put(quoteline.SBQQ__Product__r.IdSAP__c, quoteline);
             }
 
+            System.debug('quoteLines[0] --> ' + quoteLines[0]);
+            System.debug('QuotePickListsValues.MENSAL --> ' + QuotePickListsValues.MENSAL);
+            System.debug('quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c --> ' + quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c);
+            
             this.StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.EndDate = String.valueOf(contrato.EndDate.addYears(2));
             this.SigningDate = String.valueOf(contrato.StartDate);
@@ -145,6 +150,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.BPCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.U_StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.U_EndDate = String.valueOf(contrato.EndDate.addYears(2));
+            this.PaymentTerms = quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c == QuotePickListsValues.MENSAL ? '25' : null;
 
             for(ItensAssinaturaSAPCallout.Value value : productItemsResponse.value) {
                 BlanketAgreementsItemsLine itemRecebido = new BlanketAgreementsItemsLine();

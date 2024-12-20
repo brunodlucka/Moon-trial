@@ -14,6 +14,7 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c,
                         SBQQ__Quote__r.SBQQ__Account__c,
                         SBQQ__Product__r.ProductCode,
+                        SBQQ__Product__r.SBQQ__SubscriptionTerm__c,
                         SBQQ__ListTotal__c,
                         SBQQ__ProductSubscriptionType__c,
                         SBQQ__SubscriptionType__c,
