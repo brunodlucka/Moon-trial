@@ -1,58 +1,58 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GrupoListaVisualizacaoInterna</members>
+		<members>Case.ProcessoDeAprovacaoDeBonificacao</members>
+		<name>ApprovalProcess</name>
+	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c.Categorias_Flow_Magic_Builder__c</members>
+		<members>Administracao_de_Assuntos__c.TemaFideliza__c</members>
+		<members>Administracao_de_Assuntos__c.TemasParaFideliza_FMP__c</members>
+		<members>Case.BonificacaoFideliza__c</members>
+		<members>Case.Categoria__c</members>
+		<members>Case.DescricaoDaReclamacao__c</members>
+		<members>Case.MotivoDaBonificacao__c</members>
+		<members>Case.ReversaoDeImagem__c</members>
+		<members>Case.TemaFideliza__c</members>
+		<members>Opportunity.VendaParaViagemEspecifica__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>AdministracaoAssuntosTemaFideliza</members>
+		<name>CustomPermission</name>
+	</types>
+	<types>
+		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<members>Pagina_de_registro_Administracao_de_assuntos_Padrao</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Protocolo_Criacao_de_caso</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Segmentacoes_da_URA</members>
+		<members>Sim_Nao</members>
+		<members>TemaFideliza</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>CelulaFideliza</members>
 		<name>Group</name>
 	</types>
 	<types>
-		<members>Account.Contas_Clientes</members>
-		<members>Account.Contas_Ex_Clientes</members>
-		<members>Account.Contas_PJ</members>
-		<members>Account.Contas_Prospects</members>
-		<members>Account.Minhas_contas</members>
-		<members>Account.Todas_as_Contas</members>
-		<members>Contact.AllContacts</members>
-		<members>Contact.Contatos_Dependentes</members>
-		<members>Contact.Todos_os_Contatos_Dependente</members>
-		<members>Contact.Todos_os_Contatos_Principal</members>
-		<members>Opportunity.Abandono_de_Carrinho</members>
-		<members>Opportunity.AllOpportunities</members>
-		<members>Opportunity.Analise_de_Credito</members>
-		<members>Opportunity.BiometriaPendente</members>
-		<members>Opportunity.ClosingNextMonth</members>
-		<members>Opportunity.ClosingThisMonth</members>
-		<members>Opportunity.Default_Opportunity_Pipeline</members>
-		<members>Opportunity.Ganhas_hoje</members>
-		<members>Opportunity.HF_Pipeline_de_Oportunidades</members>
-		<members>Opportunity.HF_Pipeline_de_Oportunidades_Site</members>
-		<members>Opportunity.Lista_Oportunidades_Marketing</members>
-		<members>Opportunity.MyOpportunities</members>
-		<members>Opportunity.NewThisWeek</members>
-		<members>Opportunity.Oportunidades_Pendenciadas</members>
-		<members>Opportunity.Oportunidades_Reprovadas</members>
-		<members>Opportunity.Parceios_externos_Sicoob</members>
-		<members>Opportunity.PreAnaliseDeCredito</members>
-		<members>Opportunity.Validacao_de_dados_bancarios</members>
-		<members>Opportunity.Won</members>
-		<members>SBQQ__CustomAction__c.SBQQ__All</members>
-		<members>SBQQ__QuoteLine__c.All</members>
-		<members>SBQQ__Quote__c.SBQQ__All</members>
-		<members>SBQQ__Quote__c.SESUA</members>
+		<members>Administracao_de_Assuntos__c.Fideliza</members>
+		<members>Case.FilaFideliza</members>
 		<name>ListView</name>
 	</types>
 	<types>
-		<members>PermissoesDeObjetoParceirosExternos</members>
-		<members>Permissoes_do_sistema_Permissoes_basicas</members>
+		<members>FidelizaCriarCasos</members>
 		<name>PermissionSet</name>
 	</types>
 	<types>
-		<members>Minimum Access - Salesforce</members>
-		<name>Profile</name>
-	</types>
-	<types>
-		<members>Externo_1</members>
-		<members>ParceiroExterno</members>
-		<name>Role</name>
+		<members>Administracao_de_Assuntos__c.VR01_AdmAssuntos_FidelizaNaoPreencheTema</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>62.0</version>
 </Package>

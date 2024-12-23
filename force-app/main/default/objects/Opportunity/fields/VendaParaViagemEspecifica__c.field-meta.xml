@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VendaParaViagemEspecifica__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Otavio Passarelli - 27/11/2024
+
+Campo para mensurar, em relatórios, as oportunidades em que o cliente tem intenção de fazer apenas uma viagem.</description>
+    <inlineHelpText>Indica se o cliente, no momento da adesão, tem interesse em uma viagem específica. A marcação desse item não afeta a renovação automática do plano contratado.</inlineHelpText>
+    <label>Venda para viagem específica</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

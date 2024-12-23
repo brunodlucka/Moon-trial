@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TemaFideliza__c</fullName>
+    <description>20/12/2024 - Otavio Passarelli
+Criação do campo para Casos abertos pela Célula Fideliza, pois os temas não podem ficar na mesma Picklist, devido limitação do uso do Managed App &quot;Flow Mafic Picklist&quot;.</description>
+    <inlineHelpText>Temas exclusivos para casos Fideliza.</inlineHelpText>
+    <label>Tema Fideliza</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>TemaFideliza</valueSetName>
+    </valueSet>
+</CustomField>
