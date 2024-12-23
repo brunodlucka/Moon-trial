@@ -4,10 +4,14 @@
         <description>Erro para quando o assunto não for escolhido.</description>
         <name>Assunto_vazio</name>
         <label>Assunto vazio</label>
-        <locationX>501</locationX>
-        <locationY>2264</locationY>
+        <locationX>897</locationX>
+        <locationY>1964</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>telaAssunto</targetReference>
+        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>Mensagem</name>
@@ -16,14 +20,38 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>PermissoesInsuficientesFideliza</name>
+        <label>Permissões Insuficientes Fideliza</label>
+        <locationX>1810</locationX>
+        <locationY>782</locationY>
+        <actionName>c:mensagemToastParaFlow</actionName>
+        <actionType>component</actionType>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>telaCategoria</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>Mensagem</name>
+            <value>
+                <elementReference>toastSemPermissaoFideliza</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Redireciona_para_caso</name>
         <label>Redireciona_para_caso</label>
-        <locationX>1293</locationX>
-        <locationY>2588</locationY>
+        <locationX>1689</locationX>
+        <locationY>2288</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -34,6 +62,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -41,8 +70,8 @@
         <description>Redireciona o usuário para pagina de detalhes do registro de caso criado.</description>
         <name>redirecionaCaso</name>
         <label>Redireciona para o Caso</label>
-        <locationX>1029</locationX>
-        <locationY>2696</locationY>
+        <locationX>1425</locationX>
+        <locationY>2396</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -53,13 +82,14 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Tema_nao_definido</name>
         <label>Tema não definido</label>
-        <locationX>710</locationX>
+        <locationX>842</locationX>
         <locationY>998</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
@@ -74,14 +104,15 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Toast_Caso_criado</name>
         <label>Toast Caso criado</label>
-        <locationX>765</locationX>
-        <locationY>2696</locationY>
+        <locationX>1161</locationX>
+        <locationY>2396</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -98,46 +129,15 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
     <assignments>
-        <name>AtribuiDescricao</name>
-        <label>Atribui Descrição</label>
-        <locationX>666</locationX>
-        <locationY>1964</locationY>
-        <assignmentItems>
-            <assignToReference>Descricao</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>inputDescricao</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Verifica_Assunto</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>AtribuiDescricao2</name>
-        <label>Atribui Descrição</label>
-        <locationX>930</locationX>
-        <locationY>1964</locationY>
-        <assignmentItems>
-            <assignToReference>Descricao</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>inputDescricao_SemProrrogacao</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Verifica_Assunto</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>Define_Tema_escolhido_para_Infomacao</name>
         <label>Define Tema escolhido para Infomação</label>
-        <locationX>908</locationX>
+        <locationX>1106</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>temaEscolhido</assignToReference>
@@ -154,7 +154,7 @@
         <description>Concentra o tema escolhido no caminho de tema de solicitação ou tema de Informação para manipulação nos próximos steps, como a lista de assuntos disponibilizadas e a a criação do registro de caso.</description>
         <name>Define_Tema_escolhido_Solicitacao</name>
         <label>Define Tema escolhido para Solicitação</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>temaEscolhido</assignToReference>
@@ -182,7 +182,25 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>QualPerfilDoUsuario</targetReference>
+            <targetReference>telaAssunto</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Define o tema escolhido para a categoria Fideliza na lista</description>
+        <name>DefineTemaEscolhidoParaFideliza</name>
+        <label>Define Tema escolhido para Fideliza</label>
+        <locationX>1546</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>temaFidelizaEscolhido</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>listaTemaFideliza.selectedValue</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Verifica_Tema</targetReference>
         </connector>
     </assignments>
     <constants>
@@ -202,49 +220,43 @@
         </value>
     </constants>
     <decisions>
-        <name>QualPerfilDoUsuario</name>
-        <label>Qual perfil do usuário?</label>
-        <locationX>798</locationX>
-        <locationY>1748</locationY>
+        <description>Verifica se o usuário que está executando o Flow possui a custom permission &quot;AdministracaoAssuntosTemaFideliza&quot;. Se sim, exibe a tela de temas do Fideliza, caso contrário exibe mensagem de falta de privilégios.</description>
+        <name>PossuiCustomPermissionFideliza</name>
+        <label>Possui Custom Permission do Fideliza?</label>
+        <locationX>1678</locationX>
+        <locationY>674</locationY>
         <defaultConnector>
-            <targetReference>TelaEscolhaAssunto_SemProrrogacao</targetReference>
+            <targetReference>PermissoesInsuficientesFideliza</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>Não Possui</defaultConnectorLabel>
         <rules>
-            <name>GestaoAtendimentoAdmin</name>
+            <name>Possui</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
-                <leftValueReference>$Profile.Name</leftValueReference>
+                <leftValueReference>$Permission.AdministracaoAssuntosTemaFideliza</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Gestão Atendimento</stringValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <conditions>
                 <leftValueReference>$Profile.Name</leftValueReference>
-                <operator>EqualTo</operator>
+                <operator>Contains</operator>
                 <rightValue>
-                    <stringValue>Administrador do sistema</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Profile.Name</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>System Administrator</stringValue>
+                    <stringValue>Admin</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>telaAssunto</targetReference>
+                <targetReference>telaEscolhaTemaFideliza</targetReference>
             </connector>
-            <label>Gestão Atendimento / Admin</label>
+            <label>Possui</label>
         </rules>
     </decisions>
     <decisions>
         <description>Reprocessamento Vindi - Decisao criada para impedir registros de clientes em reprocessamento financeiro Vindi.</description>
         <name>Reprocessamento_Vindi</name>
         <label>Reprocessamento Vindi</label>
-        <locationX>424</locationX>
+        <locationX>622</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>telaCategoria</targetReference>
@@ -269,24 +281,17 @@
     <decisions>
         <name>Toggle_sigilioso_verdadeiro</name>
         <label>Toggle sigilioso é verdadeiro?</label>
-        <locationX>897</locationX>
-        <locationY>2588</locationY>
+        <locationX>1293</locationX>
+        <locationY>2288</locationY>
         <defaultConnector>
             <targetReference>redirecionaCaso</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>NÃO</defaultConnectorLabel>
         <rules>
             <name>Toggle_sigilioso_verdadeiro_SIM</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Sigiloso.value</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Sigiloso_SemProrrogacao.value</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -301,24 +306,17 @@
     <decisions>
         <name>Toggle_sigiloso_definido</name>
         <label>Toggle sigiloso é definido?</label>
-        <locationX>1095</locationX>
-        <locationY>2372</locationY>
+        <locationX>1491</locationX>
+        <locationY>2072</locationY>
         <defaultConnector>
             <targetReference>criarCaso_0_0_0</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>NÃO</defaultConnectorLabel>
         <rules>
             <name>Toggle_sigiloso_definido_SIM</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>Sigiloso.value</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Sigiloso_SemProrrogacao.value</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -334,8 +332,8 @@
         <description>Verifica se o Assunto foi escolhido, para continuar a criação do caso.</description>
         <name>Verifica_Assunto</name>
         <label>Verifica Assunto</label>
-        <locationX>798</locationX>
-        <locationY>2156</locationY>
+        <locationX>1194</locationX>
+        <locationY>1856</locationY>
         <defaultConnector>
             <targetReference>obterAssunto</targetReference>
         </defaultConnector>
@@ -359,7 +357,7 @@
     <decisions>
         <name>Verifica_Categoria</name>
         <label>Verifica Categoria</label>
-        <locationX>710</locationX>
+        <locationX>842</locationX>
         <locationY>1106</locationY>
         <defaultConnector>
             <targetReference>telaTema</targetReference>
@@ -381,15 +379,31 @@
             </connector>
             <label>Informação</label>
         </rules>
+        <rules>
+            <name>isFideliza</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>listaCategoria.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>telaEscolhaTemaFideliza</targetReference>
+            </connector>
+            <label>Fideliza</label>
+        </rules>
     </decisions>
     <decisions>
         <description>Verifica se o tema Foi definido durante o fluxo.</description>
         <name>Verifica_Tema</name>
         <label>Verifica Tema</label>
-        <locationX>908</locationX>
+        <locationX>1106</locationX>
         <locationY>890</locationY>
         <defaultConnector>
-            <targetReference>QualPerfilDoUsuario</targetReference>
+            <targetReference>telaAssunto</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -397,6 +411,13 @@
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>temaEscolhido</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>temaFidelizaEscolhido</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -412,7 +433,7 @@
         <description>Verifica o tipo da categoria escolhida.</description>
         <name>verificaCategoria</name>
         <label>Verifica a Categoria escolhida</label>
-        <locationX>798</locationX>
+        <locationX>1194</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -463,14 +484,29 @@
             </connector>
             <label>Informação</label>
         </rules>
+        <rules>
+            <name>Fideliza</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>listaCategoria.selectedValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PossuiCustomPermissionFideliza</targetReference>
+            </connector>
+            <label>Fideliza</label>
+        </rules>
     </decisions>
-    <description>04/09/2024 - Otavio Passarelli
-Ajuste para ocultar a opção de &quot;Prorrogação de Assinatura&quot; para todos os usuários, exceto os com perfil &quot;Gestão Atendimento&quot;.
+    <description>19/12/2024 - Otavio Passarelli
+Alteração no fluxo para também exibir a categoria Fideliza e seus respectivos temas.
 
-25/09/23 - Alex Juliano
+25/09/2023 - Alex Juliano
 Alteração no fluxo para permitir que os casos com tema Retaguarda sejam criados como &quot;sigilosos&quot;.  
 
-16/01/23 - Alvaro Silva
+16/01/2023 - Alvaro Silva
 Atualizado para validar na criação clientes de migração legado em reprocessamento financeiro na Vindi. 
 Será impedida criação de casos.
 
@@ -482,42 +518,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>assuntosDisponiveis</name>
         <dataType>String</dataType>
         <displayField>Name</displayField>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Tema__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>temaEscolhido</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Categoria__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>listaCategoria.selectedValue</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Ativo__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <object>Administracao_de_Assuntos__c</object>
-        <outputAssignments>
-            <assignToReference>assuntoEscolhido</assignToReference>
-            <field>Id</field>
-        </outputAssignments>
-        <sortField>Name</sortField>
-        <sortOrder>Asc</sortOrder>
-        <valueField>Name</valueField>
-    </dynamicChoiceSets>
-    <dynamicChoiceSets>
-        <name>assuntosDisponiveis_SemProrrogacao</name>
-        <dataType>String</dataType>
-        <displayField>Name</displayField>
-        <filterLogic>and</filterLogic>
+        <filterLogic>(1 AND 2 AND 3 AND NOT(5)) OR (2 AND 3 AND 4 AND 5)</filterLogic>
         <filters>
             <field>Tema__c</field>
             <operator>EqualTo</operator>
@@ -540,10 +541,17 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
             </value>
         </filters>
         <filters>
-            <field>Name</field>
-            <operator>NotEqualTo</operator>
+            <field>TemaFideliza__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <stringValue>Prorrogação de assinatura</stringValue>
+                <elementReference>temaFidelizaEscolhido</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Tema__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <object>Administracao_de_Assuntos__c</object>
@@ -581,8 +589,8 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso</name>
         <label>criarCaso com campo sigiloso preenchido</label>
-        <locationX>897</locationX>
-        <locationY>2480</locationY>
+        <locationX>1293</locationX>
+        <locationY>2180</locationY>
         <connector>
             <targetReference>Toggle_sigilioso_verdadeiro</targetReference>
         </connector>
@@ -613,7 +621,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <inputAssignments>
             <field>Description</field>
             <value>
-                <elementReference>Descricao</elementReference>
+                <elementReference>inputDescricao</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -637,7 +645,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <inputAssignments>
             <field>Sigiloso__c</field>
             <value>
-                <booleanValue>true</booleanValue>
+                <elementReference>Sigiloso.value</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -659,8 +667,8 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso_0_0_0</name>
         <label>criarCaso sem campo sigiloso preenchido</label>
-        <locationX>1293</locationX>
-        <locationY>2480</locationY>
+        <locationX>1689</locationX>
+        <locationY>2180</locationY>
         <connector>
             <targetReference>Redireciona_para_caso</targetReference>
         </connector>
@@ -691,7 +699,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <inputAssignments>
             <field>Description</field>
             <value>
-                <elementReference>Descricao</elementReference>
+                <elementReference>inputDescricao</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -719,6 +727,12 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>TemaFideliza__c</field>
+            <value>
+                <elementReference>temaFidelizaEscolhido</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Tema__c</field>
             <value>
                 <elementReference>temaEscolhido</elementReference>
@@ -730,7 +744,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
-        <locationX>424</locationX>
+        <locationX>622</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -751,7 +765,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
     <recordLookups>
         <name>Obter_Protocolo_2</name>
         <label>Obter Protocolo 2</label>
-        <locationX>424</locationX>
+        <locationX>622</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -773,8 +787,8 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Busca o registro do assunto escolhido durante categorização na abertura do caso.</description>
         <name>obterAssunto</name>
         <label>obterAssunto</label>
-        <locationX>1095</locationX>
-        <locationY>2264</locationY>
+        <locationX>1491</locationX>
+        <locationY>1964</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Toggle_sigiloso_definido</targetReference>
@@ -812,14 +826,14 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
 Tela para seleção do assunto durante abertura do caso através do Flow Magic Picklist.</description>
         <name>telaAssunto</name>
         <label>Tela para escolha do Assunto</label>
-        <locationX>666</locationX>
-        <locationY>1856</locationY>
+        <locationX>1194</locationX>
+        <locationY>1748</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>AtribuiDescricao</targetReference>
+            <targetReference>Verifica_Assunto</targetReference>
         </connector>
         <fields>
             <name>labelAssunto</name>
@@ -908,7 +922,7 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
 Tela para seleção da categoria durante abertura do caso através do Flow Magic Picklist.</description>
         <name>telaCategoria</name>
         <label>Tela para escolha da Categoria</label>
-        <locationX>798</locationX>
+        <locationX>1194</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -970,101 +984,66 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <description>04/09/2024 - Otavio Passarelli
-Ajuste para ocultar a opção de Prorrogação de Assinatura para todos os usuários, exceto os com perfil &quot;Gestão Atendimento&quot;.
-
-11/05/2022 - Iago Silva
-Tela para seleção do assunto durante abertura do caso através do Flow Magic Picklist.</description>
-        <name>TelaEscolhaAssunto_SemProrrogacao</name>
-        <label>Tela escolha Assunto (Sem Prorrogação)</label>
-        <locationX>930</locationX>
-        <locationY>1856</locationY>
+        <description>Tela para escolha de tema dentro da categoria Fideliza</description>
+        <name>telaEscolhaTemaFideliza</name>
+        <label>Tela Escolha Tema Fideliza</label>
+        <locationX>1546</locationX>
+        <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
+        <allowPause>true</allowPause>
         <connector>
-            <targetReference>AtribuiDescricao2</targetReference>
+            <targetReference>DefineTemaEscolhidoParaFideliza</targetReference>
         </connector>
         <fields>
-            <name>labelAssunto_SemProrrogacao</name>
-            <fieldText>&lt;p&gt;Selecione um assunto&lt;/p&gt;</fieldText>
+            <name>labelTelaTemaFideliza</name>
+            <fieldText>&lt;p&gt;Selecione um tema:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>listaAssunto_SemProrrogacao</name>
-            <choiceReferences>assuntosDisponiveis_SemProrrogacao</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Assuntos disponíveis para a categoria e tema:</fieldText>
-            <fieldType>DropdownBox</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>Sigiloso_SemProrrogacao</name>
-            <extensionName>flowruntime:toggle</extensionName>
+            <name>listaTemaFideliza</name>
+            <extensionName>flowmagic:FlowPicklist</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>label</name>
+                <name>sObjectName</name>
                 <value>
-                    <stringValue>Sigiloso</stringValue>
+                    <stringValue>Administracao_de_Assuntos__c</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>messageToggleInactive</name>
+                <name>picklistField</name>
                 <value>
-                    <stringValue>Não</stringValue>
+                    <stringValue>TemasParaFideliza_FMP__c</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>messageToggleActive</name>
+                <name>imageSize</name>
                 <value>
-                    <stringValue>Sim</stringValue>
+                    <stringValue>full</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectedValue</name>
+                <value>
+                    <elementReference>listaTemaFideliza.selectedValue</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>transitionOnSelect</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>variant</name>
+                <value>
+                    <stringValue>Link</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <visibilityRule>
-                <conditionLogic>or</conditionLogic>
-                <conditions>
-                    <leftValueReference>temaEscolhido</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>Ouvidoria</stringValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>temaEscolhido</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>Retaguarda</stringValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
         </fields>
-        <fields>
-            <name>inputDescricao_SemProrrogacao</name>
-            <defaultValue>
-                <stringValue>{!inputDescricao}</stringValue>
-            </defaultValue>
-            <fieldText>Descrição</fieldText>
-            <fieldType>LargeTextArea</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <visibilityRule>
-                <conditionLogic>and</conditionLogic>
-                <conditions>
-                    <leftValueReference>temaEscolhido</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <stringValue>Ouvidoria</stringValue>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
-        <helpText>&lt;p&gt;Selecione uma opção de assunto para abertura do caso.&lt;/p&gt;</helpText>
-        <nextOrFinishButtonLabel>Criar caso</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -1072,7 +1051,7 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
         <description>Tela para condicionar os possíveis temas para aquela informação</description>
         <name>telaEscolhaTemaInformacao</name>
         <label>Tela Escolha Tema Informação</label>
-        <locationX>908</locationX>
+        <locationX>1106</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1138,7 +1117,7 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
 Tela para seleção do tema durante abertura do caso através do Flow Magic Picklist.</description>
         <name>telaTema</name>
         <label>Tela para escolha do Tema</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1207,7 +1186,7 @@ Tela para seleção do tema durante abertura do caso através do Flow Magic Pick
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>298</locationX>
+        <locationX>496</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Protocolo_2</targetReference>
@@ -1221,13 +1200,6 @@ Variável criada para armazenar o assunto escolhido pelo Usuário durante abertu
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>Descricao</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>
@@ -1246,5 +1218,24 @@ Variável criada para armazenar o ID do registro onde o fluxo de tela está send
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Variável para receber o tema escolhido para categoria Fideliza</description>
+        <name>temaFidelizaEscolhido</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Mensagem de erro quando usuário não possui permissões Fideliza.</description>
+        <name>toastSemPermissaoFideliza</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Opa! Parece que você não possui privilégios suficientes para usar essa opção. Por favor, contate um membro da Célula Fideliza ou Administrador do sistema!</stringValue>
+        </value>
     </variables>
 </Flow>
