@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
-    <active>false</active>
+    <active>true</active>
     <allowRecall>false</allowRecall>
     <allowedSubmitters>
         <type>owner</type>
@@ -36,19 +36,51 @@
                 <type>user</type>
             </approver>
             <approver>
-                <name>heitor.bresola@viagensmontreal.com</name>
-                <type>user</type>
-            </approver>
-            <approver>
                 <name>levilton.vilasboas@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
         </assignedApprover>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Case.MotivoDaBonificacao__c</field>
+                <operation>notEqual</operation>
+                <value>Diárias bonificadas Fideliza</value>
+            </criteriaItems>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
         <label>Etapa 1</label>
         <name>Etapa_1</name>
     </approvalStep>
-    <description>24/06/2024 - Junior Zandrowski
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>otavio.passarelli@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Aprovação da gerencia de MKT quando o Motivo do Caso for = &quot;Diárias bonificadas Fideliza&quot;.</description>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Case.MotivoDaBonificacao__c</field>
+                <operation>equals</operation>
+                <value>Diárias bonificadas Fideliza</value>
+            </criteriaItems>
+        </entryCriteria>
+        <label>Etapa 2 - Fideliza</label>
+        <name>Etapa_2_Fideliza</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description>03/12/2024 - Otavio Passarelli
+
+Adicionado novo passo (step) de aprovação para quando o Caso tiver Motivo = &quot;Diárias bonificadas Fideliza&quot;.
+
+24/06/2024 - Junior Zandrowski
+
 Processo de aprovação utilizado em casos de Bonificação de Diárias. A bonificação só será aplicada após a aprovação do gestor.</description>
     <emailTemplate>unfiled$public/EmailParaAprovarBonificacao</emailTemplate>
     <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
