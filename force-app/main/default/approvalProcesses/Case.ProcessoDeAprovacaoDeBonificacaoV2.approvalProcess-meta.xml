@@ -56,7 +56,7 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>otavio.passarelli@viagensmontreal.com</name>
+                <name>levilton.vilasboas@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
