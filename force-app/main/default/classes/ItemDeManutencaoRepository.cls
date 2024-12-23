@@ -12,7 +12,9 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                                                 DocNum__c,
                                                 RecordTypeId,
                                                 TransNum__c,
-                                                Valor__c
+                                                Valor__c,
+                                                ValorTotal__c,
+                                                CiclosTotais__c
                                             FROM Item_de_manutencao__c
                                             WHERE Id =: itemDeManutencaoId];  
         

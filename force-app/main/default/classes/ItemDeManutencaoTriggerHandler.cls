@@ -12,7 +12,5 @@ public class ItemDeManutencaoTriggerHandler {
         this.newRecordList = new List<Item_de_manutencao__c>();
     }
 
-    public void onAfterInsert() {
-        new ItemDeManutencaoGerarCCSAPUseCase(new Log()).executar(this.newRecordList);
-    }
+    public void onAfterInsert() {}
 }

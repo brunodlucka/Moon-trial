@@ -9,11 +9,12 @@ public class WebHookActionFactory {
     private String eventType;
 
     static {
-         action = new Map<String, Type>();
-         action.put(WebHookEventType.CHARGE_REJECTED, WebHookCobrancaRejeitadaUseCase.class);
-         action.put(WebHookEventType.BILL_PAID, WebHookFaturaPagaUseCase.class);
-         action.put(WebHookEventType.BILL_CANCELLED, WebHookFaturaCanceladaUseCase.class);
-         action.put(WebHookEventType.CHARGE_CANCELED, WebHookCobrancaCanceladaUseCase.class);
+        action = new Map<String, Type>();
+        action.put(WebHookEventType.CHARGE_REJECTED, WebHookCobrancaRejeitadaUseCase.class);
+        action.put(WebHookEventType.BILL_PAID, WebHookFaturaPagaUseCase.class);
+        action.put(WebHookEventType.BILL_CANCELLED, WebHookFaturaCanceladaUseCase.class);
+        action.put(WebHookEventType.CHARGE_CANCELED, WebHookCobrancaCanceladaUseCase.class);
+        action.put(WebHookEventType.BILL_CREATED, WebHookFaturaEmitidaUseCase.class);
     }
 
     public WebHookActionFactory(String eventType) {
