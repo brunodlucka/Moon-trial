@@ -20,7 +20,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -43,7 +42,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -51,7 +49,7 @@
         <name>Redireciona_para_caso</name>
         <label>Redireciona_para_caso</label>
         <locationX>1788</locationX>
-        <locationY>2480</locationY>
+        <locationY>2588</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -62,7 +60,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -82,7 +79,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -104,7 +100,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -129,11 +124,42 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
+    <assignments>
+        <name>AtribuiTemaFidelizaVazio</name>
+        <label>Atribui Tema Fideliza Vazio</label>
+        <locationX>1656</locationX>
+        <locationY>2288</locationY>
+        <assignmentItems>
+            <assignToReference>temaFidelizaEscolhido</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>criarCaso_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuiTemaVazio</name>
+        <label>Atribui Tema Vazio</label>
+        <locationX>1920</locationX>
+        <locationY>2288</locationY>
+        <assignmentItems>
+            <assignToReference>temaEscolhido</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>criarCaso_0_0_0</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Define_Tema_escolhido_para_Infomacao</name>
         <label>Define Tema escolhido para Infomação</label>
@@ -284,7 +310,7 @@
         <locationX>1788</locationX>
         <locationY>2180</locationY>
         <defaultConnector>
-            <targetReference>criaCasoFideliza</targetReference>
+            <targetReference>AtribuiTemaVazio</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Sim</defaultConnectorLabel>
         <rules>
@@ -298,7 +324,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>criarCaso_0_0_0</targetReference>
+                <targetReference>AtribuiTemaFidelizaVazio</targetReference>
             </connector>
             <label>Não</label>
         </rules>
@@ -611,78 +637,6 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
     </processMetadataValues>
     <processType>Flow</processType>
     <recordCreates>
-        <description>Cria o registro de caso com Tema Fideliza preenchido.</description>
-        <name>criaCasoFideliza</name>
-        <label>cria Caso Fideliza</label>
-        <locationX>1920</locationX>
-        <locationY>2288</locationY>
-        <connector>
-            <targetReference>Redireciona_para_caso</targetReference>
-        </connector>
-        <inputAssignments>
-            <field>AccountId</field>
-            <value>
-                <elementReference>Obter_Conta.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Assunto__c</field>
-            <value>
-                <elementReference>assuntoEscolhido</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Categoria__c</field>
-            <value>
-                <elementReference>listaCategoria.selectedValue</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ContactId</field>
-            <value>
-                <elementReference>Obter_Protocolo_2.Contato__r.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>inputDescricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>EntitlementId</field>
-            <value>
-                <elementReference>obterAssunto.Direito__r.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Priority</field>
-            <value>
-                <stringValue>Média</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Protocolo__c</field>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <elementReference>obterAssunto.Status_inicial__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>TemaFideliza__c</field>
-            <value>
-                <elementReference>temaFidelizaEscolhido</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordCreates>
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso</name>
         <label>criarCaso com campo sigiloso preenchido</label>
@@ -764,8 +718,8 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso_0_0_0</name>
         <label>criarCaso sem campo sigiloso preenchido</label>
-        <locationX>1656</locationX>
-        <locationY>2288</locationY>
+        <locationX>1788</locationX>
+        <locationY>2480</locationY>
         <connector>
             <targetReference>Redireciona_para_caso</targetReference>
         </connector>
@@ -821,6 +775,12 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
             <field>Status</field>
             <value>
                 <elementReference>obterAssunto.Status_inicial__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TemaFideliza__c</field>
+            <value>
+                <elementReference>temaFidelizaEscolhido</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
