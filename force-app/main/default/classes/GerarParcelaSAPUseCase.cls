@@ -172,15 +172,31 @@ public class GerarParcelaSAPUseCase {
         
         Decimal valorMensal = linha.Valor_Mensal__c;
         Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
-        Integer ciclos = Integer.ValueOf(linha.CiclosDePagamento__c);
+        Integer ciclosReduzidos = 12 - Integer.ValueOf(linha.CiclosDePagamento__c);
+        Integer contadorAuxiliar = 0;
 
         List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
-        
-        for(integer i = 0; i < 12; i++){
-            ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
-            parcelinha.Total = ciclos > i ? valorMensal : 0;
-            parcelinha.DueDate = dataVencimento.addMonths(i);
 
+        for(integer i = 0; i < 12; i++){
+
+            ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+
+            if(ciclosReduzidos > 0){
+
+                parcelinha.Total = 0;
+                parcelinha.DueDate = Date.Today();
+
+                if(i >= ciclosReduzidos){
+                    parcelinha.Total = valorMensal;
+                    parcelinha.DueDate = dataVencimento.addMonths(contadorAuxiliar);
+                    contadorAuxiliar ++;
+                }
+
+            }else {
+                parcelinha.Total = valorMensal;
+                parcelinha.DueDate = dataVencimento.addMonths(i);
+            }
+            
             parcelinhas.add(parcelinha);
         }
         return parcelinhas;
