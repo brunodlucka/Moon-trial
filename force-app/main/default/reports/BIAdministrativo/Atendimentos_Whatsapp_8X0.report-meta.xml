@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>MessagingSession$AgentType</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$CreatedBy</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$MessagingChannel</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$EndTime</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$StartTime</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Conta__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Case</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Name</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>CASE(MessagingSession.AgentType, &quot;Agente&quot;, &quot;Humano&quot;, &quot;Bot e agente&quot;, &quot;Humano&quot;,&quot;Bot&quot;)</calculatedFormula>
+        <dataType>Text</dataType>
+        <developerName>CDF1</developerName>
+        <label>Humano x Bot</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Atendimentos Whatsapp</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Sess_es_do_Messaging__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>MessagingSession$AgentType</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>MessagingSession$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
