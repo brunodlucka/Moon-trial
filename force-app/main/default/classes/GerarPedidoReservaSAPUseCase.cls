@@ -52,42 +52,56 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
             preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaIdMap);
 
-            if (!this.mapAtivosPC.isEmpty()) {
-                // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                PedidoSAPCallout.Pedido pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
-
-                if (pedidoCompra.pedidoCriado()) {
-                    this.docEntryPC = pedidoCompra.DocEntry;
-
-                    if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
-                } else {
-                    ocorreuFalhaPC = true;
+            try {
+                if (!this.mapAtivosPC.isEmpty()) {
+                    // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+                    PedidoSAPCallout.Pedido pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
+    
+                    if (pedidoCompra.pedidoCriado()) {
+                        this.docEntryPC = pedidoCompra.DocEntry;
+    
+                        if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
+                    } else {
+                        ocorreuFalhaPC = true;
+                    }
                 }
+            } catch (Exception ex) {
+                this.log.excecaoSemSalvar(ex);
+                ocorreuFalhaPC = true;
             }
 
-            if (!this.mapAtivosPV.isEmpty()) {
-                // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                PedidoSAPCallout.Pedido pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
-
-                if (pedidoVenda.pedidoCriado()) {
-                    this.docEntryPV = pedidoVenda.DocEntry;
-
-                    if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
-                } else {
-                    ocorreuFalhaPV = true;
+            try {
+                if (!this.mapAtivosPV.isEmpty()) {
+                    // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+                    PedidoSAPCallout.Pedido pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
+    
+                    if (pedidoVenda.pedidoCriado()) {
+                        this.docEntryPV = pedidoVenda.DocEntry;
+    
+                        if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
+                    } else {
+                        ocorreuFalhaPV = true;
+                    }
                 }
+            } catch (Exception ex) { 
+                this.log.excecaoSemSalvar(ex);
+                ocorreuFalhaPV = true;
             }
         }
 
         for (Asset ativo : ativos) {
+            Boolean precisaAtualizar = false;
+
             if (String.isEmpty(ativo.DocEntry__c) && String.isNotEmpty(this.docEntryPV)) {
                 ativo.DocEntry__c = this.docEntryPV;
+                precisaAtualizar = true;
             }
             if (String.isEmpty(ativo.DocEntry_PC__c) && String.isNotEmpty(this.docEntryPC)) {
                 ativo.DocEntry_PC__c = this.docEntryPC;
+                precisaAtualizar = true;
             }
 
-            this.ativosAAtualizar.add(ativo);
+            if (precisaAtualizar) this.ativosAAtualizar.add(ativo);
         }
 
         if (!ocorreuFalhaPV && !ocorreuFalhaPC) {
