@@ -7,6 +7,8 @@
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>ParcelaSAPCallout</members>
 		<members>ParcelaSAPCalloutTest</members>
+		<members>QuotePickListsValues</members>
+		<members>QuotePickListsValuesTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>

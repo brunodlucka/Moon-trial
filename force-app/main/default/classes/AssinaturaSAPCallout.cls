@@ -132,10 +132,6 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             for(SBQQ__QuoteLine__c quoteline : quoteLines){
                 mapLines.put(quoteline.SBQQ__Product__r.IdSAP__c, quoteline);
             }
-
-            System.debug('quoteLines[0] --> ' + quoteLines[0]);
-            System.debug('QuotePickListsValues.MENSAL --> ' + QuotePickListsValues.MENSAL);
-            System.debug('quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c --> ' + quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c);
             
             this.StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.EndDate = String.valueOf(contrato.EndDate.addYears(2));
