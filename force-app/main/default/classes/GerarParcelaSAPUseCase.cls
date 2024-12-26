@@ -123,6 +123,7 @@ public class GerarParcelaSAPUseCase {
         parcela.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
+        parcela.PaymentGroupCode = -1;
 
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
@@ -154,22 +155,10 @@ public class GerarParcelaSAPUseCase {
 
         if(linha.CiclosDePagamento__c > 1 && linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL){
 
-            parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
+            parcela.NumberOfInstallments = 12;
+            parcela.PaymentGroupCode = 25;
 
-            System.debug('linha.CiclosDePagamento__c >>>> ' + linha.CiclosDePagamento__c);
-
-            Decimal valorMensal = linha.Valor_Mensal__c;
-            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
-
-            List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
-
-            for(integer i = 0; i < linha.CiclosDePagamento__c; i++){
-                ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
-                parcelinha.Total = valorMensal;
-                parcelinha.DueDate = dataVencimento.addMonths(i);
-
-                parcelinhas.add(parcelinha);
-            }
+            List<ParcelaSAPCallout.Parcelinha> parcelinhas = montarParcelinhas(linha, contrato);
 
             System.debug('parcelinhas >>>> ' + parcelinhas);
 
@@ -177,6 +166,24 @@ public class GerarParcelaSAPUseCase {
         }
 
         return parcela;
+    }
+
+    private List<ParcelaSAPCallout.Parcelinha> montarParcelinhas(SBQQ__QuoteLine__c linha, Contract contrato){
+        
+        Decimal valorMensal = linha.Valor_Mensal__c;
+        Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+        Integer ciclos = Integer.ValueOf(linha.CiclosDePagamento__c);
+
+        List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+        
+        for(integer i = 0; i < 12; i++){
+            ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+            parcelinha.Total = ciclos > i ? valorMensal : 0;
+            parcelinha.DueDate = dataVencimento.addMonths(i);
+
+            parcelinhas.add(parcelinha);
+        }
+        return parcelinhas;
     }
 
     private Boolean linhaDeRecorrencia(SBQQ__QuoteLine__c linha) {
@@ -196,13 +203,13 @@ public class GerarParcelaSAPUseCase {
             return linha.SBQQ__ListTotal__c;
         } else {
             switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
-                when 'Adesão' {
+                when 'Adesão','Adição de Diárias' {
                     if(linha.SBQQ__Quote__r.Recorrencia__c == OpportunityPickListsValues.MENSAL){
                         return linha.Valor_Mensal__c * linha.CiclosDePagamento__c; // Incluso esta linha pois no SAP ocorre divergência com o valor das parcelinhas ao lançar o NetTotal;
                     }
                     return linha.SBQQ__NetTotal__c;
                 }
-                when 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                when 'Renovação', 'Reativação' {		
                     return linha.SBQQ__NetTotal__c;
                 }
                 when else {		 

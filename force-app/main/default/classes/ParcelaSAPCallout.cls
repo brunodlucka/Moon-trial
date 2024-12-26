@@ -122,6 +122,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String BaseEntry { get; set; }
         public String BaseRef { get; set; }
         public Integer NumberOfInstallments { get; set; }
+        public Integer PaymentGroupCode { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
         public Parcelinha[] DocumentInstallments { get; set; }
         public Tax TaxExtension  { get; set; }

@@ -150,7 +150,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.BPCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.U_StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.U_EndDate = String.valueOf(contrato.EndDate.addYears(2));
-            this.PaymentTerms = quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c == QuotePickListsValues.MENSAL ? '25' : null;
+            this.PaymentTerms = quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c == QuotePickListsValues.MENSAL ? '25' : '-1';
 
             for(ItensAssinaturaSAPCallout.Value value : productItemsResponse.value) {
                 BlanketAgreementsItemsLine itemRecebido = new BlanketAgreementsItemsLine();

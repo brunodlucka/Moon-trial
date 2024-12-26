@@ -393,7 +393,7 @@ public without sharing class TestUtils {
         ativo.Status = 'Disponível';
         ativo.Price = assinatura.SBQQ__NetPrice__c;
         ativo.SBQQ__CurrentSubscription__c = assinatura.Id;
-        //ativo.SBQQ__SubscriptionStartDate__c = assinatura.SBQQ__StartDate__c;
+        ativo.Data_Validade_Fim__c = Date.today().addDays(1);
         ativo.SBQQ__SubscriptionEndDate__c = assinatura.SBQQ__EndDate__c;
         if(persistir)
         {
@@ -1013,7 +1013,9 @@ public without sharing class TestUtils {
                 SBQQ__NetPrice__c,
                 SBQQ__ListTotal__c,
                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
-                SBQQ__Quote__r.SBQQ__Type__c
+                SBQQ__Quote__r.SBQQ__Type__c,
+                CiclosDePagamento__c,
+                SBQQ__Quote__r.Recorrencia__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
