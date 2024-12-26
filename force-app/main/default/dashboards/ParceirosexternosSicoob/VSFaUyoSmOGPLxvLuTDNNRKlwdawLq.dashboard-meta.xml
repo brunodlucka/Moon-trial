@@ -103,7 +103,7 @@
                 <indicatorHighColor>#20A090</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
-                <report>ParceiroExternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
+                <report>ParceiroexternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>2</rowIndex>
@@ -136,7 +136,7 @@
                 <indicatorHighColor>#20A090</indicatorHighColor>
                 <indicatorLowColor>#20A090</indicatorLowColor>
                 <indicatorMiddleColor>#20A090</indicatorMiddleColor>
-                <report>ParceiroExternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
+                <report>ParceiroexternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>2</rowIndex>
@@ -169,7 +169,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#00716B</indicatorLowColor>
                 <indicatorMiddleColor>#00716B</indicatorMiddleColor>
-                <report>ParceiroExternoSicoob/RelatorioVendasParceiroExternoSicoob</report>
+                <report>ParceiroexternoSicoob/RelatorioVendasParceiroExternoSicoob</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>2</rowIndex>
@@ -211,7 +211,7 @@
                 <header>Total de vendas por dia</header>
                 <legendPosition>Bottom</legendPosition>
                 <maxValuesDisplayed>90</maxValuesDisplayed>
-                <report>ParceiroExternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
+                <report>ParceiroexternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -257,7 +257,7 @@
                 <header>Top 10 filiais</header>
                 <legendPosition>Bottom</legendPosition>
                 <maxValuesDisplayed>10</maxValuesDisplayed>
-                <report>ParceiroExternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
+                <report>ParceiroexternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -304,7 +304,7 @@
                 <header>Top 10 vendedores</header>
                 <legendPosition>Bottom</legendPosition>
                 <maxValuesDisplayed>10</maxValuesDisplayed>
-                <report>ParceiroExternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
+                <report>ParceiroexternoSicoob/Parceiros_Externos_Vendas_Sicoob_QLM</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
