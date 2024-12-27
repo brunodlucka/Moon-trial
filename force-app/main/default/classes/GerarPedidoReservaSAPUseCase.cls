@@ -48,6 +48,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
 
         if (!diariasUtilizadasPorAssinaturaIdMap.isEmpty()) {
             Account conta = contaRepo.obterPorId(resgate.Conta__c);
+            String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
             List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
             preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaIdMap);
@@ -55,7 +56,10 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             try {
                 if (!this.mapAtivosPC.isEmpty()) {
                     // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                    PedidoSAPCallout.Pedido pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
+                    PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeConta);
+                    
+                    if (pedidoCompra == null)
+                        pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
     
                     if (pedidoCompra.pedidoCriado()) {
                         this.docEntryPC = pedidoCompra.DocEntry;
@@ -73,7 +77,10 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             try {
                 if (!this.mapAtivosPV.isEmpty()) {
                     // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                    PedidoSAPCallout.Pedido pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
+                    PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
+
+                    if (pedidoVenda == null)
+                        pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
     
                     if (pedidoVenda.pedidoCriado()) {
                         this.docEntryPV = pedidoVenda.DocEntry;
@@ -141,5 +148,17 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
         );
         
         if (!Test.isRunningTest()) { Database.insertImmediate(itemDoc); } 
+    }
+
+    private PedidoSAPCallout.Pedido obterPedidoJaCriado(String path, String uMonResgate, String cardCode) {
+        String filtro = String.format('$filter=U_Mon_Resgate eq \'\'{0}\'\' and CardCode eq \'\'{1}\'\' and Cancelled eq \'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate desc&$top=1', 
+                                        new List<String> { uMonResgate, cardCode });
+        
+        PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(filtro, path);
+
+        if (pedidoResponse != null && !pedidoResponse.value.isEmpty())
+            return pedidoResponse.value[0];
+
+        return null;
     }
 }
