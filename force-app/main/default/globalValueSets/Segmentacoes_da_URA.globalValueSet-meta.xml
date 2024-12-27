@@ -40,6 +40,11 @@
         <default>false</default>
         <label>Central de atendimento</label>
     </customValue>
+    <customValue>
+        <fullName>Fideliza</fullName>
+        <default>false</default>
+        <label>Fideliza</label>
+    </customValue>
     <masterLabel>Segmentações da URA</masterLabel>
     <sorted>false</sorted>
 </GlobalValueSet>

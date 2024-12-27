@@ -387,20 +387,20 @@
                 <identifier>RecordOportunidade_encerrada__cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-6473fda4-6314-4ab9-a187-c202c6eec6db</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.IgnorarAdimplenciaDoCartao__c</fieldItem>
-                <identifier>RecordIgnorarAdimplenciaDoCartao_cField</identifier>
+                <fieldItem>Record.VendaParaViagemEspecifica__c</fieldItem>
+                <identifier>RecordVendaParaViagemEspecifica_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-6473fda4-6314-4ab9-a187-c202c6eec6db</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -1169,7 +1169,7 @@
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection10</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6</booleanFilter>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Profile.Name}</leftValue>
                         <operator>EQUAL</operator>
@@ -1194,11 +1194,6 @@
                         <leftValue>{!$User.Profile.Name}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Gestão de Vendas</rightValue>
-                    </criteria>
-                    <criteria>
-                        <leftValue>{!$User.Profile.Name}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Atendente Chat</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_AdmAssuntos_FidelizaNaoPreencheTema</fullName>
+    <active>true</active>
+    <description>20/12/2024 - Otavio Passarelli
+Criação da VR para impedir que os campos &quot;Tema&quot; e &quot;Tema Fideliza&quot; sejam preenchidos ao mesmo tempo quando for registro do Fideliza.</description>
+    <errorConditionFormula>AND( NOT(ISPICKVAL(Tema__c, &apos;&apos;)), NOT(ISPICKVAL(TemaFideliza__c, &apos;&apos;)) )</errorConditionFormula>
+    <errorDisplayField>TemaFideliza__c</errorDisplayField>
+    <errorMessage>Os campos Tema e Tema Fideliza não podem ter valores ao mesmo tempo, por favor, escolha apenas um deles para preenchimento.</errorMessage>
+</ValidationRule>

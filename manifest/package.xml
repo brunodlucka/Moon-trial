@@ -1,12 +1,58 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.Subsidiary__c</members>
+		<members>Case.ProcessoDeAprovacaoDeBonificacaoV2</members>
+		<name>ApprovalProcess</name>
+	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c.Categorias_Flow_Magic_Builder__c</members>
+		<members>Administracao_de_Assuntos__c.TemaFideliza__c</members>
+		<members>Administracao_de_Assuntos__c.TemasParaFideliza_FMP__c</members>
+		<members>Case.BonificacaoFideliza__c</members>
+		<members>Case.Categoria__c</members>
+		<members>Case.DescricaoDaReclamacao__c</members>
+		<members>Case.MotivoDaBonificacao__c</members>
+		<members>Case.ReversaoDeImagem__c</members>
+		<members>Case.TemaFideliza__c</members>
+		<members>Opportunity.VendaParaViagemEspecifica__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>AdministracaoAssuntosTemaFideliza</members>
+		<name>CustomPermission</name>
+	</types>
+	<types>
 		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<members>Pagina_de_registro_Administracao_de_assuntos_Padrao</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Protocolo_Criacao_de_caso</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Segmentacoes_da_URA</members>
+		<members>Sim_Nao</members>
+		<members>TemaFideliza</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>CelulaFideliza</members>
+		<name>Group</name>
+	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c.Fideliza</members>
+		<members>Case.FilaFideliza</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>FidelizaCriarCasos</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c.VR01_AdmAssuntos_FidelizaNaoPreencheTema</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>62.0</version>
 </Package>

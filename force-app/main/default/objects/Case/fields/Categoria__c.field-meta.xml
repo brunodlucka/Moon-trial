@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Categoria__c</fullName>
     <description>Iago Siva 12/11/2021 - Campo criado para categorização do registro de caso, seguindo picklist sugerido pela Montreal.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Informe a categoria do seu caso.</inlineHelpText>
     <label>Categoria</label>
     <required>false</required>
@@ -43,6 +42,11 @@
                 <fullName>Automático</fullName>
                 <default>false</default>
                 <label>Automático</label>
+            </value>
+            <value>
+                <fullName>Fideliza</fullName>
+                <default>false</default>
+                <label>Fideliza</label>
             </value>
         </valueSetDefinition>
     </valueSet>
