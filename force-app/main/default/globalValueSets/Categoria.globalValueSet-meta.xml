@@ -30,6 +30,11 @@
         <default>false</default>
         <label>Automático</label>
     </customValue>
+    <customValue>
+        <fullName>Fideliza</fullName>
+        <default>false</default>
+        <label>Fideliza</label>
+    </customValue>
     <description>11/05/2022 Iago Silva:
 Lista criada para ser compartilhada entre os objetos Administração de assuntos e Casos.</description>
     <masterLabel>Categoria</masterLabel>
