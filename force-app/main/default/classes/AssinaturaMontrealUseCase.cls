@@ -227,8 +227,9 @@ global class AssinaturaMontrealUseCase {
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         if(assinaturaRequest.dadosOrigem != null){
             oportunidade.Origem_da_Oportunidade__c = assinaturaRequest.dadosOrigem.codigoOrigem;
-            oportunidade.Id_parceiro_externo__c = assinaturaRequest.dadosOrigem.codigoParceiro;
-            oportunidade.Id_vendedor_externo__c = assinaturaRequest.dadosOrigem.codigoVendedor;
+            oportunidade.Id_parceiro_externo__c    = assinaturaRequest.dadosOrigem.codigoParceiro;
+            oportunidade.Id_vendedor_externo__c    = assinaturaRequest.dadosOrigem.codigoVendedor;
+            oportunidade.Subsidiary__c             = assinaturaRequest.dadosOrigem.codigoFilial;
         }
     }
 
@@ -303,6 +304,7 @@ global class AssinaturaMontrealUseCase {
         public String codigoParceiro;
         public String codigoVendedor;
         public String codigoOrigem;
+        public String codigoFilial;
     }
 
     global class Response {
