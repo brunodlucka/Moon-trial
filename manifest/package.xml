@@ -4,9 +4,15 @@
 		<members>GerarPedidoReservaSAPAbstract</members>
 		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>NoResultQuerySAPResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>62.0</version>
 </Package>

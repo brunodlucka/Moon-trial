@@ -1361,6 +1361,8 @@ public without sharing class TestUtils {
                         Conta__r.Name,
                         Conta__r.Email__c,
                         Conta__r.Id_Assinatura_Vindi__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
                         Pontuacao_da_reserva__c,
                         Legado__c,
                         RecordTypeId,

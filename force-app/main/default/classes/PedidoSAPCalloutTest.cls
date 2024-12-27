@@ -63,6 +63,21 @@ public class PedidoSAPCalloutTest {
     }
 
     @isTest 
+    static void consultarComFiltroTest() {
+        Log log = new Log();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidosVendaSapResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173', '/Orders?');
+        Test.stopTest();
+
+        System.assertEquals('SFdev000173', response.Value[0].CardCode);
+    }
+
+    @isTest 
     static void consultarPedidosDeClienteSemPedidoAbertoTest() {
         Log log = new Log();
 
