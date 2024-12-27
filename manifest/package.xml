@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Categoria</members>
-		<name>GlobalValueSet</name>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>NoResultQuerySAPResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>62.0</version>
 </Package>

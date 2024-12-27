@@ -28,6 +28,23 @@ public class PedidoSAPCallout extends BaseCallOut {
         return pedidoResponse;
     }
 
+    public PedidoResponse consultar(String filtro, String path){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setEndpoint('callout:SAP' + path)
+            .setMethod('GET')
+            .addPath(filtro.replaceAll(' ', '+'))
+            .setHeader(header)
+            .send();
+
+        PedidoResponse pedidoResponse = (PedidoResponse)JSON.deserialize(response.getBody(), PedidoResponse.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedidoResponse;
+    }
+
     public Pedido criarPedidoVenda(Pedido pedido) {
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
@@ -61,9 +78,9 @@ public class PedidoSAPCallout extends BaseCallOut {
     }
 
     public class PedidoResponse {
-        public List<Pedido> Value { get; set; }
+        public List<Pedido> value { get; set; }
 
-        public Boolean clienteTemPedidoAberto() {return Value != null && !Value.isEmpty();}
+        public Boolean clienteTemPedidoAberto() {return value != null && !value.isEmpty();}
     }
 
     public class Pedido {
