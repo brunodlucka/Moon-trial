@@ -95,9 +95,16 @@ public class PedidoSAPCalloutTest {
     static void consultarPedidosDeClienteSemPedidoAbertoTest() {
         Log log = new Log();
 
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetPedidosVendaSapVazioResource');
-        Test.setMock(HttpCalloutMock.class, mock);
+        multiStaticMock.addRequestMock('callout:SAP/OrdersSFdev000173', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173');
