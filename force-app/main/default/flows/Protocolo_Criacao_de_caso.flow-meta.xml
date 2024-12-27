@@ -4,7 +4,7 @@
         <description>Erro para quando o assunto não for escolhido.</description>
         <name>Assunto_vazio</name>
         <label>Assunto vazio</label>
-        <locationX>897</locationX>
+        <locationX>864</locationX>
         <locationY>1964</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
@@ -20,7 +20,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -43,15 +42,14 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Redireciona_para_caso</name>
         <label>Redireciona_para_caso</label>
-        <locationX>1689</locationX>
-        <locationY>2288</locationY>
+        <locationX>1788</locationX>
+        <locationY>2588</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -62,7 +60,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -70,7 +67,7 @@
         <description>Redireciona o usuário para pagina de detalhes do registro de caso criado.</description>
         <name>redirecionaCaso</name>
         <label>Redireciona para o Caso</label>
-        <locationX>1425</locationX>
+        <locationX>1392</locationX>
         <locationY>2396</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
@@ -82,7 +79,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -104,14 +100,13 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Toast_Caso_criado</name>
         <label>Toast Caso criado</label>
-        <locationX>1161</locationX>
+        <locationX>1128</locationX>
         <locationY>2396</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
@@ -129,11 +124,42 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
+    <assignments>
+        <name>AtribuiTemaFidelizaVazio</name>
+        <label>Atribui Tema Fideliza Vazio</label>
+        <locationX>1656</locationX>
+        <locationY>2288</locationY>
+        <assignmentItems>
+            <assignToReference>temaFidelizaEscolhido</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>criarCaso_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuiTemaVazio</name>
+        <label>Atribui Tema Vazio</label>
+        <locationX>1920</locationX>
+        <locationY>2288</locationY>
+        <assignmentItems>
+            <assignToReference>temaEscolhido</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>criarCaso_0_0_0</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Define_Tema_escolhido_para_Infomacao</name>
         <label>Define Tema escolhido para Infomação</label>
@@ -279,9 +305,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>TemaEhFideliza</name>
+        <label>Tema é Fideliza?</label>
+        <locationX>1788</locationX>
+        <locationY>2180</locationY>
+        <defaultConnector>
+            <targetReference>AtribuiTemaVazio</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>Nao1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>temaFidelizaEscolhido</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuiTemaFidelizaVazio</targetReference>
+            </connector>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Toggle_sigilioso_verdadeiro</name>
         <label>Toggle sigilioso é verdadeiro?</label>
-        <locationX>1293</locationX>
+        <locationX>1260</locationX>
         <locationY>2288</locationY>
         <defaultConnector>
             <targetReference>redirecionaCaso</targetReference>
@@ -306,10 +357,10 @@
     <decisions>
         <name>Toggle_sigiloso_definido</name>
         <label>Toggle sigiloso é definido?</label>
-        <locationX>1491</locationX>
+        <locationX>1524</locationX>
         <locationY>2072</locationY>
         <defaultConnector>
-            <targetReference>criarCaso_0_0_0</targetReference>
+            <targetReference>TemaEhFideliza</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>NÃO</defaultConnectorLabel>
         <rules>
@@ -589,7 +640,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso</name>
         <label>criarCaso com campo sigiloso preenchido</label>
-        <locationX>1293</locationX>
+        <locationX>1260</locationX>
         <locationY>2180</locationY>
         <connector>
             <targetReference>Toggle_sigilioso_verdadeiro</targetReference>
@@ -667,8 +718,8 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Cria o registro de caso base na categorização realizada pelo fluxo de abertura e os parâmetros definido pelo registro de Administração de assuntos relacionado.</description>
         <name>criarCaso_0_0_0</name>
         <label>criarCaso sem campo sigiloso preenchido</label>
-        <locationX>1689</locationX>
-        <locationY>2180</locationY>
+        <locationX>1788</locationX>
+        <locationY>2480</locationY>
         <connector>
             <targetReference>Redireciona_para_caso</targetReference>
         </connector>
@@ -787,7 +838,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <description>Busca o registro do assunto escolhido durante categorização na abertura do caso.</description>
         <name>obterAssunto</name>
         <label>obterAssunto</label>
-        <locationX>1491</locationX>
+        <locationX>1524</locationX>
         <locationY>1964</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
