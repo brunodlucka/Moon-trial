@@ -8,6 +8,7 @@
 		<members>PedidoSAPCalloutTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
