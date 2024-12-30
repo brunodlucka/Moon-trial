@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>SBQQ__ErrorCondition__c.SBQQ__TestedField__c</members>
+		<members>SBQQ__ErrorCondition__c.SBQQ__TestedObject__c</members>
+		<members>SBQQ__Quote__c.PermissoesCustomizadasDoUsuario__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
 		<members>CasoFlowBonificacaoDeDiarias</members>
 		<name>Flow</name>
 	</types>
 	<types>
 		<members>Categoria</members>
 		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>SBQQ__ErrorCondition__c.AdesaoReativacao</members>
+		<members>SBQQ__ErrorCondition__c.AdicaoDeDiarias</members>
+		<members>SBQQ__ErrorCondition__c.Ativas</members>
+		<members>SBQQ__ProductRule__c.Ativas</members>
+		<name>ListView</name>
 	</types>
 	<version>62.0</version>
 </Package>

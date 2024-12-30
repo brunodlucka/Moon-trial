@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PermissoesCustomizadasDoUsuario__c</fullName>
+    <description>27/12/2024 - Otavio Passarelli
+
+Utilizado como uma das condições de erro na regra de produto &quot;Quant. mínima de diárias&quot; no CPQ, para permitir usuários Fideliza inserirem menos de 4 diárias na Cotação.</description>
+    <formula>$Permission.AdministracaoAssuntosTemaFideliza</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Permissões customizadas do usuário</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
