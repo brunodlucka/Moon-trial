@@ -3,8 +3,7 @@
     <fullName>SBQQ__TestedField__c</fullName>
     <deprecated>false</deprecated>
     <description>Field on the Quote object that should be used in testing this condition.</description>
-    <externalId>false</externalId>
-    <inlineHelpText>Campo no objeto Cotação que deve ser usado ao testar essa condição.</inlineHelpText>
+    <inlineHelpText>Field on the Quote object that should be used in testing this condition.</inlineHelpText>
     <label>Tested Field</label>
     <required>false</required>
     <trackTrending>false</trackTrending>
@@ -53,11 +52,25 @@
                 <default>false</default>
                 <label>PerfilDoUsuario__c</label>
             </value>
+            <value>
+                <fullName>PermissoesCustomizadasDoUsuario__c</fullName>
+                <default>false</default>
+                <label>PermissoesCustomizadasDoUsuario__c</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>Quote</controllingFieldValue>
-            <controllingFieldValue>Quote Line</controllingFieldValue>
             <valueName>Group Line Items</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quote</controllingFieldValue>
+            <controllingFieldValue>Quote Line</controllingFieldValue>
+            <valueName>SBQQ__ProductCode__c</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quote</controllingFieldValue>
+            <controllingFieldValue>Quote Line</controllingFieldValue>
+            <valueName>SBQQ__Quantity__c</valueName>
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Quote</controllingFieldValue>
@@ -65,21 +78,20 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Quote</controllingFieldValue>
+            <valueName>Status_do_cupom__c</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quote</controllingFieldValue>
             <valueName>PerfilDoUsuario__c</valueName>
         </valueSettings>
         <valueSettings>
-            <controllingFieldValue>Quote Line</controllingFieldValue>
+            <controllingFieldValue>Quote</controllingFieldValue>
+            <valueName>PermissoesCustomizadasDoUsuario__c</valueName>
+        </valueSettings>
+        <valueSettings>
             <controllingFieldValue>Product Option</controllingFieldValue>
             <controllingFieldValue>Configuration Attributes</controllingFieldValue>
             <valueName>Unit Price</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>Quote Line</controllingFieldValue>
-            <valueName>SBQQ__Discount__c</valueName>
-        </valueSettings>
-        <valueSettings>
-            <controllingFieldValue>Quote Line</controllingFieldValue>
-            <valueName>SBQQ__ProductCode__c</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>
