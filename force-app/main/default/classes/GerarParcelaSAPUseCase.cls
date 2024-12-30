@@ -153,7 +153,7 @@ public class GerarParcelaSAPUseCase {
         item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 
-        if(linha.CiclosDePagamento__c > 1 && linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL){
+        if(linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
 
             parcela.NumberOfInstallments = 12;
             parcela.PaymentGroupCode = 25;
