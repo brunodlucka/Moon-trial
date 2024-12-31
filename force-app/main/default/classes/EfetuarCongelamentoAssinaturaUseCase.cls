@@ -80,7 +80,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             caseRepo.atualizar(caso);
             conRepo.atualizar(listaContratos);
             atualizarAtivos(parametroProcesso.idsAssinatura);
-            EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura);
+            EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura, parametroProcesso.quantidadeDeMesesParaCongelamento);
         }
     }
 
@@ -99,7 +99,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
     }
     
     @future(callout=true)
-    public static void atualizarNoSAP(List<Id> idAssinaturas) {
+    public static void atualizarNoSAP(List<Id> idAssinaturas, Integer quantidadeDeMesesParaCongelamento) {
 
         System.debug('<<<<< atualizarNoSAP >>>>>>>');
 
@@ -116,9 +116,28 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                 if(docEntryId == null) continue;
 
                 ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log,token);
-                Data dueDate = new Data();
-                dueDate.DocDueDate = assinatura.SBQQ__Contract__r.EndDate;
-                Integer statusCode = parcelaSAPCallout.atualizar(docEntryId, JSON.serialize(dueDate,true));
+
+                ParcelaSAPCallout.Parcela parcela = parcelaSAPCallout.obter(docEntryId);
+
+                if(parcela == null || parcela.DocumentInstallments == null) continue;
+
+                Request request = new Request();
+                request.DocDueDate = assinatura.SBQQ__Contract__r.EndDate;
+                List<Parcelinha> parcelinhasParaAtualizar = new List<Parcelinha>();
+
+                for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
+
+                    if(parcelinha.DueDate > Date.today()){
+
+                        Parcelinha parcelinhaParaAtualizar = new Parcelinha();
+                        parcelinhaParaAtualizar.InstallmentId = parcelinha.InstallmentId;
+                        parcelinhaParaAtualizar.U_DueDate = parcelinha.DueDate.addMonths(quantidadeDeMesesParaCongelamento);
+
+                        parcelinhasParaAtualizar.add(parcelinhaParaAtualizar);
+                    }
+                }
+                
+                Integer statusCode = parcelaSAPCallout.atualizar(docEntryId, JSON.serialize(request,true));
 
                 log.setContaId(contaId);
             }
@@ -130,8 +149,14 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         }
     }
 
-    public class Data{
+    public class Request{
         public Date DocDueDate {get; set;}
+        public Parcelinha[] DocumentInstallments { get; set; }
+    }
+
+    public class Parcelinha {
+        public String InstallmentId { get; set; }
+        public Date U_DueDate { get; set; }
     }
 
     public class ParametrosProcesso {
