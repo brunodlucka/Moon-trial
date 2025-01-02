@@ -155,7 +155,7 @@ public class GerarParcelaSAPUseCase {
 
         if(linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
 
-            parcela.NumberOfInstallments = 12;
+            parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
             parcela.PaymentGroupCode = 25;
 
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = montarParcelinhas(linha, contrato);
@@ -172,33 +172,17 @@ public class GerarParcelaSAPUseCase {
         
         Decimal valorMensal = linha.Valor_Mensal__c;
         Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
-        Integer ciclosReduzidos = 12 - Integer.ValueOf(linha.CiclosDePagamento__c);
-        Integer contadorAuxiliar = 0;
 
         List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
 
-        for(integer i = 0; i < 12; i++){
-
+        for(Integer i = 0; i < linha.CiclosDePagamento__c; i++){
             ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+            parcelinha.Total = valorMensal;
+            parcelinha.DueDate = dataVencimento.addMonths(i);
 
-            if(ciclosReduzidos > 0){
-
-                parcelinha.Total = 0;
-                parcelinha.DueDate = Date.Today();
-
-                if(i >= ciclosReduzidos){
-                    parcelinha.Total = valorMensal;
-                    parcelinha.DueDate = dataVencimento.addMonths(contadorAuxiliar);
-                    contadorAuxiliar ++;
-                }
-
-            }else {
-                parcelinha.Total = valorMensal;
-                parcelinha.DueDate = dataVencimento.addMonths(i);
-            }
-            
             parcelinhas.add(parcelinha);
         }
+        
         return parcelinhas;
     }
 

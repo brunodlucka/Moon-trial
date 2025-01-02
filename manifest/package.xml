@@ -12,5 +12,9 @@
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>SBQQ__QuoteLine__c.Valor_Mensal__c</members>
+		<name>CustomField</name>
+	</types>
 	<version>62.0</version>
 </Package>
