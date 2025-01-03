@@ -9,10 +9,15 @@
 		<members>CaseRepositoryTest</members>
 		<members>CriarCartaDeCreditoSAPUseCase</members>
 		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>GerarPDFCartaDeCreditoEventHandlerTest</members>
 		<members>ResgateCreditoPdfUseCase</members>
 		<members>ResgateCreditoPdfUseCaseTest</members>
 		<members>ResgateCreditoTriggerHandler</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>GerarPDFCartaDeCreditoEventHandler</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
 		<members>Gerar_PDF_Event__e.ResgateCreditoId__c</members>
