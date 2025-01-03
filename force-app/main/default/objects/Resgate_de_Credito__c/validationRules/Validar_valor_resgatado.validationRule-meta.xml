@@ -4,7 +4,11 @@
     <active>true</active>
     <description>18/02/2022 - Léo Araujo
 O valor resgatado num resgate de crédito não pode ser maior que o valor disponível de uma carta de crédito.</description>
-    <errorConditionFormula>Valor_resgatado__c &gt; Carta_de_credito__r.Valor_disponivel__c</errorConditionFormula>
+    <errorConditionFormula>AND
+(
+	ISCHANGED(Valor_resgatado__c),
+	Valor_resgatado__c &gt; Carta_de_credito__r.Valor_disponivel__c
+)</errorConditionFormula>
     <errorDisplayField>Valor_resgatado__c</errorDisplayField>
     <errorMessage>Não é possível resgatar um valor maior que o valor disponível numa carta de crédito.</errorMessage>
 </ValidationRule>
