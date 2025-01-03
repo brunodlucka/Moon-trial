@@ -122,7 +122,6 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                 if(parcela == null || parcela.DocumentInstallments == null) continue;
 
                 Request request = new Request();
-                request.DocDueDate = assinatura.SBQQ__Contract__r.EndDate;
                 List<Parcelinha> parcelinhasParaAtualizar = new List<Parcelinha>();
 
                 for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
@@ -136,7 +135,10 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                         parcelinhasParaAtualizar.add(parcelinhaParaAtualizar);
                     }
                 }
-                
+
+                if (parcelinhasParaAtualizar.size() > 0) {
+                    request.DocumentInstallments = parcelinhasParaAtualizar;
+                }
                 Integer statusCode = parcelaSAPCallout.atualizar(docEntryId, JSON.serialize(request,true));
 
                 log.setContaId(contaId);
@@ -150,7 +152,6 @@ public class EfetuarCongelamentoAssinaturaUseCase {
     }
 
     public class Request{
-        public Date DocDueDate {get; set;}
         public Parcelinha[] DocumentInstallments { get; set; }
     }
 
