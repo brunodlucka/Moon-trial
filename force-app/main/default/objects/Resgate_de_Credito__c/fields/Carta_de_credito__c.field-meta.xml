@@ -3,7 +3,6 @@
     <fullName>Carta_de_credito__c</fullName>
     <description>09/02/2022 - Léo Araujo
 Campo criado para relacionar o resgate de crédito à carta de crédito.</description>
-    <externalId>false</externalId>
     <label>Carta de crédito</label>
     <lookupFilter>
         <active>true</active>
@@ -16,11 +15,6 @@ Campo criado para relacionar o resgate de crédito à carta de crédito.</descri
             <field>Carta_de_Credito__c.Status__c</field>
             <operation>equals</operation>
             <value>Válida</value>
-        </filterItems>
-        <filterItems>
-            <field>Carta_de_Credito__c.Valor_disponivel__c</field>
-            <operation>greaterThan</operation>
-            <value>0</value>
         </filterItems>
         <isOptional>false</isOptional>
     </lookupFilter>
