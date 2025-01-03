@@ -10,6 +10,8 @@
 		<members>QuotePickListsValues</members>
 		<members>QuotePickListsValuesTest</members>
 		<members>TestUtils</members>
+		<members>TokenSAP</members>
+		<members>LoginSAPCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

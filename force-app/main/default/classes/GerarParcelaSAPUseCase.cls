@@ -160,8 +160,6 @@ public class GerarParcelaSAPUseCase {
 
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = montarParcelinhas(linha, contrato);
 
-            System.debug('parcelinhas >>>> ' + parcelinhas);
-
             parcela.DocumentInstallments = parcelinhas;
         }
 
