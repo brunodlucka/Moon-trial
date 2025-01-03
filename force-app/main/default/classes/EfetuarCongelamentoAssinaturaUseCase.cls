@@ -1,5 +1,6 @@
 public class EfetuarCongelamentoAssinaturaUseCase {
     public static final String ATIVO = 'active';
+    public static final String INATIVO = 'inactive';
     SubscriptionRepository subRepo;
     ContractRepository conRepo;
     CaseRepository caseRepo;
@@ -45,19 +46,16 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
             ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
             ProdutoAssinaturaVindiCallout.ProductItemResponse resposta = produtoCallout.obterPorItemDaAssinatura(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-            productItem.cycles = resposta.product_item.cycles + parametroProcesso.quantidadeDeMesesParaCongelamento;
-            productItem.id = ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
-            productItem.status = resposta.product_item.status;
-            productItem.quantity = resposta.product_item.quantity;
-            ProdutoAssinaturaVindiCallout.ProductItemResponse retorno = produtoCallout.atualizarQuantidadeProduto(productItem);
 
-            DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-            desconto.product_item_id = integer.ValueOf(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-            desconto.discount_type = 'percentage';
-            desconto.percentage = '100';
-            desconto.cycles = parametroProcesso.quantidadeDeMesesParaCongelamento;
-            DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
+            if(resposta.integrouComSucesso() && resposta.product_item.obterQuantidadeDeParcelasRestantes() > 0){
+                productItem.id = ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+                productItem.status = INATIVO;
+                ProdutoAssinaturaVindiCallout.ProductItemResponse retorno = produtoCallout.atualizarQuantidadeProduto(productItem);
 
+                agendarReativacaoDoProduto(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,parametroProcesso.quantidadeDeMesesParaCongelamento);
+                
+            }
+            
             Contract contrato = mapContrato.get(ass.SBQQ__Contract__c);
             contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
             contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
@@ -96,6 +94,17 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
         if(ativosParaAtualizar.size() > 0 ) assetRepo.atualizar(ativosParaAtualizar);
 
+    }
+
+    private void agendarReativacaoDoProduto(String idDoProduto, Integer mesesCongelados){
+        
+        String dataAtual = Datetime.now().format('dd/MM/yyyy');
+        Date dataReativacao = Date.today().addMonths(mesesCongelados);
+        String cronExpression = '0 0 0 ' + dataReativacao.day() + ' ' + dataReativacao.month() + ' ? ' + dataReativacao.year();
+
+        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idDoProduto);        
+
+        System.schedule('(Vindi) Reativar Produto Id: ' + idDoProduto + ' | ' + dataAtual, cronExpression, job);
     }
     
     @future(callout=true)
