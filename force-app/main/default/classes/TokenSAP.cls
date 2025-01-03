@@ -20,7 +20,10 @@ public class TokenSAP extends BaseCallOut {
         }
        
         Response res = (Response) JSON.deserialize(obterCookieViaAPI(), Response.class);
+
         cookie = res.getCookie();
+
+        if(String.isEmpty(res.SessionId)) return cookie;
 
         Datetime dataLimite = Datetime.now().addMinutes(res.SessionTimeout - 1);
 

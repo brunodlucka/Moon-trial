@@ -7,5 +7,6 @@ public class QuotePickListsValuesTest {
         System.assertEquals('Adição de Diárias',QuotePickListsValues.ADICAO_DIARIAS);
         System.assertEquals('Adesão',QuotePickListsValues.ADESAO);
         System.assertEquals('Migração',QuotePickListsValues.MIGRACAO);
+        System.assertEquals('Mensal',QuotePickListsValues.MENSAL);
     }
 }

@@ -15,4 +15,8 @@ public class QuotePickListsValues {
     public static final String DOWNGRADE = 'Downgrade';
     public static final String MIGRACAO = 'Migração';
     // SBQQ__Type__c
+
+    //Recorrencia
+    public static final String MENSAL = 'Mensal';
+    //Recorrencia
 }

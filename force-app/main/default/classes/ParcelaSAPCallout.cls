@@ -81,6 +81,25 @@ public class ParcelaSAPCallout extends BaseCallOut{
         return response.getStatusCode();
     }
 
+    public Parcela obter(String DocEntry){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+                .setCustomSettings('ConsultarParcelaSAP')
+                .addPath('(' + DocEntry + ')')
+                .setHeader(header)
+                .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+
+        if (response.getStatusCode() == StatusCode.OK)
+            return (Parcela) JSON.deserialize(response.getBody(), Parcela.class);
+
+        return null;
+    }
+
     public List<Parcela> recuperarParcelas() {
        return recuperarParcelas(null, null);
     }
@@ -102,7 +121,10 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String ControlAccount { get; set; }
         public String BaseEntry { get; set; }
         public String BaseRef { get; set; }
+        public Integer NumberOfInstallments { get; set; }
+        public Integer PaymentGroupCode { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
+        public Parcelinha[] DocumentInstallments { get; set; }
         public Tax TaxExtension  { get; set; }
 
         public Boolean criada() {return String.isNotEmpty(DocEntry);}
@@ -118,6 +140,14 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String U_Category { get; set; }
         public String U_TypeId { get; set; }
         public String CostingCode { get; set; }
+    }
+
+    public class Parcelinha {
+        public String InstallmentId { get; set; }
+        public Date DueDate { get; set; }
+        public Decimal Total { get; set; }
+        public Decimal Percentage { get; set; }
+        public Decimal U_IV_Desconto { get; set; }
     }
 
     public class Tax {
