@@ -204,7 +204,7 @@ public class GerarParcelaSAPUseCase {
         } else {
             switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
                 when 'Adesão','Adição de Diárias' {
-                    if(linha.SBQQ__Quote__r.Recorrencia__c == OpportunityPickListsValues.MENSAL){
+                    if(linha.SBQQ__Quote__r.Recorrencia__c == OpportunityPickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c)){
                         return linha.Valor_Mensal__c * linha.CiclosDePagamento__c; // Incluso esta linha pois no SAP ocorre divergência com o valor das parcelinhas ao lançar o NetTotal;
                     }
                     return linha.SBQQ__NetTotal__c;
