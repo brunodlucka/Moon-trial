@@ -78,6 +78,14 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
     @isTest
     public static void EfetuarCongelamentoAssinaturaUseCaseTest(){
 
+        EfetuarCongelamentoAssinaturaUseCase.Request request = new EfetuarCongelamentoAssinaturaUseCase.Request();
+        EfetuarCongelamentoAssinaturaUseCase.Parcelinha parcelinha = new EfetuarCongelamentoAssinaturaUseCase.Parcelinha();
+        parcelinha.InstallmentId = '123456';
+        parcelinha.U_DueDate = Date.today();
+        List<EfetuarCongelamentoAssinaturaUseCase.Parcelinha> parcelinhas = new List<EfetuarCongelamentoAssinaturaUseCase.Parcelinha>();
+        parcelinhas.add(parcelinha);
+        request.DocumentInstallments = parcelinhas;
+
         String idVindi = [SELECT Id_Assinatura_Vindi__c FROM Account LIMIT 1].Id_Assinatura_Vindi__c;
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -86,6 +94,10 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('GetAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+idVindi+'{1}', mockAssinatura);
+
+        StaticResourceCalloutMock putProduct1 = new StaticResourceCalloutMock();
+        putProduct1.setStaticResource('PutProductItemsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/872082{1}', putProduct1);
         
         StaticResourceCalloutMock getProduct = new StaticResourceCalloutMock();
         getProduct.setStaticResource('GetProductItemResource');
