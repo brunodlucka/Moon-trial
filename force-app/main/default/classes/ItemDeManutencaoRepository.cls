@@ -78,4 +78,14 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 FROM Item_de_manutencao__c
                 WHERE IdVindi__c IN: Ids];
     }
+
+    public List<Item_de_manutencao__c> obterMultaNaoCompensatoriaPorIdVindi(Set<String> Ids){
+        return [SELECT Id,
+                    CiclosUtilizados__c,
+                    ValorUtilizado__c,
+                    IdVindi__c
+                FROM Item_de_manutencao__c
+                WHERE IdVindi__c IN: Ids
+                AND RecordTypeId =: ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA];
+    }
 }

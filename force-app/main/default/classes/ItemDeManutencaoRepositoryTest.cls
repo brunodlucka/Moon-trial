@@ -41,6 +41,15 @@ public class ItemDeManutencaoRepositoryTest {
         itemDeManutencaoSemRelacionamentoSap.IdVindi__c = '12345678';
         listItensDeManutencao.add(itemDeManutencaoSemRelacionamentoSap);
 
+        Item_de_manutencao__c itemDeManutencaoMultaNaoCompensatoria = new Item_de_manutencao__c();
+        itemDeManutencaoMultaNaoCompensatoria.Assinatura__c = assinatura.Id;
+        itemDeManutencaoMultaNaoCompensatoria.Conta__c = conta.Id;
+        itemDeManutencaoMultaNaoCompensatoria.Caso__c = caso.Id;
+        itemDeManutencaoMultaNaoCompensatoria.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
+        itemDeManutencaoMultaNaoCompensatoria.Valor__c = 500;
+        itemDeManutencaoMultaNaoCompensatoria.IdVindi__c = '12345677';
+        listItensDeManutencao.add(itemDeManutencaoMultaNaoCompensatoria);
+
         insert listItensDeManutencao;
     }
 
@@ -108,6 +117,21 @@ public class ItemDeManutencaoRepositoryTest {
 
         Test.startTest();
             List<Item_de_manutencao__c> itens = repo.obterItensDeManutencaoPorIdVindi(Ids);
+        Test.stopTest();
+
+        Assert.isNotNull(itens);
+        Assert.isTrue(itens.size() > 0);
+    }
+
+    @isTest
+    public static void deveRetornarItemDeManutencaoMultaNaoCompensatoria() {
+
+        ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
+
+        Set<String> Ids = new Set<String>{'12345677'};
+
+        Test.startTest();
+            List<Item_de_manutencao__c> itens = repo.obterMultaNaoCompensatoriaPorIdVindi(Ids);
         Test.stopTest();
 
         Assert.isNotNull(itens);

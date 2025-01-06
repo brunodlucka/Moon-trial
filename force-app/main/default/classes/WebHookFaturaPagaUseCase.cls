@@ -11,6 +11,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     CaseRepository caseRepo;
     GanharOportunidadeCallOut ganharOpCallout;
     Log log;
+    ItemDeManutencaoRepository itemManutencaoRepo;
 
     public WebHookFaturaPagaUseCase() {
         this.log = new Log();
@@ -18,6 +19,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.caseRepo = new CaseRepository();
+        this.itemManutencaoRepo = new ItemDeManutencaoRepository();
     }
 
     public void execute(WebHookData webhookData) {
@@ -56,6 +58,18 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                 retornoProcessos.add('Não foi encontrado nenhum caso de inadimplência em aberto para finalização.');
             }
 
+            Map<String,Decimal> idValorMap = new  Map<String,Decimal>();
+
+            for(BillItem item : data.bill.bill_items){
+                idValorMap.put(String.valueOf(item.id), Decimal.valueOf(item.amount));
+            }
+
+            if(!idValorMap.isEmpty()){
+                atualizarItemDeManutencaoMultaNaoCompensatoria(idValorMap);
+                retornoProcessos.add('Encaminhado para atualização de itens de manutenção.');
+            }
+
+
             this.log.add(LogTipo.WEBHOOK_FATURA_PAGA, webhookData.event.data, String.join(retornoProcessos, ' '));
         } catch (Exception ex) {
             System.debug('Exception WebHookFaturaPagaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
@@ -65,6 +79,19 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             this.log.salvar();
         }
     }
+
+    private void atualizarItemDeManutencaoMultaNaoCompensatoria(Map<String,Decimal> idValorMap){
+        List<Item_de_manutencao__c> itensDeManutencao = itemManutencaoRepo.obterMultaNaoCompensatoriaPorIdVindi(idValorMap.keySet());
+
+        for(Item_de_manutencao__c item : itensDeManutencao){
+            item.CiclosUtilizados__c = (item.CiclosUtilizados__c ?? 0) + 1;
+            item.ValorUtilizado__c = (item.ValorUtilizado__c ?? 0) + idValorMap.get(item.IdVindi__c);
+        }
+
+        if(itensDeManutencao.size() > 0) itemManutencaoRepo.atualizar(itensDeManutencao);
+
+    }
+
     public class Data {
         public Bill bill { get; set; }
     }
@@ -74,6 +101,12 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         public Subscription subscription { get; set; }
         public Period period { get; set; }
         public Customer customer { get; set; }
+        public List<BillItem> bill_items { get; set; }
+    }
+
+    public class BillItem{
+        public String id { get; set; }
+        public String amount { get; set; }
     }
 
     public class Period {
