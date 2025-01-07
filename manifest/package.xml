@@ -9,6 +9,10 @@
 		<members>CalcularAbatimentoAssinaturaUseCaseTest</members>
 		<members>CriarCartaDeCreditoSAPCallout</members>
 		<members>CriarCartaDeCreditoSAPCalloutTest</members>
+		<members>DowngradeAssinaturaSAPUseCase</members>
+		<members>DowngradeAssinaturaSAPUseCaseTest</members>
+		<members>EfetuarDescontoRetencaoUseCaseTest</members>
+		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
 		<members>EfetuarReducaoAssinaturaController</members>
 		<members>EfetuarReducaoAssinaturaUseCase</members>
 		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
