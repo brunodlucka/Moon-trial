@@ -1236,6 +1236,7 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
@@ -1246,6 +1247,8 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
+                        SBQQ__Contract__r.StartDate,
+                        SBQQ__Contract__r.EndDate,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
                         SBQQ__ProductSubscriptionType__c,
                         (

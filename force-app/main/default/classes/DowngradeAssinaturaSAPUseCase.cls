@@ -90,15 +90,15 @@ public class DowngradeAssinaturaSAPUseCase {
         Product2 produtoMulta = this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA);
 
         GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
-        parametrosParcelaSAP.conta = conta;
-        parametrosParcelaSAP.linha = this.quoteLineMulta;
-        parametrosParcelaSAP.contrato = contrato;
-        parametrosParcelaSAP.log = this.log;
-        parametrosParcelaSAP.token = this.token;
-        parametrosParcelaSAP.totalMultas = obterTotalMulta().setScale(2);
-        parametrosParcelaSAP.assinatura = this.assinaturaAtual;
-        parametrosParcelaSAP.controlAccount = produtoMulta?.Control_Account__c?.toPlainString();
-        parametrosParcelaSAP.categoriaSAP = this.quoteLineDowngrade.SBQQ__Product__r.Categoria_SAP__c;
+        // parametrosParcelaSAP.conta = conta;
+        // parametrosParcelaSAP.linha = this.quoteLineMulta;
+        // parametrosParcelaSAP.contrato = contrato;
+        // parametrosParcelaSAP.log = this.log;
+        // parametrosParcelaSAP.token = this.token;
+        // parametrosParcelaSAP.totalMultas = obterTotalMulta().setScale(2);
+        // parametrosParcelaSAP.assinatura = this.assinaturaAtual;
+        // parametrosParcelaSAP.controlAccount = produtoMulta?.Control_Account__c?.toPlainString();
+        // parametrosParcelaSAP.categoriaSAP = this.quoteLineDowngrade.SBQQ__Product__r.Categoria_SAP__c;
         return parametrosParcelaSAP;
     }
 

@@ -123,6 +123,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String BaseRef { get; set; }
         public Integer NumberOfInstallments { get; set; }
         public Integer PaymentGroupCode { get; set; }
+        public Decimal DocTotal { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
         public Parcelinha[] DocumentInstallments { get; set; }
         public Tax TaxExtension  { get; set; }
@@ -142,12 +143,14 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String CostingCode { get; set; }
     }
 
-    public class Parcelinha {
+    public virtual class Parcelinha {
         public String InstallmentId { get; set; }
         public Date DueDate { get; set; }
         public Decimal Total { get; set; }
-        public Decimal Percentage { get; set; }
-        public Decimal U_IV_Desconto { get; set; }
+    }
+
+    public class ParcelinhaCustom extends Parcelinha {
+        public Boolean abatimentoTotal { get; set; }
     }
 
     public class Tax {

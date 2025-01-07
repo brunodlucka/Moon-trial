@@ -138,7 +138,44 @@ public class ItemDeManutencaoRepositoryTest {
         Assert.isTrue(itens.size() > 0);
     }
 
+    @isTest
+    public static void obterDescontosDeRetencaoDaAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterDescontosDeRetencaoDaAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void obterDescontosDaAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterDescontosDaAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterItemDeManutencaoValoresPagosMaisRecenteTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Item_de_manutencao__c item = new ItemDeManutencaoRepository().obterItemDeManutencaoValoresPagosMaisRecente(assinatura.Id);
+        System.assert(item == null);
+    }
+
+    @isTest
+    public static void deveObterItensDeManutencaoDescontoAbatimentoAssinaturaRestantesTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterItensDeManutencaoDescontoAbatimentoAssinaturaRestantes(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterItensDeManutencaoMultasAssinaturaRestantesTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterItensDeManutencaoMultasAssinaturaRestantes(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
     private static Item_de_manutencao__c obterPrimeiroItemDeManutencao() {
         return [SELECT Id FROM Item_de_manutencao__c LIMIT 1];
     }
+
+
 }

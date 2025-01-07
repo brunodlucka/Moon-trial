@@ -4,6 +4,7 @@ public class ResgateTipoDeRegistro {
     public static final Id RESERVA;
     public static final Id RESSARCIMENTO;
     public static final Id ABATIMENTO_FATURAS;
+    public static final Id CONSUMO_CREDITO;
 
      static {
         Map<String, Schema.RecordTypeInfo> tipoDeRegistroPorNome = Schema.SObjectType.Resgate__c
@@ -14,5 +15,6 @@ public class ResgateTipoDeRegistro {
         RESERVA = tipoDeRegistroPorNome.get('Reserva_Clube_Montreal').getRecordTypeId();
         RESSARCIMENTO = tipoDeRegistroPorNome.get('Ressarcimento').getRecordTypeId();
         ABATIMENTO_FATURAS = tipoDeRegistroPorNome.get('Abatimento_Faturas').getRecordTypeId();
+        CONSUMO_CREDITO = tipoDeRegistroPorNome.get('Consumo_credito').getRecordTypeId();
     } 
 }
