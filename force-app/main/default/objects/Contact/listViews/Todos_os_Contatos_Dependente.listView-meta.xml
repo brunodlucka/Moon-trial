@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Todos_os_Contatos_Dependente</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>CONTACT.RECORDTYPE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Situacao__c</columns>
+    <columns>CONTACT.CREATED_DATE</columns>
+    <columns>CONTACT.PHONE3</columns>
+    <columns>CONTACT.EMAIL</columns>
+    <columns>Pode_acessar_o_Portal__c</columns>
+    <columns>Data_Autorizacao_da_Permissao__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CONTACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contact.Dependente</value>
+    </filters>
+    <label>Todos os Contatos - Dependente</label>
+    <sharedTo>
+        <group>Equipe_Interna_Montreal</group>
+    </sharedTo>
+</ListView>

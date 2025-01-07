@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TemaFideliza__c</fullName>
+    <description>19/12/2024 - Otavio Passarelli
+
+Criação do campo para controlar os assuntos Fideliza exibidos no Flow &quot;Protocolo - Criação de casos&quot;, para ficarem separados dos demais temas, uma vez que só podem ser vistos por usuários do Grupo Público &quot;Célula Fideliza&quot;.</description>
+    <label>Tema Fideliza</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>TemaFideliza</valueSetName>
+    </valueSet>
+</CustomField>

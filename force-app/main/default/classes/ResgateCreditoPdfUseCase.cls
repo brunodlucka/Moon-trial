@@ -1,40 +1,33 @@
 public class ResgateCreditoPdfUseCase {
-    public List<Resgate_de_Credito__c> newRecordList;
-    public Map<Id, Id> mapResgateToCarta;
+    Map<Id, Id> mapResgatesCredito;
 
-    public ResgateCreditoPdfUseCase(List<Resgate_de_Credito__c> newRecordList) {
-        this.newRecordList = newRecordList;
-        this.mapResgateToCarta = new Map<Id, Id>();
+    public ResgateCreditoPdfUseCase(Map<Id, Id> mapResgatesCredito) {
+        this.mapResgatesCredito = mapResgatesCredito;
     }
 
     public void executar() {
-        try{
-            for(Resgate_de_Credito__c itemResgate : newRecordList){
-                mapResgateToCarta.put(itemResgate.Id, itemResgate.Carta_de_Credito__c);
+        try {
+            if (!this.mapResgatesCredito.isEmpty()) {
+                System.enqueueJob(new ResgateCreditoPdfQueueable(this.mapResgatesCredito));
             }
-            if(mapResgateToCarta.size() != 0){
-                System.enqueueJob(new CriarNovoPdfQueueable(mapResgateToCarta));
-            }
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             System.debug(e);
             new Log().excecao(e);
         }
     }
 
-    public class CriarNovoPdfQueueable implements Queueable, Database.AllowsCallouts {
-
-        Map<Id, Id> mapResgateToCarta;
+    public class ResgateCreditoPdfQueueable implements Queueable, Database.AllowsCallouts {
+        Map<Id, Id> mapResgatesCredito;
         Map<Id, ContentVersion> mapIdResgateParaContentVersion;
 
-        public criarNovoPdfQueueable(Map<Id, Id> mapResgateToCarta) {
-            this.mapResgateToCarta = mapResgateToCarta;
+        public ResgateCreditoPdfQueueable(Map<Id, Id> mapResgatesCredito) {
+            this.mapResgatesCredito = mapResgatesCredito;
             this.mapIdResgateParaContentVersion = new Map<Id, ContentVersion>();
         }
 
         public void execute(QueueableContext context) {
             try{
-                criarNovoPdf(mapResgateToCarta.keySet());
+                criarNovoPdf();
             }
             catch (Exception e) {
                 System.debug(e);
@@ -42,17 +35,17 @@ public class ResgateCreditoPdfUseCase {
             }
         }
 
-        private void criarNovoPdf(Set<Id> resgateCreditoIdSet){
-            for(Id resgateCreditoId : resgateCreditoIdSet){
+        private void criarNovoPdf() {
+            for (Id resgateCreditoId : this.mapResgatesCredito.keySet()) {
                 PageReference pageRef = page.CartaCreditoPdf;
-                pageRef.getParameters().put('cartaCreditoId', mapResgateToCarta.get(resgateCreditoId));
+                pageRef.getParameters().put('cartaCreditoId', this.mapResgatesCredito.get(resgateCreditoId));
                 mapIdResgateParaContentVersion = PdfUtils.criarPdf(pageRef, 
                                                                    'Resgate de Crédito.pdf', 
                                                                    resgateCreditoId,
                                                                    mapIdResgateParaContentVersion);
             }
             Set<Id> contentVersionIds = PdfUtils.criarContentVersion(mapIdResgateParaContentVersion);
-            PdfUtils.vincularPdfNoObjeto(contentVersionIds, mapResgateToCarta.keySet(), mapIdResgateParaContentVersion);
+            PdfUtils.vincularPdfNoObjeto(contentVersionIds, this.mapResgatesCredito.keySet(), mapIdResgateParaContentVersion);
         }
     }
 }

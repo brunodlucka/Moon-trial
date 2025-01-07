@@ -9,4 +9,5 @@ public class WebHookEventType {
     public static final String BILL_PAID = 'bill_paid';
     public static final String BILL_CANCELLED = 'bill_canceled';
     public static final String CHARGE_CANCELED = 'charge_canceled';
+    public static final String BILL_CREATED = 'bill_created';
 }

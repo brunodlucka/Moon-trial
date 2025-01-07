@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Contrato_Pai__c.Conta__c</field>
+    </columns>
+    <columns>
+        <field>Contrato_Pai__c.Forma_Pagamento__c</field>
+    </columns>
+    <columns>
+        <field>Contrato_Pai__c.Dia_Vencimento__c</field>
+    </columns>
+    <columns>
+        <field>Contrato_Pai__c.Status__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Contrato_Pai__c.Forma_Pagamento__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value></value>
+        </criteriaItems>
+        <language>pt_BR</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Novo relatório Contratos Pai</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Contrato_Pai__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Contrato_Pai__c.Data_Encerramento__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

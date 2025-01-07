@@ -122,7 +122,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         }
 
         for (SBQQ__Subscription__c assinatura : lstAssinaturas) {
-            List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id);
+            List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id) ?? new List<Asset>();
             Integer AgreementRowNumber = 1;
 
             for (Asset ativo : ativosPorAssinatura) {
@@ -225,7 +225,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
-                item.Usage = usage;
+                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? '19' : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;

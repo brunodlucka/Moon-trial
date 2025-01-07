@@ -12,6 +12,11 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         this.token = new TokenSAP(this.log);
     }
 
+    public ReconciliacaoSAPCallOut(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
+
     private Map<String, String> montarCabecalho() {
         return new Map<String,String> {
             'Cookie' => this.token.obter()

@@ -41,6 +41,15 @@ public class ItemDeManutencaoRepositoryTest {
         itemDeManutencaoSemRelacionamentoSap.IdVindi__c = '12345678';
         listItensDeManutencao.add(itemDeManutencaoSemRelacionamentoSap);
 
+        Item_de_manutencao__c itemDeManutencaoMultaNaoCompensatoria = new Item_de_manutencao__c();
+        itemDeManutencaoMultaNaoCompensatoria.Assinatura__c = assinatura.Id;
+        itemDeManutencaoMultaNaoCompensatoria.Conta__c = conta.Id;
+        itemDeManutencaoMultaNaoCompensatoria.Caso__c = caso.Id;
+        itemDeManutencaoMultaNaoCompensatoria.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
+        itemDeManutencaoMultaNaoCompensatoria.Valor__c = 500;
+        itemDeManutencaoMultaNaoCompensatoria.IdVindi__c = '12345677';
+        listItensDeManutencao.add(itemDeManutencaoMultaNaoCompensatoria);
+
         insert listItensDeManutencao;
     }
 
@@ -115,19 +124,58 @@ public class ItemDeManutencaoRepositoryTest {
     }
 
     @isTest
-    public static void obterValorTotalDescontoAdicionalAssinaturaTest() {
-        SBQQ__Subscription__c sub = new SBQQ__Subscription__c();
-        sub.SBQQ__Quantity__c = 7;
-        insert sub;
+    public static void deveRetornarItemDeManutencaoMultaNaoCompensatoria() {
 
         ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
 
+        Set<String> Ids = new Set<String>{'12345677'};
+
         Test.startTest();
-        AggregateResult[] result = repo.obterValorTotalDescontoAdicionalAssinatura(sub.Id);
+            List<Item_de_manutencao__c> itens = repo.obterMultaNaoCompensatoriaPorIdVindi(Ids);
         Test.stopTest();
+
+        Assert.isNotNull(itens);
+        Assert.isTrue(itens.size() > 0);
+    }
+
+    @isTest
+    public static void obterDescontosDeRetencaoDaAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterDescontosDeRetencaoDaAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void obterDescontosDaAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterDescontosDaAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterItemDeManutencaoValoresPagosMaisRecenteTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Item_de_manutencao__c item = new ItemDeManutencaoRepository().obterItemDeManutencaoValoresPagosMaisRecente(assinatura.Id);
+        System.assert(item == null);
+    }
+
+    @isTest
+    public static void deveObterItensDeManutencaoDescontoAbatimentoAssinaturaRestantesTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterItensDeManutencaoDescontoAbatimentoAssinaturaRestantes(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterItensDeManutencaoMultasAssinaturaRestantesTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterItensDeManutencaoMultasAssinaturaRestantes(assinatura.Id);
+        System.assert(itens.isEmpty());
     }
 
     private static Item_de_manutencao__c obterPrimeiroItemDeManutencao() {
         return [SELECT Id FROM Item_de_manutencao__c LIMIT 1];
     }
+
+
 }

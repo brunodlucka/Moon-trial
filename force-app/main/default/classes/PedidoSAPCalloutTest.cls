@@ -50,9 +50,16 @@ public class PedidoSAPCalloutTest {
     static void consultarTest() {
         Log log = new Log();
 
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetPedidosVendaSapResource');
-        Test.setMock(HttpCalloutMock.class, mock);
+        multiStaticMock.addRequestMock('callout:SAP/OrdersSFdev000173', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173');
@@ -63,12 +70,41 @@ public class PedidoSAPCalloutTest {
     }
 
     @isTest 
+    static void consultarComFiltroTest() {
+        Log log = new Log();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidosVendaSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders?SFdev000173', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173', '/Orders?');
+        Test.stopTest();
+
+        System.assertEquals('SFdev000173', response.Value[0].CardCode);
+    }
+
+    @isTest 
     static void consultarPedidosDeClienteSemPedidoAbertoTest() {
         Log log = new Log();
 
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetPedidosVendaSapVazioResource');
-        Test.setMock(HttpCalloutMock.class, mock);
+        multiStaticMock.addRequestMock('callout:SAP/OrdersSFdev000173', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173');

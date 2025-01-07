@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>Admin</submitter>
+        <type>roleSubordinatesInternal</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CreatedDate</field>
+        <field>Owner</field>
+        <field>CaseNumber</field>
+        <field>Categoria__c</field>
+        <field>Tema__c</field>
+        <field>Assunto__c</field>
+        <field>Account</field>
+        <field>Assinatura__c</field>
+        <field>MotivoDaBonificacao__c</field>
+        <field>VigenciaBonificacao__c</field>
+        <field>QuantidadeDeDiariasBonificadas__c</field>
+        <field>Product</field>
+        <field>Description</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>amanda.lacerda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>andre.gomes@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>levilton.vilasboas@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Case.MotivoDaBonificacao__c</field>
+                <operation>notEqual</operation>
+                <value>Diárias bonificadas Fideliza</value>
+            </criteriaItems>
+        </entryCriteria>
+        <ifCriteriaNotMet>GotoNextStep</ifCriteriaNotMet>
+        <label>Etapa 1</label>
+        <name>Etapa_1</name>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>levilton.vilasboas@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Aprovação da gerencia de MKT quando o Motivo do Caso for = &quot;Diárias bonificadas Fideliza&quot;.</description>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Case.MotivoDaBonificacao__c</field>
+                <operation>equals</operation>
+                <value>Diárias bonificadas Fideliza</value>
+            </criteriaItems>
+        </entryCriteria>
+        <label>Etapa 2 - Fideliza</label>
+        <name>Etapa_2_Fideliza</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description>03/12/2024 - Otavio Passarelli
+
+Adicionado novo passo (step) de aprovação para quando o Caso tiver Motivo = &quot;Diárias bonificadas Fideliza&quot;.
+
+24/06/2024 - Junior Zandrowski
+
+Processo de aprovação utilizado em casos de Bonificação de Diárias. A bonificação só será aplicada após a aprovação do gestor.</description>
+    <emailTemplate>unfiled$public/EmailParaAprovarBonificacao</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Case.Subject</field>
+            <operation>equals</operation>
+            <value>Bonificação de Diárias</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Atualizar_status_aprovadoV2</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>BonificacaoDeDiariasAprovada</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Atualizar_status_rejeitadoV2</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Processo de Aprovação de Bonificação</label>
+    <processOrder>3</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ACCOUNT.NAME</field>
+    </columns>
+    <columns>
+        <field>TYPE</field>
+    </columns>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Carta_de_Credito__c.Origem__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Carta_de_Credito__c.Valor_inicial__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Carta_de_Credito__c.Valor_resgatado__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Carta_de_Credito__c.Valor_disponivel__c</field>
+    </columns>
+    <columns>
+        <field>Carta_de_Credito__c.Status__c</field>
+    </columns>
+    <description>Listagem de todas as cartas de crédito geradas cuja origem é &quot;Promoção - Mês do consumidor.</description>
+    <filter>
+        <criteriaItems>
+            <column>Carta_de_Credito__c.Origem__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Promoção - Mês do consumidor</value>
+        </criteriaItems>
+        <language>pt_BR</language>
+    </filter>
+    <format>Tabular</format>
+    <name>CC Promoção - Mês do consumidor</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>AccountCustomEntity$Carta_de_Credito__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidadorTelefone__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Otavio Passarelli - 26/11/24
+
+Campo de controle utilizado pelo fluxo &quot;Lead - Flow - Antes criar e atualizar&quot; para bloquear a criação de leads com telefones duplicados.</description>
+    <label>Validador Telefone</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -23,7 +23,7 @@
         <inputParameters>
             <name>processDefinitionNameOrId</name>
             <value>
-                <stringValue>ProcessoDeAprovacaoDeBonificacao</stringValue>
+                <stringValue>ProcessoDeAprovacaoDeBonificacaoV2</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -33,6 +33,7 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -54,6 +55,7 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>Adimplente</assignToReference>
             <name>isAdimplente</name>
@@ -82,6 +84,7 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -260,7 +263,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>18/09/2024 - Leonardo Barão
+    <description>23/12/2024 - Otavio Passarelli
+Ajustando API Name do processo de aprovação de bonificação de diárias para comtemplar casos do Fideliza.
+
+18/09/2024 - Leonardo Barão
 Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranquilidade&apos; e &apos;Conforto&apos; (Migração de planos #8103).</description>
     <dynamicChoiceSets>
         <name>MotivoDaBonificacaoOpcoes</name>
@@ -283,7 +289,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <formulas>
         <name>NumeroDeCiclos</name>
         <dataType>Number</dataType>
-        <expression>CASE({!MotivoDaBonificacao}, &apos;Diárias indicação amigos&apos;, 12, &apos;Diárias expiradas indevidamente&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3),  {!ObterAssinaturaVindi.cycles} - {!ObterAssinaturaVindi.uses})</expression>
+        <expression>CASE({!MotivoDaBonificacao}, &apos;Diárias indicação amigos&apos;, 12, &apos;Diárias expiradas indevidamente&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3), &apos;Diárias bonificadas Fideliza&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3), {!ObterAssinaturaVindi.cycles} - {!ObterAssinaturaVindi.uses})</expression>
         <scale>0</scale>
     </formulas>
     <interviewLabel>Caso - Flow - {!$Flow.CurrentDateTime}</interviewLabel>
@@ -793,12 +799,19 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
-                <conditionLogic>and</conditionLogic>
+                <conditionLogic>or</conditionLogic>
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
                         <stringValue>Diárias expiradas indevidamente</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>MotivoDaBonificacao</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Diárias bonificadas Fideliza</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>

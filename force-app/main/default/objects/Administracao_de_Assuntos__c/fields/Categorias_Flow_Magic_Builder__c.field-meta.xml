@@ -3,7 +3,6 @@
     <fullName>Categorias_Flow_Magic_Builder__c</fullName>
     <description>16/05/2022 - Iago da Silva:
 Campo criação unica e exclusivamente para gestão dos valores disponível na abertura de caso através do flow magic picklist, o aplicativo possui uma limitação que não permite a exibição parcial dos valores de uma lista. No cenário atual não deve ser exibido o valor &quot;Automático&quot;</description>
-    <externalId>false</externalId>
     <label>Categorias - FMP</label>
     <required>false</required>
     <trackTrending>false</trackTrending>
@@ -35,6 +34,11 @@ Campo criação unica e exclusivamente para gestão dos valores disponível na a
                 <fullName>Sugestão</fullName>
                 <default>false</default>
                 <label>Sugestão</label>
+            </value>
+            <value>
+                <fullName>Fideliza</fullName>
+                <default>false</default>
+                <label>Fideliza</label>
             </value>
         </valueSetDefinition>
     </valueSet>

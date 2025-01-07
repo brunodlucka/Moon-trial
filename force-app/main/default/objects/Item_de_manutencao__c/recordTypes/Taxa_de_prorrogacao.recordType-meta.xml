@@ -2,6 +2,6 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Taxa_de_prorrogacao</fullName>
     <active>true</active>
-    <description>17/07/2023 - Leonardo Barão - Tipo de registro exclusivo para o processo de prorrogação de assinatura</description>
+    <description>Utilizado para a taxa gerada no processo de prorrogação de assinatura</description>
     <label>Taxa de prorrogação</label>
 </RecordType>

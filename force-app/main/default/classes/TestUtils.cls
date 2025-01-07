@@ -1013,7 +1013,9 @@ public without sharing class TestUtils {
                 SBQQ__NetPrice__c,
                 SBQQ__ListTotal__c,
                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
-                SBQQ__Quote__r.SBQQ__Type__c
+                SBQQ__Quote__r.SBQQ__Type__c,
+                CiclosDePagamento__c,
+                SBQQ__Quote__r.Recorrencia__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1234,6 +1236,7 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
@@ -1244,6 +1247,8 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
+                        SBQQ__Contract__r.StartDate,
+                        SBQQ__Contract__r.EndDate,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
                         SBQQ__ProductSubscriptionType__c,
                         (
@@ -1361,6 +1366,8 @@ public without sharing class TestUtils {
                         Conta__r.Name,
                         Conta__r.Email__c,
                         Conta__r.Id_Assinatura_Vindi__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
                         Pontuacao_da_reserva__c,
                         Legado__c,
                         RecordTypeId,

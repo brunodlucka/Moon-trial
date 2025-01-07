@@ -50,7 +50,7 @@
                         <valueListItems>
                             <value>Opportunity.Tentativa_em_outro_CPF</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND ( 2 OR 3 OR 4)</booleanFilter>
+                                <booleanFilter>1 AND ( 2 OR 3 OR 4 OR 5)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.StageName}</leftValue>
                                     <operator>EQUAL</operator>
@@ -71,12 +71,17 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>Administrador do sistema</rightValue>
                                 </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>System Administrator</rightValue>
+                                </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
                             <value>Opportunity.AbandonoCarrinhoManual</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
+                                <booleanFilter>1 AND 2 AND (3 OR 4 OR 5)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.StageName}</leftValue>
                                     <operator>EQUAL</operator>
@@ -96,6 +101,11 @@
                                     <leftValue>{!$User.Profile.Name}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Administrador do sistema</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>System Administrator</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -377,6 +387,16 @@
                 <identifier>RecordOportunidade_encerrada__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.VendaParaViagemEspecifica__c</fieldItem>
+                <identifier>RecordVendaParaViagemEspecifica_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-6473fda4-6314-4ab9-a187-c202c6eec6db</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -430,7 +450,7 @@
                 <fieldItem>Record.ScoreBiometrico__c</fieldItem>
                 <identifier>RecordResultadoDaBiometriaFacial__cField</identifier>
                 <visibilityRule>
-                    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+                    <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
                     <criteria>
                         <leftValue>{!$User.Profile.Name}</leftValue>
                         <operator>EQUAL</operator>
@@ -450,6 +470,11 @@
                         <leftValue>{!$User.Profile.Name}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Vendedor</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!$User.Profile.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Gestão de Vendas</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -492,7 +517,7 @@
                 <identifier>RecordId_parceiro_externo_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-42a9a243-eb8c-4002-a08b-2d306991d017</name>
+        <name>Facet-2df16710-9d6b-4464-8ebd-14b4858f6521</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -506,7 +531,7 @@
                 <identifier>RecordId_vendedor_externo_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-f9221656-6c95-4c3f-bad8-9d29b76e770d</name>
+        <name>Facet-077c69e3-793c-4382-b223-06759a4814d6</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -514,7 +539,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-42a9a243-eb8c-4002-a08b-2d306991d017</value>
+                    <value>Facet-2df16710-9d6b-4464-8ebd-14b4858f6521</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column21</identifier>
@@ -524,13 +549,13 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-f9221656-6c95-4c3f-bad8-9d29b76e770d</value>
+                    <value>Facet-077c69e3-793c-4382-b223-06759a4814d6</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column22</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-ce4e23d1-fa37-4399-9abe-7235ea08b787</name>
+        <name>Facet-a596bd3d-0af0-44cb-936d-26bbdcb54164</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1040,7 +1065,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-ce4e23d1-fa37-4399-9abe-7235ea08b787</value>
+                    <value>Facet-a596bd3d-0af0-44cb-936d-26bbdcb54164</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>

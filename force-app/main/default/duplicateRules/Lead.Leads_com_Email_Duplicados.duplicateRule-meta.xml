@@ -4,7 +4,7 @@
     <actionOnUpdate>Block</actionOnUpdate>
     <alertText>Ops! Já existe um Lead criado com esse telefone.</alertText>
     <description>23/09/2024 - Otavio Passarelli
-Não pode haver mais de um Lead com o mesmo Telefone criado.</description>
+Não pode haver mais de um Lead com o mesmo telefone criado.</description>
     <duplicateRuleFilter xsi:nil="true"/>
     <duplicateRuleMatchRules>
         <matchRuleSObjectType>Lead</matchRuleSObjectType>

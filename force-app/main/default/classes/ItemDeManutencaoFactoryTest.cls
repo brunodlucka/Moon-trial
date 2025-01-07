@@ -52,36 +52,55 @@ public class ItemDeManutencaoFactoryTest {
         Case caso = obterPrimeiroCaso();
         SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
 
-        Item_de_manutencao__c itemDeManutencao;
-
         Test.startTest();
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
-        factory.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 7, 5, 300);
-        itemDeManutencao = factory.obterItemDeManutencao();
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 10, 1000, 5, 100);
         Test.stopTest();
 
-        System.assertEquals(7, itemDeManutencao.CiclosTotais__c);
+        System.assertEquals(10, itemDeManutencao.CiclosTotais__c);
         System.assertEquals(5, itemDeManutencao.ValorPercentual__c);
     }
 
     @isTest
-    public static void deveCriarItemDeManutencaoDescontoManual() {
+    public static void deveCriarItemDeManutencaoDeAbatimento() {
         Case caso = obterPrimeiroCaso();
         SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
-        Carta_de_Credito__c carta = obterPrimeiraCarta();
-
-        Item_de_manutencao__c itemDeManutencao;
 
         Test.startTest();
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
-        factory.definirCartaDeCredito(carta.Id);
-        factory.definirQuoteLineReferencia(assinatura.SBQQ__OriginalQuoteLine__c);
-        factory.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL, 3, 100, 300);
-        itemDeManutencao = factory.obterItemDeManutencao();
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 10, 1000, 100);
         Test.stopTest();
 
-        System.assertEquals(3, itemDeManutencao.CiclosTotais__c);
+        System.assertEquals(10, itemDeManutencao.CiclosTotais__c);
         System.assertEquals(100, itemDeManutencao.Valor__c);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeMulta() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeMulta(10, 1000, 5);
+        Test.stopTest();
+
+        System.assertEquals(10, itemDeManutencao.CiclosTotais__c);
+        System.assertEquals(100, itemDeManutencao.Valor__c);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeValoresPagos() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemValoresPagos(2000, 1, 5, 300);
+        Test.stopTest();
+
+        System.assertEquals(1, itemDeManutencao.CiclosTotais__c);
+        System.assertEquals(300, itemDeManutencao.Valor__c);
     }
 
     @isTest
@@ -89,12 +108,9 @@ public class ItemDeManutencaoFactoryTest {
         Case caso = obterPrimeiroCaso();
         SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
 
-        Item_de_manutencao__c itemDeManutencao;
-
         Test.startTest();
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
-        factory.definirItemDeProrrogacao(2, 270, 45, '12345');
-        itemDeManutencao = factory.obterItemDeManutencao();
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeProrrogacao(2, 270, 45, '12345');
         Test.stopTest();
 
         System.assertEquals(2, itemDeManutencao.CiclosTotais__c);

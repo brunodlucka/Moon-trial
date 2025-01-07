@@ -113,7 +113,28 @@ public class GerarPedidoReservaSAPUseCaseTest {
         resgate.QuantidadeParcelasComplemento__c = 1;
         update resgate;
 
-        montarMocksDeSucesso(false);
+        montarMocksDeSucesso(false, resgate);
+
+        Test.startTest();
+        new GerarPedidoReservaSAPUseCase(new List<Resgate__c> { resgate }).executar();
+        Test.stopTest();
+
+        System.debug('EXCEPTION ========> ');
+        System.debug([SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1]);
+
+        resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        System.assertEquals(true, resgate.CriadoNoSAP__c);
+    }
+
+    @isTest
+    public static void resgateConcluidoDeveRecuperarPedidosDeCompraEVendaCorretamenteNoSapTest() {
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        resgate.ValorComplemento__c = 100;
+        resgate.ValorComplementoSemMargem__c = 100;
+        resgate.QuantidadeParcelasComplemento__c = 1;
+        update resgate;
+
+        montarMocksDeSucesso(true, resgate);
 
         Test.startTest();
         new GerarPedidoReservaSAPUseCase(new List<Resgate__c> { resgate }).executar();
@@ -145,7 +166,7 @@ public class GerarPedidoReservaSAPUseCaseTest {
         return ativo;
     }
 
-    private static void montarMocksDeSucesso(Boolean hotelPool) {
+    private static void montarMocksDeSucesso(Boolean pedidoJaExistente, Resgate__c resgate) {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -159,6 +180,20 @@ public class GerarPedidoReservaSAPUseCaseTest {
         StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
         mockCompra.setStaticResource('PostPedidoCompraSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        StaticResourceCalloutMock mockGetPV = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mockGetPC = new StaticResourceCalloutMock();
+
+        if (pedidoJaExistente) {
+            mockGetPV.setStaticResource('GetPedidosVendaSapResource');
+            mockGetPC.setStaticResource('GetPedidosVendaSapResource');
+        } else {
+            mockGetPV.setStaticResource('NoResultQuerySAPResource');
+            mockGetPC.setStaticResource('NoResultQuerySAPResource');
+        }
+
+        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+resgate.Conta__r.Id_SAP__c+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPV); 
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+resgate.Conta__r.Id_SAP__c+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPC);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

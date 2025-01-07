@@ -3,7 +3,7 @@ public class GerarParcelaMultaSAPUseCaseTest {
 	public static final Decimal TOTAL_MULTAS = 200.00;
 
     @TestSetup 
-    static void setup(){
+    static void setup() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -89,6 +89,10 @@ public class GerarParcelaMultaSAPUseCaseTest {
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assinatura);
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemMulta = factoryItem.definirItemDeMulta(11, 1000, 4);
+        insert itemMulta;
         
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
@@ -104,19 +108,9 @@ public class GerarParcelaMultaSAPUseCaseTest {
 		
         GerarParcelaMultaSAPUseCase.ParametrosEntrada parametros = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
         parametros.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        parametros.categoriaSAP = '32156';
-        parametros.conta = TestUtils.obterPrimeiraContaEncontrada();
-        parametros.contrato = TestUtils.obterPrimeiroContratoEncontrado();
-        parametros.controlAccount = '65566';
-        parametros.linha = [SELECT ID,
-                            	    SBQQ__ProductCode__c,
-                            		DocNum__c,
-                            		TransNum__c
-                            FROM SBQQ__QuoteLine__c
-                            WHERE SBQQ__ProductCode__c =: ConfiguracaoEmpresaUtils.PRODUTO_MULTA LIMIT 1];
+        parametros.itemMulta = itemMulta;
         parametros.log = log;
         parametros.token = token;
-        parametros.totalMultas =300.00;
             
         Test.startTest();
         new GerarParcelaMultaSAPUseCase(parametros).iniciar();
@@ -125,54 +119,5 @@ public class GerarParcelaMultaSAPUseCaseTest {
         
 		SBQQ__QuoteLine__c linhaMulta = [SELECT ID, DocEntry__c,SBQQ__ProductCode__c FROM SBQQ__QuoteLine__c WHERE SBQQ__ProductCode__c =: 'MULTA'];
 		System.debug(linhaMulta);    
-    }
-    
-    @isTest
-    static void catch_Test(){
-        Log log = new Log();
-        TokenSAP token = new TokenSAP(log);
-        
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Assinatura_Vindi__c = '655103';
-        update conta;
-        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
-        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
-        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
-        contrato.ID_Assinatura_SAP__c = '621703';
-        contrato.Data_do_ultimo_vencimento__c = Date.today();
-        update contrato;
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-		assinatura.DiariasUtilizadas__c = 1;
-        update assinatura;
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assinatura);
-        
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        mockParcela.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-		
-        GerarParcelaMultaSAPUseCase.ParametrosEntrada parametros = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
-        parametros.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        parametros.log = log;
-        parametros.token = token;
-        parametros.totalMultas =300.00;
-            
-        Test.startTest();
-        new GerarParcelaMultaSAPUseCase(parametros).iniciar();
-        update linhas;
-        Test.stopTest();
-        
-        List<Log__c> logs = parametros.log.logs;
-        System.assert(logs != null);
-        System.assert(!logs.isEmpty());
     }
 }

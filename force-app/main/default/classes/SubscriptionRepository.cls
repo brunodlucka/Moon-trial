@@ -88,7 +88,9 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
-        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
+        AssinaturaBonificada__c
       FROM SBQQ__Subscription__c
       WHERE Id IN :subscriptionIds
       ORDER BY SBQQ__Product__r.Valor_Maximo__c
@@ -160,6 +162,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
         CreatedDate
       FROM SBQQ__Subscription__c

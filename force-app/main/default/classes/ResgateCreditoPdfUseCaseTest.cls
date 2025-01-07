@@ -28,7 +28,11 @@ public class ResgateCreditoPdfUseCaseTest {
         
         Test.startTest();
         Resgate_de_Credito__c resgateCredito = TestUtils.criarResgateDeCredito(resgate, carta, conta, 100.00, true);
+        Test.getEventBus().deliver();
         Test.stopTest();
+
+        System.debug('LOG ERRO >>>> ' + [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]);
+        
 		System.debug('resgate Credito>' + resgateCredito);
         List<ContentDocumentLink> conDocLinkList = [SELECT Id,ContentDocumentId,LinkedEntityId FROM ContentDocumentLink WHERE LinkedEntityId =: resgateCredito.Id];
         

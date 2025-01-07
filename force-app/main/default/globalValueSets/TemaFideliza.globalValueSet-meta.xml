@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Assinaturas prorrogadas sem uso</fullName>
+        <default>false</default>
+        <label>Assinaturas prorrogadas sem uso</label>
+    </customValue>
+    <customValue>
+        <fullName>Casos de reclamação</fullName>
+        <default>false</default>
+        <label>Casos de reclamação</label>
+    </customValue>
+    <customValue>
+        <fullName>Cliente sem reserva</fullName>
+        <default>false</default>
+        <label>Cliente sem reserva</label>
+    </customValue>
+    <customValue>
+        <fullName>NPS Geral</fullName>
+        <default>false</default>
+        <label>NPS Geral</label>
+    </customValue>
+    <customValue>
+        <fullName>NPS Pós-hospedagem</fullName>
+        <default>false</default>
+        <label>NPS Pós-hospedagem</label>
+    </customValue>
+    <description>20/12/2024 - Otavio Passarelli
+
+Criação do Value Set para que todos os campos de Tema do Fideliza utilizem os mesmos valores.</description>
+    <masterLabel>Tema Fideliza</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

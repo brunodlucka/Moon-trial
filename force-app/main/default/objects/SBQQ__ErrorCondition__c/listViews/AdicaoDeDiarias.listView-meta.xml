@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AdicaoDeDiarias</fullName>
+    <columns>NAME</columns>
+    <columns>SBQQ__Rule__c</columns>
+    <columns>SBQQ__Index__c</columns>
+    <columns>SBQQ__TestedObject__c</columns>
+    <columns>SBQQ__TestedField__c</columns>
+    <columns>SBQQ__Operator__c</columns>
+    <columns>SBQQ__FilterValue__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SBQQ__ParentRuleIsActive__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>SBQQ__Rule__c</field>
+        <operation>contains</operation>
+        <value>Adição de diárias</value>
+    </filters>
+    <label>Adição de diárias</label>
+</ListView>

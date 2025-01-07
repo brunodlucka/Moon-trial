@@ -4,10 +4,10 @@
  * Data: 09/12/2024
  */
 public class ItemDeManutencaoFactory {
-    Item_de_manutencao__c itemDeManutencao;
+    Item_de_manutencao__c itemDeManutencaoDefault;
 
     public ItemDeManutencaoFactory(SBQQ__Subscription__c assinatura, Case caso) {
-        this.itemDeManutencao = new Item_de_manutencao__c(
+        this.itemDeManutencaoDefault = new Item_de_manutencao__c(
             Assinatura__c = assinatura.Id,
             Conta__c = assinatura.SBQQ__Account__c,
             Caso__c = caso.Id,
@@ -16,36 +16,80 @@ public class ItemDeManutencaoFactory {
         );
     }
 
-    public void definirItemDeDesconto(Id tipoRegistroDescontoId, Decimal ciclos, Decimal desconto, Decimal valorTotalDesconto) {
-        this.itemDeManutencao.RecordTypeId = tipoRegistroDescontoId;
-        this.itemDeManutencao.CiclosTotais__c = ciclos;
-        this.itemDeManutencao.CiclosUtilizados__c = 0;
-        this.itemDeManutencao.ValorUtilizado__c = 0;
-        this.itemDeManutencao.ValorTotal__c = valorTotalDesconto;
+    public Item_de_manutencao__c definirItemDeDesconto(Id tipoRegistroDescontoId, Decimal ciclos, Decimal valorTotalDesconto, 
+                                                        Decimal valorDescontoPercentual, Decimal valorDescontoFracionado) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
 
-        if (tipoRegistroDescontoId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) 
-            this.itemDeManutencao.ValorPercentual__c = desconto;
-        else if (tipoRegistroDescontoId == ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL) 
-            this.itemDeManutencao.Valor__c = desconto;
+        itemDeManutencao.RecordTypeId = tipoRegistroDescontoId;
+        itemDeManutencao.CiclosTotais__c = ciclos;
+        itemDeManutencao.CiclosUtilizados__c = 0;
+        itemDeManutencao.ValorUtilizado__c = 0;
+        itemDeManutencao.ValorTotal__c = valorTotalDesconto;
+        itemDeManutencao.ValorPercentual__c = valorDescontoPercentual;
+        itemDeManutencao.Valor__c = valorDescontoFracionado;
+
+        return itemDeManutencao;
     }
 
-    public void definirItemDeProrrogacao(Decimal ciclos, Decimal valorTotal, Decimal valorMensal, String idVindi){
-        this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-        this.itemDeManutencao.Valor__c = valorMensal;
-        this.itemDeManutencao.ValorTotal__c = valorTotal;
-        this.itemDeManutencao.IdVindi__c = idVindi;
-        this.itemDeManutencao.CiclosTotais__c = ciclos;
+    public Item_de_manutencao__c definirItemDeAbatimento(Id tipoRegistroAbatimentoId, Decimal ciclos, Decimal valorTotalAbatimento, Decimal valorFracionadoAbatimento) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = tipoRegistroAbatimentoId;
+        itemDeManutencao.CiclosTotais__c = ciclos;
+        itemDeManutencao.CiclosUtilizados__c = 0;
+        itemDeManutencao.ValorUtilizado__c = 0;
+        itemDeManutencao.ValorTotal__c = valorTotalAbatimento;
+        itemDeManutencao.Valor__c = valorFracionadoAbatimento;
+
+        return itemDeManutencao;
+    }    
+
+
+    public Item_de_manutencao__c definirItemDeProrrogacao(Decimal ciclos, Decimal valorTotal, Decimal valorMensal, String idVindi){
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
+        itemDeManutencao.Valor__c = valorMensal;
+        itemDeManutencao.ValorTotal__c = valorTotal;
+        itemDeManutencao.IdVindi__c = idVindi;
+        itemDeManutencao.CiclosTotais__c = ciclos;
+
+        return itemDeManutencao;
+    }
+
+    public Item_de_manutencao__c definirItemDeMulta(Decimal ciclos, Decimal valor, Integer quantidade) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
+        itemDeManutencao.Valor__c = (valor / ciclos).setScale(2);
+        itemDeManutencao.ValorTotal__c = itemDeManutencao.Valor__c * ciclos;
+        itemDeManutencao.CiclosTotais__c = ciclos;
+        itemDeManutencao.Quantidade__c = quantidade;
+
+        return itemDeManutencao;
+    }
+
+    public Item_de_manutencao__c definirItemValoresPagos(Decimal valorPago, Integer ciclosPagos, Integer quantidade, Decimal valor) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS;
+        itemDeManutencao.ValorTotal__c = valorPago;
+        itemDeManutencao.CiclosTotais__c = ciclosPagos;
+        itemDeManutencao.Quantidade__c = quantidade;
+        itemDeManutencao.Valor__c = valor;
+
+        return itemDeManutencao;
     }
 
     public void definirQuoteLineReferencia(Id quoteLineId) {
-        this.itemDeManutencao.QuoteLine__c = quoteLineId;
+        this.itemDeManutencaoDefault.QuoteLine__c = quoteLineId;
     }
 
     public void definirCartaDeCredito(Id cartaDeCreditoId) {
-        this.itemDeManutencao.CartaDeCredito__c = cartaDeCreditoId;
+        this.itemDeManutencaoDefault.CartaDeCredito__c = cartaDeCreditoId;
     }
 
     public Item_de_manutencao__c obterItemDeManutencao() {
-        return this.itemDeManutencao;
+        return this.itemDeManutencaoDefault;
     }
 }

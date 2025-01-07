@@ -2,5 +2,6 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Multa_nao_compensatoria</fullName>
     <active>true</active>
+    <description>Utilizado para manutenções que gerarem multa não compensatória (não isentada)</description>
     <label>Multa não compensatória</label>
 </RecordType>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fideliza</fullName>
+    <columns>NAME</columns>
+    <columns>Ativo__c</columns>
+    <columns>Tipo_de_registro__c</columns>
+    <columns>Categoria__c</columns>
+    <columns>TemaFideliza__c</columns>
+    <columns>Nivel_de_atendimento__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Segmentacao_URA__c</field>
+        <operation>equals</operation>
+        <value>Fideliza</value>
+    </filters>
+    <label>Fideliza</label>
+    <sharedTo>
+        <group>CelulaFideliza</group>
+    </sharedTo>
+</ListView>

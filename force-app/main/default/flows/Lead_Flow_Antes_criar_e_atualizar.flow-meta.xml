@@ -4,8 +4,8 @@
     <assignments>
         <name>atribuirContaIndicante</name>
         <label>Atribuir conta indicante</label>
-        <locationX>182</locationX>
-        <locationY>1127</locationY>
+        <locationX>314</locationX>
+        <locationY>1235</locationY>
         <assignmentItems>
             <assignToReference>$Record.Cliente_indicante__c</assignToReference>
             <operator>Assign</operator>
@@ -18,7 +18,7 @@
         <description>Visando permitir que o lead seja criado sem que o campo Empresa esteja disposto no layout, antes que o registro seja salvo no banco de dados, o campo é preenchido com um valor temporário (conforme abaixo). Após o registro ser salvo no banco, o campo é atualizado com o nome completo do lead.</description>
         <name>atribuirDefinirEmpresa</name>
         <label>Definir empresa</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>503</locationY>
         <assignmentItems>
             <assignToReference>$Record.Company</assignToReference>
@@ -35,7 +35,7 @@
         <name>Bloquear_criacao_do_lead_1</name>
         <label>Bloquear criação do lead</label>
         <locationX>50</locationX>
-        <locationY>827</locationY>
+        <locationY>935</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
             <operator>Assign</operator>
@@ -50,7 +50,7 @@
     <assignments>
         <name>Bloquear_criacao_do_lead_2</name>
         <label>Bloquear criação do lead</label>
-        <locationX>490</locationX>
+        <locationX>754</locationX>
         <locationY>1427</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
@@ -60,10 +60,26 @@
             </value>
         </assignmentItems>
     </assignments>
+    <assignments>
+        <name>Bloquear_criacao_do_lead_3</name>
+        <label>Bloquear criação do lead</label>
+        <locationX>314</locationX>
+        <locationY>935</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ValidadorTelefone__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>obterContaIndicante</targetReference>
+        </connector>
+    </assignments>
     <customErrors>
         <name>Exibir_erro_de_conta_encontrada_com_e_mail_diferente</name>
         <label>Exibir erro de conta encontrada com e-mail diferente</label>
-        <locationX>534</locationX>
+        <locationX>798</locationX>
         <locationY>827</locationY>
         <connector>
             <targetReference>Email_alterado</targetReference>
@@ -76,7 +92,7 @@
     <decisions>
         <name>CPF_e_Email_informados</name>
         <label>CPF e Email informados?</label>
-        <locationX>820</locationX>
+        <locationX>1084</locationX>
         <locationY>503</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
@@ -115,7 +131,7 @@
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>501</locationX>
+        <locationX>699</locationX>
         <locationY>395</locationY>
         <defaultConnector>
             <targetReference>CPF_e_Email_informados</targetReference>
@@ -140,7 +156,7 @@
     <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
-        <locationX>820</locationX>
+        <locationX>1084</locationX>
         <locationY>1103</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -162,7 +178,7 @@
     <decisions>
         <name>Existe_conta</name>
         <label>Existe conta?</label>
-        <locationX>666</locationX>
+        <locationX>930</locationX>
         <locationY>719</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
@@ -185,34 +201,9 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Existem_leads_com_mesmo_email_1</name>
-        <label>Existem leads com mesmo email?</label>
-        <locationX>182</locationX>
-        <locationY>719</locationY>
-        <defaultConnector>
-            <targetReference>obterContaIndicante</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim_existem_leads_com_mesmo_email_1</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Obter_leads_com_mesmo_email_1</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Bloquear_criacao_do_lead_1</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Existem_leads_com_mesmo_email_2</name>
         <label>Existem leads com mesmo email?</label>
-        <locationX>622</locationX>
+        <locationX>886</locationX>
         <locationY>1319</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -232,9 +223,49 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Existem_leads_com_mesmo_email_telefone_1</name>
+        <label>Existem leads com mesmo email/telefone?</label>
+        <locationX>314</locationX>
+        <locationY>827</locationY>
+        <defaultConnector>
+            <targetReference>obterContaIndicante</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_existem_leads_com_mesmo_email_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_leads_com_mesmo_email_1</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Bloquear_criacao_do_lead_1</targetReference>
+            </connector>
+            <label>Sim - Email</label>
+        </rules>
+        <rules>
+            <name>Sim_existem_leads_com_mesmo_telefone_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_leads_com_mesmo_telefone_1</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Bloquear_criacao_do_lead_3</targetReference>
+            </connector>
+            <label>Sim - Telefone</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>891</locationX>
+        <locationX>1122</locationX>
         <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -253,7 +284,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/06/2024 - Leonardo Barão
+    <description>26/11/2024 - Otavio Passarelli
+Adicionando lógica para também bloquear a criação de leads com telefones duplicados.
+
+28/06/2024 - Leonardo Barão
 Adicionando validação prévia do CPF e e-mail informados, caso seja encontrada uma conta com o mesmo CPF e e-mail diferente, exibe mensagem de erro impedindo o Lead de ser salvo.
 
 21/03/2024 - Léo Araujo
@@ -283,7 +317,7 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
     <recordLookups>
         <name>Obter_conta_com_mesmo_CPF_e_Email_diferente</name>
         <label>Obter conta com mesmo CPF e Email diferente</label>
-        <locationX>666</locationX>
+        <locationX>930</locationX>
         <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -311,11 +345,11 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
     <recordLookups>
         <name>Obter_leads_com_mesmo_email_1</name>
         <label>Obter leads com mesmo email</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Existem_leads_com_mesmo_email_1</targetReference>
+            <targetReference>Obter_leads_com_mesmo_telefone_1</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -353,7 +387,7 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
     <recordLookups>
         <name>Obter_leads_com_mesmo_email_2</name>
         <label>Obter leads com mesmo email</label>
-        <locationX>622</locationX>
+        <locationX>886</locationX>
         <locationY>1211</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -393,10 +427,52 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_leads_com_mesmo_telefone_1</name>
+        <label>Obter leads com mesmo telefone</label>
+        <locationX>314</locationX>
+        <locationY>719</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Existem_leads_com_mesmo_email_telefone_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MobilePhone</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.MobilePhone</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>MobilePhone</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Convertido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Não convertido</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obterContaIndicante</name>
         <label>Obter conta indicante</label>
-        <locationX>182</locationX>
-        <locationY>1019</locationY>
+        <locationX>314</locationX>
+        <locationY>1127</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>atribuirContaIndicante</targetReference>
@@ -437,7 +513,7 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>765</locationX>
+        <locationX>996</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>

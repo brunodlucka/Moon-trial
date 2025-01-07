@@ -26,7 +26,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
         Account conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
         List<String> retornoProcessos = new List<String>();
-        Map<String,Decimal> idDescontoMap = new  Map<String,Decimal>();
 
         try {
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
@@ -59,15 +58,17 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                 retornoProcessos.add('Não foi encontrado nenhum caso de inadimplência em aberto para finalização.');
             }
 
+            Map<String,Decimal> idValorMap = new  Map<String,Decimal>();
+
             for(BillItem item : data.bill.bill_items){
-                if(item.discount != null){
-                    idDescontoMap.put(String.valueOf(item.discount.id), Decimal.valueOf(item.amount));
-                }
+                idValorMap.put(String.valueOf(item.id), Decimal.valueOf(item.amount));
             }
 
-            if(!idDescontoMap.isEmpty()){
-                atualizarItemDeManutencaoDesconto(idDescontoMap);
+            if(!idValorMap.isEmpty()){
+                atualizarItemDeManutencaoMultaNaoCompensatoria(idValorMap);
+                retornoProcessos.add('Encaminhado para atualização de itens de manutenção.');
             }
+
 
             this.log.add(LogTipo.WEBHOOK_FATURA_PAGA, webhookData.event.data, String.join(retornoProcessos, ' '));
         } catch (Exception ex) {
@@ -79,32 +80,15 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         }
     }
 
-    private void atualizarItemDeManutencaoDesconto(Map<String,Decimal> idDescontoMap){
-        List<Item_de_manutencao__c> itensDeManutencao = itemManutencaoRepo.obterItensDeManutencaoPorIdVindi(idDescontoMap.keySet());
-        Map<Id,SBQQ__Subscription__c> assinaturasParaAtualizarMap = new Map<Id,SBQQ__Subscription__c>();
-        List<SBQQ__Subscription__c> assinatuurasParaAtualizar = new List<SBQQ__Subscription__c>();
+    private void atualizarItemDeManutencaoMultaNaoCompensatoria(Map<String,Decimal> idValorMap){
+        List<Item_de_manutencao__c> itensDeManutencao = itemManutencaoRepo.obterMultaNaoCompensatoriaPorIdVindi(idValorMap.keySet());
 
         for(Item_de_manutencao__c item : itensDeManutencao){
-            
-            Decimal valorDesconto = (idDescontoMap.get(item.IdVindi__c) * -1);
             item.CiclosUtilizados__c = (item.CiclosUtilizados__c ?? 0) + 1;
-            item.ValorUtilizado__c = (item.ValorUtilizado__c ?? 0) + valorDesconto;
-
-            if(assinaturasParaAtualizarMap.containsKey(item.Assinatura__c)){
-                assinaturasParaAtualizarMap.get(item.Assinatura__c).SBQQ__AdditionalDiscountAmount__c += valorDesconto;
-            }else {
-                SBQQ__Subscription__c assinaturaParaAtualizar = new SBQQ__Subscription__c();
-                assinaturaParaAtualizar.Id = item.Assinatura__c;
-                assinaturaParaAtualizar.SBQQ__AdditionalDiscountAmount__c = (item.Assinatura__r.SBQQ__AdditionalDiscountAmount__c ?? 0) + valorDesconto;
-                assinaturasParaAtualizarMap.put(item.Assinatura__c, assinaturaParaAtualizar);
-            }
+            item.ValorUtilizado__c = (item.ValorUtilizado__c ?? 0) + idValorMap.get(item.IdVindi__c);
         }
 
         if(itensDeManutencao.size() > 0) itemManutencaoRepo.atualizar(itensDeManutencao);
-        if(!assinaturasParaAtualizarMap.isEmpty()){
-            assinatuurasParaAtualizar.addAll(assinaturasParaAtualizarMap.values());
-            update assinatuurasParaAtualizar;
-        }
 
     }
 
@@ -120,6 +104,11 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         public List<BillItem> bill_items { get; set; }
     }
 
+    public class BillItem{
+        public String id { get; set; }
+        public String amount { get; set; }
+    }
+
     public class Period {
         public Integer cycle { get; set; }
     }
@@ -130,17 +119,5 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
 
     public class Customer {
         public String id { get; set; }
-    }
-
-    public class BillItem{
-        public String id { get; set; }
-        public Discount discount { get; set; }
-        public String amount { get; set; }
-    }
-    
-    public class Discount {
-        public String id { get; set; }
-        public String discount_type { get; set; }
-        public string amount { get; set; }
     }
 }

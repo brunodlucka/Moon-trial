@@ -8,11 +8,17 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                                                 Conta__c,
                                                 Conta__r.Id_SAP__c,
                                                 Conta__r.Id_SAP_txt__c,
+                                                CartaDeCredito__c,
+                                                CartaDeCredito__r.Id,
+                                                CartaDeCredito__r.Conta__c,
+                                                CartaDeCredito__r.Caso__c,
                                                 DocEntry__c,
                                                 DocNum__c,
                                                 RecordTypeId,
                                                 TransNum__c,
-                                                Valor__c
+                                                Valor__c,
+                                                ValorTotal__c,
+                                                CiclosTotais__c
                                             FROM Item_de_manutencao__c
                                             WHERE Id =: itemDeManutencaoId];  
         
@@ -86,5 +92,123 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 WHERE Assinatura__c =: assinaturaId
                 AND RecordTypeId IN: tiposRegistroDesconto
                 GROUP BY Assinatura__c];
+    }
+    
+    public List<Item_de_manutencao__c> obterMultaNaoCompensatoriaPorIdVindi(Set<String> Ids){
+        return [SELECT Id,
+                    CiclosUtilizados__c,
+                    ValorUtilizado__c,
+                    IdVindi__c
+                FROM Item_de_manutencao__c
+                WHERE IdVindi__c IN: Ids
+                AND RecordTypeId =: ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA];
+    }
+    
+    public List<Item_de_manutencao__c> obterDescontosDeRetencaoDaAssinatura(Id assinaturaId) {
+        return [SELECT Id,
+                    Assinatura__c,
+                    Caso__c,
+                    Conta__c,
+                    CiclosTotais__c,
+                    CiclosUtilizados__c,
+                    CiclosRestantes__c,
+                    ValorUtilizado__c,
+                    ValorPercentual__c,
+                    Valor__c,
+                    ValorTotal__c
+                FROM Item_de_manutencao__c
+                WHERE Assinatura__c =: assinaturaId
+                AND RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO
+                AND CiclosRestantes__c > 0];
+    }
+
+    public List<Item_de_manutencao__c> obterDescontosDaAssinatura(Id assinaturaId) {
+        Set<String> tiposDesconto = new Set<String> { 
+                                        ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE,
+                                        ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO
+                                    };
+        return [SELECT Id,
+                        Name,
+                        Assinatura__c,
+                        Caso__c,
+                        Conta__c,
+                        CiclosTotais__c,
+                        CiclosUtilizados__c,
+                        CiclosRestantes__c,
+                        ValorUtilizado__c,
+                        ValorPercentual__c,
+                        Valor__c,
+                        ValorTotal__c,
+                        RecordTypeId
+                    FROM Item_de_manutencao__c
+                    WHERE Assinatura__c =: assinaturaId
+                    AND RecordTypeId IN: tiposDesconto
+                    AND CiclosRestantes__c > 0];
+    }
+
+    /** utilizado pela calculadora de redução */
+    public Item_de_manutencao__c obterItemDeManutencaoValoresPagosMaisRecente(Id assinaturaId) {
+        List<Item_de_manutencao__c> itensValoresPagos = [SELECT Id, 
+                                                                ValorTotal__c,
+                                                                CiclosTotais__c
+                                                        FROM Item_de_manutencao__c
+                                                        WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS
+                                                        AND Assinatura__c =: assinaturaId
+                                                        ORDER BY CreatedDate DESC 
+                                                        LIMIT 1];
+
+        if (!itensValoresPagos.isEmpty()) return itensValoresPagos[0];
+
+        return null;
+    }
+
+    /** utilizado pela calculadora de redução */
+    public List<Item_de_manutencao__c> obterItensDeManutencaoDescontoAbatimentoAssinaturaRestantes(Id assinaturaId) {
+        Set<String> tiposDesconto = new Set<String> { 
+                                        ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE,
+                                        ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA,
+                                        ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO
+                                    };
+        return [SELECT Id,
+                        Name,
+                        Assinatura__c,
+                        Caso__c,
+                        Conta__c,
+                        CiclosTotais__c,
+                        CiclosUtilizados__c,
+                        CiclosRestantes__c,
+                        ValorUtilizado__c,
+                        ValorPercentual__c,
+                        Valor__c,
+                        ValorTotal__c,
+                        RecordTypeId
+                    FROM Item_de_manutencao__c
+                    WHERE Assinatura__c =: assinaturaId
+                    AND RecordTypeId IN: tiposDesconto
+                    AND CiclosRestantes__c > 0];
+    }
+
+    /** utilizado pela calculadora de redução */
+    public List<Item_de_manutencao__c> obterItensDeManutencaoMultasAssinaturaRestantes(Id assinaturaId) {
+        Set<String> tiposMulta = new Set<String> { 
+                                    ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA
+                                };
+        return [SELECT Id,
+                        Name,
+                        Assinatura__c,
+                        Caso__c,
+                        Conta__c,
+                        CiclosTotais__c,
+                        CiclosUtilizados__c,
+                        CiclosRestantes__c,
+                        ValorUtilizado__c,
+                        ValorPercentual__c,
+                        Valor__c,
+                        ValorTotal__c,
+                        RecordTypeId
+                    FROM Item_de_manutencao__c
+                    WHERE Assinatura__c =: assinaturaId
+                    AND RecordTypeId IN: tiposMulta
+                    AND CiclosRestantes__c > 0];
     }
 }

@@ -24,15 +24,18 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
+        System.debug('response.getBody() --> ' +response.getBody());
+
         return ((ProductItemResponse)JSON.deserialize(response.getBody(), ProductItemResponse.class));
     }
 
     public ProductItemResponse atualizarQuantidadeProduto(ProductItemBase productItem) {
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
           .setCustomSettings('AtualizarProdutoNaAssinaturaVindi')
           .addPath('/' + productItem.id)
-          .setBody((JSON.serialize(productItem)))
+          .setBody((JSON.serialize(productItem,true)))
           .send();
 
           ProductItemResponse produtoResponse = ((ProductItemResponse)JSON.deserialize(response.getBody(), ProductItemResponse.class));

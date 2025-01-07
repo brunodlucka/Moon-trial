@@ -2,5 +2,6 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Valores_pagos</fullName>
     <active>true</active>
+    <description>Utilizado para referenciar o valor pago pelo cliente no momento da manutenção da assinatura</description>
     <label>Valores pagos</label>
 </RecordType>

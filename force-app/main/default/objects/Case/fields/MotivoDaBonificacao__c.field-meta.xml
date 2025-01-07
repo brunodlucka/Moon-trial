@@ -3,7 +3,6 @@
     <fullName>MotivoDaBonificacao__c</fullName>
     <description>21/06 - Junior Zandrowski
 Criado para a demanda 7577, campo para armazenas o motivo da bonificação de diárias.</description>
-    <externalId>false</externalId>
     <label>Motivo da Bonificação</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -28,6 +27,11 @@ Criado para a demanda 7577, campo para armazenas o motivo da bonificação de di
                 <fullName>Diárias indicação amigos</fullName>
                 <default>false</default>
                 <label>Diárias indicação amigos</label>
+            </value>
+            <value>
+                <fullName>Diárias bonificadas Fideliza</fullName>
+                <default>false</default>
+                <label>Diárias bonificadas Fideliza</label>
             </value>
         </valueSetDefinition>
     </valueSet>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR09_LEAD_VerificaTelefonesDuplicados</fullName>
+    <active>true</active>
+    <description>26/11/2024 - Otavio Passarelli
+
+Criação da regra para impedir que leads com telefones iguais sejam criados. A regra é ativada quando o campo Validador Telefone é TRUE, que por sua vez é preenchido pelo flow &quot;Lead - Flow - Antes criar e atualizar&quot;.</description>
+    <errorConditionFormula>ValidadorTelefone__c</errorConditionFormula>
+    <errorMessage>Este Lead não pode ser criado, pois já existe um registro com este telefone em andamento! [VR09_LEAD]</errorMessage>
+</ValidationRule>
