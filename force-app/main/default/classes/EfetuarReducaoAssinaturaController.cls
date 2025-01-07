@@ -49,6 +49,12 @@ global class EfetuarReducaoAssinaturaController {
         @InvocableVariable (label = 'Tipo de Redução' required = true)
         public String tipoReducao;
 
+        @InvocableVariable (label = 'Valor pago' required = true)
+        public Decimal valorPago;
+
+        @InvocableVariable (label = 'Ciclos pagos' required = true)
+        public Integer ciclosPagos;
+
         public EfetuarReducaoAssinaturaUseCase.ParametroProcesso converterPara(){
             EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametros = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
             parametros.assinaturaId = assinaturaId;
@@ -64,6 +70,8 @@ global class EfetuarReducaoAssinaturaController {
             parametros.casoId = casoId;
             parametros.tipoReducao = tipoReducao;
             parametros.processoAprovacao = false;
+            parametros.valorPago = valorPago;
+            parametros.ciclosPagos = ciclosPagos;
 
             return parametros;
         }

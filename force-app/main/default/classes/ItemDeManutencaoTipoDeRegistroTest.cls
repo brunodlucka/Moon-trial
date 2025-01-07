@@ -13,7 +13,8 @@ public class ItemDeManutencaoTipoDeRegistroTest {
         System.assertEquals(ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS, obterTipoDeRegistro('Valores_pagos').Id);
         System.assertEquals(ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, obterTipoDeRegistro('Taxa_de_prorrogacao').Id);
         System.assertEquals(ItemDeManutencaoTipoDeRegistro.MULTA, obterTipoDeRegistro('Multa').Id);
-        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL, obterTipoDeRegistro('Desconto_manual').Id);
         System.assertEquals(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, obterTipoDeRegistro('Desconto_retencao').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, obterTipoDeRegistro('Abatimento_mensalidade').Id);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA, obterTipoDeRegistro('Abatimento_multa').Id);
     }
 }

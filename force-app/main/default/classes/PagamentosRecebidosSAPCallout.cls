@@ -6,6 +6,11 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         this.log = log;
         this.token = new TokenSAP(this.log);
     }
+
+    public PagamentosRecebidosSAPCallout(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
     
     public Desconto registrarPagamentoRecebido(Desconto desconto) {
         Map<String,String> header = new Map<String,String>();

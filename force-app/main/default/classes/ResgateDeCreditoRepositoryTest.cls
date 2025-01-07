@@ -16,6 +16,7 @@ public class ResgateDeCreditoRepositoryTest {
         insert resgate;    
         
         Carta_de_Credito__c carta1 = TestUtils.criarCartaDeCredito(caso, 200);
+        carta1.DocEntry_SAP__c = '123123';
         insert carta1;
         
         TestUtils.criarResgateDeCredito(resgate, carta1, conta, 200, true);
@@ -28,4 +29,10 @@ public class ResgateDeCreditoRepositoryTest {
         System.assertEquals(1, resgatesCredito.size());
     }
 
+    @isTest 
+    public static void obterResgatesDeCreditoParaReconciliacaoTest() {
+        Carta_de_Credito__c carta = [SELECT Id FROM Carta_de_Credito__c LIMIT 1];
+        List<Resgate_de_Credito__c> resgatesCredito = new ResgateDeCreditoRepository().obterResgatesDeCreditoParaReconciliacao(carta.Id);
+        System.assertEquals(1, resgatesCredito.size());
+    }
 }

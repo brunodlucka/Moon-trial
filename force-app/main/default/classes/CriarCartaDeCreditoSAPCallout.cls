@@ -7,6 +7,11 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         this.token = new TokenSAP(log);
     }
 
+    public CriarCartaDeCreditoSAPCallout(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
+
     private Map<String, String> montarCabecalhos () {
         String cookie = this.token.obter();
 
