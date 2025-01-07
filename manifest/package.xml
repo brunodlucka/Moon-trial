@@ -89,6 +89,10 @@
 		<name>CustomObject</name>
 	</types>
 	<types>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
+		<name>Flow</name>
+	</types>
+	<types>
 		<members>Item_de_manutencao__c.Abatimento_mensalidade</members>
 		<members>Item_de_manutencao__c.Abatimento_multa</members>
 		<members>Item_de_manutencao__c.Desconto_retencao</members>
