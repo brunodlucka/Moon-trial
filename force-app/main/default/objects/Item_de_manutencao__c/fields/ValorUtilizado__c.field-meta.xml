@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ValorUtilizado__c</fullName>
+    <defaultValue>0</defaultValue>
     <description>Campo utilizado para informar o valor de descontos já utilizados (fatura paga) do item de manutenção específico.</description>
+    <externalId>false</externalId>
     <label>Valor Utilizado</label>
     <precision>12</precision>
     <required>false</required>

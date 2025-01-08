@@ -243,7 +243,7 @@ public class ReducaoAssinaturaAsyncUseCase {
             item.U_TypeId = '1';
             item.CostingCode = '11212200';
     
-            if (this.mapParcelinhasAtual.size() > 1) {
+            if (this.mapParcelinhasAtual.size() > 0) {
                 parcela.NumberOfInstallments = this.mapParcelinhasAtual.size();
                 
                 Integer indexParcelinha = 0;
@@ -254,7 +254,13 @@ public class ReducaoAssinaturaAsyncUseCase {
 
                     parcelinhaCustom.Total = this.assinatura.Valor_Mensal_da_Assinatura__c;
 
-                    if (indexParcelinha < this.itemDeManutencaoValoresPagos.CiclosTotais__c) {
+                    Decimal ciclosPagos;
+                    if (temItemDeValoresPagos()) ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
+                    else {
+                        ciclosPagos = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinatura.Id)?.CiclosTotais__c ?? 0;
+                    }
+
+                    if (indexParcelinha < ciclosPagos) {
                         parcelinhaCustom.DueDate = Date.today();
                         parcelinhaCustom.abatimentoTotal = true;
                     } else {
@@ -419,13 +425,21 @@ public class ReducaoAssinaturaAsyncUseCase {
                         desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
                         desconto.CashAccount = '441010002';
                         desconto.CashSum = totalDesconto;
-                        String comentario = iDesconto.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE ? 'Abatimento de ' : 'Aplicação de desconto em ';
-                        desconto.JournalRemarks = comentario + 'mensalidades futuras na redução de diárias da assinatura ' + assinatura.Name;
+                        String tipoItem = iDesconto.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE ? 'abatimento mensal' : 'desconto de retenção'; 
+                        desconto.JournalRemarks = montarComentarioDesconto(iDesconto.Name, tipoItem, this.assinatura.Name);
                         desconto.PaymentInvoices = listParcelinhas;
                         this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
                     }
                 }
             }
+        }
+
+        private String montarComentarioDesconto(String nomeItem, String tipoItem, String nomeAssinatura) {
+            return String.format('O {0} referente ao item {1} foi aplicado nas mensalidades futuras via redução de diárias da assinatura {2}', new List<String> {
+                tipoItem,
+                nomeItem,
+                nomeAssinatura
+            });
         }
 
         private String montarComentario(String numeroContrato, Datetime startDate, Datetime endDate) {
