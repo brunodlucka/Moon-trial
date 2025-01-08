@@ -56,9 +56,18 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
 
         request = new Request_Parameters__c();
         request.Name = 'CriarPagamentosRecebidosSAP';
-        request.Endpoint__c = '/IncomingPayments	';
+        request.Endpoint__c = '/IncomingPayments';
         request.Method__c = 'POST';
         request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
         requests.add(request);
@@ -75,6 +84,7 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         parametros.ciclosDescontados = 3.00;
         parametros.descontoAplicado = 10.00;
         parametros.cycles = 12;
+        parametros.valorTotalDesconto = 500;
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
@@ -83,6 +93,10 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
+        mockGetParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices(5017153)', mockGetParcelaSAP);
 
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
         mockParcela.setStaticResource('PostDescontoRetencaoSAPResource');
@@ -95,8 +109,10 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         log.salvar();
         Test.stopTest();
          
-        List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
-        System.debug('logs ' +logs);
-        System.assertEquals(2, logs.size());
+        List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c WHERE Tipo__c !=: LogTipo.EXCECAO];
+        List<Log__c> logsException = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+
+        System.assertEquals(3, logs.size());
+        System.assertEquals(0, logsException.size());
     }
 }

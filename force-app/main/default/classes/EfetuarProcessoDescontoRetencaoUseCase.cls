@@ -15,7 +15,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         Log log;
 
         Item_de_manutencao__c itemDeManutencao;
-        Decimal valorTotalDesconto;
 
         public GerarDesconto(ParametrosProcesso parametroProcesso) {
             this.caseRepo = new CaseRepository();
@@ -43,19 +42,19 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             realizarOperacoesVindi(assinatura);
             realizarOperacoesSap(assinatura);
             realizarOperacoesSalesforce(assinatura, caso);
-
+            this.log.setContaId(assinatura.SBQQ__Account__c);
             this.log.salvar();
         }
 
         private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
-            this.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
+            this.parametroProcesso.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
 
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
             this.itemDeManutencao = factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 
                                                 this.parametroProcesso.ciclosDescontados, 
-                                                this.valorTotalDesconto,
+                                                this.parametroProcesso.valorTotalDesconto,
                                                 this.parametroProcesso.descontoAplicado,
-                                                this.valorTotalDesconto / this.parametroProcesso.ciclosDescontados);
+                                                this.parametroProcesso.valorTotalDesconto / this.parametroProcesso.ciclosDescontados);
         }
 
         private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso) {
@@ -109,5 +108,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         public Decimal ciclosDescontados;
         public Integer cycles;
         public String idCaso;
+        public Decimal valorTotalDesconto;
     }
 }

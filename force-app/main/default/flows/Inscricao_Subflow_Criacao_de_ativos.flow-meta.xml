@@ -70,17 +70,17 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Registro_de_ativo_que_sera_criado.SBQQ__SubscriptionEndDate__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Record.SBQQ__EndDate__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
             <assignToReference>Registro_de_ativo_que_sera_criado.Status</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Status_do_ativo_que_sera_criado</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Registro_de_ativo_que_sera_criado.ValorLiquidoDiaria__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Record.SBQQ__NetPrice__c</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -268,7 +268,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>04/06/2024 - Leonardo Barão
+    <description>11/12/2024 - Leonardo Barão
+Atualizando o Valor líquido diária do ativo com base no preço líquido unitário da assinatura.
+
+04/06/2024 - Leonardo Barão
 Considerando os ativos com status &apos;Reservado&apos; na prorrogação da assinatura que foi renovada.
 
 15/08/2023 - Léo Araujo
