@@ -31,7 +31,8 @@ public class ReativarProdutoVindiCongeladoUseCaseTest {
         executionTime.month() + ' ? ' + 
         executionTime.year();
 
-        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase('872082');
+        List<String> idsProduto = new List<String>{'872082'};
+        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idsProduto);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         Test.startTest();
