@@ -186,7 +186,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         for (Item_de_manutencao__c desconto : descontosRetencao) {
             Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
-            Decimal novoValorTotal = assinatura.SBQQ__NetPrice__c * this.parametros.novaQuantidadeDiarias() * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+            Decimal novoValorTotal = assinatura.SBQQ__NetPrice__c * this.parametros.novaQuantidadeDiarias() / assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
             desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
             desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
             descontosRetencaoParaAtualizar.add(desconto);
