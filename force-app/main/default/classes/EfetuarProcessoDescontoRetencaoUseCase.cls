@@ -42,25 +42,19 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             realizarOperacoesVindi(assinatura);
             realizarOperacoesSap(assinatura);
             realizarOperacoesSalesforce(assinatura, caso);
-
+            this.log.setContaId(assinatura.SBQQ__Account__c);
             this.log.salvar();
         }
 
         private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
-            // Decimal valorDescontoJaAplicado = 0;
-            // AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(assinatura.Id);
-            // if (!aggResult.isEmpty()) {
-            //     valorDescontoJaAplicado = (Decimal) aggResult[0].get('valorTotal');
-            // }
-
             this.parametroProcesso.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
 
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
             this.itemDeManutencao = factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 
                                                 this.parametroProcesso.ciclosDescontados, 
-                                                this.valorTotalDesconto,
+                                                this.parametroProcesso.valorTotalDesconto,
                                                 this.parametroProcesso.descontoAplicado,
-                                                this.valorTotalDesconto / this.parametroProcesso.ciclosDescontados);
+                                                this.parametroProcesso.valorTotalDesconto / this.parametroProcesso.ciclosDescontados);
         }
 
         private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso) {

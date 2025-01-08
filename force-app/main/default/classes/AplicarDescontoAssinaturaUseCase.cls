@@ -24,9 +24,9 @@ public class AplicarDescontoAssinaturaUseCase {
 
     private Boolean atendeRequisitoDeAplicacao(Item_de_manutencao__c itemManut) {
         // apenas itens de manutenção do tipo de desconto são considerados para execução de classe
-
-        return itemManut.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DESCONTO_MANUAL || 
-                itemManut.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO;
+        return (itemManut.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE || 
+                itemManut.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) && 
+                this.oldRecordMap?.get(itemManut.Id)?.ValorTotal__c != itemManut.ValorTotal__c;
     }
 
     @future(callout=false)

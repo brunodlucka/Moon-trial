@@ -55,14 +55,13 @@ public class AplicarDescontoAssinaturaUseCaseTest {
 
         Test.startTest();
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
-        factory.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 7, 5, 300);
-        Item_de_manutencao__c itemDeManutencao = factory.obterItemDeManutencao();
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 7, 500, 5, 71.42);
         insert itemDeManutencao;
         Test.stopTest();
 
         SBQQ__Subscription__c assinaturaComDesconto = [SELECT Id, DescontoAdicionalProvisao__c FROM SBQQ__Subscription__c LIMIT 1];
 
-        System.assertEquals(300, assinaturaComDesconto.DescontoAdicionalProvisao__c);
+        System.assertEquals(500, assinaturaComDesconto.DescontoAdicionalProvisao__c);
     }
 
     private static Case obterPrimeiroCaso() {

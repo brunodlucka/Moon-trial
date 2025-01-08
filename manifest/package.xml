@@ -17,6 +17,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>ItemDeManutencaoTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
 		<members>Asset.ValorBrutoDiaria__c</members>
 		<members>Asset.ValorLiquidoDiaria__c</members>
 		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
@@ -26,5 +30,5 @@
 		<members>Inscricao_Subflow_Criacao_de_ativos</members>
 		<name>Flow</name>
 	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>
