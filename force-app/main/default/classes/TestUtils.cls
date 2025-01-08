@@ -1061,7 +1061,10 @@ public without sharing class TestUtils {
                     Quantidade_de_ciclos_descontados__c,
                     RecordTypeId,
                     IdSAP__c,
-                    Valor_de_reembolso__c
+                    Valor_de_reembolso__c,
+                    Conta__r.Id_SAP__c,
+                    Conta__r.Id_SAP_txt__c,
+                    Conta__r.IdSAPFornecedor__c
                 FROM Resgate__c
                 LIMIT 1];
     }

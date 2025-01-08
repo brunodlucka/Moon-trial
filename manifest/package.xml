@@ -3,17 +3,16 @@
 	<types>
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
-		<members>EfetuarCongelamentoAssinaturaUseCase</members>
-		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
-		<members>ParcelaSAPCallout</members>
-		<members>ParcelaSAPCalloutTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>ReativarProdutoVindiCongeladoUseCase</members>
-		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Account.IdSAPFornecedor__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>
