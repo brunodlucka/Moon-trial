@@ -1,4 +1,7 @@
 public class EfetuarCongelamentoAssinaturaUseCase {
+
+    public class EfetuarCongelamentoAssinaturaException extends Exception {}
+
     public static final String ATIVO = 'active';
     public static final String INATIVO = 'inactive';
     SubscriptionRepository subRepo;
@@ -29,6 +32,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         Map<Id, Contract> mapContrato = obterContratosPorId(contratos);
         List<Contract> listaContratos = new List<Contract>();
         Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
+        List<String> produtosParaAgendar = new List<String>();
 
         for(SBQQ__Subscription__c ass : assinaturas) {
 
@@ -52,7 +56,11 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                 productItem.status = INATIVO;
                 ProdutoAssinaturaVindiCallout.ProductItemResponse retorno = produtoCallout.atualizarQuantidadeProduto(productItem);
 
-                agendarReativacaoDoProduto(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,parametroProcesso.quantidadeDeMesesParaCongelamento);
+                if(retorno.integrouComSucesso()){
+                    produtosParaAgendar.add(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                }else {
+                    throw new EfetuarCongelamentoAssinaturaException('Atenção: Houve falha na integração com a Vindi para inativação do Produto: ' + ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                }
                 
             }
             
@@ -72,6 +80,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         }
 
         if(!listaContratos.isEmpty()) {
+
+            if(produtosParaAgendar.size() > 0) agendarReativacaoDoProduto(produtosParaAgendar, parametroProcesso.quantidadeDeMesesParaCongelamento);
             caso.Status = CasePickListsValues.FINALIZADO;
             caso.Contrato_filho_congelado__c = listaContratos[0].Id;
             caso.Toggle__c = true;
@@ -96,15 +106,15 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
     }
 
-    private void agendarReativacaoDoProduto(String idDoProduto, Integer mesesCongelados){
+    private void agendarReativacaoDoProduto(List<String> idsProduto, Integer mesesCongelados){
         
         String dataAtual = Datetime.now().format('dd/MM/yyyy');
         Date dataReativacao = Date.today().addMonths(mesesCongelados);
         String cronExpression = '0 0 0 ' + dataReativacao.day() + ' ' + dataReativacao.month() + ' ? ' + dataReativacao.year();
 
-        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idDoProduto);        
+        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idsProduto);        
 
-        System.schedule('(Vindi) Reativar Produto Id: ' + idDoProduto + ' | ' + dataAtual, cronExpression, job);
+        System.schedule('(Vindi) Reativar Produtos: ' + idsProduto + ' | ' + dataAtual, cronExpression, job);
     }
     
     @future(callout=true)

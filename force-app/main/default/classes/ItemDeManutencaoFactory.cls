@@ -63,6 +63,7 @@ public class ItemDeManutencaoFactory {
         itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
         itemDeManutencao.Valor__c = (valor / ciclos).setScale(2);
         itemDeManutencao.ValorTotal__c = itemDeManutencao.Valor__c * ciclos;
+        itemDeManutencao.ValorUtilizado__c = 0;
         itemDeManutencao.CiclosTotais__c = ciclos;
         itemDeManutencao.Quantidade__c = quantidade;
 
