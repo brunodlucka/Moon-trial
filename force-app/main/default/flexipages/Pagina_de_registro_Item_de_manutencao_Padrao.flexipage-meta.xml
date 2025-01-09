@@ -63,6 +63,29 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 <identifier>RecordAssunto_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TipoIntegracaoSAP__c</fieldItem>
+                <identifier>RecordTipoIntegracaoSAP_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Desconto_retencao</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Abatimento_mensalidade</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-6555e66c-50c6-4813-acdf-723a3709c13d</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -139,16 +162,180 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Valor__c</fieldItem>
-                <identifier>RecordValor_cField2</identifier>
+                <identifier>RecordValor_cField3</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-9d4bb2c1-cd5e-4f75-ac65-e7fe8b8738ad</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotal__c</fieldItem>
+                <identifier>RecordValorTotal_cField3</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CiclosTotais__c</fieldItem>
+                <identifier>RecordCiclosTotais_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-fee1a121-dddf-4de4-a929-7da525b7b1e5</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-9d4bb2c1-cd5e-4f75-ac65-e7fe8b8738ad</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column19</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-fee1a121-dddf-4de4-a929-7da525b7b1e5</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column20</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-eeaba602-a454-4d6f-a915-ab28e37569dc</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CartaDeCredito__c</fieldItem>
+                <identifier>RecordCartaDeCredito_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DocEntryCCRef__c</fieldItem>
+                <identifier>RecordDocEntryCCRef_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-225b2589-8734-41c3-8187-524b01c549df</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TransNumCCRef__c</fieldItem>
+                <identifier>RecordTransNumCCRef_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-4f0616a7-1e6a-4d91-bc29-231d8d8df8f9</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-225b2589-8734-41c3-8187-524b01c549df</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column17</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-4f0616a7-1e6a-4d91-bc29-231d8d8df8f9</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column18</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-2de26d28-35f1-4fe9-959c-499e15f13bfe</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CiclosTotais__c</fieldItem>
+                <identifier>RecordCiclosTotais_cField4</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CiclosUtilizados__c</fieldItem>
+                <identifier>RecordCiclosUtilizados_cField3</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CiclosRestantes__c</fieldItem>
+                <identifier>RecordCiclosRestantes_cField3</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-327f9580-169b-41b1-aedb-9668c177f7b9</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotal__c</fieldItem>
+                <identifier>RecordValorTotal_cField5</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorUtilizado__c</fieldItem>
+                <identifier>RecordValorUtilizado_cField3</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-f048a3a5-2388-4e27-b156-9384a7980bab</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -183,48 +370,6 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Valor__c</fieldItem>
-                <identifier>RecordValor_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-821bb6f5-c669-46e8-856f-b0cfd5530b15</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <name>Facet-d62de025-e9fe-44e2-9702-bffb67c14ef3</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-821bb6f5-c669-46e8-856f-b0cfd5530b15</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column3</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-d62de025-e9fe-44e2-9702-bffb67c14ef3</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column4</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-422f3e07-13ac-470e-875f-c972dfea9041</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.CiclosTotais__c</fieldItem>
                 <identifier>RecordCiclosTotais_cField</identifier>
             </fieldInstance>
@@ -243,10 +388,10 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ValorUtilizado__c</fieldItem>
-                <identifier>RecordValorUtilizado_cField</identifier>
+                <fieldItem>Record.CiclosRestantes__c</fieldItem>
+                <identifier>RecordCiclosRestantes_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-3b210f9f-c8f5-485f-b7d8-8177d09c7270</name>
@@ -261,6 +406,13 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorPercentual__c</fieldItem>
                 <identifier>RecordValorPercentual_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.ValorPercentual__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>0</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -271,6 +423,16 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorTotal__c</fieldItem>
                 <identifier>RecordValorTotal_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorUtilizado__c</fieldItem>
+                <identifier>RecordValorUtilizado_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-7d18fcbf-47f7-4436-b689-7d78e48f53f1</name>
@@ -357,33 +519,102 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.DocEntry__c</fieldItem>
-                <identifier>RecordDocEntry_cField</identifier>
+                <fieldItem>Record.ValorTotal__c</fieldItem>
+                <identifier>RecordValorTotal_cField4</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.DocNum__c</fieldItem>
-                <identifier>RecordDocNum_cField</identifier>
+                <fieldItem>Record.CiclosTotais__c</fieldItem>
+                <identifier>RecordCiclosTotais_cField3</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-d864084a-0967-4d00-8371-921a7ceaff06</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CiclosRestantes__c</fieldItem>
+                <identifier>RecordCiclosRestantes_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Valores_pagos</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TransNum__c</fieldItem>
-                <identifier>RecordTransNum_cField</identifier>
+                <fieldItem>Record.CiclosUtilizados__c</fieldItem>
+                <identifier>RecordCiclosUtilizados_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Valores_pagos</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-61d6afc1-620d-45d2-a765-d94cfae9b305</name>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valor__c</fieldItem>
+                <identifier>RecordValor_cField4</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Valor__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>0</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e327de10-edec-4c91-a84b-1a762e366890</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-d864084a-0967-4d00-8371-921a7ceaff06</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column21</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e327de10-edec-4c91-a84b-1a762e366890</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column22</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-800976a8-99e4-4d33-8ea4-46285f8f7a5e</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -415,6 +646,94 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </fieldInstanceProperties>
                 <fieldItem>Record.TransNumRef__c</fieldItem>
                 <identifier>RecordTransNumRef_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-61d6afc1-620d-45d2-a765-d94cfae9b305</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DocEntry__c</fieldItem>
+                <identifier>RecordDocEntry_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Multa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Taxa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Desconto_retencao</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DocNum__c</fieldItem>
+                <identifier>RecordDocNum_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Multa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Taxa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Desconto_retencao</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TransNum__c</fieldItem>
+                <identifier>RecordTransNum_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Multa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Taxa</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Desconto_retencao</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6c144d57-e285-44fd-b55f-9273a7b13dcd</name>
@@ -571,7 +890,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-0fd9a69c-7a2d-4296-8c65-4e2935988930</value>
+                    <value>Facet-eeaba602-a454-4d6f-a915-ab28e37569dc</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -579,15 +898,15 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Multa</value>
+                    <value>Informações sobre taxa de manutenção</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection5</identifier>
+                <identifier>flexipage_fieldSection10</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>EQUAL</operator>
-                        <rightValue>Multa</rightValue>
+                        <rightValue>Taxa_de_prorrogacao</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -596,7 +915,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-422f3e07-13ac-470e-875f-c972dfea9041</value>
+                    <value>Facet-2de26d28-35f1-4fe9-959c-499e15f13bfe</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -604,15 +923,39 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Informações sobre multa não compensatória</value>
+                    <value>Informações sobre carta de crédito</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection2</identifier>
+                <identifier>flexipage_fieldSection9</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.DocEntryCCRef__c}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-0fd9a69c-7a2d-4296-8c65-4e2935988930</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações sobre multa</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection5</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Multa_nao_compensatoria</rightValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Multa</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -634,10 +977,21 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection3</identifier>
                 <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
                     <criteria>
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Desconto_retencao</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Abatimento_mensalidade</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Abatimento_multa</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -663,6 +1017,37 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                         <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Diarias_utilizadas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-800976a8-99e4-4d33-8ea4-46285f8f7a5e</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações sobre redução de diárias</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection11</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Assunto__r.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Valores_pagos</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -701,6 +1086,13 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.RecordType.DeveloperName}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Valores_pagos</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -749,6 +1141,10 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-2e06679d-9857-4586-bfc6-8c75f0c7d7a6</value>

@@ -180,6 +180,9 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Integer totalCiclos {get; set;}
         public Integer cicloAtual {get; set;}
         public Decimal valorTotalFaturasEmAberto {get; set;}
+        public Decimal totalCreditoRestante { get;set; }
+        public Decimal totalDebitoRestante { get;set; }
+        public Decimal novaMensalidadeBruto { get;set; }
         
         //específico downgrade e upgrade
         public Decimal novaMensalidadePlanoAtual {get;set;}

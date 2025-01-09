@@ -57,33 +57,27 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularNovaMensalidadeTotal() {
-        Decimal totalCredito = 0;
-        Decimal totalDebito = 0;
+        this.resultado.totalCreditoRestante = 0;
+        this.resultado.totalDebitoRestante = 0;
         List<Item_de_manutencao__c> itensCredito = this.itemDeManutRepo.obterItensDeManutencaoDescontoAbatimentoAssinaturaRestantes(this.assinatura.Id);
         List<Item_de_manutencao__c> itensDebito = this.itemDeManutRepo.obterItensDeManutencaoMultasAssinaturaRestantes(this.assinatura.Id);
 
         for (Item_de_manutencao__c itemCredito : itensCredito) {
             if (itemCredito.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) {
-                totalCredito += assinatura.SBQQ__NetPrice__c * (diariasContratadas() - this.diariasAlteradas) / assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (itemCredito.ValorPercentual__c / 100) * itemCredito.CiclosRestantes__c;
+                this.resultado.totalCreditoRestante += this.assinatura.SBQQ__NetPrice__c * (diariasContratadas() - this.diariasAlteradas) / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (itemCredito.ValorPercentual__c / 100) * itemCredito.CiclosRestantes__c;
             } else {
-                totalCredito += (itemCredito.ValorTotal__c - itemCredito.ValorUtilizado__c);
+                this.resultado.totalCreditoRestante += (itemCredito.ValorTotal__c - itemCredito.ValorUtilizado__c);
             }
         }
 
         for (Item_de_manutencao__c itemDebito : itensDebito) {
-            totalDebito += (itemDebito.ValorTotal__c - itemDebito.ValorUtilizado__c);
+            this.resultado.totalDebitoRestante += (itemDebito.ValorTotal__c - itemDebito.ValorUtilizado__c);
         }
 
-        System.debug('Valores de credito (descontos e abatimentos) restantes: ' + totalCredito);
-        System.debug('Valores de debito (multa) restantes: ' + totalDebito);
+        this.resultado.novaMensalidadeBruto = (diariasContratadas() - this.diariasAlteradas) * valorMensalDiaria();
 
-        Decimal novoValorMensal = (diariasContratadas() - this.diariasAlteradas) * valorMensalDiaria();
-        System.debug('Novo valor mensalidade: ' + novoValorMensal);
-
-        Decimal valorTotalDebitos = (novoValorMensal * (this.resultado.totalCiclos - this.resultado.cicloAtual)) + this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima + totalDebito;
-        System.debug('valor total debitos: ' + valorTotalDebitos);
-        Decimal valorTotalCreditos = this.resultado.credito + totalCredito;
-        System.debug('valor total creditos: ' + valorTotalCreditos);
+        Decimal valorTotalDebitos = (this.resultado.novaMensalidadeBruto * (this.resultado.totalCiclos - this.resultado.cicloAtual)) + this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima + this.resultado.totalDebitoRestante;
+        Decimal valorTotalCreditos = this.resultado.credito + this.resultado.totalCreditoRestante;
 
         this.resultado.novaMensalidade = (valorTotalDebitos - valorTotalCreditos) / (this.resultado.totalCiclos - this.resultado.cicloAtual);
         System.debug('Novo valor mensalidade (considerando os debitos e creditos): ' + this.resultado.novaMensalidade);

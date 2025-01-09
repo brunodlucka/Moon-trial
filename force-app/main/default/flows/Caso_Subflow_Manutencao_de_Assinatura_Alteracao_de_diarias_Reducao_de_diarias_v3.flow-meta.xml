@@ -71,12 +71,24 @@
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>NovaMensalidadeBruto</assignToReference>
+            <name>novaMensalidadeBruto</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>NovoValorTotal</assignToReference>
             <name>novoValorTotal</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>TotalCiclos</assignToReference>
             <name>totalCiclos</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>TotalCreditoRestante</assignToReference>
+            <name>totalCreditoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>TotalDebitoRestante</assignToReference>
+            <name>totalDebitoRestante</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>ValorMensal</assignToReference>
@@ -352,6 +364,27 @@
                 <elementReference>ValorMensal</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.novaMensalidadeBruto</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NovaMensalidadeBruto</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.totalCreditoRestante</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TotalCreditoRestante</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.totalDebitoRestante</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TotalDebitoRestante</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>S_DadosDaNovaContratacao</targetReference>
         </connector>
@@ -404,7 +437,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>24/12/2024 - Leonardo Barão
+    <description>09/01/2024 - Leonardo Barão
+Mostrando a nova composição de valores de débito e crédito pendente no resumo da calculadora.
+
+24/12/2024 - Leonardo Barão
 Transitando a informação CiclosPagos e ValorPago para consumo da classe Apex.
 
 14/02/2024 - Flavio Branco
@@ -896,6 +932,14 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <isOutput>false</isOutput>
     </variables>
     <variables>
+        <name>NovaMensalidadeBruto</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
         <name>NovoValorMensal</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
@@ -948,6 +992,22 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
+    </variables>
+    <variables>
+        <name>TotalCreditoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>TotalDebitoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
     </variables>
     <variables>
         <name>ValorMensal</name>

@@ -1,23 +1,13 @@
 <template>
     <div class="parent-container">
-        <label class="slds-form-element__label component-top-header"
-            >{cabecalhoLWCSubflowReducaoDeDiarias}</label
-        >
-        <lightning-card
-            title={ReducaoAssinaturaModel.assinatura.Name}
-            icon-name="standard:contract"
-            class="custom-card"
-        >
+        <label class="slds-form-element__label component-top-header">{cabecalhoLWCSubflowReducaoDeDiarias}</label>
+        <lightning-card title={ReducaoAssinaturaModel.assinatura.Name} icon-name="standard:contract" class="custom-card">
             <div class="slds-card__body slds-card__body_inner">
                 <div class="slds-form" role="list">
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Nome do produto</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Nome do produto</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-text
@@ -28,12 +18,8 @@
                             </div>
                         </div>
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Valor mensal</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valor mensal</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -49,12 +35,8 @@
                     </div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Diárias contratadas
-                                </span>
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias contratadas</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -65,12 +47,8 @@
                             </div>
                         </div>
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Valor total</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valor total</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -86,12 +64,8 @@
                     </div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Diárias não utilizadas</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias não utilizadas</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -105,12 +79,8 @@
                     </div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Ciclo atual</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Ciclo atual</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-text
@@ -125,24 +95,14 @@
                 </div>
             </div>
         </lightning-card>
-        <label class="slds-form-element__label component-bottom-header"
-            >{cabecalho2LWCSubflowReducaoDeDiarias}</label
-        >
-        <lightning-card
-            title={ReducaoAssinaturaModel.assinatura.Name}
-            icon-name="standard:contract"
-            class="custom-card"
-        >
+        <label class="slds-form-element__label component-bottom-header">{cabecalho2LWCSubflowReducaoDeDiarias}</label>
+        <lightning-card title={ReducaoAssinaturaModel.assinatura.Name} icon-name="standard:contract" class="custom-card">
             <div class="slds-card__body slds-card__body_inner">
                 <div class="slds-form" role="list">
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Nome do produto</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Nome do produto</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-text
@@ -153,12 +113,8 @@
                             </div>
                         </div>
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Valor da multa</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valor da multa</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -170,16 +126,12 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>                        
                     </div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Diárias contratadas</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias contratadas</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -190,12 +142,8 @@
                             </div>
                         </div>
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Valor do crédito</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valor do crédito</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -207,16 +155,12 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>                         
                     </div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Diárias não utilizadas</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias não utilizadas</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -227,12 +171,37 @@
                             </div>
                         </div>
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Novo valor mensal</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Novo valor mensal bruto</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number
+                                            class="valoresPositivos"
+                                            format-style="currency"
+                                            currency-code="BRL"
+                                            value={ReducaoAssinaturaModel.novaMensalidadeBruto}
+                                        ></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Ciclo atual</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-text
+                                            value={ReducaoAssinaturaModel.cicloAtual}
+                                        ></lightning-formatted-text>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Novo valor mensal</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -244,33 +213,27 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>                     
                     </div>
-                    <div class="slds-form__row"></div>
                     <div class="slds-form__row">
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Ciclo atual</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Saldo de multa/taxa restante</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
-                                        <lightning-formatted-text
-                                            value={ReducaoAssinaturaModel.cicloAtual}
-                                        ></lightning-formatted-text>
+                                        <lightning-formatted-number
+                                            class="valoresNegativos"
+                                            format-style="currency"
+                                            currency-code="BRL"
+                                            value={ReducaoAssinaturaModel.totalDebitoRestante}
+                                        ></lightning-formatted-number>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>  
                         <div class="slds-form__item" role="listitem">
-                            <div
-                                class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent"
-                            >
-                                <span class="slds-form-element__label"
-                                    >Novo valor total</span
-                                >
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Novo valor total</span>
                                 <div class="slds-form-element__control">
                                     <div class="slds-form-element__static">
                                         <lightning-formatted-number
@@ -283,6 +246,24 @@
                                 </div>
                             </div>
                         </div>
+                    </div>                          
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valores de desconto/abatimento restantes</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number
+                                            class="valoresPositivos"
+                                            format-style="currency"
+                                            currency-code="BRL"
+                                            value={ReducaoAssinaturaModel.totalCreditoRestante}
+                                        ></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                        <div class="slds-form__item" role="listitem"></div> 
                     </div>
                 </div>
             </div>
