@@ -30,4 +30,13 @@ global with sharing class ReducaoAssinaturaModel {
     @AuraEnabled
     public Decimal valorTotal { get; set; }
 
+    @AuraEnabled
+    public Decimal novaMensalidadeBruto { get; set; }
+
+    @AuraEnabled
+    public Decimal totalCreditoRestante { get; set; }
+
+    @AuraEnabled
+    public Decimal totalDebitoRestante { get; set; }
+
 }

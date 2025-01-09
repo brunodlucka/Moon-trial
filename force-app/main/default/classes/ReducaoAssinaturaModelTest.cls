@@ -16,6 +16,9 @@ public class ReducaoAssinaturaModelTest {
         model.novoValorMensal = 0.00;
         model.valorMensal = 0.00;
         model.valorTotal = 0.00;
+        model.novaMensalidadeBruto = 0;
+        model.totalCreditoRestante = 0;
+        model.totalDebitoRestante = 0;
         Test.stopTest();
 
         Assert.isNotNull(model);
@@ -29,5 +32,8 @@ public class ReducaoAssinaturaModelTest {
         Assert.isNotNull(model.novoValorMensal);
         Assert.isNotNull(model.valorMensal);
         Assert.isNotNull(model.valorTotal);
+        Assert.isNotNull(model.novaMensalidadeBruto);
+        Assert.isNotNull(model.totalCreditoRestante);
+        Assert.isNotNull(model.totalDebitoRestante);
     }
 }
