@@ -33,6 +33,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<Contract> listaContratos = new List<Contract>();
         Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
         List<String> produtosParaAgendar = new List<String>();
+        Map<Id,Contract> contratoParaAtualizarMap = new Map<Id,Contract>();
 
         for(SBQQ__Subscription__c ass : assinaturas) {
 
@@ -74,7 +75,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
             contrato.Data_fim_congelamento__c = dataFimCongelamento;
 
-            if(!listaContratos.Contains(contrato)){
+            if(!contratoParaAtualizarMap.containsKey(contrato.Id)){
+                contratoParaAtualizarMap.put(contrato.Id, contrato);
                 listaContratos.add(contrato);
             }
         }
