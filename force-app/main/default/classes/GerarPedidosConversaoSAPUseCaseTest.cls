@@ -7,7 +7,9 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
+        Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
+        resgate.Valor__c= 377;
+        insert resgate;
         Item_de_resgate__c itemDeResgate = TestUtils.criarItemDeResgate(true, resgate);
         
         Product2 produto = TestUtils.criarProdutoCompletoDuplo();
@@ -22,6 +24,7 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         for (Asset ativo : ativos) {
             ativo.Resgate__c = resgate.Id;
             ativo.Status = AssetPickListsValues.EM_CONVERSAO;
+            ativo.Valor_de_resgate__c = 377;
         }
 
         update ativos;
@@ -62,9 +65,9 @@ public class GerarPedidosConversaoSAPUseCaseTest {
 
     @isTest
     public static void deveGerarPedidoDeVendaECompraDoResgateDeConversaoPelaUseCaseTest() {
-        mockServices();
 
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        mockServices(resgate);
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
 
@@ -91,9 +94,9 @@ public class GerarPedidosConversaoSAPUseCaseTest {
 
     @isTest
     public static void deveGerarPedidoDeVendaECompraDoResgateDeConversaoPelaClasseExecutoraTest() {
-        mockServices();
 
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        mockServices(resgate);
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
 
@@ -114,9 +117,9 @@ public class GerarPedidosConversaoSAPUseCaseTest {
 
     @isTest
     public static void deveGerarPedidoDeVendaDoResgateDeConversaoPelaClasseExecutoraTest() {
-        mockServices();
 
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        mockServices(resgate);
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
 
@@ -133,9 +136,9 @@ public class GerarPedidosConversaoSAPUseCaseTest {
 
     @isTest
     public static void deveGerarPedidoDeCompraDoResgateDeConversaoPelaClasseExecutoraTest() {
-        mockServices();
 
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        mockServices(resgate);
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
 
@@ -150,7 +153,11 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         }
     }
 
-    private static void mockServices() {
+    private static void mockServices(Resgate__c resgate) {
+
+        String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
+        String cardCodePV = resgate.Conta__r.Id_SAP_txt__c ?? resgate.Conta__r.Id_SAP__c;
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -164,6 +171,15 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
         mockCompra.setStaticResource('PostPedidoCompraSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        StaticResourceCalloutMock mockGetPV = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mockGetPC = new StaticResourceCalloutMock();
+
+        mockGetPV.setStaticResource('NoResultQuerySAPResource');
+        mockGetPC.setStaticResource('NoResultQuerySAPResource');
+        
+        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+cardCodePV+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPV); 
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+cardCodePC+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPC);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

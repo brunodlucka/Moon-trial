@@ -1,4 +1,8 @@
 public class GerarPedidosConversaoSAP extends GerarPedidoSAPAbstract {
+
+    Map<Id, List<Asset>> mapAtivosPV = new Map<Id, List<Asset>>();
+    Map<Id, List<Asset>> mapAtivosPC = new Map<Id, List<Asset>>();
+
     public GerarPedidosConversaoSAP(List<Resgate__c> resgates) {
         super(resgates);
     }
@@ -33,76 +37,96 @@ public class GerarPedidosConversaoSAP extends GerarPedidoSAPAbstract {
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+        String docEntryPV;
+        String docEntryPC;
+
+        Boolean ocorreuFalhaPC = false;
+        Boolean ocorreuFalhaPV = false;
+
         Boolean criouTodosOsPedidos = true;
         List<Asset> diariasUtilizadas = this.diariasUtilizadasPorResgateMap.get(resgate.Id);
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
-        Set<Id> assinaturaIdsPV = obterAssinaturaIdsParaGerarPV(diariasUtilizadas);
-        Set<Id> assinaturaIdsPC = obterAssinaturaIdsParaGerarPC(diariasUtilizadas);
         Map<Id, Asset> mapAtivosAtualizados = new Map<Id, Asset>();
-        
-        for (Id assinaturaId : assinaturaIdsPV) {
-            SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
-            Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
-            List<Asset> diariasUtilizadasDaAssinatura = diariasUtilizadasPorAssinaturaMap.get(assinaturaId);
 
-            PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate));
+        Integer totalDiarias = diariasUtilizadas.size();
+        SBQQ__Subscription__c Assinatura = this.assinaturasPorIdMap.values()[0];
+        String cardCodeConta = resgate.Conta__r.Id_SAP_txt__c ?? resgate.Conta__r.Id_SAP__c;
+        String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
 
-            if (!pedido.pedidoCriado()) {
-                criouTodosOsPedidos = false;
+        preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaMap);
+
+        try {
+
+            if (!mapAtivosPC.isEmpty()) {
+
+                PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodePC);
+                
+                if (pedidoCompra == null)
+                    pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate, mapAtivosPC));
+                    
+                if (pedidoCompra.pedidoCriado()) docEntryPC = pedidoCompra.DocEntry;
+                else ocorreuFalhaPC = true;
             }
 
-            this.log.setResgateId(resgate.Id);
-
-            System.debug('Resgate de conversão para criar PV: ' + resgate.Name + 
-                         ' Assinatura: ' + assinatura.Name + 
-                         ' DocEntry: ' + pedido.DocEntry);
-
-            for (Asset ativo : diariasUtilizadasDaAssinatura) {
-                Asset ativoAAtualizar = new Asset(Id = ativo.Id);
-                ativoAAtualizar.DocEntry__c = pedido.DocEntry;
-                mapAtivosAtualizados.put(ativo.Id, ativoAAtualizar);
-            }                             
+        } catch (Exception ex) {
+            this.log.excecaoSemSalvar(ex);
+            ocorreuFalhaPC = true;
         }
 
-        if (criouTodosOsPedidos && diariasUtilizadasPorAssinaturaMap.size() > 0) {
-            for (Id assinaturaId : assinaturaIdsPC) {
-                SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
-                Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
-                List<Asset> diariasUtilizadasDaAssinatura = diariasUtilizadasPorAssinaturaMap.get(assinaturaId);
+        try {
 
-                PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate));
+            if (!mapAtivosPV.isEmpty()) {
+                PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
 
-                if (!pedido.pedidoCriado()) {
-                    criouTodosOsPedidos = false;
-                }
+                if (pedidoVenda == null)
+                    pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate, mapAtivosPV));
 
-                this.log.setResgateId(resgate.Id);
-        
-                System.debug('Resgate de conversão para criar PC: ' + resgate.Name + 
-                                ' Assinatura: ' + assinatura.Name + 
-                                ' DocEntry: ' + pedido.DocEntry);
-        
-                for (Asset ativo : diariasUtilizadasDaAssinatura) {
-                    if (mapAtivosAtualizados.get(ativo.Id) != null) {
-                        mapAtivosAtualizados.get(ativo.Id).DocEntry_PC__c = pedido.DocEntry;
-                        continue;
-                    }
-
-                    Asset ativoAAtualizar = new Asset(Id = ativo.Id);
-                    ativoAAtualizar.DocEntry_PC__c = pedido.DocEntry;
-                    mapAtivosAtualizados.put(ativoAAtualizar.Id, ativoAAtualizar);
-                }
+                if (pedidoVenda.pedidoCriado()) docEntryPV = pedidoVenda.DocEntry;
+                else ocorreuFalhaPV = true;
             }
+
+        } catch (Exception ex) { 
+            this.log.excecaoSemSalvar(ex);
+            ocorreuFalhaPV = true;
         }
 
-        for (Asset ativoAAtualizar : mapAtivosAtualizados.values()) {
-            ativoAAtualizar.Status = AssetPickListsValues.CONVERTIDO;
-            ativoAAtualizar.Data_de_Utilizacao__c = Date.today();
-            this.ativosAAtualizar.add(ativoAAtualizar);
+        for (Asset ativo : diariasUtilizadas) {
+            if (String.isEmpty(ativo.DocEntry__c) && String.isNotEmpty(docEntryPV)) {
+                ativo.DocEntry__c = docEntryPV;
+                ativo.Status = AssetPickListsValues.CONVERTIDO;
+                ativo.Data_de_Utilizacao__c = Date.today();
+            }
+            if (String.isEmpty(ativo.DocEntry_PC__c) && String.isNotEmpty(docEntryPC)) {
+                ativo.DocEntry_PC__c = docEntryPC;
+                ativo.Status = AssetPickListsValues.CONVERTIDO;
+                ativo.Data_de_Utilizacao__c = Date.today();
+            }
+
+            this.ativosAAtualizar.add(ativo);
         }
 
-        Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
-        resgateAAtualizar.CriadoNoSAP__c = criouTodosOsPedidos;
+        Resgate__c resgateAAtualizar = new Resgate__c(
+            Id = resgate.Id,
+            CriadoNoSAP__c = !ocorreuFalhaPV && !ocorreuFalhaPC
+        );
+
         this.resgatesAAtualizar.add(resgateAAtualizar);
+    }
+
+    private void preencherMapsDeAtivos(Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap) {
+        for (Id subId : diariasUtilizadasPorAssinaturaMap.keySet()) {
+            List<Asset> ativosDoMap = diariasUtilizadasPorAssinaturaMap.get(subId);
+            
+            List<Asset> ativosPV = new List<Asset>();
+            List<Asset> ativosPC = new List<Asset>();
+
+            for (Asset ativo : ativosDoMap) {
+                if (ativo.DocEntry__c == null) ativosPV.add(ativo);
+                if (ativo.DocEntry_PC__c == null) ativosPC.add(ativo);
+            }
+
+            if (!ativosPV.isEmpty()) mapAtivosPV.put(subId, ativosPV);
+            if (!ativosPC.isEmpty()) mapAtivosPC.put(subId, ativosPC);
+        }
     }
 }
