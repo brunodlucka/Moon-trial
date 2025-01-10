@@ -74,7 +74,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         this.factoryItemDeManutencao = new ItemDeManutencaoFactory(assinatura, caso);
 
-        this.creditoInicial = this.parametros.credito;
+        this.creditoInicial = this.parametros.credito.setScale(2, RoundingMode.DOWN);
         
         if (this.creditoInicial > 0) {
             // cria a carta de crédito com valor inicial
@@ -86,7 +86,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
             if (cartaCreditoReducao.Id != null) {
                 Decimal creditoParaAbater = this.creditoInicial;
-                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, creditoParaAbater, this.parametros.ciclosRestantes(), this.parametros.multa());
+                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, creditoParaAbater, this.parametros.ciclosRestantes(), this.parametros.multa(), this.parametros.novaQuantidadeDiarias());
                 calculadora.executar();
 
                 // cria o resgate de consumo de credito para vincular aos resgates de credito

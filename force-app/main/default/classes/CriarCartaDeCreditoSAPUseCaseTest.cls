@@ -21,7 +21,7 @@ public class CriarCartaDeCreditoSAPUseCaseTest {
         insert carta;
 
         Test.startTest();
-        new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoSAP(carta.Id).executar();
+        new CriarCartaDeCreditoSAPUseCase(carta.Id, null, null).executar();
         Test.stopTest();
 
         Carta_de_Credito__c cartaAtualizada = [SELECT Id, DocEntry_SAP__c FROM Carta_de_Credito__c LIMIT 1];
