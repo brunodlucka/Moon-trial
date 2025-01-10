@@ -11,17 +11,23 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         SubscriptionRepository subRepo;
         ItemDeManutencaoRepository itemManutRepo;
         DescontoAssinaturaVindiCallout descontoCallout;
+        ParcelinhaSAPCallout parcelinhaSAPCallout;
         ParametrosProcesso parametroProcesso;
         Log log;
+        TokenSAP token;
 
         Item_de_manutencao__c itemDeManutencao;
+
+        Set<Integer> parcelinhasParaDescontar = new Set<Integer>();
 
         public GerarDesconto(ParametrosProcesso parametroProcesso) {
             this.caseRepo = new CaseRepository();
             this.subRepo = new SubscriptionRepository();
             this.itemManutRepo = new ItemDeManutencaoRepository();
             this.log = new Log();
-            this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
+            this.token = new TokenSAP(this.log);
+            this.descontoCallout = new DescontoAssinaturaVindiCallout(this.log);
+            this.parcelinhaSAPCallout = new ParcelinhaSAPCallout(this.log, this.token);
             this.parametroProcesso = parametroProcesso;
         }
 
@@ -30,6 +36,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
                 iniciar();
             }
             catch (Exception e) {
+                System.debug('Exception GerarDesconto >>> ' + e.getMessage());
                 System.debug(e.getStackTraceString());
                 new Log().excecao(e);
             }
@@ -38,17 +45,70 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         private void iniciar() {
             SBQQ__Subscription__c assinatura = subRepo.obterPorId(this.parametroProcesso.idAssinatura);
             Case caso = caseRepo.obterPorId(this.parametroProcesso.idCaso);
-            inicializarItemDeManutencao(assinatura, caso);
-            realizarOperacoesVindi(assinatura);
-            realizarOperacoesSap(assinatura);
-            realizarOperacoesSalesforce(assinatura, caso);
+
+            Decimal valorMensalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100);
+            this.parametroProcesso.valorTotalDesconto = valorMensalDesconto * this.parametroProcesso.ciclosDescontados;
+
+            if (verificaPossibilidadeDeDesconto(assinatura, valorMensalDesconto)) {
+                inicializarItemDeManutencao(assinatura, caso);
+                realizarOperacoesVindi(assinatura);
+                realizarOperacoesSap(assinatura);
+                realizarOperacoesSalesforce(assinatura, caso);
+            }
+
             this.log.setContaId(assinatura.SBQQ__Account__c);
             this.log.salvar();
         }
 
-        private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
-            this.parametroProcesso.valorTotalDesconto = assinatura.Valor_Total_Liquido_da_Assinatura__c / assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100) * this.parametroProcesso.ciclosDescontados;
+        private Boolean verificaPossibilidadeDeDesconto(SBQQ__Subscription__c assinatura, Decimal valorDesconto) {
+            Decimal ciclosParaUtilizacao = this.parametroProcesso.ciclosDescontados;
+            ParcelinhaSAPCallout.ParcelinhaResponse response = this.parcelinhaSAPCallout.obterParcelinhas(assinatura.SBQQ__QuoteLine__r.DocEntry__c);
 
+            System.debug('parcelinhas response');
+            System.debug(JSON.serializePretty(response));
+
+            if (response != null && !response.value.isEmpty()) {
+                // parcela unica
+                if (response.value.size() == 1 && response.value[0].DocTotal == response.value[0].InsTotal) {
+                    if (response.value[0].DocTotal - response.value[0].PaidToDate >= this.parametroProcesso.valorTotalDesconto) {
+                        return true;
+                    }
+
+                    throw new GenericException('Parcelão com saldo insuficiente para aplicação de desconto de retenção');
+                }
+                
+                // checagem de parcelinhas
+                for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
+                    System.debug('parcelinha ' + parcelinha.InstlmntID);
+                    System.debug(JSON.serialize(parcelinha));
+
+                    String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                    Date dataVencParcelinha = Date.valueOf(dataPadrao);
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+
+                    if (dataVencParcelinha >= Date.today()) {
+                        if (valorDesconto <= saldoParcelinha) {
+                            ciclosParaUtilizacao--;
+                            this.parcelinhasParaDescontar.add(parcelinha.InstlmntID);
+                        }
+                        else {
+                            // se eu ja tiver consumido um ciclo de desconto e por ventura o proximo nao tiver saldo, quebra o processo.
+                            if (ciclosParaUtilizacao != this.parametroProcesso.ciclosDescontados) {
+                                throw new GenericException('Parcelinha '+parcelinha.InstlmntID.toString()+' com saldo insuficiente para aplicação de desconto de retenção'); 
+                            }
+                        }
+                    }
+
+                    if (ciclosParaUtilizacao == 0) { break; }
+                }
+            }
+
+            if (ciclosParaUtilizacao == 0) { return true; }
+            
+            throw new GenericException('Não foi possível aplicar desconto de retenção em todos os ciclos selecionados/descontados');
+        }
+
+        private void inicializarItemDeManutencao(SBQQ__Subscription__c assinatura, Case caso) {
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
             this.itemDeManutencao = factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 
                                                 this.parametroProcesso.ciclosDescontados, 
@@ -91,7 +151,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
 
         private void realizarOperacoesSap(SBQQ__Subscription__c assinatura) {
             System.debug('realizarOperacoesSap');
-            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, this.parametroProcesso);
+            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, this.parametroProcesso, this.parcelinhasParaDescontar);
             gerarDescontoSAP.iniciar();
 
             if (gerarDescontoSAP.desconto.pedidoCriado()) {
