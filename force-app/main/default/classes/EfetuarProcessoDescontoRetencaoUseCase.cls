@@ -64,9 +64,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             Decimal ciclosParaUtilizacao = this.parametroProcesso.ciclosDescontados;
             ParcelinhaSAPCallout.ParcelinhaResponse response = this.parcelinhaSAPCallout.obterParcelinhas(assinatura.SBQQ__QuoteLine__r.DocEntry__c);
 
-            System.debug('parcelinhas response');
-            System.debug(JSON.serializePretty(response));
-
             if (response != null && !response.value.isEmpty()) {
                 // parcela unica
                 if (response.value.size() == 1 && response.value[0].DocTotal == response.value[0].InsTotal) {
@@ -79,9 +76,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
                 
                 // checagem de parcelinhas
                 for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
-                    System.debug('parcelinha ' + parcelinha.InstlmntID);
-                    System.debug(JSON.serialize(parcelinha));
-
                     String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
                     Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
