@@ -98,6 +98,8 @@ public class AprovarIsencaoMultaReducaoUseCase {
             params.tipoReducao = caso.TipoDeManutencao__c;
             params.totalCiclos = outputCalculadora.totalCiclos;
             params.processoAprovacao = true;
+            params.valorPago = outputCalculadora.valorPago;
+            params.ciclosPagos = outputCalculadora.ciclosPagos.intValue();
 
             return params;
         }    

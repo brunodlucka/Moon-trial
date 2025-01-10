@@ -1,74 +1,69 @@
 /**
  * UseCase utilizada para criar a carta de crédito no SAP com o seu valor inicial. 
+ * Essa classe não tem a responsabilidade de persistência de dados no SF.
  * Autor: Leonardo Barão
  * Data: 30/12/2024
  */
 public class CriarCartaDeCreditoSAPUseCase {
+    Carta_de_Credito__c cartaCredito;
 
-    @future(callout=true) 
-    public static void executarAsync(Id cartaCreditoId) { new CriarCartaDeCreditoSAP(cartaCreditoId).executar(); }
+    CartaDeCreditoRepository cartaCreditoRepo;
+    CriarCartaDeCreditoSAPCallout cartaCreditoSAPCallout;
 
-    public class CriarCartaDeCreditoSAP {
-        Carta_de_Credito__c cartaCredito;
-        Case casoRelacionado;
+    Log log;
+    TokenSAP token;
 
-        CaseRepository caseRepo;
-        CartaDeCreditoRepository cartaCreditoRepo;
-        CriarCartaDeCreditoSAPCallout cartaCreditoSAPCallout;
+    Boolean persistir = false;
 
-        Log log;
-
-        public CriarCartaDeCreditoSAP(Id cartaCreditoId) {
+    public CriarCartaDeCreditoSAPUseCase(Id cartaCreditoId, Log log, TokenSAP token) {
+        if (log == null) {
             this.log = new Log();
-            this.caseRepo = new CaseRepository();
-            this.cartaCreditoRepo = new CartaDeCreditoRepository();
-            this.cartaCreditoSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log);
-
-            this.cartaCredito = this.cartaCreditoRepo.obterPorId(cartaCreditoId);
-            this.casoRelacionado = this.caseRepo.obterPorId(this.cartaCredito?.Caso__c);
+            this.persistir = true;
         }
+        
+        this.token = token ?? new TokenSAP(this.log);
+        this.cartaCreditoRepo = new CartaDeCreditoRepository();
+        this.cartaCreditoSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
 
-        public void executar() {
-            try {
-                if (this.cartaCredito == null) { throw new GenericException('Carta de crédito não encontrada!'); }
-                if (this.casoRelacionado == null) { throw new GenericException('Caso relacionado a carta de crédito não encontrado!'); }
+        this.cartaCredito = this.cartaCreditoRepo.obterPorId(cartaCreditoId);
+    }
 
-                if (origemDaCartaPermitidaParaRealizarIntegracao()) { 
-                    criarCartaDeCreditoNoSAP();
-                }
-            } catch (Exception ex) {
-                this.log.excecaoSemSalvar(ex);
-            } finally {
-                this.log.setContaId(this.cartaCredito?.Conta__c);
+    public void executar() {
+        try {
+            if (this.cartaCredito == null) { throw new GenericException('Carta de crédito não encontrada!'); }
+
+            criarCartaDeCreditoNoSAP();
+        } catch (Exception ex) {
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            if (this.persistir) {
+                this.log.setContaId(this.cartaCredito.Conta__c);
                 this.log.salvar();
             }
         }
+    }
 
-        private void criarCartaDeCreditoNoSAP() {
-            CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-            item.UnitPrice = this.cartaCredito.Valor_inicial__c;
+    private void criarCartaDeCreditoNoSAP() {
+        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+        item.UnitPrice = this.cartaCredito.Valor_inicial__c;
 
-            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
-            request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
-            request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
-            request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
-            request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao> { item };
+        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+        request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
+        request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
+        request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
+        request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao> { item };
 
-            CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(request);
-            if (response.obterDocEntry() != null) {
-                this.cartaCredito.DocEntry_SAP__c = response.obterDocEntry().toString();
-                this.cartaCredito.TransNum_SAP__c = response.obterTransNum().toString();
-                this.cartaCredito.Criado_No_SAP__c = true;
-                this.cartaCreditoRepo.atualizar(this.cartaCredito);
-            }
+        CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(request);
+        if (response.obterDocEntry() != null) {
+            this.cartaCredito.DocEntry_SAP__c = response.obterDocEntry().toString();
+            this.cartaCredito.TransNum_SAP__c = response.obterTransNum().toString();
+            this.cartaCredito.Criado_No_SAP__c = true;
         }
 
-        private Boolean origemDaCartaPermitidaParaRealizarIntegracao() {
-            Set<String> origens = new Set<String> {
-                CartaDeCreditoPickListsValues.REDUCAO_DIARIAS
-            };
+        if (this.persistir) this.cartaCreditoRepo.atualizar(this.cartaCredito);
+    }
 
-            return origens.contains(this.cartaCredito.Origem__c);
-        }
+    public Carta_de_Credito__c obterCartaDeCreditoAtualizada() {
+        return this.cartaCredito;
     }
 }

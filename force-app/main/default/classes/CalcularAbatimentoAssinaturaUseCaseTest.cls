@@ -36,15 +36,16 @@ public class CalcularAbatimentoAssinaturaUseCaseTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
-        Decimal credito = 500;
+        Decimal credito = 2000;
         Integer ciclosRestantes = 1;
         Decimal valorMulta = 150;
+        Integer novaQuantidadeDiarias = 5;
 
         CalcularAbatimentoAssinaturaUseCase useCase;
 
         Test.startTest();
         try {
-            useCase = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, credito, ciclosRestantes, valorMulta);
+            useCase = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, credito, ciclosRestantes, valorMulta, novaQuantidadeDiarias);
             useCase.executar();
         } catch (Exception ex) {
             System.debug('Exception CalcularAbatimento >>>>> ');

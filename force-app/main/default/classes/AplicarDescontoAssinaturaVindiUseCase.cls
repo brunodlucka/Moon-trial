@@ -37,12 +37,12 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         }
 
         if (this.itemDeManutencaoAbatimentoMensalidade != null) {
-            response = aplicarDescontoVindi(productItemId, this.itemDeManutencaoAbatimentoMensalidade.Valor__c, this.itemDeManutencaoAbatimentoMensalidade.CiclosTotais__c.intValue());
+            response = aplicarDescontoVindi(productItemId, this.itemDeManutencaoAbatimentoMensalidade.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMensalidade.CiclosTotais__c.intValue());
             this.itemDeManutencaoAbatimentoMensalidade.IdVindi__c = response?.discount?.id;
         }
 
         if (this.itemDeManutencaoAbatimentoMulta != null) {
-            response = aplicarDescontoVindi(this.itemDeManutencaoMulta.IdVindi__c, this.itemDeManutencaoAbatimentoMulta.Valor__c, this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c.intValue());
+            response = aplicarDescontoVindi(this.itemDeManutencaoMulta.IdVindi__c, this.itemDeManutencaoAbatimentoMulta.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c.intValue());
             this.itemDeManutencaoAbatimentoMulta.IdVindi__c = response?.discount?.id;
         }
     }

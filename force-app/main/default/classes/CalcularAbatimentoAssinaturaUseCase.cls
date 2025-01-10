@@ -9,17 +9,19 @@ public class CalcularAbatimentoAssinaturaUseCase {
     Integer ciclosRestantes;
     Decimal valorCreditoGerado;
     Decimal valorMulta;
+    Integer novaQuantidadeDiarias;
 
     ItemDeManutencaoFactory factoryItem;
     public Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidade;
     public Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
 
-    public CalcularAbatimentoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case casoManutencao, Decimal valorCreditoGerado, Integer ciclosRestantes, Decimal valorMulta) {
+    public CalcularAbatimentoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case casoManutencao, Decimal valorCreditoGerado, Integer ciclosRestantes, Decimal valorMulta, Integer novaQuantidadeDiarias) {
         this.assinatura = assinatura;
         this.casoManutencao = casoManutencao;
         this.valorCreditoGerado = valorCreditoGerado;
         this.ciclosRestantes = ciclosRestantes;
         this.valorMulta = valorMulta;
+        this.novaQuantidadeDiarias = novaQuantidadeDiarias;
     }
 
     public void executar() {          
@@ -40,11 +42,11 @@ public class CalcularAbatimentoAssinaturaUseCase {
 
     // valor de abatimento nas mensalidades restantes
     private Decimal calcularValorAbatimentoMensal() {
-        if ((this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c) * this.assinatura.SBQQ__Quantity__c > (this.valorCreditoGerado / this.ciclosRestantes)) {
+        if ((this.assinatura.SBQQ__NetPrice__c / this.ciclosRestantes) * this.novaQuantidadeDiarias > (this.valorCreditoGerado / this.ciclosRestantes)) {
             return this.valorCreditoGerado / this.ciclosRestantes;
         }
 
-        return (this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c) * this.assinatura.SBQQ__Quantity__c;
+        return (this.assinatura.SBQQ__NetPrice__c / this.ciclosRestantes) * this.novaQuantidadeDiarias;
     }
 
     // valor de abatimento na multa

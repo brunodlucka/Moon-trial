@@ -25,11 +25,14 @@ public class ReducaoAssinaturaAsyncUseCase {
         SBQQ__QuoteLine__c quoteLineAtual;
         SBQQ__QuoteLine__c quoteLineNova;
 
+        Carta_de_Credito__c cartaDeCredito;
+
         ItemDeManutencaoRepository itemDeManutRepo;
         SubscriptionRepository subRepo;
         QuoteLineRepository quoteLineRepo;
         ResgateDeCreditoRepository resgateDeCredRepo;
         ProductRepository productRepo;
+        CartaDeCreditoRepository cartaDeCreditoRepo;
 
         ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
         AssinaturaSAPCallout assinaturaSAPCallout;
@@ -52,6 +55,7 @@ public class ReducaoAssinaturaAsyncUseCase {
             this.quoteLineRepo = new QuoteLineRepository();
             this.resgateDeCredRepo = new ResgateDeCreditoRepository();
             this.productRepo = new ProductRepository();
+            this.cartaDeCreditoRepo = new CartaDeCreditoRepository();
 
             this.ciclosRestantes = ciclosRestantes;
             this.assinatura = this.subRepo.obterPorId(assinaturaId);
@@ -137,10 +141,20 @@ public class ReducaoAssinaturaAsyncUseCase {
         }
 
         private void realizarOperacoesSAP() {
+            criarCartaDeCredito();
             atualizarContratoGuardaChuva();
             inserirParcelaoDeMulta();
             estornarParcelaoAntigo();
             criarNovoParcelao();
+        }
+
+        private void criarCartaDeCredito() {
+            if (temCartaDeCreditoVinculada()) {
+                CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.itemDeManutencaoValoresPagos.CartaDeCredito__c, this.log, this.token);
+                useCaseCarta.executar();
+
+                this.cartaDeCredito = useCaseCarta.obterCartaDeCreditoAtualizada();
+            }
         }
 
         private void atualizarContratoGuardaChuva() {
@@ -304,12 +318,11 @@ public class ReducaoAssinaturaAsyncUseCase {
         }
 
         private void reconciliarCreditoGerado() {
-            if (temItemDeValoresPagos()) {
+            if (temCartaDeCreditoVinculada()) {
                 this.resgatesDeCredito = this.resgateDeCredRepo.obterResgatesDeCreditoParaReconciliacao(this.itemDeManutencaoValoresPagos.CartaDeCredito__c);
 
-                System.debug('DEBUG LB resgates de credito para recon >>> ' + this.resgatesDeCredito.size());
-
-                if (!this.resgatesDeCredito.isEmpty()) {
+                // verifica se a carta de credito criada tem DocEntry preenchido para reconciliação
+                if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito.DocEntry_SAP__c)) {
                     for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
                         ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarComResposta(montarComando(resCredito));
                         if (String.isNotEmpty(response?.ReconNum)) 
@@ -320,8 +333,8 @@ public class ReducaoAssinaturaAsyncUseCase {
         }
 
         private ComandoReconciliacao montarComando(Resgate_de_Credito__c resgateCredito) {
-            String docEntryCC = resgateCredito.Carta_de_credito__r.DocEntry_SAP__c;
-            String transNumCC = resgateCredito.Carta_de_credito__r.TransNum_SAP__c;
+            String docEntryCC = this.cartaDeCredito.DocEntry_SAP__c;
+            String transNumCC = this.cartaDeCredito.TransNum_SAP__c;
 
             String docEntryParcela;
             String transNumParcela;
@@ -398,7 +411,8 @@ public class ReducaoAssinaturaAsyncUseCase {
                     Decimal valorDescontoRateado = 0;
 
                     if (mapParcelinhas.size() - quantidadeParcelinhasAbatidas >= ciclos) {
-                        valorDescontoRateado = totalDesconto / (mapParcelinhas.size() - quantidadeParcelinhasAbatidas);
+                        valorDescontoRateado = (totalDesconto / (mapParcelinhas.size() - quantidadeParcelinhasAbatidas)).setScale(2, RoundingMode.DOWN);
+                        totalDesconto = valorDescontoRateado * (mapParcelinhas.size() - quantidadeParcelinhasAbatidas);
 
                         for (Integer parcelaInicio = quantidadeParcelinhasAbatidas + 1; parcelaInicio <= mapParcelinhas.size(); parcelaInicio++) {
                             PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
@@ -451,6 +465,9 @@ public class ReducaoAssinaturaAsyncUseCase {
         }
 
         private void realizarOperacoesSalesforce() {
+            // atualiza a carta de crédito vinculada com os IDs do SAP
+            if (this.cartaDeCredito != null) this.cartaDeCreditoRepo.atualizar(this.cartaDeCredito);
+
             // atualiza a nova linha de cotação com os IDs do novo parcelão
             if (this.quoteLineNova != null) this.quoteLineRepo.atualizar(this.quoteLineNova);
 
@@ -474,6 +491,10 @@ public class ReducaoAssinaturaAsyncUseCase {
 
         private Boolean temItemDeValoresPagos() {
             return this.itemDeManutencaoValoresPagos != null;
+        }
+
+        private Boolean temCartaDeCreditoVinculada() {
+            return this.itemDeManutencaoValoresPagos?.CartaDeCredito__c != null;
         }
     }
 

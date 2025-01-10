@@ -25,7 +25,6 @@ public class ResgateDeCreditoRepository extends AbstractRepository {
                         RecordTypeId
                 FROM Resgate_de_Credito__c
                 WHERE Carta_de_credito__c =: cartaCreditoId
-                AND Carta_de_credito__r.DocEntry_SAP__c != null
                 AND ReconNum__c = null];
     }
 }
