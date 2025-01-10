@@ -344,7 +344,9 @@ public class ResgateRepository extends AbstractRepository {
                         Conta__c,
                         IdSAP__c,
                         CriadoNoSAP__c,
-                        Status__c
+                        Status__c,
+                        Conta__r.Id_SAP_txt__c,
+                        Conta__r.Id_SAP__c
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.CONVERSAO
