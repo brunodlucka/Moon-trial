@@ -66,17 +66,20 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             }
             
             Contract contrato = mapContrato.get(ass.SBQQ__Contract__c);
-            contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Data_inicio_congelamento__c = Date.today();
-
-            dataFimCongelamento = vindiIdDataVencimentoMap.get(vindiId)?.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento) 
-                                ?? contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
-
-            contrato.Data_fim_congelamento__c = dataFimCongelamento;
 
             if(!contratoParaAtualizarMap.containsKey(contrato.Id)){
+
                 contratoParaAtualizarMap.put(contrato.Id, contrato);
+
+                contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
+                contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
+                contrato.Data_inicio_congelamento__c = Date.today();
+
+                dataFimCongelamento = vindiIdDataVencimentoMap.get(vindiId)?.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento) 
+                                    ?? contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+
+                contrato.Data_fim_congelamento__c = dataFimCongelamento;
+
                 listaContratos.add(contrato);
             }
         }
