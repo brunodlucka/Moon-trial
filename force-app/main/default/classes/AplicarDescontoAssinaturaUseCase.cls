@@ -29,8 +29,7 @@ public class AplicarDescontoAssinaturaUseCase {
                 this.oldRecordMap?.get(itemManut.Id)?.ValorTotal__c != itemManut.ValorTotal__c;
     }
 
-    @future(callout=false)
-    public static void realizarAplicacaoDesconto(Id assinaturaId) {
+    public void realizarAplicacaoDesconto(Id assinaturaId) {
         new AplicarDescontoAssinatura(assinaturaId).iniciar();
     }
 

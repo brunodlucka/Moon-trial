@@ -16,11 +16,12 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     String categoriaSap;
     EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros;
 
-    Map<String, ParcelaSAPCallout.Parcelinha> mapParcelinhasAtual = new Map<String, ParcelaSAPCallout.Parcelinha>();
-
     public PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
 
-    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros) {
+    Set<Integer> parcelinhasParaDescontar;
+
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros, Set<Integer> parcelinhasParaDescontar) {
+        this.parcelinhasParaDescontar = parcelinhasParaDescontar;
         this.assinatura = assinatura;
         this.log = log;
         this.token = new TokenSAP(this.log);
@@ -35,23 +36,12 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         try {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
             SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
-            montarMapParcelinhasAtual(linha.DocEntry__c);
             desconto = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(montarDescontoDeRetencao(assinatura, conta, linha, parametros.valorTotalDesconto));
         } catch (Exception ex) {
             System.debug('GerarDescontoDeRetencaoSAPUseCase Exception >>>> ');
             System.debug(ex.getMessage());
             System.debug(ex.getStackTraceString());
             new Log().excecao(ex);
-        }
-    }
-
-    private void montarMapParcelinhasAtual(String docEntry) {
-        ParcelaSAPCallout.Parcela parcelao = this.parcelaSAPCallout.obter(docEntry);
-
-        if (parcelao != null) {
-            for (ParcelaSAPCallout.Parcelinha parcelinha : parcelao.DocumentInstallments) {
-                this.mapParcelinhasAtual.put(parcelinha.InstallmentId, parcelinha);
-            }
         }
     }
 
@@ -69,26 +59,15 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.CashSum = valorTotalDesconto;
         desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
-        if (this.mapParcelinhasAtual.size() > 0) {
-            Decimal ciclosParaUtilizar = this.parametros.ciclosDescontados;
-
-            for (ParcelaSAPCallout.Parcelinha pAtual : this.mapParcelinhasAtual.values()) {
-                // aguardando o status das parcelinhas na API, condicionando por data apenas
-                if (Date.today() < pAtual.DueDate) { 
-                    PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-                    paymentInvoices.DocEntry = linha.DocEntry__c;
-                    paymentInvoices.InvoiceType = INVOICETYPE;
-                    paymentInvoices.SumApplied = valorTotalDesconto / this.parametros.ciclosDescontados;
-                    paymentInvoices.InstallmentId = Integer.valueOf(pAtual.InstallmentId);
-                    paymentInvoices.DistributionRule = DISTRIBUTIONRULE;
-                    desconto.PaymentInvoices.add(paymentInvoices);
-
-                    ciclosParaUtilizar--;
-                }
-            }
-
-            if (ciclosParaUtilizar > 0) {
-                throw new GenericException('O desconto de retenção possui mais ciclos do que parcelinhas em aberto no SAP para realizar aplicação');
+        if (this.parcelinhasParaDescontar != null) {
+            for (Integer numParcelinha : this.parcelinhasParaDescontar) {
+                PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                paymentInvoices.DocEntry = linha.DocEntry__c;
+                paymentInvoices.InvoiceType = INVOICETYPE;
+                paymentInvoices.SumApplied = valorTotalDesconto / this.parametros.ciclosDescontados;
+                paymentInvoices.InstallmentId = numParcelinha;
+                paymentInvoices.DistributionRule = DISTRIBUTIONRULE;
+                desconto.PaymentInvoices.add(paymentInvoices);
             }
         } else {
             PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();

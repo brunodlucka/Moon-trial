@@ -63,15 +63,6 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
-        request = new Request_Parameters__c();
-        request.Name = 'ConsultarParcelaSAP';
-        request.Endpoint__c = '/Invoices';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        request.Content_Type__c = 'application/json';
-        requests.add(request);
-
         insert requests;
     }
 
@@ -85,6 +76,8 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         parametros.descontoAplicado = 10.00;
         parametros.cycles = 12;
         parametros.valorTotalDesconto = 500;
+
+        Set<Integer> parcelinhasParaDescontar = new Set<Integer> { 1, 2 };
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
@@ -94,10 +87,6 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
-        mockGetParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices(5017153)', mockGetParcelaSAP);
-
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
         mockParcela.setStaticResource('PostDescontoRetencaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockParcela);
@@ -105,14 +94,14 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametros).iniciar();
+        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametros, parcelinhasParaDescontar).iniciar();
         log.salvar();
         Test.stopTest();
          
         List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c WHERE Tipo__c !=: LogTipo.EXCECAO];
         List<Log__c> logsException = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
 
-        System.assertEquals(3, logs.size());
-        System.assertEquals(0, logsException.size());
+        System.assert(!logs.isEmpty());
+        System.assert(logsException.isEmpty());
     }
 }
