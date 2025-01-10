@@ -10,6 +10,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.RecordTypeId = ResgateTipoDeRegistro.RESSARCIMENTO;
+        resgate.Valor__c = 377;
         insert resgate;
         
         Item_de_resgate__c itemDeResgate = TestUtils.criarItemDeResgate(true, resgate);
@@ -26,6 +27,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         for (Asset ativo : ativos) {
             ativo.Resgate__c = resgate.Id;
             ativo.Status = AssetPickListsValues.CONVERTIDO;
+            ativo.Valor_de_resgate__c = 377;
         }
 
         update ativos;
