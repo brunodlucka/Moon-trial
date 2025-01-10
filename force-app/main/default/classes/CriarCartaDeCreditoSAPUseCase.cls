@@ -19,7 +19,7 @@ public class CriarCartaDeCreditoSAPUseCase {
         if (log == null) {
             this.log = new Log();
             this.persistir = true;
-        }
+        } else { this.log = log; }
         
         this.token = token ?? new TokenSAP(this.log);
         this.cartaCreditoRepo = new CartaDeCreditoRepository();
