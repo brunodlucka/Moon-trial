@@ -3,15 +3,19 @@
 	<types>
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
-		<members>GerarPedidoCompraConversaoSAP</members>
 		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidoVendaConversaoSAP</members>
-		<members>GerarPedidosConversaoSAP</members>
 		<members>GerarPedidosConversaoSAPUseCase</members>
 		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Account.IdSAPFornecedor__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>

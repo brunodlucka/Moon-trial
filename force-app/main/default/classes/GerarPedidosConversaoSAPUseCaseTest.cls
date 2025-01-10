@@ -92,67 +92,6 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
     }
 
-    @isTest
-    public static void deveGerarPedidoDeVendaECompraDoResgateDeConversaoPelaClasseExecutoraTest() {
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        mockServices(resgate);
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidosConversaoSAP(resgates).executar();
-        Test.stopTest();
-
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c, DocEntry_PC__c FROM Asset];
-        Resgate__c resgateAtualizado = TestUtils.obterPrimeiroResgateEncontrado();
-
-        for (Asset ativo : ativosAtualizados) {
-            Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
-            Assert.isNotNull(ativo.DocEntry_PC__c, 'O DocEntry de PC deve estar preenchido');
-        }
-
-        Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
-    }
-
-    @isTest
-    public static void deveGerarPedidoDeVendaDoResgateDeConversaoPelaClasseExecutoraTest() {
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        mockServices(resgate);
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidoVendaConversaoSAP(resgates).executar();
-        Test.stopTest();
-
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c FROM Asset];
-
-        for (Asset ativo : ativosAtualizados) {
-            Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
-        }
-    }
-
-    @isTest
-    public static void deveGerarPedidoDeCompraDoResgateDeConversaoPelaClasseExecutoraTest() {
-
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        mockServices(resgate);
-        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        List<Resgate__c> resgates = new List<Resgate__c> { resgate };
-
-        Test.startTest();
-        new GerarPedidoCompraConversaoSAP(resgates).executar();
-        Test.stopTest();
-
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry_PC__c FROM Asset];
-
-        for (Asset ativo : ativosAtualizados) {
-            Assert.isNotNull(ativo.DocEntry_PC__c, 'O DocEntry de PC deve estar preenchido');
-        }
-    }
-
     private static void mockServices(Resgate__c resgate) {
 
         String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
