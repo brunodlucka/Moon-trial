@@ -15,5 +15,9 @@
 		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>Asset.Data_de_validade_projetada__c</members>
+		<name>CustomField</name>
+	</types>
 	<version>62.0</version>
 </Package>
