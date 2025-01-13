@@ -139,22 +139,26 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                 String docEntryId = assinatura.SBQQ__OriginalQuoteLine__r.DocEntry__c;
                 if(docEntryId == null) continue;
 
+                ParcelinhaSAPCallout parcelinhaSAPCallout = new ParcelinhaSAPCallout(log,token);
                 ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log,token);
+                ParcelinhaSAPCallout.ParcelinhaResponse response = parcelinhaSAPCallout.obterParcelinhas(docEntryId);
 
-                ParcelaSAPCallout.Parcela parcela = parcelaSAPCallout.obter(docEntryId);
-
-                if(parcela == null || parcela.DocumentInstallments == null) continue;
+                if(response == null && response.value.isEmpty()) continue;
 
                 Request request = new Request();
                 List<Parcelinha> parcelinhasParaAtualizar = new List<Parcelinha>();
 
-                for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
+                for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
 
-                    if(parcelinha.DueDate > Date.today()){
+                    String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                    Date dataVencParcelinha = Date.valueOf(dataPadrao);
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+
+                    if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
 
                         Parcelinha parcelinhaParaAtualizar = new Parcelinha();
-                        parcelinhaParaAtualizar.InstallmentId = parcelinha.InstallmentId;
-                        parcelinhaParaAtualizar.U_DueDate = parcelinha.DueDate.addMonths(quantidadeDeMesesParaCongelamento);
+                        parcelinhaParaAtualizar.InstallmentId = String.ValueOf(parcelinha.InstlmntID);
+                        parcelinhaParaAtualizar.U_DueDate = dataVencParcelinha.addMonths(quantidadeDeMesesParaCongelamento);
 
                         parcelinhasParaAtualizar.add(parcelinhaParaAtualizar);
                     }
@@ -169,6 +173,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             }
         }
         catch (Exception ex) {
+            System.debug('ex.getMessage() ---> ' + ex.getMessage());
+            System.debug('ex.getStackTraceString() ---> ' + ex.getStackTraceString());
             log.excecaoSemSalvar(ex);
         }finally {
             log.salvar();

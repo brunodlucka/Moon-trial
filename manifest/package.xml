@@ -1,40 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AplicarDescontoAssinaturaUseCase</members>
-		<members>AplicarDescontoAssinaturaUseCaseTest</members>
-		<members>EfetuarDescontoRetencaoUseCaseTest</members>
-		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
-		<members>GerarDescontoDeRetencaoSAPUseCase</members>
-		<members>GerarDescontoDeRetencaoSAPUseCaseTest</members>
-		<members>ItemDeManutencaoRepository</members>
-		<members>ItemDeManutencaoRepositoryTest</members>
-		<members>ItemDeManutencaoTriggerHandler</members>
-		<members>ItemDeManutencaoTriggerHandlerTest</members>
-		<members>ParcelinhaSAPCallout</members>
-		<members>ParcelinhaSAPCalloutTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>EfetuarCongelamentoAssinaturaUseCase</members>
+		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
-		<members>TestUtils</members>
+		<members>ProdutoAssinaturaVindiCallout</members>
+		<members>ProdutoAssinaturaVindiCalloutTest</members>
+		<members>ReativarProdutoVindiCongeladoUseCase</members>
+		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ItemDeManutencaoTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Asset.ValorBrutoDiaria__c</members>
-		<members>Asset.ValorLiquidoDiaria__c</members>
-		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
+		<members>Asset.Data_de_validade_projetada__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>Inscricao_Subflow_Criacao_de_ativos</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>GetParcelinhasSAPResource</members>
-		<name>StaticResource</name>
-	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
