@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarDescontoAssinaturaAbstract</members>
-		<members>EfetuarDescontoManualAssUseCase</members>
-		<members>EfetuarDescontoManualAssUseCaseTest</members>
-		<members>EfetuarDescontoRetencaoUseCaseTest</members>
-		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
+		<members>AssinaturaMontrealUseCase</members>
+		<members>AssinaturaMontrealUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>63.0</version>
