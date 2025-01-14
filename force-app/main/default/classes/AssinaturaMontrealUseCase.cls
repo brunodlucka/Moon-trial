@@ -115,7 +115,7 @@ global class AssinaturaMontrealUseCase {
     }
 
     private Boolean prospectOUCliente(Account conta, Boolean parceiroExterno){
-        return conta != null && (conta.Type == AccountPickListsValues.PROSPECT || (conta.Type == AccountPickListsValues.CLIENTE && parceiroExterno));
+        return conta != null && (conta.Type == AccountPickListsValues.PROSPECT || conta.Type == AccountPickListsValues.EX_CLIENTE || (conta.Type == AccountPickListsValues.CLIENTE && parceiroExterno));
     }
 
     private void gravarLog(Request assinaturaRequest, Id quote, String bodyResposta) {
