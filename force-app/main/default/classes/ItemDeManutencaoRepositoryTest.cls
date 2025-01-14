@@ -124,14 +124,15 @@ public class ItemDeManutencaoRepositoryTest {
     }
 
     @isTest
-    public static void deveRetornarItemDeManutencaoMultaNaoCompensatoria() {
+    public static void deveRetornarItensDeManutencaoPorTiposDeRegistro() {
 
         ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
 
         Set<String> Ids = new Set<String>{'12345677'};
+        List<Id> tiposDeRegistro = new List<Id>{ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO};
 
         Test.startTest();
-            List<Item_de_manutencao__c> itens = repo.obterMultaNaoCompensatoriaPorIdVindi(Ids);
+            List<Item_de_manutencao__c> itens = repo.obterItensDeManutencaoPorTiposDeRegistro(tiposDeRegistro,Ids);
         Test.stopTest();
 
         Assert.isNotNull(itens);
