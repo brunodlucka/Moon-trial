@@ -2,9 +2,34 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
     <decisions>
+        <name>decisao_OrigemParceiroExterno</name>
+        <label>Oportunidade de parceiro externo?</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Cotacao_Subflow_Atualizar_Oportunidade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_ParceirosExternos</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Opportunity2__r.Origem_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro Externo</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisaoCotacaoAprovada</name>
         <label>Cotacão aprovada?</label>
-        <locationX>446</locationX>
+        <locationX>490</locationX>
         <locationY>539</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -47,7 +72,7 @@
     <decisions>
         <name>decisaoCriadoOuAtualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>248</locationX>
+        <locationX>270</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>decisaoCotacaoAprovada</targetReference>
@@ -64,7 +89,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Cotacao_Subflow_Atualizar_Oportunidade</targetReference>
+                <targetReference>decisao_OrigemParceiroExterno</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -72,7 +97,7 @@
     <decisions>
         <name>decisaoFlowHabilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>545</locationX>
+        <locationX>556</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -91,7 +116,9 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>09/01/24 - Heitor Bresola
+    <description>03/12/2025 -Ajustado o envio do email com a página de aceite para vendas realizadas por parceiros externos (Criado) 
+
+09/01/24 - Heitor Bresola
 Removido Subflows para atualizar templetes da cotação 
 
 27/09/21 - Gabriel Oliveira
@@ -126,7 +153,7 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>419</locationX>
+        <locationX>430</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoFlowHabilitado</targetReference>
@@ -139,8 +166,8 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     <subflows>
         <name>Cotacao_Subflow_Atualizar_Oportunidade</name>
         <label>Cotação - Subflow - Atualização da fase e do tipo da oportunidade</label>
-        <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationX>138</locationX>
+        <locationY>647</locationY>
         <flowName>Cotacao_Subflow_Atualizar_Oportunidade</flowName>
         <inputAssignments>
             <name>Record</name>
@@ -152,8 +179,8 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     <subflows>
         <name>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</name>
         <label>Cotação - Subflow - Enviar Link da Página de Aceite</label>
-        <locationX>314</locationX>
-        <locationY>647</locationY>
+        <locationX>270</locationX>
+        <locationY>1031</locationY>
         <flowName>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</flowName>
         <inputAssignments>
             <name>recordId</name>
