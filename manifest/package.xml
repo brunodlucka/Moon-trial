@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>EfetuarCongelamentoAssinaturaUseCase</members>
-		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
-		<members>ParcelaSAPCallout</members>
-		<members>ParcelaSAPCalloutTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>ReativarProdutoVindiCongeladoUseCase</members>
-		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Asset.Data_de_validade_projetada__c</members>
-		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>
