@@ -65,7 +65,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             }
 
             if(!idValorMap.isEmpty()){
-                atualizarItemDeManutencaoMultaNaoCompensatoria(idValorMap);
+                atualizarItensDeManutencao(idValorMap);
                 retornoProcessos.add('Encaminhado para atualização de itens de manutenção.');
             }
 
@@ -80,8 +80,9 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         }
     }
 
-    private void atualizarItemDeManutencaoMultaNaoCompensatoria(Map<String,Decimal> idValorMap){
-        List<Item_de_manutencao__c> itensDeManutencao = itemManutencaoRepo.obterMultaNaoCompensatoriaPorIdVindi(idValorMap.keySet());
+    private void atualizarItensDeManutencao(Map<String,Decimal> idValorMap){
+        List<Id> tiposDeRegistro = new List<Id>{ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO};
+        List<Item_de_manutencao__c> itensDeManutencao = itemManutencaoRepo.obterItensDeManutencaoPorTiposDeRegistro(tiposDeRegistro,idValorMap.keySet());
 
         for(Item_de_manutencao__c item : itensDeManutencao){
             item.CiclosUtilizados__c = (item.CiclosUtilizados__c ?? 0) + 1;

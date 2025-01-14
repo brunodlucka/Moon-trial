@@ -42,6 +42,16 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 AND RecordTypeId =: recordTypeId];
     }
 
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorTiposDeRegistro(List<Id> tiposDeRegistro, Set<String> Ids) {
+        return [SELECT Id,
+                    CiclosUtilizados__c,
+                    ValorUtilizado__c,
+                    IdVindi__c
+                FROM Item_de_manutencao__c
+                WHERE IdVindi__c IN: Ids
+                AND RecordTypeId IN: tiposDeRegistro];
+    }
+
     public List<Item_de_manutencao__c> obterTaxasDeProrrogacaoSemParcelaSap() {
 
         return [SELECT Id,
@@ -77,15 +87,5 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     IdVindi__c
                 FROM Item_de_manutencao__c
                 WHERE IdVindi__c IN: Ids];
-    }
-
-    public List<Item_de_manutencao__c> obterMultaNaoCompensatoriaPorIdVindi(Set<String> Ids){
-        return [SELECT Id,
-                    CiclosUtilizados__c,
-                    ValorUtilizado__c,
-                    IdVindi__c
-                FROM Item_de_manutencao__c
-                WHERE IdVindi__c IN: Ids
-                AND RecordTypeId =: ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA];
     }
 }
