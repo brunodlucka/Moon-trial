@@ -12,7 +12,7 @@ public class CriarClienteSAPUseCase {
     public void iniciar() {
         try{
             if(quote.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO){
-                calloutSAP.cadastrar(conta, quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c, quote.SBQQ__Opportunity2__r.Banco__c);
+                calloutSAP.cadastrar(conta,false);
                 if(calloutSAP.responseSucesso()){
                     conta.Cliente_Inserido_no_SAP__c = true;
                 }
