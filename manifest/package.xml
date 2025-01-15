@@ -3,7 +3,7 @@
 	<types>
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
-		<members>GerarPedidoCompraReservaSAPUseCaseTest</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
 		<members>GerarPedidoSAPAbstract</members>
 		<members>GerarPedidosConversaoSAPUseCaseTest</members>
