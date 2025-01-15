@@ -140,7 +140,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
             Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
         }
 
-        //Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
+        Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
     }
 
     private static void mockServices(Resgate__c resgate) {

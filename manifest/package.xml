@@ -3,20 +3,20 @@
 	<types>
 		<members>AccountRepository</members>
 		<members>AccountRepositoryTest</members>
+		<members>ClienteSAPCallout</members>
+		<members>ClienteSAPCalloutTest</members>
+		<members>CriarClienteSAPSchedulerTest</members>
+		<members>CriarClienteSAPUseCase</members>
 		<members>GerarPedidoSAPAbstract</members>
 		<members>GerarPedidosConversaoSAPUseCaseTest</members>
 		<members>GerarPedidosRessarcimentoSAPUseCase</members>
 		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
-		<members>CriarClienteSAPUseCase</members>
-		<members>CriarClienteSAPSchedulerTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Account.IdSAPFornecedor__c</members>
 		<members>Account.IDSAPFornecedorTxt__c</members>
+		<members>Account.IDSAPFornecedor__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
