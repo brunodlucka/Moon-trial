@@ -1,4 +1,5 @@
 public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.AllowsCallouts {
+    
     List<Resgate__c> resgates;
     private Map<Id, Resgate__c> oldRecordMap;
 

@@ -4,6 +4,7 @@
  * Data: 02/06/2023
  */
 public abstract class GerarPedidoSAPAbstract {
+    
     protected List<Resgate__c> resgates;
 
     protected final String COSTING_CODE_VENDA = '11212200';

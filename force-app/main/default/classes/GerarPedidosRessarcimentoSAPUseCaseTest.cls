@@ -1,5 +1,6 @@
 @isTest
 public class GerarPedidosRessarcimentoSAPUseCaseTest {
+    
     @TestSetup
     static void makeData(){
         Account conta = TestUtils.criarConta(true);
