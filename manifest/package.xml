@@ -11,6 +11,7 @@
 		<members>ClienteSAPCalloutTest</members>
 		<members>CriarClienteSAPUseCase</members>
 		<members>CriarClienteSAPSchedulerTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
