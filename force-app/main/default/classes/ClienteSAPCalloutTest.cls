@@ -198,7 +198,9 @@ public class ClienteSAPCalloutTest {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        callout.atualizar(acc, false);
+        String formaPagamento = 'Débito em Conta';
+        String banco = 'itau';
+        callout.atualizar(acc,formaPagamento,banco);
         callout.salvarLogs();
         Test.stopTest();
 
