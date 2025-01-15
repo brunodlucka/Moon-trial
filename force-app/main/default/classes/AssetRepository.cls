@@ -192,7 +192,8 @@
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
                                     DocEntry__c,
-                                    DocEntry_PC__c
+                                    DocEntry_PC__c,
+                                    Preco_liquido__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -227,7 +228,8 @@
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
                                     DocEntry__c,
-                                    DocEntry_PC__c
+                                    DocEntry_PC__c,
+                                    Preco_liquido__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status
