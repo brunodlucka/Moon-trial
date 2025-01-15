@@ -1,4 +1,5 @@
 public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.AllowsCallouts {
+    
     List<Resgate__c> resgates;
     private Map<Id, Resgate__c> oldRecordMap;
 
@@ -79,6 +80,9 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
             if (!this.ativosAAtualizar.isEmpty()) {
                 this.assetRepo.atualizar(this.ativosAAtualizar);
             }
+            if (this.contaParaAtualizar != null){
+                this.accountRepo.atualizar(contaParaAtualizar);
+            }
         }
 
         protected override void gerarPedidosDo(Resgate__c resgate) {
@@ -93,12 +97,10 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
             if (!diariasUtilizadasPorAssinaturaMap.isEmpty()) {
                 Set<Id> assinaturaIds = diariasUtilizadasPorAssinaturaMap.keySet();
                 List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(assinaturaIds);
+                Account conta = this.accountRepo.obterPorId(assinaturas[0].SBQQ__Account__c);
 
-                // TO DO
-                // String cardCodeConta; // PREENCHER o CardCode COM O ID DO FORNECEDOR SAP // Validar se será feito para PC e PV ou apenas PV.
-                String cardCodeCompra = ConfiguracaoEmpresaUtils.obterCodigoParaHotelNaoConveniado();
-                String cardCodeConta = assinaturas[0].SBQQ__Account__r.Id_SAP_txt__c ?? assinaturas[0].SBQQ__Account__r.Id_SAP__c;
-                // TO DO
+                String cardCodeFornecedor = conta.IDSAPFornecedorTxt__c;
+                String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
 
                 preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaMap);
                 
@@ -106,13 +108,38 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
 
                     if (!this.mapAtivosPC.isEmpty()) {
 
-                        PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeCompra);
+                        if(cardCodeFornecedor == null){
+                            String documento = conta.Numero_do_Documento_2__c;
+                            ClienteSAPCallout clienteSAPCallout = new ClienteSAPCallout();
+                            ClienteSAPCallout.Customer cliente = clienteSAPCallout.consultar(documento);
+                            if(cliente != null && cliente.CardCode != null){
+                                this.contaParaAtualizar = new Account();
+                                this.contaParaAtualizar.Id = conta.Id;
+                                this.contaParaAtualizar.IDSAPFornecedorTxt__c = cliente.CardCode;
+                                cardCodeFornecedor = cliente.CardCode;
+                            }else {
+                                Boolean fornecedorCriado = clienteSAPCallout.cadastrar(conta, true);
+                                if(fornecedorCriado){
+                                    this.contaParaAtualizar = new Account();
+                                    this.contaParaAtualizar.Id = conta.Id;
+                                    this.contaParaAtualizar.IDSAPFornecedorTxt__c = conta.IDSAPFornecedor__c;
+                                    cardCodeFornecedor = this.contaParaAtualizar.IDSAPFornecedorTxt__c;
+                                }
+                            }
+                        }
+
+                        if(cardCodeFornecedor != null){
+                            PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeFornecedor);
                         
-                        if (pedidoCompra == null)
-                            pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias));
-        
-                        if (pedidoCompra.pedidoCriado()) this.docEntryPC = pedidoCompra.DocEntry;
-                        else ocorreuFalhaPC = true;
+                            if (pedidoCompra == null)
+                                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias, cardCodeFornecedor));
+            
+                            if (pedidoCompra.pedidoCriado()) this.docEntryPC = pedidoCompra.DocEntry;
+                            else ocorreuFalhaPC = true;
+                        }else {
+                            ocorreuFalhaPC = true;
+                        }
+                        
                     }
 
                 } catch (Exception ex) {

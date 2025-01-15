@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Cotacao_Flow_Depois_Criar_e_Atualizar</members>
-		<name>Flow</name>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>ClienteSAPCallout</members>
+		<members>ClienteSAPCalloutTest</members>
+		<members>CriarClienteSAPUseCase</members>
+		<members>CriarClienteSAPSchedulerTest</members>
+		<members>TestUtils</members>
+		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>Account.IdSAPFornecedor__c</members>
+		<members>Account.IDSAPFornecedorTxt__c</members>
+		<name>CustomField</name>
+	</types>
+	<version>62.0</version>
 </Package>

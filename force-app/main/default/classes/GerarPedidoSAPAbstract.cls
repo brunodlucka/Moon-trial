@@ -4,6 +4,7 @@
  * Data: 02/06/2023
  */
 public abstract class GerarPedidoSAPAbstract {
+    
     protected List<Resgate__c> resgates;
 
     protected final String COSTING_CODE_VENDA = '11212200';
@@ -26,6 +27,7 @@ public abstract class GerarPedidoSAPAbstract {
     protected SubscriptionRepository subscriptionRepo;
     protected AssetRepository assetRepo;
     protected ItemdeResgateRepository itemResgateRepo;
+    protected AccountRepository accountRepo;
 
     protected PedidoSAPCallout pedidoSAPCallout;
 
@@ -39,6 +41,7 @@ public abstract class GerarPedidoSAPAbstract {
     
     protected List<Resgate__c> resgatesAAtualizar;
     protected List<Asset> ativosAAtualizar;
+    protected Account contaParaAtualizar;
 
     public GerarPedidoSAPAbstract(List<Resgate__c> resgates) {
         this.log = new Log();
@@ -46,6 +49,7 @@ public abstract class GerarPedidoSAPAbstract {
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
         this.subscriptionRepo = new SubscriptionRepository();
+        this.accountRepo = new AccountRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
@@ -58,6 +62,7 @@ public abstract class GerarPedidoSAPAbstract {
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
         this.subscriptionRepo = new SubscriptionRepository();
+        this.accountRepo = new AccountRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
@@ -225,9 +230,9 @@ public abstract class GerarPedidoSAPAbstract {
         return montarPedidoRessarcimento(resgate, pedido, itens);
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias, String cardCodeFornecedor) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParaHotelNaoConveniado(); 
+        pedido.CardCode = cardCodeFornecedor; 
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_RESSARCIMENTO;

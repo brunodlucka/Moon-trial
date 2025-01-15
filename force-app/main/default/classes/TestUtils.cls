@@ -1160,7 +1160,9 @@ public without sharing class TestUtils {
                     Cliente_Inserido_no_SAP__c,
                     Type,
                     Data_de_Ativacao__c,
-                    Codigo_IBGE__c
+                    Codigo_IBGE__c,
+                    IDSAPFornecedor__c,
+                    IDSAPFornecedorTxt__c
                 FROM Account LIMIT 1];
     }
 
