@@ -129,7 +129,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Usage = USAGE_MARCACAO_RESERVA;
                 item.Quantity = 1;
-                item.UnitPrice = assinatura.SBQQ__ListPrice__c;
+                item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;

@@ -4,7 +4,6 @@
  * Data: 02/06/2023
  */
 public abstract class GerarPedidoSAPAbstract {
-    
     protected List<Resgate__c> resgates;
 
     protected final String COSTING_CODE_VENDA = '11212200';
@@ -153,7 +152,7 @@ public abstract class GerarPedidoSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
-                item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '19' : USAGE_COMPRA_CONVERSAO;
+                item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '53' : USAGE_COMPRA_CONVERSAO;
                 item.UnitPrice = calcularValorUnitarioDiaria(resgate.Valor__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
@@ -260,7 +259,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.Quantity = 1;
                 item.FreeText = RESSARCIMENTO;
-                item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '19' : USAGE_RESSARCIMENTO;
+                item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '53' : USAGE_RESSARCIMENTO;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
                 item.UnitPrice = calcularValorUnitarioDiaria(resgate.Valor__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
