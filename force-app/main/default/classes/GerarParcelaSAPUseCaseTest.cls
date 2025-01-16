@@ -69,6 +69,49 @@ public class GerarParcelaSAPUseCaseTest {
         insert requests;
     }
 
+    @isTest 
+    static void criarParcelinhaTest(){
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+
+        SBQQ__Quote__c quote = [SELECT Id, Recorrencia__c FROM SBQQ__Quote__c LIMIT 1];
+        quote.Recorrencia__c = QuotePickListsValues.MENSAL;
+        update quote;
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today().addYears(1);
+        contrato.Data_do_primeiro_vencimento__c = Date.today();
+        update contrato;
+        
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+            new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token).iniciar();
+        update linhas;
+        Test.stopTest();
+
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
+        System.assertEquals('5015660', linhaComParcela[0].DocEntry__c);
+        System.assertEquals('4319244', linhaComParcela[0].DocNum__c);
+        System.assertEquals('7245385', linhaComParcela[0].TransNum__c);
+    }
+
     @isTest
     static void criarParcelaAdesaoManutencaoAssinaturaTest() {
         Log log = new Log();

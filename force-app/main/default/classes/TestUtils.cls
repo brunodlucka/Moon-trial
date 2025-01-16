@@ -1015,7 +1015,8 @@ public without sharing class TestUtils {
                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                 SBQQ__Quote__r.SBQQ__Type__c,
                 CiclosDePagamento__c,
-                SBQQ__Quote__r.Recorrencia__c
+                SBQQ__Quote__r.Recorrencia__c,
+                Valor_Mensal__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1034,7 +1035,8 @@ public without sharing class TestUtils {
                	 Meses_de_congelamento__c,
                	 Data_inicio_congelamento__c,
                	 ContractTerm,
-               	 EndDate
+               	 EndDate,
+                 Data_do_primeiro_vencimento__c
                  FROM Contract
                  LIMIT 1];
     }
