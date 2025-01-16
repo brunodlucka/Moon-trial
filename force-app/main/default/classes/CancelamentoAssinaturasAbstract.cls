@@ -192,6 +192,7 @@ public abstract class CancelamentoAssinaturasAbstract {
             parametroCarta.valorPago = this.valorPago;
             parametroCarta.totalMultas = this.totalMultaNaoCompensatoria;
             parametroCarta.valorDiariasUtilizadas = this.valorTotalDiariasUtilizadas;
+            parametroCarta.motivoDoCancelamento = this.parametrosDasAssinaturasEmCancelamento[0].motivoCancelamento;
     
             Carta_de_Credito__c cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
             this.cartaCreditoRepo.cadastrar(cartaDeCredito);
