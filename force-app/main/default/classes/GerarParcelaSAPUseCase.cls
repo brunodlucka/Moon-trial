@@ -51,12 +51,28 @@ public class GerarParcelaSAPUseCase {
             for(SBQQ__QuoteLine__c linha : linhas) {
                 ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
 
-                if(!linhaDeRecorrencia(linha)) 
-                    continue;
-                    parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
+                if(!linhaDeRecorrencia(linha)) continue;
+
+                parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
 
                 if(!verificarSeParcelaJaExiste(parcela)) {
-                    parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                    try {
+                        parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                    } catch (Exception ex) {
+                        String message = ex.getMessage();
+                        if (ex instanceof System.LimitException && message.contains('Read timed out')) {
+     
+                            ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
+                            event.QuoteLineId__c = linha.Id;
+                            event.CardCode__c = parcela.CardCode;
+                            event.NumAtCard__c = parcela.NumAtCard;
+                            event.UCategory__c = parcela.DocumentLines[0].U_Category;
+                            event.UnitPrice__c = parcela.DocumentLines[0].UnitPrice;
+                            event.Tentativa__c = 1;
+
+                            EventBus.publish(event);
+                        }
+                    }
                 }
 
                 System.debug('Parcela' +  parcela);

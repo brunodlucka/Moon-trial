@@ -1,14 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>ProcessoRetryObterParcelaSAPUseCase</members>
+		<members>ProcessoRetryObterParcelaSAPUseCaseTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ProcessoRetryParcelaSAPHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>ProcessoRetryParcelaSAP__e.CardCode__c</members>
+		<members>ProcessoRetryParcelaSAP__e.NumAtCard__c</members>
+		<members>ProcessoRetryParcelaSAP__e.QuoteLineId__c</members>
+		<members>ProcessoRetryParcelaSAP__e.Tentativa__c</members>
+		<members>ProcessoRetryParcelaSAP__e.UCategory__c</members>
+		<members>ProcessoRetryParcelaSAP__e.UnitPrice__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ProcessoRetryParcelaSAP__e</members>
+		<name>CustomObject</name>
 	</types>
 	<version>62.0</version>
 </Package>
