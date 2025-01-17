@@ -23,6 +23,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     }
 
     public void execute(WebHookData webhookData) {
+
         Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
         Account conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
         List<String> retornoProcessos = new List<String>();
@@ -61,7 +62,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             Map<String,Decimal> idValorMap = new  Map<String,Decimal>();
 
             for(BillItem item : data.bill.bill_items){
-                idValorMap.put(String.valueOf(item.id), Decimal.valueOf(item.amount));
+                idValorMap.put(String.valueOf(item.product_item.Id), Decimal.valueOf(item.amount));
             }
 
             if(!idValorMap.isEmpty()){
@@ -108,6 +109,11 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     public class BillItem{
         public String id { get; set; }
         public String amount { get; set; }
+        public ProductItem product_item { get; set;}
+    }
+
+    public class ProductItem{
+        public String id { get; set; }
     }
 
     public class Period {
