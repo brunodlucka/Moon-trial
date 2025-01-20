@@ -16,8 +16,10 @@ public abstract class GerarPedidoSAPAbstract {
     protected final String USAGE_COMPRA_RESERVA = '36';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
-    protected final String NUM_AT_CARD = 'Conversão de diárias do Resgate SF Nº';
-    protected final String NUM_AT_CARD_RESSARCIMENTO = 'Ressarcimento de hotel não coveniado. Resgate SF Nº';
+    protected final String NUM_AT_CARD_CONVERSAO_PV = System.Label.textoParaPVDeConversao;
+    protected final String NUM_AT_CARD_CONVERSAO_PC = System.Label.textoParaPCDeConversao;
+    protected final String NUM_AT_CARD_RESSARCIMENTO_PV = System.Label.textoParaPVDeRessarcimento;
+    protected final String NUM_AT_CARD_RESSARCIMENTO_PC = System.Label.textoParaPCDeRessarcimento;
     protected final String USAGE_RESSARCIMENTO = '36';
     protected final String USAGE_VENDA_CONVERSAO = '16';
     protected final String USAGE_COMPRA_CONVERSAO = '40';
@@ -27,6 +29,7 @@ public abstract class GerarPedidoSAPAbstract {
     protected AssetRepository assetRepo;
     protected ItemdeResgateRepository itemResgateRepo;
     protected AccountRepository accountRepo;
+    protected CaseRepository caseRepo;
 
     protected PedidoSAPCallout pedidoSAPCallout;
 
@@ -42,6 +45,8 @@ public abstract class GerarPedidoSAPAbstract {
     protected List<Asset> ativosAAtualizar;
     protected Account contaParaAtualizar;
 
+    protected ParametrosSAP__mdt prazosSAP; 
+
     public GerarPedidoSAPAbstract(List<Resgate__c> resgates) {
         this.log = new Log();
         this.itemResgateRepo = new ItemdeResgateRepository();
@@ -49,10 +54,13 @@ public abstract class GerarPedidoSAPAbstract {
         this.assetRepo = new AssetRepository();
         this.subscriptionRepo = new SubscriptionRepository();
         this.accountRepo = new AccountRepository();
+        this.caseRepo = new CaseRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
         this.resgates = resgates;
+
+        this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
     }
 
     public GerarPedidoSAPAbstract(Id resgateId) {
@@ -62,20 +70,22 @@ public abstract class GerarPedidoSAPAbstract {
         this.assetRepo = new AssetRepository();
         this.subscriptionRepo = new SubscriptionRepository();
         this.accountRepo = new AccountRepository();
+        this.caseRepo = new CaseRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
         this.resgates = new List<Resgate__c> { this.resgateRepo.obterPorId(resgateId) };
+
+        this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
     }
 
     public abstract void executar();
 
     protected abstract void gerarPedidosDo(Resgate__c resgate);
 
-    private PedidoSAPCallout.Pedido montarPedidoConversao(SBQQ__Subscription__c assinatura, Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens) {
-        pedido.DocDueDate = String.valueOf(Date.today());
+    private PedidoSAPCallout.Pedido montarPedidoConversao(SBQQ__Subscription__c assinatura, Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens, String dataEncerramentoCaso) {
+        pedido.TaxDate = dataEncerramentoCaso;
         pedido.DocDate = String.valueOf(Date.today());
-        pedido.NumAtCard = NUM_AT_CARD + resgate.Name.substringAfter('RGT-');
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);      
@@ -92,7 +102,7 @@ public abstract class GerarPedidoSAPAbstract {
         return pedido;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV, String dataEncerramentoCaso) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         String numeroDoContrato = assinatura.SBQQ__Contract__r.ContractNumber;
@@ -101,6 +111,12 @@ public abstract class GerarPedidoSAPAbstract {
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_VENDA_CONVERSAO;
         pedido.TaxExtension = taxExtension;
+
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVConversao__c);
+
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_CONVERSAO_PV;
 
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
 
@@ -122,15 +138,21 @@ public abstract class GerarPedidoSAPAbstract {
             }
         }
 
-        return montarPedidoConversao(assinatura, resgate, pedido, itens);
+        return montarPedidoConversao(assinatura, resgate, pedido, itens, dataEncerramentoCaso);
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeCompraConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeCompraConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, String dataEncerramentoCaso) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_COMPRA_CONVERSAO;
         pedido.TaxExtension = taxExtension;
+
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPCConversao__c);
+
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_CONVERSAO_PC;
 
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
 
@@ -170,14 +192,13 @@ public abstract class GerarPedidoSAPAbstract {
             itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
         }
 
-        return montarPedidoConversao(assinatura, resgate, pedido, itens);
+        return montarPedidoConversao(assinatura, resgate, pedido, itens, dataEncerramentoCaso);
     }
 
-    private PedidoSAPCallout.Pedido montarPedidoRessarcimento(Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens) {
+    private PedidoSAPCallout.Pedido montarPedidoRessarcimento(Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens, String dataEncerramentoCaso) {
         List<Item_de_resgate__c> itesDoResgate = itensPorResgateMap.get(resgate.id);
-        pedido.DocDueDate = String.valueOf(itesDoResgate[0].Check_out__c); 
-        pedido.DocDate = String.valueOf(itesDoResgate[0].Check_in__c); 
-        pedido.NumAtCard = NUM_AT_CARD_RESSARCIMENTO + resgate.Name.substringAfter('RGT-');
+        pedido.TaxDate = dataEncerramentoCaso;
+        pedido.DocDate = String.valueOf(Date.today());
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.U_Mon_Resgate = resgate.Name;
@@ -185,13 +206,19 @@ public abstract class GerarPedidoSAPAbstract {
         return pedido;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(List<SBQQ__Subscription__c> assinaturas, Map<Id, List<Asset>> mapAtivosPV, Resgate__c resgate) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(List<SBQQ__Subscription__c> assinaturas, Map<Id, List<Asset>> mapAtivosPV, Resgate__c resgate, String dataEncerramentoCaso) {
         SBQQ__Subscription__c subPadrao = assinaturas[0];
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = subPadrao.SBQQ__Account__r.Id_SAP_txt__c ?? subPadrao.SBQQ__Account__r.Id_SAP__c;
         pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
         pedido.ControlAccount = subPadrao.SBQQ__Product__r.Control_Account__c.toString();
+
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVRessarcimento__c);
+
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_RESSARCIMENTO_PV;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_RESSARCIMENTO;
@@ -226,16 +253,21 @@ public abstract class GerarPedidoSAPAbstract {
             }
         }
 
-        return montarPedidoRessarcimento(resgate, pedido, itens);
+        return montarPedidoRessarcimento(resgate, pedido, itens, dataEncerramentoCaso);
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias, String cardCodeFornecedor) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias, String cardCodeFornecedor, String dataEncerramentoCaso) {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = cardCodeFornecedor; 
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_RESSARCIMENTO;
         pedido.TaxExtension = taxExtension;
+
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPCRessarcimento__c);
+
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoPadrao));
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_RESSARCIMENTO_PC;
 
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
 
@@ -280,7 +312,7 @@ public abstract class GerarPedidoSAPAbstract {
             itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
         }
 
-        return montarPedidoRessarcimento(resgate, pedido, itens);
+        return montarPedidoRessarcimento(resgate, pedido, itens, dataEncerramentoCaso);
     }
 
     private Decimal valorUnitarioDiariaReembolso(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor_de_reembolso__c / totalDiarias;}

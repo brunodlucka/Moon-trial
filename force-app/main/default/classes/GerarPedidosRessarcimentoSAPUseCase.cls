@@ -95,6 +95,12 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
             Boolean ocorreuFalhaPV = false;
 
             if (!diariasUtilizadasPorAssinaturaMap.isEmpty()) {
+
+                String casoId = resgate.Caso__c;
+
+                DateTime dataEncerramentoCaso = casoId != null ? this.caseRepo.obterDataDeEncerramentoDoCaso(casoId) : null;
+                String dataEncerramentoCasoFormatada = dataEncerramentoCaso != null ? dataEncerramentoCaso.format('yyyy-MM-dd') : null;
+
                 Set<Id> assinaturaIds = diariasUtilizadasPorAssinaturaMap.keySet();
                 List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(assinaturaIds);
                 Account conta = this.accountRepo.obterPorId(assinaturas[0].SBQQ__Account__c);
@@ -132,7 +138,7 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
                             PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeFornecedor);
                         
                             if (pedidoCompra == null)
-                                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias, cardCodeFornecedor));
+                                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias, cardCodeFornecedor, dataEncerramentoCasoFormatada));
             
                             if (pedidoCompra.pedidoCriado()) this.docEntryPC = pedidoCompra.DocEntry;
                             else ocorreuFalhaPC = true;
@@ -155,7 +161,7 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
                         PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
     
                         if (pedidoVenda == null)
-                            pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinaturas, this.mapAtivosPV, resgate));
+                            pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinaturas, this.mapAtivosPV, resgate, dataEncerramentoCasoFormatada));
         
                         if (pedidoVenda.pedidoCriado()) this.docEntryPV = pedidoVenda.DocEntry;
                         else ocorreuFalhaPV = true;

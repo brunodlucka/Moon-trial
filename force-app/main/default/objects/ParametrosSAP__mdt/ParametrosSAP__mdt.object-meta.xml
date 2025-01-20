@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Junior Zandrowski - 17/01/2025
+
+MDT criado para atender a US 8922 e guardar valores de Prazo Padrão, porém, criado com nome genérico para englobar futuras necessidades de parametrização do SAP.</description>
+    <label>Parâmetros SAP</label>
+    <pluralLabel>Parâmetros SAP</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>
