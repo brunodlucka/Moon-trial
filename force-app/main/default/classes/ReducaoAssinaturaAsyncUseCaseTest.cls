@@ -40,7 +40,9 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         carta1.DocEntry_SAP__c = '123123';
         insert carta1;
         
-        TestUtils.criarResgateDeCredito(resgate, carta1, conta, 200, true);
+        Resgate_de_Credito__c resgateCred = TestUtils.criarResgateDeCredito(resgate, carta1, conta, 200, false);
+        resgateCred.RecordTypeId = ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE;
+        insert resgateCred;
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 

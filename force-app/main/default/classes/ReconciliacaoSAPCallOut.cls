@@ -23,6 +23,42 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         };
     }
 
+    public Reconciliation montarCorpoComParcelinhas(ComandoInterface comando, Set<Integer> parcelinhasParaDescontar) {
+        Reconciliation reconciliacao = new Reconciliation();
+
+        reconciliacao.ReconDate = String.valueOf(Date.today());
+        reconciliacao.CardOrAccount = 'coaCard';
+        reconciliacao.InternalReconciliationOpenTransRows = new List<InternalReconciliationOpenTransRow>();
+
+        Decimal valorParaAbaterParcelinha = (comando.getReconcileAmount() / parcelinhasParaDescontar.size()).setScale(6, RoundingMode.DOWN);
+        Decimal valorRecalculado = valorParaAbaterParcelinha * parcelinhasParaDescontar.size();
+
+        for (Integer numParcelinha : parcelinhasParaDescontar) {
+            InternalReconciliationOpenTransRow dadosParcelao = new InternalReconciliationOpenTransRow();
+            dadosParcelao.ShortName = comando.getShortName();
+            dadosParcelao.SrcObjTyp = '13';
+            dadosParcelao.Selected = 'tYES';
+            dadosParcelao.TransRowId = numParcelinha - 1; // conceito transRowId a parcela 1 = 0.
+            dadosParcelao.SrcObjAbs = comando.getSrcObjAbsParcelaUnica();
+            dadosParcelao.TransId = comando.getTransIdParcelaUnica();
+            dadosParcelao.CreditOrDebit = 'codCredit';
+            dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+            reconciliacao.InternalReconciliationOpenTransRows.add(dadosParcelao);
+        }
+        
+        InternalReconciliationOpenTransRow dadosCartaDeCredito = new InternalReconciliationOpenTransRow();
+        dadosCartaDeCredito.ShortName = comando.getShortName();
+        dadosCartaDeCredito.SrcObjTyp = '14';
+        dadosCartaDeCredito.Selected = 'tYES';
+        dadosCartaDeCredito.SrcObjAbs = comando.getSrcObjAbsCartaCredito();
+        dadosCartaDeCredito.TransId = comando.getTransIdCartaCredito();
+        dadosCartaDeCredito.CreditOrDebit = 'codDebit';
+        dadosCartaDeCredito.ReconcileAmount = valorRecalculado;
+        reconciliacao.InternalReconciliationOpenTransRows.add(dadosCartaDeCredito);
+
+        return reconciliacao;
+    }
+
     public Reconciliation montarCorpo(ComandoInterface comando) {
         Reconciliation reconciliacao = new Reconciliation();
 
@@ -95,6 +131,21 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
     }
 
+    public ReconciliationResponse criarReconciliacaoPorParcelinha(ComandoInterface comando, Set<Integer> parcelinhasParaDescontar) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(montarCorpoComParcelinhas(comando, parcelinhasParaDescontar)))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
     public interface ComandoInterface {
         String getShortName();
         Integer getSrcObjAbsParcelaUnica();
@@ -122,5 +173,6 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         public Integer TransId { get; set; }
         public String CreditOrDebit { get; set; }
         public Decimal ReconcileAmount { get; set; }
+        public Integer TransRowId { get; set; }
     }
 }

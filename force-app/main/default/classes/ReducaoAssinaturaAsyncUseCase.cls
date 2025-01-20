@@ -49,6 +49,9 @@ public class ReducaoAssinaturaAsyncUseCase {
         ParcelaSAPCallout.Parcela parcelaoAtual;
         Map<String, ParcelaSAPCallout.Parcelinha> mapParcelinhasAtual = new Map<String, ParcelaSAPCallout.Parcelinha>();
 
+        Set<Integer> parcelasMultaParaDescontar = new Set<Integer>();
+        Set<Integer> parcelasParaDescontar = new Set<Integer>();
+
         public ReducaoAssinaturaAsync(Id assinaturaId, Id itemDeManutencaoMultaId, Id itemDeManutencaoValoresPagosId, Id itemDeManutencaoAbatimentoMensalidadeId, Id itemDeManutencaoAbatimentoMultaId, Id quoteLineAtualId, Integer ciclosRestantes) {
             this.itemDeManutRepo = new ItemDeManutencaoRepository();
             this.subRepo = new SubscriptionRepository();
@@ -188,6 +191,11 @@ public class ReducaoAssinaturaAsyncUseCase {
                 parametrosMulta.itemMulta = this.itemDeManutencaoMulta;
                 parametrosMulta.assinatura = this.assinatura;
                 new GerarParcelaMultaSAPUseCase(parametrosMulta).iniciar();
+
+                if (temAbatimentoEmMulta() && String.isNotEmpty(this.itemDeManutencaoMulta.DocEntry__c)) {
+                    for (Integer i = 1; i <= this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c; i++)
+                        this.parcelasMultaParaDescontar.add(i);
+                }
             }
         }
 
@@ -280,6 +288,8 @@ public class ReducaoAssinaturaAsyncUseCase {
                     } else {
                         parcelinhaCustom.DueDate = pAtual.DueDate;
                         parcelinhaCustom.abatimentoTotal = false;
+
+                        this.parcelasParaDescontar.add(indexParcelinha + 1);
                     }
 
                     mapParcelinhasNovas.put(indexParcelinha + 1, parcelinhaCustom);
@@ -324,7 +334,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                 // verifica se a carta de credito criada tem DocEntry preenchido para reconciliação
                 if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito.DocEntry_SAP__c)) {
                     for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
-                        ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarComResposta(montarComando(resCredito));
+                        ReconciliacaoSAPCallOut.ReconciliationResponse response = criarReconciliacao(resCredito);
                         if (String.isNotEmpty(response?.ReconNum)) 
                             resCredito.ReconNum__c = response.ReconNum;
                     }
@@ -332,18 +342,24 @@ public class ReducaoAssinaturaAsyncUseCase {
             }
         }
 
-        private ComandoReconciliacao montarComando(Resgate_de_Credito__c resgateCredito) {
+        private ReconciliacaoSAPCallOut.ReconciliationResponse criarReconciliacao(Resgate_de_Credito__c resgateCredito) {
             String docEntryCC = this.cartaDeCredito.DocEntry_SAP__c;
             String transNumCC = this.cartaDeCredito.TransNum_SAP__c;
 
             String docEntryParcela;
             String transNumParcela;
+            Set<Integer> parcelinhasDesc = new Set<Integer>();
+
             if (resgateCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE) {
                 docEntryParcela = this.quoteLineNova.DocEntry__c;
                 transNumParcela = this.quoteLineNova.TransNum__c;
+
+                parcelinhasDesc = this.parcelasParaDescontar;
             } else if (resgateCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA) {
                 docEntryParcela = this.itemDeManutencaoMulta.DocEntry__c;
                 transNumParcela = this.itemDeManutencaoMulta.TransNum__c;
+                
+                parcelinhasDesc = this.parcelasMultaParaDescontar;
             }
             
             ComandoReconciliacao comando = new ComandoReconciliacao();
@@ -356,7 +372,8 @@ public class ReducaoAssinaturaAsyncUseCase {
             comando.srcObjAbsParcelaUnica = String.isNotEmpty(docEntryParcela) ? Integer.valueOf(docEntryParcela) : 0;
             comando.transIdParcelaUnica = String.isNotEmpty(transNumParcela) ? Integer.valueOf(transNumParcela) : 0;
 
-            return comando;
+            ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, parcelinhasDesc);
+            return response;
         }
 
         private void lancarDescontosNovoParcelao(Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhas) {
@@ -404,6 +421,10 @@ public class ReducaoAssinaturaAsyncUseCase {
             
             if (!itensDesconto.isEmpty()) {
                 for (Item_de_manutencao__c iDesconto : itensDesconto) {
+                    // desconsidera o abatimento mensalidade vinculado a carta de redução, esse é integrado via reconciliação de crédito.
+                    if (this.cartaDeCredito?.Id != null && this.cartaDeCredito.Id == iDesconto.CartaDeCredito__c)
+                        continue;
+
                     desconto = new PagamentosRecebidosSAPCallout.Desconto();
                     listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
                     Decimal totalDesconto = iDesconto.ValorTotal__c - iDesconto.ValorUtilizado__c;
@@ -411,7 +432,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                     Decimal valorDescontoRateado = 0;
 
                     if (mapParcelinhas.size() - quantidadeParcelinhasAbatidas >= ciclos) {
-                        valorDescontoRateado = (totalDesconto / (mapParcelinhas.size() - quantidadeParcelinhasAbatidas)).setScale(2, RoundingMode.DOWN);
+                        valorDescontoRateado = (totalDesconto / (mapParcelinhas.size() - quantidadeParcelinhasAbatidas)).setScale(6, RoundingMode.DOWN);
                         totalDesconto = valorDescontoRateado * (mapParcelinhas.size() - quantidadeParcelinhasAbatidas);
 
                         for (Integer parcelaInicio = quantidadeParcelinhasAbatidas + 1; parcelaInicio <= mapParcelinhas.size(); parcelaInicio++) {
@@ -487,6 +508,10 @@ public class ReducaoAssinaturaAsyncUseCase {
 
         private Boolean temItemDeMulta() {
             return this.itemDeManutencaoMulta != null;
+        }
+
+        private Boolean temAbatimentoEmMulta() {
+            return this.itemDeManutencaoAbatimentoMulta != null;
         }
 
         private Boolean temItemDeValoresPagos() {
