@@ -119,47 +119,5 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         this.itemDeManutRepo.cadastrar(this.itemDeManutencao);
     }
 
-    protected virtual void realizarOperacoesSAP() {
-        PagamentosRecebidosSAPCallout.Desconto response = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(montarPayloadDescontoSAP());
-        this.itemDeManutencao.DocEntry__c = response.DocEntry;
-        this.itemDeManutencao.DocNum__c = response.DocNum;
-        this.itemDeManutencao.TransNum__c = response.TransNum;
-    }
-
-    private PagamentosRecebidosSAPCallout.Desconto montarPayloadDescontoSAP() {
-        PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-        desconto.PaymentInvoices = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
-
-        desconto.CardCode = this.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinatura.SBQQ__Account__r.Id_SAP__c;
-        desconto.BPLID = 1;
-        desconto.DocType  = 'C';
-        desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-        desconto.CashAccount = '441010002';
-        desconto.DocDate = String.valueOf(Datetime.now());
-        desconto.DueDate = String.valueOf(Datetime.now());
-        desconto.CashSum = this.valorTotalDesconto;
-        desconto.JournalRemarks = this.itemDeManutencao.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO ? 'Desconto de retenção na assinatura ' + assinatura.Name : 'Abatimento de mensalidades na assinatura ' + assinatura.Name;
-
-        if (this.parcelinhasParaDescontar != null) {
-            for (Integer numParcelinha : this.parcelinhasParaDescontar) {
-                PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-                paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;
-                paymentInvoices.InvoiceType = 'it_Invoice';
-                paymentInvoices.SumApplied = this.valorTotalDesconto / this.ciclosDescontados;
-                paymentInvoices.InstallmentId = numParcelinha;
-                paymentInvoices.DistributionRule = '11212200';
-                desconto.PaymentInvoices.add(paymentInvoices);
-            }
-        } else {
-            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-            paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;
-            paymentInvoices.InvoiceType = 'it_Invoice';
-            paymentInvoices.SumApplied = desconto.CashSum;
-            paymentInvoices.InstallmentId = 1;
-            paymentInvoices.DistributionRule = '11212200';
-            desconto.PaymentInvoices.add(paymentInvoices);
-        }
-
-        return desconto;
-    }
+    protected abstract void realizarOperacoesSAP();
 }

@@ -98,6 +98,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
                     if (calculadora.itemDeManutencaoAbatimentoMensalidade != null) {
                         this.itemDeManutencaoAbatimentoMensalidade = calculadora.itemDeManutencaoAbatimentoMensalidade;
+                        this.itemDeManutencaoAbatimentoMensalidade.CartaDeCredito__c = cartaCreditoReducao.Id;
                         itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalidade);
                         resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE, cartaCreditoReducao.Id, resgateReducao.Id, cartaCreditoReducao.Conta__c, this.itemDeManutencaoAbatimentoMensalidade.ValorTotal__c));
                     }

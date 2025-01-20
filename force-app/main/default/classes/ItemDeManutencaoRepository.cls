@@ -149,7 +149,8 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         ValorPercentual__c,
                         Valor__c,
                         ValorTotal__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        CartaDeCredito__c
                     FROM Item_de_manutencao__c
                     WHERE Assinatura__c =: assinaturaId
                     AND RecordTypeId IN: tiposDesconto
