@@ -306,7 +306,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             this.GroupCode = fornecedor ? 114 : 113;
             this.CardType = fornecedor ? CARD_TYPE_FORNECEDOR : CARD_TYPE;
             this.Phone1 = conta.Phone;
-            this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+            this.CardCode = fornecedor ? conta.IDSAPFornecedor__c : conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.Cellular = conta.Celular__c;
             this.EmailAddress = conta.Email__c;
             this.CardName = StringUtils.removerCaracterEspecial(conta?.Name?.toUpperCase());
@@ -324,7 +324,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.State = StringUtils.removerCaracterEspecial(conta?.BillingState?.toUpperCase());
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
             enderecoBilling.Country = PAIS;
-            enderecoBilling.BPCode = this.CardCode;
+            enderecoBilling.BPCode = fornecedor ? conta.IDSAPFornecedor__c : this.CardCode;
             enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
