@@ -52,14 +52,27 @@ public class ProcessoRetryObterParcelaSAPUseCase {
 
                 quoteLineRepo.atualizar(linha);
 
-            }else {
-                if((tentativa + 1) < 10){
-                    event.Tentativa__c = tentativa ++;
+            }else {                
+                Decimal tentativaIncrementada = tentativa + 1;
+
+                if(tentativaIncrementada < 10){
+                    event.Tentativa__c = tentativaIncrementada;
                     EventBus.publish(event);
                 }
             }
         } catch (Exception ex) {
+            String message = ex.getMessage();
             log.excecao(ex);
+
+            if (message.contains('Read timed out')) {
+
+                Decimal tentativaIncrementada = tentativa + 1;
+
+                if(tentativaIncrementada < 10){
+                    event.Tentativa__c = tentativaIncrementada;
+                    EventBus.publish(event);
+                }
+            }
         }
         
     }
