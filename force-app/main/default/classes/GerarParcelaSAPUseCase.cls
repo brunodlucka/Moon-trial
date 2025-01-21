@@ -60,7 +60,8 @@ public class GerarParcelaSAPUseCase {
                         parcela = this.parcelaSAPCallout.criarParcela(parcela);
                     } catch (Exception ex) {
                         String message = ex.getMessage();
-                        if (ex instanceof System.LimitException && message.contains('Read timed out')) {
+
+                        if (message.contains('Read timed out')) {
      
                             ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
                             event.QuoteLineId__c = linha.Id;
