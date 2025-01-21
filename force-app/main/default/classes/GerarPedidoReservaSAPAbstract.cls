@@ -27,7 +27,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected final String USAGE_COMPRA_HOTEL_POOL = '37';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
-    protected final String NUM_AT_CARD = 'Conversão de diárias da Assinatura Nº';
+    protected final String NUM_AT_CARD_PV = System.Label.textoParaPVDeReserva;
+    protected final String NUM_AT_CARD_PC = System.Label.textoParaPCDeReserva;
+
+    protected ParametrosSAP__mdt prazosSAP; 
 
     public GerarPedidoReservaSAPAbstract(List<Resgate__c> resgates) {
         this.resgates = resgates;
@@ -40,6 +43,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
+        this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
     }
 
     public abstract void executar();
@@ -86,18 +90,23 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
-        SBQQ__Subscription__c subPadrao = lstAssinaturas[0]; 
+        SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
+
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVReserva__c);
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber;
-        pedido.DocDueDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
-        pedido.DocDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
-        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c+'. Resgate número = ' + resgate.Name;
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.TaxDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
+        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PV;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
         pedido.U_Mon_Resgate = resgate.Name;
+        pedido.U_Mon_Reserva = resgate.Numero_da_reserva__c;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = USAGE_MARCACAO_RESERVA;
@@ -171,18 +180,23 @@ public abstract class GerarPedidoReservaSAPAbstract {
         Date checkOut = resgate.Check_out__c.date();
         Integer totalNoites = checkIn.daysBetween(checkOut);
 
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVReserva__c);
+
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();        
         pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
         //pedido.CardCode = 'AH-38243'; // informando um CardCode valido no SAP DEV....
         pedido.Comments = 'Reserva Omnibees de ' + totalNoites + ' diárias';
-        pedido.DocDueDate = String.valueOf(resgate.Check_out__c); 
-        pedido.DocDate = String.valueOf(Datetime.now()); 
-        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c + '. Resgate número = ' + resgate.Name;
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.TaxDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
+        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PC;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
         pedido.U_Mon_Resgate = resgate.Name;
+        pedido.U_Mon_Reserva = resgate.Numero_da_reserva__c;
 
         String usage;
         if (hotelPool(resgate)) {

@@ -308,4 +308,13 @@ public class CaseRepository extends AbstractRepository {
 
         return null;
     }
+
+    public DateTime obterDataDeEncerramentoDoCaso(String Id){
+
+        List<Case> caso = [SELECT ClosedDate FROM Case WHERE Id = :Id];
+
+        if (!caso.isEmpty()) return caso[0].ClosedDate;
+
+        return null;
+    } 
 }

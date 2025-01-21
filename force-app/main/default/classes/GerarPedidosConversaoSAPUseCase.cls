@@ -13,15 +13,16 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
     }
 
     public override void executar() {
-        List<Resgate__c> resgates = new List<Resgate__c>();
+        List<Id> resgateIds = new List<Id>();
 
         for (Resgate__c resgate : this.resgates) {
             if (concluiuResgate(resgate, this.oldRecordMap)) {
-                resgates.add(resgate);
+                resgateIds.add(resgate.Id);
             }
         }
 
-        if (!resgates.isEmpty()) {
+        if (!resgateIds.isEmpty()) {
+            List<Resgate__c> resgates = this.resgateRepo.obterPorIds(resgateIds);
             System.enqueueJob(new GerarPedidosConversaoSAPUseCase(resgates));
         }
     }
@@ -100,6 +101,8 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
         SBQQ__Subscription__c Assinatura = this.assinaturasPorIdMap.values()[0];
         String cardCodeConta = resgate.Conta__r.Id_SAP_txt__c ?? resgate.Conta__r.Id_SAP__c;
         String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
+        DateTime dataEncerramentoCaso = this.caseRepo.obterDataDeEncerramentoDoCaso(resgate.Caso__c);
+        String dataEncerramentoCasoFormatada = dataEncerramentoCaso != null ? dataEncerramentoCaso.format('yyyy-MM-dd') : null;
 
         preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaMap);
 
@@ -110,7 +113,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
                 PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodePC);
                 
                 if (pedidoCompra == null)
-                    pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate, mapAtivosPC));
+                    pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate, mapAtivosPC, dataEncerramentoCasoFormatada));
                     
                 if (pedidoCompra.pedidoCriado()) docEntryPC = pedidoCompra.DocEntry;
                 else ocorreuFalhaPC = true;
@@ -130,7 +133,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
                 PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
 
                 if (pedidoVenda == null)
-                    pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate, mapAtivosPV));
+                    pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate, mapAtivosPV, dataEncerramentoCasoFormatada));
 
                 if (pedidoVenda.pedidoCriado()) docEntryPV = pedidoVenda.DocEntry;
                 else ocorreuFalhaPV = true;
