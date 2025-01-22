@@ -51,7 +51,8 @@ public class ResgateRepository extends AbstractRepository {
                                             ValorComplemento__c,
                                             CancelamentoComMulta__c,
                                             DataProximoVencimento__c,
-                                            Valor_de_reembolso__c
+                                            Valor_de_reembolso__c,
+                                            ValorDeUtilizacao__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -105,7 +106,8 @@ public class ResgateRepository extends AbstractRepository {
                         ValorComplemento__c,
                         CancelamentoComMulta__c,
                         DataProximoVencimento__c,
-                        Valor_de_reembolso__c
+                        Valor_de_reembolso__c,
+                        ValorDeUtilizacao__c
                 FROM Resgate__c
                 WHERE Id IN: resgatesIds];
     }
@@ -140,7 +142,8 @@ public class ResgateRepository extends AbstractRepository {
                                             IdVindiComplemento__c,
                                             QuantidadeParcelasComplemento__c,
                                             ValorComplemento__c,
-                                            CancelamentoComMulta__c
+                                            CancelamentoComMulta__c,
+                                            ValorDeUtilizacao__c
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
                                     AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
@@ -218,7 +221,8 @@ public class ResgateRepository extends AbstractRepository {
                         IdVindiComplemento__c,
                         ValorComplemento__c,
                         ValorComplementoSemMargem__c,
-                        QuantidadeParcelasComplemento__c
+                        QuantidadeParcelasComplemento__c,
+                        ValorDeUtilizacao__c 
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
@@ -255,7 +259,8 @@ public class ResgateRepository extends AbstractRepository {
                     CancelamentoComMulta__c,
                     Valor__c,
                     Pontuacao_da_reserva__c,
-                    RecordTypeId
+                    RecordTypeId,
+                    ValorDeUtilizacao__c
             FROM Resgate__c 
             WHERE Id IN: setResgatesId];
     }
@@ -287,7 +292,8 @@ public class ResgateRepository extends AbstractRepository {
                         CancelamentoComMulta__c,
                         Valor__c,
                         Pontuacao_da_reserva__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        ValorDeUtilizacao__c 
                 FROM Resgate__c 
                 WHERE Numero_da_reserva__c IN: setNumerosReserva];
     }

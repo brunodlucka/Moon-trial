@@ -175,7 +175,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '53' : USAGE_COMPRA_CONVERSAO;
-                item.UnitPrice = calcularValorUnitarioDiaria(resgate.Valor__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
+                item.UnitPrice = calcularValorUnitarioDiaria(resgate.ValorDeUtilizacao__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
                 itens.add(item);
@@ -294,7 +294,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? '53' : USAGE_RESSARCIMENTO;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
-                item.UnitPrice = calcularValorUnitarioDiaria(resgate.Valor__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
+                item.UnitPrice = calcularValorUnitarioDiaria(resgate.ValorDeUtilizacao__c, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.U_TypeId = UM;
