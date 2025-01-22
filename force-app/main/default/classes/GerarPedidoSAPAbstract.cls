@@ -188,7 +188,7 @@ public abstract class GerarPedidoSAPAbstract {
         // se no exemplo a reserva der 1000,00 e o valor somando der 1000,01, o valor vai ser somado negativo 0,01
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
         // isso minimiza o erro de rateio no arredondamento
-        if(resgate.Valor__c - valorTotalResgateRateado != 0) {
+        if(resgate.ValorDeUtilizacao__c - valorTotalResgateRateado != 0) {
             itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
         }
 
@@ -308,7 +308,7 @@ public abstract class GerarPedidoSAPAbstract {
         // se no exemplo a reserva der 1000,00 e o valor somando der 1000,01, o valor vai ser somado negativo 0,01
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
         // isso minimiza o erro de rateio no arredondamento
-        if(resgate.Valor__c - valorTotalResgateRateado != 0) {
+        if(resgate.ValorDeUtilizacao__c - valorTotalResgateRateado != 0) {
             itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
         }
 
