@@ -1,16 +1,63 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
-		<name>ApexClass</name>
+		<members>GrupoGerenciaDeVendasSubordinados</members>
+		<members>GrupoListaVisualizacaoInterna</members>
+		<name>Group</name>
 	</types>
 	<types>
-		<members>Resgate__c.ValorDeUtilizacao__c</members>
-		<name>CustomField</name>
+		<members>Account.Contas_Clientes</members>
+		<members>Account.Contas_Ex_Clientes</members>
+		<members>Account.Contas_PJ</members>
+		<members>Account.Contas_Prospects</members>
+		<members>Account.Minhas_contas</members>
+		<members>Account.Todas_as_Contas</members>
+		<members>Contact.AllContacts</members>
+		<members>Contact.Contatos_Dependentes</members>
+		<members>Contact.Todos_os_Contatos_Dependente</members>
+		<members>Contact.Todos_os_Contatos_Principal</members>
+		<members>Opportunity.Abandono_de_Carrinho</members>
+		<members>Opportunity.AllOpportunities</members>
+		<members>Opportunity.Analise_de_Credito</members>
+		<members>Opportunity.BiometriaPendente</members>
+		<members>Opportunity.ClosingNextMonth</members>
+		<members>Opportunity.ClosingThisMonth</members>
+		<members>Opportunity.Default_Opportunity_Pipeline</members>
+		<members>Opportunity.Ganhas_hoje</members>
+		<members>Opportunity.HF_Pipeline_de_Oportunidades</members>
+		<members>Opportunity.HF_Pipeline_de_Oportunidades_Site</members>
+		<members>Opportunity.Lista_Oportunidades_Marketing</members>
+		<members>Opportunity.MyOpportunities</members>
+		<members>Opportunity.NewThisWeek</members>
+		<members>Opportunity.Oportunidades_Pendenciadas</members>
+		<members>Opportunity.Oportunidades_Reprovadas</members>
+		<members>Opportunity.Parceios_externos_Sicoob</members>
+		<members>Opportunity.PreAnaliseDeCredito</members>
+		<members>Opportunity.Validacao_de_dados_bancarios</members>
+		<members>Opportunity.Won</members>
+		<members>SBQQ__CustomAction__c.SBQQ__All</members>
+		<members>SBQQ__QuoteLine__c.All</members>
+		<members>SBQQ__Quote__c.SBQQ__All</members>
+		<members>SBQQ__Quote__c.SESUA</members>
+		<name>ListView</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>PermissoesDeObjetoParceirosExternos</members>
+		<members>Permissoes_do_sistema_Permissoes_basicas</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Minimum Access - Salesforce</members>
+		<name>Profile</name>
+	</types>
+	<types>
+		<members>Externo_1</members>
+		<members>ParceiroExterno</members>
+		<name>Role</name>
+	</types>
+	<types>
+		<members>Opportunity</members>
+		<name>SharingRules</name>
+	</types>
+	<version>63.0</version>
 </Package>
