@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>GrupoGerenciaDeVendasSubordinados</members>
 		<members>GrupoListaVisualizacaoInterna</members>
 		<name>Group</name>
 	</types>
@@ -54,5 +55,9 @@
 		<members>ParceiroExterno</members>
 		<name>Role</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>Opportunity</members>
+		<name>SharingRules</name>
+	</types>
+	<version>63.0</version>
 </Package>
