@@ -8,11 +8,22 @@
     <columns>OPPORTUNITY.CREATED_DATE</columns>
     <columns>OPPORTUNITY.CLOSE_DATE</columns>
     <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>Parecer_do_Analista__c</columns>
+    <columns>Carencia__c</columns>
+    <columns>Limite_de_Credito__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>OPPORTUNITY.STAGE_NAME</field>
         <operation>equals</operation>
         <value>Análise de Crédito</value>
     </filters>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Padrao</value>
+    </filters>
     <label>Análise de Crédito</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

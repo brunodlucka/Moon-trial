@@ -10,4 +10,7 @@
     <columns>ACCOUNT.LAST_UPDATE</columns>
     <filterScope>Everything</filterScope>
     <label>Todas as Contas</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

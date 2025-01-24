@@ -12,5 +12,13 @@
         <operation>equals</operation>
         <value>Abandono de Carrinho</value>
     </filters>
-    <label>Abandono de Carrinho</label>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>equals</operation>
+        <value>Oportunidade Nova</value>
+    </filters>
+    <label>Novo Abandono de Carrinho</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

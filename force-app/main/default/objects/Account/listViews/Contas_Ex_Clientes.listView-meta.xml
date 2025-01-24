@@ -15,4 +15,7 @@
         <value>Ex-Cliente</value>
     </filters>
     <label>Contas - Ex Clientes</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

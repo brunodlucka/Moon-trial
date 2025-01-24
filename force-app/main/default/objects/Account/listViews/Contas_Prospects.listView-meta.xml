@@ -15,4 +15,7 @@
         <value>Prospect</value>
     </filters>
     <label>Contas - Prospects</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

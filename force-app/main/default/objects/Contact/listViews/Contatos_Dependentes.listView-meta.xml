@@ -12,4 +12,7 @@
         <value>Contact.Dependente</value>
     </filters>
     <label>Contatos Dependentes</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

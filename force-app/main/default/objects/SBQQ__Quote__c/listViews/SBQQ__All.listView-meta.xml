@@ -12,6 +12,10 @@
     <columns>SBQQ__Status__c</columns>
     <columns>SBQQ__ExpirationDate__c</columns>
     <columns>UPDATEDBY_USER</columns>
+    <columns>Desconto_cupom__c</columns>
     <filterScope>Everything</filterScope>
     <label>Todos</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

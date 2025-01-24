@@ -29,4 +29,17 @@ Essa regra de compartilhamento concede acesso de leitura para todas as oportunid
             <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
         </sharedFrom>
     </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Parceiros_externos_Montreal</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>30/12/2024 - Heitor Bresola
+Essa regra de compartilhamento concede acesso de leitura para todas as oportunidades à todos os usuários externos. Usuários externos tem suas limitações de visualização através de listviews.</description>
+        <label>Parceiros externos Montreal</label>
+        <sharedTo>
+            <role>ParceiroExterno</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
 </SharingRules>

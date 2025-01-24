@@ -14,4 +14,7 @@
         <value>Validação de Dados Bancários</value>
     </filters>
     <label>Validação de dados bancários</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>

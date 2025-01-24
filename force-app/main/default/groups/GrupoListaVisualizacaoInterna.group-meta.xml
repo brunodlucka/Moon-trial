@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>17/12/2024 - Heitor 
+Grupo criado para que as list views sejam compartilhadas apenas com usuárias internos.</description>
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <name>Grupo lista de visualização interna</name>
+</Group>

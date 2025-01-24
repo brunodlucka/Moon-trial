@@ -34,4 +34,7 @@
         <value>MSilva</value>
     </filters>
     <label>Ganhas hoje</label>
+    <sharedTo>
+        <group>GrupoListaVisualizacaoInterna</group>
+    </sharedTo>
 </ListView>
