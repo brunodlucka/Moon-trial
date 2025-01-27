@@ -44,8 +44,9 @@ global class AssinaturaMontrealUseCase {
             }
 
             Account contaExistente = accountRepo.obterPeloCPF(cpfRecebido);
+            Boolean parceiroExterno = (assinaturaRequest.dadosOrigem != null);
 
-            if (isProspect(contaExistente)) {
+            if (prospectOUCliente(contaExistente, parceiroExterno)) {
                 Contact contatoPrincipalDaContaExistente = contactRepo.obterContatoPrincipalDa(contaExistente);
                 List<String> fases = new List<String>{OpportunityPickListsValues.ANALISE_CREDITO, OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS, OpportunityPickListsValues.PENDENTE};
                 List<Opportunity> oportunidadesExistentes = opportunityRepo.obterPor(contaExistente.Id, fases);
@@ -113,7 +114,9 @@ global class AssinaturaMontrealUseCase {
         gravarLog(assinaturaRequest, cotacao.Id, JSON.serialize(assinaturaResponse));
     }
 
-    private Boolean isProspect(Account conta){return conta != null && conta.Type == AccountPickListsValues.PROSPECT;}
+    private Boolean prospectOUCliente(Account conta, Boolean parceiroExterno){
+        return conta != null && (conta.Type == AccountPickListsValues.PROSPECT || conta.Type == AccountPickListsValues.EX_CLIENTE || (conta.Type == AccountPickListsValues.CLIENTE && parceiroExterno));
+    }
 
     private void gravarLog(Request assinaturaRequest, Id quote, String bodyResposta) {
         String body = JSON.serialize(assinaturaRequest);
@@ -224,8 +227,9 @@ global class AssinaturaMontrealUseCase {
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         if(assinaturaRequest.dadosOrigem != null){
             oportunidade.Origem_da_Oportunidade__c = assinaturaRequest.dadosOrigem.codigoOrigem;
-            oportunidade.Id_parceiro_externo__c = assinaturaRequest.dadosOrigem.codigoParceiro;
-            oportunidade.Id_vendedor_externo__c = assinaturaRequest.dadosOrigem.codigoVendedor;
+            oportunidade.Id_parceiro_externo__c    = assinaturaRequest.dadosOrigem.codigoParceiro;
+            oportunidade.Id_vendedor_externo__c    = assinaturaRequest.dadosOrigem.codigoVendedor;
+            oportunidade.Subsidiary__c             = assinaturaRequest.dadosOrigem.codigoFilial;
         }
     }
 
@@ -300,6 +304,7 @@ global class AssinaturaMontrealUseCase {
         public String codigoParceiro;
         public String codigoVendedor;
         public String codigoOrigem;
+        public String codigoFilial;
     }
 
     global class Response {
