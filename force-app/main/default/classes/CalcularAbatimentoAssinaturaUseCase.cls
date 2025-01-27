@@ -4,36 +4,74 @@
  * Data: 02/01/2025
  */
 public class CalcularAbatimentoAssinaturaUseCase {
-    SBQQ__Subscription__c assinatura;
-    Case casoManutencao;
+    SBQQ__QuoteLine__c linhaProdutoAtual;
+    SBQQ__QuoteLine__c linhaProdutoNovo;
     Integer ciclosRestantes;
     Decimal valorCreditoGerado;
     Decimal valorMulta;
-    Integer novaQuantidadeDiarias;
+    Integer novaQuantidadeDiariasProdutoAtual;
+    Integer novaQuantidadeDiariasProdutoNovo;
+
+    Case casoManutencao;
+
+    SBQQ__Subscription__c assinaturaAtual;
+    SBQQ__Subscription__c assinaturaNova;
 
     ItemDeManutencaoFactory factoryItem;
-    public Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidade;
+    public Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
+    public Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoNovo;
     public Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
 
-    public CalcularAbatimentoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case casoManutencao, Decimal valorCreditoGerado, Integer ciclosRestantes, Decimal valorMulta, Integer novaQuantidadeDiarias) {
-        this.assinatura = assinatura;
+    SubscriptionRepository subRepo;
+
+    /**
+     * Quando envolver apenas um produto, utilizar o linhaProdutoAtual e passar o linhaProdutoNovo como null.
+     * Utilizar o produtoNovo apenas quando for Up/Down, onde será criada uma nova linha de cotação.
+     */
+    public CalcularAbatimentoAssinaturaUseCase(SBQQ__QuoteLine__c linhaProdutoAtual, SBQQ__QuoteLine__c linhaProdutoNovo, 
+                                                Case casoManutencao, Decimal valorCreditoGerado, Integer ciclosRestantes, 
+                                                Decimal valorMulta, Integer novaQuantidadeDiariasProdutoAtual, 
+                                                Integer novaQuantidadeDiariasProdutoNovo) {
+        this.linhaProdutoAtual = linhaProdutoAtual;
+        this.linhaProdutoNovo = linhaProdutoNovo;
         this.casoManutencao = casoManutencao;
         this.valorCreditoGerado = valorCreditoGerado;
         this.ciclosRestantes = ciclosRestantes;
         this.valorMulta = valorMulta;
-        this.novaQuantidadeDiarias = novaQuantidadeDiarias;
+        this.novaQuantidadeDiariasProdutoAtual = novaQuantidadeDiariasProdutoAtual;
+        this.novaQuantidadeDiariasProdutoNovo = novaQuantidadeDiariasProdutoNovo;
+        this.subRepo = new SubscriptionRepository();
+
+        this.assinaturaAtual = this.subRepo.obterPorLinhasDeCotacaoTodosStatus(new Set<Id> { linhaProdutoAtual.Id })[0];
+
+        if (linhaProdutoNovo != null) 
+            this.assinaturaNova = this.subRepo.obterPorLinhasDeCotacao(new Set<Id> { linhaProdutoNovo.Id })[0];
     }
 
-    public void executar() {          
-        this.factoryItem = new ItemDeManutencaoFactory(this.assinatura, this.casoManutencao);
+    public void executar() {   
+        // cria o item de manutencao de abatimento para o produto atual que sofreu downgrade
+        if (this.novaQuantidadeDiariasProdutoAtual != null && this.novaQuantidadeDiariasProdutoAtual > 0) {
+            this.factoryItem = new ItemDeManutencaoFactory(this.assinaturaAtual, this.casoManutencao);
+            Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoAtual, this.novaQuantidadeDiariasProdutoAtual);
+            Decimal valorTotalAbatimento = (amount * this.ciclosRestantes).setScale(2);
+            this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, this.ciclosRestantes, valorTotalAbatimento, amount);
+            this.valorCreditoGerado -= valorTotalAbatimento;
+        }       
+        
+        // cria o item de manutencao de abatimento para o produto novo que foi selecionado para downgrade
+        if (this.valorCreditoGerado > 0) {
+            if (this.novaQuantidadeDiariasProdutoNovo != null && this.novaQuantidadeDiariasProdutoNovo > 0) {
+                this.factoryItem = new ItemDeManutencaoFactory(this.assinaturaNova, this.casoManutencao);
+                Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoNovo, this.novaQuantidadeDiariasProdutoNovo);
+                Decimal valorTotalAbatimento = (amount * this.ciclosRestantes).setScale(2);
+                this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, this.ciclosRestantes, valorTotalAbatimento, amount);
+                this.valorCreditoGerado -= valorTotalAbatimento;
+            }
+        }
 
-        Decimal amount = calcularValorAbatimentoMensal();
-        Decimal valorTotalAbatimento = (amount * this.ciclosRestantes).setScale(2);
-        this.itemDeManutencaoAbatimentoMensalidade = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, this.ciclosRestantes, valorTotalAbatimento, amount);
-
-        this.valorCreditoGerado -= valorTotalAbatimento;
-
+        // cria o item de manutencao de abatimento para a multa gerada
         if (this.valorCreditoGerado > 0 && this.valorMulta > 0) {
+            this.factoryItem = new ItemDeManutencaoFactory(this.assinaturaAtual, this.casoManutencao);
             Decimal amountMulta = calcularValorAbatimentoMulta();
             Decimal valorTotalAbatimentoMulta = (amountMulta * this.ciclosRestantes).setScale(2);
             this.itemDeManutencaoAbatimentoMulta = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA, this.ciclosRestantes, valorTotalAbatimentoMulta, amountMulta);
@@ -41,12 +79,12 @@ public class CalcularAbatimentoAssinaturaUseCase {
     }
 
     // valor de abatimento nas mensalidades restantes
-    private Decimal calcularValorAbatimentoMensal() {
-        if ((this.assinatura.SBQQ__NetPrice__c / this.ciclosRestantes) * this.novaQuantidadeDiarias > (this.valorCreditoGerado / this.ciclosRestantes)) {
+    private Decimal calcularValorAbatimentoMensal(SBQQ__QuoteLine__c linhaProduto, Integer novaQuantidadeDiarias) {
+        if ((linhaProduto.SBQQ__NetPrice__c / this.ciclosRestantes) * novaQuantidadeDiarias > (this.valorCreditoGerado / this.ciclosRestantes)) {
             return this.valorCreditoGerado / this.ciclosRestantes;
         }
 
-        return (this.assinatura.SBQQ__NetPrice__c / this.ciclosRestantes) * this.novaQuantidadeDiarias;
+        return (linhaProduto.SBQQ__NetPrice__c / this.ciclosRestantes) * novaQuantidadeDiarias;
     }
 
     // valor de abatimento na multa

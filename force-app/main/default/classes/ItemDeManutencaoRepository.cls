@@ -222,4 +222,23 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     AND RecordTypeId IN: tiposMulta
                     AND CiclosRestantes__c > 0];
     }
+
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorCaso(Id casoId) {
+        return [SELECT Id,
+                        Name,
+                        Assinatura__c,
+                        Caso__c,
+                        Conta__c,
+                        CiclosTotais__c,
+                        CiclosUtilizados__c,
+                        CiclosRestantes__c,
+                        ValorUtilizado__c,
+                        ValorPercentual__c,
+                        Valor__c,
+                        ValorTotal__c,
+                        RecordTypeId,
+                        CartaDeCredito__c
+                    FROM Item_de_manutencao__c
+                    WHERE Caso__c =: casoId];
+    }    
 }

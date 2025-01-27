@@ -284,7 +284,9 @@ public class CaseRepository extends AbstractRepository {
                         Multa_por_permanencia_minima__c,
                         Assinatura__c,
                         DiariasAlteradas__c,
-                        Credito__c
+                        Credito__c,
+                        Assunto__c,
+                        Assunto__r.Name
                 FROM Case 
                 WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
                 LIMIT 1];

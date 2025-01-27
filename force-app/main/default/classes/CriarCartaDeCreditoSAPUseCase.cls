@@ -15,7 +15,7 @@ public class CriarCartaDeCreditoSAPUseCase {
 
     Boolean persistir = false;
 
-    public CriarCartaDeCreditoSAPUseCase(Id cartaCreditoId, Log log, TokenSAP token) {
+    public CriarCartaDeCreditoSAPUseCase(Log log, TokenSAP token) {
         if (log == null) {
             this.log = new Log();
             this.persistir = true;
@@ -24,8 +24,16 @@ public class CriarCartaDeCreditoSAPUseCase {
         this.token = token ?? new TokenSAP(this.log);
         this.cartaCreditoRepo = new CartaDeCreditoRepository();
         this.cartaCreditoSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
+    }
 
+    public CriarCartaDeCreditoSAPUseCase(Id cartaCreditoId, Log log, TokenSAP token) {
+        this(log, token);
         this.cartaCredito = this.cartaCreditoRepo.obterPorId(cartaCreditoId);
+    }
+
+    public CriarCartaDeCreditoSAPUseCase(Carta_de_Credito__c cartaDeCredito, Log log, TokenSAP token) {
+        this(log, token);
+        this.cartaCredito = cartaDeCredito;
     }
 
     public void executar() {

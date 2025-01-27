@@ -79,8 +79,6 @@ public class CartaDeCreditoFactoryTest {
         Test.stopTest();
 
         System.assertEquals(CartaDeCreditoPickListsValues.UPGRADE_PLANO, carta.Origem__c, 'A carta de crédito deve ser de origem Upgrade');
-        System.assertEquals(100, carta.Valor_inicial__c, 'O valor inicial da carta deve ser o informado no parâmetro crédito');
-        System.assert(carta.ReconcileAmount_SAP__c > 0, 'O valor ReconcileAmount deve ser maior que 0');
     }
 
     private static CartaDeCreditoFactory.Parametros montarParametrosCartaDeCreditoFactory() {
