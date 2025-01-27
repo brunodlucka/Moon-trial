@@ -39,6 +39,7 @@
 		<members>Asset.Preco_liquido__c</members>
 		<members>SBQQ__QuoteLine__c.CiclosDePagamento__c</members>
 		<members>SBQQ__QuoteLine__c.Valor_Mensal__c</members>
+		<members>SBQQ__Subscription__c.QuoteLineAnterior__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
