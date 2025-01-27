@@ -1221,7 +1221,6 @@ public without sharing class TestUtils {
                         Valor_Total_Bruto_da_Assinatura__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
-                        SBQQ__QuoteLine__r.CiclosDePagamento__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
                         SBQQ__Product__r.Control_Account__c,
                         SBQQ__Product__r.IdSAP__c,
@@ -1256,6 +1255,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                         SBQQ__ProductSubscriptionType__c,
                         (
                             SELECT Id, Status, Resgate__c, Valor_de_resgate__c
