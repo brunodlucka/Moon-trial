@@ -42,12 +42,6 @@ public class CartaDeCreditoFactory {
         } else {
             this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
         }
-
-        ResgateDeCreditoFactory resgateDeCreditoFactory = new ResgateDeCreditoFactory();
-        this.cartaDeCredito.ReconcileAmount_SAP__c = resgateDeCreditoFactory.calcularValorParaUpgradeDowngrade(this.parametros.precoDeListaProduto, 
-                                                                                                                this.parametros.novaQntdContratada, 
-                                                                                                                this.parametros.credito, 
-                                                                                                                this.parametros.ciclosRestantes);
         
         return this.cartaDeCredito;
     }

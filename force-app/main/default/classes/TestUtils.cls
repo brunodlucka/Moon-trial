@@ -1255,6 +1255,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                         SBQQ__ProductSubscriptionType__c,
                         (
                             SELECT Id, Status, Resgate__c, Valor_de_resgate__c

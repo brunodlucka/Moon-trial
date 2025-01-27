@@ -53,7 +53,12 @@ public class  AssinaturaParaRenovacaoUseCase {
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contratoRepo.Atualizar(contrato);
 
-        Decimal quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
+        Decimal quantidadeRenovacao = 0;
+        if (assinaturaAtual.SBQQ__RenewalQuantity__c == 0 && assinaturaAtual.SBQQ__SubscriptionType__c == SubscriptionPickListsValues.RENEWABLE) {
+            quantidadeRenovacao = assinaturaAtual.SBQQ__Quantity__c;
+        } else {
+            quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
+        } 
 
         if(escolheuAssinaturaAtual()) {
             assinaturaAtual.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;

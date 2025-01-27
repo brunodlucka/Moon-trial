@@ -443,6 +443,9 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
         SBQQ__Contract__r.ID_Assinatura_SAP__c,
+        SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+        SBQQ__Contract__r.StartDate,
+        SBQQ__Contract__r.EndDate,
         SBQQ__SubscriptionType__c,
         SBQQ__RenewalQuantity__c,
         SBQQ__SubscriptionEndDate__c,
@@ -529,6 +532,24 @@ public class SubscriptionRepository extends AbstractRepository {
       WHERE
         SBQQ__QuoteLine__c IN :linhasDeCotacaoIds
         AND Status__c = :SubscriptionPickListsValues.ATIVO
+    ];
+  }
+
+  public List<SBQQ__Subscription__c> obterPorLinhasDeCotacaoTodosStatus(
+    Set<Id> linhasDeCotacaoIds
+  ) {
+    return [
+      SELECT
+        Id,
+        Name,
+        SBQQ__Account__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        CreatedDate,
+        SBQQ__StartDate__c
+      FROM SBQQ__Subscription__c
+      WHERE
+        SBQQ__QuoteLine__c IN :linhasDeCotacaoIds
     ];
   }
 

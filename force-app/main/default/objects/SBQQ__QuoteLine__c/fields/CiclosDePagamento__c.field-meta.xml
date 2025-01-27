@@ -4,7 +4,12 @@
     <description>20/10/2023 - Léo Araujo
 Indica a quantidade de ciclos acordada com o cliente para um contrato. Atualmente é utilizado pela funcionalidade de adição de diárias com ciclos reduzidos.</description>
     <externalId>false</externalId>
-    <formula>IF(SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c = null, 12, SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c)</formula>
+    <formula>IF
+(
+	SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c &gt; 0,
+	SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c,
+	SBQQ__DefaultSubscriptionTerm__c
+)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Indica a quantidade de ciclos acordada com o cliente para um contrato.</inlineHelpText>
     <label>Ciclos de pagamento</label>

@@ -6,35 +6,164 @@
 public class DowngradeAssinaturaUseCase {
     Parametros parametros;
 
-    Id linhaCotacaoNovoPlanoId;
+    SBQQ__QuoteLine__c linhaCotacaoProdutoNovo;
+    
     SBQQ__Subscription__c assinaturaDowngrade;
+    SBQQ__Subscription__c assinaturaAtual;
+    Case casoDowngrade;
+
+    Id linhaCotacaoNovoPlanoId;
+    Id linhaCotacaoPlanoAtualAntigoId;
+
+    Decimal valorPagoTotal;
+    Decimal creditoInicial;
+
+    ItemDeManutencaoFactory factoryItemDeManutencao;
+    Item_de_manutencao__c itemDeManutencaoMulta;
+    Item_de_manutencao__c itemDeManutencaoValoresPagos;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoNovo;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
 
     ContactRepository contactRepo;
     ProductRepository productRepo;
     QuoteRepository quoteRepo;
     QuoteLineRepository quoteLineRepo;
     SubscriptionRepository subRepo;
+    CaseRepository caseRepo;
+    CartaDeCreditoRepository cartaDeCreditoRepo;
+    ResgateRepository resgateRepo;
+    ResgateDeCreditoRepository resgateDeCredRepo;
+    ItemDeManutencaoRepository itemDeManutRepo;
+
 
     public DowngradeAssinaturaUseCase(Parametros parametros) { 
         this.parametros = parametros;
+        this.valorPagoTotal = parametros.valorPago;
         this.contactRepo = new ContactRepository();
         this.productRepo = new ProductRepository();
         this.quoteRepo = new QuoteRepository();
         this.quoteLineRepo = new QuoteLineRepository();
         this.subRepo = new SubscriptionRepository();
+        this.caseRepo = new CaseRepository();
+        this.cartaDeCreditoRepo = new CartaDeCreditoRepository();
+        this.resgateRepo = new ResgateRepository();
+        this.resgateDeCredRepo = new ResgateDeCreditoRepository();
+        this.itemDeManutRepo = new ItemDeManutencaoRepository();
     }
 
     public void executar() {
         Savepoint sp = Database.setSavepoint();
         try {
+            obterObjetos();
             criarCotacao();
             atualizarAssinaturaAtual();
             criarAssinaturaDowngrade();
             executarUseCaseDeRenovacaoDeAssinaturas();
+            criarCreditosEDebitos();
+            atualizarDescontosRetencao();
         } catch (Exception ex) {
+            System.debug('Exception DownAssinaturaUseCase >>> ' + ex.getMessage());
+            System.debug(ex.getStackTraceString());
+            
             Database.rollback(sp);
             throw ex;
         }
+    }
+
+    private void obterObjetos() {
+        this.assinaturaAtual = this.subRepo.obterPorId(this.parametros.assinaturaAtual.Id);
+        this.casoDowngrade = this.caseRepo.obterPorId(this.parametros.idDoCaso);
+        this.linhaCotacaoPlanoAtualAntigoId = this.assinaturaAtual.SBQQ__QuoteLine__c;
+    }
+
+    private void criarCreditosEDebitos() {
+        List<Item_de_manutencao__c> itensDeManutencao = new List<Item_de_manutencao__c>();
+
+        this.factoryItemDeManutencao = new ItemDeManutencaoFactory(this.assinaturaAtual, this.casoDowngrade);
+
+        this.creditoInicial = this.parametros.credito.setScale(2, RoundingMode.DOWN);
+        
+        if (this.creditoInicial > 0) {
+            // cria a carta de crédito com valor inicial
+            CartaDeCreditoFactory.Parametros parametrosCarta = new CartaDeCreditoFactory.Parametros();
+            parametrosCarta.caso = this.casoDowngrade;
+            parametrosCarta.credito = this.creditoInicial;
+            Carta_de_Credito__c cartaCreditoDowngrade = new CartaDeCreditoFactory(parametrosCarta).criarCartaDeCreditoParaUpgradeDowngrade();
+            this.cartaDeCreditoRepo.cadastrar(cartaCreditoDowngrade);
+
+            if (cartaCreditoDowngrade.Id != null) {
+                Decimal creditoParaAbater = this.creditoInicial;
+                
+                SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = this.assinaturaAtual.SBQQ__QuoteLine__r;
+                SBQQ__QuoteLine__c linhaProdNovo = new SBQQ__QuoteLine__c(
+                    Id = this.linhaCotacaoNovoPlanoId,
+                    SBQQ__ListPrice__c = this.parametros.valorLiquidoUnitarioPlanoDowngrade,
+                    SBQQ__NetPrice__c = this.parametros.valorLiquidoUnitarioPlanoDowngrade
+                );
+
+                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaCotacaoProdutoAtual, linhaProdNovo, this.casoDowngrade, creditoParaAbater, this.parametros.totalCiclosNovoPlano, this.parametros.totalMultas(), this.parametros.diariasRestantesContratadasDoPlanoAtual, this.parametros.quantidadeDiariasDowngrade);
+                calculadora.executar();
+
+                // cria o resgate de consumo de credito para vincular aos resgates de credito
+                Resgate__c resgateReducao = new ResgateFactory().criarResgate(cartaCreditoDowngrade, ResgateTipoDeRegistro.CONSUMO_CREDITO);
+                this.resgateRepo.cadastrar(resgateReducao);
+
+                if (resgateReducao.Id != null) {
+                    List<Resgate_de_Credito__c> resgatesDeCredito = new List<Resgate_de_Credito__c>();
+
+                    if (calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual != null) {
+                        this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual = calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
+                        this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual.CartaDeCredito__c = cartaCreditoDowngrade.Id;
+                        itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual);
+                        resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL, cartaCreditoDowngrade.Id, resgateReducao.Id, cartaCreditoDowngrade.Conta__c, this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual.ValorTotal__c));
+                    }
+
+                    if (calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoNovo != null) {
+                        this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo = calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoNovo;
+                        this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo.CartaDeCredito__c = cartaCreditoDowngrade.Id;
+                        itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo);
+                        resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_NOVO, cartaCreditoDowngrade.Id, resgateReducao.Id, cartaCreditoDowngrade.Conta__c, this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo.ValorTotal__c));
+                    }
+
+                    if (calculadora.itemDeManutencaoAbatimentoMulta != null) {
+                        this.itemDeManutencaoAbatimentoMulta = calculadora.itemDeManutencaoAbatimentoMulta;
+                        this.itemDeManutencaoAbatimentoMulta.CartaDeCredito__c = cartaCreditoDowngrade.Id;
+                        itensDeManutencao.add(this.itemDeManutencaoAbatimentoMulta);
+                        resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA, cartaCreditoDowngrade.Id, resgateReducao.Id, cartaCreditoDowngrade.Conta__c, this.itemDeManutencaoAbatimentoMulta.ValorTotal__c));
+                    }
+
+                    if (!resgatesDeCredito.isEmpty()) this.resgateDeCredRepo.cadastrar(resgatesDeCredito);
+                }
+
+                this.itemDeManutencaoValoresPagos = this.factoryItemDeManutencao.definirItemValoresPagos(this.valorPagoTotal, this.parametros.ciclosPagos, this.assinaturaAtual.SBQQ__Quantity__c.intValue(), this.creditoInicial);
+                this.itemDeManutencaoValoresPagos.CartaDeCredito__c = cartaCreditoDowngrade.Id;
+                itensDeManutencao.add(this.itemDeManutencaoValoresPagos);
+            }
+        }
+
+        if (temValorDeMulta()) {
+            this.itemDeManutencaoMulta = this.factoryItemDeManutencao.definirItemDeMulta(this.parametros.totalCiclosNovoPlano, this.parametros.totalMultas(), this.assinaturaAtual.DiariasNaoUtilizadas__c.intValue());
+            this.itemDeManutencaoMulta.QuoteLine__c = this.linhaCotacaoPlanoAtualAntigoId;
+            itensDeManutencao.add(this.itemDeManutencaoMulta);
+        }
+
+        if (!itensDeManutencao.isEmpty()) this.itemDeManutRepo.cadastrar(itensDeManutencao);
+    }    
+
+    private void atualizarDescontosRetencao() {
+        List<Item_de_manutencao__c> descontosRetencao = this.itemDeManutRepo.obterDescontosDeRetencaoDaAssinatura(this.assinaturaAtual.Id);
+        List<Item_de_manutencao__c> descontosRetencaoParaAtualizar = new List<Item_de_manutencao__c>();
+
+        for (Item_de_manutencao__c desconto : descontosRetencao) {
+            Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
+            Decimal novoValorTotal = this.assinaturaAtual.SBQQ__NetPrice__c * this.parametros.diariasRestantesContratadasDoPlanoAtual / this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+            desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
+            desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
+            descontosRetencaoParaAtualizar.add(desconto);
+        }
+
+        if (!descontosRetencaoParaAtualizar.isEmpty()) this.itemDeManutRepo.atualizar(descontosRetencaoParaAtualizar);
     }
 
     private void criarCotacao() {
@@ -55,7 +184,6 @@ public class DowngradeAssinaturaUseCase {
 
         SBQQ__QuoteLine__c linhaNovoPlano = new SBQQ__QuoteLine__c(
             SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclosNovoPlano,
-            SBQQ__ListPrice__c = this.parametros.valorLiquidoUnitarioPlanoDowngrade,
             SBQQ__Number__c = 1,
             SBQQ__PricebookEntryId__c = this.parametros.priceBookEntryNovoPlano.Id,
             SBQQ__Product__c = this.parametros.priceBookEntryNovoPlano.Product2Id,
@@ -64,17 +192,17 @@ public class DowngradeAssinaturaUseCase {
         );
         linhasCotacao.add(linhaNovoPlano);
 
-        if (this.parametros.totalMultas() > 0) {
-            SBQQ__QuoteLine__c linhaMulta = new SBQQ__QuoteLine__c(
-                SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclosNovoPlano,
-                SBQQ__ListPrice__c = this.parametros.totalMultas(),
-                SBQQ__Number__c = 2,
-                SBQQ__Product__c = obterProdutoMulta().Id,
-                SBQQ__Quantity__c = 1,
-                SBQQ__Quote__c = cotacao.Id
-            );
-            linhasCotacao.add(linhaMulta);
-        }
+        SBQQ__QuoteLine__c linhaPlanoAtual = new SBQQ__QuoteLine__c(
+            SBQQ__DefaultSubscriptionTerm__c = this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
+            SBQQ__Number__c = 2,
+            SBQQ__Product__c = this.parametros.assinaturaAtual.SBQQ__Product__c,
+            SBQQ__Quantity__c = this.parametros.diariasRestantesContratadasDoPlanoAtual,
+            SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
+            SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c,
+            SBQQ__Quote__c = cotacao.Id,
+            IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c
+        );
+        linhasCotacao.add(linhaPlanoAtual);
 
         List<SBQQ__QuoteLine__c> quoteLines = (List<SBQQ__QuoteLine__c>) this.quoteLineRepo.cadastrar(linhasCotacao);
         this.linhaCotacaoNovoPlanoId = quoteLines[0].Id;
@@ -82,11 +210,8 @@ public class DowngradeAssinaturaUseCase {
 
     private void atualizarAssinaturaAtual() {
         this.parametros.assinaturaAtual.DiariasNaoUtilizadas__c = this.parametros.diariasRestantesNaoUtilizadasDoPlanoAtual;
-        this.parametros.assinaturaAtual.Multa__c = this.parametros.totalMultas();
-        this.parametros.assinaturaAtual.SBQQ__NetPrice__c = this.parametros.valorLiquidoUnitarioPlanoAtualAlterado;
         this.parametros.assinaturaAtual.SBQQ__Quantity__c = this.parametros.diariasRestantesContratadasDoPlanoAtual;
-        this.parametros.assinaturaAtual.UnitPrice_SAP__c = this.parametros.diariasRestantesNaoUtilizadasDoPlanoAtual > 0 ? this.parametros.diferencaValorLiquido : this.parametros.saldoDevedor;
-        this.parametros.assinaturaAtual.Status__c = this.parametros.diariasRestantesNaoUtilizadasDoPlanoAtual > 0 ? SubscriptionPickListsValues.ATIVO : SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE;
+        this.parametros.assinaturaAtual.Status__c = this.parametros.diariasRestantesContratadasDoPlanoAtual > 0 ? SubscriptionPickListsValues.ATIVO : SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE;
         this.subRepo.atualizar(this.parametros.assinaturaAtual);
     }
 
@@ -100,7 +225,6 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__QuoteLine__c = this.linhaCotacaoNovoPlanoId,
             SBQQ__Product__c = this.parametros.priceBookEntryNovoPlano.Product2Id,
             SBQQ__Quantity__c = this.parametros.quantidadeDiariasDowngrade,
-            // SBQQ__SubscriptionEndDate__c = this.parametros.assinaturaAtual.SBQQ__EndDate__c,
             SBQQ__SubscriptionStartDate__c = Date.today(),
             Status__c = SubscriptionPickListsValues.ATIVO
         );
@@ -120,12 +244,22 @@ public class DowngradeAssinaturaUseCase {
         ).executar();
     }
 
+    private Resgate_de_Credito__c gerarResgateCredito(Id tipoDeRegistroId, Id cartaCreditoId, Id resgateId, Id contaId, Decimal valor) {
+        return new Resgate_de_Credito__c(
+            RecordTypeId = tipoDeRegistroId,
+            Carta_de_credito__c = cartaCreditoId,
+            Resgate__c = resgateId,
+            Conta__c = contaId,
+            Valor_resgatado__c = valor
+        );
+    }
+
     private Contact obterContatoPrincipal() {
         return this.contactRepo.obterContatoPrincipalDa(this.parametros.assinaturaAtual.SBQQ__Account__c);
     }
 
-    private Product2 obterProdutoMulta() {
-        return this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA);
+    private Boolean temValorDeMulta() {
+        return this.parametros.totalMultas() > 0;
     }
 
     public class Parametros {
@@ -144,6 +278,8 @@ public class DowngradeAssinaturaUseCase {
         public Integer diariasRestantesContratadasDoPlanoAtual { get; set; }
         public String assinaturaEscolhida { get; set; }
         public String idDoCaso { get; set; }
+        public Integer ciclosPagos { get; set; }
+        public Decimal valorPago { get; set; }
 
         public Decimal totalMultas() {
             return this.multaNaoCompensatoria ?? 0 + this.multaPermanenciaMinima ?? 0;

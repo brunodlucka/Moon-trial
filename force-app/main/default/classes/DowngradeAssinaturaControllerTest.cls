@@ -50,6 +50,7 @@ public class DowngradeAssinaturaControllerTest {
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
+        assinaturaAtual.DiariasNaoUtilizadas__c = 8;
         insert assinaturaAtual;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);

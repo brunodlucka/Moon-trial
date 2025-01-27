@@ -47,7 +47,8 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__r.Recorrencia__c,
                         SBQQ__Quote__r.Parcelamento__c,
                         SBQQ__Quote__r.SBQQ__Type__c,
-                        CiclosDePagamento__c
+                        CiclosDePagamento__c,
+                        SBQQ__Number__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }

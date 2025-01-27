@@ -86,7 +86,8 @@ public class EfetuarReducaoAssinaturaUseCase {
 
             if (cartaCreditoReducao.Id != null) {
                 Decimal creditoParaAbater = this.creditoInicial;
-                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, creditoParaAbater, this.parametros.ciclosRestantes(), this.parametros.multa(), this.parametros.novaQuantidadeDiarias());
+                SBQQ__QuoteLine__c linhaProdutoAtual = assinatura.SBQQ__QuoteLine__r;
+                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaProdutoAtual, null, caso, creditoParaAbater, this.parametros.ciclosRestantes(), this.parametros.multa(), this.parametros.novaQuantidadeDiarias(), null);
                 calculadora.executar();
 
                 // cria o resgate de consumo de credito para vincular aos resgates de credito
@@ -96,8 +97,8 @@ public class EfetuarReducaoAssinaturaUseCase {
                 if (resgateReducao.Id != null) {
                     List<Resgate_de_Credito__c> resgatesDeCredito = new List<Resgate_de_Credito__c>();
 
-                    if (calculadora.itemDeManutencaoAbatimentoMensalidade != null) {
-                        this.itemDeManutencaoAbatimentoMensalidade = calculadora.itemDeManutencaoAbatimentoMensalidade;
+                    if (calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual != null) {
+                        this.itemDeManutencaoAbatimentoMensalidade = calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
                         this.itemDeManutencaoAbatimentoMensalidade.CartaDeCredito__c = cartaCreditoReducao.Id;
                         itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalidade);
                         resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE, cartaCreditoReducao.Id, resgateReducao.Id, cartaCreditoReducao.Conta__c, this.itemDeManutencaoAbatimentoMensalidade.ValorTotal__c));
@@ -209,6 +210,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         assinatura.SBQQ__SpecialPrice__c = preco;
         assinatura.SBQQ__RegularPrice__c = preco;
         assinatura.SBQQ__CustomerPrice__c = assinatura.SBQQ__NetPrice__c;
+        assinatura.QuoteLineAnterior__c = assinatura.SBQQ__QuoteLine__c;
         assinatura.SBQQ__QuoteLine__c = linha.id;
         assinatura.DiariasNaoUtilizadas__c = diariasNaoUtilizadas();
         assinaturasAtualizar.add(assinatura);

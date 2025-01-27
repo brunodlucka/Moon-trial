@@ -74,6 +74,12 @@ global without sharing class DowngradeAssinaturaController {
 
         @InvocableVariable (label = 'Id do caso de Downgrade')
         public String idDoCaso;
+
+        @InvocableVariable (label = 'Valor pago da assinatura')
+        public Decimal valorPago;
+
+        @InvocableVariable (label = 'Ciclos pagos da assinatura')
+        public Integer ciclosPagos;
         
         public DowngradeAssinaturaUseCase.Parametros converter() {
             DowngradeAssinaturaUseCase.Parametros params = new DowngradeAssinaturaUseCase.Parametros();
@@ -92,6 +98,8 @@ global without sharing class DowngradeAssinaturaController {
             params.diariasRestantesContratadasDoPlanoAtual = this.diariasRestantesContratadasDoPlanoAtual;
             params.assinaturaEscolhida = this.assinaturaEscolhida;
             params.idDoCaso = this.idDoCaso;
+            params.ciclosPagos = this.ciclosPagos;
+            params.valorPago = this.valorPago;
             return params;
         }
     }

@@ -33,7 +33,7 @@ public class CalcularAbatimentoAssinaturaUseCaseTest {
 
     @isTest
     public static void deveCalcularAbatimentoDeAssinaturaComItensDeManutencaoComSucessoTest() {
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         Decimal credito = 2000;
@@ -45,7 +45,7 @@ public class CalcularAbatimentoAssinaturaUseCaseTest {
 
         Test.startTest();
         try {
-            useCase = new CalcularAbatimentoAssinaturaUseCase(assinatura, caso, credito, ciclosRestantes, valorMulta, novaQuantidadeDiarias);
+            useCase = new CalcularAbatimentoAssinaturaUseCase(linha, null, caso, credito, ciclosRestantes, valorMulta, novaQuantidadeDiarias, null);
             useCase.executar();
         } catch (Exception ex) {
             System.debug('Exception CalcularAbatimento >>>>> ');
@@ -55,7 +55,7 @@ public class CalcularAbatimentoAssinaturaUseCaseTest {
 
         Test.stopTest();
 
-        System.assert(useCase.itemDeManutencaoAbatimentoMensalidade.ValorTotal__c > 0);
+        System.assert(useCase.itemDeManutencaoAbatimentoMensalidadeProdutoAtual.ValorTotal__c > 0);
         System.assert(useCase.itemDeManutencaoAbatimentoMulta.ValorTotal__c > 0);
     }
 }

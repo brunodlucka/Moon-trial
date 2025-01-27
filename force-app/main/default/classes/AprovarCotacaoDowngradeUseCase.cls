@@ -20,6 +20,7 @@ public class AprovarCotacaoDowngradeUseCase {
     public void executar() {
         for (SBQQ__Quote__c quote : newRecordList) {
             if (precisaAprovarCotacaoDeDowngrade(quote)) {
+                System.debug('Aprovou...');
                 publicarEventoAprovarCotacao(quote.Id);
                 continue;
             }
@@ -44,7 +45,7 @@ public class AprovarCotacaoDowngradeUseCase {
     private Boolean precisaAprovarCotacaoDeDowngrade(SBQQ__Quote__c quote) {
         return quote.SBQQ__Status__c == QuotePickListsValues.DRAFT &&
                 quote.SBQQ__Type__c == QuotePickListsValues.DOWNGRADE &&
-                quote.SBQQ__NetAmount__c > 0;
+                quote.SBQQ__NetAmount__c > 0 && !quote.SBQQ__Uncalculated__c;
     }
 
     private void publicarEventoAprovarCotacao(Id cotacaoId) {
@@ -59,13 +60,29 @@ public class AprovarCotacaoDowngradeUseCase {
 
         SBQQ__Subscription__c assinaturaAtual;
         SBQQ__Subscription__c assinaturaDowngrade;
+
         SBQQ__QuoteLine__c quoteLineDowngrade;
-        SBQQ__QuoteLine__c quoteLineMulta;
+        SBQQ__QuoteLine__c quoteLineAtual;
+        SBQQ__QuoteLine__c quoteLineAntiga;
+        
         Case casoDowngrade;
+
+        List<Item_de_manutencao__c> itensDeManutencao;
+        Item_de_manutencao__c itemDeManutencaoMulta;
+        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
+        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
+        Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
+        Item_de_manutencao__c itemDeManutencaoValoresPagos;
+        
+        Carta_de_Credito__c cartaDeCredito;
+        List<Resgate_de_Credito__c> resgatesDeCredito;
 
         CaseRepository caseRepo;
         QuoteLineRepository quoteLineRepo;
         SubscriptionRepository subRepo;
+        ItemDeManutencaoRepository itemDeManutRepo;
+        CartaDeCreditoRepository cartaDeCreditoRepo;
+        ResgateDeCreditoRepository resgateDeCreditoRepo;
 
         public RealizarDowngrade(Id quoteId) {
             this.quoteId = quoteId;
@@ -73,6 +90,10 @@ public class AprovarCotacaoDowngradeUseCase {
             this.caseRepo = new CaseRepository();
             this.quoteLineRepo = new QuoteLineRepository();
             this.subRepo = new SubscriptionRepository();
+            this.itemDeManutRepo = new ItemDeManutencaoRepository();
+            this.cartaDeCreditoRepo = new CartaDeCreditoRepository();
+            this.resgateDeCreditoRepo = new ResgateDeCreditoRepository();
+            this.itensDeManutencao = new List<Item_de_manutencao__c>();
         }
 
         public void iniciar() {
@@ -82,6 +103,8 @@ public class AprovarCotacaoDowngradeUseCase {
                 realizarOperacoesSAP();
                 realizarOperacoesSalesforce();
             } catch (Exception e) {
+                System.debug('Exception AprovarCotacaoDowngradeUseCase >>> ' + e.getMessage());
+                System.debug(e.getStackTraceString());
                 this.log.excecaoSemSalvar(e);
             } finally {
                 this.log.setContaId(this.assinaturaAtual.SBQQ__Account__c);
@@ -93,33 +116,68 @@ public class AprovarCotacaoDowngradeUseCase {
             List<SBQQ__QuoteLine__c> quoteLines = this.quoteLineRepo.obterPorCotacao(new List<String> { this.quoteId });
 
             for (SBQQ__QuoteLine__c qL : quoteLines) {
-                if (qL.SBQQ__Product__r.ProductCode == ConfiguracaoEmpresaUtils.PRODUTO_MULTA) {
-                    this.quoteLineMulta = qL;
-                } else {
-                    this.quoteLineDowngrade = qL;
-                }
+                if (qL.SBQQ__Number__c == 1) this.quoteLineDowngrade = qL;
+                if (qL.SBQQ__Number__c == 2) this.quoteLineAtual = qL;
 
-                if (this.quoteLineMulta != null && this.quoteLineDowngrade != null) { break; }
+                if (this.quoteLineAtual != null && this.quoteLineDowngrade != null) { break; }
             }
 
             this.assinaturaDowngrade = this.subRepo.obterPorCotacao(this.quoteId);
             this.casoDowngrade = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(this.assinaturaDowngrade.Id);
             this.assinaturaAtual = this.subRepo.obterPorId(this.casoDowngrade.Assinatura__c);
+            this.quoteLineAntiga = this.assinaturaAtual.SBQQ__QuoteLine__r;
+
+            // preenche os itens de manutenção vinculados ao caso de downgrade
+            List<Item_de_manutencao__c> itensManut = this.itemDeManutRepo.obterItensDeManutencaoPorCaso(this.casoDowngrade.Id);
+            for (Item_de_manutencao__c item : itensManut) {
+                if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA) 
+                    this.itemDeManutencaoMulta = item;
+                else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) 
+                    this.itemDeManutencaoValoresPagos = item;
+                else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA) 
+                    this.itemDeManutencaoAbatimentoMulta = item;
+                else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE) {
+                    if (item.Assinatura__c == this.assinaturaAtual.Id) 
+                        this.itemDeManutencaoAbatimentoMensalProdutoAtual = item;
+                    else if (item.Assinatura__c == this.assinaturaDowngrade.Id) 
+                        this.itemDeManutencaoAbatimentoMensalProdutoNovo = item;
+                }
+            }
+
+            // preenche carta de credito e resgates de credito
+            if (this.itemDeManutencaoValoresPagos?.CartaDeCredito__c != null) {
+                this.cartaDeCredito = this.cartaDeCreditoRepo.obterPorId(this.itemDeManutencaoValoresPagos.CartaDeCredito__c);
+                this.resgatesDeCredito = this.resgateDeCreditoRepo.obterResgatesDeCreditoParaReconciliacao(this.itemDeManutencaoValoresPagos.CartaDeCredito__c);
+            }       
         }
 
         private void realizarOperacoesVindi() {
-            new DowngradeAssinaturaVindiUseCase(this.assinaturaAtual, this.quoteLineDowngrade, this.quoteLineMulta, this.casoDowngrade, this.log).executar();
+            new DowngradeAssinaturaVindiUseCase(
+                this.assinaturaAtual,
+                this.quoteLineDowngrade,
+                this.itemDeManutencaoMulta,
+                this.itemDeManutencaoAbatimentoMensalProdutoAtual,
+                this.itemDeManutencaoAbatimentoMensalProdutoNovo,
+                this.itemDeManutencaoAbatimentoMulta,
+                this.log).executar();
         }
 
         private void realizarOperacoesSAP() {
-            new DowngradeAssinaturaSAPUseCase(this.assinaturaAtual, this.quoteLineDowngrade, this.quoteLineMulta, this.casoDowngrade, this.log).executar();
+            new DowngradeAssinaturaSAPUseCase(
+                this.assinaturaAtual, 
+                this.assinaturaDowngrade,
+                this.quoteLineAtual, 
+                this.quoteLineDowngrade,
+                this.itemDeManutencaoMulta,
+                this.itemDeManutencaoValoresPagos,
+                this.cartaDeCredito,
+                this.resgatesDeCredito, 
+                this.log).executar();
         }
 
         private void realizarOperacoesSalesforce() {
             cancelarDiariasAssinaturaAtual();
-            persistirAtualizacaoQuoteLines();
-            persistirAtualizacaoAssinaturaAtual();
-            lancarEventoDeAtribuicaoDeCredito();
+            persistirAtualizacaoObjetos();
         }
 
         private void cancelarDiariasAssinaturaAtual() {
@@ -142,53 +200,38 @@ public class AprovarCotacaoDowngradeUseCase {
             }
         }
 
-        private void persistirAtualizacaoQuoteLines() {
-            List<SBQQ__QuoteLine__c> quoteLines = new List<SBQQ__QuoteLine__c>();
+        private void persistirAtualizacaoObjetos() {
+            // atualiza a sub atual com a nova linha de cotação gerada
+            SBQQ__Subscription__c subAtualUpdate = new SBQQ__Subscription__c(
+                Id = this.assinaturaAtual.Id,
+                QuoteLineAnterior__c = this.assinaturaAtual.SBQQ__QuoteLine__c,
+                SBQQ__QuoteLine__c = this.quoteLineAtual.Id
+            );
+            this.subRepo.atualizar(subAtualUpdate);
 
-            SBQQ__QuoteLine__c qLDowngrade = new SBQQ__QuoteLine__c();
-            qLDowngrade.Id = this.quoteLineDowngrade.Id;
-            qLDowngrade.DocEntry__c = this.quoteLineDowngrade.DocEntry__c;
-            qLDowngrade.DocNum__c = this.quoteLineDowngrade.DocNum__c;
-            qLDowngrade.TransNum__c = this.quoteLineDowngrade.TransNum__c;
-            qLDowngrade.IdVindiItemAssinatura__c = this.quoteLineDowngrade.IdVindiItemAssinatura__c;
-            quoteLines.add(qLDowngrade);
+            // atualiza a carta de crédito vinculada com os IDs do SAP
+            if (this.cartaDeCredito != null) this.cartaDeCreditoRepo.atualizar(this.cartaDeCredito);
 
-            if (possuiQuoteLineDeMulta()) {
-                SBQQ__QuoteLine__c qLMulta = new SBQQ__QuoteLine__c();
-                qLMulta.Id = this.quoteLineMulta.Id;
-                qLMulta.DocEntry__c = this.quoteLineMulta.DocEntry__c;
-                qLMulta.DocNum__c = this.quoteLineMulta.DocNum__c;
-                qLMulta.TransNum__c = this.quoteLineMulta.TransNum__c;
-                qLMulta.IdVindiItemAssinatura__c = this.quoteLineMulta.IdVindiItemAssinatura__c;
-                quoteLines.add(qLMulta);
+            // atualiza as linhas de cotação com os IDs dos novos parcelões
+            List<SBQQ__QuoteLine__c> linhasUpdate = new List<SBQQ__QuoteLine__c>();
+            linhasUpdate.add(this.quoteLineDowngrade);
+            linhasUpdate.add(this.quoteLineAtual);
+            this.quoteLineRepo.atualizar(linhasUpdate);
+
+            // atualiza os itens de manutenção com seus respectivos IDs da Vindi e SAP
+            if (this.itemDeManutencaoMulta != null) this.itensDeManutencao.add(this.itemDeManutencaoMulta);
+            if (this.itemDeManutencaoAbatimentoMensalProdutoAtual != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoAtual);
+            if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoNovo);
+            if (this.itemDeManutencaoAbatimentoMulta != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMulta);
+            if (!this.itensDeManutencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDeManutencao);
+
+            // relaciona os resgates de crédito reconciliados com o parcelão da assinatura ou parcelão da multa
+            for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
+                if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL) resCredito.QuoteLine__c = this.quoteLineAtual.Id;
+                else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_NOVO) resCredito.QuoteLine__c = this.quoteLineDowngrade.Id;
+                else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA) resCredito.ItemDeManutencao__c = this.itemDeManutencaoMulta.Id;
             }
-
-            this.quoteLineRepo.atualizar(quoteLines);
-        }
-
-        private void persistirAtualizacaoAssinaturaAtual() {
-            if (possuiQuoteLineDeMulta()) {
-                SBQQ__Subscription__c subAtual = new SBQQ__Subscription__c();
-                subAtual.Id = this.assinaturaAtual.Id;
-                subAtual.Id_Multa_Vindi__c = this.assinaturaAtual.Id_Multa_Vindi__c;
-                this.subRepo.atualizar(subAtual);
-            }
-        }
-
-        private void lancarEventoDeAtribuicaoDeCredito() {
-            Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
-            event.CasoId__c = this.casoDowngrade.Id;
-            event.Preco_Lista__c = this.quoteLineDowngrade.SBQQ__ListPrice__c;
-            event.Quantidade__c = this.quoteLineDowngrade.SBQQ__Quantity__c;
-            event.Credito__c = this.casoDowngrade.Credito__c;
-            event.Ciclos_Restantes__c = this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c;
-            event.Reducao__c = false;
-            
-            EventBus.publish(event);    
-        }
-
-        private Boolean possuiQuoteLineDeMulta() {
-            return this.quoteLineMulta != null;
+            if (!this.resgatesDeCredito.isEmpty()) this.resgateDeCreditoRepo.atualizar(this.resgatesDeCredito);
         }
     }
 }
