@@ -90,6 +90,22 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuoteLineAnterior__c</fieldItem>
+                <identifier>RecordQuoteLineAnterior_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.QuoteLineAnterior__r.Name}</leftValue>
+                        <operator>NE</operator>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.SBQQ__OriginalQuoteLine__c</fieldItem>
@@ -114,16 +130,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.SBQQ__SubscriptionType__c</fieldItem>
                 <identifier>RecordSBQQ_SubscriptionType_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.AssinaturaBonificada__c</fieldItem>
-                <identifier>RecordAssinaturaBonificada_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-b21d8efa-6d50-4e08-a93f-291c17a126e3</name>
@@ -198,6 +204,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.DiariasNaoUtilizadas__c</fieldItem>
                 <identifier>RecordDiariasNaoUtilizadas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.AssinaturaBonificada__c</fieldItem>
+                <identifier>RecordAssinaturaBonificada_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6aa792c8-35a5-4aee-bfdb-51ccbe5934e6</name>
