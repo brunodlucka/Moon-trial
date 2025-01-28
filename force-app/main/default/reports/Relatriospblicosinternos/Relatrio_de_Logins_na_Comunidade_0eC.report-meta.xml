@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Network$Name</field>
+    </columns>
+    <columns>
+        <field>Network$EmailSenderAddress</field>
+    </columns>
+    <columns>
+        <field>Network.NetworkMembers$Email</field>
+    </columns>
+    <columns>
+        <field>Network.NetworkMembers.LoginHistory$LoginTime</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Network$Site</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Comunidade</value>
+        </criteriaItems>
+        <language>pt_BR</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Relatório de Logins na Comunidade</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Registro_de_Logins_Comunidade__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Network.NetworkMembers.LoginHistory$LoginTime</dateColumn>
+        <interval>INTERVAL_CURFY</interval>
+    </timeFrameFilter>
+</Report>
