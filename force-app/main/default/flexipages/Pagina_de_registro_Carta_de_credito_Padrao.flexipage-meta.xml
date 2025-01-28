@@ -367,7 +367,7 @@
                             <value>NAME</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>Resgate__c.CUST_RECORDTYPE</value>
+                            <value>TipoCalculado__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Valor_resgatado__c</value>
