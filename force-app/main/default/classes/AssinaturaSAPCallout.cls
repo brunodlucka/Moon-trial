@@ -144,8 +144,8 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.U_PeriodSeq = Integer.valueOf(contrato.ContractNumber.remove('CF'));
             this.Description = 'CP'+this.U_TitNumber + ' - ' + 'CF'+this.U_PeriodSeq;
             this.BPCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
-            this.U_StartDate = String.valueOf(contrato.StartDate.addYears(-1));
-            this.U_EndDate = String.valueOf(contrato.EndDate.addYears(2));
+            this.U_StartDate = String.valueOf(contrato.StartDate);
+            this.U_EndDate = String.valueOf(contrato.EndDate);
             Boolean recorrenciaMensal = (quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c));
             this.PaymentTerms = recorrenciaMensal ? '25' : '-1';
 
