@@ -279,17 +279,21 @@ public class CaseRepository extends AbstractRepository {
     }    
     
     public Case obterCasoRelacionadoPelaAssinaturaGerada(String assinaturaGeradaId) {
-        return [SELECT Id, 
-                        Multa_nao_compensatoria__c, 
-                        Multa_por_permanencia_minima__c,
-                        Assinatura__c,
-                        DiariasAlteradas__c,
-                        Credito__c,
-                        Assunto__c,
-                        Assunto__r.Name
-                FROM Case 
-                WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
-                LIMIT 1];
+        List<Case> casos = [SELECT Id, 
+                                Multa_nao_compensatoria__c, 
+                                Multa_por_permanencia_minima__c,
+                                Assinatura__c,
+                                DiariasAlteradas__c,
+                                Credito__c,
+                                Assunto__c,
+                                Assunto__r.Name
+                            FROM Case 
+                            WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
+                            LIMIT 1];
+
+        if (!casos.isEmpty()) return casos[0];
+
+        return null;
     }
 
     public Case obterCasoRelacionadoMigracaoNovosPlanos(String assinaturaGeradaId) {

@@ -209,8 +209,20 @@ public class AprovarCotacaoDowngradeUseCase {
             );
             this.subRepo.atualizar(subAtualUpdate);
 
-            // atualiza a carta de crédito vinculada com os IDs do SAP
-            if (this.cartaDeCredito != null) this.cartaDeCreditoRepo.atualizar(this.cartaDeCredito);
+            // atualiza a carta de crédito e os resgates e crédito que foram integrados
+            if (this.cartaDeCredito != null) {
+                this.cartaDeCreditoRepo.atualizar(this.cartaDeCredito);
+
+                if (this.resgatesDeCredito != null && !this.resgatesDeCredito.isEmpty()) {
+                    for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
+                        if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL) resCredito.QuoteLine__c = this.quoteLineAtual.Id;
+                        else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_NOVO) resCredito.QuoteLine__c = this.quoteLineDowngrade.Id;
+                        else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA) resCredito.ItemDeManutencao__c = this.itemDeManutencaoMulta.Id;
+                    }
+
+                    this.resgateDeCreditoRepo.atualizar(this.resgatesDeCredito);
+                }
+            }
 
             // atualiza as linhas de cotação com os IDs dos novos parcelões
             List<SBQQ__QuoteLine__c> linhasUpdate = new List<SBQQ__QuoteLine__c>();
@@ -224,14 +236,6 @@ public class AprovarCotacaoDowngradeUseCase {
             if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoNovo);
             if (this.itemDeManutencaoAbatimentoMulta != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMulta);
             if (!this.itensDeManutencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDeManutencao);
-
-            // relaciona os resgates de crédito reconciliados com o parcelão da assinatura ou parcelão da multa
-            for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
-                if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL) resCredito.QuoteLine__c = this.quoteLineAtual.Id;
-                else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_NOVO) resCredito.QuoteLine__c = this.quoteLineDowngrade.Id;
-                else if (resCredito.RecordTypeId == ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA) resCredito.ItemDeManutencao__c = this.itemDeManutencaoMulta.Id;
-            }
-            if (!this.resgatesDeCredito.isEmpty()) this.resgateDeCreditoRepo.atualizar(this.resgatesDeCredito);
         }
     }
 }
