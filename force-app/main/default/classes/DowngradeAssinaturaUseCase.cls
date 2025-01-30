@@ -232,6 +232,8 @@ public class DowngradeAssinaturaUseCase {
     }
 
     private void executarUseCaseDeRenovacaoDeAssinaturas() {
+        this.assinaturaDowngrade = this.subRepo.obterPorId(this.assinaturaDowngrade.Id);
+
         new AssinaturaParaRenovacaoUseCase(
             this.parametros.assinaturaAtual,
             this.assinaturaDowngrade,

@@ -107,7 +107,9 @@ public class AplicarDescontoAssinaturaUseCase {
                 System.debug('[LB] Quantidade de ativos disponiveis para rateio: ' + quantidadeAtivosParaRateio);
     
                 Decimal valorParaRateio = this.assinatura.Valor_Total_Liquido_da_Assinatura__c - this.valorTotalDesconto - valorJaUtilizadoPelasDiarias;
-                Decimal valorLiquidoDoAtivoDisponivel = valorParaRateio / quantidadeAtivosParaRateio;
+                Decimal valorLiquidoDoAtivoDisponivel = 0;
+                if (valorParaRateio > 0)
+                    valorLiquidoDoAtivoDisponivel = valorParaRateio / quantidadeAtivosParaRateio;
     
                 System.debug('[LB] Valor final para rateio: ' + valorParaRateio);
                 System.debug('[LB] Valor liquido da diaria rateada: ' + valorLiquidoDoAtivoDisponivel);
