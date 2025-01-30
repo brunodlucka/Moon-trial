@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuicao_dos_Totais_das_Assinatura</name>
         <label>Atribuição dos Totais das Assinatura</label>
@@ -32,12 +33,26 @@
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>1 OR (2 AND 3)</conditionLogic>
             <conditions>
                 <leftValueReference>VAR_assinaturaRecordPrior</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>VAR_assinaturaRecord.AtualizarLimiteUtilizadoDaConta__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>VAR_assinaturaRecordPrior.AtualizarLimiteUtilizadoDaConta__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -46,7 +61,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/11/2024 - Otavio Passarelli
+    <description>30/01/2025 - Otavio Passarelli
+
+Adição de condição para verificar se a Assinatura possui o campo &quot;Atualizar Limite Utilizado da Conta&quot; marcado para forçar a atualização de limite da Conta sob demanda.
+
+21/11/2024 - Otavio Passarelli
 
 Adicionando um novo filtro no loop, agora também deve ser considerada a Renewed Date = null para que a Assinatura seja elegível ao cálculo do limite disponível.
 

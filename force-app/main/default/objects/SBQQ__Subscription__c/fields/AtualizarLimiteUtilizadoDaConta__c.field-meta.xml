@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AtualizarLimiteUtilizadoDaConta__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Otavio Passarelli - 30/01/2025
+
+Criação do campo para realizar atualizações manuais no Limite de Crédito Utilizado da Conta quando necessário, através do Flow &quot;Inscrição - Subflow - Soma dos Valores das Inscrições&quot;.</description>
+    <label>Atualizar Limite Utilizado da Conta</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
