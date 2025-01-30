@@ -30,9 +30,22 @@ public class AssinaturaParaRenovacaoControllerTest {
         PricebookEntry pricebookEntry = TestUtils.criarPricebookEntry(bookPadraoId, produto, 200);
         insert pricebookEntry;
 
-        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produto, contratoFilho);
+        SBQQ__Quote__c cotacaoAtual = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        cotacaoAtual.SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        cotacaoAtual.SBQQ__Type__c = QuotePickListsValues.ADESAO;
+        insert cotacaoAtual;
+
+        SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = TestUtils.criarLinhaDeCotacao(cotacaoAtual, produto, pricebookEntry, 7);
+        linhaCotacaoProdutoAtual.IdVindiItemAssinatura__c = '813381';
+        linhaCotacaoProdutoAtual.DocEntry__c = '123123';
+        linhaCotacaoProdutoAtual.SBQQ__DefaultSubscriptionTerm__c = 12;
+        insert linhaCotacaoProdutoAtual;
+
+        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
         assinaturaAtual.SBQQ__RenewalQuantity__c = RENEW_QUANTITY_7;
         insert assinaturaAtual;
+
+        SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
@@ -73,12 +86,7 @@ public class AssinaturaParaRenovacaoControllerTest {
 
     @isTest
     public static void escolherAssinaturaUpgradeDowngradeViaDowngrade_Sucesso_Test() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Product2 produto2 = TestUtils.criarProdutoBasicoDuplo();
-        produto2.IdVindi__c = ID_VINDI_FICTICIO2;
-        insert produto2;
-        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
-        SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto2, contratoFilho);
+        SBQQ__Subscription__c assinaturaNova = obterAssinaturaSemRenewQuantity();
         SBQQ__Subscription__c assinaturaAtual = obterAssinaturaComRenewQuantity();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         AssinaturaParaRenovacaoController.FlowInput input = new AssinaturaParaRenovacaoController.FlowInput();
@@ -101,7 +109,7 @@ public class AssinaturaParaRenovacaoControllerTest {
         Case casoResultado = [SELECT Id, Assinatura_Gerada__c FROM Case WHERE Id =: caso.Id];
 
         System.AssertEquals(0, assinaturaAtualResultado.SBQQ__RenewalQuantity__c);
-        System.assertEquals(7 , assinaturaNovaResultado.SBQQ__RenewalQuantity__c);
+        System.assertEquals(7, assinaturaNovaResultado.SBQQ__RenewalQuantity__c);
         System.assert(casoResultado.Assinatura_Gerada__c != null);
     }
 
@@ -109,11 +117,8 @@ public class AssinaturaParaRenovacaoControllerTest {
     public static void escolherAssinaturaUpgradeDowngradeViaUPGRADE_Sucesso_Test() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
-        Product2 produto2 = TestUtils.criarProdutoBasicoDuplo();
-        produto2.IdVindi__c = ID_VINDI_FICTICIO2;
-        insert produto2;
-        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
-        SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto2, contratoFilho);
+
+        SBQQ__Subscription__c assinaturaNova = obterAssinaturaSemRenewQuantity();
         SBQQ__Subscription__c assinaturaAtual = obterAssinaturaComRenewQuantity();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         
@@ -187,7 +192,8 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__RenewalQuantity__c,
                 		SBQQ__Contract__c,
-                        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c
+                        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c = 7 LIMIT 1];
     }
 
@@ -217,7 +223,8 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
                         SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__RenewalQuantity__c,
-                        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c
+                        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 LIMIT 1];
     }
 
