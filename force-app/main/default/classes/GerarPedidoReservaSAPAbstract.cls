@@ -21,16 +21,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected final String COSTING_CODE_VENDA = '11212200';
     protected final String COSTING_CODE_COMPRA = '11212500';
     protected final String CONVERSAO = 'Reserva Omnibees';
-    protected final String USAGE_MARCACAO_RESERVA = '28';
-    protected final String USAGE_COMPRA = '39';
-    protected final String USAGE_COMPLEMENTO_RESERVA = '52';
-    protected final String USAGE_COMPRA_HOTEL_POOL = '37';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
     protected final String NUM_AT_CARD_PV = System.Label.textoParaPVDeReserva;
     protected final String NUM_AT_CARD_PC = System.Label.textoParaPCDeReserva;
 
-    protected ParametrosSAP__mdt prazosSAP; 
+    protected ParametrosSAP__mdt prazosSAP;
+    protected ParametrosSAP__mdt usagesSAP; 
 
     public GerarPedidoReservaSAPAbstract(List<Resgate__c> resgates) {
         this.resgates = resgates;
@@ -43,7 +40,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
+
         this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
+        this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }
 
     public abstract void executar();
@@ -89,6 +88,11 @@ public abstract class GerarPedidoReservaSAPAbstract {
     }
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c);
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c);
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c);
+        
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
         SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
 
@@ -108,7 +112,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE_MARCACAO_RESERVA;
+        taxExtension.MainUsage = mainUsage;
         pedido.TaxExtension = taxExtension;
 
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
@@ -116,7 +120,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         // se tiver complemento, insere o primeiro item no PV
         if (resgate.ValorComplemento__c != null) {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = USAGE_MARCACAO_RESERVA;
+            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplemento__c;
             item.LineTotal = resgate.ValorComplemento__c;
@@ -135,7 +139,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
             for (Asset ativo : ativosPorAssinatura) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.Usage = USAGE_MARCACAO_RESERVA;
+                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.Quantity = 1;
                 item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
@@ -164,6 +168,12 @@ public abstract class GerarPedidoReservaSAPAbstract {
     }   
 
     protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c);
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c);
+        String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c);
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c);
+        
         Decimal valorTotalPagoPeloCliente = 0;
         Integer totalDiariasUtilizadas = 0;
 
@@ -199,17 +209,18 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         String usage;
         if (hotelPool(resgate)) {
-            usage = USAGE_COMPRA_HOTEL_POOL;
+            usage = usageHotelPool;
         } else {
-            usage = USAGE_COMPRA;
+            usage = mainUsage;
         }
 
         Decimal valorTotalResgateRateado = 0;
 
         // se tiver complemento, insere o primeiro item no PC
         if (resgate.ValorComplemento__c != null) {
+            
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = USAGE_COMPLEMENTO_RESERVA;
+            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
