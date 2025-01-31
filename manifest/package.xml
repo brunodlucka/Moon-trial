@@ -1,12 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SBQQ__Subscription__c.AtualizarLimiteUtilizadoDaConta__c</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ParametrosSAP__mdt.PedidoDeCompraBonificacao__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraComplemento__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraConversao__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraHotelPool__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraReserva__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraRessarcimento__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaBonificacao__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaComplemento__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaConversao__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaReserva__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaRessarcimento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Inscricao_Subflow_Soma_dos_Valores_das_Inscricoes</members>
-		<name>Flow</name>
+		<members>ParametrosSAP.Usage</members>
+		<name>CustomMetadata</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>ParametrosSAP__mdt</members>
+		<name>CustomObject</name>
+	</types>
+	<version>62.0</version>
 </Package>
