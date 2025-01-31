@@ -30,5 +30,9 @@
 		<members>ParametrosSAP__mdt</members>
 		<name>CustomObject</name>
 	</types>
+	<types>
+		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
+		<name>Layout</name>
+	</types>
 	<version>62.0</version>
 </Package>
