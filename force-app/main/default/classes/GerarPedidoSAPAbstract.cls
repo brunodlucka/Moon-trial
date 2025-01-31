@@ -193,7 +193,7 @@ public abstract class GerarPedidoSAPAbstract {
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
         // isso minimiza o erro de rateio no arredondamento
         if(resgate.ValorDeUtilizacao__c - valorTotalResgateRateado != 0) {
-            itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
+            itens.get(itens.size() -1).UnitPrice += resgate.ValorDeUtilizacao__c - valorTotalResgateRateado;
         }
 
         return montarPedidoConversao(assinatura, resgate, pedido, itens, dataEncerramentoCaso);
@@ -321,7 +321,7 @@ public abstract class GerarPedidoSAPAbstract {
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
         // isso minimiza o erro de rateio no arredondamento
         if(resgate.ValorDeUtilizacao__c - valorTotalResgateRateado != 0) {
-            itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorTotalResgateRateado;
+            itens.get(itens.size() -1).UnitPrice += resgate.ValorDeUtilizacao__c - valorTotalResgateRateado;
         }
 
         return montarPedidoRessarcimento(resgate, pedido, itens, dataEncerramentoCaso);
