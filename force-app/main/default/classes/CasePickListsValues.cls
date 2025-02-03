@@ -53,6 +53,7 @@ public class CasePickListsValues {
 
     //Motivo_do_cancelamento__c
     public static final String CLIENTE_INADIMPLENTE_EM_4_PARCELAS = 'Cliente inadimplente em 4 parcelas';
+    public static final String DESISTENCIA_DENTRO_7_DIAS = 'Desistência dentro 7 dias';
     //Motivo_do_cancelamento__c
 
     //Motivo_da_finalizacao__c
