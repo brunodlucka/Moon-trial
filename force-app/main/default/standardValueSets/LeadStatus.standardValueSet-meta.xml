@@ -20,6 +20,12 @@
         <converted>false</converted>
     </standardValue>
     <standardValue>
+        <fullName>Oportunidade Criada</fullName>
+        <default>false</default>
+        <label>Oportunidade Criada</label>
+        <converted>true</converted>
+    </standardValue>
+    <standardValue>
         <fullName>Não convertido</fullName>
         <default>false</default>
         <label>Não convertido</label>

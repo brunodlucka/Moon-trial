@@ -28,6 +28,6 @@ public class LeadConverterControllerTest {
         Assert.isNotNull(contato.LeadSource);
         Assert.isNotNull(conta);
         Assert.isNotNull(opp.Lead__c);
-        System.assertEquals(LeadPickListsValues.STATUS_FECHADO_CONVERTIDO, leadConvertido.Status);
+        System.assertEquals(LeadPickListsValues.STATUS_OPORTUNIDADE_CRIADA, leadConvertido.Status);
     }
 }
