@@ -8,8 +8,11 @@ Impedir de alterar o status do Lead para &apos;Convertido&apos; se o flag de con
     <errorConditionFormula>AND
 (
 	ISCHANGED(Status),
-	TEXT(Status) = &apos;Convertido&apos;,
-	!IsConverted
+	OR
+    (
+				TEXT(Status) = &apos;Convertido&apos;, TEXT(Status) = &apos;Oportunidade Criada&apos;
+	   ),
+!IsConverted
 )</errorConditionFormula>
     <errorMessage>Não é possível alterar o status do Lead para Convertido de forma manual. [VR08_LEAD]</errorMessage>
 </ValidationRule>

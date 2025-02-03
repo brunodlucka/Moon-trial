@@ -12,7 +12,7 @@ global class LeadConverterController {
 
             Database.LeadConvert lc = new Database.LeadConvert();
             lc.setLeadId(input.lead.Id);
-            lc.setConvertedStatus(LeadPickListsValues.STATUS_FECHADO_CONVERTIDO);
+            lc.setConvertedStatus(LeadPickListsValues.STATUS_OPORTUNIDADE_CRIADA);
 
             if (input.contato?.AccountId != null) { lc.setAccountId(input.contato.AccountId); }
             if (input.contato?.Id != null) { lc.setContactId(input.contato.Id); }
