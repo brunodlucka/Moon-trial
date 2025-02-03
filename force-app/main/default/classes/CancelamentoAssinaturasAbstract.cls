@@ -535,17 +535,17 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void gerarParcelaUnicaParaMulta(Account conta, Contract contrato, SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta, ParametrosProcesso parametros) {
-        GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosEntradaParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
-        parametrosEntradaParcelaSAP.conta = conta;
-        parametrosEntradaParcelaSAP.contrato = contrato;
-        parametrosEntradaParcelaSAP.log = this.log;
-        parametrosEntradaParcelaSAP.token = this.token;
-        parametrosEntradaParcelaSAP.totalMultas = parametros.multaNaoCompensatoria.setScale(2);
-        parametrosEntradaParcelaSAP.linha = linhaMulta;
-        parametrosEntradaParcelaSAP.assinatura = assinatura;
-        parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+        //GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosEntradaParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
+        //parametrosEntradaParcelaSAP.conta = conta;
+        //parametrosEntradaParcelaSAP.contrato = contrato;
+        //parametrosEntradaParcelaSAP.log = this.log;
+        //parametrosEntradaParcelaSAP.token = this.token;
+        //parametrosEntradaParcelaSAP.totalMultas = parametros.multaNaoCompensatoria.setScale(2);
+        //parametrosEntradaParcelaSAP.linha = linhaMulta;
+        //parametrosEntradaParcelaSAP.assinatura = assinatura;
+        //parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
 
-        new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
+        //new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
     }
 
     private void gerarParcelaUnicaParaDiariasUtilizadas (Account acc, SBQQ__Subscription__c assinatura, Contract contratoFilho, List<SBQQ__QuoteLine__c> linhasCotacao, Case casoCancelamento, ParametrosProcesso parametros) {
