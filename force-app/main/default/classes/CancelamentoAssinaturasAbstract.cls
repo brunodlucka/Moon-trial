@@ -44,6 +44,14 @@ public abstract class CancelamentoAssinaturasAbstract {
     protected Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap;
     protected List<SBQQ__Subscription__c> assinaturasAtivas;
 
+    protected List<SBQQ__Subscription__c> assinaturasComSaldoPositivo;
+    protected List<SBQQ__Subscription__c> assinaturasComSaldoNegativo;
+    protected Map<Id,ParametrosProcesso> assinaturaParametrosMap;
+    Map<String,Item_de_manutencao__c> assinaturaItemMap; // A chave deste mapa é o Nome da Assinatura pois é o que enviamos na Description do Item da fatura na Vindi
+
+    CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout;
+    ParcelaSAPCallout parcelaSAPCallout;
+
     public CancelamentoAssinaturasAbstract(List<ParametrosProcesso> parametros, Case casoCancelamento, Id accountId, Log log) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
         this.casoCancelamento = casoCancelamento;
@@ -82,6 +90,14 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.listaItemDeManut = new List<Item_de_manutencao__c>();
         this.mapContratoFilhoAssinaturas = preencherMapaDeContratoFilhoTodasAssinaturasConta();
         this.assinaturaPorIdMap = preencherMapaDeAssinaturaPorId();
+
+        this.assinaturasComSaldoPositivo = new List<SBQQ__Subscription__c>();
+        this.assinaturasComSaldoNegativo = new List<SBQQ__Subscription__c>();
+        this.assinaturaParametrosMap = new Map<Id,ParametrosProcesso>();
+        this.assinaturaItemMap = new Map<String,Item_de_manutencao__c>();
+
+        this.creditNotesSAPCAllout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
+        this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.token);
     }
 
     public void iniciar() {
@@ -98,6 +114,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         Account conta = contaPorIdMap.get(this.accountId);
 
         try {
+
             atualizarTotaisAssinaturasCanceladas();
             realizarOperacoesVindi(conta, contratoPai);
             verificaSeClientePossuiPedidoAbertoNoSAP(conta);
@@ -107,6 +124,8 @@ public abstract class CancelamentoAssinaturasAbstract {
     
                 SBQQ__QuoteLine__c linhaMulta = new SBQQ__QuoteLine__c();
                 linhaMulta.SBQQ__Product__c = this.produtoMulta.Id;
+
+                Item_de_manutencao__c itemMulta = assinaturaItemMap.get(assinatura.Name);
     
                 Contract contratoFilho = contratoPorIdMap.get(assinatura.SBQQ__Contract__c);
                 SBQQ__Quote__c cotacao = cotacaoPorIdMap.get(contratoFilho.SBQQ__Quote__c);
@@ -114,9 +133,9 @@ public abstract class CancelamentoAssinaturasAbstract {
 
                 this.listaAssinaturas.add(assinatura);
     
-                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoCancelamento, linhaMulta);
+                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoCancelamento, itemMulta);
                 System.debug('realizou operacoes SAP para a assinatura: ' + assinatura.Id);
-                realizarOperacoesSalesforce(assinatura, contratoFilho, contratoPai, conta, parametros, cotacao, linhaMulta, linhaParcela);
+                realizarOperacoesSalesforce(assinatura, contratoFilho, contratoPai, conta, parametros, cotacao, linhaParcela);
                 System.debug('realizou operacoes salesforce para a assinatura: ' + assinatura.Id);
             }
     
@@ -124,18 +143,30 @@ public abstract class CancelamentoAssinaturasAbstract {
             criarCasoDeCancelamento();
             atribuirCasoDeCancelamentoNasAssinaturas();
             atribuirCasoDeCancelamentoNosItensDeManutencao();
-            criarCartaDeCredito();
+
+            //Cancelamento por Desistencia (dentro dos 7 dias) e com método de pagamento Cartão de Crédito -> não deve gerar carta de crédito. US8604
+            if(naoDeveCriarCartaDeCredito(this.parametrosDasAssinaturasEmCancelamento[0].motivoCancelamento, contratoPai.Forma_Pagamento__c)
+                && contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO){
+                criarCartaDeCredito();
+            }
     
             List<SObject> listaOrganizada = new List<SObject> (listaAtualizacoesSalesforce);
             listaOrganizada.sort();
             sobjectRepo.cadastrarAtualizar(listaOrganizada);
         } catch (Exception ex) {
+            System.debug('ex.getMessage() ---> ' + ex.getMessage());
+            System.debug('ex.getStackTraceString() ---> ' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.setContaId(this.accountId);
             this.log.setCasoId(this.casoCancelamento.Id);
             this.log.salvar();
         }
+    }
+
+    private Boolean naoDeveCriarCartaDeCredito(String motivo, String pagamento){
+        return (motivo == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS
+                && pagamento == ContratoPaiPickListsValues.CARTAO_CREDITO);
     }
 
     private void atualizarValoresCasoCancelamento() {
@@ -184,18 +215,41 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarCartaDeCredito() {
-        if (saldoFinalPositivo()) {
-            CartaDeCreditoFactory.Parametros parametroCarta = new CartaDeCreditoFactory.Parametros();
 
-            parametroCarta.caso = this.casoCancelamento;
-            parametroCarta.credito = this.saldoFinal;
-            parametroCarta.valorPago = this.valorPago;
-            parametroCarta.totalMultas = this.totalMultaNaoCompensatoria;
-            parametroCarta.valorDiariasUtilizadas = this.valorTotalDiariasUtilizadas;
-    
-            Carta_de_Credito__c cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
-            this.cartaCreditoRepo.cadastrar(cartaDeCredito);
-            publicarEventoGerarPDFCartaDeCredito(cartaDeCredito.Id);
+        if(this.assinaturasComSaldoPositivo.size() > 0){
+            List<Carta_de_Credito__c> cartasDeCredito = new List<Carta_de_Credito__c>();
+            List<Id> cartasId = new List<Id>();
+
+            for (SBQQ__Subscription__c assinatura : this.assinaturasComSaldoPositivo) {
+                CartaDeCreditoFactory.Parametros parametroCarta = new CartaDeCreditoFactory.Parametros();
+
+                parametroCarta.caso                   = this.casoCancelamento;
+                parametroCarta.credito                = this.assinaturaParametrosMap.get(assinatura.Id).saldoFinal;
+                parametroCarta.valorPago              = this.assinaturaParametrosMap.get(assinatura.Id).valorPago;
+                parametroCarta.totalMultas            = this.assinaturaParametrosMap.get(assinatura.Id).multaNaoCompensatoria;
+                parametroCarta.valorDiariasUtilizadas = valorDiariasUtilizadas(assinatura);
+        
+                Carta_de_Credito__c cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
+
+                cartasDeCredito.add(cartaDeCredito);
+            }
+
+            if(cartasDeCredito.size() > 0) this.cartaCreditoRepo.cadastrar(cartasDeCredito);
+
+            for (Carta_de_Credito__c carta : cartasDeCredito) {
+                cartasId.add(carta.id);
+                publicarEventoGerarPDFCartaDeCredito(carta.Id);
+            }
+
+            if(cartasId.size() > 0) CancelamentoAssinaturasAbstract.integrarCartaDeCreditoComSAP(cartasId);
+        }
+    }
+
+    @future(callout=true)
+    private static void integrarCartaDeCreditoComSAP(List<Id> cartasId){
+        for (Id cartaId : cartasId) {
+            CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(cartaId,null,null);
+            useCaseCarta.executar();
         }
     }
 
@@ -206,7 +260,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     protected virtual void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai) {
-        if (saldoFinalNegativo()) {
+        if (this.assinaturasComSaldoNegativo.size() > 0) {
             Map<String, String> formaPagtoDePara = new Map<String, String>{
                 ContratoPaiPickListsValues.CARTAO_CREDITO => CasePickListsValues.FORMA_PAGTO_CARTAO_DE_CREDITO,
                 ContratoPaiPickListsValues.DEBITO_CONTA => CasePickListsValues.FORMA_PAGTO_DEBITO_EM_CONTA,
@@ -216,24 +270,53 @@ public abstract class CancelamentoAssinaturasAbstract {
             FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
             bill.customer_id = conta.Id_Vindi__c;
 
-            if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO)
+            if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO){
                 bill.payment_method_code = 'credit_card';
-            else if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA)
-                bill.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(contratoPai.Banco__c);
-            else
-                bill.payment_method_code = 'bank_slip';
+            }else{
+                if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA){
+                    bill.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(contratoPai.Banco__c);
+                }else{
+                    bill.payment_method_code = 'bank_slip';
+                }
+            } 
+            
 
             bill.bill_items = new List<FaturaVindiCallout.BillItem>();
-            FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
-            billItem.product_id = produtoMulta.IdVindi__c; 
-            billItem.amount = String.valueOf(this.saldoFinal * -1);
-            bill.bill_items.add(billItem);
+
+            for (SBQQ__Subscription__c assinatura : assinaturasComSaldoNegativo) {
+
+                Decimal saldo = this.assinaturaParametrosMap.get(assinatura.Id).saldoFinal;
+                if(saldo == null) continue;
+
+                FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
+                                            billItem.product_id = produtoMulta.IdVindi__c;
+                                            billItem.description = assinatura.Name;
+                                            billItem.amount = String.valueOf(saldo * -1);
+
+                bill.bill_items.add(billItem);
+
+                ItemDeManutencaoFactory itemDeManutencaoFactory = new ItemDeManutencaoFactory(assinatura, casoCancelamento);
+                Item_de_manutencao__c itemMulta = itemDeManutencaoFactory.definirItemDeMultaCancelamento(1, Decimal.ValueOf(billItem.amount));
+                this.assinaturaItemMap.put(assinatura.Name, itemMulta);
+            }
 
             FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.cadastrar(bill);
+            
             casoCancelamento.Id_Fatura_Vindi__c = billResponse.bill.id;
             casoCancelamento.Vencimento_da_fatura__c = billResponse.bill.obterDataVencimento();
             casoCancelamento.Valor_da_Fatura__c = (this.saldoFinal * -1);
             casoCancelamento.Forma_de_pagamento__c = formaPagtoDePara.get(contratoPai.Forma_Pagamento__c);
+
+            for (FaturaVindiCallout.BillItem item : billResponse.bill.bill_items) {
+                if(this.assinaturaItemMap.containsKey(item.description)){
+                    Item_de_manutencao__c itemManutencao = this.assinaturaItemMap.get(item.description);
+                    itemManutencao.IdFaturaVindi__c = billResponse?.bill?.id;
+                    itemManutencao.IdVindi__c = item.id;
+                    this.listaAtualizacoesSalesforce.add(itemManutencao);
+                }
+            }
+
+            
         }
     }
 
@@ -295,10 +378,10 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.listaAtualizacoesSalesforce.add(caso);
     }
 
-    private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contratoFilho, Contrato_Pai__c contratoPai, Account conta, ParametrosProcesso parametros, SBQQ__Quote__c cotacao, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
+    private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contratoFilho, Contrato_Pai__c contratoPai, Account conta, ParametrosProcesso parametros, SBQQ__Quote__c cotacao, SBQQ__QuoteLine__c linhaParcela) {
         List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
         
-        criarItensDeManutencao(assinatura, parametros, linhaMulta, linhaParcela);
+        criarItensDeManutencao(assinatura, parametros, linhaParcela);
         cancelarAssinatura(assinatura, parametros);
         cancelarAtivos(assinatura);
 
@@ -336,42 +419,30 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void criarItensDeManutencao(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
-        Item_de_manutencao__c itemDefault = new Item_de_manutencao__c();
-        itemDefault.Assinatura__c = assinatura.Id;
-        itemDefault.Conta__c = this.accountId;
+    private void criarItensDeManutencao(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela) {
+
+        ItemDeManutencaoFactory itemDeManutencaoFactory = new ItemDeManutencaoFactory(assinatura);
 
         // Item de multa não compensatória
         if (temValorDeMulta(parametros)) {
-            Item_de_manutencao__c itemMulta = itemDefault.clone(false, true, false, false);
-            itemMulta.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
-            itemMulta.Valor__c = parametros.multaNaoCompensatoria;
-            itemMulta.DocEntry__c = linhaMulta.DocEntry__c;
-            itemMulta.DocNum__c = linhaMulta.DocNum__c;
-            itemMulta.TransNum__c = linhaMulta.TransNum__c;
+            Item_de_manutencao__c itemMulta = itemDeManutencaoFactory.definirItemDeMulta(1, parametros.multaNaoCompensatoria, assinatura.DiariasNaoUtilizadas__c.intValue());
             this.listaItemDeManut.add(itemMulta);
         }
 
         // Item de diárias utilizadas
         if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
-            Item_de_manutencao__c itemDiariasUtilizadas = itemDefault.clone(false, true, false, false);
-            itemDiariasUtilizadas.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS;
-            itemDiariasUtilizadas.Valor__c = valorDiariasUtilizadas(assinatura);
-
+            Item_de_manutencao__c itemDiariasUtilizadas = itemDeManutencaoFactory.definirItemDiariasUtilizadas(valorDiariasUtilizadas(assinatura));
             if (parametros.itemDeManutencaoParcelaDiariasUtilizadas != null) {
                 itemDiariasUtilizadas.DocEntry__c = parametros.itemDeManutencaoParcelaDiariasUtilizadas.DocEntry__c;
                 itemDiariasUtilizadas.DocNum__c   = parametros.itemDeManutencaoParcelaDiariasUtilizadas.DocNum__c;
                 itemDiariasUtilizadas.TransNum__c = parametros.itemDeManutencaoParcelaDiariasUtilizadas.TransNum__c;
             }
-
             this.listaItemDeManut.add(itemDiariasUtilizadas);
         }
 
         // Item de valores pagos
         if (temValorPago(parametros)) {
-            Item_de_manutencao__c itemValoresPagos = itemDefault.clone(false, true, false, false);
-            itemValoresPagos.RecordTypeId = ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS;
-            itemValoresPagos.Valor__c = parametros.valorPago;
+            Item_de_manutencao__c itemValoresPagos = itemDeManutencaoFactory.definirItemValoresPagos(parametros.valorPago);
             this.listaItemDeManut.add(itemValoresPagos);
         }
 
@@ -429,28 +500,66 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
+    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, Item_de_manutencao__c itemMulta){
         try {
             List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
-        
-            if (temValorDeMulta(parametros)) {
-                gerarParcelaUnicaParaMulta(acc, contratoFilho, assinatura, linhaMulta, parametros);
-            }
-    
-            if (!this.clienteTemPedidoAbertoSAP) {
-                if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
-                    gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
-                }
-    
+
+            if(parametros.motivoCancelamento == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS){
+
+                estornarParcelao(linhaParcela, assinatura);
+                
                 if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
                     cancelarAssinaturaSAP(assinatura, contratoFilho);    
                 }
+
+            }else{
+                if (temValorDeMulta(parametros)) {
+                    gerarParcelaUnicaParaMulta(assinatura, itemMulta);
+                }
+        
+                if (!this.clienteTemPedidoAbertoSAP) {
+                    if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
+                        gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
+                    }
+        
+                    if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
+                        cancelarAssinaturaSAP(assinatura, contratoFilho);    
+                    }
+                }
+                else {
+                    criarCasoSAP(acc, assinatura);
+                }
             }
-            else {
-                criarCasoSAP(acc, assinatura);
-            }
+           
         } catch (Exception ex) {
             System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
+        }
+    }
+
+    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura) {
+        // obtem o parcelão atual para capturar o saldo devedor para estornar
+        ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(linhaParcela.DocEntry__c);
+
+        if (parcelaoAtual != null) {
+            Decimal saldo = parcelaoAtual.DocTotal - parcelaoAtual.PaidToDate;
+
+            // lança um creditNotes para zerar o parcelão atual
+            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+            CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+            request.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
+            request.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+            request.DocDate = String.valueOf(Date.today());
+            request.DocDueDate = String.valueOf(Date.today());
+
+            item.UnitPrice = saldo;
+            item.BaseType = '13';
+            item.BaseEntry = linhaParcela.DocEntry__c;
+            item.BaseLine = '0';
+            item.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
+            request.DocumentLines.add(item);
+
+            this.creditNotesSAPCAllout.criarCreditNotes(request);
         }
     }
 
@@ -478,16 +587,13 @@ public abstract class CancelamentoAssinaturasAbstract {
         return parametros.valorPago > 0;
     }
 
-    private void gerarParcelaUnicaParaMulta(Account conta, Contract contrato, SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta, ParametrosProcesso parametros) {
+    private void gerarParcelaUnicaParaMulta(SBQQ__Subscription__c assinatura, Item_de_manutencao__c itemMulta) {
+
         GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosEntradaParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
-        parametrosEntradaParcelaSAP.conta = conta;
-        parametrosEntradaParcelaSAP.contrato = contrato;
         parametrosEntradaParcelaSAP.log = this.log;
         parametrosEntradaParcelaSAP.token = this.token;
-        parametrosEntradaParcelaSAP.totalMultas = parametros.multaNaoCompensatoria.setScale(2);
-        parametrosEntradaParcelaSAP.linha = linhaMulta;
+        parametrosEntradaParcelaSAP.itemMulta = itemMulta;
         parametrosEntradaParcelaSAP.assinatura = assinatura;
-        parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
 
         new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
     }
@@ -640,6 +746,14 @@ public abstract class CancelamentoAssinaturasAbstract {
             this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
             this.totalMultaNaoCompensatoria += param.multaNaoCompensatoria;
             this.totalDebitosPendentes += param.debitosPendentes;
+
+            this.assinaturaParametrosMap.put(param.subscriptionId, param);
+            if(param.saldoFinal < 0){
+                this.assinaturasComSaldoNegativo.add(assinatura);
+            }else{
+                this.assinaturasComSaldoPositivo.add(assinatura);
+            }
+
         }
     }
 

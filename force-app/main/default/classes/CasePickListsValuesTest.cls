@@ -26,5 +26,6 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.WEB, 'Web');
         System.assertEquals(CasePickListsValues.AGUARDANDO_APROVACAO, 'Aguardando aprovação');
         System.assertEquals(CasePickListsValues.PORTAL_CLIENTE, 'Portal do Cliente');
+        System.assertEquals(CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS, 'Desistência dentro 7 dias');
     }
 }
