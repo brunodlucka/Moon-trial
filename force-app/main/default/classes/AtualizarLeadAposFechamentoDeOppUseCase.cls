@@ -17,8 +17,6 @@ public with sharing class AtualizarLeadAposFechamentoDeOppUseCase {
 
     public void executar() {
 
-        System.debug('aaa');
-
         Map<Id, String> leadStatusMap = new Map<Id, String>();
 
         for (Opportunity opp : newRecordList) {
