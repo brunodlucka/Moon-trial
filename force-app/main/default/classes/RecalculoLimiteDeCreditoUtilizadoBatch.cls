@@ -11,13 +11,22 @@ public without sharing class RecalculoLimiteDeCreditoUtilizadoBatch implements D
 
     public Database.QueryLocator start(Database.BatchableContext bc) {
         if (query == null){
-            query = 'SELECT Id, SBQQ__Account__c, Valor_Total_Liquido_da_Assinatura__c FROM SBQQ__Subscription__c WHERE SBQQ__Account__r.Type = \'Cliente\' AND Status__c = \'Ativo\' AND SBQQ__EndDate__c >= TODAY AND SBQQ__RenewedDate__c = null';
+            query = 'SELECT Id FROM Account WHERE Type = \'Cliente\'';
         }
 
         return Database.getQueryLocator(query);
     }
 
-    public void execute(Database.BatchableContext bc, List<SBQQ__Subscription__c> subsList){
+    public void execute(Database.BatchableContext bc, List<Account> accountList){
+
+        List<Id> accountIds = new List<Id>();
+
+        for (Account account : accountList) {
+            accountIds.add(account.Id);
+        }
+
+        List<SBQQ__Subscription__c> subsList = [SELECT Id, SBQQ__Account__c, Valor_Total_Liquido_da_Assinatura__c FROM SBQQ__Subscription__c WHERE Status__c = 'Ativo' AND SBQQ__EndDate__c >= TODAY AND SBQQ__RenewedDate__c = null AND SBQQ__Account__c IN :accountIds];
+
 
         Map<Id,Decimal> accountValorMap = new Map<Id,Decimal>();
 
