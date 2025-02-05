@@ -496,7 +496,7 @@ public abstract class CancelamentoAssinaturasAbstract {
             for (FaturaVindiCallout.BillExtension bill : faturasPagas.bills) {
                 for (FaturaVindiCallout.BillItem item : bill.bill_items) {
                     if(item.product_item.id == assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c){
-                        valorPago = valorPago + item.amount;
+                        valorPago = valorPago + Decimal.ValueOf(item.amount);
                     }
                 }
             }
