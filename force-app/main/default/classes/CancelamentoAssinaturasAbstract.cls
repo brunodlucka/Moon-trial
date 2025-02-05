@@ -453,7 +453,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
             if(parametros.motivoCancelamento == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS){
 
-                estornarParcelao(linhaParcela, assinatura);
+                estornarParcelao(linhaParcela, assinatura, acc.Id_Vindi__c);
                 
                 if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
                     cancelarAssinaturaSAP(assinatura, contratoFilho);    
@@ -483,30 +483,68 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura) {
+    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura, String idVindi) {
         // obtem o parcelão atual para capturar o saldo devedor para estornar
         ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(linhaParcela.DocEntry__c);
 
+        FaturaVindiCallout.BillResponse faturasPagas = this.faturaVindiCallout.consultarFaturasPagas(idVindi); //Id_Vindi__c da Conta
+
+        Decimal valorPago = 0;
+
+        if(faturasPagas != null && !faturasPagas.falhaNaChamada()){
+
+            for (FaturaVindiCallout.BillExtension bill : faturasPagas.bills) {
+                for (FaturaVindiCallout.BillItem item : bill.bill_items) {
+                    if(item.product_item.id == assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c){
+                        valorPago = valorPago + Decimal.ValueOf(item.amount);
+                    }
+                }
+            }
+
+        }
+
         if (parcelaoAtual != null) {
-            Decimal saldo = parcelaoAtual.DocTotal - parcelaoAtual.PaidToDate;
+            Decimal saldo = parcelaoAtual.DocTotal - valorPago;
 
             // lança um creditNotes para zerar o parcelão atual
-            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
-            CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+            CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
-            request.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
-            request.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
-            request.DocDate = String.valueOf(Date.today());
-            request.DocDueDate = String.valueOf(Date.today());
+            requestSaldoNaoPago.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
+            requestSaldoNaoPago.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+            requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
+            requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
 
-            item.UnitPrice = saldo;
-            item.BaseType = '13';
-            item.BaseEntry = linhaParcela.DocEntry__c;
-            item.BaseLine = '0';
-            item.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
-            request.DocumentLines.add(item);
+            itemSaldoNaoPago.UnitPrice = saldo;
+            itemSaldoNaoPago.BaseType = '13';
+            itemSaldoNaoPago.BaseEntry = linhaParcela.DocEntry__c;
+            itemSaldoNaoPago.BaseLine = '0';
+            itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
+            requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
 
-            this.creditNotesSAPCAllout.criarCreditNotes(request);
+            this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
+
+            
+        }
+
+        if(valorPago > 0){
+            // lança um creditNotes do valor Pago pelo Cliente.
+            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+            CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+            requestSaldoPago.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
+            requestSaldoPago.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+            requestSaldoPago.DocDate = String.valueOf(Date.today());
+            requestSaldoPago.DocDueDate = String.valueOf(Date.today());
+
+            itemSaldoPago.UnitPrice = valorPago;
+            itemSaldoPago.BaseType = '13';
+            itemSaldoPago.BaseEntry = linhaParcela.DocEntry__c;
+            itemSaldoPago.BaseLine = '0';
+            itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+            requestSaldoPago.DocumentLines.add(itemSaldoPago);
+
+            this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
         }
     }
 
