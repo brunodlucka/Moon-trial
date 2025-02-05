@@ -5,6 +5,8 @@
 		<members>CancelamentoInvoluntarioTest</members>
 		<members>CasePickListsValues</members>
 		<members>CasePickListsValuesTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>

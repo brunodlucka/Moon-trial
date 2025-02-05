@@ -453,7 +453,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
             if(parametros.motivoCancelamento == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS){
 
-                estornarParcelao(linhaParcela, assinatura);
+                estornarParcelao(linhaParcela, assinatura, acc.Id_Vindi__c);
                 
                 if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
                     cancelarAssinaturaSAP(assinatura, contratoFilho);    
@@ -483,12 +483,28 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura) {
+    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura, String idVindi) {
         // obtem o parcelão atual para capturar o saldo devedor para estornar
         ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(linhaParcela.DocEntry__c);
 
+        FaturaVindiCallout.BillResponse faturasPagas = this.faturaVindiCallout.consultarFaturasPagas(idVindi); //Id_Vindi__c da Conta
+
+        Decimal valorPago = 0;
+
+        if(faturasPagas != null && !faturasPagas.falhaNaChamada()){
+
+            for (FaturaVindiCallout.BillExtension bill : faturasPagas.bills) {
+                for (FaturaVindiCallout.BillItem item : bill.bill_items) {
+                    if(item.product_item.id == assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c){
+                        valorPago = valorPago + item.amount;
+                    }
+                }
+            }
+
+        }
+
         if (parcelaoAtual != null) {
-            Decimal saldo = parcelaoAtual.DocTotal - parcelaoAtual.PaidToDate;
+            Decimal saldo = parcelaoAtual.DocTotal - valorPago;
 
             // lança um creditNotes para zerar o parcelão atual
             CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();

@@ -149,6 +149,15 @@ public class FaturaVindiCallout extends BaseCallOut {
         return billResponse;
     }
 
+    public BillResponse consultarFaturasPagas(String customerVindiId) {
+        String url = 'customer_id={0}+AND+status=paid';
+
+        String consultaUrl = String.format(url, new String[] { customerVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
+    }
+
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
         String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled';
 
