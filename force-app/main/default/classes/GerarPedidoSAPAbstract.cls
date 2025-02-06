@@ -100,8 +100,8 @@ public abstract class GerarPedidoSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV, String dataEncerramentoCaso) {
 
-        String usageBonificado = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c);
-        String mainUsage       = String.valueOf(usagesSAP.PedidoDeVendaConversao__c);
+        String usageBonificado = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String mainUsage       = String.valueOf(usagesSAP.PedidoDeVendaConversao__c.intValue());
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
@@ -143,8 +143,8 @@ public abstract class GerarPedidoSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeCompraConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, String dataEncerramentoCaso) {
 
-        String usageBonificado = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c);
-        String mainUsage       = String.valueOf(usagesSAP.PedidoDeCompraConversao__c);
+        String usageBonificado = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String mainUsage       = String.valueOf(usagesSAP.PedidoDeCompraConversao__c.intValue());
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
@@ -212,8 +212,8 @@ public abstract class GerarPedidoSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(List<SBQQ__Subscription__c> assinaturas, Map<Id, List<Asset>> mapAtivosPV, Resgate__c resgate, String dataEncerramentoCaso) {
 
-        String usageBonificado = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c);
-        String mainUsage       = String.valueOf(usagesSAP.PedidoDeVendaRessarcimento__c);
+        String usageBonificado = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String mainUsage       = String.valueOf(usagesSAP.PedidoDeVendaRessarcimento__c.intValue());
 
         SBQQ__Subscription__c subPadrao = assinaturas[0];
 
@@ -266,8 +266,8 @@ public abstract class GerarPedidoSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeCompraRessarcimento(Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, Integer totalDiarias, String cardCodeFornecedor, String dataEncerramentoCaso) {
 
-        String usageBonificado = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c);
-        String mainUsage       = String.valueOf(usagesSAP.PedidoDeCompraRessarcimento__c);
+        String usageBonificado = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String mainUsage       = String.valueOf(usagesSAP.PedidoDeCompraRessarcimento__c.intValue());
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = cardCodeFornecedor; 

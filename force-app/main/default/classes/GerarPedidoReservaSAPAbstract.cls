@@ -89,9 +89,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
 
-        String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c);
-        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c);
-        String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c);
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c.intValue());
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c.intValue());
         
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
         SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
@@ -130,6 +130,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.U_Category = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_TypeId = UM;
+            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
         }
 
@@ -169,10 +170,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
     protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
 
-        String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c);
-        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c);
-        String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c);
-        String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c);
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c.intValue());
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c.intValue());
         
         Decimal valorTotalPagoPeloCliente = 0;
         Integer totalDiariasUtilizadas = 0;
@@ -230,6 +231,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.U_TypeId = UM;
             item.U_Category = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
+            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
         }
 
