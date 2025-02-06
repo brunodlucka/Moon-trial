@@ -48,6 +48,11 @@ public with sharing class AtualizarLeadAposFechamentoDeOppUseCase {
         List<Lead> leadsParaAtualizar = new List<Lead>();
 
         for (Lead lead : [SELECT Id, Status FROM Lead WHERE Id IN: leadStatusMap.keySet()]) {
+
+            if (leadStatusMap.get(lead.Id) == naoConvertido) {
+                lead.Motivo_do_Insucesso__c = 'Oportunidade fechada perdida';
+            }
+            
             lead.Status = leadStatusMap.get(lead.Id);
             leadsParaAtualizar.add(lead);
         }
