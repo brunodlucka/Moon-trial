@@ -42,5 +42,5 @@
 		<members>LeadStatus</members>
 		<name>StandardValueSet </name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
