@@ -1,0 +1,32 @@
+.button_decrement {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: .50rem;
+}
+
+.button_increment {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: .50rem;
+}
+
+.margem-botao {
+    padding-left: 2px;
+    padding-right: 2px;
+    width: 110px;
+}
+
+.margem-assinatura {
+    padding-left: 16px;
+}
+
+.margem-valor {
+    padding-right: 16px;
+    width: 16%;
+}
+
+.tamanho-fonte {
+    font-size: 12px;
+}

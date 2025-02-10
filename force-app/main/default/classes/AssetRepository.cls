@@ -200,6 +200,19 @@
         return Assets;
     }
 
+    public List<Asset> obterAtivosVinculadosAoResgate(String resgateId){
+        List<Asset> Assets = [SELECT Id,
+                                     SBQQ__CurrentSubscription__c,
+                                     SBQQ__CurrentSubscription__r.Name,
+                                     SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__StartDate__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__ProductName__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__Product__r.Valor_Maximo__c                                     
+                              FROM Asset
+                              WHERE Resgate__c = :resgateId];
+        return Assets;
+    }
+
     public List<Asset> obterPorResgatesParaPedidos(List<String> resgatesIds, List<String> status) {
         List<Asset> Assets = [SELECT 
                                     Id,
