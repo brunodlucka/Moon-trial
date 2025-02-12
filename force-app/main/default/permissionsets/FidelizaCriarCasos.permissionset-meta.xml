@@ -4,8 +4,8 @@
         <enabled>true</enabled>
         <name>AdministracaoAssuntosTemaFideliza</name>
     </customPermissions>
-    <description>28/11/2024 - Otavio Passarelli
-Conjunto de permissões para usuários da Célula Fideliza poderem fazer o processo de abertura de Casos do tipo Fideliza.</description>
+    <description>11/02/2025 - Otavio Passarelli
+Atualização para adição de novas permissões necessárias para usuários do Fideliza, nesse caso utilizar remetentes específicos no Org-Wide Adresses para envio de emails pelo Chatter no objeto Casos.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>Asset.AccountId</field>
@@ -3997,7 +3997,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Fideliza - Criar Casos</label>
+    <label>Fideliza</label>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>
