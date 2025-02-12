@@ -4,8 +4,8 @@
         <enabled>true</enabled>
         <name>AdministracaoAssuntosTemaFideliza</name>
     </customPermissions>
-    <description>28/11/2024 - Otavio Passarelli
-Conjunto de permissões para usuários da Célula Fideliza poderem fazer o processo de abertura de Casos do tipo Fideliza.</description>
+    <description>11/02/2025 - Otavio Passarelli
+Atualização para adição de novas permissões necessárias para usuários do Fideliza, nesse caso utilizar remetentes específicos no Org-Wide Adresses para envio de emails pelo Chatter no objeto Casos.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>Asset.AccountId</field>
@@ -3997,7 +3997,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Fideliza - Criar Casos</label>
+    <label>Fideliza</label>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>
@@ -4005,6 +4005,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Account</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4014,6 +4015,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Asset</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4023,6 +4025,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Carta_de_Credito__c</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4032,6 +4035,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>true</modifyAllRecords>
         <object>Case</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4041,6 +4045,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Contract</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4050,6 +4055,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>true</modifyAllRecords>
         <object>Opportunity</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4059,6 +4065,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Pricebook2</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4068,6 +4075,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Product2</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4077,6 +4085,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Protocolo__c</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -4086,6 +4095,7 @@ Conjunto de permissões para usuários da Célula Fideliza poderem fazer o proce
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>SBQQ__Subscription__c</object>
+        <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <recordTypeVisibilities>
