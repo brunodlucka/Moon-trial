@@ -10,7 +10,7 @@ public class AtribuirDiariasUseCase {
 
         List<Asset> ativos = this.assetRepo.obterAtivosVinculadosAoResgate(resgateId);
 
-        DetalhesAssinaturaDTO detalhesAssinaturaDTO = new DetalhesAssinaturaDTO();
+        DetalhesAssinaturaDTO detalhesAssinaturaDTO = new DetalhesAssinaturaDTO(resgateId);
         detalhesAssinaturaDTO.converterPorAtivos(ativos);
 
         return detalhesAssinaturaDTO;       
@@ -21,11 +21,13 @@ public class AtribuirDiariasUseCase {
         @AuraEnabled public List<AssinaturaDTO> assinaturasDTO {get; set;}
         @AuraEnabled public Decimal valorCreditoTotal {get; set;}
         @AuraEnabled public String valorCreditoTotalEmString {get; set;}
+        @AuraEnabled public String resgateId {get; set;}
 
-        public DetalhesAssinaturaDTO() {
+        public DetalhesAssinaturaDTO(String resgateId) {
             this.assinaturasDTO = new List<AssinaturaDTO>();
             this.valorCreditoTotal = 0;
             this.valorCreditoTotalEmString = 'R$ 0,00';
+            this.resgateId = resgateId;
         }
 
         public void converterPorAtivos(List<Asset> ativos){
@@ -42,15 +44,11 @@ public class AtribuirDiariasUseCase {
                 assinaturaDTO.diariasUtilizadas = assinaturaAtivoMap.get(assinatura).size();
                 assinaturaDTO.diariasAUtilizar  = assinaturaAtivoMap.get(assinatura).size();
 
-                System.debug('assinaturaAtivoMap.get(assinatura)[0] --> ' + assinaturaAtivoMap.get(assinatura)[0]);
-                System.debug('Valor_Maximo__c --> ' + assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.SBQQ__Product__r.Valor_Maximo__c);
-
                 assinaturaDTO.valorUnitario         = assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.SBQQ__Product__r.Valor_Maximo__c.setScale(2);
                 assinaturaDTO.valorUnitarioEmString = 'R$ ' + assinaturaDTO.valorUnitario.format();
 
                 assinaturaDTO.dataInicial = assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.SBQQ__StartDate__c.format();
                 assinaturaDTO.dataFinal   = assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.SBQQ__EndDate__c.format();
-
                 
                 assinaturaDTO.valorCredito = assinaturaDTO.valorUnitario * assinaturaDTO.diariasAUtilizar;
                 assinaturaDTO.valorCreditoEmString = assinaturaDTO.valorCredito == 0 ? 'R$ 0,00' : 'R$ ' + assinaturaDTO.valorCredito?.format();
@@ -73,11 +71,6 @@ public class AtribuirDiariasUseCase {
             }
         }
     }
-
-    public void construirResultado(List<AssinaturaDTO> assinaturasDTO){
-        System.debug('assinaturasDTO --> ' + assinaturasDTO);
-    }   
-
     
     public class AssinaturaDTO {
         @AuraEnabled public String nomeAssinatura {get; set;}
