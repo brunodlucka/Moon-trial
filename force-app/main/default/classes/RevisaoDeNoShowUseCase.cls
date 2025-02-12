@@ -23,16 +23,6 @@ public class RevisaoDeNoShowUseCase {
 
             atualizarAtivosEResgate(detalhes, resgate);
 
-            // if(resgate.DataDoCancelamento__c < resgate.Check_in__c){
-            //     canceladoAntesDoCheckIn(detalhes, resgate);
-            // }else {
-            //     if(resgate.DataDoCancelamento__c < resgate.Check_out__c){
-            //         canceladoAntesDoCheckOut(detalhes, resgate);
-            //     }else {
-            //         canceladoDepoisDoCheckOut(detalhes, resgate);
-            //     }
-            // }
-
         } catch (Exception ex) {
             new Log().excecao(ex);
         }
@@ -59,6 +49,8 @@ public class RevisaoDeNoShowUseCase {
                 ativoParaAtualizar.Status = AssetPickListsValues.DISPONIVEL;
                 ativoParaAtualizar.Resgate__c = null;
                 ativoParaAtualizar.Data_de_Utilizacao__c = null;
+                ativoParaAtualizar.DocEntry__c = null;
+                ativoParaAtualizar.DocEntry_PC__c = null;
 
                 ativosParaAtualizar.add(ativoParaAtualizar);
 
@@ -70,10 +62,18 @@ public class RevisaoDeNoShowUseCase {
         Resgate__c resgateParaAtualizar = new Resgate__c();
         resgateParaAtualizar.Id = resgate.Id;
         resgateParaAtualizar.Status__c = totalAtivos == 0 ? ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL : ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL;
+        resgateParaAtualizar.CriadoNoSAP__c = false;
 
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
+        if(resgate.Check_out__c > System.today()){
+            realizarProcessosSAP();
+        }   
+    }
+
+    public void realizarProcessosSAP(){
+        
     }
 
     public class DetalhesAssinaturaDTO {
