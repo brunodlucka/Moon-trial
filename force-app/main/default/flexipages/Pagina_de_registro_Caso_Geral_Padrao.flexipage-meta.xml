@@ -498,7 +498,7 @@
                 <identifier>RecordMultaCancelamento_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-f44a90cf-4938-46cb-875b-f23b8cc13619</name>
+        <name>Facet-e615119c-5dba-432b-95b8-963f6ca08109</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -532,7 +532,7 @@
                 <identifier>RecordPerdaoNoShowAprovado_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-0967dccf-3ae8-4e70-9ef2-c094709d41e7</name>
+        <name>Facet-099b9b1b-5dbb-4185-8bac-5d7bd2800e96</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -540,23 +540,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-f44a90cf-4938-46cb-875b-f23b8cc13619</value>
+                    <value>Facet-e615119c-5dba-432b-95b8-963f6ca08109</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column13</identifier>
+                <identifier>flexipage_column15</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-0967dccf-3ae8-4e70-9ef2-c094709d41e7</value>
+                    <value>Facet-099b9b1b-5dbb-4185-8bac-5d7bd2800e96</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column14</identifier>
+                <identifier>flexipage_column16</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-b5a1bbc9-580b-4dd3-b300-7771bd5adf31</name>
+        <name>Facet-31ef1dd1-49fa-4238-a142-a1966117bf88</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1034,7 +1034,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-b5a1bbc9-580b-4dd3-b300-7771bd5adf31</value>
+                    <value>Facet-31ef1dd1-49fa-4238-a142-a1966117bf88</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -1045,11 +1045,11 @@
                     <value>Informações de Revisão de No-Show</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection7</identifier>
+                <identifier>flexipage_fieldSection8</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
-                        <operator>CONTAINS</operator>
+                        <operator>EQUAL</operator>
                         <rightValue>AS-0026</rightValue>
                     </criteria>
                 </visibilityRule>
@@ -1119,6 +1119,31 @@
                         <leftValue>{!Record.Assunto__r.Name}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Bonificação de Diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-a1b860f7-e495-4286-874a-9c56d5a29028</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Relacionamento Fideliza</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Fideliza</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -1353,10 +1378,6 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-e4c9993c-860c-4b6d-b53a-f9513da9e67b</value>
                 </componentInstanceProperties>
@@ -1492,21 +1513,6 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>actionNames</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>MassChangeOwner</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>New</value>
-                        </valueListItems>
-                    </valueList>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>maxRecordsToDisplay</name>
-                    <value>5</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
                     <name>parentFieldApiName</name>
                     <value>Case.Id</value>
                 </componentInstanceProperties>
@@ -1515,41 +1521,19 @@
                     <value>Contas_correntes__r</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>relatedListDisplayType</name>
-                    <value>ADVGRID</value>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>relatedListFieldAliases</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>NAME</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>RECORDTYPE</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Assunto__c</value>
-                        </valueListItems>
-                    </valueList>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>relatedListLabel</name>
-                    <value>Itens de manutenção</value>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showActionBar</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>sortFieldAlias</name>
-                    <value>__DEFAULT__</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>sortFieldOrder</name>
-                    <value>Default</value>
-                </componentInstanceProperties>
-                <componentName>lst:dynamicRelatedList</componentName>
-                <identifier>lst_dynamicRelatedList</identifier>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer6</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>
