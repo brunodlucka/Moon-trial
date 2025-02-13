@@ -92,12 +92,6 @@
         <choiceText>Autorizado pelo hotel</choiceText>
         <dataType>String</dataType>
     </choices>
-    <customProperties>
-        <name>ScreenProgressIndicator</name>
-        <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
-        </value>
-    </customProperties>
     <decisions>
         <name>ValidaOutput</name>
         <label>Valida Output</label>

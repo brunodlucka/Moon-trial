@@ -193,7 +193,7 @@
                         <valueListItems>
                             <value>Case.BonificacaoDeDiarias</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND (2 OR 3 OR 4 OR 6) AND 5</booleanFilter>
+                                <booleanFilter>1 AND (2 OR 3 OR 4 OR 6 OR 7 OR 8) AND 5</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
@@ -223,6 +223,16 @@
                                     <leftValue>{!$User.Profile.Name}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Atendente Chat</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>System Administrator</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$Permission.CustomPermission.AdministracaoAssuntosTemaFideliza}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>true</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -320,6 +330,30 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Tema__c</fieldItem>
                 <identifier>RecordTema_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Fideliza</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TemaFideliza__c</fieldItem>
+                <identifier>RecordTemaFideliza_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Fideliza</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -779,6 +813,68 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-03605ff8-d5a3-45b2-bf11-bb7b82ac0b87</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.BonificacaoFideliza__c</fieldItem>
+                <identifier>RecordBonificacaoFideliza_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DescricaoDaReclamacao__c</fieldItem>
+                <identifier>RecordDescricaoDaReclamacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-ec6acb46-e933-4dbd-8f19-8c622c786adc</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ReversaoDeImagem__c</fieldItem>
+                <identifier>RecordReversaoDeImagem_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-70d7c26e-6b4d-4edf-913c-677d5a84c05a</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-ec6acb46-e933-4dbd-8f19-8c622c786adc</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column13</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-70d7c26e-6b4d-4edf-913c-677d5a84c05a</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column14</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-a1b860f7-e495-4286-874a-9c56d5a29028</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
