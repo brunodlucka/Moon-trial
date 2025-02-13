@@ -68,8 +68,16 @@
 		<name>QuickAction</name>
 	</types>
 	<types>
+		<members>Case</members>
+		<name>Workflow</name>
+	</types>
+	<types>
 		<members>Case.AlertaDeEmailParaRetornoRevisaoNoShow</members>
 		<name>WorkflowAlert</name>
+	</types>
+	<types>
+		<members>Case.MarcarFlagNoShow</members>
+		<name>WorkflowFieldUpdate</name>
 	</types>
 	<version>62.0</version>
 </Package>
