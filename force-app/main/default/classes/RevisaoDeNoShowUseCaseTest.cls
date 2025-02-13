@@ -1,0 +1,160 @@
+@isTest
+public class RevisaoDeNoShowUseCaseTest {
+    @TestSetup
+    static void makeData(){
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+
+        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
+
+        Product2 basico = TestUtils.criarProdutoBasicoDuplo();
+        basico.Valor_Maximo__c = 161.37;
+        insert basico;
+
+        Id catalogoPadraoId = Test.getStandardPricebookId();
+        PricebookEntry bookBasico = TestUtils.criarPricebookEntry(catalogoPadraoId, basico, 300.90);
+        insert bookBasico;
+
+        SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
+        insert linhaBasico;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, opp.Id);
+
+        SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
+        insert assBasico;
+
+        List<Asset> ativos = new List<Asset>();
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        insert ativos;
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
+        resgate.Status__c = ResgatePickListsValues.UTILIZADO;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        insert resgate;
+
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(false, resgate);
+        itemResgate.Valor__c = 1;
+        insert itemResgate;
+
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+        for (Asset ativo : ativos) {
+            ativo.Resgate__c = resgate.Id;
+            ativosParaAtualizar.add(ativo);
+        }
+        update ativosParaAtualizar;
+
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+        
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.Name = 'LoginSAP';
+        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.UserName_Login_SAP__c = 'SBOMONTREAL';
+        request.Password_Login_SAP__c = 'Jarvis';
+        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarCartaDeCreditoSAP';
+        request.Method__c = 'POST';
+        request.Endpoint__c = '/CreditNotes';
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        request.TimeOut__c = 20000;
+        requests.add(request);
+
+        insert requests;
+    }
+
+    @isTest
+    public static void testeViaController(){
+
+        String resgateId = [SELECT Id FROM Resgate__c LIMIT 1].Id;
+        String subName = [SELECT Name FROM SBQQ__Subscription__c LIMIT 1].Name;
+
+        RevisaoDeNoShowController.FlowInputs input = new RevisaoDeNoShowController.FlowInputs();
+        input.jsonNoShow = '{"assinaturasDTO":[{"dataFinal":"23/06/2025","dataInicial":"24/06/2024","diariasAUtilizar":1,"diariasUtilizadas":2,"nomeAssinatura":"'+ subName +'","nomeProduto":"Conforto Família","valorCredito":483.5,"valorCreditoEmString":"R$ 483,50","valorUnitario":483.5,"valorUnitarioEmString":"R$ 483,5"}],"resgateId":"'+ resgateId +'"}';
+
+        test.startTest();
+            RevisaoDeNoShowController.iniciar(new List<RevisaoDeNoShowController.FlowInputs> { input });
+        test.stopTest();
+
+        String resgateStatus = [SELECT Status__c FROM Resgate__c LIMIT 1].Status__c;
+
+    }
+
+    @isTest
+    public static void testeViaControllerErro(){
+
+        RevisaoDeNoShowController.FlowInputs input = new RevisaoDeNoShowController.FlowInputs();
+        input.jsonNoShow = '';
+
+        test.startTest();
+            RevisaoDeNoShowController.iniciar(new List<RevisaoDeNoShowController.FlowInputs> { input });
+        test.stopTest();
+
+    }
+
+    @isTest 
+    public static void testeProcessosSAP(){
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
+        mockLoginSAP.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
+
+        StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
+        mockGetParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices(123123)', mockGetParcelaSAP);
+
+        StaticResourceCalloutMock mockCreditNotesSAP = new StaticResourceCalloutMock();
+        mockCreditNotesSAP.setStatusCode(201);
+        mockCreditNotesSAP.setStaticResource('CriarCartaDeCreditoSAPSucesso');
+        multiStaticMock.addRequestMock('callout:SAP/CreditNotes', mockCreditNotesSAP);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        String subId = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1].Id;
+        String resgateId = [SELECT Id FROM Resgate__c LIMIT 1].Id;
+
+        List<String> assinaturaIds = new List<String>{subId};
+
+        Test.startTest();
+            RevisaoDeNoShowUseCase.realizarProcessosSAP('123123', '123123', resgateId, assinaturaIds);
+        Test.stopTest();
+    }
+}

@@ -94,6 +94,10 @@
                 <behavior>Edit</behavior>
                 <field>PedidoDeVendaComplemento__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PedidoDeVendaPerdaoNoShow__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -115,6 +119,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>PedidoDeCompraComplemento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PedidoDeCompraPerdaoNoShow__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>

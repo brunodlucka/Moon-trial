@@ -9,5 +9,7 @@ public class ResgatePickListsValuesTest {
         System.assertEquals('Aguardando pagamento', ResgatePickListsValues.AGUARDANDO_PAGAMENTO);
         System.assertEquals('Reserva Clube Montreal', ResgatePickListsValues.RESERVA_CLUBE_MONTREAL);
         System.assertEquals('Utilizado', ResgatePickListsValues.UTILIZADO);
+        System.assertEquals('Perdão de noshow - Devolvido integral', ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL);
+        System.assertEquals('Perdão de noshow - Devolvido parcial', ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL);
     }
 }

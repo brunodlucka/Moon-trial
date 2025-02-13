@@ -1,17 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>RevisaoDeNoShow</name>
+        <label>Revisão de No-Show</label>
+        <locationX>842</locationX>
+        <locationY>863</locationY>
+        <actionName>RevisaoDeNoShowController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>jsonNoShow</name>
+            <value>
+                <elementReference>$Record.JSONProcessoNoShow__c</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>RevisaoDeNoShowController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>57.0</apiVersion>
     <decisions>
-        <name>CasoDeBonificacaoAprovado</name>
-        <label>Caso de Bonificação Aprovado?</label>
-        <locationX>710</locationX>
+        <name>CasoDeBonificacaoNoShowAprovado</name>
+        <label>Caso de Bonificação ou No-Show Aprovado?</label>
+        <locationX>842</locationX>
         <locationY>755</locationY>
         <defaultConnector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim</name>
+            <name>Bonificacao</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.Assunto__r.Name</leftValueReference>
@@ -44,13 +64,49 @@
             <connector>
                 <targetReference>CriarOportunidadeDeBonificacao</targetReference>
             </connector>
-            <label>Sim</label>
+            <label>Bonificação</label>
+        </rules>
+        <rules>
+            <name>NoShow</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Revisão de no-show</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.JSONProcessoNoShow__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.PerdaoNoShowAprovado__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.PerdaoNoShowAprovado__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PerdaoNoShowAprovado__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RevisaoDeNoShow</targetReference>
+            </connector>
+            <label>No-show</label>
         </rules>
     </decisions>
     <decisions>
         <name>decisao_Caso_foi_aceito_de_uma_fila</name>
         <label>Caso foi aceito de uma fila?</label>
-        <locationX>864</locationX>
+        <locationX>1062</locationX>
         <locationY>1139</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -86,7 +142,7 @@
     <decisions>
         <name>decisao_Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>523</locationX>
+        <locationX>622</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_caso_igual_Finalizado</targetReference>
@@ -111,7 +167,7 @@
     <decisions>
         <name>decisao_Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>891</locationX>
+        <locationX>1040</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -159,7 +215,7 @@
         <description>Verifica se o caso foi finalizado para chamada do subflow de envio de nps.</description>
         <name>decisao_Status_do_caso_igual_Finalizado</name>
         <label>Status do caso igual à &quot;Finalizado&quot;?</label>
-        <locationX>864</locationX>
+        <locationX>1062</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
@@ -182,7 +238,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>27/06/2024 - Junior Zandrowski:
+    <description>13/02/2025 - Junior Zandrowski:
+Incluído a decisão para encaminhar para Revisão de No-Show.
+
+27/06/2024 - Junior Zandrowski:
 Incluído a decisão para encaminhar para criação de Oportunidade de Bonificação de diárias.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -207,7 +266,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>765</locationX>
+        <locationX>914</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_Flow_habilitado</targetReference>
@@ -221,10 +280,10 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <description>Subfluxo para envio do e-mail de atendimento quando caso de 2º nível é finalizado.</description>
         <name>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</name>
         <label>Caso - Subflow -  Email Caso de 2 nível finalizado</label>
-        <locationX>710</locationX>
+        <locationX>842</locationX>
         <locationY>647</locationY>
         <connector>
-            <targetReference>CasoDeBonificacaoAprovado</targetReference>
+            <targetReference>CasoDeBonificacaoNoShowAprovado</targetReference>
         </connector>
         <flowName>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</flowName>
         <inputAssignments>
@@ -281,7 +340,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     <subflows>
         <name>Caso_Subflow_Ressarcimento</name>
         <label>Caso - Subflow - Ressarcimento</label>
-        <locationX>732</locationX>
+        <locationX>930</locationX>
         <locationY>1247</locationY>
         <flowName>Caso_Subflow_Ressarcimento</flowName>
         <inputAssignments>

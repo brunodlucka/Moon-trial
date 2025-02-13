@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PerdaoNoShowAprovado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>11/02/2025   -Junior Zandrowski
+
+Campo criado para ser utilizado no processo de aprovação &apos;ProcessoDeAprovacaoPerdaoNoShow&apos;. (US 8899)</description>
+    <label>Perdão No-Show Aprovado</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
