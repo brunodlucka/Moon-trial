@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>Admin</submitter>
+        <type>roleSubordinatesInternal</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CreatedDate</field>
+        <field>Owner</field>
+        <field>CaseNumber</field>
+        <field>Categoria__c</field>
+        <field>Tema__c</field>
+        <field>Assunto__c</field>
+        <field>Account</field>
+        <field>ValorIsento__c</field>
+        <field>MotivoPerdaoNoShow__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>amanda.lacerda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>andre.gomes@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>heitor.bresola@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>nelson.junior@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Etapa 1</label>
+        <name>Etapa_1</name>
+    </approvalStep>
+    <description>11/02/2025 - Junior Zandrowski
+
+Processo criado para atender a US 8899. Utilizado nos casos de revisão de No-Show com perdão de Multa.</description>
+    <emailTemplate>unfiled$public/EmailParaAprovarPerdaoNoShow</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Case.Assunto_do_Caso__c</field>
+            <operation>equals</operation>
+            <value>Revisão de no-show</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>AlertaDeEmailParaRetornoRevisaoNoShow</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Finalizar_o_caso_aprovado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>MarcarFlagNoShow</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>AlertaDeEmailParaRetornoRevisaoNoShow</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Finalizar_o_caso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Processo de Aprovação Perdão No-Show</label>
+    <processOrder>4</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

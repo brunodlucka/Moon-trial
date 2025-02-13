@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email Para Aprovar Perdão de No-Show</name>
+    <style>freeForm</style>
+    <subject>[Montreal Viagens] Solicitação de Revisão de No-Show</subject>
+    <textOnly>Olá,
+
+O usuário {!Case.OwnerFullName} solicitou a isenção de multa de No-Show {!Case.Assunto_do_Caso__c}.
+
+Informações da solicitação:
+Nome da conta: {!Case.Account}
+Número do caso: {!Case.CaseNumber}
+Valor da Multa reserva: R$ {!Case.MultaCancelamento__c}
+Justificativa: {!Case.MotivoPerdaoNoShow__c}
+Para aprovar a isenção da multa, responda APROVAR. Para reprovar a isenção da multa, responda REJEITAR.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

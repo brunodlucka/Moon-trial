@@ -193,7 +193,7 @@
                         <valueListItems>
                             <value>Case.BonificacaoDeDiarias</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND (2 OR 3 OR 4 OR 6 OR 7 OR 8) AND 5</booleanFilter>
+                                <booleanFilter>1 AND (2 OR 3 OR 4 OR 6) AND 5</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
@@ -224,16 +224,6 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>Atendente Chat</rightValue>
                                 </criteria>
-                                <criteria>
-                                    <leftValue>{!$User.Profile.Name}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>System Administrator</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!$Permission.CustomPermission.AdministracaoAssuntosTemaFideliza}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>true</rightValue>
-                                </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
@@ -241,6 +231,22 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Delete</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.RevisarMultaNoShow</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>AS-0026</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
+                                </criteria>
+                            </visibilityRule>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -314,30 +320,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Tema__c</fieldItem>
                 <identifier>RecordTema_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Categoria__c}</leftValue>
-                        <operator>NE</operator>
-                        <rightValue>Fideliza</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.TemaFideliza__c</fieldItem>
-                <identifier>RecordTemaFideliza_cField</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Categoria__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Fideliza</rightValue>
-                    </criteria>
-                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -449,6 +431,98 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-05e254a0-652e-43eb-80f9-ae5bd307ad72</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorIsento__c</fieldItem>
+                <identifier>RecordValorIsento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotalDaReserva__c</fieldItem>
+                <identifier>RecordValorTotalDaReserva_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MultaCancelamento__c</fieldItem>
+                <identifier>RecordMultaCancelamento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-f44a90cf-4938-46cb-875b-f23b8cc13619</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
+                <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MotivoPerdaoNoShow__c</fieldItem>
+                <identifier>RecordMotivoPerdaoNoShow_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PerdaoNoShowAprovado__c</fieldItem>
+                <identifier>RecordPerdaoNoShowAprovado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-0967dccf-3ae8-4e70-9ef2-c094709d41e7</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-f44a90cf-4938-46cb-875b-f23b8cc13619</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column13</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-0967dccf-3ae8-4e70-9ef2-c094709d41e7</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column14</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-b5a1bbc9-580b-4dd3-b300-7771bd5adf31</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -712,68 +786,6 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.BonificacaoFideliza__c</fieldItem>
-                <identifier>RecordBonificacaoFideliza_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.DescricaoDaReclamacao__c</fieldItem>
-                <identifier>RecordDescricaoDaReclamacao_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-ec6acb46-e933-4dbd-8f19-8c622c786adc</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.ReversaoDeImagem__c</fieldItem>
-                <identifier>RecordReversaoDeImagem_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-70d7c26e-6b4d-4edf-913c-677d5a84c05a</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-ec6acb46-e933-4dbd-8f19-8c622c786adc</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column13</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-70d7c26e-6b4d-4edf-913c-677d5a84c05a</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column14</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-a1b860f7-e495-4286-874a-9c56d5a29028</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Tipo_de_atendimento__c</fieldItem>
@@ -926,6 +938,31 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-b5a1bbc9-580b-4dd3-b300-7771bd5adf31</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações de Revisão de No-Show</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>AS-0026</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-e5c90ecb-8505-4359-8a2d-8ba07202ddef</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -986,31 +1023,6 @@
                         <leftValue>{!Record.Assunto__r.Name}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>Bonificação de Diárias</rightValue>
-                    </criteria>
-                </visibilityRule>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-a1b860f7-e495-4286-874a-9c56d5a29028</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Relacionamento Fideliza</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection7</identifier>
-                <visibilityRule>
-                    <criteria>
-                        <leftValue>{!Record.Categoria__c}</leftValue>
-                        <operator>EQUAL</operator>
-                        <rightValue>Fideliza</rightValue>
                     </criteria>
                 </visibilityRule>
             </componentInstance>
@@ -1245,6 +1257,10 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-e4c9993c-860c-4b6d-b53a-f9513da9e67b</value>
                 </componentInstanceProperties>
@@ -1380,6 +1396,21 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>MassChangeOwner</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>5</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>parentFieldApiName</name>
                     <value>Case.Id</value>
                 </componentInstanceProperties>
@@ -1388,19 +1419,41 @@
                     <value>Contas_correntes__r</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>relatedListComponentOverride</name>
-                    <value>NONE</value>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>rowsToDisplay</name>
-                    <value>10</value>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>RECORDTYPE</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Assunto__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Itens de manutenção</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showActionBar</name>
                     <value>true</value>
                 </componentInstanceProperties>
-                <componentName>force:relatedListSingleContainer</componentName>
-                <identifier>force_relatedListSingleContainer6</identifier>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>__DEFAULT__</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Default</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList</identifier>
             </componentInstance>
         </itemInstances>
         <name>sidebar</name>

@@ -235,6 +235,49 @@ public class ResgateRepository extends AbstractRepository {
 
     }
 
+    // Query utilizada para gerar os pedidos após fluxo de No-Show
+    public List<Resgate__c> obterResgateDeReservasMontrealPorId(String resgateId) {
+        return [SELECT Id,
+                        Name,
+                        Caso__c,
+                        Conta__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
+                        CriadoNoSAP__c,
+                        Status__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Numero_da_reserva__c,
+                        Administracao_Hotelaria__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Amenidades__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Pool__c,
+                        CancelamentoComMulta__c,
+                        Valor__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId,
+                        IdVindiComplemento__c,
+                        ValorComplemento__c,
+                        ValorComplementoSemMargem__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorDeUtilizacao__c 
+                FROM Resgate__c 
+                WHERE Id = :resgateId
+                AND CriadoNoSAP__c = false
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                AND Administracao_Hotelaria__r.Name != null
+                AND Status__c = :ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL];
+    }
+
     // Query utilizada para gerar os pedidos de venda, baseado numa lista de resgates populado pelo método obterResgatesParaGerarPedidoDeVenda da classe AssetRepository
     public List<Resgate__c> obterResgateDeReservasMontrealParaGerarPedidoDeVenda(Set<Id> setResgatesId) {
         return [SELECT Id,

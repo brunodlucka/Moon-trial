@@ -8,24 +8,22 @@ public class RevisaoDeNoShowUseCase {
         this.jsonNoShow = jsonNoShow;
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
+        System.debug('construtor >> jsonNoShow >> ' + jsonNoShow);
     }
 
     public void iniciar() {
 
-        try {
-            DetalhesAssinaturaDTO detalhes = (DetalhesAssinaturaDTO) JSON.deserialize(jsonNoShow, DetalhesAssinaturaDTO.class);
+        System.debug('iniciar >> jsonNoShow >> ' + jsonNoShow);
+        DetalhesAssinaturaDTO detalhes = (DetalhesAssinaturaDTO) JSON.deserialize(jsonNoShow, DetalhesAssinaturaDTO.class);
 
-            String resgateId = detalhes.resgateId;
+        String resgateId = detalhes.resgateId;
 
-            if(String.isEmpty(resgateId)) return;
+        if(String.isEmpty(resgateId)) return;
 
-            Resgate__c resgate = resgateRepo.obterPorId(resgateId);
+        Resgate__c resgate = resgateRepo.obterPorId(resgateId);
 
-            atualizarAtivosEResgate(detalhes, resgate);
+        atualizarAtivosEResgate(detalhes, resgate);
 
-        } catch (Exception ex) {
-            new Log().excecao(ex);
-        }
     }
 
     public void atualizarAtivosEResgate(DetalhesAssinaturaDTO detalhes, Resgate__c resgate){
@@ -35,6 +33,11 @@ public class RevisaoDeNoShowUseCase {
 
         List<Asset> ativos = assetRepo.obterAtivosVinculadosAoResgate(resgate.Id);
         List<Asset> ativosParaAtualizar = new List<Asset>();
+        List<String> assinaturaIds = new List<String>();
+
+        String docEntryPV = ativos[0].DocEntry__c;
+        String docEntryPC = ativos[0].DocEntry_PC__c;
+        Boolean aposCheckout = (resgate.Check_out__c > System.today());
 
         for (AtribuirDiariasUseCase.AssinaturaDTO detalhe : detalhes.assinaturasDTO) {
             assinaturaQuantidadeDeAtivos.put(detalhe.nomeAssinatura, detalhe.diariasAUtilizar);
@@ -43,19 +46,24 @@ public class RevisaoDeNoShowUseCase {
 
         for (Asset ativo : ativos) {
 
-            if (assinaturaQuantidadeDeAtivos.get(SBQQ__CurrentSubscription__r.Name) == 0) {
-                Asset ativoParaAtualizar = new Asset();
-                ativoParaAtualizar.Id = ativo.Id;
+            assinaturaIds.add(ativo.SBQQ__CurrentSubscription__c);
+
+            Asset ativoParaAtualizar = new Asset();
+            ativoParaAtualizar.Id = ativo.Id;
+            ativoParaAtualizar.DocEntry__c = null;
+            ativoParaAtualizar.DocEntry_PC__c = null;
+
+            if (assinaturaQuantidadeDeAtivos.get(ativo.SBQQ__CurrentSubscription__r.Name) == 0) {
+                
                 ativoParaAtualizar.Status = AssetPickListsValues.DISPONIVEL;
                 ativoParaAtualizar.Resgate__c = null;
                 ativoParaAtualizar.Data_de_Utilizacao__c = null;
-                ativoParaAtualizar.DocEntry__c = null;
-                ativoParaAtualizar.DocEntry_PC__c = null;
+                
 
                 ativosParaAtualizar.add(ativoParaAtualizar);
 
             }else {
-                assinaturaQuantidadeDeAtivos.put(SBQQ__CurrentSubscription__r.Name, assinaturaQuantidadeDeAtivos.get(SBQQ__CurrentSubscription__r.Name) - 1);
+                assinaturaQuantidadeDeAtivos.put(ativo.SBQQ__CurrentSubscription__r.Name, assinaturaQuantidadeDeAtivos.get(ativo.SBQQ__CurrentSubscription__r.Name) - 1);
             }
         }
 
@@ -64,16 +72,62 @@ public class RevisaoDeNoShowUseCase {
         resgateParaAtualizar.Status__c = totalAtivos == 0 ? ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL : ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL;
         resgateParaAtualizar.CriadoNoSAP__c = false;
 
+        System.debug('resgateParaAtualizar --> ' + resgateParaAtualizar);
+
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
-        if(resgate.Check_out__c > System.today()){
-            realizarProcessosSAP();
+        if(aposCheckout){
+            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds);
         }   
     }
 
-    public void realizarProcessosSAP(){
+    @future(callout=true)
+    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds){
+
+        List<String> docEntryLista = new List<String>{docEntryPC,docEntryPV};
+
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+
+        CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout = new CriarCartaDeCreditoSAPCallout(log, token);
+        ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
+        ResgateRepository resgateRepo = new ResgateRepository();
+
+        List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
+
+        SBQQ__Subscription__c subPadrao = assinaturas[0];
+
+        for (String docEntry : docEntryLista) {
+
+            ParcelaSAPCallout.Parcela parcela = parcelaSAPCallout.obter(docEntry);
+
+            if (parcela != null) {
+                Decimal saldo = parcela.DocTotal;
+
+                CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicao = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+                requisicao.CardCode = subPadrao.SBQQ__Account__r.Id_SAP_txt__c ?? subPadrao.SBQQ__Account__r.Id_SAP__c;
+                requisicao.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
+                requisicao.DocDate = String.valueOf(Date.today());
+                requisicao.DocDueDate = String.valueOf(Date.today());
+
+                item.UnitPrice = saldo;
+                item.BaseType = '13';
+                item.BaseEntry = docEntry;
+                item.BaseLine = '0';
+                item.FreeText = 'Parcela zerada por perdão de no show.';
+                requisicao.DocumentLines.add(item);
+
+                creditNotesSAPCAllout.criarCreditNotes(requisicao);
+            }
+        }
         
+        List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+        if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+
     }
 
     public class DetalhesAssinaturaDTO {

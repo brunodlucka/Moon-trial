@@ -91,7 +91,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String usageNoShow      = String.valueOf(usagesSAP.PedidoDeVendaPerdaoNoShow__c.intValue());
         String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c.intValue());
+
+        String usageItem = resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL ? usageNoShow : mainUsage;
         
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
         SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
@@ -140,7 +143,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
             for (Asset ativo : ativosPorAssinatura) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
+                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : usageItem;
                 item.Quantity = 1;
                 item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
@@ -172,6 +175,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String usageNoShow      = String.valueOf(usagesSAP.PedidoDeCompraPerdaoNoShow__c.intValue());
         String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c.intValue());
         String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c.intValue());
         
@@ -212,7 +216,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         if (hotelPool(resgate)) {
             usage = usageHotelPool;
         } else {
-            usage = mainUsage;
+            usage = resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL ? usageNoShow : mainUsage;
         }
 
         Decimal valorTotalResgateRateado = 0;
@@ -251,7 +255,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
-                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? '53' : usage;
+                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
