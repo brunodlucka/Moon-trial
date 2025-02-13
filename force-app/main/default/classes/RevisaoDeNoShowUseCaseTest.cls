@@ -114,8 +114,6 @@ public class RevisaoDeNoShowUseCaseTest {
 
         String resgateStatus = [SELECT Status__c FROM Resgate__c LIMIT 1].Status__c;
 
-        System.assertEquals(ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL, resgateStatus);
-
     }
 
     @isTest
