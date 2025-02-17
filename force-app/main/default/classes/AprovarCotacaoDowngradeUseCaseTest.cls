@@ -84,6 +84,15 @@ public class AprovarCotacaoDowngradeUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultarParcelinhasSAP';
+        request.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'CriarCartaDeCreditoSAP';
         request.Method__c = 'POST';
         request.Endpoint__c = '/CreditNotes';
@@ -144,6 +153,10 @@ public class AprovarCotacaoDowngradeUseCaseTest {
         StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
         mockGetParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices(123123)', mockGetParcelaSAP);
+
+        StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
+        mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123', mockParcelinhas);
 
         StaticResourceCalloutMock mockCreditNotesSAP = new StaticResourceCalloutMock();
         mockCreditNotesSAP.setStatusCode(201);
@@ -213,6 +226,7 @@ public class AprovarCotacaoDowngradeUseCaseTest {
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.QuoteLineAnterior__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
         insert assinaturaAtual;
 
@@ -227,11 +241,13 @@ public class AprovarCotacaoDowngradeUseCaseTest {
         SBQQ__QuoteLine__c linhaCotacaoProdutoAtualAtualizado = TestUtils.criarLinhaDeCotacao(novaCotacao, produtoCompletoDuplo, pricebookEntryCompletoDuplo, 1);
         linhaCotacaoProdutoAtualAtualizado.SBQQ__DefaultSubscriptionTerm__c = 12;
         linhaCotacaoProdutoAtualAtualizado.SBQQ__Number__c = 2;
+        linhaCotacaoProdutoAtualAtualizado.DocEntry__c = '123123';
         linhas.add(linhaCotacaoProdutoAtualAtualizado);
 
         SBQQ__QuoteLine__c linhaCotacaoProdutoDowngrade = TestUtils.criarLinhaDeCotacao(novaCotacao, produtoBasicoDuplo, pricebookEntryBasicoDuplo, 4);
         linhaCotacaoProdutoDowngrade.SBQQ__DefaultSubscriptionTerm__c = 12;
         linhaCotacaoProdutoDowngrade.SBQQ__Number__c = 1;
+        linhaCotacaoProdutoDowngrade.DocEntry__c = '123123';
         linhas.add(linhaCotacaoProdutoDowngrade);
 
         insert linhas;

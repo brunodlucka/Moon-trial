@@ -31,7 +31,8 @@ public class ContactRepository extends AbstractRepository {
                                 MailingCity,
                                 MailingState,
                                 MailingPostalCode,
-                                Email
+                                Email,
+                                Account.Name
                         FROM Contact
                         WHERE AccountId = : idConta
                         AND Principal__c =: true];

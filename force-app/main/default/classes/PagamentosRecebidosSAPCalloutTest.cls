@@ -26,6 +26,24 @@ public class PagamentosRecebidosSAPCalloutTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CancelarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments({id})/CancelbyCurrentSystemDate';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -74,5 +92,52 @@ public class PagamentosRecebidosSAPCalloutTest {
 
         System.assertEquals('SFdev-000732', descontoCriado.CardCode);
         System.assertEquals(true, descontoCriado.pedidoCriado());
+    }
+
+    @isTest
+    public static void deveConsultarPagamentosRecebidosTest() {
+        PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout  = new PagamentosRecebidosSAPCallout(new Log());
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        PagamentosRecebidosSAPCallout.Desconto response = pagamentosRecebidosSAPCallout.obterPagamentoRecebido('123123'); 
+        Test.stopTest();
+
+        System.assertNotEquals(null, response);
+    }
+
+    @isTest
+    public static void deveCancelarPagamentosRecebidosTest() {
+        PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout  = new PagamentosRecebidosSAPCallout(new Log());
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostDescontoRetencaoSAPResource');
+        mockParcela.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        Integer statusCodeResposta = pagamentosRecebidosSAPCallout.cancelarPagamentoRecebido('123123'); 
+        Test.stopTest();
+
+        System.assert(statusCodeResposta == 200);
     }
 }

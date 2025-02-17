@@ -5,77 +5,139 @@ public class UpgradeAssinaturaVindiUseCaseTest{
 
     @TestSetup
     static void makeData() {
-        Account conta = TestUtils.criarConta(true);
+        Account conta = TestUtils.criarConta(false);
+        conta.Id_Assinatura_Vindi__c = '585009';
+        insert conta;
+
         Contact contato = TestUtils.criarContato(conta, true);
 
-        Opportunity oportunidade = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, false);
-        oportunidade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
-        oportunidade.StageName = OpportunityPickListsValues.FECHADOGANHO;
-        insert oportunidade;
-
-        SBQQ__Quote__c cotacao = TestUtils.criarCotacao(oportunidade, FORMA_DE_PAGAMENTO, true);
-        Product2 produto = TestUtils.criarProdutoCompletoDuplo();
-        insert produto;
-        PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 361.68);
-        insert pbe;
-        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
-        insert quoteLine;
-
-        
-
-        Opportunity oportunidadeAntiga = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
-        oportunidadeAntiga.Name = 'Opt antiga';
-        SBQQ__Quote__c cotacaoAntiga = TestUtils.criarCotacao(oportunidadeAntiga, FORMA_DE_PAGAMENTO, true);
-
-        Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
-        produtoAtual.IdVindi__c = '172758';
-        insert produtoAtual;
-        
-        PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
-        insert pbeAntigo;
-        SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacaoAntiga, produtoAtual, pbeAntigo, DIARIAS);
-        quoteLineAntigo.IdVindiItemAssinatura__c = '172758';
-        insert quoteLineAntigo;
-
-        Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
-        insert pricebook;
-
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
 
-        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
-        assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
+        Id bookPadraoId = Test.getStandardPricebookId();
+
+        Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, bookPadraoId);
+        contratoFilho.Id_Assinatura_SAP__c =  '999999';
+        insert contratoFilho;
+
+        Product2 produtoMulta = TestUtils.criarProdutoMulta();
+        insert produtoMulta;
+        
+        Product2 produtoBasicoDuplo = TestUtils.criarProdutoBasicoDuplo();
+        produtoBasicoDuplo.IdVindi__c = '160010';
+        insert produtoBasicoDuplo;
+
+        Product2 produtoCompletoDuplo = TestUtils.criarProdutoCompletoDuplo();
+        produtoCompletoDuplo.IdVindi__c = '172758';
+        insert produtoCompletoDuplo;
+
+        Product2 produtoTaxaAdministrativo = TestUtils.criarProdutoTaxaAdministrativo();
+        insert produtoTaxaAdministrativo;
+
+        PricebookEntry pricebookEntryBasicoDuplo = TestUtils.criarPricebookEntry(bookPadraoId, produtoBasicoDuplo, 200);
+        insert pricebookEntryBasicoDuplo;
+        
+        PricebookEntry pricebookEntryCompletoDuplo = TestUtils.criarPricebookEntry(bookPadraoId, produtoCompletoDuplo, 300);
+        insert pricebookEntryCompletoDuplo;
+
+        PricebookEntry pricebookEntryMulta = TestUtils.criarPricebookEntry(bookPadraoId, produtoMulta, 215);
+        insert pricebookEntryMulta;
+        
+        SBQQ__Quote__c cotacaoAtual = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        cotacaoAtual.SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        cotacaoAtual.SBQQ__Type__c = QuotePickListsValues.ADESAO;
+        insert cotacaoAtual;
+
+        SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = TestUtils.criarLinhaDeCotacao(cotacaoAtual, produtoBasicoDuplo, pricebookEntryBasicoDuplo, 7);
+        linhaCotacaoProdutoAtual.IdVindiItemAssinatura__c = '813381';
+        linhaCotacaoProdutoAtual.DocEntry__c = '123123';
+        linhaCotacaoProdutoAtual.SBQQ__DefaultSubscriptionTerm__c = 12;
+        insert linhaCotacaoProdutoAtual;
+
+        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoBasicoDuplo, contratoFilho);
+        assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.QuoteLineAnterior__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.SBQQ__Quantity__c = 7;
         insert assinaturaAtual;
 
-        oportunidade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
-        update oportunidade;
+        SBQQ__Quote__c novaCotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        novaCotacao.SBQQ__Status__c = QuotePickListsValues.DRAFT;
+        novaCotacao.SBQQ__Type__c = QuotePickListsValues.UPGRADE;
+        novaCotacao.SBQQ__LastCalculatedOn__c = Datetime.now();
+        insert novaCotacao;
 
-        Request_Parameters__c request2 = new Request_Parameters__c();
-        request2.name = 'AtualizarProdutoNaAssinaturaVindi';
-        request2.Endpoint__c = '/product_items';
-        request2.Content_Type__c = 'Application/json';
-        request2.Method__c = 'PUT';
-        request2.TimeOut__c = 20000;
-        request2.Named_Credential__c = 'Vindi';
-        insert request2;
+        List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c>();
 
-        Request_Parameters__c request3 = new Request_Parameters__c();
-        request3.name = 'AdicionarProdutoNaAssinaturaVindi';
-        request3.Endpoint__c = '/product_items';
-        request3.Content_Type__c = 'Application/json';
-        request3.Method__c = 'POST';
-        request3.TimeOut__c = 20000;
-        request3.Named_Credential__c = 'Vindi';
-        insert request3;
+        SBQQ__QuoteLine__c linhaCotacaoProdutoAtualAtualizado = TestUtils.criarLinhaDeCotacao(novaCotacao, produtoBasicoDuplo, pricebookEntryBasicoDuplo, 3);
+        linhaCotacaoProdutoAtualAtualizado.SBQQ__DefaultSubscriptionTerm__c = 12;
+        linhaCotacaoProdutoAtualAtualizado.SBQQ__Number__c = 2;
+        linhaCotacaoProdutoAtualAtualizado.DocEntry__c = '123123';
+        linhas.add(linhaCotacaoProdutoAtualAtualizado);
 
-        Request_Parameters__c request4 = new Request_Parameters__c();
-        request4.name = 'AdicionarDescontoNaAssinaturaVindi';
-        request4.Endpoint__c = '/discounts';
-        request4.Content_Type__c = 'Application/json';
-        request4.Method__c = 'POST';
-        request4.TimeOut__c = 20000;
-        request4.Named_Credential__c = 'Vindi';
-        insert request4;
+        SBQQ__QuoteLine__c linhaCotacaoProdutoUpgrade = TestUtils.criarLinhaDeCotacao(novaCotacao, produtoCompletoDuplo, pricebookEntryCompletoDuplo, 4);
+        linhaCotacaoProdutoUpgrade.SBQQ__DefaultSubscriptionTerm__c = 11;
+        linhaCotacaoProdutoUpgrade.SBQQ__Number__c = 1;
+        linhas.add(linhaCotacaoProdutoUpgrade);
+
+        insert linhas;
+
+        SBQQ__Subscription__c novaAssinaturaUpgrade = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
+        novaAssinaturaUpgrade.SBQQ__Quantity__c = 4;
+        novaAssinaturaUpgrade.SBQQ__QuoteLine__c = linhaCotacaoProdutoUpgrade.Id;
+        novaAssinaturaUpgrade.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoUpgrade.Id;
+        insert novaAssinaturaUpgrade;        
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Protocolo__c protocol = new Protocolo__c();
+        protocol.Conta__c = conta.Id;
+        insert protocol;
+
+        Case caso = new Case();
+        caso.AccountId = conta.Id;
+        caso.ContactId = contato.Id;
+        caso.Status = 'Novo';
+        caso.Assunto__c = admAssunto.Id;
+        caso.Categoria__c = 'Automático';
+        caso.Origin = 'Email';  
+        caso.Tipo_de_atendimento__c = 'Ativo';
+        caso.Protocolo__c = protocol.Id;
+        caso.Assinatura__c = assinaturaAtual.Id;
+        caso.Assinatura_Gerada__c = novaAssinaturaUpgrade.Id;
+        caso.DiariasAlteradas__c = 1;
+        caso.Credito__c = 0;
+        insert caso;
+
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.name = 'AtualizarProdutoNaAssinaturaVindi';
+        request.Endpoint__c = '/product_items';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'PUT';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.name = 'AdicionarProdutoNaAssinaturaVindi';
+        request.Endpoint__c = '/product_items';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.name = 'AdicionarDescontoNaAssinaturaVindi';
+        request.Endpoint__c = '/discounts';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        insert requests;
     }
 
     @isTest
@@ -87,7 +149,7 @@ public class UpgradeAssinaturaVindiUseCaseTest{
         postProductItemsMock.setStaticResource('PostProductItemsResource');
         StaticResourceCalloutMock postDiscountMock = new StaticResourceCalloutMock();
         postDiscountMock.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/172758', putProductItemsMock);
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/813381', putProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items', postProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/discounts', postDiscountMock);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
@@ -96,24 +158,24 @@ public class UpgradeAssinaturaVindiUseCaseTest{
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         SBQQ__QuoteLine__c quoteLine = obterQuoteLineUpgrade();
-        Product2 produtoCompletoDuplo = [SELECT Id, Name, ProductCode FROM Product2 WHERE ProductCode =: 'COMPLETODUPLO'];
+        Case casoUpgrade = TestUtils.obterPrimeiroCasoEncontrado();
 
-        UpgradeAssinaturaVindiUseCase.ParametrosProcesso parametros = new UpgradeAssinaturaVindiUseCase.ParametrosProcesso();
-        parametros.cicloAtual = 1;
-        parametros.credito = 300.0;
-        parametros.mensalidadePlanoUpgrade = 500.0;
-        parametros.totalCiclos = 12;
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, casoUpgrade);
+
+        Item_de_manutencao__c itemAbatMensalAtual = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 200, 100);
+        insert itemAbatMensalAtual;
+
+        Item_de_manutencao__c itemAbatMensalNovo = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 200, 100);
+        insert itemAbatMensalNovo;    
 
         Test.startTest();
-        new UpgradeAssinaturaVindiUseCase(parametros, assinatura, quoteLine, log).executar();
+        new UpgradeAssinaturaVindiUseCase(assinatura, quoteLine, itemAbatMensalAtual, itemAbatMensalNovo, log).executar();
         Test.stopTest();
 
         Assert.isNotNull(quoteLine.IdVindiItemAssinatura__c, 'O IdVindi do product item criado deve estar na linha de cotação');
     }
 
     private static SBQQ__QuoteLine__c obterQuoteLineUpgrade() {
-        Product2 produtoCompletoDuplo = [SELECT Id, Name, ProductCode FROM Product2 WHERE ProductCode =: 'COMPLETODUPLO'];
-
         return [SELECT ID,
                 SBQQ__Quote__c,
                 SBQQ__Product__c,
@@ -138,6 +200,6 @@ public class UpgradeAssinaturaVindiUseCaseTest{
                 Ciclos_passado_Legado__c,
                 Ciclos_criados_Vindi__c
                 FROM SBQQ__QuoteLine__c 
-                WHERE SBQQ__Product__c =: produtoCompletoDuplo.Id];
+                WHERE SBQQ__Number__c = 1];
     }
 }

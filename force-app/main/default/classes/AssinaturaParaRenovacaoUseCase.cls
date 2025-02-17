@@ -43,6 +43,7 @@ public class  AssinaturaParaRenovacaoUseCase {
         this.multaPermanenciaMinima = 0.0;
         this.credito = oportunidadadeUpgrade.Credito_de_Upgrade__c;
         this.idCaso = oportunidadadeUpgrade.Caso_de_Upgrade__c;
+        this.diariasAlteradas = assinaturaNova.SBQQ__Quantity__c.intValue();
         this.assinaturaRepo = new SubscriptionRepository();
         this.casoRepo = new CaseRepository();
         this.contratoRepo = new ContractRepository();
@@ -87,7 +88,7 @@ public class  AssinaturaParaRenovacaoUseCase {
             assinaturaNova.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
 
             if (assinaturaNova.SBQQ__RenewalQuantity__c == null || assinaturaNova.SBQQ__RenewalQuantity__c == 0) {
-                assinaturaNova.SBQQ__RenewalQuantity__c = assinaturaNova.SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c;
+                assinaturaNova.SBQQ__RenewalQuantity__c = assinaturaNova.SBQQ__Quantity__c;
             }
         }
 

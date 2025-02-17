@@ -63,10 +63,10 @@ public class AprovarCotacaoDowngradeUseCase {
 
         SBQQ__QuoteLine__c quoteLineDowngrade;
         SBQQ__QuoteLine__c quoteLineAtual;
-        SBQQ__QuoteLine__c quoteLineAntiga;
         
         Case casoDowngrade;
 
+        List<Item_de_manutencao__c> itensDescontoRetencao;
         List<Item_de_manutencao__c> itensDeManutencao;
         Item_de_manutencao__c itemDeManutencaoMulta;
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
@@ -125,7 +125,6 @@ public class AprovarCotacaoDowngradeUseCase {
             this.assinaturaDowngrade = this.subRepo.obterPorCotacao(this.quoteId);
             this.casoDowngrade = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(this.assinaturaDowngrade.Id);
             this.assinaturaAtual = this.subRepo.obterPorId(this.casoDowngrade.Assinatura__c);
-            this.quoteLineAntiga = this.assinaturaAtual.SBQQ__QuoteLine__r;
 
             // preenche os itens de manutenção vinculados ao caso de downgrade
             List<Item_de_manutencao__c> itensManut = this.itemDeManutRepo.obterItensDeManutencaoPorCaso(this.casoDowngrade.Id);
@@ -163,7 +162,7 @@ public class AprovarCotacaoDowngradeUseCase {
         }
 
         private void realizarOperacoesSAP() {
-            new DowngradeAssinaturaSAPUseCase(
+            DowngradeAssinaturaSAPUseCase useCaseSAP = new DowngradeAssinaturaSAPUseCase(
                 this.assinaturaAtual, 
                 this.assinaturaDowngrade,
                 this.quoteLineAtual, 
@@ -172,7 +171,10 @@ public class AprovarCotacaoDowngradeUseCase {
                 this.itemDeManutencaoValoresPagos,
                 this.cartaDeCredito,
                 this.resgatesDeCredito, 
-                this.log).executar();
+                this.log);
+            useCaseSAP.executar();
+
+            this.itensDescontoRetencao = useCaseSAP.obterItensDescontoRetencao();
         }
 
         private void realizarOperacoesSalesforce() {
@@ -201,14 +203,6 @@ public class AprovarCotacaoDowngradeUseCase {
         }
 
         private void persistirAtualizacaoObjetos() {
-            // atualiza a sub atual com a nova linha de cotação gerada
-            SBQQ__Subscription__c subAtualUpdate = new SBQQ__Subscription__c(
-                Id = this.assinaturaAtual.Id,
-                QuoteLineAnterior__c = this.assinaturaAtual.SBQQ__QuoteLine__c,
-                SBQQ__QuoteLine__c = this.quoteLineAtual.Id
-            );
-            this.subRepo.atualizar(subAtualUpdate);
-
             // atualiza a carta de crédito e os resgates e crédito que foram integrados
             if (this.cartaDeCredito != null) {
                 this.cartaDeCreditoRepo.atualizar(this.cartaDeCredito);
@@ -227,7 +221,6 @@ public class AprovarCotacaoDowngradeUseCase {
             // atualiza as linhas de cotação com os IDs dos novos parcelões
             List<SBQQ__QuoteLine__c> linhasUpdate = new List<SBQQ__QuoteLine__c>();
             linhasUpdate.add(this.quoteLineDowngrade);
-            linhasUpdate.add(this.quoteLineAtual);
             this.quoteLineRepo.atualizar(linhasUpdate);
 
             // atualiza os itens de manutenção com seus respectivos IDs da Vindi e SAP
@@ -236,6 +229,7 @@ public class AprovarCotacaoDowngradeUseCase {
             if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoNovo);
             if (this.itemDeManutencaoAbatimentoMulta != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMulta);
             if (!this.itensDeManutencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDeManutencao);
+            if (!this.itensDescontoRetencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDescontoRetencao);
         }
     }
 }

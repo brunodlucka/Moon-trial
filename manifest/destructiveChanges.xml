@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.Leads_com_Email_Duplicados</members>
-		<name>DuplicateRule</name>
-	</types>
-	<types>
-		<members>Lead.LeadsComTelefonesDuplicados_MatchingRule</members>
-		<name>MatchingRule</name>
+		<members>UpgradePlanoCommunityController</members>
+        <members>UpgradePlanoCommunityControllerTest</members>
+        <members>UpgradePlanoCommunityParametros</members>
+        <members>UpgradePlanoCommunityParametrosTest</members>
+        <members>UpgradePlanoCommunityUseCase</members>
+        <members>UpgradePlanoCommunityUseCaseTest</members>
+        <members>ReprovarOppUpgradeComunidadeUseCase</members>
+        <members>ReprovarOppUpgradeComunidadeUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>
 </Package>

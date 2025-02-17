@@ -48,9 +48,14 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>ciclosPagos</assignToReference>
+            <name>ciclosPagos</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>credito</assignToReference>
@@ -88,19 +93,118 @@
             <assignToReference>totalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
+        <outputParameters>
+            <assignToReference>totalCreditoRestante</assignToReference>
+            <name>totalCreditoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>totalDebitoRestante</assignToReference>
+            <name>totalDebitoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>valorPago</assignToReference>
+            <name>valorPago</name>
+        </outputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>ExecClasseUpgradePlanoConsoleUseCase</name>
+        <label>Executar a classe UpgradePlanoConsoleUseCase</label>
+        <locationX>710</locationX>
+        <locationY>1514</locationY>
+        <actionName>UpgradePlanoController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Limite_de_credito_suficiente</targetReference>
+        </connector>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>assinaturaId</name>
+            <value>
+                <elementReference>RecordAssinatura.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>casoId</name>
+            <value>
+                <elementReference>Id_do_caso</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>contaId</name>
+            <value>
+                <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>novoPlanoId</name>
+            <value>
+                <elementReference>RecordPricebookEntry.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>upgradeValores</name>
+            <value>
+                <elementReference>upgradeAssinaturaModel</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>UpgradePlanoController</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
-        <name>Atribuir_Assinatura_atual</name>
-        <label>Atribuir &quot;Assinatura atual&quot;</label>
-        <locationX>578</locationX>
-        <locationY>890</locationY>
+        <name>Atribuicao_no_objeto_modelo</name>
+        <label>Atribuição no objeto modelo</label>
+        <locationX>710</locationX>
+        <locationY>1190</locationY>
         <assignmentItems>
-            <assignToReference>Assinatura_escolhida</assignToReference>
+            <assignToReference>upgradeAssinaturaModel.diariasDisponiveis</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Assinatura Atual</stringValue>
+                <elementReference>diariasDisponiveis</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.diariasQueSofreraoUpgrade</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Quantidade_de_diarias_que_sofrerao_upgrade</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.diariasRestantesContratadasDoPlanoAtual</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.cicloAtual</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>cicloAtual</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.totalCiclos</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>totalCiclos</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.credito</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>credito</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.mensalidadePlanoUpgrade</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>mensalidadePlanoUpgrade</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -108,19 +212,35 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Atribuir_Assinatura_atual</name>
+        <label>Atribuir &quot;Assinatura atual&quot;</label>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>upgradeAssinaturaModel.assinaturaEscolhida</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Assinatura Atual</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atribuicao_no_objeto_modelo</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Atribuir_Assinatura_upgrade</name>
         <label>Atribuir &quot;Assinatura upgrade&quot;</label>
         <locationX>842</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignmentItems>
-            <assignToReference>Assinatura_escolhida</assignToReference>
+            <assignToReference>upgradeAssinaturaModel.assinaturaEscolhida</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>Assinatura Upgrade/Downgrade</stringValue>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Confirmar_upgrade</targetReference>
+            <targetReference>Atribuicao_no_objeto_modelo</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -156,7 +276,7 @@
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
         <locationX>710</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_upgrade</targetReference>
         </defaultConnector>
@@ -206,7 +326,7 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
-        <locationY>1838</locationY>
+        <locationY>1622</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_upgrade_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -227,7 +347,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/03/2024 - Leonardo Barão
+    <description>31/01/2025 - Leonardo Barão
+Refatoração no fluxo removendo as criações nos objetos e ajustando o objeto modelo para transportar as informações para o Apex.
+
+28/03/2024 - Leonardo Barão
 Refatoração no fluxo, retirando GETs desnecessários. Criando cotação com status &apos;Draft&apos; para ser aprovada pelo evento de plataforma.
 
 08/01/2024 - Heitor Bresola 
@@ -332,290 +455,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
-    <recordCreates>
-        <name>Criar_cotacao</name>
-        <label>Criar cotação</label>
-        <locationX>710</locationX>
-        <locationY>1514</locationY>
-        <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Criar_linha_de_cotacao</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Tela_Erro_ao_criar_cotacao</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>Cliente_deseja_ser_fidelizado__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Account__c</field>
-            <value>
-                <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Opportunity2__c</field>
-            <value>
-                <elementReference>Id_da_oportunidade_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PriceBook__c</field>
-            <value>
-                <elementReference>RecordPricebookEntry.Pricebook2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookId__c</field>
-            <value>
-                <elementReference>RecordPricebookEntry.Pricebook2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PrimaryContact__c</field>
-            <value>
-                <elementReference>Obter_contato_principal.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Primary__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__StartDate__c</field>
-            <value>
-                <elementReference>hoje</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Status__c</field>
-            <value>
-                <stringValue>Draft</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Type__c</field>
-            <value>
-                <stringValue>Upgrade de Plano</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Quote__c</object>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_linha_de_cotacao</name>
-        <label>Criar linha de cotação</label>
-        <locationX>710</locationX>
-        <locationY>1622</locationY>
-        <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Tela_Erro_ao_adicionar_produtos</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>SBQQ__AdditionalDiscountAmount__c</field>
-            <value>
-                <elementReference>creditoDesconto</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__DefaultSubscriptionTerm__c</field>
-            <value>
-                <elementReference>totalCiclosNovoPlano</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__ListPrice__c</field>
-            <value>
-                <elementReference>RecordPricebookEntry.UnitPrice</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Number__c</field>
-            <value>
-                <numberValue>1.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookEntryId__c</field>
-            <value>
-                <elementReference>RecordPricebookEntry.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Product__c</field>
-            <value>
-                <elementReference>RecordPricebookEntry.Product2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>Quantidade_de_diarias_que_sofrerao_upgrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quote__c</field>
-            <value>
-                <elementReference>Id_da_cotacao_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__QuoteLine__c</object>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_oportunidade</name>
-        <label>Criar oportunidade</label>
-        <locationX>710</locationX>
-        <locationY>1406</locationY>
-        <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Criar_cotacao</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Tela_Erro_ao_criar_oportunidade</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>AccountId</field>
-            <value>
-                <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Assinatura_Para_Renovacao_Escolhida__c</field>
-            <value>
-                <elementReference>Assinatura_escolhida</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Assinatura_para_Upgrade__c</field>
-            <value>
-                <elementReference>Id_da_assinatura</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Carencia__c</field>
-            <value>
-                <elementReference>Obter_oportunidade_de_adesao.Carencia__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Caso_de_Upgrade__c</field>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>CloseDate</field>
-            <value>
-                <elementReference>hoje</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>ContactId</field>
-            <value>
-                <elementReference>Obter_contato_principal.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Credito_de_Upgrade__c</field>
-            <value>
-                <elementReference>credito</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Forma_de_Pagamento__c</field>
-            <value>
-                <elementReference>Obter_oportunidade_de_adesao.Forma_de_Pagamento__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Name</field>
-            <value>
-                <stringValue>(Upgrade de plano) {!Obter_contato_principal.Account.Name}</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>StageName</field>
-            <value>
-                <stringValue>Oportunidade Nova</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Tipo_da_Oportunidade__c</field>
-            <value>
-                <stringValue>Upgrade de Plano</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordCreates>
-    <recordDeletes>
-        <name>Excluir_Cotacao_1</name>
-        <label>Excluir Cotação</label>
-        <locationX>1106</locationX>
-        <locationY>1838</locationY>
-        <connector>
-            <targetReference>Excluir_Oportunidade_0</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_cotacao_criada</elementReference>
-            </value>
-        </filters>
-        <object>SBQQ__Quote__c</object>
-    </recordDeletes>
-    <recordDeletes>
-        <name>Excluir_Oportunidade</name>
-        <label>Excluir Oportunidade</label>
-        <locationX>1370</locationX>
-        <locationY>1730</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_oportunidade_criada</elementReference>
-            </value>
-        </filters>
-        <object>Opportunity</object>
-    </recordDeletes>
-    <recordDeletes>
-        <name>Excluir_Oportunidade_0</name>
-        <label>Excluir Oportunidade</label>
-        <locationX>1106</locationX>
-        <locationY>1946</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_oportunidade_criada</elementReference>
-            </value>
-        </filters>
-        <object>Opportunity</object>
-    </recordDeletes>
     <recordLookups>
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
         <locationX>710</locationX>
-        <locationY>1190</locationY>
+        <locationY>1406</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_oportunidade_de_adesao</targetReference>
+            <targetReference>ExecClasseUpgradePlanoConsoleUseCase</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -634,34 +481,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Obter_oportunidade_de_adesao</name>
-        <label>Obter oportunidade de adesão</label>
-        <locationX>710</locationX>
-        <locationY>1298</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Criar_oportunidade</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Tipo_da_Oportunidade__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Adesão</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -732,35 +551,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_status_do_caso_para_Finalizado</name>
-        <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
-        <locationX>710</locationX>
-        <locationY>1730</locationY>
-        <connector>
-            <targetReference>Limite_de_credito_suficiente</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
     <screens>
         <name>Confirmar_upgrade</name>
         <label>Confirmar upgrade</label>
         <locationX>710</locationX>
-        <locationY>1082</locationY>
+        <locationY>1298</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -787,11 +582,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Tela_Escolha_da_assinatura_para_renovacao</targetReference>
+            <targetReference>telaResumoAjuste</targetReference>
         </connector>
         <fields>
             <name>Upgrade</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;Upgrade de Plano﻿&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Detalhes do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -856,7 +651,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtAssinaturaAtual</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;Nº da assinatura: {!RecordAssinatura.Name}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Produto: {!RecordAssinatura.SBQQ__ProductName__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de Diárias Contratadas: {!RecordAssinatura.SBQQ__Quantity__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias não utilizadas: {!diariasDisponiveis}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor mensal: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Mensal_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor total: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Total_Liquido_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Ciclo atual: {!cicloAtual}&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;Nº da assinatura: {!RecordAssinatura.Name}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Produto: {!RecordAssinatura.SBQQ__ProductName__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de Diárias Contratadas: {!RecordAssinatura.SBQQ__Quantity__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias não utilizadas: {!diariasDisponiveis}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor mensal: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Mensal_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor total: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Total_Liquido_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Ciclo atual: &lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -902,86 +697,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
-        <fields>
-            <name>Tela_Dados_da_nova_contratacao_Section3</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section3_Column1</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>Total</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/b&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Valor total mensal: &lt;/b&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Valor total: &lt;/b&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>12</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_adicionar_produtos</name>
-        <label>Erro ao adicionar produtos</label>
-        <locationX>1106</locationX>
-        <locationY>1730</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Excluir_Cotacao_1</targetReference>
-        </connector>
-        <fields>
-            <name>MsgmErroAdicionarProduto</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível adicionar &quot;{!RecordPricebookEntry.Name}&quot; à nova cotação. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_criar_cotacao</name>
-        <label>Erro ao criar cotação</label>
-        <locationX>1370</locationX>
-        <locationY>1622</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Excluir_Oportunidade</targetReference>
-        </connector>
-        <fields>
-            <name>Msg_Erro_Criar_Cotacao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível criar a cotação. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_criar_oportunidade</name>
-        <label>Erro ao criar oportunidade</label>
-        <locationX>1634</locationX>
-        <locationY>1514</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Msg_Erro_Criar_Cotacao_0</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível criar a oportunidade. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -1006,7 +722,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
         <locationX>710</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1042,11 +758,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <connector>
             <targetReference>Buscar_ciclos_e_calcular_valores</targetReference>
         </connector>
-        <fields>
-            <name>UpgradeDePlano</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Upgrade de Plano&lt;/b&gt;&lt;b style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255); font-size: 18px;&quot;&gt;﻿&lt;/b&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
         <fields>
             <name>DiariasDisponiveisParaDowngrade</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;A assinatura atual possui {!diariasDisponiveis} diária(s) disponível(eis) para upgrade. &lt;/strong&gt;&lt;/p&gt;</fieldText>
@@ -1101,7 +812,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Solicitacao_de_upgrade_criada_com_sucesso</name>
         <label>Solicitação de upgrade criada com sucesso</label>
         <locationX>842</locationX>
-        <locationY>1946</locationY>
+        <locationY>1730</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1118,7 +829,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Upgrade_concluido_com_sucesso</name>
         <label>Upgrade concluído com sucesso</label>
         <locationX>578</locationX>
-        <locationY>1946</locationY>
+        <locationY>1730</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1128,6 +839,64 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>telaResumoAjuste</name>
+        <label>Tela composição novos valores</label>
+        <locationX>710</locationX>
+        <locationY>674</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Tela_Escolha_da_assinatura_para_renovacao</targetReference>
+        </connector>
+        <fields>
+            <name>textoCabecalhoDetalhesDoAjuste</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Resumo do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>telaResumoAjuste_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaResumoAjuste_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>telaResumoAjuste_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaResumoAjuste_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>textoExibicaoResumo</name>
+                    <fieldText>&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Nova mensalidade:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; {!mensalidadePlanoUpgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Saldo de multa/taxa restante: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(253, 0, 0);&quot;&gt;{!totalDebitoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valores de desconto/abatimento restantes: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(9, 0, 255);&quot;&gt;{!totalCreditoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 39, 255);&quot;&gt;R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -1185,6 +954,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
+    </variables>
+    <variables>
+        <name>ciclosPagos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>Colecao_de_Ids_de_assinaturas</name>
@@ -1379,6 +1159,47 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
+    </variables>
+    <variables>
+        <name>totalCreditoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>totalDebitoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>upgradeAssinaturaModel</name>
+        <apexClass>UpgradeAssinaturaModel</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>valorPago</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>variavelTeste</name>

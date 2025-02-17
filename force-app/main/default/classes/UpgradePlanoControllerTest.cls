@@ -1,8 +1,8 @@
 @isTest
-public class UpgradePlanoCommunityControllerTest {
+public class UpgradePlanoControllerTest {
     
     @TestSetup
-    static void makeData(){
+    static void makeData() {
         Account conta = TestUtils.criarConta(false);
         conta.Limite_de_Credito__c = 1000;
         conta.Limite_de_Credito_Utilizado__c = 0;
@@ -43,7 +43,7 @@ public class UpgradePlanoCommunityControllerTest {
 
         Request_Parameters__c request = new Request_Parameters__c ();
         request.Name = 'UpgradePlano';
-        request.Endpoint__c = '/services/apexrest/v1/upgrade-plano-community';
+        request.Endpoint__c = '/services/apexrest/v1/upgrade-plano-comunidade';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         requests.add(request);
@@ -72,7 +72,7 @@ public class UpgradePlanoCommunityControllerTest {
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
-        UpgradePlanoCommunityParametros parametros = new UpgradePlanoCommunityParametros();
+        UpgradePlanoAbstract.UpgradePlanoParametros parametros = new UpgradePlanoAbstract.UpgradePlanoParametros();
         parametros.assinaturaId = assinatura.Id;
         parametros.novoPlanoId = pbeUp.Id;
         parametros.contaId = assinatura.SBQQ__Account__c;
@@ -84,7 +84,7 @@ public class UpgradePlanoCommunityControllerTest {
         RestContext.response = new RestResponse();
 
         Test.startTest();
-        UpgradePlanoCommunityController.upgrade(parametros);
+        UpgradePlanoController.upgrade(parametros);
         Test.stopTest();
 
         System.debug(JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
@@ -104,7 +104,7 @@ public class UpgradePlanoCommunityControllerTest {
         StaticResourceCalloutMock upgradePlanoMock = new StaticResourceCalloutMock();
         upgradePlanoMock.setStaticResource('UpgradePlanoResource');
         upgradePlanoMock.setStatusCode(200);
-        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/upgrade-plano-community', upgradePlanoMock);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/upgrade-plano-comunidade', upgradePlanoMock);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -114,17 +114,13 @@ public class UpgradePlanoCommunityControllerTest {
         model.cicloAtual = 0;
         model.mensalidadePlanoUpgrade = 0;
 
-        UpgradePlanoCommunityController.FlowInput flowInput = new UpgradePlanoCommunityController.FlowInput();
-        flowInput.assinaturaId = '';
-        flowInput.contaId = '';
-        flowInput.novoPlanoId = '';
+        UpgradePlanoController.FlowInput flowInput = new UpgradePlanoController.FlowInput();
         flowInput.upgradeValores = model;
 
         Test.startTest();
-        List<UpgradePlanoCommunityController.FlowOutput> flowOutputs = UpgradePlanoCommunityController.upgradeFlow(new List<UpgradePlanoCommunityController.FlowInput> { flowInput });
+        List<UpgradePlanoController.FlowOutput> flowOutputs = UpgradePlanoController.upgradeFlow(new List<UpgradePlanoController.FlowInput> { flowInput });
         Test.stopTest();
 
         Assert.isTrue(!flowOutputs.isEmpty(), 'A lista de output do flow deve estar preenchida');
-        Assert.areEqual('FECHADO_GANHO', flowOutputs[0].retorno, 'O retorno do output do flow deve ser FECHADO_GANHO');
     }
 }

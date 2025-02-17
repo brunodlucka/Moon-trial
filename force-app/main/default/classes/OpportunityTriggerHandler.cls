@@ -18,12 +18,11 @@ public class OpportunityTriggerHandler {
         new ConversaoOportunidadeTipoUpgradeUseCase(oldRecordMap,newRecordList).executar();
         new AnaliseCreditoClearSaleUseCase(oldRecordMap,newRecordList).executar();
         new FinalizarLeadsDuplicadosUseCase(oldRecordMap,newRecordList).executar();
-        new ReprovarOppUpgradeComunidadeUseCase(oldRecordMap,newRecordList).executar();
+        new ReprovarOppUpgradeUseCase(oldRecordMap,newRecordList).executar();
         new PerderOppPorInadimplenciaUseCase(oldRecordMap,newRecordList).executar();
         new LimiteDeCreditoPosValorUseCase(oldRecordMap,newRecordList).executar();
         new AprovarOportunidadeAutomacaoUseCase(oldRecordMap,newRecordList).executar();
         new AtualizarLeadAposFechamentoDeOppUseCase(oldRecordMap, newRecordList).executar();
-        
     }
 
     public void onBeforeUpdate(){

@@ -19,6 +19,7 @@ public class DowngradeAssinaturaSAPUseCase {
 
     AssinaturaSAPCallout assinaturaSAPCallout;
     ParcelaSAPCallout parcelaSAPCallout;
+    ParcelinhaSAPCallout parcelinhaSAPCallout;
     CriarCartaDeCreditoSAPCallout creditNotesSAPCallout;
     ReconciliacaoSAPCallout reconciliacaoSAPCallout;
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
@@ -27,7 +28,9 @@ public class DowngradeAssinaturaSAPUseCase {
     ItemDeManutencaoRepository itemDeManutRepo;
 
     ParcelaSAPCallout.Parcela parcelaoAtual;
-    Map<String, ParcelaSAPCallout.Parcelinha> mapParcelinhasAtual = new Map<String, ParcelaSAPCallout.Parcelinha>();
+
+    ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = new ParcelinhaSAPCallout.ParcelinhaResponse();
+    Map<Integer, ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer, ParcelaSAPCallout.Parcelinha>();
 
     Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhasNovasProdAtual = new Map<Integer, ParcelaSAPCallout.ParcelinhaCustom>();
     Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhasNovasProdNovo = new Map<Integer, ParcelaSAPCallout.ParcelinhaCustom>();
@@ -35,6 +38,12 @@ public class DowngradeAssinaturaSAPUseCase {
     Set<Integer> parcelasParaDescontarMulta = new Set<Integer>();
     Set<Integer> parcelasParaDescontarProdAtual = new Set<Integer>();
     Set<Integer> parcelasParaDescontarProdNovo = new Set<Integer>();
+
+    Decimal ciclosPagos;
+    Decimal valorPago;
+    Decimal diariasReduzidas;
+
+    List<Item_de_manutencao__c> itensDescontoRetencao = new List<Item_de_manutencao__c>();
 
     public DowngradeAssinaturaSAPUseCase(SBQQ__Subscription__c assinaturaAtual, 
                                             SBQQ__Subscription__c assinaturaDowngrade,
@@ -57,23 +66,39 @@ public class DowngradeAssinaturaSAPUseCase {
         this.token =  new TokenSAP(this.log);
         this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log, this.token);
         this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.token);
+        this.parcelinhaSAPCallout = new ParcelinhaSAPCallout(this.log, this.token);
         this.creditNotesSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
         this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallout(this.log, this.token);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
         this.productRepo = new ProductRepository();
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
+
+        if (temItemDeValoresPagos()) {
+            this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
+            this.valorPago = this.itemDeManutencaoValoresPagos.ValorTotal__c;
+        } else {
+            Item_de_manutencao__c imVp = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinaturaAtual.Id);
+            this.ciclosPagos = imVp?.CiclosTotais__c ?? 0;
+            this.valorPago = imVp?.ValorTotal__c ?? 0;
+        }
     }
 
     public void executar() {
         try {
             criarCartaDeCredito();
             atualizarContratoGuardaChuva();
-            estornarParcelaoAntigo();
+            preencherParcelinhasParaAtualizar();
             inserirParcelaoDeMulta();
-            inserirParcelaoProdutoAtual();
             inserirParcelaoProdutoNovo();
+            
+            if (assinaturaAtualAindaPossuiDiariasContratadas()) {
+                ajustarValorTotalParcelinhasFuturas();
+                atualizarIncomingPaymentsDescontoRetencao();
+            } else {
+                estornarParcelaoAntigo();
+            }
+
             reconciliarCreditoNosParceloes();
-            relancarDescontosDeAbatimentoParcelaoAtual();
         } catch (Exception ex) {
             System.debug('Exception DowngradeAssinaturaSAPUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
@@ -127,8 +152,7 @@ public class DowngradeAssinaturaSAPUseCase {
         this.parcelaoAtual = this.parcelaSAPCallout.obter(this.assinaturaAtual.SBQQ__QuoteLine__r.DocEntry__c);
 
         if (this.parcelaoAtual != null) {
-            montarMapParcelinhas();
-            Decimal valorParaEstorno = this.parcelaoAtual.DocTotal - this.parcelaoAtual.PaidToDate;
+            Decimal valorParaEstorno = this.parcelaoAtual.DocTotal - this.valorPago;
 
             // lança um creditNotes para estornar o saldo devedor do parcelão atual
             CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
@@ -150,49 +174,181 @@ public class DowngradeAssinaturaSAPUseCase {
         }
     }
 
-    private void montarMapParcelinhas() {
-        Decimal ciclosPagos;
-        if (temItemDeValoresPagos()) ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
-        else {
-            ciclosPagos = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinaturaAtual.Id)?.CiclosTotais__c ?? 0;
-        }
+    private void preencherParcelinhasParaAtualizar() {
+        // obtem o parcelão atual para capturar o saldo devedor para estornar
+        this.parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(this.quoteLineAtual.DocEntry__c);
 
-        Date dataInicioParcelinhasNovoProduto;
-        Integer indexParcelinha = 0;
+        if (this.parcelinhaResponse != null && !this.parcelinhaResponse.value.isEmpty()) {
+            this.diariasReduzidas = this.assinaturaAtual.QuoteLineAnterior__r.SBQQ__Quantity__c - this.assinaturaAtual.SBQQ__Quantity__c;
 
-        // preenche o map de parcelinhas do produto atual
-        for (ParcelaSAPCallout.Parcelinha parcelinha : this.parcelaoAtual.DocumentInstallments) {
-            ParcelaSAPCallout.ParcelinhaCustom parcelinhaCustom = new ParcelaSAPCallout.ParcelinhaCustom();
+            Date dataInicioParcelinhasNovoProduto;
+            Integer indexParcelinha = 0;
 
-            if (indexParcelinha < ciclosPagos) {
-                parcelinhaCustom.DueDate = Date.today();
-                parcelinhaCustom.abatimentoTotal = true;
-            } else {
-                parcelinhaCustom.DueDate = parcelinha.DueDate;
-                parcelinhaCustom.abatimentoTotal = false;
+            for (ParcelinhaSAPCallout.Parcelinha parcelinha : this.parcelinhaResponse.value) {
+                String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                Date dataVencParcelinha = Date.valueOf(dataPadrao);
 
-                if (parcelinha.DueDate > Date.today()) {
-                    this.parcelasParaDescontarProdAtual.add(indexParcelinha + 1);
+                if (indexParcelinha >= this.ciclosPagos) {
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                    // preenche a data da primeira parcelinha do produto novo, de acordo com a data possivel do produto atual
-                    if (dataInicioParcelinhasNovoProduto == null) dataInicioParcelinhasNovoProduto = parcelinha.DueDate;
+                    if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                        ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
+                        installment.InstallmentId = (indexParcelinha + 1).toString();
+                        installment.Total = this.assinaturaAtual.QuoteLineAnterior__r.Valor_Mensal__c - this.assinaturaAtual.SBQQ__QuoteLine__r.Valor_Mensal__c;
+
+                        this.parcelasParaDescontarProdAtual.add(indexParcelinha + 1);
+                        this.mapParcelinhasParaAtualizar.put(indexParcelinha + 1, installment);
+
+                        // preenche a data da primeira parcelinha do produto novo, de acordo com a data possivel do produto atual
+                        if (dataInicioParcelinhasNovoProduto == null) dataInicioParcelinhasNovoProduto = dataVencParcelinha;                        
+                    }
                 }
+
+                indexParcelinha++;
             }
 
-            parcelinhaCustom.Total = this.assinaturaAtual.Valor_Mensal_da_Assinatura__c;
-            this.mapParcelinhasNovasProdAtual.put(indexParcelinha + 1, parcelinhaCustom);
+            // preenche o map de parcelinhas do produto novo
+            for (Integer i = 0; i < this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c; i++) {
+                ParcelaSAPCallout.ParcelinhaCustom parcelinhaCustom = new ParcelaSAPCallout.ParcelinhaCustom();
+                parcelinhaCustom.DueDate = dataInicioParcelinhasNovoProduto.addMonths(i);
+                parcelinhaCustom.Total = this.assinaturaDowngrade.Valor_Mensal_da_Assinatura__c;
 
-            indexParcelinha++;
+                this.mapParcelinhasNovasProdNovo.put(i + 1, parcelinhaCustom);
+                this.parcelasParaDescontarProdNovo.add(i + 1);
+            }            
+        }
+    }
+
+    private void ajustarValorTotalParcelinhasFuturas() {
+        PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+        List<PagamentosRecebidosSAPCallout.PaymentInvoices> listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
+
+        Decimal totalDesconto = 0;
+        for (ParcelaSAPCallout.Parcelinha parcelinha : this.mapParcelinhasParaAtualizar.values()) {
+            totalDesconto += parcelinha.Total;
+            
+            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+            paymentInvoices.DocEntry = this.quoteLineAtual.DocEntry__c;
+            paymentInvoices.InvoiceType = 'it_Invoice';
+            paymentInvoices.SumApplied = parcelinha.Total;
+            paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
+            paymentInvoices.DistributionRule = '11212200';
+            listParcelinhas.add(paymentInvoices);
         }
 
-        // preenche o map de parcelinhas do produto novo
-        for (Integer i = 0; i < this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c; i++) {
-            ParcelaSAPCallout.ParcelinhaCustom parcelinhaCustom = new ParcelaSAPCallout.ParcelinhaCustom();
-            parcelinhaCustom.DueDate = dataInicioParcelinhasNovoProduto.addMonths(i);
-            parcelinhaCustom.Total = this.assinaturaDowngrade.Valor_Mensal_da_Assinatura__c;
+        if (!this.mapParcelinhasParaAtualizar.isEmpty()) {
+            desconto.CardCode = this.assinaturaAtual.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinaturaAtual.SBQQ__Account__r.Id_SAP__c;
+            desconto.BPLID = 1;
+            desconto.DocType  = 'C';
+            desconto.DocDate = String.valueOf(Datetime.now());
+            desconto.DueDate = String.valueOf(Datetime.now());
+            desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+            desconto.CashAccount = '441010002';
+            desconto.CashSum = totalDesconto;
+            desconto.JournalRemarks = String.format('Abatimento para atualização do valor mensal das parcelinhas futuras no downgrade de {0} diária(s)', new List<String> { this.diariasReduzidas.intValue().toString() });
+            desconto.PaymentInvoices = listParcelinhas;
+            this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
+        }
+    }
 
-            this.mapParcelinhasNovasProdNovo.put(i + 1, parcelinhaCustom);
-            this.parcelasParaDescontarProdNovo.add(i + 1);
+    private void atualizarIncomingPaymentsDescontoRetencao() {
+        List<Item_de_manutencao__c> itensDescRetencao = this.itemDeManutRepo.obterDescontosDeRetencaoDaAssinatura(this.assinaturaAtual.Id);
+
+        if (!itensDescRetencao.isEmpty()) {
+            for (Item_de_manutencao__c iDesconto : itensDescRetencao) {
+                PagamentosRecebidosSAPCallout.Desconto descontoRecalculado = new PagamentosRecebidosSAPCallout.Desconto();
+                List<PagamentosRecebidosSAPCallout.PaymentInvoices> listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
+                Decimal totalDesconto = 0;
+
+                Decimal totalDescontoRestante = iDesconto.ValorTotal__c - iDesconto.ValorUtilizado__c;
+                Decimal ciclosRestantes = iDesconto.CiclosRestantes__c ?? iDesconto.CiclosTotais__c;
+                Decimal ciclosParaDescontar = ciclosRestantes;
+
+                if (this.parcelasParaDescontarProdAtual.size() >= ciclosRestantes) {
+                    Decimal valorDescontoRateado = (totalDescontoRestante / ciclosRestantes).setScale(6, RoundingMode.DOWN);
+
+                    // preenchendo o desconto restante calculado nas parcelinhas futuras
+                    for (Integer parcelaInicio : this.parcelasParaDescontarProdAtual) {
+                        if (ciclosParaDescontar == 0) break;
+
+                        PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                        paymentInvoices.DocEntry = this.quoteLineAtual.DocEntry__c;
+                        paymentInvoices.InvoiceType = 'it_Invoice';
+                        paymentInvoices.SumApplied = valorDescontoRateado;
+                        paymentInvoices.InstallmentId = parcelaInicio;
+                        paymentInvoices.DistributionRule = '11212200';
+                        listParcelinhas.add(paymentInvoices);
+
+                        totalDesconto += valorDescontoRateado;
+
+                        ciclosParaDescontar--;
+                    }
+                } else {
+                    Log__c logEntry = new Log__c();
+                    logEntry.Tipo__c = LogTipo.EXCECAO;
+                    logEntry.Excecao__c = String.format('O desconto {0} possui mais ciclos restantes do que a quantidade de parcelinhas em aberto', new List<String> { iDesconto.Name });
+                    this.log.logs.add(logEntry);
+
+                    continue;
+                }
+
+                System.debug('[LB] Debug >>> PaymentInvoice Recalculado >>> ' + JSON.serializePretty(listParcelinhas));
+                
+                PagamentosRecebidosSAPCallout.Desconto descRetencao = this.pagamentosRecebidosSAPCallout.obterPagamentoRecebido(iDesconto.DocEntry__c);
+                
+                if (descRetencao != null && !descRetencao.PaymentInvoices.isEmpty()) {
+                    // preenchendo o desconto preservado das parcelinhas passadas
+                    for (PagamentosRecebidosSAPCallout.PaymentInvoices payInvoice : descRetencao.PaymentInvoices) {
+                        if (!this.parcelasParaDescontarProdAtual.contains(payInvoice.InstallmentId)) {
+                            totalDesconto += payInvoice.SumApplied;
+
+                            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                            paymentInvoices.DocEntry = this.quoteLineAtual.DocEntry__c;
+                            paymentInvoices.InvoiceType = 'it_Invoice';
+                            paymentInvoices.SumApplied = payInvoice.SumApplied;
+                            paymentInvoices.InstallmentId = payInvoice.InstallmentId;
+                            paymentInvoices.DistributionRule = '11212200';
+                            listParcelinhas.add(paymentInvoices);
+                        }
+                    }
+                } else {
+                    Log__c logEntry = new Log__c();
+                    logEntry.Tipo__c = LogTipo.EXCECAO;
+                    logEntry.Excecao__c = String.format('O desconto não foi encontrado no SAP.', new List<String> { iDesconto.Name });
+                    this.log.logs.add(logEntry);
+
+                    continue;
+                }
+
+                System.debug('[LB] Debug >>> PaymentInvoice Recalculado + Preservado >>> ' + JSON.serializePretty(listParcelinhas));
+
+                Integer statusCodeCancel = this.pagamentosRecebidosSAPCallout.cancelarPagamentoRecebido(iDesconto.DocEntry__c);
+
+                // se o cancelamento do desconto de retenção atual for bem-sucedido, dispara a inserção do desconto atualizado
+                if (!listParcelinhas.isEmpty() && statusCodeCancel < 400) {
+                    descontoRecalculado.CardCode = this.assinaturaAtual.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinaturaAtual.SBQQ__Account__r.Id_SAP__c;
+                    descontoRecalculado.BPLID = 1;
+                    descontoRecalculado.DocType  = 'C';
+                    descontoRecalculado.DocDate = String.valueOf(Datetime.now());
+                    descontoRecalculado.DueDate = String.valueOf(Datetime.now());
+                    descontoRecalculado.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+                    descontoRecalculado.CashAccount = '441010002';
+                    descontoRecalculado.CashSum = totalDesconto;
+                    descontoRecalculado.JournalRemarks = String.format('O desconto de retenção referente ao item {0} foi reaplicado após downgrade de {1} diária(s)', new List<String> {
+                        iDesconto.Name,
+                        this.diariasReduzidas.intValue().toString()
+                    });
+                    descontoRecalculado.PaymentInvoices = listParcelinhas;
+                    
+                    PagamentosRecebidosSAPCallout.Desconto descResp = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(descontoRecalculado);
+                    if (descResp != null) {
+                        iDesconto.DocEntry__c = descResp.DocEntry;
+                        iDesconto.DocNum__c = descResp.DocNum;
+                        iDesconto.TransNum__c = descResp.TransNum;
+                        this.itensDescontoRetencao.add(iDesconto);
+                    }
+                }   
+            }
         }
     }
 
@@ -208,17 +364,6 @@ public class DowngradeAssinaturaSAPUseCase {
             if (String.isNotEmpty(this.itemDeManutencaoMulta.DocEntry__c)) {
                 for (Integer i = 1; i <= this.itemDeManutencaoMulta.CiclosTotais__c; i++)
                     this.parcelasParaDescontarMulta.add(i);
-            }
-        }
-    }
-
-    private void inserirParcelaoProdutoAtual() {
-        if (assinaturaAtualAindaPossuiDiariasContratadas()) {
-            ParcelaSAPCallout.Parcela parcelaoAtualResponse = criarNovoParcelao(this.assinaturaAtual, this.mapParcelinhasNovasProdAtual);
-            if (parcelaoAtualResponse.criada()) {
-                this.quoteLineAtual.DocEntry__c = parcelaoAtualResponse.DocEntry;
-                this.quoteLineAtual.DocNum__c = parcelaoAtualResponse.DocNum;
-                this.quoteLineAtual.TransNum__c = parcelaoAtualResponse.TransNum;
             }
         }
     }
@@ -287,13 +432,13 @@ public class DowngradeAssinaturaSAPUseCase {
 
     private void reconciliarCreditoNosParceloes() {
         // verifica se a carta de credito criada tem DocEntry preenchido para reconciliação
-        if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito.DocEntry_SAP__c)) {
+        if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito?.DocEntry_SAP__c)) {
             for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
                 ReconciliacaoSAPCallOut.ReconciliationResponse response = criarReconciliacao(resCredito);
                 if (String.isNotEmpty(response?.ReconNum)) 
                     resCredito.ReconNum__c = response.ReconNum;
             }
-        }
+        }   
     }
 
     private ReconciliacaoSAPCallOut.ReconciliationResponse criarReconciliacao(Resgate_de_Credito__c resgateCredito) {
@@ -334,109 +479,6 @@ public class DowngradeAssinaturaSAPUseCase {
         return this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, parcelinhasDesc);
     }
 
-    private void relancarDescontosDeAbatimentoParcelaoAtual() {
-        if (assinaturaAtualAindaPossuiDiariasContratadas()) {
-            PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            List<PagamentosRecebidosSAPCallout.PaymentInvoices> listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
-    
-            Integer quantidadeParcelinhasAbatidas = 0;
-            Decimal totalAbatimento = 0;
-    
-            for (Integer numParcelinha : this.mapParcelinhasNovasProdAtual.keySet()) {
-                ParcelaSAPCallout.ParcelinhaCustom parcelinha = this.mapParcelinhasNovasProdAtual.get(numParcelinha);
-    
-                if (parcelinha.abatimentoTotal) {
-                    quantidadeParcelinhasAbatidas++;  
-                    totalAbatimento += parcelinha.Total;
-                    
-                    PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-                    paymentInvoices.DocEntry = this.quoteLineAtual.DocEntry__c;
-                    paymentInvoices.InvoiceType = 'it_Invoice';
-                    paymentInvoices.SumApplied = parcelinha.Total;
-                    paymentInvoices.InstallmentId = numParcelinha;
-                    paymentInvoices.DistributionRule = '11212200';
-                    listParcelinhas.add(paymentInvoices);
-                } else { break; }
-            }
-    
-            if (totalAbatimento > 0) {
-                desconto.CardCode = this.assinaturaAtual.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinaturaAtual.SBQQ__Account__r.Id_SAP__c;
-                desconto.BPLID = 1;
-                desconto.DocType  = 'C';
-                desconto.DocDate = String.valueOf(Datetime.now());
-                desconto.DueDate = String.valueOf(Datetime.now());
-                desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-                desconto.CashAccount = '441010002';
-                desconto.CashSum = totalAbatimento;
-                desconto.JournalRemarks = 'Abatimento de parcelinhas já pagas no downgrade da assinatura ' + this.assinaturaAtual.Name;
-                desconto.PaymentInvoices = listParcelinhas;
-                this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
-            }
-    
-            List<Item_de_manutencao__c> itensDesconto = this.itemDeManutRepo.obterDescontosDaAssinatura(this.assinaturaAtual.Id);
-    
-            System.debug('JSON itens de desconto e abatimentos para lançar no novo parcelão...');
-            System.debug(JSON.serializePretty(itensDesconto));
-            
-            if (!itensDesconto.isEmpty()) {
-                for (Item_de_manutencao__c iDesconto : itensDesconto) {
-                    // desconsidera o abatimento mensalidade vinculado a carta de redução, esse é integrado via reconciliação de crédito.
-                    if (this.cartaDeCredito?.Id != null && this.cartaDeCredito.Id == iDesconto.CartaDeCredito__c)
-                        continue;
-    
-                    desconto = new PagamentosRecebidosSAPCallout.Desconto();
-                    listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
-                    Decimal totalDesconto = iDesconto.ValorTotal__c - iDesconto.ValorUtilizado__c;
-                    Decimal ciclos = iDesconto.CiclosRestantes__c ?? iDesconto.CiclosTotais__c;
-                    Decimal valorDescontoRateado = 0;
-    
-                    if (this.mapParcelinhasNovasProdAtual.size() - quantidadeParcelinhasAbatidas >= ciclos) {
-                        valorDescontoRateado = (totalDesconto / (this.mapParcelinhasNovasProdAtual.size() - quantidadeParcelinhasAbatidas)).setScale(6, RoundingMode.DOWN);
-                        totalDesconto = valorDescontoRateado * (this.mapParcelinhasNovasProdAtual.size() - quantidadeParcelinhasAbatidas);
-    
-                        for (Integer parcelaInicio = quantidadeParcelinhasAbatidas + 1; parcelaInicio <= this.mapParcelinhasNovasProdAtual.size(); parcelaInicio++) {
-                            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-                            paymentInvoices.DocEntry = this.quoteLineAtual.DocEntry__c;
-                            paymentInvoices.InvoiceType = 'it_Invoice';
-                            paymentInvoices.SumApplied = valorDescontoRateado;
-                            paymentInvoices.InstallmentId = parcelaInicio;
-                            paymentInvoices.DistributionRule = '11212200';
-                            listParcelinhas.add(paymentInvoices);
-                        }
-                    } else {
-                        Log__c logEntry = new Log__c();
-                        logEntry.Tipo__c = LogTipo.EXCECAO;
-                        logEntry.Excecao__c = String.format('O desconto {0} possui mais ciclos restantes do que a quantidade de parcelinhas em aberto', new List<String> { iDesconto.Name });
-                        this.log.logs.add(logEntry);
-                    }
-    
-                    if (valorDescontoRateado > 0) {
-                        desconto.CardCode = this.assinaturaAtual.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinaturaAtual.SBQQ__Account__r.Id_SAP__c;
-                        desconto.BPLID = 1;
-                        desconto.DocType  = 'C';
-                        desconto.DocDate = String.valueOf(Datetime.now());
-                        desconto.DueDate = String.valueOf(Datetime.now());
-                        desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-                        desconto.CashAccount = '441010002';
-                        desconto.CashSum = totalDesconto;
-                        String tipoItem = iDesconto.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE ? 'abatimento mensal' : 'desconto de retenção'; 
-                        desconto.JournalRemarks = montarComentarioDesconto(iDesconto.Name, tipoItem, this.assinaturaAtual.Name);
-                        desconto.PaymentInvoices = listParcelinhas;
-                        this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
-                    }
-                }
-            }
-        }
-    }
-
-    private String montarComentarioDesconto(String nomeItem, String tipoItem, String nomeAssinatura) {
-        return String.format('O {0} referente ao item {1} foi aplicado nas mensalidades futuras via downgrade da assinatura {2}', new List<String> {
-            tipoItem,
-            nomeItem,
-            nomeAssinatura
-        });
-    }
-
     private String montarComentario(String numeroContrato, Datetime startDate, Datetime endDate) {
         return String.format('Contrato filho {0}. Validade de {1} à {2}', new List<String> {
             numeroContrato,
@@ -455,6 +497,10 @@ public class DowngradeAssinaturaSAPUseCase {
 
     private Boolean assinaturaAtualAindaPossuiDiariasContratadas() {
         return this.assinaturaAtual.SBQQ__Quantity__c > 0;
+    }
+
+    public List<Item_de_manutencao__c> obterItensDescontoRetencao() {
+        return this.itensDescontoRetencao;
     }
 
     public class ComandoReconciliacao implements ReconciliacaoSAPCallOut.ComandoInterface {

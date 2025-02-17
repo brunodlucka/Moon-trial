@@ -81,7 +81,11 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
         SBQQ__QuoteLine__r.DocEntry__c,
+        SBQQ__QuoteLine__r.DocNum__c,
         SBQQ__QuoteLine__r.TransNum__c,
+        SBQQ__QuoteLine__r.Valor_Mensal__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
+        SBQQ__QuoteLine__r.SBQQ__Product__r.IdVindi__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
@@ -91,7 +95,12 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
         SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
-        AssinaturaBonificada__c
+        AssinaturaBonificada__c,
+        QuoteLineAnterior__r.SBQQ__Quantity__c,
+        QuoteLineAnterior__r.Valor_Mensal__c,
+        QuoteLineAnterior__r.DocEntry__c,
+        QuoteLineAnterior__r.DocNum__c,
+        QuoteLineAnterior__r.TransNum__c
       FROM SBQQ__Subscription__c
       WHERE Id IN :subscriptionIds
       ORDER BY SBQQ__Product__r.Valor_Maximo__c
@@ -468,11 +477,21 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.CasoManutencao__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+        SBQQ__QuoteLine__r.Valor_Mensal__c,
+        SBQQ__QuoteLine__r.DocEntry__c,
+        SBQQ__QuoteLine__r.TransNum__c,
+        QuoteLineAnterior__r.Id,
+        QuoteLineAnterior__r.DocEntry__c,
+        QuoteLineAnterior__r.TransNum__c,
+        QuoteLineAnterior__r.SBQQ__Quantity__c,
+        QuoteLineAnterior__r.Valor_Mensal__c,
         CreatedDate
       FROM SBQQ__Subscription__c
       WHERE
         SBQQ__QuoteLine__r.SBQQ__Quote__c = :quoteId
+        AND SBQQ__QuoteLine__r.SBQQ__Number__c = 1
         AND Status__c = :SubscriptionPickListsValues.ATIVO
     ];
   }
@@ -634,6 +653,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__RenewedDate__c,
                     Valor_Total_Liquido_da_Assinatura__c,
                     DescontoAdicionalProvisao__c,
+                    ValorDeAbatimentoTotal__c,
                     (
                         SELECT Id, 
                                 Name, 
