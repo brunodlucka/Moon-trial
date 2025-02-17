@@ -22,7 +22,9 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
 
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        quote.CasoManutencao__c = caso.Id;
+        insert quote;
 
         List<PricebookEntry> entradasPadrao = new List<PricebookEntry>();
         Id catalogoPadraoId = Test.getStandardPricebookId();
@@ -121,6 +123,15 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultarParcelinhasSAP';
+        request.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'CriarCartaDeCreditoSAP';
         request.Method__c = 'POST';
         request.Endpoint__c = '/CreditNotes';
@@ -147,6 +158,24 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CancelarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments({id})/CancelbyCurrentSystemDate';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -159,11 +188,14 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         
         SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
+        linha.SBQQ__DefaultSubscriptionTerm__c = 12;
         linha.IdVindiItemAssinatura__c = '813381';
         linha.DocEntry__c = '123123';
+        linha.SBQQ__Number__c = 1;
         update linha;
 
         assinatura.SBQQ__QuoteLine__c = linha.Id;
+        assinatura.QuoteLineAnterior__c = linha.Id;
         assinatura.SBQQ__OriginalQuoteLine__c = linha.Id;
         update assinatura;
 
@@ -180,8 +212,12 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         Item_de_manutencao__c itemAbatMensal = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 5, 100, 20);
         insert itemAbatMensal;
 
+        Item_de_manutencao__c descRetencao = factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 5, 200, 6, 40);
+        descRetencao.DocEntry__c = '123123';
+        insert descRetencao;
+
         Test.startTest();
-        ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync useCase = new ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync(assinatura.Id, itemMulta.Id, itemValoresPagos.Id, itemAbatMensal.Id, null, linha.Id, 5);
+        ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync useCase = new ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync(linha.SBQQ__Quote__c);
         useCase.executar();
         Test.stopTest();
 
@@ -216,6 +252,10 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         mockParcelaSAP.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcelaSAP);
 
+        StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
+        mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123', mockParcelinhas);
+
         StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
         mockParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices(123123)', mockParcelaSAP);
@@ -232,6 +272,15 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockGetIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockGetIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)', mockGetIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockCancelIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        mockCancelIncomingPaymentsSAP.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

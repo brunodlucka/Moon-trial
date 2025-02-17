@@ -1,6 +1,7 @@
 /**
  * Classe utilizada para aplicação de desconto adicional em uma assinatura.
- * Essa classe tem a finalidade em atualizar o campo DescontoAdicionalProvisao__c da assinatura com base nos itens de manutenção de desconto.
+ * Essa classe tem a finalidade em atualizar o campo DescontoAdicionalProvisao__c da assinatura com base nos itens de manutenção de desconto de retenção.
+ * Essa classe tem a finalidade em atualizar o campo ValorDeAbatimentoTotal__c da assinatura com base nos itens de manutenção de abatimento mensalidade.
  * Após atualizar a assinatura, os ativos que estiverem disponíveis terão seu preço liquido atualizado com base no recalculo do desconto. 
  * Autor: Leonardo Barão
  * Data: 11/12/2024
@@ -76,16 +77,25 @@ public class AplicarDescontoAssinaturaUseCase {
         }
 
         private void atualizarDescontoAdicionalProvisaoAssinatura() {
-            this.valorTotalDesconto = 0;
+            Decimal valorDescontoRetencao = 0;
+            Decimal valorAbatimento = 0;
+
             AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(this.assinatura.Id);
-            if (!aggResult.isEmpty()) {
-                this.valorTotalDesconto = (Decimal) aggResult[0].get('valorTotal');
+            for (AggregateResult agg : aggResult) {
+                if (agg.get('tipoRegistro') == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) 
+                    valorDescontoRetencao = (Decimal) agg.get('valorTotal');
+                else if (agg.get('tipoRegistro') == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE)
+                    valorAbatimento = (Decimal) agg.get('valorTotal');
             }
             
             System.debug('[LB] Valor liq assinatura total: ' + this.assinatura.Valor_Total_Liquido_da_Assinatura__c);
-            System.debug('[LB] Valor total do desconto (item de manutencao): ' + this.valorTotalDesconto);
+            System.debug('[LB] Valor total dos descontos de retenção: ' + valorDescontoRetencao);
+            System.debug('[LB] Valor total de abatimentos: ' + valorAbatimento);
 
-            this.assinatura.DescontoAdicionalProvisao__c = this.valorTotalDesconto;
+            this.valorTotalDesconto = valorDescontoRetencao;
+
+            this.assinatura.DescontoAdicionalProvisao__c = valorDescontoRetencao;
+            this.assinatura.ValorDeAbatimentoTotal__c = valorAbatimento;
             this.subRepo.atualizar(this.assinatura);
         }
 
@@ -94,7 +104,8 @@ public class AplicarDescontoAssinaturaUseCase {
             Integer quantidadeAtivosParaRateio = 0;
 
             for (Asset ativo : this.assinatura.SBQQ__CoveredAssets__r) {
-                if (ativo.Status == AssetPickListsValues.DISPONIVEL || ativo.Status == AssetPickListsValues.INDISPONIVEL) {
+                if (ativo.Status == AssetPickListsValues.DISPONIVEL || ativo.Status == AssetPickListsValues.INDISPONIVEL || 
+                        ativo.Status == AssetPickListsValues.EM_PROCESSAMENTO) {
                     quantidadeAtivosParaRateio++;
                     this.ativosParaAtualizar.add(ativo);
                 } else {

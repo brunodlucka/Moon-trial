@@ -28,6 +28,38 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         return desconto;
     }
 
+    public Desconto obterPagamentoRecebido(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultarPagamentosRecebidosSAP')
+            .addPath('(' + docEntry + ')')
+            .setHeader(header)
+            .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        
+        return (Desconto) JSON.deserialize(response.getBody(), Desconto.class);
+    }
+
+    public Integer cancelarPagamentoRecebido(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CancelarPagamentosRecebidosSAP')
+            .setHeader(header)
+            .mergeEndpointField('{id}', docEntry)
+            .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        
+        return response.getStatusCode();
+    }
+
     public class Desconto {
         public String CardCode { get; set; }
         public Integer BPLID {get; set;}

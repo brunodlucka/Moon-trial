@@ -13,17 +13,21 @@ public class UpgradeAssinaturaVindiUseCase {
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallOut;
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallOut;
     
-    ParametrosProcesso parametros;
     SBQQ__Subscription__c assinaturaAntiga;
     SBQQ__QuoteLine__c linhaUpgrade;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
 
-    public UpgradeAssinaturaVindiUseCase(ParametrosProcesso parametros, SBQQ__Subscription__c assinaturaAntiga, SBQQ__QuoteLine__c linhaUpgrade, Log log) {
+    public UpgradeAssinaturaVindiUseCase(SBQQ__Subscription__c assinaturaAntiga, SBQQ__QuoteLine__c linhaUpgrade, 
+                                        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual, 
+                                        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo, Log log) {
         this.log = log;
         this.produtoAssinaturaVindiCallOut = new ProdutoAssinaturaVindiCallout(this.log);
         this.descontoAssinaturaVindiCallOut = new DescontoAssinaturaVindiCallout(this.log);
-        this.parametros = parametros;
         this.assinaturaAntiga = assinaturaAntiga;
         this.linhaUpgrade = linhaUpgrade;
+        this.itemDeManutencaoAbatimentoMensalProdutoAtual = itemDeManutencaoAbatimentoMensalProdutoAtual;
+        this.itemDeManutencaoAbatimentoMensalProdutoNovo = itemDeManutencaoAbatimentoMensalProdutoNovo;
     }
 
     public void executar() {
@@ -33,9 +37,7 @@ public class UpgradeAssinaturaVindiUseCase {
             String productItemIdGerado = inserirProdutoUpgradeCallout();
             this.linhaUpgrade.IdVindiItemAssinatura__c = productItemIdGerado;
 
-            if (this.parametros.credito > 0) {
-                inserirDescontoDeCreditoCallout(productItemIdGerado);
-            }
+            aplicarDescontoNosProdutosVindi();
         } catch (Exception ex) {
             System.debug('Exception UpgradeAssinaturaVindiUseCase: ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
@@ -47,8 +49,8 @@ public class UpgradeAssinaturaVindiUseCase {
         productItem.id = this.assinaturaAntiga.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
         productItem.status = ATIVO;
         
-        if (this.assinaturaAntiga.SBQQ__Quantity__c - this.linhaUpgrade.SBQQ__Quantity__c > 0) {
-            productItem.quantity = Integer.valueof(this.assinaturaAntiga.SBQQ__Quantity__c - this.linhaUpgrade.SBQQ__Quantity__c);
+        if (this.assinaturaAntiga.SBQQ__Quantity__c > 0) {
+            productItem.quantity = this.assinaturaAntiga.SBQQ__Quantity__c.intValue();
         } else {
             productItem.quantity = 1;
             productItem.pricing_schema = new ProdutoAssinaturaVindiCallout.PricingSchema();
@@ -60,7 +62,8 @@ public class UpgradeAssinaturaVindiUseCase {
 
     private String inserirProdutoUpgradeCallout() {
         ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-        pricingSchema.price = (this.parametros.mensalidadePlanoUpgrade / this.linhaUpgrade.SBQQ__Quantity__c);
+        Decimal valorMensal = this.linhaUpgrade.SBQQ__NetPrice__c * this.linhaUpgrade.SBQQ__Quantity__c / this.linhaUpgrade.SBQQ__DefaultSubscriptionTerm__c;
+        pricingSchema.price = valorMensal / this.linhaUpgrade.SBQQ__Quantity__c;
         pricingSchema.schema_type = POR_UNIDADE;
 
         ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
@@ -74,34 +77,26 @@ public class UpgradeAssinaturaVindiUseCase {
         return this.produtoAssinaturaVindiCallOut.adicionarProdutoNaAssinatura(productItem).product_item.id;
     }
 
-    private void inserirDescontoDeCreditoCallout(String productItemId) {
+    private void aplicarDescontoNosProdutosVindi() {
+        DescontoAssinaturaVindiCallout.DiscountResponse response;
+
+        if (this.itemDeManutencaoAbatimentoMensalProdutoAtual != null) {
+            response = aplicarDescontoVindi(this.assinaturaAntiga.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoAtual.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMensalProdutoAtual.CiclosTotais__c.intValue());
+            this.itemDeManutencaoAbatimentoMensalProdutoAtual.IdVindi__c = response?.discount?.id;
+        }
+
+        if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) {
+            response = aplicarDescontoVindi(this.linhaUpgrade.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoNovo.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMensalProdutoNovo.CiclosTotais__c.intValue());
+            this.itemDeManutencaoAbatimentoMensalProdutoNovo.IdVindi__c = response?.discount?.id;
+        }
+    }
+
+    private DescontoAssinaturaVindiCallout.DiscountResponse aplicarDescontoVindi(String productItemId, Decimal valorDesconto, Integer ciclos) {
         DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-
         desconto.product_item_id = Integer.valueOf(productItemId);
-        desconto.discount_type = VALOR;
-        desconto.amount = calcularValor();
-        desconto.cycles = Integer.valueof(this.linhaUpgrade.SBQQ__DefaultSubscriptionTerm__c);
-        desconto.quantity = 1;
-        
-        this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
-    }
-
-    private Decimal calcularValor() {
-        if ((this.linhaUpgrade.SBQQ__ListPrice__c * this.linhaUpgrade.SBQQ__Quantity__c) > this.parametros.credito) {
-            return this.parametros.credito / this.parametros.ciclosRestantes();
-        }
-
-        return (this.linhaUpgrade.SBQQ__ListPrice__c * this.linhaUpgrade.SBQQ__Quantity__c) / this.parametros.ciclosRestantes();
-    }
-
-    public class ParametrosProcesso {
-        public Decimal mensalidadePlanoUpgrade;
-        public Integer cicloAtual;
-        public Integer totalCiclos;
-        public Decimal credito;
-
-        private Decimal ciclosRestantes() {
-            return totalCiclos - cicloAtual;
-        }
+        desconto.discount_type = 'amount';
+        desconto.amount = valorDesconto;
+        desconto.cycles = ciclos;
+        return this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
     }
 }

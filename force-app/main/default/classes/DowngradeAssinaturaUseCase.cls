@@ -13,6 +13,7 @@ public class DowngradeAssinaturaUseCase {
     Case casoDowngrade;
 
     Id linhaCotacaoNovoPlanoId;
+    Id linhaCotacaoNovoAtualId;
     Id linhaCotacaoPlanoAtualAntigoId;
 
     Decimal valorPagoTotal;
@@ -95,7 +96,12 @@ public class DowngradeAssinaturaUseCase {
             if (cartaCreditoDowngrade.Id != null) {
                 Decimal creditoParaAbater = this.creditoInicial;
                 
-                SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = this.assinaturaAtual.SBQQ__QuoteLine__r;
+                SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = new SBQQ__QuoteLine__c(
+                    Id = this.linhaCotacaoNovoAtualId,
+                    SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
+                    SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c
+                );
+
                 SBQQ__QuoteLine__c linhaProdNovo = new SBQQ__QuoteLine__c(
                     Id = this.linhaCotacaoNovoPlanoId,
                     SBQQ__ListPrice__c = this.parametros.valorLiquidoUnitarioPlanoDowngrade,
@@ -155,12 +161,14 @@ public class DowngradeAssinaturaUseCase {
         List<Item_de_manutencao__c> descontosRetencao = this.itemDeManutRepo.obterDescontosDeRetencaoDaAssinatura(this.assinaturaAtual.Id);
         List<Item_de_manutencao__c> descontosRetencaoParaAtualizar = new List<Item_de_manutencao__c>();
 
-        for (Item_de_manutencao__c desconto : descontosRetencao) {
-            Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
-            Decimal novoValorTotal = this.assinaturaAtual.SBQQ__NetPrice__c * this.parametros.diariasRestantesContratadasDoPlanoAtual / this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
-            desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
-            desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
-            descontosRetencaoParaAtualizar.add(desconto);
+        if (this.parametros.diariasRestantesContratadasDoPlanoAtual > 0) {
+            for (Item_de_manutencao__c desconto : descontosRetencao) {
+                Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
+                Decimal novoValorTotal = this.assinaturaAtual.SBQQ__NetPrice__c * this.parametros.diariasRestantesContratadasDoPlanoAtual / this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+                desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
+                desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
+                descontosRetencaoParaAtualizar.add(desconto);
+            }
         }
 
         if (!descontosRetencaoParaAtualizar.isEmpty()) this.itemDeManutRepo.atualizar(descontosRetencaoParaAtualizar);
@@ -200,18 +208,24 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
             SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c,
             SBQQ__Quote__c = cotacao.Id,
-            IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c
+            IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+            DocEntry__c = this.assinaturaAtual.SBQQ__QuoteLine__r.DocEntry__c,
+            DocNum__c = this.assinaturaAtual.SBQQ__QuoteLine__r.DocNum__c,
+            TransNum__c = this.assinaturaAtual.SBQQ__QuoteLine__r.TransNum__c
         );
         linhasCotacao.add(linhaPlanoAtual);
 
         List<SBQQ__QuoteLine__c> quoteLines = (List<SBQQ__QuoteLine__c>) this.quoteLineRepo.cadastrar(linhasCotacao);
         this.linhaCotacaoNovoPlanoId = quoteLines[0].Id;
+        this.linhaCotacaoNovoAtualId = quoteLines[1].Id;
     }
 
     private void atualizarAssinaturaAtual() {
         this.parametros.assinaturaAtual.DiariasNaoUtilizadas__c = this.parametros.diariasRestantesNaoUtilizadasDoPlanoAtual;
         this.parametros.assinaturaAtual.SBQQ__Quantity__c = this.parametros.diariasRestantesContratadasDoPlanoAtual;
         this.parametros.assinaturaAtual.Status__c = this.parametros.diariasRestantesContratadasDoPlanoAtual > 0 ? SubscriptionPickListsValues.ATIVO : SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE;
+        this.parametros.assinaturaAtual.QuoteLineAnterior__c = this.parametros.assinaturaAtual.SBQQ__QuoteLine__c;
+        this.parametros.assinaturaAtual.SBQQ__QuoteLine__c = this.linhaCotacaoNovoAtualId;
         this.subRepo.atualizar(this.parametros.assinaturaAtual);
     }
 

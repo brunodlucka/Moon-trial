@@ -75,6 +75,15 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.name = 'ConsultarParcelinhasSAP';
         request.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
         request.Content_Type__c = 'Application/json';
@@ -114,6 +123,13 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
         mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123', mockParcelinhas);
+
+        
+        String data = assinatura.CreatedDate.format('dd/MM/yyyy');
+        StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
+        mockBills.setStaticResource('GetBillsResource');
+        mockBills.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mockBills);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

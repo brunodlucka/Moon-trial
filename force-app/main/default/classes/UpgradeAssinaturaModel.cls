@@ -1,37 +1,46 @@
 global class UpgradeAssinaturaModel {
     @AuraEnabled
-    public Integer diariasDisponiveis { get; set; }
+    global Integer diariasDisponiveis { get; set; }
     
     @AuraEnabled
-    public Integer cicloAtual { get; set; }
+    global Integer cicloAtual { get; set; }
 
     @AuraEnabled
-    public Integer totalCiclos { get; set; }
+    global Integer totalCiclos { get; set; }
 
     @AuraEnabled
-    public Integer diariasRestantesContratadasDoPlanoAtual { get; set; }
+    global Integer diariasRestantesContratadasDoPlanoAtual { get; set; }
 
     @AuraEnabled
-    public Decimal novaMensalidadePlanoAtual { get; set; }
+    global Decimal novaMensalidadePlanoAtual { get; set; }
 
     @AuraEnabled
-    public String novoPlano { get; set; }
+    global String novoPlano { get; set; }
 
     @AuraEnabled
-    public Integer diariasQueSofreraoUpgrade { get; set; }
+    global Integer diariasQueSofreraoUpgrade { get; set; }
 
     @AuraEnabled
-    public Decimal mensalidadePlanoUpgrade { get; set; }
+    global Decimal mensalidadePlanoUpgrade { get; set; }
 
     @AuraEnabled
-    public Integer totalCiclosNovoPlano { get; set; }
+    global Integer totalCiclosNovoPlano { get; set; }
 
     @AuraEnabled
-    public Decimal credito { get; set; }
+    global Decimal credito { get; set; }
 
     @AuraEnabled
-    public Decimal novaMensalidadeTotal { get; set; }
+    global Decimal novaMensalidadeTotal { get; set; }
     
     @AuraEnabled
-    public Decimal novoValorTotal { get; set; }    
+    global Decimal novoValorTotal { get; set; }    
+
+    @AuraEnabled
+    global Decimal valorPago { get; set; }   
+
+    @AuraEnabled
+    global Integer ciclosPagos { get; set; }   
+
+    @AuraEnabled
+    global String assinaturaEscolhida { get; set; }   
 }

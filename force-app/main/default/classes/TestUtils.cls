@@ -1198,7 +1198,8 @@ public without sharing class TestUtils {
                         SBQQ__Opportunity2__r.id,
                         SBQQ__Type__c,
                         Recorrencia__c,
-                        Parcelamento__c
+                        Parcelamento__c,
+                        SBQQ__Uncalculated__c
                 FROM SBQQ__Quote__c LIMIT 1];
     }
 

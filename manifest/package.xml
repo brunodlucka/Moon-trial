@@ -1,18 +1,97 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>AplicarDescontoAssinaturaUseCase</members>
+		<members>AplicarDescontoAssinaturaUseCaseTest</members>
+		<members>AprovarCotacaoDowngradeUseCase</members>
+		<members>AprovarCotacaoDowngradeUseCaseTest</members>
+		<members>AssinaturaParaRenovacaoControllerTest</members>
+		<members>AssinaturaParaRenovacaoUseCase</members>
+		<members>AtualizarStageNameOportunidadeUseCase</members>
+		<members>AtualizarStageNameOptUseCaseTest</members>
+		<members>CalculadoraUpgradeAssinaturaUseCase</members>
+		<members>CalculadoraUpgradeAssinaturaUseCaseTest</members>
+		<members>ContactRepository</members>
+		<members>ContactRepositoryTest</members>
+		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
+		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>DowngradeAssinaturaSAPUseCase</members>
+		<members>DowngradeAssinaturaSAPUseCaseTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarDescontoAssinaturaAbstract</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>EfetuarDescontoRetencaoUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>FinalizarUpgradePlanoUseCase</members>
+		<members>FinalizarUpgradePlanoUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>OpportunityTriggerHandler</members>
+		<members>PagamentosRecebidosSAPCallout</members>
+		<members>PagamentosRecebidosSAPCalloutTest</members>
+		<members>QuotePickListsValues</members>
+		<members>QuotePickListsValuesTest</members>
+		<members>ReducaoAssinaturaAsyncUseCase</members>
+		<members>ReducaoAssinaturaAsyncUseCaseTest</members>
+		<members>ReprovarOppUpgradeUseCase</members>
+		<members>ReprovarOppUpgradeUseCaseTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
+		<members>UpgradeAssinaturaModel</members>
+		<members>UpgradeAssinaturaModelTest</members>
+		<members>UpgradeAssinaturaSAPUseCase</members>
+		<members>UpgradeAssinaturaSAPUseCaseTest</members>
+		<members>UpgradeAssinaturaVindiUseCase</members>
+		<members>UpgradeAssinaturaVindiUseCaseTest</members>
+		<members>UpgradeAsyncEventHandlerTest</members>
+		<members>UpgradePlanoAbstract</members>
+		<members>UpgradePlanoCommunityCallout</members>
+		<members>UpgradePlanoCommunityCalloutTest</members>
+		<members>UpgradePlanoComunidadeUseCase</members>
+		<members>UpgradePlanoComunidadeUseCaseTest</members>
+		<members>UpgradePlanoConsoleUseCase</members>
+		<members>UpgradePlanoConsoleUseCaseTest</members>
+		<members>UpgradePlanoController</members>
+		<members>UpgradePlanoControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Asset.Preco_liquido__c</members>
-		<members>Asset.ValorBrutoDiaria__c</members>
-		<members>Asset.ValorLiquidoDiaria__c</members>
+		<members>UpgradeAsyncEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>SBQQ__Quote__c.CasoManutencao__c</members>
+		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
+		<members>SBQQ__Subscription__c.ValorDeAbatimentoTotal__c</members>
+		<members>UpgradeAsync__e.AssinaturaAtual__c</members>
+		<members>UpgradeAsync__e.AssinaturaNova__c</members>
+		<members>UpgradeAsync__e.Caso__c</members>
+		<members>UpgradeAsync__e.ItemAbatimentoMensalidadeAtual__c</members>
+		<members>UpgradeAsync__e.ItemAbatimentoMensalidadeNovo__c</members>
+		<members>UpgradeAsync__e.ItemDeManutencaoValoresPagos__c</members>
 		<name>CustomField</name>
+	</types>
+	<types>
+		<members>UpgradeAsync__e</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Inscricao_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Caso_Screen_Flow_Utilizacao_de_carta_de_credito</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
+		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>PostDescontoRetencaoSAPResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>63.0</version>
 </Package>

@@ -1,43 +1,38 @@
 /**
- * UseCase utilizada para realizar rollback da assinatura cancelada por upgrade realizado pela comunidade.
- * Essa classe foi construída para ser consumida pela Trigger de Oportunidade.
- * Condição principal de processamento: 
-    * Mudança da fase de ANALISE_CREDITO para FECHADO_PERDIDO de uma Oportunidade de origem = Comunidade e Tipo = Upgrade.
- * 
+ * UseCase utilizada para realizar rollback dos ativos em processamento que foram travados pelo processo de aprovação.
+ * Quando o processo de aprovação (analise de credito) perde a oportunidade de Upgrade, os ativos retornam para DISPONIVEL.
  * Autor: Leonardo Barão
  * Data: 19/01/2024
  */
-public class ReprovarOppUpgradeComunidadeUseCase {
-
+public class ReprovarOppUpgradeUseCase {
     public Map<Id, Opportunity> oldRecordMap;
     public List<Opportunity> newRecordList;
 
-    public ReprovarOppUpgradeComunidadeUseCase(Map<Id,Opportunity> oldRecordMap, List<Opportunity> newRecordList) {
+    public ReprovarOppUpgradeUseCase(Map<Id,Opportunity> oldRecordMap, List<Opportunity> newRecordList) {
         this.oldRecordMap = oldRecordMap;
         this.newRecordList = newRecordList;
     }
 
     public void executar() {
         for (Opportunity opt : newRecordList) {
-            if (reprovouAnaliseDeCreditoOportunidadeUpgradeComunidade(opt)) {
-                reprovarUpgradeComunidadeAsync(opt.Id, (String) opt.Caso_de_Upgrade__c);
+            if (reprovouAnaliseDeCreditoOportunidadeUpgrade(opt)) {
+                reprovarUpgradeAsync(opt.Id, (String) opt.Caso_de_Upgrade__c);
             }
         }
     }
 
     @future(callout=false)
-    public static void reprovarUpgradeComunidadeAsync(String opportunityId, String idCasoUpgrade) {
-        new ReprovarOppUpgradeComunidade(opportunityId,idCasoUpgrade).iniciar();
+    public static void reprovarUpgradeAsync(String opportunityId, String idCasoUpgrade) {
+        new ReprovarOppUpgrade(opportunityId,idCasoUpgrade).iniciar();
     }
 
-    private Boolean reprovouAnaliseDeCreditoOportunidadeUpgradeComunidade(Opportunity opt) {
+    private Boolean reprovouAnaliseDeCreditoOportunidadeUpgrade(Opportunity opt) {
         return opt.StageName == OpportunityPickListsValues.FECHADOPERDIDO && 
                oldRecordMap.get(opt.Id).StageName == OpportunityPickListsValues.ANALISE_CREDITO &&
-               opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO &&
-               opt.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE;
+               opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO;
     }
 
-    public class ReprovarOppUpgradeComunidade {
+    public class ReprovarOppUpgrade {
         Id casoUpgradeId;
         Opportunity oppUpgrade;
         SBQQ__Subscription__c assinaturaQueSofreuUp;
@@ -52,7 +47,7 @@ public class ReprovarOppUpgradeComunidadeUseCase {
         SObjectRepository sobjectRepo;   
         ContratoPaiRepository contratoPaiRepo;     
 
-        public ReprovarOppUpgradeComunidade(String opportunityId, String idCasoUpgrade) {
+        public ReprovarOppUpgrade(String opportunityId, String idCasoUpgrade) {
             this.log = new Log();
             this.casoUpgradeId = idCasoUpgrade;
             this.oppRepo = new OpportunityRepository();
@@ -65,7 +60,6 @@ public class ReprovarOppUpgradeComunidadeUseCase {
 
             this.oppUpgrade = this.oppRepo.obterPorId(opportunityId);
             this.assinaturaQueSofreuUp = this.subRepo.obterPorId(this.oppUpgrade?.Assinatura_para_Upgrade__c);
-            this.contratoPai = this.contratoPaiRepo.obterPor(this.oppUpgrade?.AccountId);
         }
 
         public void iniciar() {
@@ -81,18 +75,13 @@ public class ReprovarOppUpgradeComunidadeUseCase {
         private void realizarOperacoesRollBackUpgradeReprovado() {
             Set<SObject> listaAtualizacoesSalesforce = new Set<SObject>();
 
-            SBQQ__Subscription__c subUp = new SBQQ__Subscription__c();
-            subUp.Id = this.assinaturaQueSofreuUp?.Id;
-            subUp.Status__c = SubscriptionPickListsValues.ATIVO;
-            listaAtualizacoesSalesforce.add(subUp);
-
-            List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
+            List<String> assetStatus = new List<String> { AssetPickListsValues.EM_PROCESSAMENTO };
             List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria(this.assinaturaQueSofreuUp?.Id, assetStatus, (Integer) this.assinaturaQueSofreuUp?.SBQQ__OriginalQuoteLine__r?.SBQQ__Quantity__c);
             List<Asset> assetsParaAtualizacao = new List<Asset>();
             for (Asset assetParaRollback : assetsRetornados) {
                 Asset ativo = new Asset();
                 ativo.Id = assetParaRollback.Id;
-                ativo.Status = this.contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                ativo.Status = AssetPickListsValues.DISPONIVEL;
                 assetsParaAtualizacao.add(ativo);
             }            
 

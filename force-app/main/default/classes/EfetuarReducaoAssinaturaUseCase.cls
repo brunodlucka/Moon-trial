@@ -136,7 +136,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         atualizarAssinatura(assinatura, linha);
         atualizarDescontosRetencao(assinatura);
         atualizarCasoReducao();
-        lancarEventoDePlataformaReducaoAsync(assinatura, casoReducao);
     }
 
     private void atualizarCasoReducao() {
@@ -151,25 +150,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         casoReducao.DiariasAlteradas__c = this.parametros.diariasAlteradas;
         casoReducao.TipoDeManutencao__c = this.parametros.tipoReducao;
         update casoReducao;
-    }
-
-    private void lancarEventoDePlataformaReducaoAsync(SBQQ__Subscription__c assinatura, Case casoReducao) {
-        ReducaoAsync__e event = new ReducaoAsync__e();
-        event.Assinatura__c = assinatura.Id;
-        event.Caso__c = casoReducao.Id;
-
-        if (String.isNotEmpty(this.itemDeManutencaoMulta?.Id)) 
-            event.ItemDeManutencaoMulta__c = this.itemDeManutencaoMulta.Id;
-        if (String.isNotEmpty(this.itemDeManutencaoValoresPagos?.Id)) 
-            event.ItemDeManutencaoValoresPagos__c = this.itemDeManutencaoValoresPagos.Id;
-        if (String.isNotEmpty(this.itemDeManutencaoAbatimentoMensalidade?.Id))
-            event.ItemDeManutencaoAbatimentoMensalidade__c = this.itemDeManutencaoAbatimentoMensalidade.Id;
-        if (String.isNotEmpty(this.itemDeManutencaoAbatimentoMulta?.Id))
-            event.ItemDeManutencaoAbatimentoMulta__c = this.itemDeManutencaoAbatimentoMulta.Id;
-        
-        event.QuoteLine__c = this.quoteLineAtualId;
-        event.CiclosRestantes__c = this.parametros.ciclosRestantes();
-        EventBus.publish(event);
     }
 
     // *Alteramos o valor do campo SBQQ__PreserveBundleStructureUponRenewals__c para permitir realizar a atualização da Assinatura
@@ -210,7 +190,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         assinatura.SBQQ__SpecialPrice__c = preco;
         assinatura.SBQQ__RegularPrice__c = preco;
         assinatura.SBQQ__CustomerPrice__c = assinatura.SBQQ__NetPrice__c;
-        assinatura.QuoteLineAnterior__c = assinatura.SBQQ__QuoteLine__c;
+        assinatura.QuoteLineAnterior__c = this.quoteLineAtualId;
         assinatura.SBQQ__QuoteLine__c = linha.id;
         assinatura.DiariasNaoUtilizadas__c = diariasNaoUtilizadas();
         assinaturasAtualizar.add(assinatura);
@@ -249,9 +229,10 @@ public class EfetuarReducaoAssinaturaUseCase {
         cotacao.SBQQ__PricebookId__c = this.pricebookRepo.obterPricebookPadrao().Id;
         cotacao.SBQQ__Account__c = assinatura.SBQQ__Account__c;
         cotacao.SBQQ__StartDate__c = Date.today();
-        cotacao.SBQQ__SubscriptionTerm__c = this.parametros.ciclosRestantes();
+        cotacao.SBQQ__SubscriptionTerm__c = this.parametros.totalCiclos;
         cotacao.SBQQ__Type__c = REDUCAO;
-        cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        cotacao.CasoManutencao__c = this.parametros.casoId;
+        cotacao.SBQQ__Status__c = QuotePickListsValues.DRAFT;
         this.quoteRepo.cadastrar(cotacao);
 
         List<SBQQ__QuoteLine__c> linhasDeCotacao = new List<SBQQ__QuoteLine__c>();
@@ -260,8 +241,11 @@ public class EfetuarReducaoAssinaturaUseCase {
         linha.SBQQ__PricebookEntryId__c = assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c;
         linha.SBQQ__Quote__c = cotacao.Id;
         linha.SBQQ__Product__c = assinatura.SBQQ__ProductId__c;
-        linha.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
+        linha.SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclos;
         linha.IdVindiItemAssinatura__c = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+        linha.DocEntry__c = assinatura.SBQQ__QuoteLine__r.DocEntry__c;
+        linha.DocNum__c = assinatura.SBQQ__QuoteLine__r.DocNum__c;
+        linha.TransNum__c = assinatura.SBQQ__QuoteLine__r.TransNum__c;
         linha.SBQQ__Number__c = 1;
         linha.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
         linhasDeCotacao.add(linha);

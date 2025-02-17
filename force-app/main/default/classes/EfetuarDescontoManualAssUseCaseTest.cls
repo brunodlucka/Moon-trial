@@ -13,6 +13,15 @@ public class EfetuarDescontoManualAssUseCaseTest {
         insert request;
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
+        request = new Request_Parameters__c();
         request.Name = 'CriarPagamentosRecebidosSAP';
         request.Endpoint__c = '/IncomingPayments';
         request.Method__c = 'POST';
@@ -56,6 +65,7 @@ public class EfetuarDescontoManualAssUseCaseTest {
         insert linhaDeCotacao;
 
         SBQQ__Subscription__c assinatura = CriarCartaDeCreditoSAPUseCaseFixtures.criarAssinatura(linhaDeCotacao.Id);
+        assinatura.SBQQ__Account__c = conta.Id;
         assinatura.SBQQ__Quantity__c = 7;
         assinatura.SBQQ__ListPrice__c = 200;
         assinatura.SBQQ__NetPrice__c = 200;
@@ -72,6 +82,8 @@ public class EfetuarDescontoManualAssUseCaseTest {
 
     @isTest
     public static void deveEfetuarDescontoComSucessoTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockDescontoVindi = new StaticResourceCalloutMock();
@@ -94,9 +106,13 @@ public class EfetuarDescontoManualAssUseCaseTest {
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
 
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        String data = assinatura.CreatedDate.format('dd/MM/yyyy');
+        StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
+        mockBills.setStaticResource('GetBillsResource');
+        mockBills.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mockBills);
 
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         Carta_de_Credito__c carta = [SELECT Id, Valor_disponivel__c, Conta__c, Status__c FROM Carta_de_Credito__c LIMIT 1];

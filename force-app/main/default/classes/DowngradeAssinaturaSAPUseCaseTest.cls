@@ -65,6 +65,7 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.QuoteLineAnterior__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
         insert assinaturaAtual;
 
@@ -77,6 +78,7 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         SBQQ__QuoteLine__c linhaCotacaoProdutoAtualAtualizado = TestUtils.criarLinhaDeCotacao(cotacaoNova, produtoCompletoDuplo, pricebookEntryCompletoDuplo, 1);
         linhaCotacaoProdutoAtualAtualizado.SBQQ__DefaultSubscriptionTerm__c = 8;
         linhaCotacaoProdutoAtualAtualizado.SBQQ__Number__c = 2;
+        linhaCotacaoProdutoAtualAtualizado.DocEntry__c = '123123';
         insert linhaCotacaoProdutoAtualAtualizado;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
@@ -160,6 +162,15 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultarParcelinhasSAP';
+        request.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'CriarCartaDeCreditoSAP';
         request.Method__c = 'POST';
         request.Endpoint__c = '/CreditNotes';
@@ -180,6 +191,24 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         request = new Request_Parameters__c();
         request.Name = 'CriarPagamentosRecebidosSAP';
         request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CancelarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments({id})/CancelbyCurrentSystemDate';
         request.Method__c = 'POST';
         request.TimeOut__c = 120000;
         request.Named_Credential__c = 'SAP';
@@ -224,6 +253,10 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         Item_de_manutencao__c itemAbatimento = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 100, 50);
         insert itemAbatimento;
 
+        Item_de_manutencao__c descRetencao = factoryItem.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 5, 200, 6, 40);
+        descRetencao.DocEntry__c = '123123';
+        insert descRetencao;
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
@@ -237,6 +270,10 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         StaticResourceCalloutMock mockParcelaSAP = new StaticResourceCalloutMock();
         mockParcelaSAP.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcelaSAP);
+
+        StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
+        mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123', mockParcelinhas);
 
         StaticResourceCalloutMock mockGetParcelaSAP = new StaticResourceCalloutMock();
         mockGetParcelaSAP.setStaticResource('GetParcelaoComParcelinhasSAPResource');
@@ -254,6 +291,15 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockGetIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockGetIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)', mockGetIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockCancelIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        mockCancelIncomingPaymentsSAP.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

@@ -10,6 +10,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     protected ParcelinhaSAPCallout parcelinhaSAPCallout;
     protected PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     protected DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallout;
+    protected FaturaVindiCallout faturaVindiCallout;
 
     protected ItemDeManutencaoRepository itemDeManutRepo;
     protected SubscriptionRepository subRepo;
@@ -24,6 +25,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     protected Decimal valorTotalDesconto;
     protected Decimal valorMensalDesconto;
     protected Decimal ciclosDescontados;
+    protected Decimal ciclosPagos;
 
     protected Set<Integer> parcelinhasParaDescontar;
 
@@ -33,6 +35,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         this.parcelinhaSAPCallout = new ParcelinhaSAPCallout(this.log, this.token);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
         this.descontoAssinaturaVindiCallout = new DescontoAssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
 
         this.parcelinhasParaDescontar = new Set<Integer>();
 
@@ -41,6 +44,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         this.caseRepo = new CaseRepository();
 
         this.ciclosDescontados = ciclosDescontados;
+        this.ciclosPagos = 0;
 
         this.assinatura = this.subRepo.obterPorId(assinaturaId);
         this.caso = this.caseRepo.obterPorId(casoId);
@@ -49,6 +53,8 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
 
     public void executar() {
         try {
+            preencheCiclosPagosVindi();
+            
             if (verificaPossibilidadeDeDesconto()) {
                 realizarOperacoesVindi();
                 realizarOperacoesSAP();
@@ -60,6 +66,28 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         } finally {
             this.log.setContaId(this.assinatura?.SBQQ__Account__c);
             this.log.salvar();
+        }
+    }
+
+    private void preencheCiclosPagosVindi() {
+        Case casoMigracao = this.caseRepo.obterCasoRelacionadoMigracaoNovosPlanos(this.assinatura.Id);
+        String idVindiItemAssinaturaMigrada = casoMigracao?.Assinatura__r?.SBQQ__QuoteLine__r?.IdVindiItemAssinatura__c;
+
+        String dataEmissao = this.assinatura.CreatedDate.format('dd/MM/yyyy');
+        String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}+AND+created_at%3E={1}', new String[] { assinaturaVindiId, dataEmissao });
+        FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.consultarFaturasVindi(consultaUrl);
+
+        for (FaturaVindiCallout.Bill bill : billResponse.bills) {
+            for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                if (produtoExistente(billItem, this.assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c) ||
+                    (String.isNotEmpty(idVindiItemAssinaturaMigrada) && produtoExistente(billItem, idVindiItemAssinaturaMigrada))) {
+
+                    if (billItem.discount == null) {
+                        this.ciclosPagos++;
+                    }
+                }
+            }
         }
     }
 
@@ -77,24 +105,27 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
                 throw new GenericException('Parcelão com saldo insuficiente para aplicação de desconto');
             }
             
+            Integer indexParcelinha = 0;
+
             // checagem de parcelinhas
             for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
-                String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
-                Date dataVencParcelinha = Date.valueOf(dataPadrao);
-                Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+                if (indexParcelinha >= this.ciclosPagos) {
+                    String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                    Date dataVencParcelinha = Date.valueOf(dataPadrao);
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                if (dataVencParcelinha >= Date.today()) {
-                    if (this.valorMensalDesconto <= saldoParcelinha) {
+                    if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
                         ciclosParaUtilizacao--;
                         this.parcelinhasParaDescontar.add(parcelinha.InstlmntID);
-                    }
-                    else {
+                    } else {
                         // se eu ja tiver consumido um ciclo de desconto e por ventura o proximo nao tiver saldo, quebra o processo.
                         if (ciclosParaUtilizacao != this.ciclosDescontados) {
-                            throw new GenericException('Parcelinha '+parcelinha.InstlmntID.toString()+' com saldo insuficiente para aplicação de desconto'); 
+                            throw new GenericException('Parcelinha '+parcelinha.InstlmntID.toString()+' com saldo insuficiente para aplicação de desconto. Valor de desconto: ' + this.valorMensalDesconto.toString()); 
                         }
                     }
                 }
+
+                indexParcelinha++;
 
                 if (ciclosParaUtilizacao == 0) { break; }
             }
@@ -120,4 +151,8 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     }
 
     protected abstract void realizarOperacoesSAP();
+
+    protected Boolean produtoExistente(FaturaVindiCallout.BillItem billItem, String idItemQuoteLine) {
+        return billItem.product_item.id == idItemQuoteLine;
+    }
 }

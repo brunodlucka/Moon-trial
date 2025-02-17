@@ -14,6 +14,7 @@ public class QuotePickListsValues {
     public static final String UPGRADE = 'Upgrade de Plano';
     public static final String DOWNGRADE = 'Downgrade';
     public static final String MIGRACAO = 'Migração';
+    public static final String REDUCAO = 'Redução';
     // SBQQ__Type__c
 
     //Recorrencia

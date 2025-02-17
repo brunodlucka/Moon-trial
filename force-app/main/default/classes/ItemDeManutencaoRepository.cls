@@ -97,11 +97,12 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
         Set<Id> tiposRegistroDesconto = new Set<Id> { ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE };
 
         return [SELECT Assinatura__c, 
+                        RecordTypeId tipoRegistro,
                         SUM(ValorTotal__c) valorTotal
                 FROM Item_de_manutencao__c
                 WHERE Assinatura__c =: assinaturaId
                 AND RecordTypeId IN: tiposRegistroDesconto
-                GROUP BY Assinatura__c];
+                GROUP BY Assinatura__c, RecordTypeId];
     }
     
     public List<Item_de_manutencao__c> obterMultaNaoCompensatoriaPorIdVindi(Set<String> Ids){
@@ -116,6 +117,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
     
     public List<Item_de_manutencao__c> obterDescontosDeRetencaoDaAssinatura(Id assinaturaId) {
         return [SELECT Id,
+                    Name,
                     Assinatura__c,
                     Caso__c,
                     Conta__c,
@@ -125,7 +127,8 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     ValorUtilizado__c,
                     ValorPercentual__c,
                     Valor__c,
-                    ValorTotal__c
+                    ValorTotal__c,
+                    DocEntry__c
                 FROM Item_de_manutencao__c
                 WHERE Assinatura__c =: assinaturaId
                 AND RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO
@@ -161,10 +164,12 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
     public Item_de_manutencao__c obterItemDeManutencaoValoresPagosMaisRecente(Id assinaturaId) {
         List<Item_de_manutencao__c> itensValoresPagos = [SELECT Id, 
                                                                 ValorTotal__c,
-                                                                CiclosTotais__c
+                                                                CiclosTotais__c,
+                                                                CartaDeCredito__c
                                                         FROM Item_de_manutencao__c
                                                         WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS
                                                         AND Assinatura__c =: assinaturaId
+                                                        AND CartaDeCredito__c != null
                                                         ORDER BY CreatedDate DESC 
                                                         LIMIT 1];
 
