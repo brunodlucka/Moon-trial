@@ -34,7 +34,6 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
@@ -272,6 +271,12 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <field>QuantidadeDeAtivosReserva__c</field>
             <value>
                 <elementReference>quantidadeDeDiarias</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Resgate__c</field>
+            <value>
+                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

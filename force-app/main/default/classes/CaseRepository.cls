@@ -323,4 +323,17 @@ public class CaseRepository extends AbstractRepository {
 
         return null;
     } 
+
+    public String obterMotivoPerdaoNoShowPorResgateId(String resgateId){
+        List<Case> caso = [SELECT Id, MotivoPerdaoNoShow__c 
+                           FROM Case 
+                           WHERE Resgate__c = :resgateId 
+                           AND MotivoPerdaoNoShow__c != null 
+                           AND Assunto__r.Id_externo__c =: IdExternoDeAdministracaodeAssuntos.REVISAO_NO_SHOW];
+
+        if(caso.size() > 0){
+            return caso[0].MotivoPerdaoNoShow__c;
+        }
+        return null;
+    }
 }

@@ -15,5 +15,6 @@ public class IdExternoDeAdministracaodeAssuntosTest {
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.REDUCAO_DE_DIARIAS, 'AS-0009');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.DOWNGRADE_PLANO, 'AS-0004');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.MIGRACAO_PLANO, 'AS-0101');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.REVISAO_NO_SHOW, 'AS-0026');
     }
 }
