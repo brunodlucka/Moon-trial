@@ -10,9 +10,8 @@ const SALVAR = "salvar";
 
 export default class AtribuirDiarias extends LightningElement {
 
-    @api inputValor; // Recebe um valor do Flow --> Verificar necessidade!!
+    @api inputValor; // Recebe um valor do Flow
     @api outputValor; // Retorna um valor ao Flow
-    @api recordId;
     @track detalhesAssinaturaDTO;
     @track carregouDados = false;
     @track loadSpinner = false;

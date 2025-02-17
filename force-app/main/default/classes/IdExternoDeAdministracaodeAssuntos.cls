@@ -11,4 +11,5 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String REDUCAO_DE_DIARIAS = 'AS-0009';
     public static final String DOWNGRADE_PLANO = 'AS-0004';
     public static final String MIGRACAO_PLANO = 'AS-0101';
+    public static final String REVISAO_NO_SHOW = 'AS-0026';
 }

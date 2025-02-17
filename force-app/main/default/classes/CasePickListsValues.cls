@@ -67,6 +67,10 @@ public class CasePickListsValues {
     public static final String TOTAL = 'Total';
     //Cancelamento_Parcial_ou_Total__c
 
+    //MotivoPerdaoNoShow__c
+    public static final String AUTORIZADO_HOTEL = 'Autorizado pelo hotel';
+    public static final String AUTORIZADO_GESTOR = 'Autorizado pelo gestor';
+    //MotivoPerdaoNoShow__c
 
     // Assunto__r.Name
     public static final String ASSUNTO_COBRANCA_MANUAL = 'Cobrança manual';

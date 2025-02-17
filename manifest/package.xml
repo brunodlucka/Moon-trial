@@ -17,6 +17,10 @@
 		<members>RevisaoDeNoShowController</members>
 		<members>RevisaoDeNoShowUseCase</members>
 		<members>RevisaoDeNoShowUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

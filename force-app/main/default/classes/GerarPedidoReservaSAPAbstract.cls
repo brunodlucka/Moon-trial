@@ -11,6 +11,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected SubscriptionRepository assinaturaRepo;
     protected ResgateRepository resgateRepo;
     protected ProductRepository productRepo;
+    protected CaseRepository caseRepo;
     protected Log log;
     protected List<Resgate__c> resgatesAAtualizar;
     protected List<Asset> ativosAAtualizar;
@@ -20,6 +21,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected PedidoSAPCallout pedidoSAPCallout;
     protected final String COSTING_CODE_VENDA = '11212200';
     protected final String COSTING_CODE_COMPRA = '11212500';
+    protected final String COSTING_CODE_COMPRA_NO_SHOW = '11212300'; // Utilizado para casos de No-Show em que houve o perdão da multa autorizado pelo gestor.
     protected final String CONVERSAO = 'Reserva Omnibees';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
@@ -37,6 +39,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
         this.productRepo = new ProductRepository();
+        this.caseRepo = new CaseRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
@@ -171,7 +174,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         return pedido;
     }   
 
-    protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+    protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura, Boolean autorizadoGestor) {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
@@ -229,7 +232,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
-            item.CostingCode = COSTING_CODE_COMPRA;
+            item.CostingCode = autorizadoGestor ? COSTING_CODE_COMPRA_NO_SHOW : COSTING_CODE_COMPRA;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
@@ -258,7 +261,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_COMPRA;
+                item.CostingCode = autorizadoGestor ? COSTING_CODE_COMPRA_NO_SHOW : COSTING_CODE_COMPRA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
