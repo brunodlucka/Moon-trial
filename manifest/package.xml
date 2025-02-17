@@ -9,7 +9,10 @@
 		<members>CancelarReservaOmnibeesUseCase</members>
 		<members>CancelarReservaOmnibeesUseCaseTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
 		<members>ResgatePickListsValues</members>
 		<members>ResgatePickListsValuesTest</members>
 		<members>ResgateRepository</members>
