@@ -128,8 +128,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
             item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
             item.Quantity = 1;
-            item.UnitPrice = resgate.ValorComplemento__c;
-            item.LineTotal = resgate.ValorComplemento__c;
+            item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+            item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
             item.CostingCode = COSTING_CODE_VENDA;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
