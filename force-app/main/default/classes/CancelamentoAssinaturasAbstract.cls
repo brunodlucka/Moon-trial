@@ -538,8 +538,6 @@ public abstract class CancelamentoAssinaturasAbstract {
             requestSaldoPago.DocDueDate = String.valueOf(Date.today());
 
             itemSaldoPago.UnitPrice = valorPago;
-            itemSaldoPago.BaseType = '13';
-            itemSaldoPago.BaseLine = '0';
             itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
             requestSaldoPago.DocumentLines.add(itemSaldoPago);
 
