@@ -474,7 +474,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ValorIsento__c</fieldItem>
+                <fieldItem>Record.ValorDeMultaCobrado__c</fieldItem>
                 <identifier>RecordValorIsento_cField</identifier>
             </fieldInstance>
         </itemInstances>

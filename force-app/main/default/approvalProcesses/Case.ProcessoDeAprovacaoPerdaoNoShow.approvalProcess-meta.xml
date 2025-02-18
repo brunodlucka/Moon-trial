@@ -17,7 +17,7 @@
         <field>Tema__c</field>
         <field>Assunto__c</field>
         <field>Account</field>
-        <field>ValorIsento__c</field>
+        <field>ValorDeMultaCobrado__c</field>
         <field>MotivoPerdaoNoShow__c</field>
     </approvalPageFields>
     <approvalStep>
@@ -29,6 +29,10 @@
             </approver>
             <approver>
                 <name>andre.gomes@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>heitor.bresola@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
