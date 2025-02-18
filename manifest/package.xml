@@ -36,7 +36,7 @@
 		<members>Case.MultaCancelamento__c</members>
 		<members>Case.PerdaoNoShowAprovado__c</members>
 		<members>Case.QuantidadeDeAtivosReserva__c</members>
-		<members>Case.ValorIsento__c</members>
+		<members>Case.ValorDeMultaCobrado__c</members>
 		<members>Case.ValorTotalDaReserva__c</members>
 		<members>ParametrosSAP__mdt.PedidoDeCompraPerdaoNoShow__c</members>
 		<members>ParametrosSAP__mdt.PedidoDeVendaPerdaoNoShow__c</members>

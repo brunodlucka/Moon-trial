@@ -38,6 +38,7 @@ public class AtribuirDiariasUseCase {
             for (Id assinatura : assinaturaAtivoMap.keySet()){
 
                 AssinaturaDTO assinaturaDTO = new AssinaturaDTO();
+                assinaturaDTO.id             = assinatura;
                 assinaturaDTO.nomeAssinatura = assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.Name;
                 assinaturaDTO.nomeProduto    = assinaturaAtivoMap.get(assinatura)[0].SBQQ__CurrentSubscription__r.SBQQ__ProductName__c;
 
@@ -73,6 +74,7 @@ public class AtribuirDiariasUseCase {
     }
     
     public class AssinaturaDTO {
+        @AuraEnabled public String id {get; set;}
         @AuraEnabled public String nomeAssinatura {get; set;}
         @AuraEnabled public String nomeProduto {get; set;}
         @AuraEnabled public Integer diariasUtilizadas {get; set;}

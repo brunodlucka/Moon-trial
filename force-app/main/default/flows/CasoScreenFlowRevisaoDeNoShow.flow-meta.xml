@@ -34,6 +34,7 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
@@ -113,7 +114,10 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>11/02/2025 - Junior Zandrowski
+    <description>18/02/2025 - Junior Zandrowski
+Formatação em campos
+
+11/02/2025 - Junior Zandrowski
 Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <dynamicChoiceSets>
         <name>JustificativaOpcoes</name>
@@ -124,6 +128,11 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <picklistObject>Case</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>DataDoCancelamentoFormatada</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DAY({!Reservas.firstSelectedRow.DataDoCancelamento__c})) &amp; &quot;/&quot; &amp; TEXT(MONTH({!Reservas.firstSelectedRow.DataDoCancelamento__c})) &amp; &quot;/&quot; &amp; TEXT(YEAR({!Reservas.firstSelectedRow.DataDoCancelamento__c}))</expression>
+    </formulas>
     <interviewLabel>Caso - Screen Flow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Screen Flow - Revisão de NoShow</label>
     <processMetadataValues>
@@ -280,7 +289,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>ValorIsento__c</field>
+            <field>ValorDeMultaCobrado__c</field>
             <value>
                 <elementReference>ValorMultaHotel</elementReference>
             </value>
@@ -543,7 +552,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>dataCancelamentoConfirmacao</name>
-                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Data do Cancelamento do RGT:&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Data do Cancelamento do RGT:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1274,7 +1283,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>DataCancelamentoResgate</name>
-                    <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.DataDoCancelamento__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!DataDoCancelamentoFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1334,7 +1343,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>MultaCancelamentoReserva</name>
-                    <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.Multa_cancelamento__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Multa_cancelamento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
