@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorBrutoDiaria__c</fullName>
+    <description>Campo valor bruto da diária deve considerar o preço unitário líquido da assinatura (considerando apenas descontos contratuais).</description>
+    <formula>SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Valor bruto diária</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

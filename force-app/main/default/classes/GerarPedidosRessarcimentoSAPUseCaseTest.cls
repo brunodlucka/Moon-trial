@@ -1,5 +1,6 @@
 @isTest
 public class GerarPedidosRessarcimentoSAPUseCaseTest {
+
     @TestSetup
     static void makeData(){
         Account conta = TestUtils.criarConta(true);
@@ -10,6 +11,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.RecordTypeId = ResgateTipoDeRegistro.RESSARCIMENTO;
+        resgate.Valor__c = 377;
         insert resgate;
         
         Item_de_resgate__c itemDeResgate = TestUtils.criarItemDeResgate(true, resgate);
@@ -26,6 +28,7 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         for (Asset ativo : ativos) {
             ativo.Resgate__c = resgate.Id;
             ativo.Status = AssetPickListsValues.CONVERTIDO;
+            ativo.Valor_de_resgate__c = 377;
         }
 
         update ativos;
@@ -61,6 +64,33 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaClienteSAP';
+        request.Endpoint__c = '/BusinessPartners';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ObterAbsIdPorCodigoIbge';
+        request.Endpoint__c = '/SQLQueries(\'sql02\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriaClienteSAP';
+        request.Endpoint__c = '/BusinessPartners';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -69,6 +99,8 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
+
+        mockServices(resgate);
 
         Resgate__c resgateOld = TestUtils.obterPrimeiroResgateEncontrado();
         Map<Id, Resgate__c> oldRecordMap = new Map<Id, Resgate__c>();
@@ -84,10 +116,12 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
 
     @isTest
     public static void deveGerarPedidoDeVendaECompraDoResgateDeRessarcimentoPelaUseCaseTest() {
-        mockServices();
 
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
+
+        mockServices(resgate);
+
         List<Resgate__c> resgates = new List<Resgate__c> { resgate };
 
         Resgate__c resgateOld = TestUtils.obterPrimeiroResgateEncontrado();
@@ -109,7 +143,11 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');
     }
 
-    private static void mockServices() {
+    private static void mockServices(Resgate__c resgate) {
+
+        String cardCodePC = resgate.Conta__r.IdSAPFornecedor__c;
+        String cardCodePV = resgate.Conta__r.Id_SAP_txt__c ?? resgate.Conta__r.Id_SAP__c;
+        
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -123,6 +161,28 @@ public class GerarPedidosRessarcimentoSAPUseCaseTest {
         StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
         mockVenda.setStaticResource('PostPedidoVendaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
+
+        StaticResourceCalloutMock mockGetPV = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mockGetPC = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mockGetFornecedor = new StaticResourceCalloutMock();
+
+        mockGetPV.setStaticResource('NoResultQuerySAPResource');
+        mockGetPC.setStaticResource('NoResultQuerySAPResource');
+        mockGetFornecedor.setStaticResource('NoResultQuerySAPResource');
+        
+        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+cardCodePV+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPV);
+
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders?$filter=U_Mon_Resgate+eq+\''+resgate.Name+'\'+and+CardCode+eq+\''+cardCodePC+'\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockGetPC);
+
+        multiStaticMock.addRequestMock('callout:SAP/BusinessPartners?$filter=FederalTaxID+eq+\'472.751.010-33\'+and+CardType+eq+\'S\'+&$orderby=CreateDate+desc&$top=1', mockGetPC);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
+
+        StaticResourceCalloutMock mockCadastro = new StaticResourceCalloutMock();
+        mockCadastro.setStaticResource('PostCadastroSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/BusinessPartners', mockCadastro);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

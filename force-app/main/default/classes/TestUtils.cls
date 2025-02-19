@@ -393,7 +393,7 @@ public without sharing class TestUtils {
         ativo.Status = 'Disponível';
         ativo.Price = assinatura.SBQQ__NetPrice__c;
         ativo.SBQQ__CurrentSubscription__c = assinatura.Id;
-        //ativo.SBQQ__SubscriptionStartDate__c = assinatura.SBQQ__StartDate__c;
+        ativo.Data_Validade_Fim__c = Date.today().addDays(1);
         ativo.SBQQ__SubscriptionEndDate__c = assinatura.SBQQ__EndDate__c;
         if(persistir)
         {
@@ -1013,7 +1013,10 @@ public without sharing class TestUtils {
                 SBQQ__NetPrice__c,
                 SBQQ__ListTotal__c,
                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
-                SBQQ__Quote__r.SBQQ__Type__c
+                SBQQ__Quote__r.SBQQ__Type__c,
+                CiclosDePagamento__c,
+                SBQQ__Quote__r.Recorrencia__c,
+                Valor_Mensal__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1032,7 +1035,8 @@ public without sharing class TestUtils {
                	 Meses_de_congelamento__c,
                	 Data_inicio_congelamento__c,
                	 ContractTerm,
-               	 EndDate
+               	 EndDate,
+                 Data_do_primeiro_vencimento__c
                  FROM Contract
                  LIMIT 1];
     }
@@ -1046,6 +1050,7 @@ public without sharing class TestUtils {
                 	Check_out__c,
                 	Administracao_Hotelaria__c,
                 	Administracao_Hotelaria__r.Name,
+                    Administracao_Hotelaria__r.PrazoPagamento__c,
                     Diferenca__c,
                     Credito_convertido__c,
                     Valor_do_pacote__c,
@@ -1059,7 +1064,10 @@ public without sharing class TestUtils {
                     Quantidade_de_ciclos_descontados__c,
                     RecordTypeId,
                     IdSAP__c,
-                    Valor_de_reembolso__c
+                    Valor_de_reembolso__c,
+                    Conta__r.Id_SAP__c,
+                    Conta__r.Id_SAP_txt__c,
+                    Conta__r.IdSAPFornecedor__c
                 FROM Resgate__c
                 LIMIT 1];
     }
@@ -1155,7 +1163,9 @@ public without sharing class TestUtils {
                     Cliente_Inserido_no_SAP__c,
                     Type,
                     Data_de_Ativacao__c,
-                    Codigo_IBGE__c
+                    Codigo_IBGE__c,
+                    IDSAPFornecedor__c,
+                    IDSAPFornecedorTxt__c
                 FROM Account LIMIT 1];
     }
 
@@ -1344,6 +1354,7 @@ public without sharing class TestUtils {
                         Status__c,
                         Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,

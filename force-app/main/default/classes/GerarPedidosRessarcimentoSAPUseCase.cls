@@ -1,4 +1,5 @@
 public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.AllowsCallouts {
+    
     List<Resgate__c> resgates;
     private Map<Id, Resgate__c> oldRecordMap;
 
@@ -79,6 +80,9 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
             if (!this.ativosAAtualizar.isEmpty()) {
                 this.assetRepo.atualizar(this.ativosAAtualizar);
             }
+            if (this.contaParaAtualizar != null){
+                this.accountRepo.atualizar(contaParaAtualizar);
+            }
         }
 
         protected override void gerarPedidosDo(Resgate__c resgate) {
@@ -91,22 +95,81 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
             Boolean ocorreuFalhaPV = false;
 
             if (!diariasUtilizadasPorAssinaturaMap.isEmpty()) {
+
+                String casoId = resgate.Caso__c;
+
+                DateTime dataEncerramentoCaso = casoId != null ? this.caseRepo.obterDataDeEncerramentoDoCaso(casoId) : null;
+                String dataEncerramentoCasoFormatada = dataEncerramentoCaso != null ? dataEncerramentoCaso.format('yyyy-MM-dd') : null;
+
                 Set<Id> assinaturaIds = diariasUtilizadasPorAssinaturaMap.keySet();
                 List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(assinaturaIds);
-                preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaMap);
+                Account conta = this.accountRepo.obterPorId(assinaturas[0].SBQQ__Account__c);
 
-                if (!this.mapAtivosPC.isEmpty()) {
-                    PedidoSAPCallout.Pedido pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias));
-    
-                    if (pedidoCompra.pedidoCriado()) this.docEntryPC = pedidoCompra.DocEntry;
-                    else ocorreuFalhaPC = true;
-                }           
+                String cardCodeFornecedor = conta.IDSAPFornecedorTxt__c;
+                String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+
+                preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaMap);
                 
-                if (!this.mapAtivosPV.isEmpty()) {
-                    PedidoSAPCallout.Pedido pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinaturas, this.mapAtivosPV, resgate));
+                try {
+
+                    if (!this.mapAtivosPC.isEmpty()) {
+
+                        if(cardCodeFornecedor == null){
+                            String documento = conta.Numero_do_Documento_2__c;
+                            ClienteSAPCallout clienteSAPCallout = new ClienteSAPCallout();
+                            ClienteSAPCallout.Customer cliente = clienteSAPCallout.consultar(documento);
+                            if(cliente != null && cliente.CardCode != null){
+                                this.contaParaAtualizar = new Account();
+                                this.contaParaAtualizar.Id = conta.Id;
+                                this.contaParaAtualizar.IDSAPFornecedorTxt__c = cliente.CardCode;
+                                cardCodeFornecedor = cliente.CardCode;
+                            }else {
+                                Boolean fornecedorCriado = clienteSAPCallout.cadastrar(conta, true);
+                                if(fornecedorCriado){
+                                    this.contaParaAtualizar = new Account();
+                                    this.contaParaAtualizar.Id = conta.Id;
+                                    this.contaParaAtualizar.IDSAPFornecedorTxt__c = conta.IDSAPFornecedor__c;
+                                    cardCodeFornecedor = this.contaParaAtualizar.IDSAPFornecedorTxt__c;
+                                }
+                            }
+                        }
+
+                        if(cardCodeFornecedor != null){
+                            PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeFornecedor);
+                        
+                            if (pedidoCompra == null)
+                                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, this.mapAtivosPC, totalDiarias, cardCodeFornecedor, dataEncerramentoCasoFormatada));
+            
+                            if (pedidoCompra.pedidoCriado()) this.docEntryPC = pedidoCompra.DocEntry;
+                            else ocorreuFalhaPC = true;
+                        }else {
+                            ocorreuFalhaPC = true;
+                        }
+                        
+                    }
+
+                } catch (Exception ex) {
+                    System.debug('Exception Message -> ' + ex.getMessage());
+                    System.debug('Exception StackTrace -> ' + ex.getStackTraceString());
+                    this.log.excecaoSemSalvar(ex);
+                    ocorreuFalhaPC = true;
+                }
+
+                try {
+
+                    if (!this.mapAtivosPV.isEmpty()) {
+                        PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
     
-                    if (pedidoVenda.pedidoCriado()) this.docEntryPV = pedidoVenda.DocEntry;
-                    else ocorreuFalhaPV = true;
+                        if (pedidoVenda == null)
+                            pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinaturas, this.mapAtivosPV, resgate, dataEncerramentoCasoFormatada));
+        
+                        if (pedidoVenda.pedidoCriado()) this.docEntryPV = pedidoVenda.DocEntry;
+                        else ocorreuFalhaPV = true;
+                    }
+
+                } catch (Exception ex) { 
+                    this.log.excecaoSemSalvar(ex);
+                    ocorreuFalhaPV = true;
                 }
             }
 

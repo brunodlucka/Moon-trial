@@ -9,6 +9,7 @@ public class ResgateRepository extends AbstractRepository {
     public Resgate__c obterPorId(Id resgateId) {
         List<Resgate__c> resgates = [SELECT Id,
                                             Name,
+                                            IdSAP__c,
                                             CreatedDate,
                                             Numero_da_reserva__c,
                                             Caso__c,
@@ -21,6 +22,7 @@ public class ResgateRepository extends AbstractRepository {
                                             Status__c,
                                             Administracao_Hotelaria__r.Nome_padrao__c,
                                             Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.PrazoPagamento__c,
                                             Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
@@ -49,7 +51,8 @@ public class ResgateRepository extends AbstractRepository {
                                             ValorComplemento__c,
                                             CancelamentoComMulta__c,
                                             DataProximoVencimento__c,
-                                            Valor_de_reembolso__c
+                                            Valor_de_reembolso__c,
+                                            ValorDeUtilizacao__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -61,6 +64,8 @@ public class ResgateRepository extends AbstractRepository {
     public List<Resgate__c> obterPorIds(List<Id> resgatesIds) {
         return [SELECT Id,
                         Name,
+                        IdSAP__c,
+                        CreatedDate,
                         Numero_da_reserva__c,
                         Caso__c,
                         Detalhes__c,
@@ -72,19 +77,39 @@ public class ResgateRepository extends AbstractRepository {
                         Status__c,
                         Administracao_Hotelaria__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Administracao_Hotelaria__r.Amenidades__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        CartaDeCredito__c,
+                        CartaDeCredito__r.Valor_inicial__c,
+                        CartaDeCredito__r.Data_de_validade__c,
                         Check_in__c,
                         Check_out__c,
+                        Data_Cancelamento_Gratis__c,
                         Conta__c,
                         Conta__r.Name,
                         Conta__r.Email__c,
+                        Conta__r.Id_Assinatura_Vindi__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
                         Pontuacao_da_reserva__c,
-                        RecordTypeId
-            FROM Resgate__c
-            WHERE Id IN: resgatesIds];
+                        Legado__c,
+                        RecordTypeId,
+                        Valor__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorComplemento__c,
+                        CancelamentoComMulta__c,
+                        DataProximoVencimento__c,
+                        Valor_de_reembolso__c,
+                        ValorDeUtilizacao__c
+                FROM Resgate__c
+                WHERE Id IN: resgatesIds];
     }
 
     public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
@@ -117,7 +142,8 @@ public class ResgateRepository extends AbstractRepository {
                                             IdVindiComplemento__c,
                                             QuantidadeParcelasComplemento__c,
                                             ValorComplemento__c,
-                                            CancelamentoComMulta__c
+                                            CancelamentoComMulta__c,
+                                            ValorDeUtilizacao__c
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
                                     AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
@@ -180,6 +206,7 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Amenidades__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
@@ -194,7 +221,8 @@ public class ResgateRepository extends AbstractRepository {
                         IdVindiComplemento__c,
                         ValorComplemento__c,
                         ValorComplementoSemMargem__c,
-                        QuantidadeParcelasComplemento__c
+                        QuantidadeParcelasComplemento__c,
+                        ValorDeUtilizacao__c 
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
@@ -231,7 +259,8 @@ public class ResgateRepository extends AbstractRepository {
                     CancelamentoComMulta__c,
                     Valor__c,
                     Pontuacao_da_reserva__c,
-                    RecordTypeId
+                    RecordTypeId,
+                    ValorDeUtilizacao__c
             FROM Resgate__c 
             WHERE Id IN: setResgatesId];
     }
@@ -252,6 +281,7 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Amenidades__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
@@ -262,7 +292,8 @@ public class ResgateRepository extends AbstractRepository {
                         CancelamentoComMulta__c,
                         Valor__c,
                         Pontuacao_da_reserva__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        ValorDeUtilizacao__c 
                 FROM Resgate__c 
                 WHERE Numero_da_reserva__c IN: setNumerosReserva];
     }
@@ -344,7 +375,11 @@ public class ResgateRepository extends AbstractRepository {
                         Conta__c,
                         IdSAP__c,
                         CriadoNoSAP__c,
-                        Status__c
+                        Status__c,
+                        Conta__r.Id_SAP_txt__c,
+                        Conta__r.Id_SAP__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
+                        Caso__c
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.CONVERSAO

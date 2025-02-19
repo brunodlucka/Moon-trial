@@ -86,6 +86,7 @@ public class PedidoSAPCallout extends BaseCallOut {
     public class Pedido {
         public String CardCode { get; set; }
         public String DocDueDate { get; set; }
+        public String TaxDate { get; set; }
         public String DocEntry { get; set; }
         public String DocNum { get; set; }
         public String TransNum { get; set; }
@@ -118,6 +119,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }
         public String U_BookingId { get; set; }
+        public String U_Mon_Reserva { get; set; }
         public String U_AssetCode { get; set; }
     }
 

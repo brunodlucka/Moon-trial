@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IDSAPFornecedor__c</fullName>
+    <description>14/01/2025 - Junior Zandrowski
+Campo criado para atender a US8697, com objetivo de identificar a Conta e Fornecedor no ambiente do SAP.</description>
+    <displayFormat>CF{000000}</displayFormat>
+    <externalId>false</externalId>
+    <label>ID SAP Fornecedor</label>
+    <trackHistory>false</trackHistory>
+    <type>AutoNumber</type>
+</CustomField>

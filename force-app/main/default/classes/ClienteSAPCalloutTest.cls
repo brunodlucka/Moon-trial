@@ -93,9 +93,7 @@ public class ClienteSAPCalloutTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        String formaPagamento = 'Débito em Conta';
-        String banco = 'itau';
-        callout.cadastrar(acc, formaPagamento, banco);
+        callout.cadastrar(acc, false);
         Test.stopTest();
 
         System.assert(callout.responseSucesso());
@@ -128,9 +126,7 @@ public class ClienteSAPCalloutTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        String formaPagamento = 'Débito em Conta';
-        String banco = 'itau';
-        callout.cadastrar(acc, formaPagamento, banco);
+        callout.cadastrar(acc, true);
         Test.stopTest();
 
         System.assert(callout.responseSucesso());
@@ -165,9 +161,7 @@ public class ClienteSAPCalloutTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        String formaPagamento = 'Débito em Conta';
-        String banco = 'itau';
-        callout.cadastrar(acc, formaPagamento, banco);
+        callout.cadastrar(acc, false);
         Test.stopTest();
 
         System.assert(!callout.responseSucesso());

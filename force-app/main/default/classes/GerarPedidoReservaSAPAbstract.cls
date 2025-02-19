@@ -21,13 +21,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected final String COSTING_CODE_VENDA = '11212200';
     protected final String COSTING_CODE_COMPRA = '11212500';
     protected final String CONVERSAO = 'Reserva Omnibees';
-    protected final String USAGE_MARCACAO_RESERVA = '28';
-    protected final String USAGE_COMPRA = '39';
-    protected final String USAGE_COMPLEMENTO_RESERVA = '52';
-    protected final String USAGE_COMPRA_HOTEL_POOL = '37';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
-    protected final String NUM_AT_CARD = 'Conversão de diárias da Assinatura Nº';
+    protected final String NUM_AT_CARD_PV = System.Label.textoParaPVDeReserva;
+    protected final String NUM_AT_CARD_PC = System.Label.textoParaPCDeReserva;
+
+    protected ParametrosSAP__mdt prazosSAP;
+    protected ParametrosSAP__mdt usagesSAP; 
 
     public GerarPedidoReservaSAPAbstract(List<Resgate__c> resgates) {
         this.resgates = resgates;
@@ -40,6 +40,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
+
+        this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
+        this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }
 
     public abstract void executar();
@@ -85,22 +88,31 @@ public abstract class GerarPedidoReservaSAPAbstract {
     }
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c.intValue());
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c.intValue());
+        
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
-        SBQQ__Subscription__c subPadrao = lstAssinaturas[0]; 
+        SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
+
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVReserva__c);
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber;
-        pedido.DocDueDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
-        pedido.DocDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
-        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c+'. Resgate número = ' + resgate.Name;
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.TaxDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
+        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PV;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
         pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE_MARCACAO_RESERVA;
+        taxExtension.MainUsage = mainUsage;
         pedido.TaxExtension = taxExtension;
 
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
@@ -108,16 +120,17 @@ public abstract class GerarPedidoReservaSAPAbstract {
         // se tiver complemento, insere o primeiro item no PV
         if (resgate.ValorComplemento__c != null) {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = USAGE_MARCACAO_RESERVA;
+            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
             item.Quantity = 1;
-            item.UnitPrice = resgate.ValorComplemento__c;
-            item.LineTotal = resgate.ValorComplemento__c;
+            item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+            item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
             item.CostingCode = COSTING_CODE_VENDA;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_Category = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_TypeId = UM;
+            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
         }
 
@@ -127,15 +140,16 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
             for (Asset ativo : ativosPorAssinatura) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.Usage = USAGE_MARCACAO_RESERVA;
+                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.Quantity = 1;
-                item.UnitPrice = assinatura.SBQQ__ListPrice__c;
+                item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_AssetCode = ativo.Id;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
+                item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
                 item.U_TypeId = UM;
 
                 if (assinatura.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
@@ -155,6 +169,12 @@ public abstract class GerarPedidoReservaSAPAbstract {
     }   
 
     protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+
+        String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
+        String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c.intValue());
+        String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c.intValue());
+        
         Decimal valorTotalPagoPeloCliente = 0;
         Integer totalDiariasUtilizadas = 0;
 
@@ -171,14 +191,18 @@ public abstract class GerarPedidoReservaSAPAbstract {
         Date checkOut = resgate.Check_out__c.date();
         Integer totalNoites = checkIn.daysBetween(checkOut);
 
+        Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
+        Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVReserva__c);
+
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();        
         pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
         //pedido.CardCode = 'AH-38243'; // informando um CardCode valido no SAP DEV....
         pedido.Comments = 'Reserva Omnibees de ' + totalNoites + ' diárias';
-        pedido.DocDueDate = String.valueOf(resgate.Check_out__c); 
-        pedido.DocDate = String.valueOf(Datetime.now()); 
-        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c + '. Resgate número = ' + resgate.Name;
+        pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
+        pedido.TaxDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
+        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PC;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
@@ -186,17 +210,18 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         String usage;
         if (hotelPool(resgate)) {
-            usage = USAGE_COMPRA_HOTEL_POOL;
+            usage = usageHotelPool;
         } else {
-            usage = USAGE_COMPRA;
+            usage = mainUsage;
         }
 
         Decimal valorTotalResgateRateado = 0;
 
         // se tiver complemento, insere o primeiro item no PC
         if (resgate.ValorComplemento__c != null) {
+            
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = USAGE_COMPLEMENTO_RESERVA;
+            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
@@ -206,6 +231,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.U_TypeId = UM;
             item.U_Category = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
+            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
         }
 
@@ -225,13 +251,14 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
-                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? '19' : usage;
+                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
+                item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativo.Id;
                 itens.add(item);

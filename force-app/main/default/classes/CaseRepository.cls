@@ -20,6 +20,8 @@ public class CaseRepository extends AbstractRepository {
                 Account.Marcacao_De_Reserva_Em_Processamento__c,
                 Account.Id_Assinatura_Vindi__c,
                 Assinatura__c,
+                Assinatura__r.SBQQ__Product__r.Control_Account__c,
+                Assinatura__r.SBQQ__Product__r.IdSAP__c,
                 Assinatura_Gerada__c,
                 Ciclos_descontados__c,
                 CreatedDate,
@@ -306,4 +308,13 @@ public class CaseRepository extends AbstractRepository {
 
         return null;
     }
+
+    public DateTime obterDataDeEncerramentoDoCaso(String Id){
+
+        List<Case> caso = [SELECT ClosedDate FROM Case WHERE Id = :Id];
+
+        if (!caso.isEmpty()) return caso[0].ClosedDate;
+
+        return null;
+    } 
 }

@@ -258,4 +258,13 @@ public class CaseRepositoryTest {
 
         System.assert(caso != null);
     }
+
+    @isTest
+    public static void obterCasoRelacionadoMigracaoNovosPlanosTest() {
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoRelacionadoMigracaoNovosPlanos(null);
+        Test.stopTest();
+
+        System.assert(caso == null);
+    }
 }

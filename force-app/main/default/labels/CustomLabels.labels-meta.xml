@@ -1,11 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtAjudaBBRealiza</fullName>
-        <categories>Página de Aceite</categories>
-        <language>pt_BR</language>
+        <fullName>textoParaPCDeConversao</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Exclusivo para clientes Banco do Brasil. Ao selecionar esta forma de pagamento e finalizar, será necessária uma tratativa diferenciada da nossa equipe e em alguns dias você receberá um e-mail com as instruções para realizar o pagamento.</value>
+        <shortDescription>Texto Para Pedido de Compra de Conversão</shortDescription>
+        <value>- Previsão de Pagamento de Conversão</value>
+    </labels>
+    <labels>
+        <fullName>textoParaPCDeReserva</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto Para Pedido de Compra de Reserva</shortDescription>
+        <value>- Previsão de Pagamento de Hospedagem</value>
+    </labels>
+    <labels>
+        <fullName>textoParaPCDeRessarcimento</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto Para Pedido de Compra de Ressarcimento</shortDescription>
+        <value>- Previsão de Pagamento de Reembolso</value>
+    </labels>
+    <labels>
+        <fullName>textoParaPVDeConversao</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto Para Pedido de Venda de Conversão</shortDescription>
+        <value>- Previsão Utilização de Conversão</value>
+    </labels>
+    <labels>
+        <fullName>textoParaPVDeReserva</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto Para Pedido de Venda de Reserva</shortDescription>
+        <value>- Previsão Utilização de Hospedagem</value>
+    </labels>
+    <labels>
+        <fullName>textoParaPVDeRessarcimento</fullName>
+        <categories>SAP</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto Para Pedido de Venda de Ressarcimento</shortDescription>
+        <value>- Previsão Utilização de Reembolso</value>
     </labels>
 </CustomLabels>

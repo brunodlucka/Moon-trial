@@ -22,10 +22,32 @@ public class ClienteSAPCallout extends BaseCallOut {
         this.token = token;
     }
 
-    public void cadastrar(Account conta, String formaPagamento, String banco) {
+    public Customer consultar(String documento) {
+        
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+        
+        HttpRestBuilder builder = new HttpRestBuilder();
+        
+        response = builder
+            .setCustomSettings('ConsultaClienteSAP')
+            .addPath(montarFiltro(documento, 'S'))
+            .setHeader(header)
+            .send();
+        
+        Customers cliente = (Customers)JSON.deserialize(response.getBody(), Customers.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP );
+
+        if(cliente.clienteEncontrado()){
+            return cliente.value[0];
+        }
+        return null;
+    }
+
+    public Boolean cadastrar(Account conta, Boolean fornecedor) {
         
         Customer cliente = new Customer();
-        cliente.converterDa(conta, formaPagamento, banco);
+        cliente.converterDa(conta,fornecedor);
         
         populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
         
@@ -41,6 +63,8 @@ public class ClienteSAPCallout extends BaseCallOut {
             .send();
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP );
+
+        return this.responseSucesso();
     }
 
     public void atualizar(Account conta, String formaPagamento, String banco) {
@@ -194,6 +218,10 @@ public class ClienteSAPCallout extends BaseCallOut {
         }
     }
 
+    private String montarFiltro(String documento, String cardType){
+        return '?$filter=FederalTaxID+eq+\''+ documento +'\'+and+CardType+eq+\''+ cardType +'\'+&$orderby=CreateDate+desc&$top=1';
+    }
+
     public class CustomerUpdate {
 
         private transient final String COBRANCA = 'Cobrança';
@@ -246,9 +274,16 @@ public class ClienteSAPCallout extends BaseCallOut {
         }
     }
 
+    public class Customers{
+        public List<Customer> value { get; set; }
+
+        public Boolean clienteEncontrado() {return value != null && !value.isEmpty();}
+    }
+
     public class Customer {
 
         private transient final String CARD_TYPE = 'cCustomer';
+        private transient final String CARD_TYPE_FORNECEDOR = 'S';
         private transient final String COBRANCA = 'Cobrança';
         private transient final String CORRESPONDENCIA = 'Correspondência';
         private transient final String TAXA_FISCAL = 'Isento';
@@ -267,15 +302,14 @@ public class ClienteSAPCallout extends BaseCallOut {
         public List<BPAddress> BPAddresses { get; set; }
         public List<BPFiscalTaxIDCollection> BPFiscalTaxIDCollection { get; set; }
 
-        public void converterDa (Account conta, String formaPagamento, String banco) {
-            this.GroupCode = 113;
-            this.CardType = CARD_TYPE;
+        public void converterDa (Account conta, Boolean fornecedor) {
+            this.GroupCode = fornecedor ? 114 : 113;
+            this.CardType = fornecedor ? CARD_TYPE_FORNECEDOR : CARD_TYPE;
             this.Phone1 = conta.Phone;
-            this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+            this.CardCode = fornecedor ? conta.IDSAPFornecedor__c : conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.Cellular = conta.Celular__c;
             this.EmailAddress = conta.Email__c;
             this.CardName = StringUtils.removerCaracterEspecial(conta?.Name?.toUpperCase());
-            this.U_SBZ_CodCart = ContratoPaiPickListsValues.getCodigoOperacao(formaPagamento, banco);
 
             List<BPAddress> enderecos = new List<BPAddress>();
 
@@ -290,7 +324,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.State = StringUtils.removerCaracterEspecial(conta?.BillingState?.toUpperCase());
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
             enderecoBilling.Country = PAIS;
-            enderecoBilling.BPCode = this.CardCode;
+            enderecoBilling.BPCode = fornecedor ? conta.IDSAPFornecedor__c : this.CardCode;
             enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
@@ -307,7 +341,7 @@ public class ClienteSAPCallout extends BaseCallOut {
 
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
-            dadoFiscal.BPCode = this.CardCode;
+            dadoFiscal.BPCode = fornecedor ? conta.IDSAPFornecedor__c : this.CardCode;
 
             if(conta.Tipo_do_Documento__c == CustomerDocumentType.CNPJ) {
                 dadoFiscal.TaxId0 = conta.Numero_do_Documento_2__c;
@@ -336,13 +370,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
             dadoFiscal.BPCode = this.CardCode;
-            
-            if(conta.Tipo_do_Documento__c == CustomerDocumentType.CNPJ) {
-                dadoFiscal.TaxId0 = conta.Numero_do_Documento_2__c;
-            }
-            else {
-                dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
-            }
+            dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
             dadosFiscais.add(dadoFiscal);
 
             this.BPFiscalTaxIDCollection = dadosFiscais;

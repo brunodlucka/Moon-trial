@@ -178,6 +178,8 @@
                                     Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Discount__c,
+                                    SBQQ__CurrentSubscription__r.AssinaturaBonificada__c,
                                     Price,
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
@@ -190,7 +192,8 @@
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
                                     DocEntry__c,
-                                    DocEntry_PC__c
+                                    DocEntry_PC__c,
+                                    Preco_liquido__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -207,8 +210,10 @@
                                     Quant_de_prorrogacoes__c,
                                     Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Discount__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__ListPrice__c,
+                                    SBQQ__CurrentSubscription__r.AssinaturaBonificada__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status,
                                     SBQQ__CurrentSubscription__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
                                     Price,
@@ -223,7 +228,8 @@
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
                                     DocEntry__c,
-                                    DocEntry_PC__c
+                                    DocEntry_PC__c,
+                                    Preco_liquido__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status
@@ -454,5 +460,19 @@
                 FROM Asset
                 WHERE SBQQ__CurrentSubscription__c =: assinaturaId
                 AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.INDISPONIVEL)];
+    }
+
+    public List<Asset> obterDisponiveisEReservadosPorAssinatura(Set<Id> assinaturaIds) {
+        return [SELECT Id, 
+                    Data_Validade_Fim__c,
+                    Status,
+                    AccountId,
+                    SBQQ__CurrentSubscription__c,
+                    SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
+                    SBQQ__CurrentSubscription__r.SBQQ__Contract__r.EndDate,
+                    SBQQ__CurrentSubscription__r.SBQQ__QuoteLine__r.DocEntry__c
+                FROM Asset
+                WHERE SBQQ__CurrentSubscription__c IN :assinaturaIds
+                AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.RESERVADO)];
     }
 }
