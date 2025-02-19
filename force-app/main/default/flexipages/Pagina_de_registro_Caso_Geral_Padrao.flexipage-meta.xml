@@ -242,6 +242,22 @@
                         <valueListItems>
                             <value>Delete</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.RevisarMultaNoShow</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>AS-0026</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -449,6 +465,98 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-05e254a0-652e-43eb-80f9-ae5bd307ad72</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorDeMultaCobrado__c</fieldItem>
+                <identifier>RecordValorIsento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotalDaReserva__c</fieldItem>
+                <identifier>RecordValorTotalDaReserva_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MultaCancelamento__c</fieldItem>
+                <identifier>RecordMultaCancelamento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e615119c-5dba-432b-95b8-963f6ca08109</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
+                <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MotivoPerdaoNoShow__c</fieldItem>
+                <identifier>RecordMotivoPerdaoNoShow_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PerdaoNoShowAprovado__c</fieldItem>
+                <identifier>RecordPerdaoNoShowAprovado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-099b9b1b-5dbb-4185-8bac-5d7bd2800e96</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e615119c-5dba-432b-95b8-963f6ca08109</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column15</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-099b9b1b-5dbb-4185-8bac-5d7bd2800e96</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column16</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-31ef1dd1-49fa-4238-a142-a1966117bf88</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -1008,6 +1116,31 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-31ef1dd1-49fa-4238-a142-a1966117bf88</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações de Revisão de No-Show</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection8</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>AS-0026</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-e5c90ecb-8505-4359-8a2d-8ba07202ddef</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1130,7 +1263,7 @@
                     <value>Informações sobre a cobrança</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection8</identifier>
+                <identifier>flexipage_fieldSection9</identifier>
                 <visibilityRule>
                     <criteria>
                         <leftValue>{!Record.RecordType.Name}</leftValue>
