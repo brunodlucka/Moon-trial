@@ -3,13 +3,13 @@ public class CaseTriggerHandler {
    public Map<Id, Case> oldRecordMap;
 
     public void onAfterInsert() {
+        new CancelamentoDeReservaInadimplenteUseCase(newRecordList, null).executar();
 		new EnviarCasosParaAtribuicaoUseCase(newRecordList).executar();
-        // new ContadorDeCasosCobrancaUseCase(newRecordList).incrementar();
     }
     
     public void onAfterUpdate() {
-        // new ContadorDeCasosCobrancaUseCase(newRecordList, oldRecordMap).decrementar();
         new EfetuarDescontoDeRetencaoAprovadoUseCase(newRecordList, oldRecordMap).executar();
         new AprovarIsencaoMultaReducaoUseCase(newRecordList, oldRecordMap).executar();
+        new CancelamentoDeReservaInadimplenteUseCase(newRecordList, oldRecordMap).executar();
     }
 }

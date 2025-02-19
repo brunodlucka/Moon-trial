@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Zona__c</fullName>
+    <description>Otavio Passarelli - 23/01/25
+
+Criação do campo para identificar a zona de risco de acordo com a quantidade de faturas e dias em atraso em Casos de Cobrança.</description>
+    <externalId>false</externalId>
+    <formula>IF(QuantidadeDeFaturas__c = 1, &apos;Zona de risco 3&apos;,
+			IF(QuantidadeDeFaturas__c = 2, &apos;Zona de risco 2&apos;,
+						IF(QuantidadeDeFaturas__c = 3, &apos;Zona de risco 1&apos;,
+								IF(AND(QuantidadeDeFaturas__c &gt;= 4, DiasEmAtraso__c &gt;= 105), &apos;Zona de cancelamento&apos;, &apos; &apos;
+										)
+								)
+					)
+		)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Definida à partir da quantidade de faturas abertas e dias em atraso.</inlineHelpText>
+    <label>Zona</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

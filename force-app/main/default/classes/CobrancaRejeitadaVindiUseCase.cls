@@ -29,31 +29,36 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         Set<Id> contasIds             = new Set<Id>();
         List<Case> casos              = new List<Case>();
 
+        Administracao_de_Assuntos__c assunto = admAssuntoRepo.obterPor(WebHookEventType.CHARGE_REJECTED);
+        Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
+
         for(CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista){
 
-            contasIds.add(cobranca.Conta__r.Id);
-
-            Administracao_de_Assuntos__c assunto = admAssuntoRepo.obterPor(WebHookEventType.CHARGE_REJECTED);
+            contasIds.add(cobranca.Conta__r.Id);            
 
             Protocolo__c protocoloInadimplencia = new Protocolo__c();
             protocoloInadimplencia.Conta__c = cobranca.Conta__r.Id;
             protocoloMap.put(cobranca.Conta__r.Id,protocoloInadimplencia);
 
             Case casoInadimplencia    = new Case();
-            casoInadimplencia.OwnerId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
 
-            casoInadimplencia.Status                  = CasePickListsValues.NOVO;
-            casoInadimplencia.Origin                  = CasePickListsValues.AUTOMATICO;
-            casoInadimplencia.Tipo_de_atendimento__c  = CasePickListsValues.ATIVO;
-            casoInadimplencia.Categoria__c            = CasePickListsValues.AUTOMATICO;
-            casoInadimplencia.RecordTypeId            = CasoTipoDeRegistro.COBRANCA;
-            casoInadimplencia.Assunto__c              = assunto.Id;
-            casoInadimplencia.AccountId               = cobranca.Conta__r.Id;
-            casoInadimplencia.Id_Fatura_Vindi__c      = cobranca.IdVindiFatura__c;
-            casoInadimplencia.Valor_da_Fatura__c      = cobranca.ValorDaFatura__c;
-            casoInadimplencia.Vencimento_da_fatura__c = cobranca.VencimentoDaFatura__c.date();
-            casoInadimplencia.Forma_de_pagamento__c   = cobranca.FormaDePagamento__c;
-            casoInadimplencia.Description             = cobranca.MensagemDoGateway__c;
+            casoInadimplencia.Status                             = CasePickListsValues.NOVO;
+            casoInadimplencia.Origin                             = CasePickListsValues.AUTOMATICO;
+            casoInadimplencia.Tipo_de_atendimento__c             = CasePickListsValues.ATIVO;
+            casoInadimplencia.Categoria__c                       = CasePickListsValues.AUTOMATICO;
+            casoInadimplencia.RecordTypeId                       = CasoTipoDeRegistro.COBRANCA;
+            casoInadimplencia.Assunto__c                         = assunto.Id;
+            casoInadimplencia.AccountId                          = cobranca.Conta__r.Id;
+            casoInadimplencia.Id_Fatura_Vindi__c                 = cobranca.IdVindiFatura__c;
+            casoInadimplencia.Valor_da_Fatura__c                 = cobranca.ValorDaFatura__c;
+            casoInadimplencia.Vencimento_da_fatura__c            = cobranca.VencimentoDaFatura__c.date();
+            casoInadimplencia.Forma_de_pagamento__c              = cobranca.FormaDePagamento__c;
+            casoInadimplencia.Description                        = cobranca.MensagemDoGateway__c;
+            casoInadimplencia.OwnerId                            = filaId;
+            casoInadimplencia.QuantidadeDeFaturas__c             = 1;
+            casoInadimplencia.ValorTotalEmAtraso__c              = cobranca.ValorDaFatura__c;
+            casoInadimplencia.VencimentoDaFaturaMaisAntiga__c    = cobranca.VencimentoDaFatura__c.date();
+            casoInadimplencia.Ids_Faturas_Inadimplentes_Vindi__c = cobranca.IdVindiFatura__c + '#' + String.valueOf(cobranca.VencimentoDaFatura__c.date()).removeEnd(' 00:00:00') + ',';
 
             casos.add(casoInadimplencia);
 

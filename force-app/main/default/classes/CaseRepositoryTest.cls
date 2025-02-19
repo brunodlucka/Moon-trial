@@ -31,6 +31,8 @@ public class CaseRepositoryTest {
         caso.Tipo_de_atendimento__c = 'Ativo';
         caso.Protocolo__c = protocol.Id;
         insert caso;
+
+        Administracao_de_Assuntos__c assuntoCancelamentoDeReserva = TestUtils.criarAssuntoCancelamentoDeReservaInadimplente(true);
     }
 
     @isTest
