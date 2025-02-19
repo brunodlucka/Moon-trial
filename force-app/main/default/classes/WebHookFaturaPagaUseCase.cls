@@ -46,17 +46,11 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                 }
             }
 
-            Case casoAbertoDeInadimplencia = this.caseRepo.obterCasoDeInadimplenciaViaIdFatura(data.bill.id);
+            AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webhookData.event.data, conta);
 
-            if (casoAbertoDeInadimplencia != null) {
-                casoAbertoDeInadimplencia.Status = CasePickListsValues.FINALIZADO;
-                casoAbertoDeInadimplencia.Caso_finalizado_pelo_webhook__c = true;
-                casoAbertoDeInadimplencia.OwnerId = casoAbertoDeInadimplencia?.OwnerId ?? new UserRepository().obterUsuarioParaFinalizarCaso().Id;
-                this.caseRepo.atualizar(casoAbertoDeInadimplencia);
-
-                retornoProcessos.add(String.format('O caso {0} de inadimplência foi finalizado com sucesso.', new List<String> { casoAbertoDeInadimplencia.CaseNumber }));
-            } else {
-                retornoProcessos.add('Não foi encontrado nenhum caso de inadimplência em aberto para finalização.');
+            if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && agregadorDeCobrancas.faturaJaAgregada) {
+                agregadorDeCobrancas.deduzirInformacoesDeCobranca();
+                retornoProcessos.add('Fatura deduzida do caso de inadimplência.');
             }
 
             Map<String,Decimal> idValorMap = new  Map<String,Decimal>();

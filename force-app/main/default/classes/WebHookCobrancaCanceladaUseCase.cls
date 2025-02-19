@@ -37,8 +37,12 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
             }
 
             if (podeGerarCasoDeCobrancaCancelada(data)) {
-                String idFatura = data?.charge?.bill?.id;
-                if (idFatura != null && !existeCasoDeCobrancaEmAbertoDaFatura(idFatura)) {
+
+                AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webHookdata.event.data, conta);
+
+                if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
+                    agregadorDeCobrancas.agregarInformacoesDeCobranca();
+                } else {
                     criarCasoDeCobrancaCancelada(data, conta);
                 }
             }
@@ -55,11 +59,6 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
         return data?.charge?.payment_method?.public_name == 'Débito em conta' && Decimal.valueOf(data?.charge?.amount) > 1;
     }
 
-    private Boolean existeCasoDeCobrancaEmAbertoDaFatura(String idFatura) {
-        this.idCasoVinculado = this.caseRepo.obterCasoAbertoPor(idFatura)?.Id;
-        return this.idCasoVinculado != null;
-    }
-
     private void criarCasoDeCobrancaCancelada(Data data, Account conta) {
         Case casoCobrancaCancelada = new Case();
         casoCobrancaCancelada.Id_Fatura_Vindi__c = data?.charge?.bill?.id;
@@ -74,6 +73,10 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
         casoCobrancaCancelada.Assunto__c = obterIdAdministracaoDeAssuntoCobrancaManual();
         casoCobrancaCancelada.Protocolo__c = obterProtocoloId(conta);
         casoCobrancaCancelada.OwnerId = obterOwnerId(conta?.Id);
+        casoCobrancaCancelada.QuantidadeDeFaturas__c  = 1;
+        casoCobrancaCancelada.ValorTotalEmAtraso__c   = casoCobrancaCancelada.Valor_da_Fatura__c;
+        casoCobrancaCancelada.VencimentoDaFaturaMaisAntiga__c = casoCobrancaCancelada.Vencimento_da_fatura__c;
+        casoCobrancaCancelada.Ids_Faturas_Inadimplentes_Vindi__c = casoCobrancaCancelada.Id_Fatura_Vindi__c + '#' + String.valueOf(casoCobrancaCancelada.Vencimento_da_fatura__c).removeEnd(' 00:00:00') + ',';
         this.caseRepo.cadastrar(casoCobrancaCancelada);
         this.idCasoVinculado = casoCobrancaCancelada.Id;
     }

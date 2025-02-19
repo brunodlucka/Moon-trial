@@ -1,90 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>AtribuirDiariasController</members>
-		<members>AtribuirDiariasUseCase</members>
-		<members>AtribuirDiariasUseCaseTest</members>
-		<members>CancelarReservaOmnibeesUseCase</members>
-		<members>CancelarReservaOmnibeesUseCaseTest</members>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoReservaSAPUseCase</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>AgregarInformacoesDeCobrancaUseCase</members>
+		<members>AgregarInformacoesDeCobrancaUseCaseTest</members>
+		<members>BatchCobrancaRejeitadaVindiTest</members>
+		<members>CancelamentoDeReservaInadimplenteTest</members>
+		<members>CancelamentoDeReservaInadimplenteUseCase</members>
 		<members>CaseRepository</members>
 		<members>CaseRepositoryTest</members>
-		<members>ResgatePickListsValues</members>
-		<members>ResgatePickListsValuesTest</members>
+		<members>CaseTriggerHandler</members>
+		<members>CobrancaRejeitadaVindiUseCase</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
-		<members>RevisaoDeNoShowController</members>
-		<members>RevisaoDeNoShowUseCase</members>
-		<members>RevisaoDeNoShowUseCaseTest</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
+		<members>TestUtils</members>
+		<members>WebHookCobrancaCanceladaUseCase</members>
+		<members>WebHookCobrancaCanceladaUseCaseTest</members>
+		<members>WebHookCobrancaRejeitadaUseCase</members>
+		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.ProcessoDeAprovacaoPerdaoNoShow</members>
-		<name>ApprovalProcess</name>
+		<members>ChatterPostParaUsuarioConvidado</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
-		<members>Case.JSONProcessoNoShow__c</members>
-		<members>Case.MotivoPerdaoNoShow__c</members>
-		<members>Case.MultaCancelamento__c</members>
-		<members>Case.PerdaoNoShowAprovado__c</members>
-		<members>Case.QuantidadeDeAtivosReserva__c</members>
-		<members>Case.ValorDeMultaCobrado__c</members>
-		<members>Case.ValorTotalDaReserva__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraPerdaoNoShow__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaPerdaoNoShow__c</members>
-		<members>Resgate__c.DataDoCancelamento__c</members>
-		<members>Resgate__c.Status__c</members>
+		<members>Case.DiasEmAtraso__c</members>
+		<members>Case.Ids_Faturas_Inadimplentes_Vindi__c</members>
+		<members>Case.QuantidadeDeFaturas__c</members>
+		<members>Case.ValorTotalEmAtraso__c</members>
+		<members>Case.VencimentoDaFaturaMaisAntiga__c</members>
+		<members>Case.Zona__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ParametrosSAP.Usage</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>unfiled$public/EmailParaAprovarPerdaoNoShow</members>
-		<members>unfiled$public/EmailParaRetornoRevisaoNoShow</members>
-		<name>EmailTemplate</name>
+		<members>ChatterPostParaUsuarioConvidado__e</members>
+		<name>CustomObject</name>
 	</types>
 	<types>
 		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
-	<types>
-		<members>CasoScreenFlowRevisaoDeNoShow</members>
-		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>atribuirDiarias</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Case.RevisarMultaNoShow</members>
-		<name>QuickAction</name>
-	</types>
-	<types>
-		<members>Case</members>
-		<name>Workflow</name>
-	</types>
-	<types>
-		<members>Case.AlertaDeEmailParaRetornoRevisaoNoShow</members>
-		<name>WorkflowAlert</name>
-	</types>
-	<types>
-		<members>Case.MarcarFlagNoShow</members>
-		<name>WorkflowFieldUpdate</name>
-	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>

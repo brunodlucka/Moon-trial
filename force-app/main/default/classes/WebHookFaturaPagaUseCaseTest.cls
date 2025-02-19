@@ -27,6 +27,7 @@ public class WebHookFaturaPagaUseCaseTest {
 
         Account conta = TestUtils.criarConta(false);
         conta.Id_Assinatura_Vindi__c = '1';
+        conta.Id_Vindi__c = '1890535';
         insert conta;
 
         Contact contato = TestUtils.criarContato(conta, true);
@@ -34,11 +35,15 @@ public class WebHookFaturaPagaUseCaseTest {
 
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Name = 'Cobrança Manual';
+        assunto.Id_externo__c = 'AS-0083';
         insert assunto;
 
         Case caso = TestUtils.criarCaso(false, conta, contato, assunto);
         caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
         caso.Id_Fatura_Vindi__c = '1';
+        caso.QuantidadeDeFaturas__c = 1;
+        caso.ValorTotalEmAtraso__c = 382.69;
+        caso.Ids_Faturas_Inadimplentes_Vindi__c = '1#2024-04-10,';
         insert caso;
 
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, false);

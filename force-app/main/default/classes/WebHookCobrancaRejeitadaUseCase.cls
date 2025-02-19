@@ -69,14 +69,20 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
                 EventBus.publish(event);    
                 this.retornoProcessos.add(String.format('Foi criado um evento de plataforma para pendenciar a Oportunidade {0} de {1}.', new List<String> { opAdesaoOuReativacao[0].Name, opAdesaoOuReativacao[0].Tipo_da_Oportunidade__c }));      
             } else {
-                this.retornoProcessos.add('Não possui oportunidade de Adesão/Reativação para pendeciar.');
+                this.retornoProcessos.add('Não possui oportunidade de Adesão/Reativação para pendenciar.');
             }
         }
     
         private void criarCasoDeInadimplencia() {
-            Case casoAbertoPorFatura = this.caseRepo.obterCasoAbertoPor(this.data.charge.bill.id);
+
+            AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(jsonWebHook, conta);
+
+            if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
+                agregadorDeCobrancas.agregarInformacoesDeCobranca();
+                this.retornoProcessos.add('Dados da cobrança foram agregados ao caso existente.');
+            }
     
-            if (atingiuLimiteCobranca() && casoAbertoPorFatura == null && !possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
+            else if (atingiuLimiteCobranca() && !agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
 
                 CobrancaRejeitadaVindi__b cobrancaRejeitadaVindi = new CobrancaRejeitadaVindi__b(); 
                 cobrancaRejeitadaVindi.DataParaCriacaoDoCaso__c  = System.today().addDays(15);

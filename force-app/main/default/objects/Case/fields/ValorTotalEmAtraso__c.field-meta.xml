@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorTotalEmAtraso__c</fullName>
+    <description>Otavio Passarelli - 23/01/25
+
+Criação do campo para somatória do valor de todas as faturas em aberto em Casos de Cobrança.</description>
+    <label>Valor total em atraso</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
