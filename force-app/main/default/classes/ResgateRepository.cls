@@ -495,4 +495,16 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE IdVindiComplemento__c =: idVindiComplemento];
     }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeCartaExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        CartaDeCredito__c, 
+                        Conta__r.Id_SAP__c,
+                        CartaDeCredito__r.Name,
+                        ValorTotalDeCreditoExpirado__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
+    }
 }

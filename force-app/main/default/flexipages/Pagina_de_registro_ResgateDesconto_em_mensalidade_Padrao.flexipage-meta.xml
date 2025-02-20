@@ -132,6 +132,16 @@
                 <identifier>RecordResgates_de_credito_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotalDeCreditoExpirado__c</fieldItem>
+                <identifier>RecordValorTotalDeCreditoExpirado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-12c91c92-21a0-4c58-9055-7d2032a146e9</name>
         <type>Facet</type>
     </flexiPageRegions>
