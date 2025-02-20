@@ -35,6 +35,10 @@
         <value xsi:type="xsd:double">19.0</value>
     </values>
     <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
+        <value xsi:type="xsd:double">18.0</value>
+    </values>
+    <values>
         <field>PedidoDeVendaComplemento__c</field>
         <value xsi:type="xsd:double">15.0</value>
     </values>

@@ -26,6 +26,9 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
     }
 
     public void finish(Database.BatchableContext bc){
+        //Encadeia a execução do batch de cartas expiradas, para não consumir mais um agendamento.
+        BatchCartaDeCreditoExpirada batchCartaDeCreditoExpirada = new BatchCartaDeCreditoExpirada();
+        Database.executeBatch(batchCartaDeCreditoExpirada,5);
     }
     
     public void execute(SchedulableContext sc) {

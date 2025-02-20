@@ -109,8 +109,8 @@ public class ResgateRepository extends AbstractRepository {
                         DataProximoVencimento__c,
                         Valor_de_reembolso__c,
                         ValorDeUtilizacao__c
-            FROM Resgate__c
-            WHERE Id IN: resgatesIds];
+                FROM Resgate__c
+                WHERE Id IN: resgatesIds];
     }
 
     public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
@@ -504,5 +504,17 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE RecordType.Name =: ResgatePickListsValues.RESERVA_CLUBE_MONTREAL 
                 AND Conta__c IN: contasIds
                 AND Status__c =: ResgatePickListsValues.CONFIRMADO];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeCartaExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        CartaDeCredito__c, 
+                        Conta__r.Id_SAP__c,
+                        CartaDeCredito__r.Name,
+                        ValorTotalDeCreditoExpirado__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
     }
 }

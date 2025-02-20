@@ -86,7 +86,7 @@ public class ResgateRepositoryTest {
         String numeroDaReserva = 'RES051103-1059';
 
         Resgate__c reserva = criarReservaFactory();
-
+        
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
@@ -229,6 +229,21 @@ public class ResgateRepositoryTest {
         Test.stopTest();
 
         System.assert(resgates.isEmpty());
+    }
+
+    @isTest
+    public static void obterDadosParaIntegracaoDeCartaExpiradaTest() {
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        List<Id> resgatesIds = new List<Id>{reserva.Id};
+
+        Test.startTest();
+            List<Resgate__c> resgateRetornado = resgateRepository.obterDadosParaIntegracaoDeCartaExpirada(resgatesIds);
+        Test.stopTest();
+
+        System.assertNotEquals(null, resgateRetornado);
     }
 
     public static Resgate__c criarReservaFactory() {
