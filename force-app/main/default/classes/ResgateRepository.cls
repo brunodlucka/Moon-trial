@@ -496,6 +496,16 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE IdVindiComplemento__c =: idVindiComplemento];
     }
 
+    public List<Resgate__c> obterResgateClubeMontrealConfirmada(Set<Id> contasIds) {
+        return [SELECT Id,
+                        Conta__r.Id,
+                        Check_in__c 
+                FROM Resgate__c 
+                WHERE RecordType.Name =: ResgatePickListsValues.RESERVA_CLUBE_MONTREAL 
+                AND Conta__c IN: contasIds
+                AND Status__c =: ResgatePickListsValues.CONFIRMADO];
+    }
+
     public List<Resgate__c> obterDadosParaIntegracaoDeCartaExpirada(List<Id> resgatesIds){
         return [SELECT Id,
                         Name,
