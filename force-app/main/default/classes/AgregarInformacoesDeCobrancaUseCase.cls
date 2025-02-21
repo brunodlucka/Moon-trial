@@ -57,10 +57,11 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         if (casoAbertoDeCobranca.QuantidadeDeFaturas__c == 0 && casoAbertoDeCobranca.ValorTotalEmAtraso__c == 0) {
             casoAbertoDeCobranca.Status = CasePickListsValues.FINALIZADO;
-            criarPostagemNoChatter('Pagamento');
         }
 
         atualizarVencimentoMaisAntigo();
+
+        criarPostagemNoChatter('Pagamento');
 
         update casoAbertoDeCobranca;
     }
