@@ -517,4 +517,23 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE Id IN :resgatesIds];
     }
+
+    public List<Resgate__c> obterResgateDeAtivosExpiradosPorConta(Set<Id> contasIds){
+        return [SELECT Id, Conta__c
+                FROM Resgate__c
+                WHERE Conta__c IN :contasIds
+                 AND RecordTypeId = :ResgateTipoDeRegistro.REGISTROS_EXPIRADOS
+                 AND CreatedDate = TODAY
+                 AND CartaDeCredito__C = null];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeDiariasExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        Conta__r.Id_SAP__c,
+                        ValorTotalAtivosExpirados__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
+    }
 }

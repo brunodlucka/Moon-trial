@@ -139,7 +139,8 @@
                                     AccountId,
                                     Data_Validade_Inicio__c,
                                     Data_Validade_Fim__c,
-                                    SBQQ__CurrentSubscription__c 
+                                    SBQQ__CurrentSubscription__c,
+                                    Preco_liquido__c
                                FROM Asset 
                                WHERE Data_Validade_Fim__c < :Date.Today() 
                                AND Status = 'Disponível'];
