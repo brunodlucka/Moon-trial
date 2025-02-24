@@ -47,6 +47,10 @@
         <value xsi:type="xsd:double">16.0</value>
     </values>
     <values>
+        <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:type="xsd:double">49.0</value>
+    </values>
+    <values>
         <field>PedidoDeVendaPerdaoNoShow__c</field>
         <value xsi:type="xsd:double">29.0</value>
     </values>

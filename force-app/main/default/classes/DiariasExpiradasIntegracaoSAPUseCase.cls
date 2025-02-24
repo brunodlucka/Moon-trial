@@ -1,0 +1,127 @@
+//Classe responsável por integrar com o SAP os Pedidos de Venda de Diárias expiradas.
+public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database.AllowsCallouts {
+
+    List<Resgate__c> resgatesCriados;
+    List<Id> Ids;
+    Log log;
+    TokenSAP token;
+    PedidoSAPCallout pedidoSAPCallout;
+
+    public DiariasExpiradasIntegracaoSAPUseCase(List<Resgate__c> resgatesCriados) {
+        this.resgatesCriados = resgatesCriados;
+    }
+
+    public DiariasExpiradasIntegracaoSAPUseCase(List<Id> Ids) {
+        this.Ids = Ids;
+        this.log = new Log();
+        this.token = new TokenSAP(log);
+        this.pedidoSAPCallout = new PedidoSAPCallout(log, token);
+    }
+
+    public void executar() {
+
+        List<Id> resgatesIds = new List<Id>();
+        
+        for(Resgate__c resgate : this.resgatesCriados) {
+            if(resgateDeDiariasExpiradas(resgate)){
+                resgatesIds.add(resgate.Id);
+            }
+        }
+        if(resgatesIds.size() > 0) System.enqueueJob(new DiariasExpiradasIntegracaoSAPUseCase(resgatesIds));
+    }
+
+    // method enqueue
+    public void execute(QueueableContext context){
+
+        ResgateRepository resgateRepo = new ResgateRepository();
+        AssetRepository diariasRepo = new AssetRepository();
+
+        List<Resgate__c> resgatesParaIntegrar = new List<Resgate__c>();
+        List<Resgate__c> resgatesParaAtualizar = new List<Resgate__c>();
+        List<Asset> diariasParaAtualizar = new List<Asset>();
+
+        Map<Id, String> resgateDocEntryMap = new Map<Id, String>();
+
+        try {
+            resgatesParaIntegrar = resgateRepo.obterDadosParaIntegracaoDeDiariasExpirada(this.Ids);
+
+            for (Resgate__c resgate : resgatesParaIntegrar) {
+                PedidoSAPCallout.Pedido pedidoVenda = criarPedidoVendaSAP(resgate);
+
+                if (pedidoVenda.pedidoCriado()){
+
+                    resgateDocEntryMap.put(resgate.Id, pedidoVenda.DocEntry);
+
+                    Resgate__c resgateParaAtualizar = new Resgate__c(Id = resgate.Id);
+                    resgateParaAtualizar.CriadoNoSAP__c = true;
+                    resgatesParaAtualizar.add(resgateParaAtualizar);
+                }
+            }
+
+            if(!resgateDocEntryMap.isEmpty()){
+
+                List<String> status = new List<String>{AssetPickListsValues.EXPIRADO};
+
+                List<Asset> ativos = diariasRepo.obterPorResgates(this.Ids, status);
+
+                for (Asset ativo : ativos) {
+                    Asset ativoParaAtualizar = new Asset(Id = ativo.Id);
+                    ativoParaAtualizar.DocEntry__c = resgateDocEntryMap.get(ativo.Resgate__c);
+                    diariasParaAtualizar.add(ativoParaAtualizar);
+                }
+
+                if(resgatesParaAtualizar.size() > 0) resgateRepo.atualizar(resgatesParaAtualizar);
+                if(diariasParaAtualizar.size() > 0) diariasRepo.atualizar(diariasParaAtualizar);
+            }
+
+           
+
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+        }finally{
+            log.salvar();
+        }
+
+
+    }
+
+    public PedidoSAPCallout.Pedido criarPedidoVendaSAP(Resgate__c resgate) {
+
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+        String usage = String.valueOf(usagesSAP.PedidoDeVendaDiariasExpiradas__c.intValue());
+        String COSTING_CODE = '11212200';
+
+        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+        pedido.DocType = 'I';
+        pedido.BPL_IDAssignedToInvoice = '1';
+        pedido.CardCode = resgate.Conta__r.Id_SAP__c;
+        pedido.DocDueDate = String.ValueOf(Date.Today());
+        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.NumAtCard = resgate.Name + ' - ' + 'Diárias Expiradas.';
+
+        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+        taxExtension.MainUsage = usage;
+        pedido.TaxExtension = taxExtension;
+
+        pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>();
+        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+        item.Usage = usage;
+        item.U_TypeId = '1';
+        item.CostingCode = COSTING_CODE;
+        item.AgreementRowNumber = '1';
+        item.Quantity = 1;
+        item.UnitPrice = resgate.ValorTotalAtivosExpirados__c;
+        item.LineTotal = item.UnitPrice;
+        item.ItemCode = '000013';
+        item.U_Category = '';
+        item.AgreementNo = '';
+        pedido.DocumentLines.add(item);
+
+        return pedidoSAPCallout.criarPedidoVenda(pedido);
+    }
+
+    public Boolean resgateDeDiariasExpiradas(Resgate__c resgate){
+        return resgate.CartaDeCredito__c == null && resgate.RecordTypeId == ResgateTipoDeRegistro.REGISTROS_EXPIRADOS && resgate.Status__c == ResgatePickListsValues.CONCLUIDO 
+            && resgate.ValorTotalAtivosExpirados__c > 0;
+    }
+}

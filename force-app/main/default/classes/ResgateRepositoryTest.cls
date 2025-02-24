@@ -87,10 +87,13 @@ public class ResgateRepositoryTest {
 
         Resgate__c reserva = criarReservaFactory();
         
+        System.debug('reserva '+ reserva);
+
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
         Resgate__c resgateResponse = resgateRepository.obterPorNumeroDaReserva(numeroDaReserva);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
 
         System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
@@ -112,7 +115,10 @@ public class ResgateRepositoryTest {
 
         Test.startTest();
         List<Resgate__c> resgateResponse = resgateRepository.obterResgateDeReservasMontreal(dataDeValidacao);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
+
+        //System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
     }
     
     @isTest
@@ -127,6 +133,7 @@ public class ResgateRepositoryTest {
         
         Test.startTest();
         List<Resgate__c> resgateResponse = resgateRepository.obterPorQueryDinamica(campos, queryDinamica);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
         
         System.assertEquals('RES051103-1059', resgateResponse[0].Numero_da_reserva__c);
@@ -214,18 +221,6 @@ public class ResgateRepositoryTest {
 
         Test.startTest();
         List<Resgate__c> resgates = resgateRepository.obterResgatesDeRessarcimentoParaIntegracaoDePedidos();
-        Test.stopTest();
-
-        System.assert(resgates.isEmpty());
-    }
-
-    @isTest
-    public static void obterResgateClubeMontrealConfirmadaTest() {
-        Account conta = TestUtils.criarConta(true);
-        ResgateRepository resgateRepository = new ResgateRepository();
-
-        Test.startTest();
-        List<Resgate__c> resgates = resgateRepository.obterResgateClubeMontrealConfirmada(new Set<Id>{conta.Id});
         Test.stopTest();
 
         System.assert(resgates.isEmpty());

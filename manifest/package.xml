@@ -1,27 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCartaDeCreditoExpirada</members>
-		<members>BatchCartaDeCreditoExpiradaTest</members>
-		<members>CartaDeCreditoPickListsValues</members>
-		<members>CartaDeCreditoPickListsValuesTest</members>
-		<members>CartaExpiradaIntegracaoSAPUseCase</members>
-		<members>CartaExpiradaIntegracaoSAPUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>DiariasExpiradasIntegracaoSAPUseCase</members>
+		<members>DiariasExpiradasIntegracaoSAPUseCaseTest</members>
 		<members>ExpirarDiariasVencidasScheduler</members>
 		<members>ExpirarDiariasVencidasSchedulerTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
-		<members>ResgateTipoDeRegistro</members>
-		<members>ResgateTipoDeRegistroTest</members>
 		<members>ResgateTriggerHandler</members>
 		<members>ResgateTriggerHandlerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Carta_de_Credito__c.CriadoResgatePorExpiracao__c</members>
-		<members>Carta_de_Credito__c.DocEntryPV__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaCartaExpirada__c</members>
-		<members>Resgate__c.ValorTotalDeCreditoExpirado__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaDiariasExpiradas__c</members>
+		<members>Resgate__c.ValorTotalAtivosExpirados__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
@@ -29,16 +23,17 @@
 		<name>CustomMetadata</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Carta_de_credito_Padrao</members>
 		<members>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
-		<name>Layout</name>
+		<members>Ativo_Flow_Depois_Criar_ou_Atualizar</members>
+		<name>Flow</name>
 	</types>
 	<types>
-		<members>Resgate__c.RegistrosExpirados</members>
-		<name>RecordType</name>
+		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
+		<name>Layout</name>
 	</types>
 	<version>62.0</version>
 </Package>
