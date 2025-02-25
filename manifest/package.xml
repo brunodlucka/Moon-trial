@@ -24,6 +24,8 @@
 		<members>RevisaoDeNoShowController</members>
 		<members>RevisaoDeNoShowUseCase</members>
 		<members>RevisaoDeNoShowUseCaseTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
