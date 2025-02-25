@@ -8,11 +8,15 @@
 		<members>AtribuirDiariasUseCaseTest</members>
 		<members>CancelarReservaOmnibeesUseCase</members>
 		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
 		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>ResgatePickListsValues</members>
 		<members>ResgatePickListsValuesTest</members>
 		<members>ResgateRepository</members>
@@ -20,10 +24,6 @@
 		<members>RevisaoDeNoShowController</members>
 		<members>RevisaoDeNoShowUseCase</members>
 		<members>RevisaoDeNoShowUseCaseTest</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -73,6 +73,11 @@
 	<types>
 		<members>Case.RevisarMultaNoShow</members>
 		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>GetPedidoCompraSapResource</members>
+		<members>GetPedidoVendaSapResource</members>
+		<name>StaticResource</name>
 	</types>
 	<types>
 		<members>Case</members>
