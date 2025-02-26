@@ -241,6 +241,21 @@ public class ResgateRepositoryTest {
         System.assertNotEquals(null, resgateRetornado);
     }
 
+    @isTest
+    public static void obterPorNomeDoResgateTest() {
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Set<String> nomes = new Set<String>{reserva.Name};
+
+        Test.startTest();
+            List<Resgate__c> resgateRetornado = resgateRepository.obterPorNomeDoResgate(nomes);
+        Test.stopTest();
+
+        System.assertNotEquals(null, resgateRetornado);
+    }
+
     public static Resgate__c criarReservaFactory() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
