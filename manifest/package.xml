@@ -11,11 +11,17 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Lead.IndiceDeOrdenacao__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
 		<members>Lead.Padrão</members>
 		<name>BusinessProcess</name>
 	</types>
 	<types>
 		<members>LeadSubflowAtualizarLeadPorTarefa</members>
+		<members>LeadSubflowPreencheIndiceDeOrdenacao</members>
+		<members>Lead_Flow_Depois_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
 	<types>
