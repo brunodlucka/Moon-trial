@@ -495,4 +495,45 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE IdVindiComplemento__c =: idVindiComplemento];
     }
+
+    public List<Resgate__c> obterResgateClubeMontrealConfirmada(Set<Id> contasIds) {
+        return [SELECT Id,
+                        Conta__r.Id,
+                        Check_in__c 
+                FROM Resgate__c 
+                WHERE RecordType.Name =: ResgatePickListsValues.RESERVA_CLUBE_MONTREAL 
+                AND Conta__c IN: contasIds
+                AND Status__c =: ResgatePickListsValues.CONFIRMADO];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeCartaExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        CartaDeCredito__c, 
+                        Conta__r.Id_SAP__c,
+                        CartaDeCredito__r.Name,
+                        ValorTotalDeCreditoExpirado__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
+    }
+
+    public List<Resgate__c> obterResgateDeAtivosExpiradosPorConta(Set<Id> contasIds){
+        return [SELECT Id, Conta__c
+                FROM Resgate__c
+                WHERE Conta__c IN :contasIds
+                 AND RecordTypeId = :ResgateTipoDeRegistro.REGISTROS_EXPIRADOS
+                 AND CreatedDate = TODAY
+                 AND CartaDeCredito__C = null];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeDiariasExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        Conta__r.Id_SAP__c,
+                        ValorTotalAtivosExpirados__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
+    }
 }

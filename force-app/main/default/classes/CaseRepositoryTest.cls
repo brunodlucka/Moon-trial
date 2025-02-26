@@ -31,6 +31,11 @@ public class CaseRepositoryTest {
         caso.Tipo_de_atendimento__c = 'Ativo';
         caso.Protocolo__c = protocol.Id;
         insert caso;
+
+        Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
+        resgate.Status__c = ResgatePickListsValues.UTILIZADO;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        insert resgate;
     }
 
     @isTest
@@ -266,5 +271,43 @@ public class CaseRepositoryTest {
         Test.stopTest();
 
         System.assert(caso == null);
+    }
+
+    @isTest
+    public static void obterMotivoPerdaoNoShowPorResgateIdTest() {
+
+        Account conta = [SELECT Id FROM Account LIMIT 1];
+        Contact contato = [SELECT Id FROM Contact LIMIT 1];
+
+        Administracao_de_Assuntos__c admAssunto = [SELECT Id, Id_externo__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        admAssunto.Id_externo__c = IdExternoDeAdministracaodeAssuntos.REVISAO_NO_SHOW;
+        update admAssunto;
+
+        Protocolo__c protocol = new Protocolo__c();
+        protocol.Conta__c = conta.Id;
+        insert protocol;
+
+        Resgate__c resgate = [SELECT Id FROM Resgate__c LIMIT 1];
+
+        Case caso = new Case();
+        caso.AccountId = conta.Id;
+        caso.ContactId = contato.Id;
+        caso.Status = 'Novo';
+        caso.Assunto__c = admAssunto.Id;
+        caso.Categoria__c = 'Automático';
+        caso.Origin = 'Email';
+        caso.Tipo_de_atendimento__c = 'Ativo';
+        caso.Protocolo__c = protocol.Id;
+        caso.MotivoPerdaoNoShow__c = CasePickListsValues.AUTORIZADO_GESTOR;
+        caso.Resgate__c = resgate.Id;
+        insert caso;
+
+        
+
+        Test.startTest();
+            String motivo = new CaseRepository().obterMotivoPerdaoNoShowPorResgateId(resgate.Id);
+        Test.stopTest();
+
+        System.assert(motivo == CasePickListsValues.AUTORIZADO_GESTOR);
     }
 }
