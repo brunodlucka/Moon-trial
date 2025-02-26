@@ -56,10 +56,6 @@
 		<name>EmailTemplate</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
 		<members>CasoScreenFlowRevisaoDeNoShow</members>
 		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
 		<name>Flow</name>
