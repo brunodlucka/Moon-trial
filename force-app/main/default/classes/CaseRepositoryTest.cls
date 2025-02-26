@@ -32,6 +32,8 @@ public class CaseRepositoryTest {
         caso.Protocolo__c = protocol.Id;
         insert caso;
 
+        Administracao_de_Assuntos__c assuntoCancelamentoDeReserva = TestUtils.criarAssuntoCancelamentoDeReservaInadimplente(true);
+
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.UTILIZADO;
         resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
