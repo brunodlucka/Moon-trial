@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IndiceDeOrdenacao__c</fullName>
+    <description>Campo utilizado para receber do Subflow &quot;Lead - Subflow - Preenche índice e oportunidade relacionada&quot; um número que irá servirá para ordenar os Leads no Kanban de Leads consumidos e exibidos em Dash por Python (externo).</description>
+    <externalId>false</externalId>
+    <label>Índice de ordenação</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

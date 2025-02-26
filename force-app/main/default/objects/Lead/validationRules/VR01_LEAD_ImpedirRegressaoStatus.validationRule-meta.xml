@@ -13,6 +13,7 @@ O status de um lead não pode ser regredido.</description>
     <errorConditionFormula>AND(
 	AND(
 		!$User.Ignorar_regras_de_validacao__c,
+                !BypassValidacao__c,
 		ISCHANGED(Status)
 	),
 	OR(
