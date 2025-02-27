@@ -25,7 +25,7 @@ public class CartaDeCreditoFactory {
 
     public Carta_de_Credito__c criarCartaDeCreditoParaCancelamento() {
         
-        String origem = this.parametros.motivoDoCancelamento == CartaDeCreditoPickListsValues.COMUNICADO_OBITO ? CartaDeCreditoPickListsValues.COMUNICADO_OBITO : CartaDeCreditoPickListsValues.CANCELAMENTO;
+        String origem = this.parametros.caso.Motivo_do_cancelamento__c == CartaDeCreditoPickListsValues.COMUNICADO_OBITO ? CartaDeCreditoPickListsValues.COMUNICADO_OBITO : CartaDeCreditoPickListsValues.CANCELAMENTO;
 
         this.cartaDeCredito.Origem__c = origem;
         this.cartaDeCredito.Valor_pago__c = this.parametros.valorPago;
@@ -64,6 +64,5 @@ public class CartaDeCreditoFactory {
         public Decimal valorDiariasUtilizadas;
         public Integer novaQntdContratada; 
         public Integer ciclosRestantes;
-        public String motivoDoCancelamento;
     }
 }

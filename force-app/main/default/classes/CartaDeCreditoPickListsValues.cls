@@ -12,5 +12,6 @@ public class CartaDeCreditoPickListsValues {
 
      // Status__c
      public static final String VALIDA = 'Válida';
+     public static final String EXPIRADA = 'Expirada';
      // Status__c
 }
