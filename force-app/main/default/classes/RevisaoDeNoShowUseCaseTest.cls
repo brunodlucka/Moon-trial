@@ -70,30 +70,21 @@ public class RevisaoDeNoShowUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
-        request.name = 'ConsultaPedidosVendaSap';
+        request.Name = 'CriarPedidoVendaSAP';
         request.Endpoint__c = '/Orders';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        requests.add(request);
-
-        request = new Request_Parameters__c();
-        request.name = 'ConsultaPedidoCompraSap';
-        request.Endpoint__c = '/PurchaseOrders';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        requests.add(request);
-
-        request = new Request_Parameters__c();
-        request.Name = 'CriarCartaDeCreditoSAP';
         request.Method__c = 'POST';
-        request.Endpoint__c = '/CreditNotes';
+        request.TimeOut__c = 20000;
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarPedidoCompraSAP';
+        request.Endpoint__c = '/PurchaseOrders';
+        request.Method__c = 'POST';
         request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
         requests.add(request);
 
         insert requests;
@@ -137,19 +128,15 @@ public class RevisaoDeNoShowUseCaseTest {
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
 
-        StaticResourceCalloutMock mockGetPV = new StaticResourceCalloutMock();
-        mockGetPV.setStaticResource('GetPedidoVendaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders(229922)', mockGetPV);
+        StaticResourceCalloutMock mockPC = new StaticResourceCalloutMock();
+        mockPC.setStaticResource('GetPedidoCompraSapResource');
+        mockPC.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders(229922)/Cancel', mockPC);
 
-        StaticResourceCalloutMock mockGetPC = new StaticResourceCalloutMock();
-        mockGetPC.setStaticResource('GetPedidoCompraSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders(229922)', mockGetPC);
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        StaticResourceCalloutMock mockCreditNotesSAP = new StaticResourceCalloutMock();
-        mockCreditNotesSAP.setStatusCode(201);
-        mockCreditNotesSAP.setStaticResource('CriarCartaDeCreditoSAPSucesso');
-        multiStaticMock.addRequestMock('callout:SAP/CreditNotes', mockCreditNotesSAP);
+        StaticResourceCalloutMock mockPV = new StaticResourceCalloutMock();
+        mockPV.setStaticResource('GetPedidoCompraSapResource');
+        mockPV.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/Orders(229922)/Cancel', mockPV);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

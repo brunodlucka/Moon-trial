@@ -37,7 +37,7 @@ public class RevisaoDeNoShowUseCase {
 
         String docEntryPV = ativos[0].DocEntry__c;
         String docEntryPC = ativos[0].DocEntry_PC__c;
-        Boolean aposCheckout = (resgate.Check_out__c > System.today());
+        Boolean aposCheckout = (System.today() > resgate.Check_out__c);
 
         for (AtribuirDiariasUseCase.AssinaturaDTO detalhe : detalhes.assinaturasDTO) {
             assinaturaQuantidadeDeAtivos.put(detalhe.nomeAssinatura, detalhe.diariasAUtilizar);
@@ -70,8 +70,6 @@ public class RevisaoDeNoShowUseCase {
         resgateParaAtualizar.Status__c = totalAtivos == 0 ? ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL : ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL;
         resgateParaAtualizar.CriadoNoSAP__c = false;
 
-        System.debug('resgateParaAtualizar --> ' + resgateParaAtualizar);
-
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
@@ -86,7 +84,6 @@ public class RevisaoDeNoShowUseCase {
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
 
-        CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout = new CriarCartaDeCreditoSAPCallout(log, token);
         PedidoSAPCallout pedidoCallout = new PedidoSAPCallout(log, token);
 
         SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
@@ -95,56 +92,13 @@ public class RevisaoDeNoShowUseCase {
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
         SBQQ__Subscription__c subPadrao = assinaturas[0];
 
-
-        PedidoSAPCallout.Pedido pedidoVenda = pedidoCallout.consultarPedidoVendaComDocEntry(docEntryPV);
-        if (pedidoVenda.DocEntry != null) {
-
-            Decimal saldo = 0;
-
-            for (PedidoSAPCallout.ItemPedido item : pedidoVenda.DocumentLines) {
-                saldo += item.LineTotal;
-            }
-            
-            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicaoPV = montarRequisicaoCreditNotes(subPadrao, saldo, docEntryPV);
-            creditNotesSAPCAllout.criarCreditNotes(requisicaoPV);
-        }
-
-
-        PedidoSAPCallout.Pedido pedidoCompra = pedidoCallout.consultarPedidoCompraComDocEntry(docEntryPC);
-        if (pedidoCompra.DocEntry != null) {
-
-            Decimal saldo = 0;
-
-            for (PedidoSAPCallout.ItemPedido item : pedidoCompra.DocumentLines) {
-                saldo += item.LineTotal;
-            }
-            
-            CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicaoPC = montarRequisicaoCreditNotes(subPadrao, saldo, docEntryPC);
-            creditNotesSAPCAllout.criarCreditNotes(requisicaoPC);
-        }
+        Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
+        Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
         
         List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+
         if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
 
-    }
-
-    private static CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao montarRequisicaoCreditNotes(SBQQ__Subscription__c subPadrao, Decimal saldo, String docEntry){
-        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicao = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
-        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-
-        requisicao.CardCode = subPadrao.SBQQ__Account__r.Id_SAP_txt__c ?? subPadrao.SBQQ__Account__r.Id_SAP__c;
-        requisicao.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
-        requisicao.DocDate = String.valueOf(Date.today());
-        requisicao.DocDueDate = String.valueOf(Date.today());
-
-        item.UnitPrice = saldo;
-        item.BaseType = '13';
-        item.BaseEntry = docEntry;
-        item.BaseLine = '0';
-        item.FreeText = 'Pedido zerado por perdão de no show.';
-        requisicao.DocumentLines.add(item);
-
-        return requisicao;
     }
 
     public class DetalhesAssinaturaDTO {
