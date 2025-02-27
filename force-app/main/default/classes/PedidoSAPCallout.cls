@@ -109,6 +109,36 @@ public class PedidoSAPCallout extends BaseCallOut {
         return pedido;
     }
 
+    public Boolean cancelarPedidoVenda(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoVendaSAP')
+            .addPath('(' + docEntry + ')/Cancel')
+            .setHeader(header)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return sucesso();
+    }
+
+    public Boolean cancelarPedidoCompra(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoCompraSAP')
+            .addPath('(' + docEntry + ')/Cancel')
+            .setHeader(header)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return sucesso();
+    }
+
     public class PedidoResponse {
         public List<Pedido> value { get; set; }
 
