@@ -86,4 +86,9 @@
         <default>false</default>
         <label>Abandono carrinho</label>
     </standardValue>
+    <standardValue>
+        <fullName>CIPLAN</fullName>
+        <default>false</default>
+        <label>CIPLAN</label>
+    </standardValue>
 </StandardValueSet>
