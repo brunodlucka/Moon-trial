@@ -25,15 +25,6 @@
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Lead-Layout de página - Lead - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Lead.TodosLeadsRating</members>
-		<members>Lead.Todos_leads_em_aberto</members>
-		<name>ListView</name>
-	</types>
-	<types>
 		<members>Lead_Automatico</members>
 		<members>Lead_Manual</members>
 		<name>PathAssistant</name>
