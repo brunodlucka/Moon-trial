@@ -1,43 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AttLeadAposFechamentoDeOppUseCaseTest</members>
-		<members>AtualizarLeadAposFechamentoDeOppUseCase</members>
-		<members>LeadConverterController</members>
-		<members>LeadConverterControllerTest</members>
-		<members>LeadPickListsValues</members>
-		<members>LeadPickListsValuesTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<name>ApexClass</name>
+		<members>LeadSource</members>
+		<name>StandardValueSet</name>
 	</types>
-	<types>
-		<members>Lead.IndiceDeOrdenacao__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Lead.Padrão</members>
-		<name>BusinessProcess</name>
-	</types>
-	<types>
-		<members>LeadSubflowAtualizarLeadPorTarefa</members>
-		<members>LeadSubflowPreencheIndiceDeOrdenacao</members>
-		<members>Lead_Flow_Depois_criar_e_atualizar</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Lead_Automatico</members>
-		<members>Lead_Manual</members>
-		<name>PathAssistant</name>
-	</types>
-	<types>
-		<members>Lead.VR01_LEAD_ImpedirRegressaoStatus</members>
-		<members>Lead.VR07_LEAD_ImpedirAlteracaoManualStatus</members>
-		<members>Lead.VR08_LEAD_ImpedirConversaoPeloStatus</members>
-		<name>ValidationRule</name>
-	</types>
-	<types>
-		<members>LeadStatus</members>
-		<name>StandardValueSet </name>
-	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>
