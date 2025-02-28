@@ -98,7 +98,7 @@ public abstract class GerarPedidoSAPAbstract {
         return pedido;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV, String dataEncerramentoCaso) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV, String dataEncerramentoCaso) {
 
         String usageBonificado = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
         String mainUsage       = String.valueOf(usagesSAP.PedidoDeVendaConversao__c.intValue());
@@ -127,7 +127,7 @@ public abstract class GerarPedidoSAPAbstract {
 
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
-                item.Quantity = totalDiarias;
+                item.Quantity = 1;
                 item.UnitPrice = ativoSub.Preco_liquido__c;
                 item.LineTotal = ativoSub.Preco_liquido__c * item.Quantity;
                 item.CostingCode = COSTING_CODE_VENDA;
@@ -142,7 +142,7 @@ public abstract class GerarPedidoSAPAbstract {
         return montarPedidoConversao(assinatura, resgate, pedido, itens, dataEncerramentoCaso);
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeCompraConversao(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, String dataEncerramentoCaso) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeCompraConversao(SBQQ__Subscription__c assinatura, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPC, String dataEncerramentoCaso) {
 
         String usageBonificado = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
         String mainUsage       = String.valueOf(usagesSAP.PedidoDeCompraConversao__c.intValue());
