@@ -26,7 +26,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>26/02/2025 - Junior Zandrowski
+    <description>28/02/2025 - Junior Zandrowski
 Fluxo criado para atender a US 8529.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Screen Flow - Transferência de Carta de Crédito {!$Flow.CurrentDateTime}</interviewLabel>
@@ -66,6 +66,12 @@ Fluxo criado para atender a US 8529.</description>
             <field>CartaDeCreditoOriginal__c</field>
             <value>
                 <elementReference>Cartas.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Caso__c</field>
+            <value>
+                <elementReference>recordId.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
