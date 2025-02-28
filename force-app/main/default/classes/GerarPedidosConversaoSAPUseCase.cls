@@ -97,8 +97,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
         Map<Id, Asset> mapAtivosAtualizados = new Map<Id, Asset>();
 
-        Integer totalDiarias = diariasUtilizadas.size();
-        SBQQ__Subscription__c Assinatura = this.assinaturasPorIdMap.values()[0];
+        SBQQ__Subscription__c assinatura = this.assinaturasPorIdMap.values()[0];
         String cardCodeConta = resgate.Conta__r.Id_SAP_txt__c ?? resgate.Conta__r.Id_SAP__c;
         String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
         DateTime dataEncerramentoCaso = this.caseRepo.obterDataDeEncerramentoDoCaso(resgate.Caso__c);
@@ -113,7 +112,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
                 PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodePC);
                 
                 if (pedidoCompra == null)
-                    pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate, mapAtivosPC, dataEncerramentoCasoFormatada));
+                    pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, resgate, mapAtivosPC, dataEncerramentoCasoFormatada));
                     
                 if (pedidoCompra.pedidoCriado()) docEntryPC = pedidoCompra.DocEntry;
                 else ocorreuFalhaPC = true;
@@ -133,7 +132,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
                 PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
 
                 if (pedidoVenda == null)
-                    pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate, mapAtivosPV, dataEncerramentoCasoFormatada));
+                    pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, resgate, mapAtivosPV, dataEncerramentoCasoFormatada));
 
                 if (pedidoVenda.pedidoCriado()) docEntryPV = pedidoVenda.DocEntry;
                 else ocorreuFalhaPV = true;
