@@ -60,6 +60,7 @@ public class CartaDeCreditoTriggerHandlerTest {
 
         mock.addRequestMock('callout:SAP/Login', loginSapSucessoMock);
         mock.addRequestMock('callout:SAP/CreditNotes', criarCartaDeCreditoSAPSucessoMock);
+        mock.addRequestMock('callout:SAP/CreditNotes(336326)/Cancel', criarCartaDeCreditoSAPSucessoMock);
         mock.addRequestMock('callout:SAP/InternalReconciliations', reconciliarCartaDeCreditoSAPSucessoMock);
 
         Test.setMock(HttpCalloutMock.class, mock);
@@ -115,6 +116,11 @@ public class CartaDeCreditoTriggerHandlerTest {
         Test.startTest();
 
         insert cartaDeCredito;
+
+        cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.COMUNICADO_OBITO;
+        cartaDeCredito.CartaTransferida__c = true;
+
+        update cartaDeCredito;
 
         Test.stopTest();
 
