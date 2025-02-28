@@ -6,6 +6,10 @@
 		<members>CartaDeCreditoPorObitoUseCaseTest</members>
 		<members>CartaDeCreditoTriggerHandler</members>
 		<members>CartaDeCreditoTriggerHandlerTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
