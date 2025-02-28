@@ -466,7 +466,22 @@ public without sharing class TestUtils {
             insert assunto;
         }
         return assunto;
-    }    
+    }
+    
+    public static Administracao_de_Assuntos__c criarAssuntoCancelamentoDeReservaInadimplente(Boolean persistir) {
+        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
+        assunto.Ativo__c = true;
+        assunto.Fila__c = 'Cobrança';
+        assunto.Name = 'Cancelamento de Reserva - Cliente Inadimplente';
+        assunto.Segmentacao_URA__c = 'Cobrança';
+        assunto.Status_inicial__c = 'Novo';
+        assunto.Id_externo__c = 'AS-0102';
+        if(persistir)
+        {
+            insert assunto;
+        }
+        return assunto;
+    }
 
     public static Protocolo__c criarProtocolo(Boolean persistir, Account conta) {
         Protocolo__c protocolo = new Protocolo__c();
@@ -1015,7 +1030,8 @@ public without sharing class TestUtils {
                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                 SBQQ__Quote__r.SBQQ__Type__c,
                 CiclosDePagamento__c,
-                SBQQ__Quote__r.Recorrencia__c
+                SBQQ__Quote__r.Recorrencia__c,
+                Valor_Mensal__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1034,7 +1050,8 @@ public without sharing class TestUtils {
                	 Meses_de_congelamento__c,
                	 Data_inicio_congelamento__c,
                	 ContractTerm,
-               	 EndDate
+               	 EndDate,
+                 Data_do_primeiro_vencimento__c
                  FROM Contract
                  LIMIT 1];
     }
@@ -1048,6 +1065,7 @@ public without sharing class TestUtils {
                 	Check_out__c,
                 	Administracao_Hotelaria__c,
                 	Administracao_Hotelaria__r.Name,
+                    Administracao_Hotelaria__r.PrazoPagamento__c,
                     Diferenca__c,
                     Credito_convertido__c,
                     Valor_do_pacote__c,
@@ -1102,7 +1120,8 @@ public without sharing class TestUtils {
                 Forma_de_pagamento__c,
                 IsentarMulta__c,
                 Assinatura__c,
-                DiariasAlteradas__c
+                DiariasAlteradas__c,
+                Motivo_do_cancelamento__c
                 FROM Case 
                 LIMIT 1];
     }
@@ -1252,6 +1271,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                         SBQQ__ProductSubscriptionType__c,
                         (
                             SELECT Id, Status, Resgate__c, Valor_de_resgate__c
@@ -1351,6 +1371,7 @@ public without sharing class TestUtils {
                         Status__c,
                         Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
