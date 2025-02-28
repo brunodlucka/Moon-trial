@@ -10,6 +10,7 @@
 		<members>CartaDeCreditoPickListsValuesTest</members>
 		<members>CartaDeCreditoFactory</members>
 		<members>CartaDeCreditoFactoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
