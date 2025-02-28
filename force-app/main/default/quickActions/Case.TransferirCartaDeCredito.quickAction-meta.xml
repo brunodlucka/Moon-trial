@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Junior Zandrowski - 27/02/2025
+Fluxo de transferência de carta de crédito US8529.</description>
+    <flowDefinition>CasoScreenFlowTransferenciaCartaDeCredito</flowDefinition>
+    <label>Transferir Carta de Crédito</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

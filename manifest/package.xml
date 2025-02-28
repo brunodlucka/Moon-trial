@@ -1,11 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCase</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>CancelarCartaDeCreditoSAPCallout</members>
+		<members>CartaDeCreditoPorObitoUseCase</members>
+		<members>CartaDeCreditoPorObitoUseCaseTest</members>
+		<members>CartaDeCreditoTriggerHandler</members>
+		<members>CartaDeCreditoTriggerHandlerTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>CartaCreditoTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Carta_de_Credito__c.CanceladoNoSAP__c</members>
+		<members>Carta_de_Credito__c.CartaDeCreditoOriginal__c</members>
+		<members>Carta_de_Credito__c.CartaTransferida__c</members>
+		<members>Carta_de_Credito__c.Conta__c</members>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoScreenFlowTransferenciaCartaDeCredito</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Case.TransferirCartaDeCredito</members>
+		<name>QuickAction</name>
+	</types>
+	<version>62.0</version>
 </Package>

@@ -1120,7 +1120,8 @@ public without sharing class TestUtils {
                 Forma_de_pagamento__c,
                 IsentarMulta__c,
                 Assinatura__c,
-                DiariasAlteradas__c
+                DiariasAlteradas__c,
+                Motivo_do_cancelamento__c
                 FROM Case 
                 LIMIT 1];
     }
