@@ -1,7 +1,7 @@
 public class CartaDeCreditoTriggerHandler {
 
     public List<Carta_de_Credito__c> cartasDeCredito;
-    public Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito;
+    public Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito; //oldMAP
 
     public CartaDeCreditoTriggerHandler(List<Carta_de_Credito__c> cartasDeCredito, Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito){
         this.cartasDeCredito = cartasDeCredito;
@@ -30,11 +30,11 @@ public class CartaDeCreditoTriggerHandler {
 
         List<Carta_de_Credito__c> cartasDeCreditoPorObito = new List<Carta_de_Credito__c>();
 
-        for (Carta_de_Credito__c carta : cartasDeCredito) {    
+        for (Carta_de_Credito__c carta : cartasDeCredito) {
             if(cartaDeCreditoTransferidaPorObito(carta)){
                 cartasDeCreditoPorObito.add(carta);
             }
-        }
+        } 
 
         if(cartasDeCreditoPorObito.size() > 0) new CartaDeCreditoPorObitoUseCase(null, cartasDeCreditoPorObito).cancelarCartaDeCreditoSAP();
     }

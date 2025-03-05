@@ -3,7 +3,7 @@ trigger CartaCreditoTrigger on Carta_de_Credito__c (after insert, after update) 
         return;
     }
 
-    CartaDeCreditoTriggerHandler handler = new CartaDeCreditoTriggerHandler(Trigger.new, Trigger.newMap);
+    CartaDeCreditoTriggerHandler handler = new CartaDeCreditoTriggerHandler(Trigger.new, Trigger.oldMap);
 
     if(Trigger.isAfter) {
 
