@@ -1,8 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>LeadSource</members>
-		<name>StandardValueSet</name>
+		<members>AgregarInformacoesDeCobrancaUseCase</members>
+		<members>AgregarInformacoesDeCobrancaUseCaseTest</members>
+		<members>BatchCobrancaRejeitadaVindiTest</members>
+		<members>CancelamentoDeReservaInadimplenteTest</members>
+		<members>CancelamentoDeReservaInadimplenteUseCase</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>CaseTriggerHandler</members>
+		<members>CobrancaRejeitadaVindiUseCase</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>TestUtils</members>
+		<members>WebHookCobrancaCanceladaUseCase</members>
+		<members>WebHookCobrancaCanceladaUseCaseTest</members>
+		<members>WebHookCobrancaRejeitadaUseCase</members>
+		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>ChatterPostParaUsuarioConvidado</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Case.DiasEmAtraso__c</members>
+		<members>Case.Ids_Faturas_Inadimplentes_Vindi__c</members>
+		<members>Case.QuantidadeDeFaturas__c</members>
+		<members>Case.ValorTotalEmAtraso__c</members>
+		<members>Case.VencimentoDaFaturaMaisAntiga__c</members>
+		<members>Case.Zona__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ChatterPostParaUsuarioConvidado__e</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<version>62.0</version>
 </Package>

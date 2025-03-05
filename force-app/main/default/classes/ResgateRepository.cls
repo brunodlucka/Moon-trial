@@ -108,8 +108,8 @@ public class ResgateRepository extends AbstractRepository {
                         DataProximoVencimento__c,
                         Valor_de_reembolso__c,
                         ValorDeUtilizacao__c
-                FROM Resgate__c
-                WHERE Id IN: resgatesIds];
+            FROM Resgate__c
+            WHERE Id IN: resgatesIds];
     }
 
     public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
@@ -226,7 +226,7 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
-                AND Administracao_Hotelaria__r.Name!=null
+                AND Administracao_Hotelaria__r.Name != null
                 AND Check_out__c <=: dataMinimaDeValidacao
                 AND Legado__c = false
                 AND (Status__c = 'Utilizado' OR(Status__c = 'Cancelado' AND CancelamentoComMulta__c=true))];
@@ -449,5 +449,15 @@ public class ResgateRepository extends AbstractRepository {
                         ValorComplemento__c
                 FROM Resgate__c
                 WHERE IdVindiComplemento__c =: idVindiComplemento];
+    }
+
+    public List<Resgate__c> obterResgateClubeMontrealConfirmada(Set<Id> contasIds) {
+        return [SELECT Id,
+                        Conta__r.Id,
+                        Check_in__c 
+                FROM Resgate__c 
+                WHERE RecordType.Name =: ResgatePickListsValues.RESERVA_CLUBE_MONTREAL 
+                AND Conta__c IN: contasIds
+                AND Status__c =: ResgatePickListsValues.CONFIRMADO];
     }
 }

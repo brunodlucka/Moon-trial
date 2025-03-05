@@ -466,7 +466,22 @@ public without sharing class TestUtils {
             insert assunto;
         }
         return assunto;
-    }    
+    }
+    
+    public static Administracao_de_Assuntos__c criarAssuntoCancelamentoDeReservaInadimplente(Boolean persistir) {
+        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
+        assunto.Ativo__c = true;
+        assunto.Fila__c = 'Cobrança';
+        assunto.Name = 'Cancelamento de Reserva - Cliente Inadimplente';
+        assunto.Segmentacao_URA__c = 'Cobrança';
+        assunto.Status_inicial__c = 'Novo';
+        assunto.Id_externo__c = 'AS-0102';
+        if(persistir)
+        {
+            insert assunto;
+        }
+        return assunto;
+    }
 
     public static Protocolo__c criarProtocolo(Boolean persistir, Account conta) {
         Protocolo__c protocolo = new Protocolo__c();
@@ -1255,6 +1270,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                         SBQQ__ProductSubscriptionType__c,
                         (
                             SELECT Id, Status, Resgate__c, Valor_de_resgate__c

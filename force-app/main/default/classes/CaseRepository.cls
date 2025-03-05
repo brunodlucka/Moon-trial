@@ -236,7 +236,11 @@ public class CaseRepository extends AbstractRepository {
                         Assunto__r.Id_externo__c,
                         OwnerId,
                         Protocolo__c,
-                        Protocolo__r.Name
+                        Protocolo__r.Name,
+                        QuantidadeDeFaturas__c, 
+                        ValorTotalEmAtraso__c, 
+                        VencimentoDaFaturaMaisAntiga__c,
+                        Ids_Faturas_Inadimplentes_Vindi__c 
                 FROM Case 
                 WHERE AccountId =: accountId
                 AND Assunto__r.Id_externo__c = 'AS-0083'
@@ -279,15 +283,21 @@ public class CaseRepository extends AbstractRepository {
     }    
     
     public Case obterCasoRelacionadoPelaAssinaturaGerada(String assinaturaGeradaId) {
-        return [SELECT Id, 
-                        Multa_nao_compensatoria__c, 
-                        Multa_por_permanencia_minima__c,
-                        Assinatura__c,
-                        DiariasAlteradas__c,
-                        Credito__c
-                FROM Case 
-                WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
-                LIMIT 1];
+        List<Case> casos = [SELECT Id, 
+                                Multa_nao_compensatoria__c, 
+                                Multa_por_permanencia_minima__c,
+                                Assinatura__c,
+                                DiariasAlteradas__c,
+                                Credito__c,
+                                Assunto__c,
+                                Assunto__r.Name
+                            FROM Case 
+                            WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
+                            LIMIT 1];
+
+        if (!casos.isEmpty()) return casos[0];
+
+        return null;
     }
 
     public Case obterCasoRelacionadoMigracaoNovosPlanos(String assinaturaGeradaId) {
@@ -316,5 +326,18 @@ public class CaseRepository extends AbstractRepository {
         if (!caso.isEmpty()) return caso[0].ClosedDate;
 
         return null;
-    } 
+    }
+
+    public Case obterCasoDeCancelamentoDeReservaEmAberto(Id contaId) {
+
+        List<Case> casos = [SELECT Id 
+                            FROM Case 
+                            WHERE AccountId =: contaId 
+                            AND Assunto__r.Id_externo__c = 'AS-0102'
+                            AND Status !=: CasePickListsValues.FINALIZADO];
+
+        if (!casos.isEmpty()) return casos[0];
+
+        return null;
+    }
 }
