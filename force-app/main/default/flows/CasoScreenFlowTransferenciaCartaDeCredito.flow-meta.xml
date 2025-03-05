@@ -26,7 +26,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/02/2025 - Junior Zandrowski
+    <description>05/03/2025 - Junior Zandrowski
+Zerado o valor inicial da carta transferida.
+
+28/02/2025 - Junior Zandrowski
 Fluxo criado para atender a US 8529.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Screen Flow - Transferência de Carta de Crédito {!$Flow.CurrentDateTime}</interviewLabel>
@@ -195,6 +198,12 @@ Fluxo criado para atender a US 8529.</description>
             <field>CartaTransferida__c</field>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Valor_inicial__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
             </value>
         </inputAssignments>
         <object>Carta_de_Credito__c</object>
