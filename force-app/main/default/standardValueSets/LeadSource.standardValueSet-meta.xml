@@ -82,8 +82,8 @@
         <label>Landing  page</label>
     </standardValue>
     <standardValue>
-        <fullName>Abandono carrinho</fullName>
+        <fullName>Abandono de carrinho</fullName>
         <default>false</default>
-        <label>Abandono carrinho</label>
+        <label>Abandono de carrinho</label>
     </standardValue>
 </StandardValueSet>

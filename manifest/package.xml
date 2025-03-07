@@ -37,6 +37,7 @@
 	</types>
 	<types>
 		<members>LeadStatus</members>
+		<members>LeadSource</members>
 		<name>StandardValueSet </name>
 	</types>
 	<version>62.0</version>
