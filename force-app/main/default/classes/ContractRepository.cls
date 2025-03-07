@@ -207,4 +207,14 @@ public class ContractRepository extends AbstractRepository {
         AND Status = :ContratoFilhoPickListsValues.ATIVO
     ];
   }
+
+  public List<Contract> obterContratosComImpossibilidadeDeCancelamentoNoSAP(Date prazo) {
+    return [SELECT Id,
+                   ImpossibilidadeDeCancelamentoSAP__c,
+                   Id_Assinatura_SAP__c,
+                   Account.Id_SAP_txt__c,
+                   Account.Id_SAP__c
+            FROM Contract
+            WHERE ImpossibilidadeDeCancelamentoSAP__c = true AND Status = :ContratoFilhoPickListsValues.CANCELADO AND Data_de_cancelamento__c >= :prazo];
+  }
 }

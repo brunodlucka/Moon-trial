@@ -16,5 +16,7 @@ public class IdExternoDeAdministracaodeAssuntosTest {
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.DOWNGRADE_PLANO, 'AS-0004');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.MIGRACAO_PLANO, 'AS-0101');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.REVISAO_NO_SHOW, 'AS-0026');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_PLANO, 'AS-0018');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_INVOLUNTARIO_PLANO, 'AS-0089');
     }
 }

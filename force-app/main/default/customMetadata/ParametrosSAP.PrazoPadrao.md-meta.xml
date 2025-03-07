@@ -3,6 +3,70 @@
     <label>Prazo Padrão</label>
     <protected>false</protected>
     <values>
+        <field>PedidoDeCompraBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraComplemento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraHotelPool__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaComplemento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoCancelamento__c</field>
+        <value xsi:type="xsd:double">30.0</value>
+    </values>
+    <values>
         <field>PrazoPadraoPCConversao__c</field>
         <value xsi:type="xsd:double">15.0</value>
     </values>

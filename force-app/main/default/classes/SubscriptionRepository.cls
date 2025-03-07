@@ -755,5 +755,17 @@ public class SubscriptionRepository extends AbstractRepository {
         if (!subs.isEmpty()) return subs[0];
 
         return null;
-    }  
+    }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasParaCancelamentoSAP(Set<Id> contratosIds) {
+      return [SELECT Id, SBQQ__Product__r.IdSAP__c, SBQQ__Contract__c
+              FROM SBQQ__Subscription__c
+              WHERE Status__c NOT IN (:SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE, :SubscriptionPickListsValues.CANCELADO_POR_UPGRADE, 
+                                      :SubscriptionPickListsValues.ATIVO, :SubscriptionPickListsValues.EXPIRADO) AND 
+              SBQQ__Contract__c IN :contratosIds AND
+              Caso_de_cancelamento__r.Status = :CasePickListsValues.FINALIZADO AND
+              Caso_de_cancelamento__r.Assunto__r.Id_externo__c IN (:IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_PLANO, :IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_INVOLUNTARIO_PLANO) AND
+              Caso_de_cancelamento__r.CreatedDate >= THIS_YEAR
+              ORDER BY SBQQ__Contract__c, Data_de_cancelamento__c];
+  }
 }

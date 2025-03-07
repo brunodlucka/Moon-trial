@@ -51,6 +51,10 @@
                 <behavior>Edit</behavior>
                 <field>PrazoPadraoPVRessarcimento__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PrazoPadraoCancelamento__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
