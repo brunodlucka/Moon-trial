@@ -17,7 +17,7 @@ public class SubscriptionRepositoryTest {
         
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, priceBookId);
-        TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
     }
 
     @isTest 
