@@ -12,11 +12,12 @@ public class SubscriptionRepositoryTest {
         PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(priceBookId, produto, 200);
         SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
         SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(cotacao, produto, entradaProduto, 7);
+        linha.SBQQ__Number__c = 1;
 		insert linha;
         
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, priceBookId);
-        TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
     }
 
     @isTest 
