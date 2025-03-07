@@ -250,7 +250,7 @@
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Prioridade1</name>
-            <conditionLogic>(1 AND 3) OR (2 AND 4) OR (2 AND 3)</conditionLogic>
+            <conditionLogic>(1 AND 3) OR (2 AND (3 OR 4))</conditionLogic>
             <conditions>
                 <leftValueReference>inputLead.LeadSource</leftValueReference>
                 <operator>EqualTo</operator>
@@ -262,7 +262,7 @@
                 <leftValueReference>inputLead.LeadSource</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Abandono carrinho</stringValue>
+                    <stringValue>Abandono de carrinho</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
@@ -419,7 +419,7 @@
                 <leftValueReference>inputLead.LeadSource</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Abandono carrinho</stringValue>
+                    <stringValue>Abandono de carrinho</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
