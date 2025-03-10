@@ -4,6 +4,6 @@
     <active>true</active>
     <description>03/07/2024 - Junior Zandrowski
 Validação criada com a finalidade de impedir a alteração manual do Status de um Lead por um vendedor. (Us 7740)</description>
-    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(Status) != &apos;Convertido&apos; &amp;&amp; !BypassValidacao__c &amp;&amp;  $Profile.Name = &apos;Vendedor&apos;</errorConditionFormula>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(Status) != &apos;Convertido&apos; &amp;&amp; TEXT(Status) != &apos;Oportunidade Criada&apos; &amp;&amp; TEXT(Status) != &apos;Não convertido&apos; &amp;&amp; !BypassValidacao__c &amp;&amp;  $Profile.Name = &apos;Vendedor&apos;</errorConditionFormula>
     <errorMessage>Não é possível alterar manualmente o Status de um Lead [VR07_LEAD]</errorMessage>
 </ValidationRule>

@@ -20,6 +20,10 @@
         <default>false</default>
     </values>
     <values>
+        <fullName>Oportunidade Criada</fullName>
+        <default>false</default>
+    </values>
+    <values>
         <fullName>Tentativa de contato</fullName>
         <default>false</default>
     </values>

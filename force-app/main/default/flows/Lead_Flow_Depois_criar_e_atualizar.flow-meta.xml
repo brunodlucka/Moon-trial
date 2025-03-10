@@ -14,7 +14,7 @@
     <decisions>
         <name>CPF_informado_alterado</name>
         <label>CPF informado/alterado?</label>
-        <locationX>600</locationX>
+        <locationX>644</locationX>
         <locationY>1247</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -43,7 +43,7 @@
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>325</locationX>
+        <locationX>347</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_lead_alterado</targetReference>
@@ -69,7 +69,7 @@
         <description>Caso o status do lead tenha sido alterado, a decição resultará em &quot;Sim&quot;.</description>
         <name>decisao_Status_do_lead_alterado</name>
         <label>Status do lead alterado?</label>
-        <locationX>600</locationX>
+        <locationX>644</locationX>
         <locationY>647</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
@@ -94,7 +94,7 @@
     <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
-        <locationX>600</locationX>
+        <locationX>644</locationX>
         <locationY>947</locationY>
         <defaultConnector>
             <targetReference>CPF_informado_alterado</targetReference>
@@ -119,7 +119,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>671</locationX>
+        <locationX>726</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -160,7 +160,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>15/07/2024 - Leonardo Barão
+    <description>26/02/2025 - Otavio Passarelli
+Inclusão do subflow &quot;Lead - Subflow - Preenche índice de ordenação&quot; apenas quando o registro é criado.
+
+15/07/2024 - Leonardo Barão
 Incluindo erro personalizado na tela pro usuário quando ocorrer falha na conversão automática do Lead. Removendo Subflow de vincular o Lead na oportunidade, pois isso está sob responsabilidade da classe LeadConverterController. (7963)
 
 03/07/2024 - Junior Zandrowski
@@ -197,7 +200,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>545</locationX>
+        <locationX>600</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
@@ -227,7 +230,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <description>Esse subflow atualiza o campo &quot;Data da última mudança de status&quot; do lead com a data atual.</description>
         <name>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</name>
         <label>Lead - Subflow - Atualizar data da última mudança de status</label>
-        <locationX>468</locationX>
+        <locationX>512</locationX>
         <locationY>755</locationY>
         <connector>
             <targetReference>Email_alterado</targetReference>
@@ -259,7 +262,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     <subflows>
         <name>Lead_Subflow_Atualizar_email_espelho_2</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
-        <locationX>468</locationX>
+        <locationX>512</locationX>
         <locationY>1055</locationY>
         <connector>
             <targetReference>CPF_informado_alterado</targetReference>
@@ -277,6 +280,9 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <label>Lead - Subflow - Atualizar &quot;Empresa&quot;</label>
         <locationX>50</locationX>
         <locationY>863</locationY>
+        <connector>
+            <targetReference>LeadSubflowPreencheIndiceDeOrdenacao</targetReference>
+        </connector>
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
@@ -306,9 +312,22 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         </outputAssignments>
     </subflows>
     <subflows>
+        <name>LeadSubflowPreencheIndiceDeOrdenacao</name>
+        <label>Lead - Subflow - Preenche índice de ordenação</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
+        <flowName>LeadSubflowPreencheIndiceDeOrdenacao</flowName>
+        <inputAssignments>
+            <name>inputLead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>TarefaSubflowOrquestradorDeTarefas</name>
         <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
-        <locationX>325</locationX>
+        <locationX>347</locationX>
         <locationY>431</locationY>
         <connector>
             <targetReference>Criado_ou_atualizado</targetReference>

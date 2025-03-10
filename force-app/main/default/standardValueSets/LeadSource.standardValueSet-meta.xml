@@ -27,58 +27,63 @@
         <label>Manual</label>
     </standardValue>
     <standardValue>
-        <fullName>Landing page</fullName>
+        <fullName>Cold calling (Adição de Diárias)</fullName>
         <default>false</default>
-        <label>Landing page</label>
+        <label>Cold calling (Adição de Diárias)</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Cold calling (Reativação)</fullName>
+        <default>false</default>
+        <label>Cold calling (Reativação)</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Outras Campanhas</fullName>
+        <default>false</default>
+        <label>Outras Campanhas</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual RD</fullName>
+        <default>false</default>
+        <label>Lead Manual RD</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual Prospecção Externa</fullName>
+        <default>false</default>
+        <label>Lead Manual Prospecção Externa</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual ERRO</fullName>
+        <default>false</default>
+        <label>Lead Manual ERRO</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual CHAT</fullName>
+        <default>false</default>
+        <label>Lead Manual CHAT</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual Receptivo</fullName>
+        <default>false</default>
+        <label>Lead Manual Receptivo</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead manual Indicação</fullName>
+        <default>false</default>
+        <label>Lead manual Indicação</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Retentativa Black Travel</fullName>
+        <default>false</default>
+        <label>Retentativa Black Travel</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Landing  page</fullName>
+        <default>false</default>
+        <label>Landing  page</label>
     </standardValue>
     <standardValue>
         <fullName>Abandono de carrinho</fullName>
         <default>false</default>
         <label>Abandono de carrinho</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Field sales</fullName>
-        <default>false</default>
-        <label>Field sales</label>
-    </standardValue>
-    <standardValue>
-        <fullName>LeadAds</fullName>
-        <default>false</default>
-        <label>LeadAds</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Cold calling</fullName>
-        <default>false</default>
-        <label>Cold calling</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Indicação</fullName>
-        <default>false</default>
-        <label>Indicação</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Adição [Renovação 6 meses]</fullName>
-        <default>false</default>
-        <label>Adição [Renovação 6 meses]</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Reativação [Pandemia]</fullName>
-        <default>false</default>
-        <label>Reativação [Pandemia]</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Reativação [Insatisfação]</fullName>
-        <default>false</default>
-        <label>Reativação [Insatisfação]</label>
-    </standardValue>
-    <standardValue>
-        <fullName>Reativação [Planejamento]</fullName>
-        <default>false</default>
-        <label>Reativação [Planejamento]</label>
-    </standardValue>
-    <standardValue>
-        <fullName>CIPLAN</fullName>
-        <default>false</default>
-        <label>CIPLAN</label>
     </standardValue>
 </StandardValueSet>

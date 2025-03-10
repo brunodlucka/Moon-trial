@@ -2,15 +2,29 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>VR01_LEAD_ImpedirRegressaoStatus</fullName>
     <active>true</active>
-    <description>O status de um lead não pode ser regredido.</description>
+    <description>Otavio Passarelli - 29/01/25
+
+Ajuste na regra para considerar o status &quot;Oportunidade Criada&quot;.
+
+
+Desconhecido:
+
+O status de um lead não pode ser regredido.</description>
     <errorConditionFormula>AND(
 	AND(
 		!$User.Ignorar_regras_de_validacao__c,
+                !BypassValidacao__c,
 		ISCHANGED(Status)
 	),
 	OR(
 		ISPICKVAL(PRIORVALUE(Status), &apos;Não convertido&apos;),
-		ISPICKVAL(PRIORVALUE(Status), &apos;Convertido&apos;)
+		ISPICKVAL(PRIORVALUE(Status), &apos;Convertido&apos;),
+		
+
+                AND(
+                    ISPICKVAL(PRIORVALUE(Status), &apos;Oportunidade Criada&apos;), 
+                    NOT(ISPICKVAL(PRIORVALUE(Status), &apos;Não convertido&apos;)), ISPICKVAL(PRIORVALUE(Status), &apos;Convertido&apos;)
+		)
 	) 
 )</errorConditionFormula>
     <errorMessage>O status do lead não pode ser regredido [VR01_LEAD]</errorMessage>
