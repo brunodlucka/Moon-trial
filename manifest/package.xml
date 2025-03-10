@@ -23,6 +23,8 @@
 		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
 		<members>CalcularAbatimentoAssinaturaUseCase</members>
 		<members>CalcularAbatimentoAssinaturaUseCaseTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
 		<members>CartaDeCreditoRepository</members>
 		<members>CartaDeCreditoRepositoryTest</members>
 		<members>ContactRepository</members>
