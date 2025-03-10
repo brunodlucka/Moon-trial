@@ -7,7 +7,6 @@ public class ItemDeManutencaoTipoDeRegistro {
     public static final Id DESCONTO_RETENCAO;
     public static final Id ABATIMENTO_MENSALIDADE;
     public static final Id ABATIMENTO_MULTA;
-    public static final Id DIARIAS_NAO_UTILIZADAS;
     public static final Id DIARIAS_REDUZIDAS;
 
     static {
@@ -21,7 +20,6 @@ public class ItemDeManutencaoTipoDeRegistro {
         DESCONTO_RETENCAO = tipoDeRegistroPorNome.get('Desconto_retencao').getRecordTypeId();
         ABATIMENTO_MENSALIDADE = tipoDeRegistroPorNome.get('Abatimento_mensalidade').getRecordTypeId();
         ABATIMENTO_MULTA = tipoDeRegistroPorNome.get('Abatimento_multa').getRecordTypeId();
-        DIARIAS_NAO_UTILIZADAS = tipoDeRegistroPorNome.get('Diarias_nao_utilizadas').getRecordTypeId();
         DIARIAS_REDUZIDAS = tipoDeRegistroPorNome.get('Diarias_reduzidas').getRecordTypeId();
     }
 }

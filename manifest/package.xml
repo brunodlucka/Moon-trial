@@ -120,6 +120,10 @@
 		<name>Flow</name>
 	</types>
 	<types>
+		<members>Item_de_manutencao__c.Diarias_reduzidas</members>
+		<name>RecordType</name>
+	</types>
+	<types>
 		<members>PostDescontoRetencaoSAPResource</members>
 		<name>StaticResource</name>
 	</types>
