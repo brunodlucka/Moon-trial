@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>LayoutCompactoContratosGeral</compactLayoutAssignment>
+    <label>Contrato</label>
+    <picklistValues>
+        <picklist>QuartosContratados__c</picklist>
+        <values>
+            <fullName>DBL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SGL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TPL</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RegimeDeAlimentacao__c</picklist>
+        <values>
+            <fullName>All Inclusive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Café da manhã</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAP %28Almoço%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAP %28Cliente escolhe%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAP %28Jantar%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TipoDeEmpreendimento__c</picklist>
+        <values>
+            <fullName>Hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hotel Fazenda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pousada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resort</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

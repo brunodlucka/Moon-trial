@@ -226,7 +226,7 @@
         <fields>NAME</fields>
         <fields>DataDaVisita__c</fields>
         <fields>Observacoes__c</fields>
-        <relatedList>VisitasTecnicas__c.Hotel__c</relatedList>
+        <relatedList>ItensHotelaria__c.Hotel__c</relatedList>
         <sortField>DataDaVisita__c</sortField>
         <sortOrder>Desc</sortOrder>
     </relatedLists>
