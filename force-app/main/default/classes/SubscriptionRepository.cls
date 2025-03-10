@@ -565,7 +565,8 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
         CreatedDate,
-        SBQQ__StartDate__c
+        SBQQ__StartDate__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c
       FROM SBQQ__Subscription__c
       WHERE
         SBQQ__QuoteLine__c IN :linhasDeCotacaoIds

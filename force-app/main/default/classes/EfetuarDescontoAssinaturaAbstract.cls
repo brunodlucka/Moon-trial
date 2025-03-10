@@ -27,7 +27,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     protected Decimal ciclosDescontados;
     protected Decimal ciclosPagos;
 
-    protected Set<Integer> parcelinhasParaDescontar;
+    protected Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar;
 
     public EfetuarDescontoAssinaturaAbstract(Id assinaturaId, Id casoId, Decimal ciclosDescontados) {
         this.log = new Log();
@@ -37,7 +37,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         this.descontoAssinaturaVindiCallout = new DescontoAssinaturaVindiCallout(this.log);
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
 
-        this.parcelinhasParaDescontar = new Set<Integer>();
+        this.parcelinhasParaDescontar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
 
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
         this.subRepo = new SubscriptionRepository();
@@ -116,7 +116,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
 
                     if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
                         ciclosParaUtilizacao--;
-                        this.parcelinhasParaDescontar.add(parcelinha.InstlmntID);
+                        this.parcelinhasParaDescontar.put(parcelinha.InstlmntID, null);
                     } else {
                         // se eu ja tiver consumido um ciclo de desconto e por ventura o proximo nao tiver saldo, quebra o processo.
                         if (ciclosParaUtilizacao != this.ciclosDescontados) {

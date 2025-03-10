@@ -51,7 +51,7 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
         System.debug('Valor pago delta: ' + valorPagoDelta);
         Decimal ciclosPagosDelta = this.fatura.ciclosPagos - ciclosPagoRecente;
         System.debug('ciclos pagos delta: ' + ciclosPagosDelta);
-        Decimal novoValorCredito = valorPagoDelta - (this.assinatura.SBQQ__NetPrice__c * (diariasContratadas() - this.diariasAlteradas) / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * ciclosPagosDelta);
+        Decimal novoValorCredito = valorPagoDelta - (obterValorUnitarioVindi() * (diariasContratadas() - this.diariasAlteradas) / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * ciclosPagosDelta);
         System.debug('novo valor de credito: ' + novoValorCredito);
         this.resultado.credito = novoValorCredito < 0 ? 0 : novoValorCredito;
     }

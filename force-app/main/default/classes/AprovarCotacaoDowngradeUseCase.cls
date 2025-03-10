@@ -73,6 +73,7 @@ public class AprovarCotacaoDowngradeUseCase {
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
         Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
         Item_de_manutencao__c itemDeManutencaoValoresPagos;
+        Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
         
         Carta_de_Credito__c cartaDeCredito;
         List<Resgate_de_Credito__c> resgatesDeCredito;
@@ -135,6 +136,8 @@ public class AprovarCotacaoDowngradeUseCase {
                     this.itemDeManutencaoValoresPagos = item;
                 else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA) 
                     this.itemDeManutencaoAbatimentoMulta = item;
+                else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS)
+                    this.itemDeManutencaoDiariasReduzidas = item;
                 else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE) {
                     if (item.Assinatura__c == this.assinaturaAtual.Id) 
                         this.itemDeManutencaoAbatimentoMensalProdutoAtual = item;
@@ -169,6 +172,7 @@ public class AprovarCotacaoDowngradeUseCase {
                 this.quoteLineDowngrade,
                 this.itemDeManutencaoMulta,
                 this.itemDeManutencaoValoresPagos,
+                this.itemDeManutencaoDiariasReduzidas,
                 this.cartaDeCredito,
                 this.resgatesDeCredito, 
                 this.log);
@@ -228,6 +232,7 @@ public class AprovarCotacaoDowngradeUseCase {
             if (this.itemDeManutencaoAbatimentoMensalProdutoAtual != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoAtual);
             if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoNovo);
             if (this.itemDeManutencaoAbatimentoMulta != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMulta);
+            if (this.itemDeManutencaoDiariasReduzidas != null) this.itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
             if (!this.itensDeManutencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDeManutencao);
             if (!this.itensDescontoRetencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDescontoRetencao);
         }

@@ -82,6 +82,20 @@ public class ItemDeManutencaoFactory {
         return itemDeManutencao;
     }
 
+    public Item_de_manutencao__c definirItemDiariasReduzidas(Decimal valorUnitario, Integer quantidade, Integer cicloAtual, Integer ciclosTotais) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS;
+        itemDeManutencao.Quantidade__c = quantidade;
+        itemDeManutencao.Valor__c = valorUnitario;
+        itemDeManutencao.ValorTotal__c = quantidade * valorUnitario;
+        itemDeManutencao.CiclosUtilizados__c = cicloAtual;
+        itemDeManutencao.CiclosTotais__c = ciclosTotais;
+        itemDeManutencao.ValorLiquido__c = (valorUnitario / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
+
+        return itemDeManutencao;
+    }
+
     public void definirQuoteLineReferencia(Id quoteLineId) {
         this.itemDeManutencaoDefault.QuoteLine__c = quoteLineId;
     }

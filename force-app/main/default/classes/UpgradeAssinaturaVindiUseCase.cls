@@ -62,8 +62,8 @@ public class UpgradeAssinaturaVindiUseCase {
 
     private String inserirProdutoUpgradeCallout() {
         ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-        Decimal valorMensal = this.linhaUpgrade.SBQQ__NetPrice__c * this.linhaUpgrade.SBQQ__Quantity__c / this.linhaUpgrade.SBQQ__DefaultSubscriptionTerm__c;
-        pricingSchema.price = valorMensal / this.linhaUpgrade.SBQQ__Quantity__c;
+        Decimal valorMensal = (this.linhaUpgrade.SBQQ__NetPrice__c / this.linhaUpgrade.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
+        pricingSchema.price = valorMensal;
         pricingSchema.schema_type = POR_UNIDADE;
 
         ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();

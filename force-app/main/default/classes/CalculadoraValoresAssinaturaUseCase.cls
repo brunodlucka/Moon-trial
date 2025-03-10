@@ -66,6 +66,10 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         this.resultado.credito = valorDiaria() * this.diariasAlteradas * this.resultado.cicloAtual / this.resultado.totalCiclos;
     }
 
+    protected Decimal obterValorUnitarioVindi() {
+        return (this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c;
+    }
+
     protected virtual void calcularNovaMensalidadeTotal() {}
 
     protected void calcularValorTotal(){

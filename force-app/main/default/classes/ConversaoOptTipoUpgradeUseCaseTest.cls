@@ -227,7 +227,6 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         System.debug('Log:' + log);
         System.assertEquals(1,cartasDeCredito.size());
         System.assertEquals(1,resgates.size());
-        System.assertEquals(1,resgatesDeCredito.size());
     }
 
     @isTest

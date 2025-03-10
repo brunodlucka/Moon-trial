@@ -13,6 +13,7 @@ public class GerarParcelaSAPUseCase {
 
     AssetRepository diariaRepo;
     ParcelaSAPCallout parcelaSAPCallout;
+    PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     Log log;
     Account conta;
     Contract contrato;
@@ -27,12 +28,16 @@ public class GerarParcelaSAPUseCase {
 
     Boolean evitarSaveLog = false;
 
+    Decimal valorMensalSAP = 0;
+    Decimal valorMensalVindi = 0;
+
     public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token) {
         this.conta = conta;
         this.linhas = linhas;
         this.contrato = contrato;
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
     }
 
     public GerarParcelaSAPUseCase habilitarConsultaDeParcelaCriada() {
@@ -58,6 +63,7 @@ public class GerarParcelaSAPUseCase {
                 if(!verificarSeParcelaJaExiste(parcela)) {
                     try {
                         parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                        lancarDescontoDeArredondamentoParcelao(parcela);
                     } catch (Exception ex) {
                         String message = ex.getMessage();
 
@@ -160,45 +166,78 @@ public class GerarParcelaSAPUseCase {
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
-        item.Quantity = 1;
-        item.UnitPrice = obterUnitPrice(linha);
+        item.Quantity = linha.SBQQ__Quantity__c.intValue();
+        item.UnitPrice = linha.SBQQ__NetPrice__c;
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
         item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
         item.CostingCode = COSTING_CODE;
-        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 
         if(linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
-
+            parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
             parcela.PaymentGroupCode = 25;
 
-            List<ParcelaSAPCallout.Parcelinha> parcelinhas = montarParcelinhas(linha, contrato);
+            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
 
-            parcela.DocumentInstallments = parcelinhas;
+            Decimal valorUnidade = (linha.SBQQ__NetPrice__c / linha.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
+            this.valorMensalVindi = valorUnidade * linha.SBQQ__Quantity__c;
+
+            Decimal valorTotalCabecalho = linha.SBQQ__NetPrice__c * linha.SBQQ__Quantity__c;
+            Decimal valorTotalParcelinhas = 0;
+
+            for(Integer i = 0; i < linha.CiclosDePagamento__c; i++){
+                ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+                parcelinha.Total = linha.Valor_Mensal__c;
+                parcelinha.DueDate = dataVencimento.addMonths(i);
+                parcela.DocumentInstallments.add(parcelinha);
+                valorTotalParcelinhas += parcelinha.Total;
+            }            
+
+            // ajusta a ultima parcela para contornar problema de arredondamento no rateio de valores entre as parcelinhas
+            Decimal diferencaIncremento = valorTotalCabecalho - valorTotalParcelinhas;
+            parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - 1).Total += diferencaIncremento; 
         }
+
+        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{ item };
 
         return parcela;
     }
 
-    private List<ParcelaSAPCallout.Parcelinha> montarParcelinhas(SBQQ__QuoteLine__c linha, Contract contrato){
-        
-        Decimal valorMensal = linha.Valor_Mensal__c;
-        Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+    private void lancarDescontoDeArredondamentoParcelao(ParcelaSAPCallout.Parcela parcela) {
+        PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+        List<PagamentosRecebidosSAPCallout.PaymentInvoices> listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
 
-        List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+        Decimal totalDesconto = 0;
 
-        for(Integer i = 0; i < linha.CiclosDePagamento__c; i++){
-            ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
-            parcelinha.Total = valorMensal;
-            parcelinha.DueDate = dataVencimento.addMonths(i);
-
-            parcelinhas.add(parcelinha);
+        for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
+            Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
+            totalDesconto += valorDesc;
+            
+            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+            paymentInvoices.DocEntry = parcela.DocEntry;
+            paymentInvoices.InvoiceType = 'it_Invoice';
+            paymentInvoices.SumApplied = valorDesc;
+            paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
+            paymentInvoices.DistributionRule = '11212200';
+            listParcelinhas.add(paymentInvoices);
         }
-        
-        return parcelinhas;
+
+        if (!listParcelinhas.isEmpty()) {
+            desconto.CardCode = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
+            desconto.BPLID = 1;
+            desconto.DocType  = 'C';
+            desconto.DocDate = String.valueOf(Datetime.now());
+            desconto.DueDate = String.valueOf(Datetime.now());
+            desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+            desconto.CashAccount = '441010002';
+            desconto.CashSum = totalDesconto;
+            desconto.JournalRemarks = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
+            desconto.PaymentInvoices = listParcelinhas;
+            this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
+        }
     }
 
     private Boolean linhaDeRecorrencia(SBQQ__QuoteLine__c linha) {

@@ -6,7 +6,7 @@ Indica a quantidade de ciclos acordada com o cliente para um contrato. Atualment
     <externalId>false</externalId>
     <formula>IF
 (
-	SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c &gt; 0,
+	SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c &gt; 0 &amp;&amp; NOT(ISPICKVAL(SBQQ__Quote__r.SBQQ__Type__c, &apos;Upgrade de Plano&apos;)),
 	SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c,
 	SBQQ__DefaultSubscriptionTerm__c
 )</formula>

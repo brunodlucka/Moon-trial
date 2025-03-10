@@ -209,6 +209,9 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         itemValoresPagos.CartaDeCredito__c = cartaCredito.Id;
         insert itemValoresPagos;
 
+        Item_de_manutencao__c itemDiariasReduzidas = factoryItem.definirItemDiariasReduzidas(200, 2, 2, 12);
+        insert itemDiariasReduzidas;
+
         Item_de_manutencao__c itemAbatMensal = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 5, 100, 20);
         insert itemAbatMensal;
 

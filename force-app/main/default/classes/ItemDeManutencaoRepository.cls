@@ -233,16 +233,25 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         Name,
                         Assinatura__c,
                         Caso__c,
+                        Assunto__r.Name,
                         Conta__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
                         CiclosTotais__c,
                         CiclosUtilizados__c,
                         CiclosRestantes__c,
+                        Quantidade__c,
                         ValorUtilizado__c,
                         ValorPercentual__c,
                         Valor__c,
                         ValorTotal__c,
+                        ValorLiquido__c,
                         RecordTypeId,
-                        CartaDeCredito__c
+                        CartaDeCredito__c,
+                        CartaDeCredito__r.Caso__r.Assunto_do_Caso__c,
+                        DocEntry__c,
+                        DocNum__c,
+                        TransNum__c
                     FROM Item_de_manutencao__c
                     WHERE Caso__c =: casoId];
     }    

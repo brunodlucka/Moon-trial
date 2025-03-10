@@ -78,8 +78,8 @@ public class DowngradeAssinaturaVindiUseCase {
 
     private String inserirProdutoDowngradeCallOut() {
         ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-        Decimal valorMensal = this.quoteLineDowngrade.SBQQ__NetPrice__c * this.quoteLineDowngrade.SBQQ__Quantity__c / this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c;
-        pricingSchema.price = valorMensal / this.quoteLineDowngrade.SBQQ__Quantity__c;
+        Decimal valorMensal = (this.quoteLineDowngrade.SBQQ__NetPrice__c / this.quoteLineDowngrade.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
+        pricingSchema.price = valorMensal;
         pricingSchema.schema_type = POR_UNIDADE;
 
         ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
@@ -116,17 +116,17 @@ public class DowngradeAssinaturaVindiUseCase {
         DescontoAssinaturaVindiCallout.DiscountResponse response;
 
         if (this.itemDeManutencaoAbatimentoMensalProdutoAtual != null) {
-            response = aplicarDescontoVindi(this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoAtual.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMensalProdutoAtual.CiclosTotais__c.intValue());
+            response = aplicarDescontoVindi(this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoAtual.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMensalProdutoAtual.CiclosTotais__c.intValue());
             this.itemDeManutencaoAbatimentoMensalProdutoAtual.IdVindi__c = response?.discount?.id;
         }
 
         if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) {
-            response = aplicarDescontoVindi(this.quoteLineDowngrade.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoNovo.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMensalProdutoNovo.CiclosTotais__c.intValue());
+            response = aplicarDescontoVindi(this.quoteLineDowngrade.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoNovo.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMensalProdutoNovo.CiclosTotais__c.intValue());
             this.itemDeManutencaoAbatimentoMensalProdutoNovo.IdVindi__c = response?.discount?.id;
         }
 
         if (this.itemDeManutencaoAbatimentoMulta != null) {
-            response = aplicarDescontoVindi(this.itemDeManutencaoMulta.IdVindi__c, this.itemDeManutencaoAbatimentoMulta.Valor__c.setScale(2, RoundingMode.DOWN), this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c.intValue());
+            response = aplicarDescontoVindi(this.itemDeManutencaoMulta.IdVindi__c, this.itemDeManutencaoAbatimentoMulta.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c.intValue());
             this.itemDeManutencaoAbatimentoMulta.IdVindi__c = response?.discount?.id;
         }
     }

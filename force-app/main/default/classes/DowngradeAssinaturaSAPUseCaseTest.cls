@@ -250,6 +250,8 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         Item_de_manutencao__c itemValorPago = factoryItem.definirItemValoresPagos(500, 2, 7, 200);
         itemValorPago.CartaDeCredito__c = cartaCredito.Id;
 
+        Item_de_manutencao__c itemDiariasReduzidas = factoryItem.definirItemDiariasReduzidas(200, 2, 2, 12);
+
         Item_de_manutencao__c itemAbatimento = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 100, 50);
         insert itemAbatimento;
 
@@ -305,7 +307,7 @@ public class DowngradeAssinaturaSAPUseCaseTest {
 
         Test.startTest();
         new DowngradeAssinaturaSAPUseCase(assinaturaAtual, assinaturaDowngrade, quoteLineAtual, 
-                                            quoteLineDowngrade, itemMulta, itemValorPago, cartaCredito, 
+                                            quoteLineDowngrade, itemMulta, itemValorPago, itemDiariasReduzidas, cartaCredito, 
                                             resgatesDeCredito, log).executar();
         Test.stopTest();
 

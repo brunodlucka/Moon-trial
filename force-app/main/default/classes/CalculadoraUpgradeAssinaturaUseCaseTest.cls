@@ -16,9 +16,12 @@ public class CalculadoraUpgradeAssinaturaUseCaseTest {
         
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, produto, pricebookEntry, 7);
         linhaBasico.IdVindiItemAssinatura__c = '799523';
+        linhaBasico.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linhaBasico;
         
-        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linhaBasico);
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaBasico);
+        assinatura.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
+        insert assinatura;
         
 		Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ConsultaFaturaVindi';
