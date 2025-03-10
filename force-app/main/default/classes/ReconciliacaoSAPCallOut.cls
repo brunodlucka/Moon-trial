@@ -23,7 +23,7 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         };
     }
 
-    public Reconciliation montarCorpoComParcelinhas(ComandoInterface comando, Set<Integer> parcelinhasParaDescontar) {
+    public Reconciliation montarCorpoComParcelinhas(ComandoInterface comando, Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar) {
         Reconciliation reconciliacao = new Reconciliation();
 
         reconciliacao.ReconDate = String.valueOf(Date.today());
@@ -31,9 +31,11 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         reconciliacao.InternalReconciliationOpenTransRows = new List<InternalReconciliationOpenTransRow>();
 
         Decimal valorParaAbaterParcelinha = (comando.getReconcileAmount() / parcelinhasParaDescontar.size()).setScale(6, RoundingMode.DOWN);
-        Decimal valorRecalculado = valorParaAbaterParcelinha * parcelinhasParaDescontar.size();
+        Decimal valorRecalculado = 0;
 
-        for (Integer numParcelinha : parcelinhasParaDescontar) {
+        for (Integer numParcelinha : parcelinhasParaDescontar.keySet()) {
+            ParcelaSAPCallout.Parcelinha parcelinha = parcelinhasParaDescontar.get(numParcelinha);
+
             InternalReconciliationOpenTransRow dadosParcelao = new InternalReconciliationOpenTransRow();
             dadosParcelao.ShortName = comando.getShortName();
             dadosParcelao.SrcObjTyp = '13';
@@ -42,7 +44,12 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
             dadosParcelao.SrcObjAbs = comando.getSrcObjAbsParcelaUnica();
             dadosParcelao.TransId = comando.getTransIdParcelaUnica();
             dadosParcelao.CreditOrDebit = 'codCredit';
-            dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+
+            if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+            else dadosParcelao.ReconcileAmount = parcelinha.Total;
+
+            valorRecalculado += dadosParcelao.ReconcileAmount;
+            
             reconciliacao.InternalReconciliationOpenTransRows.add(dadosParcelao);
         }
         
@@ -131,7 +138,7 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
     }
 
-    public ReconciliationResponse criarReconciliacaoPorParcelinha(ComandoInterface comando, Set<Integer> parcelinhasParaDescontar) {
+    public ReconciliationResponse criarReconciliacaoPorParcelinha(ComandoInterface comando, Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriarReconciliacaoSAP')

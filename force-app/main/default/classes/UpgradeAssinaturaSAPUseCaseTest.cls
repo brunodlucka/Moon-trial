@@ -124,6 +124,9 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         itemValorPago.CartaDeCredito__c = carta1.Id;
         insert itemValorPago;
 
+        Item_de_manutencao__c itemDiariasReduzidas = new ItemDeManutencaoFactory(assinaturaAtual, caso).definirItemDiariasReduzidas(200, 4, 2, 12);
+        insert itemDiariasReduzidas;
+
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c();
@@ -240,6 +243,8 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         SBQQ__QuoteLine__c quoteLineAtual = obterQuoteLineAtual();
         SBQQ__QuoteLine__c quoteLineUpgrade = obterQuoteLineUpgrade();
         Item_de_manutencao__c imVp = new ItemDeManutencaoRepository().obterItemDeManutencaoValoresPagosMaisRecente(assinaturaAtual.Id);
+        Item_de_manutencao__c imDr = [SELECT Id, Conta__c, Quantidade__c, ValorLiquido__c FROM Item_de_manutencao__c WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
+        
         Carta_de_Credito__c carta = new CartaDeCreditoRepository().obterPorId(imVp.CartaDeCredito__c);
         List<Resgate_de_Credito__c> resgatesCredito = new ResgateDeCreditoRepository().obterResgatesDeCreditoParaReconciliacao(carta.Id);
         Log log = new Log();
@@ -249,7 +254,7 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         insert descRetencao;
 
         Test.startTest();
-        new UpgradeAssinaturaSAPUseCase(assinaturaAtual, assinaturaUpgrade, quoteLineAtual, quoteLineUpgrade, imVp, carta, resgatesCredito, log).executar();
+        new UpgradeAssinaturaSAPUseCase(assinaturaAtual, assinaturaUpgrade, quoteLineAtual, quoteLineUpgrade, imVp, imDr, carta, resgatesCredito, log).executar();
         Test.stopTest();
 
         Assert.isNotNull(quoteLineUpgrade.DocEntry__c, 'O DocEntry da criação do parcelão deve estar preenchido');
@@ -271,7 +276,7 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         Log log = new Log();
 
         Test.startTest();
-        new UpgradeAssinaturaSAPUseCase(assinaturaAtual, assinaturaUpgrade, quoteLineAtual, quoteLineUpgrade, null, null, null, log).executar();
+        new UpgradeAssinaturaSAPUseCase(assinaturaAtual, assinaturaUpgrade, quoteLineAtual, quoteLineUpgrade, null, null, null, null, log).executar();
         Test.stopTest();
 
         Assert.isNotNull(quoteLineUpgrade.DocEntry__c, 'O DocEntry da criação do parcelão deve estar preenchido');

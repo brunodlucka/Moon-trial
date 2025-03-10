@@ -121,6 +121,8 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public String DocDate;
         public String DocDueDate;
+        public String Comments;
+        public String JournalMemo;
 
         public String DocType = 'I';
         public String ControlAccount = '215040001';

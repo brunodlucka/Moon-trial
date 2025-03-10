@@ -46,13 +46,18 @@ public class CalcularAbatimentoAssinaturaUseCase {
 
         if (linhaProdutoNovo != null) 
             this.assinaturaNova = this.subRepo.obterPorLinhasDeCotacao(new Set<Id> { linhaProdutoNovo.Id })[0];
+
+        System.debug('entrada na calc abatimento...');
+        System.debug(this.linhaProdutoNovo);
+        System.debug(this.ciclosRestantes);
+        System.debug(this.novaQuantidadeDiariasProdutoNovo);
     }
 
     public void executar() {   
         // cria o item de manutencao de abatimento para o produto atual que sofreu downgrade
         if (this.novaQuantidadeDiariasProdutoAtual != null && this.novaQuantidadeDiariasProdutoAtual > 0) {
             this.factoryItem = new ItemDeManutencaoFactory(this.assinaturaAtual, this.casoManutencao);
-            Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoAtual, this.novaQuantidadeDiariasProdutoAtual);
+            Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoAtual, this.novaQuantidadeDiariasProdutoAtual, this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c.intValue());
             Decimal valorTotalAbatimento = (amount * this.ciclosRestantes).setScale(2);
             this.itemDeManutencaoAbatimentoMensalidadeProdutoAtual = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, this.ciclosRestantes, valorTotalAbatimento, amount);
             this.valorCreditoGerado -= valorTotalAbatimento;
@@ -62,7 +67,7 @@ public class CalcularAbatimentoAssinaturaUseCase {
         if (this.valorCreditoGerado > 0) {
             if (this.novaQuantidadeDiariasProdutoNovo != null && this.novaQuantidadeDiariasProdutoNovo > 0) {
                 this.factoryItem = new ItemDeManutencaoFactory(this.assinaturaNova, this.casoManutencao);
-                Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoNovo, this.novaQuantidadeDiariasProdutoNovo);
+                Decimal amount = calcularValorAbatimentoMensal(this.linhaProdutoNovo, this.novaQuantidadeDiariasProdutoNovo, this.ciclosRestantes);
                 Decimal valorTotalAbatimento = (amount * this.ciclosRestantes).setScale(2);
                 this.itemDeManutencaoAbatimentoMensalidadeProdutoNovo = this.factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, this.ciclosRestantes, valorTotalAbatimento, amount);
                 this.valorCreditoGerado -= valorTotalAbatimento;
@@ -79,12 +84,13 @@ public class CalcularAbatimentoAssinaturaUseCase {
     }
 
     // valor de abatimento nas mensalidades restantes
-    private Decimal calcularValorAbatimentoMensal(SBQQ__QuoteLine__c linhaProduto, Integer novaQuantidadeDiarias) {
-        if ((linhaProduto.SBQQ__NetPrice__c / this.ciclosRestantes) * novaQuantidadeDiarias > (this.valorCreditoGerado / this.ciclosRestantes)) {
+    private Decimal calcularValorAbatimentoMensal(SBQQ__QuoteLine__c linhaProduto, Integer novaQuantidadeDiarias, Integer ciclos) {
+        Decimal valorMensalVindi = obterNovoValorMensalVindi(linhaProduto.SBQQ__NetPrice__c, ciclos, novaQuantidadeDiarias);
+        if (valorMensalVindi > this.valorCreditoGerado / this.ciclosRestantes) {
             return this.valorCreditoGerado / this.ciclosRestantes;
         }
 
-        return (linhaProduto.SBQQ__NetPrice__c / this.ciclosRestantes) * novaQuantidadeDiarias;
+        return valorMensalVindi;
     }
 
     // valor de abatimento na multa
@@ -94,5 +100,9 @@ public class CalcularAbatimentoAssinaturaUseCase {
         }
 
         return this.valorMulta / this.ciclosRestantes;
+    }
+
+    private Decimal obterNovoValorMensalVindi(Decimal valorUnitario, Integer ciclosTotais, Integer novaQuantidadeDiarias) {
+        return (valorUnitario / ciclosTotais).setScale(2, RoundingMode.DOWN) * novaQuantidadeDiarias;
     }
 }

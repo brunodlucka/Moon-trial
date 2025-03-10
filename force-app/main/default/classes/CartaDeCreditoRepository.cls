@@ -22,6 +22,7 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 Conta__r.Numero_do_Documento_2__c,
                 Caso__c,
                 Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                Caso__r.Assunto_do_Caso__c,
             	DocEntry_SAP__c,
             	TransNum_SAP__c,
             	TransNum_para_diarias_utilzadas__c

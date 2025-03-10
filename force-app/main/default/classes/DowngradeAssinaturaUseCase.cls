@@ -25,6 +25,7 @@ public class DowngradeAssinaturaUseCase {
     Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
     Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidadeProdutoNovo;
     Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
+    Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
 
     ContactRepository contactRepo;
     ProductRepository productRepo;
@@ -154,6 +155,9 @@ public class DowngradeAssinaturaUseCase {
             itensDeManutencao.add(this.itemDeManutencaoMulta);
         }
 
+        this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(this.assinaturaAtual.SBQQ__NetPrice__c, this.parametros.quantidadeDiariasDowngrade, this.parametros.cicloAtual, this.parametros.totalCiclos);
+        itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
+
         if (!itensDeManutencao.isEmpty()) this.itemDeManutRepo.cadastrar(itensDeManutencao);
     }    
 
@@ -164,7 +168,7 @@ public class DowngradeAssinaturaUseCase {
         if (this.parametros.diariasRestantesContratadasDoPlanoAtual > 0) {
             for (Item_de_manutencao__c desconto : descontosRetencao) {
                 Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
-                Decimal novoValorTotal = this.assinaturaAtual.SBQQ__NetPrice__c * this.parametros.diariasRestantesContratadasDoPlanoAtual / this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+                Decimal novoValorTotal = obterValorMensalVindi() * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
                 desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
                 desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
                 descontosRetencaoParaAtualizar.add(desconto);
@@ -172,6 +176,10 @@ public class DowngradeAssinaturaUseCase {
         }
 
         if (!descontosRetencaoParaAtualizar.isEmpty()) this.itemDeManutRepo.atualizar(descontosRetencaoParaAtualizar);
+    }
+
+    private Decimal obterValorMensalVindi() {
+        return (this.assinaturaAtual.SBQQ__NetPrice__c / this.assinaturaAtual.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.parametros.diariasRestantesContratadasDoPlanoAtual;
     }
 
     private void criarCotacao() {
@@ -296,6 +304,8 @@ public class DowngradeAssinaturaUseCase {
         public String idDoCaso { get; set; }
         public Integer ciclosPagos { get; set; }
         public Decimal valorPago { get; set; }
+        public Integer cicloAtual { get; set; }
+        public Integer totalCiclos { get; set; }
 
         public Decimal totalMultas() {
             return this.multaNaoCompensatoria ?? 0 + this.multaPermanenciaMinima ?? 0;

@@ -44,6 +44,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
         Item_de_manutencao__c itemDeManutencaoValoresPagos;
+        Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
         
         Carta_de_Credito__c cartaDeCredito;
         List<Resgate_de_Credito__c> resgatesDeCredito;
@@ -307,6 +308,9 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
                     itensDeManutencao.add(this.itemDeManutencaoValoresPagos);
                 }
             }
+
+            this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(this.subscriptionAntiga.SBQQ__NetPrice__c, this.quoteLineUpgrade.SBQQ__Quantity__c.intValue(), outputCalc.cicloAtual, outputCalc.totalCiclos);
+            itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
     
             if (!itensDeManutencao.isEmpty()) this.itemDeManutRepo.cadastrar(itensDeManutencao);
         }    

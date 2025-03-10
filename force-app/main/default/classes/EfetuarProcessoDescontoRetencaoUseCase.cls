@@ -13,7 +13,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             super(parametroProcesso.idAssinatura, parametroProcesso.idCaso, parametroProcesso.ciclosDescontados);
             this.parametroProcesso = parametroProcesso;
 
-            this.valorMensalDesconto = this.assinatura.Valor_Total_Liquido_da_Assinatura__c / this.assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c * (this.parametroProcesso.descontoAplicado / 100);
+            this.valorMensalDesconto = obterValorMensalVindi() * (this.parametroProcesso.descontoAplicado / 100);
             this.valorTotalDesconto = this.valorMensalDesconto * this.ciclosDescontados;
             
             this.itemDeManutencao = this.factoryItemManut.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, this.ciclosDescontados, this.valorTotalDesconto, this.parametroProcesso.descontoAplicado, this.valorTotalDesconto / this.ciclosDescontados);
@@ -21,6 +21,10 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
 
         public void execute(QueueableContext context) {
             executar();
+        }
+
+        public Decimal obterValorMensalVindi() {
+            return (this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.assinatura.SBQQ__Quantity__c;
         }
 
         protected override void atualizarCaso() { }
@@ -56,7 +60,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
     
             if (this.parcelinhasParaDescontar != null) {
-                for (Integer numParcelinha : this.parcelinhasParaDescontar) {
+                for (Integer numParcelinha : this.parcelinhasParaDescontar.keySet()) {
                     PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
                     paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;
                     paymentInvoices.InvoiceType = 'it_Invoice';

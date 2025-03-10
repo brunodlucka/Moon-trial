@@ -91,7 +91,9 @@ public class ReconciliacaoSAPCallOutTest {
         mockReconciliacao.setStaticResource('PostReconciliacaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/InternalReconciliations', mockReconciliacao);
 
-        Set<Integer> parcelinhasParaDescontar = new Set<Integer> { 1, 2 };
+        Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
+        parcelinhasParaDescontar.put(1, null);
+        parcelinhasParaDescontar.put(2, null);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

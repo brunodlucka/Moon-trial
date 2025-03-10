@@ -29,6 +29,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     Item_de_manutencao__c itemDeManutencaoValoresPagos;
     Item_de_manutencao__c itemDeManutencaoAbatimentoMensalidade;
     Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
+    Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
     
 
     public EfetuarReducaoAssinaturaUseCase(ParametroProcesso parametros) {
@@ -125,6 +126,9 @@ public class EfetuarReducaoAssinaturaUseCase {
             itensDeManutencao.add(this.itemDeManutencaoMulta);
         }
 
+        this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(assinatura.SBQQ__NetPrice__c, this.parametros.diariasAlteradas, this.parametros.cicloAtual, this.parametros.totalCiclos);
+        itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
+
         if (!itensDeManutencao.isEmpty()) this.itemDeManutRepo.cadastrar(itensDeManutencao);
     }
 
@@ -168,13 +172,17 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         for (Item_de_manutencao__c desconto : descontosRetencao) {
             Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
-            Decimal novoValorTotal = assinatura.SBQQ__NetPrice__c * this.parametros.novaQuantidadeDiarias() / assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+            Decimal novoValorTotal = obterValorMensalVindi(assinatura) * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
             desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
             desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
             descontosRetencaoParaAtualizar.add(desconto);
         }
 
         if (!descontosRetencaoParaAtualizar.isEmpty()) this.itemDeManutRepo.atualizar(descontosRetencaoParaAtualizar);
+    }
+
+    private Decimal obterValorMensalVindi(SBQQ__Subscription__c assinatura) {
+        return (assinatura.SBQQ__NetPrice__c / assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.parametros.novaQuantidadeDiarias();
     }
 
     private void atualizarAssinatura(SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linha){

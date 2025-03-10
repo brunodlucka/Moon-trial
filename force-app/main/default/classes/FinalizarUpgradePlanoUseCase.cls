@@ -23,6 +23,7 @@ public class FinalizarUpgradePlanoUseCase {
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalAtual;
         Item_de_manutencao__c itemDeManutencaoAbatimentoMensalNovo;
         Item_de_manutencao__c itemDeManutencaoValoresPagos;
+        Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
 
         Carta_de_Credito__c cartaDeCredito;
         List<Resgate_de_Credito__c> resgatesDeCredito;
@@ -58,6 +59,8 @@ public class FinalizarUpgradePlanoUseCase {
             for (Item_de_manutencao__c item : itensManut) {
                 if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) 
                     this.itemDeManutencaoValoresPagos = item;
+                else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS)
+                    this.itemDeManutencaoDiariasReduzidas = item;
                 else if (item.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE) {
                     if (item.Assinatura__c == this.assinaturaAtual.Id) 
                         this.itemDeManutencaoAbatimentoMensalAtual = item;
@@ -100,6 +103,7 @@ public class FinalizarUpgradePlanoUseCase {
                 this.quoteLineAtual, 
                 this.quoteLineUpgrade, 
                 this.itemDeManutencaoValoresPagos, 
+                this.itemDeManutencaoDiariasReduzidas,
                 this.cartaDeCredito, 
                 this.resgatesDeCredito, 
                 this.log);
@@ -131,6 +135,7 @@ public class FinalizarUpgradePlanoUseCase {
             // atualiza os itens de manutenção de abatimento
             if (this.itemDeManutencaoAbatimentoMensalAtual != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalAtual);
             if (this.itemDeManutencaoAbatimentoMensalNovo != null) this.itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalNovo);
+            if (this.itemDeManutencaoDiariasReduzidas != null) this.itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
             if (!this.itensDeManutencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDeManutencao);
             if (!this.itensDescontoRetencao.isEmpty()) this.itemDeManutRepo.atualizar(this.itensDescontoRetencao);
         }

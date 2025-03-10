@@ -466,7 +466,22 @@ public without sharing class TestUtils {
             insert assunto;
         }
         return assunto;
-    }    
+    }
+    
+    public static Administracao_de_Assuntos__c criarAssuntoCancelamentoDeReservaInadimplente(Boolean persistir) {
+        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
+        assunto.Ativo__c = true;
+        assunto.Fila__c = 'Cobrança';
+        assunto.Name = 'Cancelamento de Reserva - Cliente Inadimplente';
+        assunto.Segmentacao_URA__c = 'Cobrança';
+        assunto.Status_inicial__c = 'Novo';
+        assunto.Id_externo__c = 'AS-0102';
+        if(persistir)
+        {
+            insert assunto;
+        }
+        return assunto;
+    }
 
     public static Protocolo__c criarProtocolo(Boolean persistir, Account conta) {
         Protocolo__c protocolo = new Protocolo__c();
@@ -1105,7 +1120,8 @@ public without sharing class TestUtils {
                 Forma_de_pagamento__c,
                 IsentarMulta__c,
                 Assinatura__c,
-                DiariasAlteradas__c
+                DiariasAlteradas__c,
+                Motivo_do_cancelamento__c
                 FROM Case 
                 LIMIT 1];
     }
@@ -1198,8 +1214,7 @@ public without sharing class TestUtils {
                         SBQQ__Opportunity2__r.id,
                         SBQQ__Type__c,
                         Recorrencia__c,
-                        Parcelamento__c,
-                        SBQQ__Uncalculated__c
+                        Parcelamento__c
                 FROM SBQQ__Quote__c LIMIT 1];
     }
 
@@ -1245,12 +1260,14 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
+                        SBQQ__QuoteLine__r.SBQQ__Quantity__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
                         SBQQ__Contract__r.Meses_de_congelamento__c,
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
