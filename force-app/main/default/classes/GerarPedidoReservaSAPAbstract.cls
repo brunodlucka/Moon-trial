@@ -272,6 +272,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         Decimal valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
         if(resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado != 0) {
             itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado;
+            itens.get(itens.size() -1).LineTotal = itens.get(itens.size() -1).UnitPrice;
         }
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
