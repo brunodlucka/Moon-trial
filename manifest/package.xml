@@ -1,17 +1,74 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>ItensHotelaria__c.LayoutCompactoContratosGeral</members>
+		<members>ItensHotelaria__c.LayoutCompactoVisitaTecnicaGeral</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
 		<members>Administracao_Hotelaria__c.Cidade_de_Alta_Demanda__c</members>
+		<members>ItensHotelaria__c.AltaDBLAntiga__c</members>
+		<members>ItensHotelaria__c.AltaDBLAtual__c</members>
+		<members>ItensHotelaria__c.AltaFamiliaAntiga__c</members>
+		<members>ItensHotelaria__c.AltaFamiliaAtual__c</members>
+		<members>ItensHotelaria__c.BaixaDBLAntiga__c</members>
+		<members>ItensHotelaria__c.BaixaDBLAtual__c</members>
+		<members>ItensHotelaria__c.BaixaFamiliaAntiga__c</members>
+		<members>ItensHotelaria__c.BaixaFamiliaAtual__c</members>
+		<members>ItensHotelaria__c.CategoriaDeQuartoContratada__c</members>
+		<members>ItensHotelaria__c.Contrato__c</members>
+		<members>ItensHotelaria__c.DataDaVisita__c</members>
+		<members>ItensHotelaria__c.GerenteDeContas__c</members>
+		<members>ItensHotelaria__c.Hotel__c</members>
+		<members>ItensHotelaria__c.MediaDBLAntiga__c</members>
+		<members>ItensHotelaria__c.MediaDBLAtual__c</members>
+		<members>ItensHotelaria__c.MediaFamiliaAntiga__c</members>
+		<members>ItensHotelaria__c.MediaFamiliaAtual__c</members>
+		<members>ItensHotelaria__c.NotaBooking__c</members>
+		<members>ItensHotelaria__c.NotaTrip__c</members>
+		<members>ItensHotelaria__c.Nota_Montreal__c</members>
+		<members>ItensHotelaria__c.ObservacaoMaiorTarifa__c</members>
+		<members>ItensHotelaria__c.ObservacaoMenorTarifa__c</members>
+		<members>ItensHotelaria__c.Observacoes__c</members>
+		<members>ItensHotelaria__c.QuartosContratados__c</members>
+		<members>ItensHotelaria__c.RegimeDeAlimentacao__c</members>
+		<members>ItensHotelaria__c.TipoDeEmpreendimento__c</members>
+		<members>ItensHotelaria__c.ValorDaMaiorTarifa__c</members>
+		<members>ItensHotelaria__c.ValorDaMenorTarifa__c</members>
+		<members>ItensHotelaria__c.VariacaoAltaDBL__c</members>
+		<members>ItensHotelaria__c.VariacaoAltaFamilia__c</members>
+		<members>ItensHotelaria__c.VariacaoBaixaDBL__c</members>
+		<members>ItensHotelaria__c.VariacaoBaixaFamilia__c</members>
+		<members>ItensHotelaria__c.VariacaoMediaDBL__c</members>
+		<members>ItensHotelaria__c.VariacaoMediaFamilia__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>ItensHotelaria__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>PaginaDeRegistroContratosGeral</members>
 		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<members>ItensHotelaria__c-Layout de página - Visitas técnicas - Padrão</members>
 		<name>Layout</name>
+	</types>
+	<types>
+		<members>ItensHotelaria__c.All1</members>
+		<members>ItensHotelaria__c.Contratos</members>
+		<members>ItensHotelaria__c.VisitasTecnicas</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>ItensHotelaria__c.Contrato</members>
+		<members>ItensHotelaria__c.VisitaTecnica</members>
+		<name>RecordType</name>
 	</types>
 	<version>63.0</version>
 </Package>
