@@ -95,6 +95,7 @@
 		<name>ApexTrigger</name>
 	</types>
 	<types>
+		<members>Item_de_manutencao__c.ValorLiquido__c</members>
 		<members>SBQQ__QuoteLine__c.CiclosDePagamento__c</members>
 		<members>SBQQ__Quote__c.CasoManutencao__c</members>
 		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
