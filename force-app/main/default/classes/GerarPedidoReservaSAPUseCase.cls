@@ -68,7 +68,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             try {
                 if (!this.mapAtivosPC.isEmpty()) {
                     // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                    PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, cardCodeConta);
+                    PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, resgate.Administracao_Hotelaria__r.Name);
                     
                     if (pedidoCompra == null)
                         pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC, autorizadoGestor));
