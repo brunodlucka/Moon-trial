@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
