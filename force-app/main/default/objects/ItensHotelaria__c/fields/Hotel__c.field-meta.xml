@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hotel__c</fullName>
+    <description>21/08/2023 - Alex Juliano.
+Indica em qual hotel foi realizado a visita técnica. É preenchido com o número da administração hotelaria ao criar uma visita técnica em Administração de Hotelaria.</description>
+    <label>Hotel</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Administracao_Hotelaria__c.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>Hoteis</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Administracao_Hotelaria__c</referenceTo>
+    <relationshipName>Visitas_tecnicas</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

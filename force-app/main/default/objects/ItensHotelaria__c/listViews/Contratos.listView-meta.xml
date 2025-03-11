@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contratos</fullName>
+    <columns>NAME</columns>
+    <columns>Hotel__c</columns>
+    <columns>Nota_Montreal__c</columns>
+    <columns>TipoDeEmpreendimento__c</columns>
+    <columns>RegimeDeAlimentacao__c</columns>
+    <columns>CategoriaDeQuartoContratada__c</columns>
+    <columns>QuartosContratados__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ItensHotelaria__c.Contrato</value>
+    </filters>
+    <label>Contratos</label>
+</ListView>

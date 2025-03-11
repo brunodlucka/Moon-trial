@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cidade_de_Alta_Demanda__c</fullName>
+    <description>Campo criado a partir da US 9097</description>
+    <formula>IF(
+    LocalizacaoCidade__c == &apos;Angra Dos Reis&apos;         ||
+    LocalizacaoCidade__c == &apos;Aracaju&apos;                || 
+    LocalizacaoCidade__c == &apos;Balneario Camboriu&apos;     ||
+    LocalizacaoCidade__c == &apos;Barra De Santo Antonio&apos; ||
+    LocalizacaoCidade__c == &apos;Barreirinhas&apos;           ||
+    LocalizacaoCidade__c == &apos;Belém&apos;                  ||
+    LocalizacaoCidade__c == &apos;Belo Horizonte&apos;         ||
+    LocalizacaoCidade__c == &apos;Brasilia&apos;               ||
+    LocalizacaoCidade__c == &apos;Cabo Frio&apos;              ||
+    LocalizacaoCidade__c == &apos;Caldas Novas&apos;           ||
+    LocalizacaoCidade__c == &apos;Camacari&apos;               ||
+    LocalizacaoCidade__c == &apos;Campos Do Jordao&apos;       ||
+    LocalizacaoCidade__c == &apos;Caucaia&apos;                ||
+    LocalizacaoCidade__c == &apos;Curitiba&apos;               ||
+    LocalizacaoCidade__c == &apos;Florianopolis&apos;          ||
+    LocalizacaoCidade__c == &apos;Fortaleza&apos;              ||
+    LocalizacaoCidade__c == &apos;Foz Do Iguacu&apos;          ||
+    LocalizacaoCidade__c == &apos;Goiania&apos;                ||
+    LocalizacaoCidade__c == &apos;Gramado&apos;                ||
+    LocalizacaoCidade__c == &apos;Guarapari&apos;              ||
+    LocalizacaoCidade__c == &apos;Ilheus&apos;                 ||
+    LocalizacaoCidade__c == &apos;Ipojuca&apos;                ||
+    LocalizacaoCidade__c == &apos;Itacare&apos;                ||
+    LocalizacaoCidade__c == &apos;Jijoca De Jericoacoara&apos; ||
+    LocalizacaoCidade__c == &apos;Joao Pessoa&apos;            ||
+    LocalizacaoCidade__c == &apos;Maceio&apos;                 ||
+    LocalizacaoCidade__c == &apos;Maragogi&apos;               ||
+    LocalizacaoCidade__c == &apos;Morro de Sao Paulo&apos;     ||
+    LocalizacaoCidade__c == &apos;Natal&apos;                  || 
+    LocalizacaoCidade__c == &apos;Pirenopolis&apos;            ||
+    LocalizacaoCidade__c == &apos;Porto Seguro&apos;           ||
+    LocalizacaoCidade__c == &apos;Recife&apos;                 ||
+    LocalizacaoCidade__c == &apos;Rio De Janeiro&apos;         ||
+    LocalizacaoCidade__c == &apos;Rio Quente&apos;             ||
+    LocalizacaoCidade__c == &apos;Salvador&apos;               ||
+    LocalizacaoCidade__c == &apos;Sao Luis&apos;               ||
+    LocalizacaoCidade__c == &apos;Sao Paulo&apos;              ||
+    LocalizacaoCidade__c == &apos;Teresina&apos;               ||
+    LocalizacaoCidade__c == &apos;Tibau Do Sul&apos;           ||
+    LocalizacaoCidade__c == &apos;Vitória&apos;, 
+    true, 
+    false 
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Este campo indica que o hotel está situado em uma das 40 cidades de maior demanda.</inlineHelpText>
+    <label>Cidade de Alta Demanda</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

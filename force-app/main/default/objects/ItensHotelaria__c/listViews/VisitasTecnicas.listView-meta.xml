@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VisitasTecnicas</fullName>
+    <columns>NAME</columns>
+    <columns>Hotel__c</columns>
+    <columns>DataDaVisita__c</columns>
+    <columns>GerenteDeContas__c</columns>
+    <columns>Observacoes__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ItensHotelaria__c.VisitaTecnica</value>
+    </filters>
+    <label>Visitas técnicas</label>
+</ListView>
