@@ -246,4 +246,20 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     FROM Item_de_manutencao__c
                     WHERE Caso__c =: casoId];
     }    
+
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorIdDaFatura(String idFaturaVindi) {
+        return [SELECT Id,
+                        IdFaturaVindi__c,
+                        DocEntry__c,
+                        Assinatura__r.Name,
+                        IdVindi__c,
+                        Valor__c
+                    FROM Item_de_manutencao__c
+                    WHERE IdFaturaVindi__c = :idFaturaVindi
+                        AND
+                        ((RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND Valor__c > 0) 
+                        OR 
+                        (RecordTypeId IN (:ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, :ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, :ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE,
+                                          :ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO)))];
+    }  
 }
