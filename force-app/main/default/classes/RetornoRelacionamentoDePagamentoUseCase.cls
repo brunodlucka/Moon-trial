@@ -30,12 +30,15 @@ public class RetornoRelacionamentoDePagamentoUseCase {
 
             for (SBQQ__QuoteLine__c linha : linhas) {
 
-                LinhaCotacao linhaCotacao = new LinhaCotacao();
-                linhaCotacao.idVindi      = linha.IdVindiItemAssinatura__c;
-                linhaCotacao.docEntryBaixa = linha.DocEntry__c;
-                linhaCotacao.assinatura    = linha.SBQQ__Subscriptions__r[0]?.Name;
+                if(linha.SBQQ__Subscriptions__r.size() > 0){
+                    LinhaCotacao linhaCotacao = new LinhaCotacao();
+                    linhaCotacao.idVindi      = linha.IdVindiItemAssinatura__c;
+                    linhaCotacao.docEntryBaixa = linha.DocEntry__c;
+                    linhaCotacao.assinatura    = linha.SBQQ__Subscriptions__r[0].Name;
 
-                resultado.linhasCotacao.add(linhaCotacao);
+                    resultado.linhasCotacao.add(linhaCotacao);
+                }
+                
             }
 
             for (Item_de_manutencao__c item : itens) {
