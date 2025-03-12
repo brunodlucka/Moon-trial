@@ -53,6 +53,8 @@ public without sharing class BatchCancelarContratoGuardaChuvaSAP implements Data
 
             if(contratosParaAtualizar.size() > 0) contractRepo.atualizar(contratosParaAtualizar);
         }
+
+        log.salvar();
     }
 
     public void finish(Database.BatchableContext bc) {}
