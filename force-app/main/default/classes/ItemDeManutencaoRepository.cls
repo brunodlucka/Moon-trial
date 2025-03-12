@@ -247,19 +247,22 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     WHERE Caso__c =: casoId];
     }    
 
-    public List<Item_de_manutencao__c> obterItensDeManutencaoPorIdDaFatura(String idFaturaVindi) {
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorIdDaFatura(String idFaturaVindi, String vindiId) {
         return [SELECT Id,
                         IdFaturaVindi__c,
                         DocEntry__c,
                         Assinatura__r.Name,
                         IdVindi__c,
-                        Valor__c
+                        Valor__c,
+                        ValorLiquido__c,
+                        Conta__r.Id_SAP_txt__c, 
+                        Conta__r.Id_SAP__c, 
+                        Conta__r.Id_Vindi__c, 
+                        Conta__r.Numero_do_Documento_1__c
                     FROM Item_de_manutencao__c
-                    WHERE IdFaturaVindi__c = :idFaturaVindi
-                        AND
-                        ((RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND Valor__c > 0) 
+                    WHERE (IdFaturaVindi__c = :idFaturaVindi AND RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND ValorLiquido__c > 0) 
                         OR 
-                        (RecordTypeId IN (:ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, :ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, :ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE,
-                                          :ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO)))];
+                        (RecordTypeId IN (:ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, :ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, :ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS)
+                        AND Conta__r.Id_Vindi__c = :vindiId )];
     }  
 }

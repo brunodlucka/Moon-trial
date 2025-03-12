@@ -1,3 +1,4 @@
+//ConsultaRelacionamentoDePagamentoTest
 public class RetornoRelacionamentoDePagamentoUseCase {
 
     public List<SBQQ__QuoteLine__c> linhas;
@@ -13,9 +14,16 @@ public class RetornoRelacionamentoDePagamentoUseCase {
         try {
 
             Resultado resultado = new Resultado();
-            resultado.idSap     = linhas[0].SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c ?? linhas[0].SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c;
-            resultado.idVindi   = linhas[0].SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c;
-            resultado.documento = linhas[0].SBQQ__Quote__r.SBQQ__Account__r.Tipo_do_Documento__c;
+
+            if(linhas.size() > 0){
+                resultado.idSap     = linhas[0]?.SBQQ__Quote__r?.SBQQ__Account__r?.Id_SAP_txt__c ?? linhas[0]?.SBQQ__Quote__r?.SBQQ__Account__r?.Id_SAP__c;
+                resultado.idVindi   = linhas[0]?.SBQQ__Quote__r?.SBQQ__Account__r?.Id_Vindi__c;
+                resultado.documento = linhas[0]?.SBQQ__Quote__r?.SBQQ__Account__r?.Numero_do_Documento_1__c;
+            }else {
+                resultado.idSap     = itens[0]?.Conta__r?.Id_SAP_txt__c ?? itens[0]?.Conta__r?.Id_SAP__c;
+                resultado.idVindi   = itens[0]?.Conta__r?.Id_Vindi__c;
+                resultado.documento = itens[0]?.Conta__r?.Numero_do_Documento_1__c;
+            }
 
             resultado.linhasCotacao   = new List<LinhaCotacao>();
             resultado.itensManutencao = new List<ItemManutencao>();
@@ -37,7 +45,7 @@ public class RetornoRelacionamentoDePagamentoUseCase {
                 itemManutencao.docEntryBaixa  = item.DocEntry__c;
                 itemManutencao.assinatura     = item.Assinatura__r.Name;
                 itemManutencao.idFatura       = item.IdFaturaVindi__c;
-                itemManutencao.valorLiquido   = item.Valor__c;
+                itemManutencao.valorLiquido   = item.ValorLiquido__c ?? 0;
 
                 resultado.itensManutencao.add(itemManutencao);
             }
@@ -45,6 +53,8 @@ public class RetornoRelacionamentoDePagamentoUseCase {
             return JSON.serializePretty(resultado);
 
         } catch (Exception ex) {
+            System.debug(ex.getMessage());
+            System.debug(ex.getStackTraceString());
             return 'ERRO: ' + ex.getMessage();
         }
     }

@@ -1,3 +1,4 @@
+//ConsultaRelacionamentoDePagamentoTest
 @RestResource (urlMapping = '/ConsultaRelacionamentoPagamento/*')
 global with sharing class WebhookConsultaRelacionamentoDePagamento {
 
@@ -17,9 +18,9 @@ global with sharing class WebhookConsultaRelacionamentoDePagamento {
             RestResponse response = obterRestResponse(400,Blob.valueOf(bodyRetorno));
         }else {
             List<SBQQ__QuoteLine__c> linhas = quoteLineRepo.obterPorIdVindiDaConta(idVindi);
-            List<Item_de_manutencao__c> itens = itemDeManutencaoRepo.obterItensDeManutencaoPorIdDaFatura(idFatura);
+            List<Item_de_manutencao__c> itens = itemDeManutencaoRepo.obterItensDeManutencaoPorIdDaFatura(idFatura, idVindi);
 
-            if(linhas.size() > 0 && itens.size() > 0){
+            if(linhas.size() > 0 || itens.size() > 0){
 
                 RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, itens);
                 bodyRetorno = useCase.construirResultado();
