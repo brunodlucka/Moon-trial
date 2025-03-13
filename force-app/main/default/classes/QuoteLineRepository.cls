@@ -172,6 +172,7 @@ public class QuoteLineRepository extends AbstractRepository {
                        SBQQ__Quote__r.SBQQ__Account__r.Numero_do_Documento_1__c,
                        (SELECT ID, Name FROM SBQQ__Subscriptions__r)
             FROM SBQQ__QuoteLine__c
-            WHERE IdVindiItemAssinatura__c != null AND DocEntry__c != null AND TransNum__c != null AND SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c = :vindiId];
+            WHERE IdVindiItemAssinatura__c != null AND DocEntry__c != null AND TransNum__c != null AND SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c = :vindiId
+            AND SBQQ__Quote__r.SBQQ__Account__r.Status__c = :AccountPickListsValues.ATIVO];
     }
 }

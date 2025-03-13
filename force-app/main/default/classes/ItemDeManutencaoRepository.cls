@@ -260,9 +260,9 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         Conta__r.Id_Vindi__c, 
                         Conta__r.Numero_do_Documento_1__c
                     FROM Item_de_manutencao__c
-                    WHERE (IdFaturaVindi__c = :idFaturaVindi AND RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND ValorLiquido__c > 0) 
+                    WHERE DocEntry__c != null AND IdVindi__c != null AND ((IdFaturaVindi__c = :idFaturaVindi AND RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND ValorLiquido__c > 0) 
                         OR 
                         (RecordTypeId IN (:ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA, :ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, :ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS)
-                        AND Conta__r.Id_Vindi__c = :vindiId )];
+                        AND Conta__r.Id_Vindi__c = :vindiId))];
     }  
 }
