@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Redirecionar_para_o_resgate</name>
         <label>Redirecionar para o resgate</label>
-        <locationX>1322</locationX>
-        <locationY>404</locationY>
+        <locationX>1590</locationX>
+        <locationY>559</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -14,13 +14,15 @@
                 <elementReference>Criar_resgate</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
         <name>Redirecionar_para_o_resgate_sem_detalhes</name>
         <label>Redirecionar para o resgate sem detalhes</label>
-        <locationX>1347</locationX>
-        <locationY>598</locationY>
+        <locationX>1583</locationX>
+        <locationY>815</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -30,14 +32,66 @@
                 <elementReference>Criar_resgate_sem_detalhes</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <actionCalls>
+        <name>Verificar_Carencia_Contratual</name>
+        <label>Verificar Carência Contratual</label>
+        <locationX>732</locationX>
+        <locationY>709</locationY>
+        <actionName>VerificarCarenciaConversaoDiariasUseCase</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Cumpriu_a_carencia_contratual</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>casos</name>
+            <value>
+                <elementReference>Obter_caso</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VerificarCarenciaConversaoDiariasUseCase</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>cumpriuCarenciaContratual</assignToReference>
+            <name>cumpriuCarenciaContratual</name>
+        </outputParameters>
+    </actionCalls>
     <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Cumpriu_a_carencia_contratual</name>
+        <label>Cumpriu a carência contratual?</label>
+        <locationX>852</locationX>
+        <locationY>881</locationY>
+        <defaultConnector>
+            <targetReference>Exibir_mensagem</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Cumpriu_a_carencia_contratual_true</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>cumpriuCarenciaContratual</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Usuario_preencheu_detalhes</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Usuario_preencheu_detalhes</name>
         <label>Usuário preencheu detalhes?</label>
-        <locationX>934</locationX>
-        <locationY>522</locationY>
+        <locationX>1028</locationX>
+        <locationY>686</locationY>
         <defaultConnector>
             <targetReference>Criar_resgate_sem_detalhes</targetReference>
         </defaultConnector>
@@ -59,7 +113,10 @@
         </rules>
     </decisions>
     <description>16/05/2022 - Gabriel Oliveira
-Fluxo de tela para criação de registro de Resgate, record type &quot;Conversão&quot;, utilizado no Caso com Assunto Conversão de diárias</description>
+Fluxo de tela para criação de registro de Resgate, record type &quot;Conversão&quot;, utilizado no Caso com Assunto Conversão de diárias
+
+13/03/2025 - Pedro Cha
+Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência contratual antes de liberar a conversão de diárias - US 9093</description>
     <environments>Default</environments>
     <formulas>
         <name>isClienteMaisDeUmAno</name>
@@ -93,8 +150,8 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
     <recordCreates>
         <name>Criar_resgate</name>
         <label>Criar resgate</label>
-        <locationX>1173</locationX>
-        <locationY>402</locationY>
+        <locationX>1239</locationX>
+        <locationY>558</locationY>
         <connector>
             <targetReference>Redirecionar_para_o_resgate</targetReference>
         </connector>
@@ -134,8 +191,8 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
     <recordCreates>
         <name>Criar_resgate_sem_detalhes</name>
         <label>Criar resgate sem detalhes</label>
-        <locationX>1180</locationX>
-        <locationY>600</locationY>
+        <locationX>1239</locationX>
+        <locationY>815</locationY>
         <connector>
             <targetReference>Redirecionar_para_o_resgate_sem_detalhes</targetReference>
         </connector>
@@ -169,8 +226,8 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>545</locationX>
-        <locationY>350</locationY>
+        <locationX>549</locationX>
+        <locationY>353</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_record_type</targetReference>
@@ -190,11 +247,11 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
     <recordLookups>
         <name>Obter_record_type</name>
         <label>Obter record type</label>
-        <locationX>771</locationX>
-        <locationY>521</locationY>
+        <locationX>551</locationX>
+        <locationY>631</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Usuario_preencheu_detalhes</targetReference>
+            <targetReference>Verificar_Carencia_Contratual</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -215,11 +272,58 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
         <object>RecordType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Fechar_Caso</name>
+        <label>Fechar Caso</label>
+        <locationX>862</locationX>
+        <locationY>1315</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado devido o cliente ainda não ter cumprido a carência</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <screens>
+        <name>Exibir_mensagem</name>
+        <label>Exibir mensagem em tela</label>
+        <locationX>862</locationX>
+        <locationY>1124</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Fechar_Caso</targetReference>
+        </connector>
+        <fields>
+            <name>Mensagem</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Cliente ainda está em carência contratual, portanto não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>Tela_inicial</name>
         <label>Tela inicial</label>
-        <locationX>547</locationX>
-        <locationY>198</locationY>
+        <locationX>549</locationX>
+        <locationY>201</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -235,6 +339,7 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
             <name>Detalhes_input</name>
             <fieldText>Detalhes</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <showFooter>true</showFooter>
@@ -248,6 +353,16 @@ Fluxo de tela para criação de registro de Resgate, record type &quot;Conversã
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>cumpriuCarenciaContratual</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
