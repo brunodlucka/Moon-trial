@@ -108,6 +108,8 @@ public abstract class CancelamentoAssinaturasAbstract {
             atualizarTotaisAssinaturasCanceladas();
             realizarOperacoesVindi(conta, contratoPai);
             verificaSeClientePossuiPedidoAbertoNoSAP(conta);
+
+            String formaPagamento = contratoPai.Forma_Pagamento__c;
     
             for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
                 SBQQ__Subscription__c assinatura = assinaturaPorIdMap.get(parametros.subscriptionId);
@@ -121,7 +123,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
                 this.listaAssinaturas.add(assinatura);
     
-                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoCancelamento, linhaMulta);
+                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoCancelamento, linhaMulta, formaPagamento);
                 System.debug('realizou operacoes SAP para a assinatura: ' + assinatura.Id);
                 realizarOperacoesSalesforce(assinatura, contratoFilho, contratoPai, conta, parametros, cotacao, linhaMulta, linhaParcela);
                 System.debug('realizou operacoes salesforce para a assinatura: ' + assinatura.Id);
@@ -132,8 +134,8 @@ public abstract class CancelamentoAssinaturasAbstract {
             atribuirCasoDeCancelamentoNasAssinaturas();
             atribuirCasoDeCancelamentoNosItensDeManutencao();
 
-            //Cancelamento por Desistencia (dentro dos 7 dias) e com método de pagamento Cartão de Crédito -> não deve gerar carta de crédito. US8604
-            if(deveCriarCartaDeCredito(this.parametrosDasAssinaturasEmCancelamento[0].motivoCancelamento, contratoPai.Forma_Pagamento__c)){
+            //Cancelamento por Desistencia (dentro dos 7 dias) e com método de pagamento especificos -> não deve gerar carta de crédito. US8604
+            if(deveCriarCartaDeCredito(this.parametrosDasAssinaturasEmCancelamento[0].motivoCancelamento, formaPagamento)){
                 criarCartaDeCredito();
             }
     
@@ -153,7 +155,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
     private Boolean deveCriarCartaDeCredito(String motivo, String pagamento){
         return !(motivo == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS
-                && pagamento == ContratoPaiPickListsValues.CARTAO_CREDITO);
+                && (pagamento == ContratoPaiPickListsValues.CARTAO_CREDITO || pagamento == ContratoPaiPickListsValues.DEBITO_CONTA || pagamento == ContratoPaiPickListsValues.PIX));
     }
 
     private void atualizarValoresCasoCancelamento() {
@@ -296,7 +298,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void criarCasoSAP(Account acc, SBQQ__Subscription__c assinatura){
+    private void criarCasoSAP(Account acc, SBQQ__Subscription__c assinatura, Boolean desistencia7Dias){
         Protocolo__c protocolo = new Protocolo__c();
         protocolo.Conta__c = acc.id;
         protocolo.Contato__c = this.contactRepo.obterContatoPrincipalDa(acc).id;
@@ -307,7 +309,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         caso.Protocolo__c = protocolo.id;
         caso.AccountId = acc.id;
         caso.Assinatura__c = assinatura.id;
-        caso.Assunto__c = assuntoRepo.obterPorIdExterno('AS-0084').Id;
+        caso.Assunto__c = desistencia7Dias ? assuntoRepo.obterPorIdExterno('AS-0104').Id : assuntoRepo.obterPorIdExterno('AS-0084').Id;
         caso.Categoria__c = CasePickListsValues.AUTOMATICO;
         caso.Status = CasePickListsValues.NOVO;
         this.listaAtualizacoesSalesforce.add(caso);
@@ -447,17 +449,19 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
+    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta, String formaPagamento){
         try {
             List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
 
             if(parametros.motivoCancelamento == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS){
 
-                estornarParcelao(linhaParcela, assinatura, acc.Id_Vindi__c);
+                estornarParcelao(linhaParcela, assinatura, acc.Id_Vindi__c, formaPagamento);
                 
                 if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
                     cancelarAssinaturaSAP(assinatura, contratoFilho);    
                 }
+
+                criarCasoSAP(acc, assinatura, true);
 
             }else{
                 if (temValorDeMulta(parametros)) {
@@ -474,7 +478,7 @@ public abstract class CancelamentoAssinaturasAbstract {
                     }
                 }
                 else {
-                    criarCasoSAP(acc, assinatura);
+                    criarCasoSAP(acc, assinatura, false);
                 }
             }
            
@@ -483,24 +487,25 @@ public abstract class CancelamentoAssinaturasAbstract {
         }
     }
 
-    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura, String idVindi) {
+    private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura, String idVindi, String formaPagamento) {
         // obtem o parcelão atual para capturar o saldo devedor para estornar
         ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(linhaParcela.DocEntry__c);
 
-        FaturaVindiCallout.BillResponse faturasPagas = this.faturaVindiCallout.consultarFaturasPagas(idVindi); //Id_Vindi__c da Conta
-
         Decimal valorPago = 0;
 
-        if(faturasPagas != null && !faturasPagas.falhaNaChamada()){
+        if(formaPagamento == ContratoPaiPickListsValues.PIX){
+            FaturaVindiCallout.BillResponse faturasPagas = this.faturaVindiCallout.consultarFaturasPagas(idVindi); //Id_Vindi__c da Conta
 
-            for (FaturaVindiCallout.BillExtension bill : faturasPagas.bills) {
-                for (FaturaVindiCallout.BillItem item : bill.bill_items) {
-                    if(item.product_item.id == assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c){
-                        valorPago = valorPago + Decimal.ValueOf(item.amount);
+            if(faturasPagas != null && !faturasPagas.falhaNaChamada()){
+    
+                for (FaturaVindiCallout.BillExtension bill : faturasPagas.bills) {
+                    for (FaturaVindiCallout.BillItem item : bill.bill_items) {
+                        if(item.product_item.id == assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c){
+                            valorPago = valorPago + Decimal.ValueOf(item.amount);
+                        }
                     }
                 }
             }
-
         }
 
         if (parcelaoAtual != null) {

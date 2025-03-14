@@ -9,6 +9,7 @@ public class ContratoPaiPickListsValues {
     public static final String CARTAO_CREDITO = 'Cartão de Crédito';
     public static final String DEBITO_CONTA = 'Débito em Conta';
     public static final String BOLETO = 'Boleto';
+    public static final String PIX = 'PIX';
 
     // Status__c
     public static final String ATIVO = 'Ativo';
