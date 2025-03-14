@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TipoDeNegociacao__c</fullName>
+    <label>Tipo de negociação</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Contrato Novo</fullName>
+                <default>false</default>
+                <label>Contrato Novo</label>
+            </value>
+            <value>
+                <fullName>Conversão</fullName>
+                <default>false</default>
+                <label>Conversão</label>
+            </value>
+            <value>
+                <fullName>Prorrogação</fullName>
+                <default>false</default>
+                <label>Prorrogação</label>
+            </value>
+            <value>
+                <fullName>Renovação</fullName>
+                <default>false</default>
+                <label>Renovação</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
