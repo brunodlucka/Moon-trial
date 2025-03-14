@@ -17,8 +17,20 @@ global with sharing class WebhookConsultaRelacionamentoDePagamento {
             bodyRetorno = 'Erro: Os parâmetros não podem ser nulos ou vazios!';
             RestResponse response = obterRestResponse(400,Blob.valueOf(bodyRetorno));
         }else {
-            List<SBQQ__QuoteLine__c> linhas = quoteLineRepo.obterPorIdVindiDaConta(idVindi);
+
+            Boolean itemComVinculoFatura = false;
+
             List<Item_de_manutencao__c> itens = itemDeManutencaoRepo.obterItensDeManutencaoPorIdDaFatura(idFatura, idVindi);
+
+            for (Item_de_manutencao__c item : itens) {
+                if(String.isNotEmpty(item.IdFaturaVindi__c)){
+                    itemComVinculoFatura = true;
+                    break;
+                }
+            }
+
+            List<SBQQ__QuoteLine__c> linhas = itemComVinculoFatura ? new List<SBQQ__QuoteLine__c>() : quoteLineRepo.obterPorIdVindiDaConta(idVindi);
+            
 
             if(linhas.size() > 0 || itens.size() > 0){
 
