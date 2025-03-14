@@ -7,6 +7,8 @@
 		<members>CasePickListsValuesTest</members>
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
+		<members>ContratoPaiPickListsValues</members>
+		<members>ContratoPaiPickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
