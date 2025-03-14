@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_IHotelaria_ValidaDatasInicioTermino</fullName>
+    <active>true</active>
+    <description>A Data de término do contrato não pode ser menor que a Data de início do contrato.</description>
+    <errorConditionFormula>DataDeTerminoDoContrato__c &lt;= DataDeInicioDoContrato__c</errorConditionFormula>
+    <errorMessage>A Data de término do contrato precisa ser maior que a Data de início do contrato [VR01_Item Hotelaria]</errorMessage>
+</ValidationRule>

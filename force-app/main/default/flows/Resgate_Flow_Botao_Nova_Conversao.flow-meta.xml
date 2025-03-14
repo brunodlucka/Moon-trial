@@ -288,7 +288,7 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
         <inputAssignments>
             <field>Description</field>
             <value>
-                <stringValue>O caso foi finalizado devido o cliente ainda não ter cumprido a carência</stringValue>
+                <stringValue>O caso foi finalizado devido ao cliente ainda não ter cumprido a carência.</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -312,7 +312,7 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
         </connector>
         <fields>
             <name>Mensagem</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Cliente ainda está em carência contratual, portanto não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;O cliente ainda está em carência contratual, portanto, não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>

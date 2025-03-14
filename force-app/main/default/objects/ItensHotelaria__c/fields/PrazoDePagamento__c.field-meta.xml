@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PrazoDePagamento__c</fullName>
+    <description>Utilizado para informar o prazo de pagamento ao hotel, onde &apos;0&apos; significa pagamento à vista.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Para pagamentos à vista, utilize o valor &quot;0&quot;.</inlineHelpText>
+    <label>Prazo de pagamento</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
