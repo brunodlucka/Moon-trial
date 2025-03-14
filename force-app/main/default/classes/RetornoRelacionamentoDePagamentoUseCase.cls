@@ -45,7 +45,7 @@ public class RetornoRelacionamentoDePagamentoUseCase {
 
                 ItemManutencao itemManutencao = new ItemManutencao();
                 itemManutencao.idVindi        = item.IdVindi__c;
-                itemManutencao.docEntryBaixa  = item.DocEntry__c;
+                itemManutencao.docEntryBaixa  = item.DocEntry__c ?? item.DocEntryRef__c;
                 itemManutencao.assinatura     = item.Assinatura__r.Name;
                 itemManutencao.idFatura       = item.IdFaturaVindi__c;
                 itemManutencao.valorLiquido   = item.ValorLiquido__c ?? 0;
