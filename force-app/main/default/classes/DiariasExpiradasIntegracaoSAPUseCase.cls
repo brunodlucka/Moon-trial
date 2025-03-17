@@ -98,6 +98,7 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
         pedido.DocDueDate = String.ValueOf(Date.Today());
         pedido.DocDate = String.ValueOf(Date.Today());
         pedido.NumAtCard = resgate.Name + ' - ' + 'Diárias Expiradas.';
+        pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = usage;
