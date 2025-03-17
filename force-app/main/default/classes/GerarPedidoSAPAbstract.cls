@@ -123,13 +123,16 @@ public abstract class GerarPedidoSAPAbstract {
                 item.UnitPrice = ativoSub.Preco_liquido__c;
                 item.LineTotal = ativoSub.Preco_liquido__c * item.Quantity;
                 item.CostingCode = COSTING_CODE_VENDA;
-                item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                item.AgreementRowNumber = UM;
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
+
+                if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
+                    item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+                    item.AgreementRowNumber = UM;
+                }
 
                 itens.add(item);
             }
@@ -186,8 +189,11 @@ public abstract class GerarPedidoSAPAbstract {
                 item.U_ConvertionId = resgate.IdSAP__c;
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
-                item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                item.AgreementRowNumber = UM;
+
+                if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
+                    item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+                    item.AgreementRowNumber = UM;
+                }
 
                 itens.add(item);
 
