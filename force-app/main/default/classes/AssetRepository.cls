@@ -181,6 +181,7 @@
                                     SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__Discount__c,
                                     SBQQ__CurrentSubscription__r.AssinaturaBonificada__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status,
                                     Price,
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,

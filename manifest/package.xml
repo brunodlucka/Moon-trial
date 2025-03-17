@@ -4,6 +4,8 @@
 		<members>GerarPedidoSAPAbstract</members>
 		<members>GerarPedidosConversaoSAPUseCaseTest</members>
 		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
