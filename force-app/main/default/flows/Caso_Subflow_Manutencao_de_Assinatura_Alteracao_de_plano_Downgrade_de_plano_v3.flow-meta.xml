@@ -133,6 +133,12 @@
             </value>
         </inputParameters>
         <inputParameters>
+            <name>cicloAtual</name>
+            <value>
+                <elementReference>cicloAtual</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
             <name>ciclosPagos</name>
             <value>
                 <elementReference>ciclosPagos</elementReference>
@@ -196,6 +202,12 @@
             <name>saldoDevedor</name>
             <value>
                 <elementReference>saldoDevedor</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>totalCiclos</name>
+            <value>
+                <elementReference>totalCiclos</elementReference>
             </value>
         </inputParameters>
         <inputParameters>

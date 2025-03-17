@@ -54,8 +54,17 @@ public class  AssinaturaParaRenovacaoUseCase {
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contratoRepo.Atualizar(contrato);
 
-        Case casoManutencaoBaseadoNaAssinaturaAtual = this.casoRepo.obterCasoRelacionadoPelaAssinaturaGerada(this.assinaturaAtual.Id);
+        Decimal quantidadeRenovacao = 0;
+
+        Case casoManutencaoBaseadoNaAssinaturaAtual = this.casoRepo.obterCasoRelacionadoPelaAssinaturaGerada(assinaturaAtual.Id);
         while (casoManutencaoBaseadoNaAssinaturaAtual != null) {
+            if (quantidadeRenovacao == 0) {
+                if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura_Gerada__r.SBQQ__RenewalQuantity__c > 0)
+                    quantidadeRenovacao = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura_Gerada__r.SBQQ__RenewalQuantity__c;
+                else if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.SBQQ__RenewalQuantity__c > 0)
+                    quantidadeRenovacao = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.SBQQ__RenewalQuantity__c;
+            }
+
             assinaturasAAtualizar.add(new SBQQ__Subscription__c(
                                             Id = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c,
                                             SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME,
@@ -67,13 +76,12 @@ public class  AssinaturaParaRenovacaoUseCase {
             casoManutencaoBaseadoNaAssinaturaAtual = this.casoRepo.obterCasoRelacionadoPelaAssinaturaGerada(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
         }
 
+        if (quantidadeRenovacao == 0) quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
+
         if(escolheuAssinaturaAtual()) {
             assinaturaAtual.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinaturaAtual.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-
-            if (assinaturaAtual.SBQQ__RenewalQuantity__c == null || assinaturaAtual.SBQQ__RenewalQuantity__c == 0) {
-                assinaturaAtual.SBQQ__RenewalQuantity__c = assinaturaAtual.SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c;
-            }
+            assinaturaAtual.SBQQ__RenewalQuantity__c = quantidadeRenovacao;
 
             assinaturaNova.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
             assinaturaNova.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
@@ -86,10 +94,7 @@ public class  AssinaturaParaRenovacaoUseCase {
 
             assinaturaNova.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinaturaNova.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-
-            if (assinaturaNova.SBQQ__RenewalQuantity__c == null || assinaturaNova.SBQQ__RenewalQuantity__c == 0) {
-                assinaturaNova.SBQQ__RenewalQuantity__c = assinaturaNova.SBQQ__Quantity__c;
-            }
+            assinaturaNova.SBQQ__RenewalQuantity__c = quantidadeRenovacao;
         }
 
         assinaturasAAtualizar.add(assinaturaNova);

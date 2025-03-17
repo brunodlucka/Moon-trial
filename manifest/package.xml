@@ -113,10 +113,12 @@
 	</types>
 	<types>
 		<members>Pagina_de_registro_Inscricao_Padrao</members>
+		<members>Pagina_de_registro_Item_de_manutencao_Diarias</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
 		<members>Caso_Screen_Flow_Utilizacao_de_carta_de_credito</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
 		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
 		<name>Flow</name>
