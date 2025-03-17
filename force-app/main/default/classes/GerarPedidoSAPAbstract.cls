@@ -133,7 +133,6 @@ public abstract class GerarPedidoSAPAbstract {
                     item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
                     item.AgreementRowNumber = UM;
                 }
-
                 itens.add(item);
             }
         }
