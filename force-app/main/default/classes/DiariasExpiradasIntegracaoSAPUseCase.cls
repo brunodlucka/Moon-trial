@@ -45,8 +45,20 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
         try {
             resgatesParaIntegrar = resgateRepo.obterDadosParaIntegracaoDeDiariasExpirada(this.Ids);
 
+            List<String> status = new List<String>{AssetPickListsValues.EXPIRADO};
+            List<Asset> ativos = diariasRepo.obterPorResgates(this.Ids, status);
+            Map<Id, List<Asset>> resgateAtivosMap = new Map<Id, List<Asset>>();
+
+            for (Asset ativo : ativos) {
+                if(resgateAtivosMap.containsKey(ativo.Resgate__c)){
+                    resgateAtivosMap.get(ativo.Resgate__c).add(ativo);
+                }else {
+                    resgateAtivosMap.put(ativo.Resgate__c, new List<Asset>{ativo});
+                }
+            }
+
             for (Resgate__c resgate : resgatesParaIntegrar) {
-                PedidoSAPCallout.Pedido pedidoVenda = criarPedidoVendaSAP(resgate);
+                PedidoSAPCallout.Pedido pedidoVenda = criarPedidoVendaSAP(resgate, resgateAtivosMap.get(resgate.Id));
 
                 if (pedidoVenda.pedidoCriado()){
 
@@ -59,10 +71,6 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
             }
 
             if(!resgateDocEntryMap.isEmpty()){
-
-                List<String> status = new List<String>{AssetPickListsValues.EXPIRADO};
-
-                List<Asset> ativos = diariasRepo.obterPorResgates(this.Ids, status);
 
                 for (Asset ativo : ativos) {
                     Asset ativoParaAtualizar = new Asset(Id = ativo.Id);
@@ -85,7 +93,7 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
 
     }
 
-    public PedidoSAPCallout.Pedido criarPedidoVendaSAP(Resgate__c resgate) {
+    public PedidoSAPCallout.Pedido criarPedidoVendaSAP(Resgate__c resgate, List<Asset> ativos) {
 
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
         String usage = String.valueOf(usagesSAP.PedidoDeVendaDiariasExpiradas__c.intValue());
@@ -105,18 +113,22 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
         pedido.TaxExtension = taxExtension;
 
         pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>();
-        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-        item.Usage = usage;
-        item.U_TypeId = '1';
-        item.CostingCode = COSTING_CODE;
-        item.AgreementRowNumber = '1';
-        item.Quantity = 1;
-        item.UnitPrice = resgate.ValorTotalAtivosExpirados__c;
-        item.LineTotal = item.UnitPrice;
-        item.ItemCode = '000013';
-        item.U_Category = '';
-        item.AgreementNo = '';
-        pedido.DocumentLines.add(item);
+
+        for (Asset ativo : ativos) {
+            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+            item.Usage = usage;
+            item.U_TypeId = '1';
+            item.CostingCode = COSTING_CODE;
+            item.AgreementRowNumber = '1';
+            item.Quantity = 1;
+            item.UnitPrice = ativo.Preco_liquido__c;
+            item.LineTotal = item.UnitPrice;
+            item.ItemCode = '000013';
+            item.U_Category = ativo.Product2.Categoria_SAP__c;
+            item.AgreementNo = '';
+            item.U_AssetCode = ativo.Id;
+            pedido.DocumentLines.add(item);
+        }
 
         return pedidoSAPCallout.criarPedidoVenda(pedido);
     }

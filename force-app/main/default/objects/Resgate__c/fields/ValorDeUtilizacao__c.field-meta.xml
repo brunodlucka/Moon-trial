@@ -3,7 +3,15 @@
     <fullName>ValorDeUtilizacao__c</fullName>
     <description>22/01/2025 - Junior Zandrowski
 Campo criado para atender a US 8943. Deve reunir os Valores em um campo único para facilitar o envio ao SAP.</description>
-    <formula>CASE(RecordType.DeveloperName, &apos;Reserva_Clube_Montreal&apos;, Valor__c, &apos;Conversao&apos;, Credito_convertido__c, &apos;Ressarcimento&apos;, Valor_de_reembolso__c, Valor__c)</formula>
+    <externalId>false</externalId>
+    <formula>CASE(RecordType.DeveloperName, 
+    &apos;Reserva_Clube_Montreal&apos;, Valor__c, 
+    &apos;Conversao&apos;, Credito_convertido__c, 
+    &apos;Ressarcimento&apos;, Valor_de_reembolso__c, 
+    &apos;RegistrosExpirados&apos;, 
+        IF(ValorTotalAtivosExpirados__c &gt; 0, ValorTotalAtivosExpirados__c, 
+            IF(ValorTotalDeCreditoExpirado__c &gt; 0, ValorTotalDeCreditoExpirado__c, Valor__c)), 
+    Valor__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Valor De Utilização</label>
     <precision>18</precision>
