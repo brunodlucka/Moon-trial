@@ -188,12 +188,6 @@ public abstract class GerarPedidoSAPAbstract {
                 item.U_ConvertionId = resgate.IdSAP__c;
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
-
-                if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
-                    item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                    item.AgreementRowNumber = UM;
-                }
-
                 itens.add(item);
 
                 valorTotalResgateRateado += item.UnitPrice;
@@ -327,12 +321,6 @@ public abstract class GerarPedidoSAPAbstract {
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
-
-                if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
-                    item.AgreementNo = ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                    item.AgreementRowNumber = UM;
-                }
-
                 itens.add(item);
 
                 valorTotalResgateRateado += item.UnitPrice;
