@@ -3,7 +3,6 @@
     <fullName>Motivo_do_Insucesso__c</fullName>
     <description>13/09/21 - Léo Araujo
 Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</description>
-    <externalId>false</externalId>
     <label>Motivo do Insucesso</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -92,6 +91,11 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <fullName>Recusado pela análise de crédito</fullName>
                 <default>false</default>
                 <label>Recusado pela análise de crédito</label>
+            </value>
+            <value>
+                <fullName>Antecipação de renovação</fullName>
+                <default>false</default>
+                <label>Antecipação de renovação</label>
             </value>
             <value>
                 <fullName>Segurança</fullName>

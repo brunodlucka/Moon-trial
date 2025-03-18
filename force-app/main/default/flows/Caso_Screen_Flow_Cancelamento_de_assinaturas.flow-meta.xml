@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Calculadora_de_cancelamento_de_assinaturas</name>
         <label>Calculadora de cancelamento de assinaturas</label>
-        <locationX>512</locationX>
-        <locationY>1298</locationY>
+        <locationX>677</locationX>
+        <locationY>1406</locationY>
         <actionName>CalculadoraCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -24,6 +24,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculadoraCancelamentoController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -52,13 +53,12 @@
             <assignToReference>varTotalValorPago</assignToReference>
             <name>valorPagoTotal</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
         <locationX>710</locationX>
-        <locationY>1730</locationY>
+        <locationY>1946</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -84,16 +84,16 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Obter_assinaturas_elegiveis_para_cancelamento</name>
         <label>Obter assinaturas elegíveis para cancelamento</label>
-        <locationX>693</locationX>
+        <locationX>998</locationX>
         <locationY>134</locationY>
         <actionName>ObterAssinaturasCancelamentoController</actionName>
         <actionType>apex</actionType>
@@ -108,6 +108,7 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -116,14 +117,14 @@
             <assignToReference>varCountAssinaturasAtivas</assignToReference>
             <name>qtdAssinaturasAtivas</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>
-        <locationX>600</locationX>
-        <locationY>1106</locationY>
+        <locationX>765</locationX>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoModel.assinatura.Id</assignToReference>
             <operator>Assign</operator>
@@ -150,10 +151,26 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Atribuir_assinaturas_selecionadas_para_subflow</name>
+        <label>Atribuir assinaturas selecionadas para subflow</label>
+        <locationX>765</locationX>
+        <locationY>1106</locationY>
+        <assignmentItems>
+            <assignToReference>varAssinaturasSelecionadas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_nas_assinaturas_selecionadas</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <description>Atribuir a quantidade de assinaturas ativas retornadas e a quantidade de assinaturas selecionadas para cancelamento.</description>
         <name>Atribuir_count_das_assinaturas_selecionadas</name>
         <label>Atribuir count das assinaturas selecionadas</label>
-        <locationX>281</locationX>
+        <locationX>363</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>varCountAssinaturasSelecionadas</assignToReference>
@@ -170,7 +187,7 @@
         <name>Atribuir_valores_para_fechamento_do_caso</name>
         <label>Atribuir valores para fechamento do caso</label>
         <locationX>314</locationX>
-        <locationY>1514</locationY>
+        <locationY>1622</locationY>
         <assignmentItems>
             <assignToReference>recordId.Status</assignToReference>
             <operator>Assign</operator>
@@ -193,7 +210,7 @@
         <description>Atribui valores para fechamento do caso.</description>
         <name>Atribuir_valores_para_fechar_caso</name>
         <label>Atribuir valores para fechar caso</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>recordId.Description</assignToReference>
@@ -239,7 +256,7 @@
     <assignments>
         <name>Limpar_colecao_de_model</name>
         <label>Limpar coleção de model</label>
-        <locationX>512</locationX>
+        <locationX>677</locationX>
         <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
@@ -493,7 +510,7 @@
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
         <locationX>710</locationX>
-        <locationY>1838</locationY>
+        <locationY>2054</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -515,10 +532,61 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Checar_acao_selecionada</name>
+        <label>Checar ação selecionada</label>
+        <locationX>1040</locationX>
+        <locationY>1838</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Efetuar_Cancelamento_Decisao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Caixa_de_Conclusao_de_Cancelamento</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Reverter_cancelamento</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
+            </connector>
+            <label>Efetuar Cancelamento</label>
+        </rules>
+        <rules>
+            <name>Reverter_Cancelamento_Decisao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Reverter_cancelamento</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Caixa_de_Conclusao_de_Cancelamento</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Flow_1</targetReference>
+            </connector>
+            <label>Reverter Cancelamento</label>
+        </rules>
+    </decisions>
+    <decisions>
         <description>Verifica se possui assinaturas elegíveis para cancelar.</description>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
-        <locationX>693</locationX>
+        <locationX>998</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Atribuir_valores_para_fechar_caso</targetReference>
@@ -543,8 +611,8 @@
     <decisions>
         <name>Ocorreu_erro_no_c_lculo_de_cancelamento_de_assinaturas</name>
         <label>Ocorreu erro no cálculo de cancelamento de assinaturas?</label>
-        <locationX>512</locationX>
-        <locationY>1406</locationY>
+        <locationX>677</locationX>
+        <locationY>1514</locationY>
         <defaultConnector>
             <targetReference>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</targetReference>
         </defaultConnector>
@@ -568,7 +636,7 @@
     <decisions>
         <name>Verifica_se_o_motivo_de_cancelamento_permitido</name>
         <label>O motivo de cancelamento selecionado é permitido?</label>
-        <locationX>281</locationX>
+        <locationX>363</locationX>
         <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Limpar_colecao_de_model</targetReference>
@@ -590,7 +658,11 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>27/03/2024 - Leonardo Barão
+    <description>18/03/2025 - Pedro Cha
+
+Adição de novo subflow (Reversão de Cancelamento de Assinatura), vide US9069.
+
+27/03/2024 - Leonardo Barão
 
 Inclusão dos valores Plano acionista e Plano funcional no campo Motivo de cancelamento.
 
@@ -617,17 +689,28 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <dataType>Boolean</dataType>
         <expression>AND({!$Profile.Name} != &apos;Administrador do sistema&apos;, {!Motivo_do_cancelamento_custom} == &apos;Ajuste migração&apos;)</expression>
     </formulas>
+    <formulas>
+        <description>Uma das ações deve ser obrigatoriamente selecionada para prosseguir</description>
+        <name>usuarioSelecionouAlgumaAcao</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+
+     OR(AND({!Reverter_cancelamento} == FALSE, {!Caixa_de_Conclusao_de_Cancelamento} == FALSE), AND({!Reverter_cancelamento} == TRUE, {!Caixa_de_Conclusao_de_Cancelamento} == TRUE)), 
+     false, 
+     true
+)</expression>
+    </formulas>
     <interviewLabel>Caso - Screen Flow - Cancelamento de assinaturas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Screen Flow - Cancelamento de assinaturas</label>
     <loops>
         <name>Loop_nas_assinaturas_selecionadas</name>
         <label>Loop nas assinaturas selecionadas</label>
-        <locationX>512</locationX>
+        <locationX>677</locationX>
         <locationY>998</locationY>
         <collectionReference>dataTableAssinaturas.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</targetReference>
+            <targetReference>Atribuir_assinaturas_selecionadas_para_subflow</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Calculadora_de_cancelamento_de_assinaturas</targetReference>
@@ -663,7 +746,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <description>Fecha o caso porque a conta não possui assinaturas elegíveis.</description>
         <name>Fechar_Caso</name>
         <label>Fechar Caso</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>458</locationY>
         <connector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
@@ -674,7 +757,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <name>Fechar_Caso_com_Erro</name>
         <label>Fechar Caso com Erro</label>
         <locationX>314</locationX>
-        <locationY>1622</locationY>
+        <locationY>1730</locationY>
         <connector>
             <targetReference>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</targetReference>
         </connector>
@@ -685,7 +768,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <name>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</name>
         <label>Tela de erro no calculo de cancelamento das assinaturas</label>
         <locationX>314</locationX>
-        <locationY>1730</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -701,8 +784,8 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     <screens>
         <name>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</name>
         <label>Tela de Informações de valores de cancelamento das assinaturas</label>
-        <locationX>710</locationX>
-        <locationY>1514</locationY>
+        <locationX>1040</locationX>
+        <locationY>1622</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -733,15 +816,32 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Tela_de_mensagem_de_reversao</name>
+        <label>Tela de mensagem de reversão</label>
+        <locationX>1106</locationX>
+        <locationY>2054</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>display_text_reversao</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O cancelamento da(s) assinatura(s) foi revertido com sucesso!&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Tela_dos_valores_totais_de_cancelamento</name>
         <label>Tela de resumo dos valores totais de cancelamento</label>
-        <locationX>710</locationX>
-        <locationY>1622</locationY>
+        <locationX>1040</locationX>
+        <locationY>1730</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
+            <targetReference>Checar_acao_selecionada</targetReference>
         </connector>
         <fields>
             <name>Tela_dos_valores_totais_de_cancelamento_Section1</name>
@@ -770,10 +870,23 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
                     <dataType>Boolean</dataType>
                     <fieldText>Confirmo que o cliente deseja concluir o cancelamento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(251, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;* Campo obrigatório&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                        <formulaExpression>{!Caixa_de_Conclusao_de_Cancelamento}</formulaExpression>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(251, 0, 0);&quot;&gt;* É necessário selecionar uma ação para prosseguir&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!usuarioSelecionouAlgumaAcao}</formulaExpression>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <name>Reverter_cancelamento</name>
+                    <dataType>Boolean</dataType>
+                    <fieldText>Reverter cancelamento</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(251, 0, 0);&quot;&gt;* É necessário selecionar uma ação para prosseguir&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!usuarioSelecionouAlgumaAcao}</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -825,7 +938,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     <screens>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
-        <locationX>281</locationX>
+        <locationX>363</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -893,7 +1006,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     <screens>
         <name>Tela_Inicial_Cancelamento_de_Assinaturas</name>
         <label>Tela Inicial Cancelamento de Assinaturas</label>
-        <locationX>281</locationX>
+        <locationX>363</locationX>
         <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -914,7 +1027,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
         <locationX>842</locationX>
-        <locationY>1946</locationY>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -931,7 +1044,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
         <locationX>578</locationX>
-        <locationY>1946</locationY>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -947,7 +1060,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     <screens>
         <name>Tela_Motivo_e_Isencao</name>
         <label>Tela Motivo e Isenção</label>
-        <locationX>281</locationX>
+        <locationX>363</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1012,6 +1125,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
                     <dataType>String</dataType>
                     <fieldText>Motivo do cancelamento</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -1022,6 +1136,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
                     </defaultValue>
                     <fieldText>Isentar multa não compensatória</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -1053,7 +1168,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     <screens>
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
-        <locationX>1106</locationX>
+        <locationX>1634</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1068,19 +1183,47 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>567</locationX>
+        <locationX>872</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_assinaturas_elegiveis_para_cancelamento</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
+    <subflows>
+        <name>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Flow_1</name>
+        <label>Caso - Subflow - Reversão de Cancelamento de Assinatura Flow 1</label>
+        <locationX>1106</locationX>
+        <locationY>1946</locationY>
+        <connector>
+            <targetReference>Tela_de_mensagem_de_reversao</targetReference>
+        </connector>
+        <flowName>Caso_Subflow_Reversao_de_Cancelamento_de_Assinatura</flowName>
+        <inputAssignments>
+            <name>assinaturasSelecionadas</name>
+            <value>
+                <elementReference>varAssinaturasSelecionadas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>cancelamentoRevertido</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>caso</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>assinaturasElegiveis</name>
         <dataType>SObject</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
-        <isOutput>false</isOutput>
+        <isOutput>true</isOutput>
         <objectType>SBQQ__Subscription__c</objectType>
     </variables>
     <variables>
@@ -1129,6 +1272,14 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varAssinaturasSelecionadas</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
     </variables>
     <variables>
         <description>Variável que armazena a quantidade de assinaturas ativas.</description>
