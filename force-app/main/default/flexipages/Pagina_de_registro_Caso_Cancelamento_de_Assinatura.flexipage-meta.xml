@@ -126,6 +126,46 @@
                 <identifier>RecordMotivo_da_finalizacao_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
+                <identifier>RecordAssinaturas_Revertidas__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
+                <identifier>RecordDiarias_Revertidas__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
+                <identifier>RecordFerramenta_de_Retencao__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
+                <identifier>RecordCancelamento_Revertido__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-60ac490d-a027-4db4-ba1a-d9868c93e42b</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -324,6 +364,46 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
+                <identifier>RecordCancelamento_Revertido_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
+                <identifier>RecordAssinaturas_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
+                <identifier>RecordDiarias_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
+                <identifier>RecordFerramenta_de_Retencao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-f80d7a4b-1f71-4ee2-a533-3830e34683b3</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -919,6 +999,10 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-e4c9993c-860c-4b6d-b53a-f9513da9e67b</value>
