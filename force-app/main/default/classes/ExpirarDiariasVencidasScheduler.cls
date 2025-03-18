@@ -16,6 +16,7 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
             for (Asset diariaVencida : scope) {
 
                 diariaVencida.Status = AssetPickListsValues.EXPIRADO;
+                diariaVencida.Valor_de_resgate__c = diariaVencida.Preco_liquido__c;
                 diariasExpiradas.add(diariaVencida);
                 
                 if(contaResgate.containsKey(diariaVencida.AccountId)){

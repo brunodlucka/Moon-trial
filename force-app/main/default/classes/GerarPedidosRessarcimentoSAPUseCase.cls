@@ -13,7 +13,16 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
     }
 
     public void executar() {
-        System.enqueueJob(new GerarPedidosRessarcimentoSAPUseCase(this.resgates, this.oldRecordMap));
+
+        List<Resgate__c> resgatesParaAgendar = new List<Resgate__c>();
+
+        for (Resgate__c resgate : this.resgates) {
+            if (concluiuResgate(resgate, this.oldRecordMap)) {
+                resgatesParaAgendar.add(resgate);
+            }
+        }
+
+        if(resgatesParaAgendar.size() > 0) System.enqueueJob(new GerarPedidosRessarcimentoSAPUseCase(resgatesParaAgendar));
     }
 
     public void executarAutomatico() {
@@ -31,9 +40,7 @@ public class GerarPedidosRessarcimentoSAPUseCase implements Queueable, Database.
     // method enqueue
     public void execute(QueueableContext context) {
         for (Resgate__c resgate : this.resgates) {
-            if (concluiuResgate(resgate, this.oldRecordMap)) {
-                executeAsync(resgate.Id);
-            }
+            executeAsync(resgate.Id);
         }
     }
 
