@@ -46,6 +46,21 @@
                 <default>false</default>
                 <label>Outros</label>
             </value>
+            <value>
+                <fullName>Upgrade</fullName>
+                <default>false</default>
+                <label>Upgrade</label>
+            </value>
+            <value>
+                <fullName>Downgrade</fullName>
+                <default>false</default>
+                <label>Downgrade</label>
+            </value>
+            <value>
+                <fullName>Parcela grátis</fullName>
+                <default>false</default>
+                <label>Parcela grátis</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
