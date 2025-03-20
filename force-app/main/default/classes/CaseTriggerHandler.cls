@@ -11,5 +11,6 @@ public class CaseTriggerHandler {
         new EfetuarDescontoDeRetencaoAprovadoUseCase(newRecordList, oldRecordMap).executar();
         new AprovarIsencaoMultaReducaoUseCase(newRecordList, oldRecordMap).executar();
         new CancelamentoDeReservaInadimplenteUseCase(newRecordList, oldRecordMap).executar();
+        new IntegracaoAssinaturaBonificadaSAPUseCase(newRecordList, oldRecordMap).executar();
     }
 }
