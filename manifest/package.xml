@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CaseTriggerHandler</members>
-		<members>ContractRepository</members>
-		<members>ContractRepositoryTest</members>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
-		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
-		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>SBQQ__Quote__c.CotacaoBonificacao__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>CotacaoSubflowCriarCotacaoBonificacao</members>
-		<name>Flow</name>
 	</types>
 	<version>63.0</version>
 </Package>
