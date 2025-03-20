@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<name>ApexClass</name>
+		<members>Case.Assinaturas_Revertidas__c</members>
+		<members>Case.Cancelamento_Revertido__c</members>
+		<members>Case.Diarias_Revertidas__c</members>
+		<members>Case.Ferramenta_de_Retencao__c</members>
+		<members>Opportunity.Motivo_do_Insucesso__c</members>
+		<members>Case.Cancelamento_nao_realizado__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Caso_Antecipacao_de_renovacao_de_assinatura</members>
+		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
+		<members>Caso_Subflow_Reversao_de_Cancelamento_de_Assinatura</members>
+		<name>Flow</name>
 	</types>
 	<version>63.0</version>
 </Package>
