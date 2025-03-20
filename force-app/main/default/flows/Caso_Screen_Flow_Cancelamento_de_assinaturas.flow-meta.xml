@@ -687,7 +687,11 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>27/03/2024 - Leonardo Barão
+    <description>18/03/2025 - Pedro Cha
+
+Adição de novo subflow (Reversão de Cancelamento de Assinatura), vide US9069.
+
+27/03/2024 - Leonardo Barão
 
 Inclusão dos valores Plano acionista e Plano funcional no campo Motivo de cancelamento.
 
