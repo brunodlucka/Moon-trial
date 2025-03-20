@@ -46,6 +46,9 @@
         <label>Cancelamento revertido?</label>
         <locationX>182</locationX>
         <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>Atualizar_Caso_Cancelamento_nao_realizado</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>cancelamento_revertido_sim</name>
@@ -138,6 +141,39 @@
             <field>Description</field>
             <value>
                 <stringValue>O cancelamento de plano foi revertido com sucesso.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Caso_Cancelamento_nao_realizado</name>
+        <label>Atualizar Caso - Cancelamento não realizado</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>caso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Cancelamento_nao_realizado__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Caso finalizado em razão da não realização do cancelamento.</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>

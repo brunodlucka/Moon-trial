@@ -6,6 +6,7 @@
 		<members>Case.Diarias_Revertidas__c</members>
 		<members>Case.Ferramenta_de_Retencao__c</members>
 		<members>Opportunity.Motivo_do_Insucesso__c</members>
+		<members>Case.Cancelamento_nao_realizado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>

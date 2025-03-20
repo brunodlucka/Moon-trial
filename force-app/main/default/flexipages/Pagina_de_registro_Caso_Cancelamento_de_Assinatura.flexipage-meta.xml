@@ -126,46 +126,6 @@
                 <identifier>RecordMotivo_da_finalizacao_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
-                <identifier>RecordAssinaturas_Revertidas__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
-                <identifier>RecordDiarias_Revertidas__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
-                <identifier>RecordFerramenta_de_Retencao__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
-                <identifier>RecordCancelamento_Revertido__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-60ac490d-a027-4db4-ba1a-d9868c93e42b</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -372,6 +332,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
                 <identifier>RecordCancelamento_Revertido_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_nao_realizado__c</fieldItem>
+                <identifier>RecordCancelamento_nao_realizado_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
