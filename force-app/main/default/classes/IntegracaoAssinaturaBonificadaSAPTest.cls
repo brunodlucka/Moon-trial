@@ -40,13 +40,6 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
         ativos.add(TestUtils.criarAtivo(false, conta, basico, assinatura));
         insert ativos;
 
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(false, direito);
-        admAssunto.Name = 'Bonificação de Diárias';
-        insert admAssunto;
-
-        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
-
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Caso_Trigger__c = true;
         insert checkBoxTrigger;
@@ -90,12 +83,20 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Id casoId = [SELECT Id FROM Case LIMIT 1].Id;
         Id assinaturaId = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1].Id;
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(false, direito);
+        admAssunto.Name = 'Bonificação de Diárias';
+        insert admAssunto;
 
         Test.startTest();
 
-            Case casoParaAtualizar = new Case(Id = casoId);
+            Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+
+            Case casoParaAtualizar = new Case(Id = caso.Id);
             casoParaAtualizar.Assinatura_Gerada__c = assinaturaId;
             casoParaAtualizar.BonificacaoDeDiariasAprovada__c = true;
             update casoParaAtualizar;

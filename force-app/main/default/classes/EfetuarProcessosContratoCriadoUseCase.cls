@@ -164,11 +164,14 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.salvar();
 
             } catch(Exception e){
+                System.debug('e.getMessage() --> ' + e.getMessage());
+                System.debug('e.getStackTraceString() --> ' + e.getStackTraceString());
                 new Log().excecao(e);
             }
         }
 
         private Boolean assinaturaNaoBonificada(Contract contrato){
+            System.debug('contrato.SBQQ__Quote__r.CotacaoBonificacao__c --> ' + contrato.SBQQ__Quote__r.CotacaoBonificacao__c);
             return !contrato.SBQQ__Quote__r.CotacaoBonificacao__c;
         }
 
@@ -221,6 +224,8 @@ public class EfetuarProcessosContratoCriadoUseCase {
             try{
                 this.carenciaContratualUseCase.verificarCumprimentoDaCarencia(contrato.Contrato_Pai__c);
             }catch(Exception ex) {
+                System.debug('ex.getMessage() --> ' + ex.getMessage());
+                System.debug('ex.getStackTraceString() --> ' + ex.getStackTraceString());
                 new Log().excecao(ex);
             }
         }
