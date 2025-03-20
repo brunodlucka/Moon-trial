@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CotacaoBonificacao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Junior Zandrowski - 19/03/2025 - Campo auxiliar para identificar cotações criadas no fluxo de bonificação de diárias.</description>
+    <label>Cotação Bonificação</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

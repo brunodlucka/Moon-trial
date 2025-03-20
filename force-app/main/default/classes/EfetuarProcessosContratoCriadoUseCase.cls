@@ -70,7 +70,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
                         new CriarAssinaturaSAPUseCase(this.log, this.token, this.contrato, conta, cotacao).iniciar();    
                     }
                     
-                    if (assinaturaCriadaNoSAP()) {
+                    if (assinaturaCriadaNoSAP() && assinaturaNaoBonificada(this.contrato)) {
                         new GerarParcelaSAPUseCase(conta, linhasCotacao, this.contrato, this.log, this.token).iniciar();
                     }
 
@@ -84,6 +84,10 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.setContaId(this.contrato.AccountId);
                 this.log.salvar();
             }
+        }
+
+        private Boolean assinaturaNaoBonificada(Contract contrato){
+            return !contrato.SBQQ__Quote__r.CotacaoBonificacao__c;
         }
 
         private Boolean clienteCriadoNoSAP(Account conta) {
@@ -134,7 +138,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
                 criarAssinaturaSAP(log, contrato, conta, cotacao, quoteLines);
 
-                if(assinaturaCriadaNoSAP(contrato)) {
+                if(assinaturaCriadaNoSAP(contrato) && assinaturaNaoBonificada(contrato)) {
                     new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();
                 }
 
@@ -162,6 +166,10 @@ public class EfetuarProcessosContratoCriadoUseCase {
             } catch(Exception e){
                 new Log().excecao(e);
             }
+        }
+
+        private Boolean assinaturaNaoBonificada(Contract contrato){
+            return !contrato.SBQQ__Quote__r.CotacaoBonificacao__c;
         }
 
         private Boolean antecipacaoDeRenovacao() {
