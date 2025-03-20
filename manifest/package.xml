@@ -4,10 +4,10 @@
 		<members>CaseTriggerHandler</members>
 		<members>ContractRepository</members>
 		<members>ContractRepositoryTest</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
 		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
 		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
+		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
