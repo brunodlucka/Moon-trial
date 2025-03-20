@@ -70,7 +70,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
                         new CriarAssinaturaSAPUseCase(this.log, this.token, this.contrato, conta, cotacao).iniciar();    
                     }
                     
-                    if (assinaturaCriadaNoSAP()) {
+                    if (assinaturaCriadaNoSAP() && assinaturaNaoBonificada(this.contrato)) {
                         new GerarParcelaSAPUseCase(conta, linhasCotacao, this.contrato, this.log, this.token).iniciar();
                     }
 
@@ -84,6 +84,10 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.setContaId(this.contrato.AccountId);
                 this.log.salvar();
             }
+        }
+
+        private Boolean assinaturaNaoBonificada(Contract contrato){
+            return !contrato.SBQQ__Quote__r.CotacaoBonificacao__c;
         }
 
         private Boolean clienteCriadoNoSAP(Account conta) {
@@ -134,7 +138,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
                 criarAssinaturaSAP(log, contrato, conta, cotacao, quoteLines);
 
-                if(assinaturaCriadaNoSAP(contrato)) {
+                if(assinaturaCriadaNoSAP(contrato) && assinaturaNaoBonificada(contrato)) {
                     new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();
                 }
 
@@ -160,8 +164,15 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.salvar();
 
             } catch(Exception e){
+                System.debug('e.getMessage() --> ' + e.getMessage());
+                System.debug('e.getStackTraceString() --> ' + e.getStackTraceString());
                 new Log().excecao(e);
             }
+        }
+
+        private Boolean assinaturaNaoBonificada(Contract contrato){
+            System.debug('contrato.SBQQ__Quote__r.CotacaoBonificacao__c --> ' + contrato.SBQQ__Quote__r.CotacaoBonificacao__c);
+            return !contrato.SBQQ__Quote__r.CotacaoBonificacao__c;
         }
 
         private Boolean antecipacaoDeRenovacao() {
@@ -213,6 +224,8 @@ public class EfetuarProcessosContratoCriadoUseCase {
             try{
                 this.carenciaContratualUseCase.verificarCumprimentoDaCarencia(contrato.Contrato_Pai__c);
             }catch(Exception ex) {
+                System.debug('ex.getMessage() --> ' + ex.getMessage());
+                System.debug('ex.getStackTraceString() --> ' + ex.getStackTraceString());
                 new Log().excecao(ex);
             }
         }

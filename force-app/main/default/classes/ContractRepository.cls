@@ -26,7 +26,8 @@ public class ContractRepository extends AbstractRepository {
         StartDate,
         EndDate,
         Status,
-        Data_de_cancelamento__c
+        Data_de_cancelamento__c,
+        SBQQ__Quote__r.CotacaoBonificacao__c
       FROM Contract
       WHERE Id = :contractId
     ];
