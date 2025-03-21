@@ -63,6 +63,10 @@
         <value xsi:type="xsd:double">36.0</value>
     </values>
     <values>
+        <field>PrazoPadraoCancelamento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PrazoPadraoPCConversao__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -85,5 +89,9 @@
     <values>
         <field>PrazoPadraoPVRessarcimento__c</field>
         <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageVendaPadrao__c</field>
+        <value xsi:type="xsd:double">22.0</value>
     </values>
 </CustomMetadata>

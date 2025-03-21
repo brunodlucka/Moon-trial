@@ -140,6 +140,10 @@
                 <behavior>Edit</behavior>
                 <field>PedidoDeCompraHotelPool__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>UsageVendaPadrao__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>

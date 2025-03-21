@@ -488,6 +488,10 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void estornarParcelao(SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura, String idVindi, String formaPagamento) {
+
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+        Integer usagePadrao = usagesSAP.UsageVendaPadrao__c.intValue();
+
         // obtem o parcelão atual para capturar o saldo devedor para estornar
         ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(linhaParcela.DocEntry__c);
 
@@ -524,6 +528,7 @@ public abstract class CancelamentoAssinaturasAbstract {
             itemSaldoNaoPago.BaseType = '13';
             itemSaldoNaoPago.BaseEntry = linhaParcela.DocEntry__c;
             itemSaldoNaoPago.BaseLine = '0';
+            itemSaldoNaoPago.Usage = usagePadrao;
             itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
             requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
 
@@ -544,6 +549,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
             itemSaldoPago.UnitPrice = valorPago;
             itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+            itemSaldoPago.Usage = usagePadrao;
             requestSaldoPago.DocumentLines.add(itemSaldoPago);
 
             this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
