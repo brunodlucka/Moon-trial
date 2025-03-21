@@ -54,10 +54,6 @@
             <name>cicloAtual</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>upgradeAssinaturaModel.ciclosPagos</assignToReference>
-            <name>ciclosPagos</name>
-        </outputParameters>
-        <outputParameters>
             <assignToReference>upgradeAssinaturaModel.credito</assignToReference>
             <name>credito</name>
         </outputParameters>
@@ -70,10 +66,6 @@
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>upgradeAssinaturaModel.mensalidadePlanoUpgrade</assignToReference>
-            <name>novaMensalidadeBruto</name>
-        </outputParameters>
-        <outputParameters>
             <assignToReference>upgradeAssinaturaModel.novaMensalidadePlanoAtual</assignToReference>
             <name>novaMensalidadePlanoAtual</name>
         </outputParameters>
@@ -84,18 +76,6 @@
         <outputParameters>
             <assignToReference>upgradeAssinaturaModel.totalCiclos</assignToReference>
             <name>totalCiclos</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>totalCreditoRestante</assignToReference>
-            <name>totalCreditoRestante</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>totalDebitoRestante</assignToReference>
-            <name>totalDebitoRestante</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>upgradeAssinaturaModel.valorPago</assignToReference>
-            <name>valorPago</name>
         </outputParameters>
     </actionCalls>
     <actionCalls>
@@ -123,11 +103,36 @@
         </outputParameters>
     </actionCalls>
     <actionCalls>
-        <name>ExecClassUpgradePlanoComunidadeUseCase</name>
-        <label>Executar a classe UpgradePlanoComunidadeUseCase</label>
+        <description>Realiza a chamada na ObterAssinaturaIdsVindiController para obter as assinaturas que possuem ciclos restantes na Vindi.</description>
+        <name>Obter_assinaturas_com_ciclos_restantes_Vindi</name>
+        <label>Obter assinaturas com ciclos restantes Vindi</label>
+        <locationX>858</locationX>
+        <locationY>566</locationY>
+        <actionName>ObterAssinaturaIdsVindiController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>A_colecao_de_assinaturas_possui_registros</targetReference>
+        </connector>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>subscriptions</name>
+            <value>
+                <elementReference>Obter_assinaturas_ativas</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>colecao_Assinaturas</assignToReference>
+            <name>output</name>
+        </outputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Realizar_upgrade_de_plano</name>
+        <label>Realizar upgrade de plano</label>
         <locationX>50</locationX>
         <locationY>2294</locationY>
-        <actionName>UpgradePlanoController</actionName>
+        <actionName>UpgradePlanoCommunityController</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Tela_Conclusao_Upgrade_de_plano</targetReference>
@@ -157,36 +162,11 @@
                 <elementReference>upgradeAssinaturaModel</elementReference>
             </value>
         </inputParameters>
-        <nameSegment>UpgradePlanoController</nameSegment>
+        <nameSegment>UpgradePlanoCommunityController</nameSegment>
         <offset>0</offset>
         <outputParameters>
             <assignToReference>retornoUpgrade</assignToReference>
             <name>retorno</name>
-        </outputParameters>
-    </actionCalls>
-    <actionCalls>
-        <description>Realiza a chamada na ObterAssinaturaIdsVindiController para obter as assinaturas que possuem ciclos restantes na Vindi.</description>
-        <name>Obter_assinaturas_com_ciclos_restantes_Vindi</name>
-        <label>Obter assinaturas com ciclos restantes Vindi</label>
-        <locationX>858</locationX>
-        <locationY>566</locationY>
-        <actionName>ObterAssinaturaIdsVindiController</actionName>
-        <actionType>apex</actionType>
-        <connector>
-            <targetReference>A_colecao_de_assinaturas_possui_registros</targetReference>
-        </connector>
-        <flowTransactionModel>NewTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>subscriptions</name>
-            <value>
-                <elementReference>Obter_assinaturas_ativas</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
-        <offset>0</offset>
-        <outputParameters>
-            <assignToReference>colecao_Assinaturas</assignToReference>
-            <name>output</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
@@ -201,27 +181,6 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>novoPlanoSelecionadoLWC.Name</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>upgradeAssinaturaModel.diariasQueSofreraoUpgrade</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>assinaturaSelecionadaLWC.DiariasNaoUtilizadas__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>upgradeAssinaturaModel.diariasRestantesContratadasDoPlanoAtual</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>upgradeAssinaturaModel.assinaturaEscolhida</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>Assinatura Upgrade/Downgrade</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -367,8 +326,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>31/01/2025 - Leonardo Barão
-Alterando a classe de Upgrade executada e preenchendo os valores no objeto modelo.
+    <description>21/03/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que Adições de diárias sejam feitas mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
 19/09/2024 - Junior Zandrowski
 Alterado o texto para assinaturas não elegíveis, centralizado em uma constante para ser usado em mais de uma tela (US 7912).
@@ -379,12 +338,6 @@ Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false
 14/12/2023 - Leonardo Barão
 Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidade.</description>
     <environments>Default</environments>
-    <formulas>
-        <name>diariasRestantesContratadasDoPlanoAtual</name>
-        <dataType>Number</dataType>
-        <expression>{!assinaturaSelecionadaLWC.SBQQ__Quantity__c} - {!assinaturaSelecionadaLWC.DiariasNaoUtilizadas__c}</expression>
-        <scale>0</scale>
-    </formulas>
     <formulas>
         <name>formula_ComunidadeConsultarFaturasURL</name>
         <dataType>String</dataType>
@@ -530,6 +483,13 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <operator>EqualTo</operator>
             <value>
                 <elementReference>assinaturaSelecionadaLWC.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -823,7 +783,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>ExecClassUpgradePlanoComunidadeUseCase</targetReference>
+            <targetReference>Realizar_upgrade_de_plano</targetReference>
         </connector>
         <fields>
             <name>cabecalho_tela_confirmar_upgrade</name>
@@ -1021,28 +981,6 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>totalCreditoRestante</name>
-        <dataType>Currency</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <scale>2</scale>
-        <value>
-            <numberValue>0.0</numberValue>
-        </value>
-    </variables>
-    <variables>
-        <name>totalDebitoRestante</name>
-        <dataType>Currency</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <scale>2</scale>
-        <value>
-            <numberValue>0.0</numberValue>
-        </value>
     </variables>
     <variables>
         <name>upgradeAssinaturaModel</name>

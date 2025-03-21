@@ -18,11 +18,11 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>var_ClienteAdimplente_acao_ExecutarAdicaoDeDiarias</assignToReference>
             <name>isAdimplente</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acao_ExecutarAdicaoDeDiarias</name>
@@ -66,13 +66,14 @@
             </value>
         </inputParameters>
         <nameSegment>AdicaoDiariasCommunityController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>var_HouveFalhaApex_acao_ExecutarAdicaoDeDiarias</assignToReference>
             <name>falhou</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>decisao_ClienteAdimplente</name>
         <label>Cliente adimplente?</label>
@@ -173,12 +174,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>18/09/2024 - Leonardo Barão
+    <description>21/03/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que Adições de diárias sejam feitas mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
+
+18/09/2024 - Leonardo Barão
 Ajustando filtro de obter produtos do catálogo com o nome &apos;Família&apos; ao invés de &apos;Triplo&apos; (Migração de planos #8103).
 
-16/02/2024 - 
-Alterado a condição para buscar oportunidades em aberto e remoção da promoção black travel
-
+16/02/2024 - Desconhecido
+Alterado a condição para buscar oportunidades em aberto e remoção da promoção black travel.
 
 25/10/2023 - Léo Araujo
 Fluxo modificado, de modo a disponibilizar todos os planos e não somente aqueles iguais aos planos das Assinaturas vigentes do cliente.
@@ -352,6 +355,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Fechado Perdido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
