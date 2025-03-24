@@ -190,7 +190,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_o_novo_plano_no_modelo</name>
         <label>Atribuir o novo plano no modelo</label>
@@ -367,7 +366,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>31/01/2025 - Leonardo Barão
+    <description>21/02/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que Upgrades sejam feitos mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
+
+31/01/2025 - Leonardo Barão
 Alterando a classe de Upgrade executada e preenchendo os valores no objeto modelo.
 
 19/09/2024 - Junior Zandrowski
@@ -530,6 +532,13 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <operator>EqualTo</operator>
             <value>
                 <elementReference>assinaturaSelecionadaLWC.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

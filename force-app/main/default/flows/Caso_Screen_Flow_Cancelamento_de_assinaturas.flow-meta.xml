@@ -119,7 +119,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>

@@ -75,7 +75,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <description>Salva o ID da oportunidade &quot;Em Renovação&quot; para ser perdida no final do fluxo, caso o processo não seja cancelado.</description>
         <name>SalvaOppParaPerder</name>
@@ -704,7 +703,7 @@ Ajuste do URL das oportunidades da conta vinculada ao caso.</description>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_ha_oportunidades_abertas</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--devpedro.sandbox.lightning.force.com/builder_platform_interaction/%7B!URL_oportunidade%7D&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!URL_oportunidade}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
