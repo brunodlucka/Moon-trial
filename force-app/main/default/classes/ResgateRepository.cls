@@ -12,6 +12,7 @@ public class ResgateRepository extends AbstractRepository {
                                             IdSAP__c,
                                             CreatedDate,
                                             Numero_da_reserva__c,
+                                            ValorComplementoSemMargem__c,
                                             Caso__c,
                                             Detalhes__c,
                                             Diferenca__c,

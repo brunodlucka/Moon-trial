@@ -44,6 +44,8 @@ public class RevisaoDeNoShowUseCase {
             totalAtivos += detalhe.diariasAUtilizar;
         }
 
+        Decimal valorDoResgate = resgate.ValorComplementoSemMargem__c ?? 0;
+
         for (Asset ativo : ativos) {
 
             assinaturaIds.add(ativo.SBQQ__CurrentSubscription__c);
@@ -61,6 +63,8 @@ public class RevisaoDeNoShowUseCase {
 
             }else {
                 assinaturaQuantidadeDeAtivos.put(ativo.SBQQ__CurrentSubscription__r.Name, assinaturaQuantidadeDeAtivos.get(ativo.SBQQ__CurrentSubscription__r.Name) - 1);
+
+                valorDoResgate += ativo.Valor_de_resgate__c;
             }
             ativosParaAtualizar.add(ativoParaAtualizar);
         }
@@ -69,6 +73,7 @@ public class RevisaoDeNoShowUseCase {
         resgateParaAtualizar.Id = resgate.Id;
         resgateParaAtualizar.Status__c = totalAtivos == 0 ? ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL : ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL;
         resgateParaAtualizar.CriadoNoSAP__c = false;
+        resgateParaAtualizar.Valor__c = valorDoResgate;
 
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);

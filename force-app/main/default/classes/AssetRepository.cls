@@ -206,6 +206,7 @@
         List<Asset> Assets = [SELECT Id,
                                      DocEntry__c,
                                      DocEntry_PC__c,
+                                     Valor_de_resgate__c,
                                      SBQQ__CurrentSubscription__c,
                                      SBQQ__CurrentSubscription__r.Name,
                                      SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
