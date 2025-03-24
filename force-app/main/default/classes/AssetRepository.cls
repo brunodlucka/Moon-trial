@@ -139,7 +139,8 @@
                                     AccountId,
                                     Data_Validade_Inicio__c,
                                     Data_Validade_Fim__c,
-                                    SBQQ__CurrentSubscription__c 
+                                    SBQQ__CurrentSubscription__c,
+                                    Preco_liquido__c
                                FROM Asset 
                                WHERE Data_Validade_Fim__c < :Date.Today() 
                                AND Status = 'Disponível'];
@@ -180,6 +181,7 @@
                                     SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__Discount__c,
                                     SBQQ__CurrentSubscription__r.AssinaturaBonificada__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status,
                                     Price,
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
@@ -204,6 +206,7 @@
         List<Asset> Assets = [SELECT Id,
                                      DocEntry__c,
                                      DocEntry_PC__c,
+                                     Valor_de_resgate__c,
                                      SBQQ__CurrentSubscription__c,
                                      SBQQ__CurrentSubscription__r.Name,
                                      SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
