@@ -190,7 +190,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_o_novo_plano_no_modelo</name>
         <label>Atribuir o novo plano no modelo</label>
