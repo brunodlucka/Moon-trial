@@ -61,7 +61,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>Cumpriu_a_carencia_contratual</name>
         <label>Cumpriu a carência contratual?</label>

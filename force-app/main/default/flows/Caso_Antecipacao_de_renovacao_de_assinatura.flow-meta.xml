@@ -75,7 +75,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <description>Salva o ID da oportunidade &quot;Em Renovação&quot; para ser perdida no final do fluxo, caso o processo não seja cancelado.</description>
         <name>SalvaOppParaPerder</name>

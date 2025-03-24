@@ -91,7 +91,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
