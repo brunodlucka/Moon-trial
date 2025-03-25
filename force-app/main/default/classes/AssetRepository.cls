@@ -140,7 +140,9 @@
                                     Data_Validade_Inicio__c,
                                     Data_Validade_Fim__c,
                                     SBQQ__CurrentSubscription__c,
-                                    Preco_liquido__c
+                                    Preco_liquido__c,
+                                    Preco_de_lista__c,
+                                    SBQQ__CurrentSubscription__r.AssinaturaBonificada__c
                                FROM Asset 
                                WHERE Data_Validade_Fim__c < :Date.Today() 
                                AND Status = 'Disponível'];
@@ -195,7 +197,8 @@
                                     Product2.Control_Account__c,
                                     DocEntry__c,
                                     DocEntry_PC__c,
-                                    Preco_liquido__c
+                                    Preco_liquido__c,
+                                    Preco_de_lista__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
