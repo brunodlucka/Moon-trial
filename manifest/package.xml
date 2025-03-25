@@ -17,6 +17,7 @@
 	</types>
 	<types>
 		<members>ParametrosSAP__mdt.PedidoDeVendaDiariasExpiradas__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaBonificacaoExpirada__c</members>
 		<members>Resgate__c.ValorTotalAtivosExpirados__c</members>
 		<members>Resgate__c.ValorDeUtilizacao__c</members>
 		<name>CustomField</name>

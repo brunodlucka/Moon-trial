@@ -97,6 +97,7 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
 
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
         String usage = String.valueOf(usagesSAP.PedidoDeVendaDiariasExpiradas__c.intValue());
+        String usageBonificacao = String.valueOf(usagesSAP.PedidoDeVendaBonificacaoExpirada__c.intValue());
         String COSTING_CODE = '11212200';
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
@@ -116,12 +117,12 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
 
         for (Asset ativo : ativos) {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = usage;
+            item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? usageBonificacao : usage;
             item.U_TypeId = '1';
             item.CostingCode = COSTING_CODE;
             item.AgreementRowNumber = '1';
             item.Quantity = 1;
-            item.UnitPrice = ativo.Preco_liquido__c;
+            item.UnitPrice = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? ativo.Preco_de_lista__c : ativo.Preco_liquido__c;
             item.LineTotal = item.UnitPrice;
             item.ItemCode = '000013';
             item.U_Category = ativo.Product2.Categoria_SAP__c;

@@ -22,11 +22,11 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
                 if(contaResgate.containsKey(diariaVencida.AccountId)){
 
                     Resgate__c resgate = contaResgate.get(diariaVencida.AccountId);
-                    resgate.ValorTotalAtivosExpirados__c += diariaVencida.Preco_liquido__c;
+                    resgate.ValorTotalAtivosExpirados__c += diariaVencida.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? diariaVencida.Preco_de_lista__c : diariaVencida.Preco_liquido__c;
 
                 }else {
                     Resgate__c resgate = new Resgate__c();
-                               resgate.ValorTotalAtivosExpirados__c   = diariaVencida.Preco_liquido__c;
+                               resgate.ValorTotalAtivosExpirados__c   = diariaVencida.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? diariaVencida.Preco_de_lista__c : diariaVencida.Preco_liquido__c;
                                resgate.RecordTypeId                   = ResgateTipoDeRegistro.REGISTROS_EXPIRADOS;
                                resgate.Status__c                      = ResgatePickListsValues.CONCLUIDO;
                                resgate.Conta__c                       = diariaVencida.AccountId;
