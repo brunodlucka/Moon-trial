@@ -74,6 +74,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
 
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
         String usage = String.valueOf(usagesSAP.PedidoDeVendaCartaExpirada__c.intValue());
+        String usageItem = String.valueOf(usagesSAP.PedidoDeVendaItemCartaExpirada__c.intValue());
         String COSTING_CODE = '11212200';
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
@@ -90,7 +91,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
 
         pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>();
         PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-        item.Usage = usage;
+        item.Usage = usageItem;
         item.U_TypeId = '1';
         item.CostingCode = COSTING_CODE;
         item.AgreementRowNumber = '1';
@@ -100,6 +101,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         item.ItemCode = '000013';
         item.U_Category = '';
         item.AgreementNo = '';
+        item.U_AssetCode = resgate.CartaDeCredito__c;
         pedido.DocumentLines.add(item);
 
         return pedidoSAPCallout.criarPedidoVenda(pedido);

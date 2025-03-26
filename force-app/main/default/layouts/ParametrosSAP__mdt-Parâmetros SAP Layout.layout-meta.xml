@@ -108,6 +108,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>PedidoDeVendaItemCartaExpirada__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>PedidoDeVendaDiariasExpiradas__c</field>
             </layoutItems>
             <layoutItems>
