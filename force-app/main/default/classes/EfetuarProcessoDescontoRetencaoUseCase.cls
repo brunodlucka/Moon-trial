@@ -13,7 +13,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             super(parametroProcesso.idAssinatura, parametroProcesso.idCaso, parametroProcesso.ciclosDescontados);
             this.parametroProcesso = parametroProcesso;
 
-            this.valorMensalDesconto = obterValorMensalVindi() * (this.parametroProcesso.descontoAplicado / 100);
+            this.valorMensalDesconto = (obterValorMensalVindi() * (this.parametroProcesso.descontoAplicado / 100)).setScale(2);
             this.valorTotalDesconto = this.valorMensalDesconto * this.ciclosDescontados;
             
             this.itemDeManutencao = this.factoryItemManut.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, this.ciclosDescontados, this.valorTotalDesconto, this.parametroProcesso.descontoAplicado, this.valorTotalDesconto / this.ciclosDescontados);

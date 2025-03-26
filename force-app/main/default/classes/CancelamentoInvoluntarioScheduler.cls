@@ -108,6 +108,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
+            calcModel.cicloAtual = productItem.uses;
+            calcModel.totalCiclos = productItem.cycles;
             mapAssinaturasCiclos.put(assinatura.Id, productItem != null ? productItem.cycles : 0);
             calculadoraCancelamentoListModel.add(calcModel);
         }
@@ -125,7 +127,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
             param.saldoFinal = calcModelCalculado.saldoFinal.setScale(2);
             param.debitosPendentes = calcModelCalculado.debitosPendentes.setScale(2);
-            param.idsMultasEmAberto = calcModelCalculado.idsMultasEmAberto;
+            param.cicloAtual = calcModelCalculado.cicloAtual;
+            param.ciclosTotais = calcModelCalculado.totalCiclos;
 
             listaCancelamentoValores.add(param);
         }

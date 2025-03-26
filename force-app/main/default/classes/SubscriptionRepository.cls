@@ -44,6 +44,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__r.Id_Vindi__c,
         SBQQ__Account__r.Id_SAP__c,
         SBQQ__Account__r.Id_SAP_txt__c,
+        SBQQ__Account__r.Type,
         SBQQ__ProductSubscriptionType__c,
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
@@ -545,6 +546,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        SBQQ__Product__r.Name,
         CreatedDate,
         SBQQ__StartDate__c
       FROM SBQQ__Subscription__c

@@ -6,6 +6,22 @@ public class ParcelaSAPCallout extends BaseCallOut{
         this.log = log;
         this.token = token;
     }
+
+    public Parcela criarNotaFiscalDeEntrada(Parcela parcela) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarNotaFiscalDeEntradaSAP')
+            .setBody(JSON.serialize(parcela, true))
+            .setHeader(header)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);            
+
+        return (Parcela) JSON.deserialize(response.getBody(), Parcela.class);
+    }
     
     public Parcela criarParcela(Parcela parcela) {
         Map<String,String> header = new Map<String,String>();
@@ -121,6 +137,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String ControlAccount { get; set; }
         public String BaseEntry { get; set; }
         public String BaseRef { get; set; }
+        public String JournalMemo { get; set; }
         public Integer NumberOfInstallments { get; set; }
         public Integer PaymentGroupCode { get; set; }
         public Decimal DocTotal { get; set; }
@@ -141,7 +158,9 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String Usage { get; set; }
         public String U_Category { get; set; }
         public String U_TypeId { get; set; }
+        public String U_IdAux { get; set; }
         public String CostingCode { get; set; }
+        public String TaxCode { get; set; }
     }
 
     public virtual class Parcelinha {

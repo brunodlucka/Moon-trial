@@ -17,7 +17,15 @@ try {
     System.debug('TransNum gerado --> ' + linhaCotacao.TransNum__c);
 
     if (String.isNotEmpty(linhaCotacao.DocEntry__c)) {
-        update linhaCotacao;
+        System.debug('Entrou no update...');
+        
+        SBQQ__QuoteLine__c linhaUpdate = new SBQQ__QuoteLine__c(
+            Id = linhaCotacao.Id,
+            DocEntry__c = linhaCotacao.DocEntry__c,
+            DocNum__c = linhaCotacao.DocNum__c,
+            TransNum__c = linhaCotacao.TransNum__c
+        );
+        update linhaUpdate;
     }
 } catch (Exception ex) {
     log.excecaoSemSalvar(ex);

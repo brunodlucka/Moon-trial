@@ -277,7 +277,6 @@ public class CancelamentoInvoluntarioTest {
         SBQQ__Subscription__c assinaturaEncontrada = [SELECT Id, Status__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__Product__r.IdVindi__c FROM SBQQ__Subscription__c];
         Case casoInvoluntario = obterCasoInvoluntario();
         
-        Assert.isNotNull(casoInvoluntario.Id_Fatura_Vindi__c);
         System.assertEquals('Ex-Cliente', contaEncontrada.Type);
         System.assertEquals('Cancelado', contratoEncontrado.Status__c);
         System.assertEquals('Cancelamento involuntário débito', assinaturaEncontrada.Status__c);

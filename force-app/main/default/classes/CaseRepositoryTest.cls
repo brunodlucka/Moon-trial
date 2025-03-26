@@ -312,4 +312,33 @@ public class CaseRepositoryTest {
 
         System.assert(motivo == CasePickListsValues.AUTORIZADO_GESTOR);
     }
+
+    @isTest
+    public static void obterCasosInativosParaFinalizacaoTest() {
+        Test.startTest();
+        List<Case> casos = new CaseRepository().obterCasosInativosParaFinalizacao(Date.today());
+        Test.stopTest();
+
+        System.assert(casos.isEmpty());
+    }
+
+    @isTest
+    public static void obterDataDeEncerramentoDoCasoTest() {
+        Test.startTest();
+        DateTime dt = new CaseRepository().obterDataDeEncerramentoDoCaso('fake_id');
+        Test.stopTest();
+
+        System.assertEquals(null, dt);
+    }
+
+    @isTest
+    public static void obterCasoDeCancelamentoDeReservaEmAbertoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoDeCancelamentoDeReservaEmAberto(conta.Id);
+        Test.stopTest();
+
+        System.assertEquals(null, caso);
+    }
 }

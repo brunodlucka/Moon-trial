@@ -19,8 +19,30 @@ public class GerarParcelaMultaSAPUseCase {
 
     public void iniciar() {
         try {
-            ParcelaSAPCallout.Parcela parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaMultas());
 
+            ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+            parcela = montarParcelaParaMultas();
+
+            try {
+                parcela = this.parcelaSAPCallout.criarParcela(parcela);
+            } catch (Exception ex) {
+                
+                String message = ex.getMessage();
+
+                if (message.contains('Read timed out')) {
+
+                    ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
+                    event.ItemDeManutencaoId__c      = this.parametros.itemMulta.Id;
+                    event.CardCode__c                = parcela.CardCode;
+                    event.NumAtCard__c               = parcela.NumAtCard;
+                    event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                    event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
+                    event.Tentativa__c               = 1;
+
+                    EventBus.publish(event);
+                }
+            }
+            
             if (parcela.criada()) {
                 this.parametros.itemMulta.DocEntry__c = parcela.DocEntry;
                 this.parametros.itemMulta.DocNum__c = parcela.DocNum;
@@ -38,12 +60,12 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
-        parcela.NumAtCard = 'Multa Não Compensatória - ' + this.parametros.assinatura.SBQQ__Contract__r.ContractNumber;
+        parcela.NumAtCard = obterDescNumAtCard() + this.parametros.assinatura.SBQQ__Contract__r.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario();
         parcela.ControlAccount = CONTROL_ACCOUNT_PARA_PARCELA_MULTA;
-        parcela.NumberOfInstallments = this.parametros.itemMulta.CiclosTotais__c.intValue();
+        parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = USAGE;
@@ -59,9 +81,13 @@ public class GerarParcelaMultaSAPUseCase {
         item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
         item.CostingCode = COSTING_CODE;
+        item.U_IdAux = this.parametros.itemMulta.Name;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
+        if (!multaDeCancelamento()) {
+            parcela.NumberOfInstallments = this.parametros.itemMulta.CiclosTotais__c.intValue();
         List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+            
         for (Integer i = 0; i < this.parametros.itemMulta.CiclosTotais__c; i++) {
             ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
             parcelinha.Total = this.parametros.itemMulta.Valor__c;
@@ -69,6 +95,7 @@ public class GerarParcelaMultaSAPUseCase {
             parcelinhas.add(parcelinha);
         }
         parcela.DocumentInstallments = parcelinhas;
+        }
 
         return parcela;
     }
@@ -82,6 +109,25 @@ public class GerarParcelaMultaSAPUseCase {
             startDate.format('dd/MM/yyyy'),
             endDate.format('dd/MM/yyyy')
         });
+    }
+
+    public String obterNomeParcelao() {
+        if (multaDeCancelamento()) {
+            return 'Parcela - Multa de cancelamento - ' + this.parametros.itemMulta.Assinatura__r.Name;
+        } else {
+            return String.format('Parcela - Multa não compensatória - {0} [{1}]', new String[] { 
+                this.parametros.itemMulta.Assinatura__r.Name,
+                this.parametros.itemMulta.Assunto__r.Name
+            });
+        }
+    }
+
+    public String obterDescNumAtCard() {
+        return multaDeCancelamento() ? 'Multa de cancelamento - ' : 'Multa não compensatória - ';
+    }
+
+    public Boolean multaDeCancelamento() {
+        return this.parametros.itemMulta.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA;
     }
 
     public class ParametrosEntrada {

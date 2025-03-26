@@ -23,6 +23,7 @@ public class GerarParcelaSAPUseCase {
     SBQQ__QuoteLine__c linhaMultaDeReducao;
     SBQQ__Subscription__c assinatura;
     String categoriaSap;
+    String comentarioDesconto;
 
     private Boolean checarSeExisteParcelaCriada = false;
 
@@ -159,6 +160,14 @@ public class GerarParcelaSAPUseCase {
         parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
         parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+        if (!assinaturas.isEmpty()) {
+            parcela.JournalMemo = String.format('Parcelão - {0} - {1}', new String[] { 
+                assinaturas[0].Name,
+                assinaturas[0].SBQQ__Product__r.Name
+            });
+
+            this.comentarioDesconto = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + assinaturas[0].Name;
+        }
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = USAGE;
@@ -196,9 +205,27 @@ public class GerarParcelaSAPUseCase {
                 valorTotalParcelinhas += parcelinha.Total;
             }            
 
-            // ajusta a ultima parcela para contornar problema de arredondamento no rateio de valores entre as parcelinhas
-            Decimal diferencaIncremento = valorTotalCabecalho - valorTotalParcelinhas;
-            parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - 1).Total += diferencaIncremento; 
+            // ajusta de arredondamento no valor das parcelinhas
+            Decimal diferencaIncremento = valorTotalParcelinhas - valorTotalCabecalho;
+
+            if (diferencaIncremento > 0) {
+                Integer index = 1;
+                while (diferencaIncremento > 0) {
+                    Decimal difMin = parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total - this.valorMensalVindi;
+    
+                    if (diferencaIncremento > difMin) {    
+                        parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total -= difMin;  
+                        
+                        diferencaIncremento -= difMin;
+                        index++;
+                    } else {
+                        parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total -= diferencaIncremento;
+                        diferencaIncremento = 0;
+                    }
+                }
+            } else if (diferencaIncremento < 0) {
+                parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - 1).Total += diferencaIncremento * -1;
+            }
         }
 
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{ item };
@@ -216,13 +243,15 @@ public class GerarParcelaSAPUseCase {
             Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
             totalDesconto += valorDesc;
             
-            PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-            paymentInvoices.DocEntry = parcela.DocEntry;
-            paymentInvoices.InvoiceType = 'it_Invoice';
-            paymentInvoices.SumApplied = valorDesc;
-            paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
-            paymentInvoices.DistributionRule = '11212200';
-            listParcelinhas.add(paymentInvoices);
+            if (valorDesc > 0) {                
+                PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                paymentInvoices.DocEntry = parcela.DocEntry;
+                paymentInvoices.InvoiceType = 'it_Invoice';
+                paymentInvoices.SumApplied = valorDesc;
+                paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
+                paymentInvoices.DistributionRule = '11212200';
+                listParcelinhas.add(paymentInvoices);
+            }
         }
 
         if (!listParcelinhas.isEmpty()) {
@@ -230,11 +259,11 @@ public class GerarParcelaSAPUseCase {
             desconto.BPLID = 1;
             desconto.DocType  = 'C';
             desconto.DocDate = String.valueOf(Datetime.now());
-            desconto.DueDate = String.valueOf(Datetime.now());
+            desconto.DueDate = String.valueOf(this.contrato.EndDate);
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
             desconto.CashAccount = '441010002';
             desconto.CashSum = totalDesconto;
-            desconto.JournalRemarks = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
+            desconto.JournalRemarks = String.isNotEmpty(this.comentarioDesconto) ? this.comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
             desconto.PaymentInvoices = listParcelinhas;
             this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
         }

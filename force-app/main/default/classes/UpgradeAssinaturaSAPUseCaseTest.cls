@@ -243,7 +243,17 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         SBQQ__QuoteLine__c quoteLineAtual = obterQuoteLineAtual();
         SBQQ__QuoteLine__c quoteLineUpgrade = obterQuoteLineUpgrade();
         Item_de_manutencao__c imVp = new ItemDeManutencaoRepository().obterItemDeManutencaoValoresPagosMaisRecente(assinaturaAtual.Id);
-        Item_de_manutencao__c imDr = [SELECT Id, Conta__c, Quantidade__c, ValorLiquido__c FROM Item_de_manutencao__c WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
+        Item_de_manutencao__c imDr = [SELECT Id, 
+                                            Conta__c, 
+                                            Quantidade__c, 
+                                            ValorProporcional__c, 
+                                            Assinatura__r.Name, 
+                                            Assunto__r.Name,
+                                            Conta__r.Id_SAP_txt__c,
+                                            Conta__r.Id_SAP__c,
+                                            Valor__c 
+                                    FROM Item_de_manutencao__c 
+                                    WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
         
         Carta_de_Credito__c carta = new CartaDeCreditoRepository().obterPorId(imVp.CartaDeCredito__c);
         List<Resgate_de_Credito__c> resgatesCredito = new ResgateDeCreditoRepository().obterResgatesDeCreditoParaReconciliacao(carta.Id);
@@ -370,7 +380,8 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                         IdVindiItemAssinatura__c,
                         SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Quote__r.Recorrencia__c,
-                        SBQQ__Quote__r.Parcelamento__c
+                        SBQQ__Quote__r.Parcelamento__c,
+                        CiclosDePagamento__c
                 FROM SBQQ__QuoteLine__c
                 WHERE SBQQ__Number__c = 1];
     }
@@ -413,7 +424,8 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                         IdVindiItemAssinatura__c,
                         SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Quote__r.Recorrencia__c,
-                        SBQQ__Quote__r.Parcelamento__c
+                        SBQQ__Quote__r.Parcelamento__c,
+                        CiclosDePagamento__c
                 FROM SBQQ__QuoteLine__c
                 WHERE SBQQ__Number__c = 2];
     }
@@ -463,6 +475,7 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                         SBQQ__QuoteLine__r.Valor_Mensal__c,
                         SBQQ__QuoteLine__r.DocEntry__c,
                         SBQQ__QuoteLine__r.TransNum__c,
+                        SBQQ__QuoteLine__r.CiclosDePagamento__c,
                         Valor_do_desconto_por_diaria__c,
                         Valor_Mensal_da_Assinatura__c,
                         Id_Multa_Vindi__c,

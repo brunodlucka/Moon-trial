@@ -1,0 +1,684 @@
+/**
+ * UseCase utilizada para realizar as integrações assincronas Vindi e SAP no processo de cancelamento de assinaturas.
+ * Todos os itens de manutenção envolvidos nesse processo são utilizados para trackear/integrar com os sistemas externos. 
+ * Caso o saldo final do processo seja negativo, uma fatura avulsa na Vindi é criada.
+ * Autor: Leonardo Barão
+ * Data: 12/03/2025
+ */
+public class CancelarAssinaturasAsyncUseCase {
+
+    @future(callout=true) 
+    public static void executarAsync(Set<Id> assinaturaIds, Id casoId) {
+        new CancelarAssinaturasAsync(assinaturaIds, casoId).executar();
+    }
+
+    public class CancelarAssinaturasAsync {
+        Set<SObject> listaAtualizacoesSalesforce;
+
+        Decimal saldoFinal = 0;
+        Decimal valorPago = 0;
+        Decimal totalMulta = 0;
+        Decimal totalDiariasUtilizadas = 0;
+        Boolean clienteTemPedidoAbertoSAP = false;
+    
+        Account conta;
+        Contrato_Pai__c contratoPai;
+        Case casoCancelamento;
+        Carta_de_Credito__c cartaDeCredito;
+        List<Resgate_de_Credito__c> resgatesDeCredito = new List<Resgate_de_Credito__c>();
+
+        Log log;
+        TokenSAP token;
+    
+        List<SBQQ__Subscription__c> assinaturasAtivas;
+        List<Item_de_manutencao__c> itensDeManutencao;
+        List<Item_de_manutencao__c> itensDebitosPendentes;
+        
+        Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap;
+        
+        Map<Id, Contract> mapContratosFilho = new Map<Id, Contract>();
+        Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas = new Map<Id, List<SBQQ__Subscription__c>>();
+
+        Map<String, Item_de_manutencao__c> mapAssinaturaItemValorPago = new Map<String, Item_de_manutencao__c>();
+        Map<String, Item_de_manutencao__c> mapAssinaturaItemMultaCancelamento = new Map<String, Item_de_manutencao__c>();
+        Map<String, Item_de_manutencao__c> mapAssinaturaItemDiariasUtilizadas = new Map<String, Item_de_manutencao__c>();
+        Map<String, Item_de_manutencao__c> mapAssinaturaItemDiariasNaoUtilizadas = new Map<String, Item_de_manutencao__c>();
+    
+        // repos
+        CaseRepository caseRepo;
+        ItemDeManutencaoRepository itemDeManutRepo;
+        AccountRepository accRepo;
+        ContratoPaiRepository contratoPaiRepo;
+        SubscriptionRepository subscriptionRepo;
+        SObjectRepository sobjectRepo;
+    
+        // callouts
+        FaturaVindiCallout faturaVindiCallout;
+        AssinaturaVindiCallout assinaturaVindiCallout;
+        ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+        PedidoSAPCallout pedidoSAPCallout;
+        AssinaturaSAPCallout assinaturaSAPCallout;
+        CriarCartaDeCreditoSAPCallout creditNotesSAPCallout;
+        ParcelaSAPCallout parcelaSAPCallout;
+        ReconciliacaoSAPCallOut reconciliacaoSAPCallout;
+        ParcelinhaSAPCallout parcelinhaSAPCallout;
+    
+        /* parametros estaticos */
+        private final String IDVINDI_MULTA_CANCELAMENTO = ConfiguracaoEmpresaUtils.obterProdutoMultaCancelamentoIdVindi();
+        private final String IDVINDI_DIARIAS_UTILIZADAS = ConfiguracaoEmpresaUtils.obterProdutoDiariasUtilizadasIdVindi();
+        private final String IDVINDI_CREDITO_VALORPAGO = ConfiguracaoEmpresaUtils.obterProdutoCreditoValorPagoIdVindi();
+
+        public CancelarAssinaturasAsync(Set<Id> assinaturaIds, Id casoId) {
+            this.listaAtualizacoesSalesforce = new Set<SObject>();
+
+            this.caseRepo = new CaseRepository();
+            this.itemDeManutRepo = new ItemDeManutencaoRepository();
+            this.accRepo = new AccountRepository();
+            this.contratoPaiRepo = new ContratoPaiRepository();
+            this.subscriptionRepo = new SubscriptionRepository();
+            this.sobjectRepo = new SObjectRepository();
+    
+            this.log = new Log();
+            
+            this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+            this.assinaturaVindiCallout = new AssinaturaVindiCallout(this.log);
+            this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+            
+            this.token = new TokenSAP(this.log);
+            this.pedidoSAPCallout = new PedidoSAPCallout(this.log, this.token);
+            this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log, this.token);
+            this.creditNotesSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
+            this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.token);
+            this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallOut(this.log, this.token);
+            this.parcelinhaSAPCallout = new ParcelinhaSAPCallout(this.log, this.token);
+    
+            this.casoCancelamento = this.caseRepo.obterPorId(casoId);
+            this.itensDeManutencao = this.itemDeManutRepo.obterItensDeManutencaoPorCaso(casoId);
+            this.itensDebitosPendentes = this.itemDeManutRepo.obterItensDebitosPendentesParaCancelamento(assinaturaIds);
+            obterItensDebitoPendentesOutrasAssinaturas(assinaturaIds);
+            
+            this.conta = this.accRepo.obterPorId(this.casoCancelamento.AccountId);
+            this.contratoPai = this.contratoPaiRepo.obterPor(this.casoCancelamento.AccountId);
+    
+            preencherMapaDeAssinaturaEContratoFilhoPorId(assinaturaIds);
+    
+            for (Item_de_manutencao__c im : this.itensDeManutencao) {
+                if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA) {
+                    this.totalMulta += im.ValorTotal__c;
+                    this.mapAssinaturaItemMultaCancelamento.put(im.Assinatura__r.Name, im);
+                } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS) {
+                    this.totalDiariasUtilizadas += im.ValorTotal__c;
+                    this.mapAssinaturaItemDiariasUtilizadas.put(im.Assinatura__r.Name, im);
+                } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_NAO_UTILIZADAS) {
+                    this.mapAssinaturaItemDiariasNaoUtilizadas.put(im.Assinatura__r.Name, im);
+                } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) {
+                    this.valorPago += im.ValorTotal__c;
+                    this.mapAssinaturaItemValorPago.put(im.Assinatura__r.Name, im);
+                }
+            }
+
+            // recupera carta de credito e resgates de credito para reconciliacao
+            if (this.valorPago > 0) {
+                this.cartaDeCredito = new CartaDeCreditoRepository().obterCartaDeCreditoPorIdDeCaso(casoId);
+
+                if (this.cartaDeCredito?.Id != null) {
+                    this.resgatesDeCredito = new ResgateDeCreditoRepository().obterResgatesDeCreditoParaReconciliacao(this.cartaDeCredito.Id);
+                }
+            }
+    
+            this.saldoFinal = this.valorPago - (this.totalMulta + this.totalDiariasUtilizadas);
+        }
+
+        public void executar() {
+            try {
+                realizarOperacoesVindi();
+                criacaoEAtualizacaoDosItensNoSAP();
+                criacaoDeCreditoEReconciliacaoDosItensNoSAP();
+                realizarOperacoesSalesforce();
+            } catch (Exception ex) {
+                System.debug('Exception CancelAsync >>> ' + ex.getMessage());
+                System.debug(ex.getStackTraceString());
+                this.log.excecaoSemSalvar(ex);
+            } finally {
+                this.log.setContaId(this.casoCancelamento.AccountId);
+                this.log.salvar();
+            }
+        }
+
+        private void realizarOperacoesSalesforce() {
+            for (Item_de_manutencao__c imVp : this.mapAssinaturaItemValorPago.values()) {
+                this.listaAtualizacoesSalesforce.add(imVp);
+            }
+
+            for (Item_de_manutencao__c imMulta : this.mapAssinaturaItemMultaCancelamento.values()) {
+                this.listaAtualizacoesSalesforce.add(imMulta);
+            }
+
+            for (Item_de_manutencao__c imDiariasUtilizadas : this.mapAssinaturaItemDiariasUtilizadas.values()) {
+                this.listaAtualizacoesSalesforce.add(imDiariasUtilizadas);
+            }
+
+            for (Item_de_manutencao__c imDiariasNaoUtilizadas : this.mapAssinaturaItemDiariasNaoUtilizadas.values()) {
+                this.listaAtualizacoesSalesforce.add(imDiariasNaoUtilizadas);
+            }
+
+            List<SObject> listaOrganizada = new List<SObject> (this.listaAtualizacoesSalesforce);
+            listaOrganizada.sort();
+            this.sobjectRepo.cadastrarAtualizar(listaOrganizada);
+        }
+
+        private void criacaoDeCreditoEReconciliacaoDosItensNoSAP() {
+            if (this.cartaDeCredito?.Id != null) {
+                // criar NE do valor pago calculado
+                CriarNotaFiscalEntradaSAPUseCase useCase = new CriarNotaFiscalEntradaSAPUseCase(this.conta, this.cartaDeCredito, this.mapAssinaturaItemValorPago.values(), this.log, this.token);
+                useCase.executar();
+                this.listaAtualizacoesSalesforce.add(this.cartaDeCredito);
+
+                // gera as reconciliações dos itens de manutenção com a nota de entrada
+                if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito.DocEntry_SAP__c)) {
+                    ReconciliacaoSAPCallOut.Reconciliation reconPayload = new ReconciliacaoSAPCallOut.Reconciliation();
+                    
+                    reconPayload.InternalReconciliationOpenTransRows = new List<ReconciliacaoSAPCallOut.InternalReconciliationOpenTransRow>();
+                    reconPayload.ReconDate = String.valueOf(Date.today());
+                    reconPayload.CardOrAccount = 'coaCard';
+
+                    Decimal valorUtilizadoCredito = 0;
+                    for (Resgate_de_Credito__c resgateCred : this.resgatesDeCredito) {
+                        /* recupera o docentry e transnum gerados na integração do item de manutenção por assinatura */
+                        String docEntry = '';
+                        String transNum = '';
+                        if (resgateCred.ItemDeManutencao__r.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA) {
+                            docEntry = this.mapAssinaturaItemMultaCancelamento.get(resgateCred.ItemDeManutencao__r.Assinatura__r.Name).DocEntry__c;
+                            transNum = this.mapAssinaturaItemMultaCancelamento.get(resgateCred.ItemDeManutencao__r.Assinatura__r.Name).TransNum__c;
+                        } else if (resgateCred.ItemDeManutencao__r.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS) {
+                            docEntry = this.mapAssinaturaItemDiariasUtilizadas.get(resgateCred.ItemDeManutencao__r.Assinatura__r.Name).DocEntry__c;
+                            transNum = this.mapAssinaturaItemDiariasUtilizadas.get(resgateCred.ItemDeManutencao__r.Assinatura__r.Name).TransNum__c;
+                        }
+
+                        ReconciliacaoSAPCallOut.InternalReconciliationOpenTransRow itemParcela = new ReconciliacaoSAPCallOut.InternalReconciliationOpenTransRow();
+                        itemParcela.ShortName = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
+                        itemParcela.SrcObjTyp = '13';
+                        itemParcela.Selected = 'tYES';
+                        itemParcela.SrcObjAbs = Integer.valueOf(docEntry);
+                        itemParcela.TransId = Integer.valueOf(transNum);
+                        itemParcela.CreditOrDebit = 'codCredit';
+                        itemParcela.ReconcileAmount = resgateCred.Valor_resgatado__c;
+
+                        valorUtilizadoCredito += resgateCred.Valor_resgatado__c;
+
+                        reconPayload.InternalReconciliationOpenTransRows.add(itemParcela);
+                    }
+
+                    if (valorUtilizadoCredito > 0) {
+                        ReconciliacaoSAPCallOut.InternalReconciliationOpenTransRow itemCredito = new ReconciliacaoSAPCallOut.InternalReconciliationOpenTransRow();
+                        itemCredito.ShortName = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
+                        itemCredito.SrcObjTyp = '14';
+                        itemCredito.Selected = 'tYES';
+                        itemCredito.SrcObjAbs = Integer.valueOf(this.cartaDeCredito.DocEntry_SAP__c);
+                        itemCredito.TransId = Integer.valueOf(this.cartaDeCredito.TransNum_SAP__c);
+                        itemCredito.CreditOrDebit = 'codDebit';
+                        itemCredito.ReconcileAmount = valorUtilizadoCredito;
+
+                        reconPayload.InternalReconciliationOpenTransRows.add(itemCredito);
+                    }
+
+                    if (!reconPayload.InternalReconciliationOpenTransRows.isEmpty()) {
+                        ReconciliacaoSAPCallOut.ReconciliationResponse responseRecon = this.reconciliacaoSAPCallout.criarReconciliacaoPorNotaFiscalDeEntrada(reconPayload);
+
+                        // atualiza ReconNum nos resgates de credito
+                        if (String.isNotEmpty(responseRecon?.ReconNum)) {
+                            for (Resgate_de_Credito__c resgateCred : this.resgatesDeCredito) {
+                                resgateCred.ReconNum__c = responseRecon.ReconNum;
+                                this.listaAtualizacoesSalesforce.add(resgateCred);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    
+        private void realizarOperacoesVindi() {
+            criarFaturaAvulsaVindi();
+            finalizarDebitosPendentesVindi();
+        }
+    
+        private void criarFaturaAvulsaVindi() {
+            if (this.saldoFinal < 0) {
+                Map<String, String> formaPagtoDePara = new Map<String, String> {
+                    ContratoPaiPickListsValues.CARTAO_CREDITO => CasePickListsValues.FORMA_PAGTO_CARTAO_DE_CREDITO,
+                    ContratoPaiPickListsValues.DEBITO_CONTA => CasePickListsValues.FORMA_PAGTO_DEBITO_EM_CONTA,
+                    ContratoPaiPickListsValues.BOLETO => CasePickListsValues.FORMA_PAGTO_BOLETO
+                };
+    
+                FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
+                bill.customer_id = this.conta.Id_Vindi__c;
+    
+                if (this.contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO) {
+                    bill.payment_method_code = 'credit_card';
+                } else {
+                    if (this.contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA)
+                        bill.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(this.contratoPai.Banco__c);
+                    else
+                        bill.payment_method_code = 'bank_slip';
+                }
+                
+                bill.bill_items = new List<FaturaVindiCallout.BillItem>();
+                
+                for (SBQQ__Subscription__c assinatura : this.assinaturaPorIdMap.values()) {
+                    if (this.mapAssinaturaItemMultaCancelamento.containsKey(assinatura.Name)) {
+                        FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
+                        billItem.product_id = IDVINDI_MULTA_CANCELAMENTO;
+                        billItem.description = assinatura.Name;
+                        billItem.amount = this.mapAssinaturaItemMultaCancelamento.get(assinatura.Name).ValorTotal__c.toString();
+                        bill.bill_items.add(billItem);
+                    }
+    
+                    if (this.mapAssinaturaItemDiariasUtilizadas.containsKey(assinatura.Name)) {
+                        FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
+                        billItem.product_id = IDVINDI_DIARIAS_UTILIZADAS;
+                        billItem.description = assinatura.Name;
+                        billItem.amount = this.mapAssinaturaItemDiariasUtilizadas.get(assinatura.Name).ValorTotal__c.toString();
+                        bill.bill_items.add(billItem);
+                    }
+    
+                    if (this.mapAssinaturaItemValorPago.containsKey(assinatura.Name)) {
+                        FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
+                        billItem.product_id = IDVINDI_CREDITO_VALORPAGO;
+                        billItem.description = assinatura.Name;
+                        billItem.amount = (this.mapAssinaturaItemValorPago.get(assinatura.Name).ValorTotal__c * -1).toString();
+                        bill.bill_items.add(billItem);
+                    }
+                }
+    
+                FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.cadastrar(bill);
+    
+                Decimal valorFatura = 0;
+                if (billResponse != null && !billResponse.falhaNaChamada()) {
+                    for (FaturaVindiCallout.BillItem item : billResponse.bill.bill_items) {
+                        valorFatura += Decimal.valueOf(item.amount);
+    
+                        if (item.product.id == IDVINDI_MULTA_CANCELAMENTO) {
+                            this.mapAssinaturaItemMultaCancelamento.get(item.description).IdFaturaVindi__c = billResponse.bill.id;
+                            this.mapAssinaturaItemMultaCancelamento.get(item.description).IdVindi__c = item.id;
+                        } else if (item.product.id == IDVINDI_DIARIAS_UTILIZADAS) {
+                            this.mapAssinaturaItemDiariasUtilizadas.get(item.description).IdFaturaVindi__c = billResponse.bill.id;
+                            this.mapAssinaturaItemDiariasUtilizadas.get(item.description).IdVindi__c = item.id;
+                        } else if (item.product.id == IDVINDI_CREDITO_VALORPAGO) {
+                            this.mapAssinaturaItemValorPago.get(item.description).IdFaturaVindi__c = billResponse.bill.id;
+                            this.mapAssinaturaItemValorPago.get(item.description).IdVindi__c = item.id;
+                        }
+                    }
+    
+                    this.casoCancelamento.Id_Fatura_Vindi__c = billResponse.bill.id;
+                    this.casoCancelamento.Vencimento_da_fatura__c = billResponse.bill.obterDataVencimento();
+                    this.casoCancelamento.Valor_da_Fatura__c = valorFatura;
+                    this.casoCancelamento.Forma_de_pagamento__c = formaPagtoDePara.get(this.contratoPai.Forma_Pagamento__c);
+                    this.listaAtualizacoesSalesforce.add(this.casoCancelamento);
+                }
+            }
+        }
+    
+        private void finalizarDebitosPendentesVindi() {
+            if (estaOcorrendoUmCancelamentoTotal()) { 
+                this.assinaturaVindiCallout.deletarAssinatura(this.conta.Id_Assinatura_Vindi__c); 
+            } else {
+                for (SBQQ__Subscription__c assinaturaCancelada : this.assinaturaPorIdMap.values()) {
+                    this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(assinaturaCancelada.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c);
+                }
+    
+                for (Item_de_manutencao__c debitoPendente : this.itensDebitosPendentes) {
+                    this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(debitoPendente.IdVindi__c);
+                }
+            }
+        }
+    
+        private void criacaoEAtualizacaoDosItensNoSAP() {
+            try {
+                verificaSeClientePossuiPedidoAbertoNoSAP();
+    
+                for (SBQQ__Subscription__c sub : this.assinaturaPorIdMap.values()) {
+                    if (!this.mapContratosFilho.containsKey(sub.SBQQ__Contract__c) 
+                        && sub.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.CANCELADO) {
+                            this.mapContratosFilho.put(sub.SBQQ__Contract__c, sub.SBQQ__Contract__r);
+                    } 
+                    
+                    if (this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS) {
+                        estornarParcelao(sub);
+                    } else { // criação dos itens brutos no SAP
+                        if (assinaturaPossuiDiariasNaoUtilizadas(sub)) {
+                            estornarDiariasNaoUtilizadas(sub);
+                        }
+        
+                        if (this.totalMulta > 0) {
+                            gerarParcelaUnicaParaMulta(sub);
+                        }
+        
+                        if (assinaturaPossuiDiariasUtilizadas(sub)) {
+                            gerarParcelaUnicaParaDiariasUtilizadas(sub);
+                        }
+                    }
+                }
+
+                estornarDebitosPendentes();
+
+                // cancelamento do contrato guarda-chuva
+                if (!this.mapContratosFilho.isEmpty()) {
+                    if (!this.clienteTemPedidoAbertoSAP) {
+                        for (Contract contratoFilho : this.mapContratosFilho.values()) {
+                            cancelarAssinaturaSAP(contratoFilho);
+                        }
+
+                        // limpa lista para não persistir atualização do contrato filho no SF
+                        this.mapContratosFilho.clear();
+                    } else {
+                        for (Id contratoFilhoId : this.mapContratosFilho.keySet()) {
+                            this.mapContratosFilho.get(contratoFilhoId).ImpossibilidadeDeCancelamentoSAP__c = true;
+                            this.listaAtualizacoesSalesforce.add(this.mapContratosFilho.get(contratoFilhoId));
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
+            }
+        }
+    
+        private void verificaSeClientePossuiPedidoAbertoNoSAP() {
+            try {
+                String idSAP = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
+                PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(montarFiltro(idSAP));
+                this.clienteTemPedidoAbertoSAP = pedidoResponse.clienteTemPedidoAberto();
+            } catch (Exception ex) {
+                this.clienteTemPedidoAbertoSAP = true;
+            }
+        }
+    
+        private String montarFiltro(String idClienteSap){
+            return '?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\'' + idClienteSap + '\'';
+        }
+    
+        private void cancelarAssinaturaSAP(Contract contratoFilho) {
+            try {
+                AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
+                AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
+                subscriptionStatus.Status = 'asOnHold';
+                this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+                
+                AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
+                List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+                List<SBQQ__Subscription__c> assinaturasCanceladas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
+
+                for (SBQQ__Subscription__c subCancel : assinaturasCanceladas) {
+                    for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
+                        if (item.ItemNo == subCancel.SBQQ__Product__r.IdSAP__c) {
+                            listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
+                            break;
+                        }
+                    }
+                }
+
+                subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
+                this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
+                
+                subscriptionStatus.Status = 'asTerminated';
+                subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
+                subscriptionStatus.TerminateDate = String.valueOf(Date.today());
+                this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+            } catch (Exception ex) {
+                System.debug('Exception Cancelamento - cancelarAssinaturaSAP - ' + ex.getStackTraceString());
+            }
+        }
+    
+        private void estornarDiariasNaoUtilizadas(SBQQ__Subscription__c sub) {
+            Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
+            Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = preencheMapaDeParcelinhasParaAtualizar(sub, itemDiariasNaoUtilizadas.CiclosUtilizados__c.intValue());
+
+            // criar credit notes com o valor liq
+            CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(itemDiariasNaoUtilizadas, this.log, this.token);
+            useCaseCarta.executar();
+
+            // reconcilacao no parcelao
+            if (itemDiariasNaoUtilizadas != null && String.isNotEmpty(itemDiariasNaoUtilizadas.DocEntry__c)) {
+                ComandoReconciliacao comando = new ComandoReconciliacao();
+                comando.shortName = itemDiariasNaoUtilizadas.Conta__r.Id_SAP_txt__c ?? itemDiariasNaoUtilizadas.Conta__r.Id_SAP__c;
+                comando.reconcileAmount = itemDiariasNaoUtilizadas.ValorProporcional__c;
+    
+                comando.srcObjAbsCartaDeCredito = Integer.valueOf(itemDiariasNaoUtilizadas.DocEntry__c);
+                comando.transIdCartaDeCredito = Integer.valueOf(itemDiariasNaoUtilizadas.TransNum__c);
+                
+                comando.srcObjAbsParcelaUnica = Integer.valueOf(sub.SBQQ__QuoteLine__r.DocEntry__c);
+                comando.transIdParcelaUnica = Integer.valueOf(sub.SBQQ__QuoteLine__r.TransNum__c);
+
+                ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, mapParcelinhasParaAtualizar);
+                itemDiariasNaoUtilizadas.ReconNum__c = response?.ReconNum;
+                this.mapAssinaturaItemDiariasNaoUtilizadas.put(sub.Name, itemDiariasNaoUtilizadas);
+            }
+        }
+
+        private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
+            Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
+            ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
+
+            if (parcelinhaResponse != null && !parcelinhaResponse.value.isEmpty()) {
+                Integer indexParcelinha = 0;
+
+                for (ParcelinhaSAPCallout.Parcelinha parcelinha : parcelinhaResponse.value) {
+                    String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                    Date dataVencParcelinha = Date.valueOf(dataPadrao);
+    
+                    if (indexParcelinha >= cicloAtual) {
+                        Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+    
+                        if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                            ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
+                            installment.InstallmentId = (indexParcelinha + 1).toString();
+                            installment.Total = saldoParcelinha;
+    
+                            mapParcelinhasParaAtualizar.put(indexParcelinha + 1, installment);
+                        }
+                    }
+    
+                    indexParcelinha++;
+                }
+            }
+
+            return mapParcelinhasParaAtualizar;
+        }
+
+        private void estornarDebitosPendentes() {
+            for (Item_de_manutencao__c itemDebito : this.itensDebitosPendentes) {
+                ParcelaSAPCallout.Parcela parcelaoItem = this.parcelaSAPCallout.obter(itemDebito.DocEntry__c);
+
+                if (parcelaoItem != null) {
+                    Decimal saldo = parcelaoItem.DocTotal - parcelaoItem.PaidToDate;
+    
+                    // lança um creditNotes para zerar o parcelão do item
+                    CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                    CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();                
+    
+                    requestSaldoNaoPago.CardCode = itemDebito.Conta__r.Id_SAP_txt__c ?? itemDebito.Conta__r.Id_SAP__c;
+                    requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
+                    requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
+                    requestSaldoNaoPago.JournalMemo = 'Fechamento de parcela de débito pendente gerado por cancelamento de assinatura - ' + itemDebito.Assinatura__r.Name;
+        
+                    if (itemDebito.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA) { // multa nao compensatoria
+                        requestSaldoNaoPago.ControlAccount = '112010024';
+                        itemSaldoNaoPago.ItemCode = '000506';
+                    } else { // taxa de prorrogação
+                        requestSaldoNaoPago.ControlAccount = itemDebito.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString();
+                        itemSaldoNaoPago.ItemCode = '000011';
+                    }
+                        
+                    itemSaldoNaoPago.UnitPrice = saldo;
+                    itemSaldoNaoPago.BaseType = '13';
+                    itemSaldoNaoPago.BaseEntry = itemDebito.DocEntry__c;
+                    itemSaldoNaoPago.BaseLine = '0';
+                    itemSaldoNaoPago.FreeText = 'Fechamento de parcela referente ao débito pendente [Cancelamento de assinatura]';
+                    requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
+        
+                    CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface responseEstorno = this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
+                    if (responseEstorno?.obterDocEntry() != null) {
+                        itemDebito.ItemInativadoPorCancelamento__c = true;
+                        this.listaAtualizacoesSalesforce.add(itemDebito);
+                    }
+                }
+            }
+        }
+    
+        private void estornarParcelao(SBQQ__Subscription__c sub) {
+            // obtem o parcelão atual para capturar o saldo devedor para estornar
+            ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
+    
+            if (parcelaoAtual != null) {
+                Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
+    
+                // lança um creditNotes para zerar o parcelão atual
+                CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+    
+                requestSaldoNaoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
+                requestSaldoNaoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+                requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
+                requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
+    
+                itemSaldoNaoPago.UnitPrice = saldo;
+                itemSaldoNaoPago.BaseType = '13';
+                itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+                itemSaldoNaoPago.BaseLine = '0';
+                itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
+                requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
+    
+                this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
+            }
+    
+            if (this.valorPago > 0) {
+                // lança um creditNotes do valor Pago pelo Cliente.
+                CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+    
+                requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
+                requestSaldoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+                requestSaldoPago.DocDate = String.valueOf(Date.today());
+                requestSaldoPago.DocDueDate = String.valueOf(Date.today());
+    
+                itemSaldoPago.UnitPrice = this.valorPago;
+                itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+                requestSaldoPago.DocumentLines.add(itemSaldoPago);
+    
+                this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
+            }
+        }
+    
+        private void gerarParcelaUnicaParaMulta(SBQQ__Subscription__c sub) {
+            GerarParcelaMultaSAPUseCase.ParametrosEntrada params = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
+            params.log = this.log;
+            params.token = this.token;
+            params.assinatura = sub;
+            params.itemMulta = this.mapAssinaturaItemMultaCancelamento.get(sub.Name);
+            new GerarParcelaMultaSAPUseCase(params).iniciar();
+        }
+    
+        private void gerarParcelaUnicaParaDiariasUtilizadas(SBQQ__Subscription__c sub) {
+            GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada params = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
+            params.log = this.log;
+            params.token = this.token;
+            params.assinatura = sub;
+            params.itemDiariasUtilizadas = this.mapAssinaturaItemDiariasUtilizadas.get(sub.Name);
+            new GerarParcelaDiariasUtilizadasUseCase(params).iniciar();
+        }
+    
+        private Boolean estaOcorrendoUmCancelamentoTotal() {
+            return this.casoCancelamento.Cancelamento_Parcial_ou_Total__c == CasePickListsValues.TOTAL;
+        }
+
+        private Boolean assinaturaPossuiDiariasUtilizadas(SBQQ__Subscription__c assinatura) {
+            return assinatura.DiariasUtilizadas__c > 0 ;
+        }
+
+        private Boolean assinaturaPossuiDiariasNaoUtilizadas(SBQQ__Subscription__c assinatura) {
+            return assinatura.DiariasNaoUtilizadas__c > 0;
+        }
+
+        private Map<Id, List<SBQQ__Subscription__c>> preencherMapaDeContratoFilhoTodasAssinaturasConta() {
+            Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoTodasAssinaturas = new Map<Id, List<SBQQ__Subscription__c>>();
+            this.assinaturasAtivas = this.subscriptionRepo.obterAssinaturasParaCancelamentoPor(new List<Id> { this.casoCancelamento.AccountId });
+    
+            for (SBQQ__Subscription__c assinatura : this.assinaturasAtivas) {
+                if (mapContratoFilhoTodasAssinaturas.get(assinatura.SBQQ__Contract__c) == null) {
+                    mapContratoFilhoTodasAssinaturas.put(assinatura.SBQQ__Contract__c, new List<SBQQ__Subscription__c> { assinatura });
+                } else {
+                    mapContratoFilhoTodasAssinaturas.get(assinatura.SBQQ__Contract__c).add(assinatura);
+                }
+            }
+    
+            return mapContratoFilhoTodasAssinaturas;
+        }
+    
+        private void preencherMapaDeAssinaturaEContratoFilhoPorId(Set<Id> assinaturaIds) {
+            List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(assinaturaIds);
+    
+            this.assinaturaPorIdMap = new Map<Id, SBQQ__Subscription__c>();
+            this.mapContratoFilhoAssinaturas = new Map<Id, List<SBQQ__Subscription__c>>();
+
+            for (SBQQ__Subscription__c assinatura : assinaturas) {
+                this.assinaturaPorIdMap.put(assinatura.Id, assinatura);
+
+                if (this.mapContratoFilhoAssinaturas.get(assinatura.SBQQ__Contract__c) == null) {
+                    this.mapContratoFilhoAssinaturas.put(assinatura.SBQQ__Contract__c, new List<SBQQ__Subscription__c> { assinatura });
+                } else {
+                    this.mapContratoFilhoAssinaturas.get(assinatura.SBQQ__Contract__c).add(assinatura);
+                }
+            }
+        }
+
+        private void obterItensDebitoPendentesOutrasAssinaturas(Set<Id> assinaturaIds) { 
+            Set<Id> assinaturaIdsAnteriores = new Set<Id>();
+
+            for (Id subId : assinaturaIds) {
+                Case casoManutencaoBaseadoNaAssinaturaAtual = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(subId);
+
+                while (casoManutencaoBaseadoNaAssinaturaAtual != null) {   
+                    if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.Status__c != SubscriptionPickListsValues.ATIVO) {
+                        assinaturaIdsAnteriores.add(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+
+                        casoManutencaoBaseadoNaAssinaturaAtual = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+                    }
+                }
+            }
+
+            this.itensDebitosPendentes.addAll(this.itemDeManutRepo.obterItensDebitosPendentesParaCancelamento(assinaturaIdsAnteriores));
+        }
+    }
+
+    public class ComandoReconciliacao implements ReconciliacaoSAPCallOut.ComandoInterface {
+        public Integer srcObjAbsCartaDeCredito {get;set;}
+        public Integer srcObjAbsParcelaUnica {get;set;}
+        public Integer transIdCartaDeCredito {get;set;}
+        public Integer transIdParcelaUnica {get;set;}
+        public Decimal reconcileAmount {get;set;}
+        public String shortName {get;set;}
+        
+        public String getShortName() {
+            return this.shortName;
+        }
+
+        public Integer getSrcObjAbsParcelaUnica() {
+            return this.srcObjAbsParcelaUnica;
+        }
+
+        public Integer getSrcObjAbsCartaCredito() {
+            return this.srcObjAbsCartaDeCredito;
+        }
+
+        public Integer getTransIdParcelaUnica() {
+            return this.transIdParcelaUnica;
+        }
+
+        public Integer getTransIdCartaCredito() {
+            return this.transIdCartaDeCredito;
+        }
+
+        public Decimal getReconcileAmount() {
+            return this.reconcileAmount;
+        }
+    }
+}

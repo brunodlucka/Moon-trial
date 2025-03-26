@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ValorLiquido__c</fullName>
     <description>Campo utilizado para informar o valor líquido do estorno (Utilizado pelos tipos de registro de diárias), subtraindo o valor de crédito gerado do valor total.</description>
+    <inlineHelpText>Valor restante a pagar</inlineHelpText>
     <label>Valor líquido</label>
     <precision>18</precision>
     <required>false</required>

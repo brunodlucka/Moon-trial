@@ -153,6 +153,21 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
     }
 
+    public ReconciliationResponse criarReconciliacaoPorNotaFiscalDeEntrada(Reconciliation payloadRecon) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(payloadRecon))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
     public interface ComandoInterface {
         String getShortName();
         Integer getSrcObjAbsParcelaUnica();

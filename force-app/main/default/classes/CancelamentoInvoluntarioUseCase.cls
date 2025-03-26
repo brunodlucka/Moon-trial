@@ -8,16 +8,11 @@ public class CancelamentoInvoluntarioUseCase extends CancelamentoAssinaturasAbst
         super(parametros, casoInvoluntario, accountId, log);
     }
 
-    protected override void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai) {
-        super.realizarOperacoesVindi(conta, contratoPai);
-        this.assinaturaVindiCallout.deletarAssinatura(conta.Id_Assinatura_Vindi__c);
-    }
-
     protected override String obterStatusAssinaturaCancelada(ParametrosProcesso parametros) {
         String statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
 
-        if (saldoFinalPositivo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; } 
-        else if (saldoFinalNegativo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; } 
+        if (parametros.saldoFinal > 0) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; } 
+        else if (parametros.saldoFinal < 0) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; } 
 
         return statusAssinatura;
     }
@@ -25,8 +20,8 @@ public class CancelamentoInvoluntarioUseCase extends CancelamentoAssinaturasAbst
     protected override String obterTipoDeCancelamentoDoCaso() {
         String tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
 
-        if (saldoFinalPositivo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; }
-        else if (saldoFinalNegativo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; }
+        if (this.saldoFinal > 0) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; }
+        else if (this.saldoFinal < 0) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; }
 
         return tipoCancelamento;
     }

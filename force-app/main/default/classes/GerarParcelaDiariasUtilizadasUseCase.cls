@@ -15,94 +15,92 @@ public class GerarParcelaDiariasUtilizadasUseCase {
     
     public void iniciar() {
         try {
-            for(SBQQ__QuoteLine__c linha : entrada.linhas) {
-                if(!linhaDeRecorrencia(linha))
-                    continue;
 
-                ParcelaSAPCallout.Parcela parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaDiariaUtilizadaEmCancelamento(linha));
-                System.debug('Gabriel >>>> Parcela criada para diarias utilizadas >>>> ' +  parcela);
-                if(parcela.criada()){
-                    Item_de_manutencao__c item = new Item_de_manutencao__c();
-                    item.DocEntry__c = parcela.DocEntry;
-                    item.DocNum__c = parcela.DocNum;
-                    item.TransNum__c = parcela.TransNum;
+            ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+            parcela = montarParcelaParaDiariaUtilizadaEmCancelamento(this.entrada.assinatura);
 
-                    this.entrada.itemDeManutencao = item;
+            try {
+                parcela = this.parcelaSAPCallout.criarParcela(parcela);
+            } catch (Exception ex) {
+                System.debug('Exception GerarParcelaDiariasUtilizadasUseCase >>> ' + ex.getMessage());
+                System.debug(ex.getStackTraceString());
+
+                String message = ex.getMessage();
+
+                if (message.contains('Read timed out')) {
+
+                    ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
+                    event.ItemDeManutencaoId__c      = this.entrada.itemDiariasUtilizadas.Id;
+                    event.CardCode__c                = parcela.CardCode;
+                    event.NumAtCard__c               = parcela.NumAtCard;
+                    event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                    event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
+                    event.Tentativa__c               = 1;
+
+                    EventBus.publish(event);
                 }
             }
 
-            vincularLogsAoCaso();
-
+            if (parcela.criada()) {
+                this.entrada.itemDiariasUtilizadas.DocEntry__c = parcela.DocEntry;
+                this.entrada.itemDiariasUtilizadas.DocNum__c = parcela.DocNum;
+                this.entrada.itemDiariasUtilizadas.TransNum__c = parcela.TransNum;
+            }
         } catch (Exception ex) {
+            System.debug('Exception GerarParcelaDiariasUtilizadasUseCase >>> ' + ex.getMessage());
+            System.debug(ex.getStackTraceString());
             this.entrada.log.excecaoSemSalvar(ex);
         }
     }
     
-    private ParcelaSAPCallout.Parcela montarParcelaParaDiariaUtilizadaEmCancelamento(SBQQ__QuoteLine__c linha) {
+    private ParcelaSAPCallout.Parcela montarParcelaParaDiariaUtilizadaEmCancelamento(SBQQ__Subscription__c sub) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-        parcela.CardCode = entrada.conta.Id_SAP_txt__c ?? entrada.conta.Id_SAP__c;
+        parcela.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(Date.today());
-        parcela.NumAtCard = entrada.contrato.ContractNumber;
+        parcela.NumAtCard = 'Diárias utilizadas - ' + sub.SBQQ__Contract__r.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
-        if(saldoFinalPositivo(entrada.saldoFinal)) {
-            parcela.SequenceSerial = entrada.conta.Id_Assinatura_Vindi__c;
-        }
-        else {
-            parcela.SequenceSerial = entrada.casoCancelamento.Id_Fatura_Vindi__c;
-        }
-        parcela.Comments = montarComentario();
-        parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+        parcela.SequenceSerial = sub.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+        parcela.Comments = montarComentario(sub);
+        parcela.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+        parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = valorDiariasUtilizadas(entrada.assinatura);
+        item.UnitPrice = this.entrada.itemDiariasUtilizadas.ValorProporcional__c;
         item.Usage = USAGE;
-        item.AgreementNo = entrada.contrato.ID_Assinatura_SAP__c;
+        item.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
-        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.U_Category = sub.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
-        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
+        item.U_IdAux = this.entrada.itemDiariasUtilizadas.Name;
+        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;
     }
     
-    private Boolean linhaDeRecorrencia(SBQQ__QuoteLine__c linha) {
-        return linha.SBQQ__Product__r?.Control_Account__c != null && linha.SBQQ__Product__r.Categoria_SAP__c != null;
+    public String montarComentario(SBQQ__Subscription__c sub) {
+        Datetime startDate = sub.SBQQ__Contract__r.startDate;
+        Datetime endDate = sub.SBQQ__Contract__r.endDate;
+
+        return String.format('Contrato filho {0}. Validade de {1} à {2}', new List<String> {
+            sub.SBQQ__Contract__r.ContractNumber,
+            startDate.format('dd/MM/yyyy'),
+            endDate.format('dd/MM/yyyy')
+        });
     }
-    
-    public String montarComentario() {
-        return 'Contrato filho ' +  entrada.contrato.ContractNumber + '. Validade de ' + entrada.contrato.StartDate.format() + ' à ' + entrada.contrato.endDate.format();
-    }
-    
-    private Decimal valorDiariasUtilizadas(SBQQ__Subscription__c assinatura) {
-        return assinatura.DiariasUtilizadas__c * assinatura.SBQQ__NetPrice__c;
-    }
-    
-    private void vincularLogsAoCaso() {
-        for(Log__c log : entrada.log.logs) {
-            if(log.Tipo__c == LogTipo.INTEGRACAO_PARCELA_SAP) {
-                log.Caso__c = entrada.casoCancelamento.Id;
-            }
-        }
-    }
-    
-    private Boolean saldoFinalPositivo(Decimal saldoFinal) {
-    	return entrada.saldoFinal >= 0;
+
+    public String obterNomeParcelao() {
+        return 'Parcela - Diárias utilizadas - ' + this.entrada.itemDiariasUtilizadas.Assinatura__r.Name;
     }
     
     public class ParametrosEntrada {
-        public Account conta;
-        public Contract contrato;
         public Log log;
         public TokenSap token;
-        public Decimal saldoFinal;
-        public List<SBQQ__QuoteLine__c> linhas;
+        public Item_de_manutencao__c itemDiariasUtilizadas;
         public SBQQ__Subscription__c assinatura;
-        public Case casoCancelamento;
-        public Item_de_manutencao__c itemDeManutencao;
     }
 }

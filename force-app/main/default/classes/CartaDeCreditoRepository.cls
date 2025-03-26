@@ -108,4 +108,39 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 WHERE Caso__c != null AND Caso__r.Assinatura__c =: assinaturaId
                 AND Caso__r.Status =: CasePickListsValues.FINALIZADO];
     }
+
+    public Carta_de_Credito__c obterCartaDeCreditoPorIdDeCaso(Id casoId) {
+        List<Carta_de_Credito__c> cartas = [SELECT Id, 
+                                                    Valor_inicial__c,
+                                                    Valor_resgatado__c,
+                                                    Valor_disponivel__c,
+                                                    Data_de_emissao__c,
+                                                    Data_de_validade__c,
+                                                    ReconcileAmount_SAP__c,
+                                                    Origem__c,
+                                                    Conta__c,
+                                                    Conta__r.Name, 
+                                                    Conta__r.Id_SAP__c,
+                                                    Conta__r.Id_SAP_txt__c,
+                                                    Conta__r.BillingCity,
+                                                    Conta__r.BillingStreet,
+                                                    Conta__r.BillingState,
+                                                    Conta__r.BillingPostalCode,
+                                                    Conta__r.Celular__c,
+                                                    Conta__r.Id_Vindi__c,
+                                                    Conta__r.Numero_do_Documento_2__c,
+                                                    Caso__c,
+                                                    Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                                                    Caso__r.Assunto_do_Caso__c,
+                                                    DocEntry_SAP__c,
+                                                    TransNum_SAP__c,
+                                                    TransNum_para_diarias_utilzadas__c
+                                                FROM Carta_de_Credito__c
+                                                WHERE Caso__c =: casoId];
+        
+        if (cartas != null && cartas.size() > 0)
+            return cartas[0];
+
+        return null;
+    }
 }

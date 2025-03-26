@@ -8,6 +8,7 @@ public class ItemDeManutencaoTipoDeRegistro {
     public static final Id ABATIMENTO_MENSALIDADE;
     public static final Id ABATIMENTO_MULTA;
     public static final Id DIARIAS_REDUZIDAS;
+    public static final Id DIARIAS_NAO_UTILIZADAS;
 
     static {
         Map<String, Schema.RecordTypeInfo> tipoDeRegistroPorNome = Schema.SObjectType.Item_de_manutencao__c.getRecordTypeInfosByDeveloperName();
@@ -21,5 +22,6 @@ public class ItemDeManutencaoTipoDeRegistro {
         ABATIMENTO_MENSALIDADE = tipoDeRegistroPorNome.get('Abatimento_mensalidade').getRecordTypeId();
         ABATIMENTO_MULTA = tipoDeRegistroPorNome.get('Abatimento_multa').getRecordTypeId();
         DIARIAS_REDUZIDAS = tipoDeRegistroPorNome.get('Diarias_reduzidas').getRecordTypeId();
+        DIARIAS_NAO_UTILIZADAS = tipoDeRegistroPorNome.get('Diarias_nao_utilizadas').getRecordTypeId();
     }
 }

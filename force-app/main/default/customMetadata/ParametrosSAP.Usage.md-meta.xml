@@ -3,6 +3,18 @@
     <label>Usage</label>
     <protected>false</protected>
     <values>
+        <field>NotaDeEntradaCartaDeCredito__c</field>
+        <value xsi:type="xsd:double">18.0</value>
+    </values>
+    <values>
+        <field>NotaDeEntradaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaTaxCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeCompraBonificacao__c</field>
         <value xsi:type="xsd:double">53.0</value>
     </values>
@@ -31,16 +43,8 @@
         <value xsi:type="xsd:double">54.0</value>
     </values>
     <values>
-        <field>PedidoDeVendaBonificacaoExpirada__c</field>
-        <value xsi:type="xsd:double">55.0</value>
-    </values>
-    <values>
         <field>PedidoDeVendaBonificacao__c</field>
         <value xsi:type="xsd:double">19.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaCartaExpirada__c</field>
-        <value xsi:type="xsd:double">18.0</value>
     </values>
     <values>
         <field>PedidoDeVendaComplemento__c</field>
@@ -49,14 +53,6 @@
     <values>
         <field>PedidoDeVendaConversao__c</field>
         <value xsi:type="xsd:double">16.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaDiariasExpiradas__c</field>
-        <value xsi:type="xsd:double">49.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaItemCartaExpirada__c</field>
-        <value xsi:type="xsd:double">57.0</value>
     </values>
     <values>
         <field>PedidoDeVendaPerdaoNoShow__c</field>
@@ -69,10 +65,6 @@
     <values>
         <field>PedidoDeVendaRessarcimento__c</field>
         <value xsi:type="xsd:double">36.0</value>
-    </values>
-    <values>
-        <field>PrazoPadraoCancelamento__c</field>
-        <value xsi:nil="true"/>
     </values>
     <values>
         <field>PrazoPadraoPCConversao__c</field>
@@ -97,9 +89,5 @@
     <values>
         <field>PrazoPadraoPVRessarcimento__c</field>
         <value xsi:nil="true"/>
-    </values>
-    <values>
-        <field>UsageVendaPadrao__c</field>
-        <value xsi:type="xsd:double">22.0</value>
     </values>
 </CustomMetadata>
