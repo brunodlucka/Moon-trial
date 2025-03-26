@@ -219,6 +219,12 @@ public class OpportunityRepository extends AbstractRepository {
     }
 
     public List<Opportunity> obterOportunidadesParaCosultaDeBiometria() {
+
+        List<String> statusScoreBiometrico = new List<String> {
+            OpportunityPickListsValues.RESULTADO_PENDENTE, 
+            OpportunityPickListsValues.FALHA_AO_CONSULTAR
+        };
+
         return [SELECT 
                         Id,
                         DataDeConsultaDaBiometria__c,
@@ -227,7 +233,7 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSaleTransactionId__c,
                         Carencia__c
                 FROM Opportunity
-                WHERE ScoreBiometrico__c = :OpportunityPickListsValues.RESULTADO_PENDENTE
+                WHERE ScoreBiometrico__c IN: statusScoreBiometrico
                       AND StatusDaBiometriaFacial__c = :OpportunityPickListsValues.ENVIADA
                       AND ClearSaleTransactionId__c != null
                       AND StageName = :OpportunityPickListsValues.ANALISE_CREDITO];
