@@ -32,7 +32,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
             cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
             
-            if (data.bill.period.cycle == 1) {
+            if (data?.bill?.period?.cycle == 1) {
                 List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
                 if (!opAdesaoOuReativacao.isEmpty()) {
                     Boolean sucessoGanharOp = this.ganharOpCallout.ganharOportunidade(opAdesaoOuReativacao[0].Id);
@@ -46,17 +46,22 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                 }
             }
 
-            AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webhookData.event.data, conta);
+            if(conta != null){
+                AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webhookData.event.data, conta);
 
-            if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && agregadorDeCobrancas.faturaJaAgregada) {
-                agregadorDeCobrancas.deduzirInformacoesDeCobranca();
-                retornoProcessos.add('Fatura deduzida do caso de inadimplência.');
+                if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && agregadorDeCobrancas.faturaJaAgregada) {
+                    agregadorDeCobrancas.deduzirInformacoesDeCobranca();
+                    retornoProcessos.add('Fatura deduzida do caso de inadimplência.');
+                }
             }
 
             Map<String,Decimal> idValorMap = new  Map<String,Decimal>();
 
             for(BillItem item : data.bill.bill_items){
-                idValorMap.put(String.valueOf(item.product_item.Id), Decimal.valueOf(item.amount));
+                if(item.product_item != null){
+                    idValorMap.put(String.valueOf(item.product_item.Id), Decimal.valueOf(item.amount));
+                }
+                
             }
 
             if(!idValorMap.isEmpty()){
