@@ -1,27 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ItensHotelaria__c.Contrato__c</members>
-		<members>ItensHotelaria__c.DataDeInicioDoContrato__c</members>
-		<members>ItensHotelaria__c.DataDeTerminoDoContrato__c</members>
-		<members>ItensHotelaria__c.NotaNPS__c</members>
-		<members>ItensHotelaria__c.PrazoDePagamento__c</members>
-		<members>ItensHotelaria__c.QuantidadeDeBloqueios__c</members>
-		<members>ItensHotelaria__c.TarifaAcordo__c</members>
-		<members>ItensHotelaria__c.TarifaDinamica__c</members>
-		<members>ItensHotelaria__c.TipoDeNegociacao__c</members>
-		<members>ItensHotelaria__c.ValorDaMaiorTarifa__c</members>
-		<members>ItensHotelaria__c.ValorDaMenorTarifa__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>PaginaDeRegistroContratosGeral</members>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.VR01_IHotelaria_ValidaDatasInicioTermino</members>
-		<name>ValidationRule</name>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
 </Package>
