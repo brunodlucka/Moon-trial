@@ -4,7 +4,7 @@
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
         <locationX>248</locationX>
-        <locationY>1106</locationY>
+        <locationY>1514</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -21,14 +21,14 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Efetuar_Antecipacao_de_Renovacao</name>
         <label>Efetuar Antecipação de Renovação</label>
         <locationX>248</locationX>
-        <locationY>1214</locationY>
+        <locationY>1622</locationY>
         <actionName>AnteciparRenovacaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -60,6 +60,7 @@
             </value>
         </inputParameters>
         <nameSegment>AnteciparRenovacaoAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>limiteCreditoSuficiente</assignToReference>
             <name>limiteCreditoSuficiente</name>
@@ -72,13 +73,71 @@
             <assignToReference>oportunidadeId</assignToReference>
             <name>oportunidadeId</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
+    <assignments>
+        <description>Salva o ID da oportunidade &quot;Em Renovação&quot; para ser perdida no final do fluxo, caso o processo não seja cancelado.</description>
+        <name>SalvaOppParaPerder</name>
+        <label>Salva oportunidade para perder</label>
+        <locationX>116</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>OppParaPerder</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterOppEmRenovacao</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppParaPerder.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppParaPerder.Motivo_do_Insucesso__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Antecipação de renovação</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppParaPerder.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Oportunidade perdida devido antecipação de renovação</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>OppParaPerder.Bypass_Validacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Tela_de_escolha_de_assinatura_para_renovacao</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>NomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Caso - Antecipação de renovação de assinatura</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>NomeProcesso</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Antecipação de renovação</stringValue>
+        </value>
+    </constants>
     <decisions>
         <name>Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
-        <locationX>1023</locationX>
+        <locationX>1221</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Tela_nao_ha_assinaturas_elegiveis</targetReference>
@@ -103,7 +162,7 @@
     <decisions>
         <name>Ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas?</label>
-        <locationX>677</locationX>
+        <locationX>809</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Tela_ha_oportunidades_abertas</targetReference>
@@ -120,16 +179,41 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Tela_de_escolha_de_assinatura_para_renovacao</targetReference>
+                <targetReference>ObterOppEmRenovacao</targetReference>
             </connector>
             <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>HaRenovacaoEmAndamento</name>
+        <label>Há renovação em andamento?</label>
+        <locationX>248</locationX>
+        <locationY>782</locationY>
+        <defaultConnector>
+            <targetReference>Tela_de_escolha_de_assinatura_para_renovacao</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>SimHa</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterOppEmRenovacao</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SalvaOppParaPerder</targetReference>
+            </connector>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>446</locationX>
-        <locationY>1430</locationY>
+        <locationY>1946</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -154,9 +238,9 @@
         <name>Ocorreu_excecao</name>
         <label>Ocorreu exceção?</label>
         <locationX>248</locationX>
-        <locationY>1322</locationY>
+        <locationY>1730</locationY>
         <defaultConnector>
-            <targetReference>Limite_de_credito_suficiente</targetReference>
+            <targetReference>PerderOportunidadeEmRenovacao</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>NÃO</defaultConnectorLabel>
         <rules>
@@ -175,9 +259,14 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>05/11/2024 - Junior Zandrowski - Ajustado para o novo fluxo, conforme US 8539.
+    <description>13/03/2025 - Otavio Passarelli
+Ajuste para quando for feita antecipação de renovação e já exista uma oportunidade com fase &quot;Em Renovação&quot;, perder a oportunidade atual e prosseguir com a antecipação [US 8927].
 
-05/06/2023 - Heitor - Ajuste do URL das oportunidades da conta vinculada ao caso.</description>
+05/11/2024 - Junior Zandrowski
+Ajustado para o novo fluxo, conforme [US 8539].
+
+05/06/2023 - Heitor
+Ajuste do URL das oportunidades da conta vinculada ao caso.</description>
     <environments>Default</environments>
     <formulas>
         <name>Janela_para_antecipacao_de_renovacao</name>
@@ -226,7 +315,7 @@
     <recordLookups>
         <name>Obter_assinaturas_renovaveis</name>
         <label>Obter assinaturas renováveis</label>
-        <locationX>1023</locationX>
+        <locationX>1221</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -284,7 +373,7 @@
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>1023</locationX>
+        <locationX>1221</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -305,7 +394,7 @@
     <recordLookups>
         <name>Obter_oportunidades_abertas</name>
         <label>Obter oportunidades abertas</label>
-        <locationX>677</locationX>
+        <locationX>809</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -348,7 +437,7 @@
         <name>Obter_pricebook_de_renovacao</name>
         <label>Obter pricebook de renovação</label>
         <locationX>248</locationX>
-        <locationY>782</locationY>
+        <locationY>1190</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook_entry</targetReference>
@@ -376,7 +465,7 @@
         <name>Obter_pricebook_entry</name>
         <label>Obter pricebook entry</label>
         <locationX>248</locationX>
-        <locationY>890</locationY>
+        <locationY>1298</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_de_Double_check</targetReference>
@@ -400,12 +489,55 @@
         <object>PricebookEntry</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>ObterOppEmRenovacao</name>
+        <label>Obter oportunidade em renovação</label>
+        <locationX>248</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>HaRenovacaoEmAndamento</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_caso.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Perde a oportunidade &quot;Em Renovação&quot; obtida no início do fluxo após a antecipação ter sido realizada com sucesso.</description>
+        <name>PerderOportunidadeEmRenovacao</name>
+        <label>Perder oportunidade em renovação</label>
+        <locationX>446</locationX>
+        <locationY>1838</locationY>
+        <connector>
+            <targetReference>Limite_de_credito_suficiente</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>ErroAoPerderOppEmRenovacao</targetReference>
+        </faultConnector>
+        <inputReference>OppParaPerder</inputReference>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Antecipacao_nao_concluida</name>
         <label>Antecipação não concluída</label>
         <locationX>50</locationX>
-        <locationY>1430</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -419,10 +551,30 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>ErroAoPerderOppEmRenovacao</name>
+        <label>Erro ao perder oportunidade em renovação</label>
+        <locationX>842</locationX>
+        <locationY>1946</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>LogErroAoPerderOportunidadeEmRenovacao</targetReference>
+        </connector>
+        <fields>
+            <name>MsgmErroPerderOppRenovacao</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 13px;&quot;&gt;Ocorreu um erro inesperado. Não foi possível perder a oportunidade em renovação ativa.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 13px;&quot;&gt;Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Tela_de_antecipacao_concluida</name>
         <label>Antecipação concluída</label>
         <locationX>314</locationX>
-        <locationY>1538</locationY>
+        <locationY>2054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -439,7 +591,7 @@
         <name>Tela_de_Double_check</name>
         <label>Double-check</label>
         <locationX>248</locationX>
-        <locationY>998</locationY>
+        <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -459,8 +611,8 @@
     <screens>
         <name>Tela_de_erro_na_consulta_de_adimplencia</name>
         <label>Erro na consulta de adimplência</label>
-        <locationX>842</locationX>
-        <locationY>1214</locationY>
+        <locationX>1106</locationX>
+        <locationY>1622</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -477,7 +629,7 @@
         <name>Tela_de_escolha_de_assinatura_para_renovacao</name>
         <label>Escolha de assinatura para renovação</label>
         <locationX>248</locationX>
-        <locationY>674</locationY>
+        <locationY>1082</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -544,14 +696,14 @@
     <screens>
         <name>Tela_ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_ha_oportunidades_abertas</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!URL_oportunidade}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!URL_oportunidade}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -561,7 +713,7 @@
     <screens>
         <name>Tela_nao_ha_assinaturas_elegiveis</name>
         <label>Não há assinaturas elegíveis</label>
-        <locationX>1370</locationX>
+        <locationX>1634</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -579,7 +731,7 @@
         <name>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</name>
         <label>Solicitação de antecipação criada com sucesso</label>
         <locationX>578</locationX>
-        <locationY>1538</locationY>
+        <locationY>2054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -593,13 +745,44 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>897</locationX>
+        <locationX>1095</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>LogErroAoPerderOportunidadeEmRenovacao</name>
+        <label>Log - Erro ao perder oportunidade em renovação</label>
+        <locationX>842</locationX>
+        <locationY>2054</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Obter_caso.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>NomeProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>antecipacaoRealizadaComSucesso</name>
         <dataType>Boolean</dataType>
@@ -627,6 +810,15 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Salva o ID da oportunidade &quot;Em Renovação&quot; para ser perdida no fim do fluxo, caso o processo não seja cancelado.</description>
+        <name>OppParaPerder</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
     </variables>
     <variables>
         <name>recordId</name>

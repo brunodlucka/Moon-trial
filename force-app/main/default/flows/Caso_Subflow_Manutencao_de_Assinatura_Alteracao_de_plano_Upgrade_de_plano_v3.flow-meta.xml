@@ -48,6 +48,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -88,7 +89,6 @@
             <assignToReference>totalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
@@ -100,7 +100,7 @@
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Assinatura Atual</stringValue>
+                <stringValue>Assinatura atual</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -127,17 +127,11 @@
         <name>Assinatura_para_renovacao_atual</name>
         <choiceText>Assinatura atual</choiceText>
         <dataType>String</dataType>
-        <value>
-            <stringValue>Assinatura atual</stringValue>
-        </value>
     </choices>
     <choices>
         <name>Assinatura_para_renovacao_upgrade</name>
         <choiceText>Assinatura do upgrade</choiceText>
         <dataType>String</dataType>
-        <value>
-            <stringValue>Assinatura do upgrade</stringValue>
-        </value>
     </choices>
     <choices>
         <name>OpcaoRetrato</name>
@@ -233,7 +227,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/03/2024 - Leonardo Barão
+    <description>14/03/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que seja feito Upgrade mesmo que já exista uma oportunidade na fase &quot;Em Renovação&quot; [US 8927].
+
+28/03/2024 - Leonardo Barão
 Refatoração no fluxo, retirando GETs desnecessários. Criando cotação com status &apos;Draft&apos; para ser aprovada pelo evento de plataforma.
 
 08/01/2024 - Heitor Bresola 
@@ -701,6 +698,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1029,6 +1033,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fieldText>Assinatura para renovação:</fieldText>
             <fieldType>DropdownBox</fieldType>
             <helpText>&lt;p&gt;Indique qual será a assinatura a ser renovada dentre a assinatura atual e a assinatura do upgrade.&lt;/p&gt;</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -1068,6 +1073,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <dataType>Number</dataType>
                     <fieldText>Quantidade de diárias que sofrerão upgrade</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>

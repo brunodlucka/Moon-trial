@@ -48,6 +48,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>upgradeAssinaturaModel.cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -76,7 +77,6 @@
             <assignToReference>upgradeAssinaturaModel.totalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Consulta_de_adimplencia</name>
@@ -96,11 +96,11 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>Cliente_adimplente</assignToReference>
             <name>isAdimplente</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <description>Realiza a chamada na ObterAssinaturaIdsVindiController para obter as assinaturas que possuem ciclos restantes na Vindi.</description>
@@ -121,11 +121,11 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>colecao_Assinaturas</assignToReference>
             <name>output</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Realizar_upgrade_de_plano</name>
@@ -163,11 +163,11 @@
             </value>
         </inputParameters>
         <nameSegment>UpgradePlanoCommunityController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>retornoUpgrade</assignToReference>
             <name>retorno</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
@@ -325,7 +325,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>19/09/2024 - Junior Zandrowski
+    <description>21/02/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que Upgrades sejam feitos mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
+
+19/09/2024 - Junior Zandrowski
 Alterado o texto para assinaturas não elegíveis, centralizado em uma constante para ser usado em mais de uma tela (US 7912).
 
 10/07/2024 - Junior Zandrowski
@@ -479,6 +482,13 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <operator>EqualTo</operator>
             <value>
                 <elementReference>assinaturaSelecionadaLWC.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

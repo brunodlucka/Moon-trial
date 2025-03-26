@@ -324,6 +324,56 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
+                <identifier>RecordCancelamento_Revertido_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_nao_realizado__c</fieldItem>
+                <identifier>RecordCancelamento_nao_realizado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
+                <identifier>RecordAssinaturas_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
+                <identifier>RecordDiarias_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
+                <identifier>RecordFerramenta_de_Retencao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-f80d7a4b-1f71-4ee2-a533-3830e34683b3</name>
         <type>Facet</type>
     </flexiPageRegions>

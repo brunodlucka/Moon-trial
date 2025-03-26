@@ -42,11 +42,11 @@
             </value>
         </inputParameters>
         <nameSegment>AdicaoDiariasCommunityController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>HouveFalhaApex</assignToReference>
             <name>falhou</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Consultar_inadimplencia_action</name>
@@ -66,11 +66,11 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>ClienteAdimplente</assignToReference>
             <name>isAdimplente</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <choices>
@@ -204,9 +204,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>31/01/2024 - Heitor Bresola
-Alterado o fluxo para permitir que o usuário realize a adição de diárias para qualquer um dos planos Montreal.
+    <description>21/03/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que Adições de diárias sejam feitas mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
+31/01/2024 - Heitor Bresola
+Alterado o fluxo para permitir que o usuário realize a adição de diárias para qualquer um dos planos Montreal.
 
 20/10/2023 - Léo Araujo
 Utilizado na tela de resgate de diárias da jornada de marcação de reservas pela comunidade. Responsável por adicionar diárias à carteira do cliente.</description>
@@ -366,6 +368,13 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <operator>NotEqualTo</operator>
             <value>
                 <stringValue>Fechado Perdido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -559,6 +568,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <dataType>Number</dataType>
                     <defaultSelectedChoiceReference>escolha_3</defaultSelectedChoiceReference>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                 </fields>
@@ -703,6 +713,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                         <numberValue>0.0</numberValue>
                     </defaultValue>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
