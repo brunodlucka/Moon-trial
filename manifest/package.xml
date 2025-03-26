@@ -21,6 +21,7 @@
 		<members>Carta_de_Credito__c.CriadoResgatePorExpiracao__c</members>
 		<members>Carta_de_Credito__c.DocEntryPV__c</members>
 		<members>ParametrosSAP__mdt.PedidoDeVendaCartaExpirada__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeVendaItemCartaExpirada__c</members>
 		<members>Resgate__c.ValorTotalDeCreditoExpirado__c</members>
 		<name>CustomField</name>
 	</types>
