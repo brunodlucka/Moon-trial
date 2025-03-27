@@ -77,6 +77,8 @@
 		<name>ApexTrigger</name>
 	</types>
 	<types>
+		<members>CancelamentoAsync__e.AssinaturaId__c</members>
+		<members>CancelamentoAsync__e.CasoId__c</members>
 		<members>Item_de_manutencao__c.ItemInativadoPorCancelamento__c</members>
 		<members>Item_de_manutencao__c.ValorLiquido__c</members>
 		<members>Item_de_manutencao__c.ValorProporcional__c</members>
@@ -93,6 +95,10 @@
 		<members>ParametrosSAP.Code</members>
 		<members>ParametrosSAP.Usage</members>
 		<name>CustomMetadata</name>
+	</types>
+	<types>
+		<members>CancelamentoAsync__e</members>
+		<name>CustomObject</name>
 	</types>
 	<types>
 		<members>PaginaDeRegistroItemDeManutencaoDescontoEAbatimentos</members>
