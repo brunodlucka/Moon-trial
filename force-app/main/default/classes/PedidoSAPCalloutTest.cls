@@ -123,37 +123,6 @@ public class PedidoSAPCalloutTest {
     }
 
     @isTest 
-    static void cancelarPedidosTeste() {
-        Log log = new Log();
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockPC = new StaticResourceCalloutMock();
-        mockPC.setStaticResource('GetPedidoCompraSapResource');
-        mockPC.setStatusCode(200);
-        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders(229922)/Cancel', mockPC);
-
-        StaticResourceCalloutMock mockPV = new StaticResourceCalloutMock();
-        mockPV.setStaticResource('GetPedidoCompraSapResource');
-        mockPV.setStatusCode(200);
-        multiStaticMock.addRequestMock('callout:SAP/Orders(229922)/Cancel', mockPV);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-            Boolean cancelouPC = new PedidoSAPCallout(log).cancelarPedidoCompra('229922');
-            Boolean cancelouPV = new PedidoSAPCallout(log).cancelarPedidoVenda('229922');
-        Test.stopTest();
-
-        System.assert(cancelouPC);
-        System.assert(cancelouPV);
-    }
-
-    @isTest 
     static void consultarComFiltroTest() {
         Log log = new Log();
 

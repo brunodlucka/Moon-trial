@@ -34,6 +34,7 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
@@ -306,6 +307,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>EscolhaDoResgate</name>
         <label>Escolha do Resgate</label>
@@ -746,7 +748,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <scale>0</scale>
+                    <scale>2</scale>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -772,7 +774,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                         <booleanValue>true</booleanValue>
                     </isReadOnly>
                     <isRequired>false</isRequired>
-                    <scale>0</scale>
+                    <scale>2</scale>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>

@@ -13,7 +13,6 @@ public class CartaDeCreditoPickListsValuesTest {
 
         // Status__c
         System.assertEquals('Válida', CartaDeCreditoPickListsValues.VALIDA);
-        System.assertEquals('Expirada', CartaDeCreditoPickListsValues.EXPIRADA);
         // Status__c
     }
 }

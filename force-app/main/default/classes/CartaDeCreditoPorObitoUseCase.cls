@@ -15,9 +15,13 @@ public class CartaDeCreditoPorObitoUseCase {
     public void cancelarCartaDeCreditoSAP(){
         Map<String,String> IdDocEntryMap = new Map<String,String>();
 
+        System.debug('<<<<<cancelarCartaDeCreditoSAP>>>>>');
+
         for (Carta_de_Credito__c carta : cartasDeCredito) {
             IdDocEntryMap.put(carta.Id, carta.DocEntry_SAP__c);
         }
+
+        System.debug('<<<<<IdDocEntryMap>>>>> ' + IdDocEntryMap);
 
         if(!IdDocEntryMap.isEmpty()) CartaDeCreditoPorObitoUseCase.cancelarCartaDeCreditoSAPAsync(IdDocEntryMap);
 
@@ -54,6 +58,9 @@ public class CartaDeCreditoPorObitoUseCase {
     @future(callout=true)
     public static void cancelarCartaDeCreditoSAPAsync(Map<String,String> IdDocEntryMap){
 
+        
+        System.debug('<<<<<cancelarCartaDeCreditoSAPAsync>>>>> ' + IdDocEntryMap);
+
         Log log = new Log();
         CartaDeCreditoRepository cartaCreditoRepo = new CartaDeCreditoRepository();
 
@@ -66,12 +73,17 @@ public class CartaDeCreditoPorObitoUseCase {
 
                 Boolean cancelada = cancelarCartaCallout.cancelar(IdDocEntryMap.get(cartaId));
 
+                System.debug('<<<<<IdDocEntryMap.get(cartaId)>>>>> ' + IdDocEntryMap.get(cartaId));
+                System.debug('<<<<<cancelada>>>>> ' + cancelada);
+
                 if(cancelada){
                     Carta_de_Credito__c cartaParaAtualizar = new Carta_de_Credito__c(Id = cartaId);
                     cartaParaAtualizar.CanceladoNoSAP__c = true;
                     cartasParaAtualizar.add(cartaParaAtualizar);
                 }
             }
+
+            System.debug('<<<<<cartasParaAtualizar>>>>> ' + cartasParaAtualizar);
 
             if(cartasParaAtualizar.size() > 0) cartaCreditoRepo.atualizar(cartasParaAtualizar);
 
