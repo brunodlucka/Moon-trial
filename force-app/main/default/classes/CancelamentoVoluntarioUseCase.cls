@@ -8,27 +8,11 @@ public class CancelamentoVoluntarioUseCase extends CancelamentoAssinaturasAbstra
         super(parametros, casoCancelamento, accountId, log);
     }
 
-    protected override void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai) {
-        super.realizarOperacoesVindi(conta, contratoPai);
-
-        if (estaOcorrendoUmCancelamentoTotal()) { 
-            this.assinaturaVindiCallout.deletarAssinatura(conta.Id_Assinatura_Vindi__c); 
-        } else {
-            for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
-                SBQQ__Subscription__c assinaturaCancelada = this.assinaturaPorIdMap.get(parametros.subscriptionId);
-                this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(assinaturaCancelada.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c);
-                if (assinaturaPossuiMultasEmAberto(parametros)) {
-                    inativarMultasNaAssinaturaVindi(parametros);
-                }
-            }
-        }
-    }
-
     protected override String obterStatusAssinaturaCancelada(ParametrosProcesso parametros) {
         String statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_QUITADO;
 
-        if (saldoFinalPositivo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO; } 
-        else if (saldoFinalNegativo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO; } 
+        if (parametros.saldoFinal > 0) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO; } 
+        else if (parametros.saldoFinal < 0) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO; } 
 
         return statusAssinatura;
     }
@@ -36,19 +20,9 @@ public class CancelamentoVoluntarioUseCase extends CancelamentoAssinaturasAbstra
     protected override String obterTipoDeCancelamentoDoCaso() {
         String tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_QUITADO;
 
-        if (saldoFinalPositivo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_CREDITO; }
-        else if (saldoFinalNegativo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_DEBITO; }
+        if (this.saldoFinal > 0) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_CREDITO; }
+        else if (this.saldoFinal < 0) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_DEBITO; }
 
         return tipoCancelamento;
-    }
-
-    private Boolean assinaturaPossuiMultasEmAberto(ParametrosProcesso parametros) {
-        return parametros.idsMultasEmAberto != null;
-    }
-
-    private void inativarMultasNaAssinaturaVindi(ParametrosProcesso parametros) {
-        for (String idMultaEmAberto : parametros.idsMultasEmAberto) {
-            this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(idMultaEmAberto);
-        }
     }
 }

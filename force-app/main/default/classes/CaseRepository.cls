@@ -57,7 +57,8 @@ public class CaseRepository extends AbstractRepository {
                 Quant_de_meses_prorrogados__c,
                 Assinatura__r.SBQQ__Quantity__c,
                 DiariasAlteradas__c,
-                TipoDeManutencao__c
+                TipoDeManutencao__c,
+                Cancelamento_Parcial_ou_Total__c 
             FROM Case 
             WHERE Id = :idDoCaso
         ];
@@ -287,10 +288,13 @@ public class CaseRepository extends AbstractRepository {
                                 Multa_nao_compensatoria__c, 
                                 Multa_por_permanencia_minima__c,
                                 Assinatura__c,
+                                Assinatura__r.SBQQ__RenewalQuantity__c,
+                                Assinatura__r.Status__c,
                                 DiariasAlteradas__c,
                                 Credito__c,
                                 Assunto__c,
-                                Assunto__r.Name
+                                Assunto__r.Name,
+                                Assinatura_Gerada__r.SBQQ__RenewalQuantity__c
                             FROM Case 
                             WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
                             LIMIT 1];

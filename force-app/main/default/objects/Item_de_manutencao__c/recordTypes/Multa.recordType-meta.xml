@@ -2,6 +2,6 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Multa</fullName>
     <active>true</active>
-    <description>Utilizado pelo processo de cancelamento de assinatura quando gerar uma multa</description>
-    <label>Multa</label>
+    <description>Utilizado pelo processo de cancelamento de assinatura quando possuir multa não compensatória e débitos pendentes (multas restantes)</description>
+    <label>Multa de cancelamento</label>
 </RecordType>

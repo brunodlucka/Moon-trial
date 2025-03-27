@@ -16,6 +16,14 @@ public class ItemDeManutencaoFactory {
         );
     }
 
+    public ItemDeManutencaoFactory(SBQQ__Subscription__c assinatura) {
+        this.itemDeManutencaoDefault = new Item_de_manutencao__c(
+            Assinatura__c = assinatura.Id,
+            Conta__c = assinatura.SBQQ__Account__c,
+            QuoteLine__c = assinatura.SBQQ__QuoteLine__c
+        );
+    }
+
     public Item_de_manutencao__c definirItemDeDesconto(Id tipoRegistroDescontoId, Decimal ciclos, Decimal valorTotalDesconto, 
                                                         Decimal valorDescontoPercentual, Decimal valorDescontoFracionado) {
         Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
@@ -70,6 +78,43 @@ public class ItemDeManutencaoFactory {
         return itemDeManutencao;
     }
 
+    public Item_de_manutencao__c definirItemDeMultaDeCancelamento(Decimal valor) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA;
+        itemDeManutencao.ValorTotal__c = valor;
+
+        return itemDeManutencao;
+    }
+
+    public Item_de_manutencao__c definirItemDeDiariasUtilizadas(Integer quantidade, Decimal valor, Integer cicloAtual, Integer ciclosTotais) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS;
+        itemDeManutencao.Quantidade__c = quantidade;
+        itemDeManutencao.Valor__c = valor;
+        itemDeManutencao.ValorTotal__c = valor * quantidade;
+        itemDeManutencao.CiclosUtilizados__c = cicloAtual;
+        itemDeManutencao.CiclosTotais__c = ciclosTotais;
+        itemDeManutencao.ValorProporcional__c = (valor / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
+
+        return itemDeManutencao;
+    }
+
+    public Item_de_manutencao__c definirItemDeDiariasNaoUtilizadas(Integer quantidade, Decimal valor, Integer cicloAtual, Integer ciclosTotais) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_NAO_UTILIZADAS;
+        itemDeManutencao.Quantidade__c = quantidade;
+        itemDeManutencao.Valor__c = valor;
+        itemDeManutencao.ValorTotal__c = valor * quantidade;
+        itemDeManutencao.CiclosUtilizados__c = cicloAtual;
+        itemDeManutencao.CiclosTotais__c = ciclosTotais;
+        itemDeManutencao.ValorProporcional__c = (valor / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
+
+        return itemDeManutencao;
+    }
+
     public Item_de_manutencao__c definirItemValoresPagos(Decimal valorPago, Integer ciclosPagos, Integer quantidade, Decimal valor) {
         Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
 
@@ -91,7 +136,7 @@ public class ItemDeManutencaoFactory {
         itemDeManutencao.ValorTotal__c = quantidade * valorUnitario;
         itemDeManutencao.CiclosUtilizados__c = cicloAtual;
         itemDeManutencao.CiclosTotais__c = ciclosTotais;
-        itemDeManutencao.ValorLiquido__c = (valorUnitario / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
+        itemDeManutencao.ValorProporcional__c = (valorUnitario / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
 
         return itemDeManutencao;
     }

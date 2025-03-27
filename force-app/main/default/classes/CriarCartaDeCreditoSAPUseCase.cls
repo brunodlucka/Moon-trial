@@ -2,13 +2,13 @@
  * UseCase utilizada para realizar chamada na API /CreditNotes no SAP.
  * Ela é utilizada para 2 cenários:
  *  1 - Para criação de carta de crédito SF -> SAP
- *  2 - Para realizar estorno (RI) das diárias que estão sendo reduzidas 
+ *  2 - Para realizar estorno (RI) das diárias que estão sendo reduzidas ou não utilizadas no cancelamento
  * Autor: Leonardo Barão
  * Data: 30/12/2024
  */
 public class CriarCartaDeCreditoSAPUseCase {
     Carta_de_Credito__c cartaCredito;
-    Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
+    Item_de_manutencao__c itemDeManutencaoDiarias;
     Id contaId;
 
     CartaDeCreditoRepository cartaCreditoRepo;
@@ -42,10 +42,17 @@ public class CriarCartaDeCreditoSAPUseCase {
         this.contaId = this.cartaCredito.Conta__c;
     }
 
-    public CriarCartaDeCreditoSAPUseCase(Item_de_manutencao__c itemDiariasReduzidas, Log log, TokenSAP token) {
+    public CriarCartaDeCreditoSAPUseCase(Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
         this(log, token);
-        this.itemDeManutencaoDiariasReduzidas = itemDiariasReduzidas;
-        this.contaId = this.itemDeManutencaoDiariasReduzidas.Conta__c;
+        this.itemDeManutencaoDiarias = itemDeManutencaoDiarias;
+        this.contaId = this.itemDeManutencaoDiarias.Conta__c;
+    }
+
+    public CriarCartaDeCreditoSAPUseCase(Carta_de_Credito__c cartaDeCredito, Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
+        this(log, token);
+        this.cartaCredito = cartaDeCredito;
+        this.itemDeManutencaoDiarias = itemDeManutencaoDiarias;
+        this.contaId = this.itemDeManutencaoDiarias.Conta__c;
     }
 
     public void executar() {
@@ -64,28 +71,58 @@ public class CriarCartaDeCreditoSAPUseCase {
     private void criarCartaDeCreditoNoSAP() {
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+        request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
 
-        if (this.cartaCredito != null) {
+        if (this.cartaCredito != null && this.itemDeManutencaoDiarias != null) {
+            request.JournalMemo = String.format('Crédito e estorno de {0} diária(s) gerado por manuntenção de assinatura - {1} [{2}]', 
+                                                new String[] { this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(), 
+                                                                this.itemDeManutencaoDiarias.Assinatura__r.Name,
+                                                                this.itemDeManutencaoDiarias.Assunto__r.Name 
+                                                });
+            request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
+            request.DocDate = String.valueOf(Date.today());
+            request.DocDueDate = String.valueOf(Date.today());
+
+            // valor de credito
+            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+            item.UnitPrice = this.cartaCredito.Valor_inicial__c;
+            item.Quantity = 1;
+            item.Usage = 18;
+            request.DocumentLines.add(item);
+
+            // item do estorno das diarias reduzidas proporcional
+            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+            item.UnitPrice = this.itemDeManutencaoDiarias.Valor__c;
+            item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
+            item.Usage = 22;
+            request.DocumentLines.add(item);
+        } else if (this.cartaCredito != null) {
             item.UnitPrice = this.cartaCredito.Valor_inicial__c;
 
             request.JournalMemo = String.format('Crédito gerado por manutenção de assinatura [{0}]', new String[] { this.cartaCredito.Caso__r.Assunto_do_Caso__c });
             request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
             request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
-        } else if (this.itemDeManutencaoDiariasReduzidas != null) {
-            item.UnitPrice = this.itemDeManutencaoDiariasReduzidas.ValorLiquido__c / this.itemDeManutencaoDiariasReduzidas.Quantidade__c;
-            item.Quantity = this.itemDeManutencaoDiariasReduzidas.Quantidade__c.intValue();
 
-            request.JournalMemo = String.format('Estorno de {0} diária(s) reduzida(s) gerado por manuntenção de assinatura [{1}]', 
-                                                    new String[] { this.itemDeManutencaoDiariasReduzidas.Quantidade__c.intValue().toString(), 
-                                                                    this.itemDeManutencaoDiariasReduzidas.Assunto__r.Name 
-                                                    });
-            request.CardCode = this.itemDeManutencaoDiariasReduzidas.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiariasReduzidas.Conta__r.Id_SAP__c;
+            request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao> { item };
+        } else if (this.itemDeManutencaoDiarias != null) {
+            request.JournalMemo = String.format('Estorno de {0} diária(s) não utilizada(s) gerado por cancelamento de assinatura - {1}', 
+                                                new String[] { 
+                                                    this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(),
+                                                    this.itemDeManutencaoDiarias.Assinatura__r.Name
+                                                });
+            request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(Date.today());
             request.DocDueDate = String.valueOf(Date.today());
-        }
 
-        request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao> { item };
+            // item do estorno das diarias reduzidas proporcional
+            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+            item.UnitPrice = this.itemDeManutencaoDiarias.Valor__c;
+            item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
+            item.Usage = 22;
+            request.DocumentLines.add(item);
+        }
+        
         executarIntegracaoDeCreditNotes(request);
     }
 
@@ -99,10 +136,11 @@ public class CriarCartaDeCreditoSAPUseCase {
                 this.cartaCredito.Criado_No_SAP__c = true;
 
                 if (this.persistir) this.cartaCreditoRepo.atualizar(this.cartaCredito);
-            } else if (this.itemDeManutencaoDiariasReduzidas != null) {
-                this.itemDeManutencaoDiariasReduzidas.DocEntry__c = response.obterDocEntry().toString();
-                this.itemDeManutencaoDiariasReduzidas.DocNum__c = response.obterDocNum().toString();
-                this.itemDeManutencaoDiariasReduzidas.TransNum__c = response.obterTransNum().toString();
+            } 
+            if (this.itemDeManutencaoDiarias != null) {
+                this.itemDeManutencaoDiarias.DocEntry__c = response.obterDocEntry().toString();
+                this.itemDeManutencaoDiarias.DocNum__c = response.obterDocNum().toString();
+                this.itemDeManutencaoDiarias.TransNum__c = response.obterTransNum().toString();
             }
         }
     }

@@ -240,6 +240,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             opUp.Id = this.opportunityId;
             opUp.StageName = OpportunityPickListsValues.FECHADOPERDIDO;
             opUp.Motivo_do_Insucesso__c = OpportunityPickListsValues.FALHA_PROCESSO_UPGRADE;
+            opUp.Bypass_Validacao__c = true;
             listaAtualizacoesSalesforce.add(opUp);
 
             // finaliza o caso de upgrade

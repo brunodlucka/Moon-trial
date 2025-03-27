@@ -17,6 +17,8 @@ public class ResgateDeCreditoRepository extends AbstractRepository {
                         ItemDeManutencao__c,
                         ItemDeManutencao__r.DocEntry__c,
                         ItemDeManutencao__r.TransNum__c,
+                        ItemDeManutencao__r.RecordTypeId,
+                        ItemDeManutencao__r.Assinatura__r.Name,
                         Conta__c,
                         Conta__r.Id_SAP__c,
                         Conta__r.Id_SAP_txt__c,

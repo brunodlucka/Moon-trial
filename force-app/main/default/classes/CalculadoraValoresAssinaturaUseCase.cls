@@ -209,6 +209,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal debitosPendentes {get; set;}
         public Decimal saldoDevedor {get; set;}
         public List<String> idsMultasEmAberto {get; set;}
+        public Decimal valorDiariasNaoUtilizadas { get; set; }
         // específico cancelamento
 
         public Resultado(Integer totalCiclos, Integer cicloAtual) {

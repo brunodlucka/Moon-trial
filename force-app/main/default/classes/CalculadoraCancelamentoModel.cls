@@ -18,6 +18,9 @@ public with sharing class CalculadoraCancelamentoModel {
     public Integer ciclosPagos { get; set; } 
 
     @AuraEnabled
+    public Integer cicloAtual { get; set; }
+
+    @AuraEnabled
     public Integer totalCiclos { get; set; } 
 
     @AuraEnabled

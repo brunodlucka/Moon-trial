@@ -60,7 +60,9 @@ global class EfetuarCancelamentoAssinaturaController {
                 parametros.motivoCancelamento = motivoCancelamento;
                 parametros.saldoFinal = calcModel.saldoFinal;
                 parametros.debitosPendentes = calcModel.debitosPendentes;
-                parametros.idsMultasEmAberto = calcModel.idsMultasEmAberto;
+                parametros.ciclosPagos = calcModel.ciclosPagos;
+                parametros.cicloAtual = calcModel.cicloAtual;
+                parametros.ciclosTotais = calcModel.totalCiclos;
                 parametrosProcessoList.add(parametros);
             }
 

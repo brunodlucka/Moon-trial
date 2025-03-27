@@ -104,4 +104,16 @@ public class CartaDeCreditoRepositoryTest {
 
         System.assert(resultQuery == null || resultQuery[0].get('valorTotal') == null);
     }
+
+    @isTest
+    public static void obterCartaDeCreditoPorIdDeCasoTest() {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Carta_de_Credito__c cc = new CartaDeCreditoRepository().obterCartaDeCreditoPorIdDeCaso(caso.Id);
+        System.assertEquals(null, cc);
+    }
 }

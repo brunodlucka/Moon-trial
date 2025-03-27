@@ -288,6 +288,7 @@ public class FaturaVindiCallout extends BaseCallOut {
     public class BillItem {
         public String id { get; set; }
         public String product_id { get; set; }
+        public String description { get; set; }
         public String amount { get; set; }
         public String quantity { get; set; }
         public Product product { get; set; }

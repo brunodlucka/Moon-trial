@@ -60,6 +60,8 @@ public with sharing class CalculadoraCancelamentoController {
                 }
 
                 calcModel.assinatura = assinatura; // enriquece o objeto de assinatura que foi recebido do flow.
+                calcModel.cicloAtual = productItem.uses;
+                calcModel.totalCiclos = productItem.cycles;
                 mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
             }
 

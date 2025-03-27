@@ -299,14 +299,23 @@ public class ClienteSAPCallout extends BaseCallOut {
         public Integer GroupCode { get; set; }
         public String EmailAddress { get; set; }
         public String U_SBZ_CodCart { get; set; }
+        public String LinkedBusinessPartner { get; set; }
         public List<BPAddress> BPAddresses { get; set; }
         public List<BPFiscalTaxIDCollection> BPFiscalTaxIDCollection { get; set; }
 
         public void converterDa (Account conta, Boolean fornecedor) {
-            this.GroupCode = fornecedor ? 114 : 113;
-            this.CardType = fornecedor ? CARD_TYPE_FORNECEDOR : CARD_TYPE;
+            if (fornecedor) {
+                this.GroupCode = 114;
+                this.CardType = CARD_TYPE_FORNECEDOR;
+                this.CardCode = conta.IDSAPFornecedor__c;
+                this.LinkedBusinessPartner = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+            } else {
+                this.GroupCode = 113;
+                this.CardType = CARD_TYPE;
+                this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+            }
+
             this.Phone1 = conta.Phone;
-            this.CardCode = fornecedor ? conta.IDSAPFornecedor__c : conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.Cellular = conta.Celular__c;
             this.EmailAddress = conta.Email__c;
             this.CardName = StringUtils.removerCaracterEspecial(conta?.Name?.toUpperCase());

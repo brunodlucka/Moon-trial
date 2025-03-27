@@ -42,6 +42,14 @@ global class ProcessoRetryObterParcelaSAPUseCaseTest {
         List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>{assBasico};
         insert assinaturas;
 
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assBasico);
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assBasico, caso);
+        Item_de_manutencao__c itemDiariasUtilizadas = factoryItem.definirItemDeDiariasUtilizadas(1, 500, 1, 12);
+        insert itemDiariasUtilizadas;
+
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         Request_Parameters__c request = new Request_Parameters__c();
 
@@ -123,6 +131,62 @@ global class ProcessoRetryObterParcelaSAPUseCaseTest {
         System.assertEquals(parcelaEncontradaNaConsulta.DocNum, linhaComParcela[0].DocNum__c);
         System.assertEquals(parcelaEncontradaNaConsulta.TransNum, linhaComParcela[0].TransNum__c);
 
+    }
+
+    @isTest
+    static void processoRetryItemDeManutencaoTest(){
+
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Item_de_manutencao__c itemDiarias = [SELECT Id, Name FROM Item_de_manutencao__c LIMIT 1];
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+
+        ParcelaSAPCallout.Parcela parcelaEncontradaNaConsulta = montarParcelaParaQuoteLine(linhas.get(0), conta, contrato);
+
+        parcelaEncontradaNaConsulta.DocEntry = '5015658';
+        parcelaEncontradaNaConsulta.DocNum = '4319242'; 
+        parcelaEncontradaNaConsulta.TransNum = '7245383'; 
+        parcelaEncontradaNaConsulta.DocumentLines[0].U_IdAux = itemDiarias.Name;
+        
+        getInvoicesHttpCalloutMock.addItemResult(parcelaEncontradaNaConsulta);
+
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        ProcessoRetryParcelaSAP__e novoEvento = new ProcessoRetryParcelaSAP__e();
+        novoEvento.ItemDeManutencaoId__c = itemDiarias.Id;
+        novoEvento.CardCode__c    = conta.Id_SAP__c;
+        novoEvento.NumAtCard__c   = contrato.ContractNumber;
+        novoEvento.UCategory__c   = '17';
+        novoEvento.UnitPrice__c   = 2106.30;
+        novoEvento.Tentativa__c   = 1;
+
+        EventBus.publish(novoEvento);
+
+        new ProcessoRetryObterParcelaSAPUseCase(novoEvento).executar();
+        Test.stopTest();
+
+        List<Item_de_manutencao__c> imDiariasUtil = [SELECT Id, DocEntry__c FROM Item_de_manutencao__c];
+
+        System.assertEquals(parcelaEncontradaNaConsulta.DocEntry, imDiariasUtil[0].DocEntry__c);
     }
 
     private static final String UM = '1';
