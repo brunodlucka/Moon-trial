@@ -222,19 +222,18 @@ public class ReducaoAssinaturaAsyncUseCase {
             inserirParcelaoDeMulta();
             atualizarIncomingPaymentsDescontoRetencao();
             preencherParcelinhasParaAtualizar();
-            realizarEstornoDasDiariasReduzidas();
-            preencherParcelinhasParaAtualizar();
             reconciliarCreditoGerado();            
         }
 
         private void criarCreditNotes() {
             CriarCartaDeCreditoSAPUseCase useCaseCarta;
+
             if (this.cartaDeCredito != null) {
-                useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.cartaDeCredito, this.itemDeManutencaoDiariasReduzidas, this.log, this.token);
-            } else {
-                useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.itemDeManutencaoDiariasReduzidas, this.log, this.token);
+                useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.cartaDeCredito, this.log, this.token);
+                useCaseCarta.executar();
             }
-            
+
+            useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.itemDeManutencaoDiariasReduzidas, this.log, this.token);
             useCaseCarta.executar();
         }
 
@@ -412,27 +411,8 @@ public class ReducaoAssinaturaAsyncUseCase {
             }
         }
 
-        private void realizarEstornoDasDiariasReduzidas() {
-            if (this.itemDeManutencaoDiariasReduzidas != null && String.isNotEmpty(this.itemDeManutencaoDiariasReduzidas.DocEntry__c)) {
-                ComandoReconciliacao comando = new ComandoReconciliacao();
-                comando.shortName = this.itemDeManutencaoDiariasReduzidas.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiariasReduzidas.Conta__r.Id_SAP__c;
-                comando.reconcileAmount = this.itemDeManutencaoDiariasReduzidas.ValorTotal__c;
-    
-                comando.srcObjAbsCartaDeCredito = Integer.valueOf(this.itemDeManutencaoDiariasReduzidas.DocEntry__c);
-                comando.transIdCartaDeCredito = Integer.valueOf(this.itemDeManutencaoDiariasReduzidas.TransNum__c);
-                
-                comando.srcObjAbsParcelaUnica = String.isNotEmpty(this.quoteLineNova.DocEntry__c) ? Integer.valueOf(this.quoteLineNova.DocEntry__c) : 0;
-                comando.transIdParcelaUnica = String.isNotEmpty(this.quoteLineNova.TransNum__c) ? Integer.valueOf(this.quoteLineNova.TransNum__c) : 0;
-    
-                ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, this.mapParcelinhasParaAtualizar);
-                
-                if (String.isNotEmpty(response?.ReconNum)) 
-                    this.itemDeManutencaoDiariasReduzidas.ReconNum__c = response.ReconNum;
-            }
-        }
-
         private void reconciliarCreditoGerado() {
-            if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.itemDeManutencaoDiariasReduzidas?.DocEntry__c)) {
+            if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito?.DocEntry_SAP__c)) {
                 for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
                     String docEntryParcela;
                     String transNumParcela;
@@ -450,20 +430,16 @@ public class ReducaoAssinaturaAsyncUseCase {
                         parcelinhasDesc = this.parcelasMultaParaDescontar;
                     }
 
-                    if (!parcelinhasDesc.isEmpty()) {
-                        ReconciliacaoSAPCallOut.ReconciliationResponse response = criarReconciliacao(resCredito, parcelinhasDesc, docEntryParcela, transNumParcela);
-                        if (String.isNotEmpty(response?.ReconNum)) 
-                            resCredito.ReconNum__c = response.ReconNum;
-                    } else {
-                        resCredito.ReconNum__c = this.itemDeManutencaoDiariasReduzidas.ReconNum__c;
-                    }
+                    ReconciliacaoSAPCallOut.ReconciliationResponse response = criarReconciliacao(resCredito, parcelinhasDesc, docEntryParcela, transNumParcela);
+                    if (String.isNotEmpty(response?.ReconNum)) 
+                        resCredito.ReconNum__c = response.ReconNum;
                 }
             }
         }
 
         private ReconciliacaoSAPCallOut.ReconciliationResponse criarReconciliacao(Resgate_de_Credito__c resgateCredito, Map<Integer, ParcelaSAPCallout.Parcelinha> parcelinhasDesc, String docEntryParcela, String transNumParcela) {
-            String docEntryCC = this.itemDeManutencaoDiariasReduzidas.DocEntry__c;
-            String transNumCC = this.itemDeManutencaoDiariasReduzidas.TransNum__c;
+            String docEntryCC = this.cartaDeCredito.DocEntry_SAP__c;
+            String transNumCC = this.cartaDeCredito.TransNum_SAP__c;
             
             ComandoReconciliacao comando = new ComandoReconciliacao();
             comando.shortName = resgateCredito.Conta__r.Id_SAP_txt__c ?? resgateCredito.Conta__r.Id_SAP__c;

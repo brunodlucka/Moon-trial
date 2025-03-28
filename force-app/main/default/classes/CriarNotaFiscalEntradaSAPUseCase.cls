@@ -75,10 +75,18 @@ public class CriarNotaFiscalEntradaSAPUseCase {
         cabecalhoNE.CardCode = this.conta.IDSAPFornecedorTxt__c;
         cabecalhoNE.DocDate = String.valueOf(Date.today());
         cabecalhoNE.DocDueDate = String.valueOf(Date.today());
-        cabecalhoNE.Comments = 'Cancelamento de assinatura - Nota fiscal de entrada referente ao valor pago';
+        cabecalhoNE.JournalMemo = 'NE - Valor pago - Cancelamento de assinaturas';
+        cabecalhoNE.Comments = '';
 
         List<ParcelaSAPCallout.ItemParcela> itensNE = new List<ParcelaSAPCallout.ItemParcela>();
         for (Item_de_manutencao__c imValorPago : this.itensValoresPagos) {
+            if (String.isEmpty(cabecalhoNE.Comments)) {
+                cabecalhoNE.Comments = imValorPago.Assinatura__r.Name;
+            } else {
+                cabecalhoNE.Comments += '\r';
+                cabecalhoNE.Comments += imValorPago.Assinatura__r.Name;
+            }
+
             ParcelaSAPCallout.ItemParcela itemParc = new ParcelaSAPCallout.ItemParcela();
             itemParc.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue().toString();
             itemParc.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
