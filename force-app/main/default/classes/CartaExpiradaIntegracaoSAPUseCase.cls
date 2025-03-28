@@ -84,6 +84,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         pedido.DocDueDate = String.ValueOf(Date.Today());
         pedido.DocDate = String.ValueOf(Date.Today());
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.CartaDeCredito__r.Name + ' - ' + 'Carta de Crédito Expirada.';
+        pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = usage;
