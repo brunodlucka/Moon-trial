@@ -236,7 +236,6 @@
 	<types>
 		<members>ProcessoRetryParcelaSAPHandler</members>
 		<members>GerarPDFCartaDeCreditoEventHandler</members>
-		<members>ReducaoAssinaturaAsyncEventHandler</members>
 		<members>ItemDeManutencaoTrigger</members>
 		<members>UpgradeAsyncEventHandler</members>
 		<members>CartaCreditoTrigger</members>
