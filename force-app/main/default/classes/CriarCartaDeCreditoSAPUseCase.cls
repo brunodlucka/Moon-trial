@@ -73,30 +73,7 @@ public class CriarCartaDeCreditoSAPUseCase {
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
 
-        if (this.cartaCredito != null && this.itemDeManutencaoDiarias != null) {
-            request.JournalMemo = String.format('Crédito e estorno de {0} diária(s) gerado por manuntenção de assinatura - {1} [{2}]', 
-                                                new String[] { this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(), 
-                                                                this.itemDeManutencaoDiarias.Assinatura__r.Name,
-                                                                this.itemDeManutencaoDiarias.Assunto__r.Name 
-                                                });
-            request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
-            request.DocDate = String.valueOf(Date.today());
-            request.DocDueDate = String.valueOf(Date.today());
-
-            // valor de credito
-            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-            item.UnitPrice = this.cartaCredito.Valor_inicial__c;
-            item.Quantity = 1;
-            item.Usage = 18;
-            request.DocumentLines.add(item);
-
-            // item do estorno das diarias reduzidas proporcional
-            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-            item.UnitPrice = this.itemDeManutencaoDiarias.Valor__c;
-            item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
-            item.Usage = 22;
-            request.DocumentLines.add(item);
-        } else if (this.cartaCredito != null) {
+        if (this.cartaCredito != null) {
             item.UnitPrice = this.cartaCredito.Valor_inicial__c;
 
             request.JournalMemo = String.format('Crédito gerado por manutenção de assinatura [{0}]', new String[] { this.cartaCredito.Caso__r.Assunto_do_Caso__c });
