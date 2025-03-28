@@ -95,8 +95,21 @@ public class ConsultaRelacionamentoDePagamentoTest {
         RestContext.request = request;
         RestContext.response = response;
 
+        List<SBQQ__QuoteLine__c> linhas = [SELECT Id,
+                       IdVindiItemAssinatura__c,
+                       DocEntry__c,  
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Numero_do_Documento_1__c,
+                       (SELECT ID, Name FROM SBQQ__Subscriptions__r)
+            FROM SBQQ__QuoteLine__c];
+
         Test.startTest();
             WebhookConsultaRelacionamentoDePagamento.obterRelacionamentosDePagamento();
+
+            RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, new List<Item_de_manutencao__c>());
+            String bodyRetorno = useCase.construirResultado();
         Test.stopTest();
 
         System.AssertEquals(response.statusCode, 200);
