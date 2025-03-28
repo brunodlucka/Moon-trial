@@ -1,9 +1,11 @@
 public class ItemDeManutencaoRepository extends AbstractRepository {
     public Item_de_manutencao__c obterPorId(Id itemDeManutencaoId) {
         List<Item_de_manutencao__c> itens = [SELECT Id,
+                                                Name,
                                                 Assinatura__c,
                                                 Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
                                                 Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
+                                                Assinatura__r.SBQQ__Product__r.Control_Account__c,
                                                 Caso__c,
                                                 Conta__c,
                                                 Conta__r.Id_SAP__c,
@@ -18,7 +20,8 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                                                 TransNum__c,
                                                 Valor__c,
                                                 ValorTotal__c,
-                                                CiclosTotais__c
+                                                CiclosTotais__c,
+                                                Assinatura__r.Name
                                             FROM Item_de_manutencao__c
                                             WHERE Id =: itemDeManutencaoId];  
         
@@ -219,6 +222,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         CiclosRestantes__c,
                         ValorUtilizado__c,
                         ValorPercentual__c,
+                        ValorRestante__c,
                         Valor__c,
                         ValorTotal__c,
                         RecordTypeId
@@ -232,15 +236,23 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
         return [SELECT Id,
                         Name,
                         Assinatura__c,
+                        Assinatura__r.Name,
+                        Assinatura__r.SBQQ__Product__r.Control_Account__c,
                         Caso__c,
+                        Assunto__r.Name,
                         Conta__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
                         CiclosTotais__c,
                         CiclosUtilizados__c,
                         CiclosRestantes__c,
+                        Quantidade__c,
                         ValorUtilizado__c,
                         ValorPercentual__c,
                         Valor__c,
                         ValorTotal__c,
+                        ValorLiquido__c,
+                        ValorProporcional__c,
                         RecordTypeId,
                         CartaDeCredito__c,
                         CartaDeCredito__r.Caso__r.Assunto_do_Caso__c,
