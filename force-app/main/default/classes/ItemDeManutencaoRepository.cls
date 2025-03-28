@@ -3,6 +3,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
         List<Item_de_manutencao__c> itens = [SELECT Id,
                                                 Name,
                                                 Assinatura__c,
+                                                Assinatura__r.Name,
                                                 Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
                                                 Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
                                                 Assinatura__r.SBQQ__Product__r.Control_Account__c,
