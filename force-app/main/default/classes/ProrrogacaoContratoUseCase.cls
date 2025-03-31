@@ -165,6 +165,7 @@ public class ProrrogacaoContratoUseCase {
         }
 
         private void salvarItemDeManutencaoTaxaDeProrrogacao() {
+            System.debug('this.itemDeManutencao --> ' + this.itemDeManutencao);
             this.itemDeManutRepo.cadastrar(this.itemDeManutencao);
         }
     }
