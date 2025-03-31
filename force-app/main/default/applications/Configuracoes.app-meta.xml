@@ -4071,7 +4071,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4080,7 +4080,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4564,6 +4564,312 @@
         <recordType>Amenidade__c.Quarto</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
     </profileActionOverrides>
     <tabs>standard-home</tabs>
     <tabs>Administracao_de_Assuntos__c</tabs>
@@ -4586,7 +4892,7 @@
     <tabs>SBQQ__QuoteLine__c</tabs>
     <tabs>Item_de_manutencao__c</tabs>
     <tabs>Desempenho__c</tabs>
-    <tabs>VisitasTecnicas__c</tabs>
+    <tabs>ItensHotelaria__c</tabs>
     <tabs>SBQQ__ErrorCondition__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>Configura_es_UtilityBar</utilityBar>
@@ -4605,6 +4911,9 @@
         </mappings>
         <mappings>
             <tab>Item_de_manutencao__c</tab>
+        </mappings>
+        <mappings>
+            <tab>ItensHotelaria__c</tab>
         </mappings>
         <mappings>
             <tab>Knowledge__kav</tab>
@@ -4642,9 +4951,6 @@
         </mappings>
         <mappings>
             <tab>Survey__c</tab>
-        </mappings>
-        <mappings>
-            <tab>VisitasTecnicas__c</tab>
         </mappings>
         <mappings>
             <tab>standard-DeleteEvent</tab>

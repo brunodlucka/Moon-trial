@@ -1265,7 +1265,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1274,7 +1274,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1808,7 +1808,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1817,7 +1817,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1826,7 +1826,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1835,7 +1835,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1844,7 +1844,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1853,7 +1853,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1862,7 +1862,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1871,7 +1871,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1880,7 +1880,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1889,7 +1889,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1898,7 +1898,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1907,7 +1907,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1916,7 +1916,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1925,7 +1925,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1934,7 +1934,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1943,7 +1943,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1952,7 +1952,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -1961,7 +1961,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4347,7 +4347,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4356,7 +4356,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4613,7 +4613,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -4622,7 +4622,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -5309,7 +5309,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -5318,7 +5318,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Cancelamento_de_Assinaturas</recordType>
@@ -5802,6 +5802,184 @@
         <recordType>Amenidade__c.Quarto</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cobranca</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cobranca</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Geral</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Geral</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Ouvidoria</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Ouvidoria</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Retencao</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Retencao</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroContratosGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Contrato</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
     </profileActionOverrides>
     <setupExperience>all</setupExperience>
     <tabs>standard-home</tabs>
@@ -5818,7 +5996,7 @@
     <tabs>Knowledge__kav</tabs>
     <tabs>Item_de_manutencao__c</tabs>
     <tabs>Desempenho__c</tabs>
-    <tabs>VisitasTecnicas__c</tabs>
+    <tabs>ItensHotelaria__c</tabs>
     <tabs>SBQQ__ErrorCondition__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>LightningService_UtilityBar</utilityBar>
@@ -5831,6 +6009,9 @@
         </mappings>
         <mappings>
             <tab>Item_de_manutencao__c</tab>
+        </mappings>
+        <mappings>
+            <tab>ItensHotelaria__c</tab>
         </mappings>
         <mappings>
             <tab>Knowledge__kav</tab>
@@ -5846,9 +6027,6 @@
         </mappings>
         <mappings>
             <tab>SBQQ__Subscription__c</tab>
-        </mappings>
-        <mappings>
-            <tab>VisitasTecnicas__c</tab>
         </mappings>
         <mappings>
             <tab>standard-Account</tab>
