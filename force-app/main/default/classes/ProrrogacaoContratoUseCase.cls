@@ -161,8 +161,7 @@ public class ProrrogacaoContratoUseCase {
 
         private void popularItemDeManutencaoTaxaDeProrrogacao() {
             ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(this.assinaturaProrrogacao, this.casoProrrogacao);
-            factoryItem.definirItemDeProrrogacao(this.mesesProrrogados, this.valorTotal, this.valorMensal, this.idProductItemVindi);
-            this.itemDeManutencao = factoryItem.obterItemDeManutencao();
+            this.itemDeManutencao = factoryItem.definirItemDeProrrogacao(this.mesesProrrogados, this.valorTotal, this.valorMensal, this.idProductItemVindi);
         }
 
         private void salvarItemDeManutencaoTaxaDeProrrogacao() {
