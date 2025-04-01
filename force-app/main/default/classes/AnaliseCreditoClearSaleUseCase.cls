@@ -1,29 +1,20 @@
-public class AnaliseCreditoClearSaleUseCase {
-    
-    public Map<Id, Opportunity> mapaOportunidadeAntiga;
+public class AnaliseCreditoClearSaleUseCase implements Queueable {
+
     public List<Opportunity> listaOportunidadeNova;
 
-    public AnaliseCreditoClearSaleUseCase(Map<Id,Opportunity> mapaOportunidadeAntiga, List<Opportunity> listaOportunidadeNova) {
-        this.mapaOportunidadeAntiga = mapaOportunidadeAntiga;
+    public AnaliseCreditoClearSaleUseCase(List<Opportunity> listaOportunidadeNova) {
         this.listaOportunidadeNova = listaOportunidadeNova;
     }
 
-    public void executar() {
-        for(Opportunity oportunidadeNova : listaOportunidadeNova){
-            if(estaEmAnaliseDeCredito(oportunidadeNova)){
+    public void execute(QueueableContext context) {
+
+        for(Opportunity oportunidadeNova : listaOportunidadeNova) {
                 if(possuiConsultaNosUltimos60Dias(oportunidadeNova)) continue;
                 consultarClearSaleEAtualizarOportunidade(oportunidadeNova.Id);
-            }
         }
     }
 
-    public Boolean estaEmAnaliseDeCredito(Opportunity oportunidadeNova){ 
-        return  mapaOportunidadeAntiga.get(oportunidadeNova.Id).StageName != oportunidadeNova.StageName &&
-               ((oportunidadeNova.StageName == OpportunityPickListsValues.ANALISE_CREDITO &&
-                 oportunidadeNova.ClearSale_Score_Geral__c == null) || oportunidadeNova.StageName == OpportunityPickListsValues.PRE_ANALISE_CREDITO);
-    }
-
-    public Boolean possuiConsultaNosUltimos60Dias(Opportunity oportunidadeNova){
+    public Boolean possuiConsultaNosUltimos60Dias(Opportunity oportunidadeNova) {
         Date dataLimite = System.today().addDays(-60);
         if(oportunidadeNova.ClearSale_Score_Geral__c != null && oportunidadeNova.ClearSale_DataDaConsulta__c >= dataLimite){
             return true;
