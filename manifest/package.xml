@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AnaliseCreditoClearSaleUseCase</members>
-		<members>AnaliseCreditoClearSaleUseCaseTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>PreAnaliseDeCreditoUseCase</members>
-		<members>PreAnaliseDeCreditoUseCaseTest</members>
-		<members>ValidarAdimplenciaDeReativacaoUCTest</members>
-		<members>ValidarAdimplenciaDeReativacaoUseCase</members>
-		<name>ApexClass</name>
+		<members>Account.VR01_CONTA_NaoAlteraDadosSensiveis</members>
+		<members>Contact.VR01_CONTATO_NaoAlteraDadosSensiveis</members>
+		<members>Lead.VR10_LEAD_CPFBloqueado</members>
+		<members>Lead.VR11_LEAD_NaoAlteraDadosSensiveis</members>
+		<members>Opportunity.VR03_OPP_CPFBloqueado</members>
+		<members>Opportunity.VR04_OPP_NaoAlteraDadosSensiveis</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>63.0</version>
 </Package>
