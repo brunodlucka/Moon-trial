@@ -51,6 +51,10 @@
                 <behavior>Edit</behavior>
                 <field>PrazoPadraoPVRessarcimento__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PrazoPadraoCancelamento__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -100,7 +104,19 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>NotaDeEntradaCartaDeCredito__c</field>
+                <field>PedidoDeVendaBonificacaoExpirada__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PedidoDeVendaCartaExpirada__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PedidoDeVendaItemCartaExpirada__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PedidoDeVendaDiariasExpiradas__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -131,6 +147,17 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>PedidoDeCompraHotelPool__c</field>
+            </layoutItems>
+            <layoutItems>
+                <emptySpace>true</emptySpace>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>UsageVendaPadrao__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>NotaDeEntradaCartaDeCredito__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
