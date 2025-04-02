@@ -4,4 +4,43 @@
     <active>true</active>
     <description>19/02/2025 - Junior Zandrowski (RecordType criado para atender as USs 9135 e 9136)</description>
     <label>Registros Expirados</label>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Aguardando pagamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concluído</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirmado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Em análise financeira</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Novo</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Perdão de noshow - Devolvido integral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Perdão de noshow - Devolvido parcial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilizado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
 </RecordType>

@@ -3,7 +3,6 @@
     <fullName>ValorDeUtilizacao__c</fullName>
     <description>22/01/2025 - Junior Zandrowski
 Campo criado para atender a US 8943. Deve reunir os Valores em um campo único para facilitar o envio ao SAP.</description>
-    <externalId>false</externalId>
     <formula>CASE(RecordType.DeveloperName, 
     &apos;Reserva_Clube_Montreal&apos;, Valor__c, 
     &apos;Conversao&apos;, Credito_convertido__c, 

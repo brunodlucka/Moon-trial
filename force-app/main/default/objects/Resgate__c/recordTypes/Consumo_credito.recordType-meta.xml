@@ -4,4 +4,35 @@
     <active>true</active>
     <description>Tipo de registro utilizado para vincular resgates de crédito que irão consumir saldo da carta para aplicação de descontos na assinatura</description>
     <label>Consumo de crédito</label>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Aguardando pagamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Concluído</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirmado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Em análise financeira</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Novo</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Utilizado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
 </RecordType>
