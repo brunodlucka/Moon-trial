@@ -5,12 +5,16 @@
 		<name>CustomLabel</name>
 	</types>
 	<types>
-		<members>modalInformacoesComplementaresComunidade</members>
+		<members>modalNovoSiteComunidade</members>
 		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Comunidade1</members>
+		<name>SiteDotCom</name>
 	</types>
 	<types>
 		<members>imagemPopUpSiteComunidade</members>
 		<name>StaticResource</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
