@@ -9,6 +9,7 @@ $Profile.Name != &apos;Backoffice Atendimento&apos;,
 $Profile.Name != &apos;Gestão Atendimento&apos;,
 $Profile.Name != &apos;System Administrator&apos;,
 $Profile.Name != &apos;Administrador do sistema&apos;,
+$Profile.Name != &apos;Página de Aceite Contratual Perfil&apos;,
 OR(
 ISCHANGED(Salutation),
 ISCHANGED(FirstName),
