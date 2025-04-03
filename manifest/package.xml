@@ -99,7 +99,6 @@
 		<members>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</members>
 		<members>PaginaDeRegistroItemDeManutencaoValoresPagos</members>
 		<members>Pagina_de_registro_Carta_de_credito_Padrao</members>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<members>Pagina_de_registro_Inscricao_Padrao</members>
 		<members>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</members>
 		<members>Pagina_de_registro_Resgate_de_credito_Padrao</members>
@@ -125,11 +124,6 @@
 		<members>Item_de_manutencao__c.TaxaDeProrrogacao</members>
 		<members>Item_de_manutencao__c.ValoresPagos</members>
 		<name>ListView</name>
-	</types>
-	<types>
-		<members>Case.RevisarMultaNoShow</members>
-		<members>Case.TransferirCartaDeCredito</members>
-		<name>QuickAction</name>
 	</types>
 	<types>
 		<members>Item_de_manutencao__c.Abatimento_mensalidade</members>
