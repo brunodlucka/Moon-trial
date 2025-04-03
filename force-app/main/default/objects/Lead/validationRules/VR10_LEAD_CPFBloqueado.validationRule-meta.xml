@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR10_LEAD_CPFBloqueado</fullName>
+    <active>true</active>
+    <description>27/03/2025 - Otavio Passarelli
+Impede a criação ou qualquer ação no Lead caso o CPF/CNPJ esteja presente na lista de bloqueio da regra.</description>
+    <errorConditionFormula>OR(
+CPF__c = &apos;04577562502&apos;,
+CPF__c = &apos;07048083581&apos;,
+CPF__c = &apos;63511576504&apos;,
+CPF__c = &apos;94422230549&apos;,
+CPF__c = &apos;16500008553&apos;
+)</errorConditionFormula>
+    <errorDisplayField>CPF__c</errorDisplayField>
+    <errorMessage>Não foi possível criar ou atualizar o Lead, pois o CPF encontra-se bloqueado para adesões, procure seu gestor [VR10_LEAD]</errorMessage>
+</ValidationRule>

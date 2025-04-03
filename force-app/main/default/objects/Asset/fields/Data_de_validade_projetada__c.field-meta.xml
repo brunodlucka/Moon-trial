@@ -3,13 +3,12 @@
     <fullName>Data_de_validade_projetada__c</fullName>
     <description>16/05/5023 - Léo Araujo
 Indica a data de validade fim projetada para o ativo caso a assinatura relacionada seja renovada.</description>
-    <externalId>false</externalId>
     <formula>IF(NOT(ISBLANK(SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Meses_de_congelamento__c )), ADDMONTHS(Data_Validade_Fim__c, 12),
-IF(
-Vigencia_da_Diaria__c &gt; 12,
-Data_Validade_Fim__c,
-ADDMONTHS(Data_Validade_Fim__c, 12)
-)
+		IF(
+   Vigencia_da_Diaria__c &gt; 12,
+   Data_Validade_Fim__c,
+   ADDMONTHS(Data_Validade_Fim__c, 12)
+    )
 )</formula>
     <inlineHelpText>Indica a data de validade fim projetada para o ativo caso a assinatura relacionada seja renovada</inlineHelpText>
     <label>Data de validade projetada</label>
