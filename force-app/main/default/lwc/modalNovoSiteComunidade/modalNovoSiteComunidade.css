@@ -1,0 +1,20 @@
+.slds-modal__container {
+    max-width: fit-content;
+    width: auto;
+    min-width: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.slds-modal__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.image-link {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
