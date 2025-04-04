@@ -221,8 +221,8 @@
                                 </criteria>
                                 <criteria>
                                     <leftValue>{!$User.Profile.Name}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Atendente Chat</rightValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Atendente</rightValue>
                                 </criteria>
                                 <criteria>
                                     <leftValue>{!$User.Profile.Name}</leftValue>
