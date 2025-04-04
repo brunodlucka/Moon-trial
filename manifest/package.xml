@@ -1,156 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Asset.Data_de_validade_projetada__c</members>
-		<members>Asset.Preco_liquido__c</members>
-		<members>Asset.ValorBrutoDiaria__c</members>
-		<members>Asset.ValorLiquidoDiaria__c</members>
-		<members>CancelamentoAsync__e.AssinaturaId__c</members>
-		<members>CancelamentoAsync__e.CasoId__c</members>
-		<members>Carta_de_Credito__c.CanceladoNoSAP__c</members>
-		<members>Carta_de_Credito__c.CartaDeCreditoOriginal__c</members>
-		<members>Carta_de_Credito__c.CartaTransferida__c</members>
-		<members>Carta_de_Credito__c.Conta__c</members>
-		<members>Carta_de_Credito__c.CriadoResgatePorExpiracao__c</members>
-		<members>Carta_de_Credito__c.DocEntryPV__c</members>
-		<members>Carta_de_Credito__c.Origem__c</members>
-		<members>Case.JSONProcessoNoShow__c</members>
-		<members>Case.MotivoPerdaoNoShow__c</members>
-		<members>Case.MultaCancelamento__c</members>
-		<members>Case.PerdaoNoShowAprovado__c</members>
-		<members>Case.QuantidadeDeAtivosReserva__c</members>
-		<members>Case.ValorDeMultaCobrado__c</members>
-		<members>Case.ValorTotalDaReserva__c</members>
-		<members>Contract.ImpossibilidadeDeCancelamentoSAP__c</members>
-		<members>Gerar_PDF_Event__e.ResgateCreditoId__c</members>
-		<members>Item_de_manutencao__c.Assinatura__c</members>
-		<members>Item_de_manutencao__c.Assunto__c</members>
-		<members>Item_de_manutencao__c.CartaDeCredito__c</members>
-		<members>Item_de_manutencao__c.Caso__c</members>
-		<members>Item_de_manutencao__c.CiclosRestantes__c</members>
-		<members>Item_de_manutencao__c.CiclosTotais__c</members>
-		<members>Item_de_manutencao__c.CiclosUtilizados__c</members>
-		<members>Item_de_manutencao__c.Conta__c</members>
-		<members>Item_de_manutencao__c.DocEntry__c</members>
-		<members>Item_de_manutencao__c.DocNum__c</members>
-		<members>Item_de_manutencao__c.IdFaturaVindi__c</members>
-		<members>Item_de_manutencao__c.IdVindi__c</members>
-		<members>Item_de_manutencao__c.ItemInativadoPorCancelamento__c</members>
-		<members>Item_de_manutencao__c.Quantidade__c</members>
-		<members>Item_de_manutencao__c.QuoteLine__c</members>
-		<members>Item_de_manutencao__c.ReconNum__c</members>
-		<members>Item_de_manutencao__c.TransNum__c</members>
-		<members>Item_de_manutencao__c.ValorLiquido__c</members>
-		<members>Item_de_manutencao__c.ValorPercentual__c</members>
-		<members>Item_de_manutencao__c.ValorProporcional__c</members>
-		<members>Item_de_manutencao__c.ValorRestante__c</members>
-		<members>Item_de_manutencao__c.ValorTotal__c</members>
-		<members>Item_de_manutencao__c.ValorUtilizado__c</members>
-		<members>Item_de_manutencao__c.Valor__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaCartaDeCredito__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaItemCode__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaTaxCode__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraPerdaoNoShow__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaBonificacaoExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaCartaExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaDiariasExpiradas__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaItemCartaExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaPerdaoNoShow__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoCancelamento__c</members>
-		<members>ParametrosSAP__mdt.UsageVendaPadrao__c</members>
-		<members>ProcessoRetryParcelaSAP__e.CardCode__c</members>
-		<members>ProcessoRetryParcelaSAP__e.ItemDeManutencaoId__c</members>
-		<members>ProcessoRetryParcelaSAP__e.NumAtCard__c</members>
-		<members>ProcessoRetryParcelaSAP__e.QuoteLineId__c</members>
-		<members>ProcessoRetryParcelaSAP__e.Tentativa__c</members>
-		<members>ProcessoRetryParcelaSAP__e.UCategory__c</members>
-		<members>ProcessoRetryParcelaSAP__e.UnitPrice__c</members>
-		<members>Resgate__c.DataDoCancelamento__c</members>
-		<members>Resgate__c.Status__c</members>
-		<members>Resgate__c.ValorDeUtilizacao__c</members>
-		<members>Resgate__c.ValorTotalAtivosExpirados__c</members>
-		<members>Resgate__c.ValorTotalDeCreditoExpirado__c</members>
-		<members>Resgate_de_Credito__c.Carta_de_credito__c</members>
-		<members>Resgate_de_Credito__c.ItemDeManutencao__c</members>
-		<members>Resgate_de_Credito__c.QuoteLine__c</members>
-		<members>Resgate_de_Credito__c.ReconNum__c</members>
-		<members>Resgate_de_Credito__c.TipoCalculado__c</members>
-		<members>SBQQ__QuoteLine__c.CiclosDePagamento__c</members>
-		<members>SBQQ__QuoteLine__c.Valor_Mensal__c</members>
-		<members>SBQQ__Quote__c.CasoManutencao__c</members>
-		<members>SBQQ__Quote__c.CotacaoBonificacao__c</members>
-		<members>SBQQ__Subscription__c.DescontoAdicionalProvisao__c</members>
-		<members>SBQQ__Subscription__c.QuoteLineAnterior__c</members>
-		<members>SBQQ__Subscription__c.ValorDeAbatimentoTotal__c</members>
-		<members>UpgradeAsync__e.AssinaturaAtual__c</members>
-		<members>UpgradeAsync__e.AssinaturaNova__c</members>
-		<members>UpgradeAsync__e.Caso__c</members>
+		<members>GeradorTokenAtendimentoController</members>
+		<members>GeradorTokenAtendimentoControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Contact.DataDeEnvioDoToken__c</members>
+		<members>Contact.TokenDeSeguranca__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>CancelamentoAsync__e</members>
-		<members>Item_de_manutencao__c</members>
-		<members>ProcessoRetryParcelaSAP__e</members>
-		<members>UpgradeAsync__e</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>PaginaDeRegistroItemDeManutencaoDescontoEAbatimentos</members>
-		<members>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</members>
-		<members>PaginaDeRegistroItemDeManutencaoValoresPagos</members>
-		<members>Pagina_de_registro_Carta_de_credito_Padrao</members>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<members>Pagina_de_registro_Inscricao_Padrao</members>
-		<members>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</members>
-		<members>Pagina_de_registro_Resgate_de_credito_Padrao</members>
+		<members>Pagina_de_registro_Contato_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Desconto e abatimentos</members>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Diárias estornadas</members>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Geral</members>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Itens de cancelamento</members>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Taxas e multas</members>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Valores Pagos</members>
-		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
-		<members>Resgate_de_Credito__c-Layout de página - Resgate de crédito - Padrão</members>
-		<name>Layout</name>
+		<members>ContatoScreenflowValidaTokenDeSeguranca</members>
+		<members>ContatoSubflowEnviarTokenDeSeguranca</members>
+		<name>Flow</name>
 	</types>
 	<types>
-		<members>Item_de_manutencao__c.All</members>
-		<members>Item_de_manutencao__c.DescontoRetencao</members>
-		<members>Item_de_manutencao__c.DiariasUtilizadas</members>
-		<members>Item_de_manutencao__c.Multa</members>
-		<members>Item_de_manutencao__c.MultaNaoCompensatoria</members>
-		<members>Item_de_manutencao__c.TaxaDeProrrogacao</members>
-		<members>Item_de_manutencao__c.ValoresPagos</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Case.RevisarMultaNoShow</members>
-		<members>Case.TransferirCartaDeCredito</members>
+		<members>Contact.ValidarCodigo</members>
 		<name>QuickAction</name>
 	</types>
 	<types>
-		<members>Item_de_manutencao__c.Abatimento_mensalidade</members>
-		<members>Item_de_manutencao__c.Abatimento_multa</members>
-		<members>Item_de_manutencao__c.Desconto_retencao</members>
-		<members>Item_de_manutencao__c.Diarias_nao_utilizadas</members>
-		<members>Item_de_manutencao__c.Diarias_reduzidas</members>
-		<members>Item_de_manutencao__c.Diarias_utilizadas</members>
-		<members>Item_de_manutencao__c.Multa</members>
-		<members>Item_de_manutencao__c.Multa_nao_compensatoria</members>
-		<members>Item_de_manutencao__c.Taxa_de_prorrogacao</members>
-		<members>Item_de_manutencao__c.Valores_pagos</members>
-		<members>Resgate__c.Consumo_credito</members>
-		<members>Resgate__c.RegistrosExpirados</members>
-		<members>Resgate_de_Credito__c.Abatimento_diarias_utilizadas</members>
-		<members>Resgate_de_Credito__c.Abatimento_mensalidade</members>
-		<members>Resgate_de_Credito__c.Abatimento_mensalidade_atual</members>
-		<members>Resgate_de_Credito__c.Abatimento_mensalidade_novo</members>
-		<members>Resgate_de_Credito__c.Abatimento_multa</members>
-		<members>Resgate_de_Credito__c.Abatimento_multa_cancelamento</members>
-		<name>RecordType</name>
+		<members>Contact.GerarCodigo</members>
+		<name>WebLink</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>

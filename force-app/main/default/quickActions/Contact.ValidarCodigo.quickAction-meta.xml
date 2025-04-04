@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>03/04/2025 - Otavio Passarelli
+Chama o flow &quot;Contato - Screen Flow - Valida token de segurança&quot; para validar o token enviado ao cliente</description>
+    <flowDefinition>ContatoScreenflowValidaTokenDeSeguranca</flowDefinition>
+    <label>Validar Código</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

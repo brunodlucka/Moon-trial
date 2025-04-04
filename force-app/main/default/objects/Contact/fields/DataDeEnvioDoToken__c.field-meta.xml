@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataDeEnvioDoToken__c</fullName>
+    <description>02/04/2025 - Otavio Passarelli
+Campo de controle para o flow &quot;Contato - Screenflow - Valida token de segurança&quot;.</description>
+    <label>Data de envio do token</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>
