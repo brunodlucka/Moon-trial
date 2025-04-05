@@ -75,8 +75,14 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         this.factoryItemDeManutencao = new ItemDeManutencaoFactory(assinatura, caso);
 
+        if (temValorDeMulta()) {
+            this.itemDeManutencaoMulta = this.factoryItemDeManutencao.definirItemDeMulta(this.parametros.ciclosRestantes(), this.parametros.multa(), assinatura.DiariasNaoUtilizadas__c.intValue());
+            this.itemDeManutencaoMulta.QuoteLine__c = this.quoteLineAtualId;
+            itensDeManutencao.add(this.itemDeManutencaoMulta);
+        }
+
         this.creditoInicial = this.parametros.credito.setScale(2, RoundingMode.DOWN);
-        
+
         if (this.creditoInicial > 0) {
             // cria a carta de crédito com valor inicial
             CartaDeCreditoFactory.Parametros parametrosCarta = new CartaDeCreditoFactory.Parametros();
@@ -86,9 +92,11 @@ public class EfetuarReducaoAssinaturaUseCase {
             this.cartaDeCreditoRepo.cadastrar(cartaCreditoReducao);
 
             if (cartaCreditoReducao.Id != null) {
+                Decimal valorMultaRecalc = this.itemDeManutencaoMulta != null ? this.itemDeManutencaoMulta.ValorTotal__c : 0;
+
                 Decimal creditoParaAbater = this.creditoInicial;
                 SBQQ__QuoteLine__c linhaProdutoAtual = assinatura.SBQQ__QuoteLine__r;
-                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaProdutoAtual, null, caso, creditoParaAbater, this.parametros.ciclosRestantes(), this.parametros.multa(), this.parametros.novaQuantidadeDiarias(), null);
+                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaProdutoAtual, null, caso, creditoParaAbater, this.parametros.ciclosRestantes(), valorMultaRecalc, this.parametros.novaQuantidadeDiarias(), null);
                 calculadora.executar();
 
                 // cria o resgate de consumo de credito para vincular aos resgates de credito
@@ -114,16 +122,10 @@ public class EfetuarReducaoAssinaturaUseCase {
                     if (!resgatesDeCredito.isEmpty()) this.resgateDeCredRepo.cadastrar(resgatesDeCredito);
                 }
 
-                this.itemDeManutencaoValoresPagos = this.factoryItemDeManutencao.definirItemValoresPagos(this.valorPagoTotal, this.parametros.ciclosPagos, this.parametros.diariasAlteradas, this.creditoInicial);
+                this.itemDeManutencaoValoresPagos = this.factoryItemDeManutencao.definirItemValoresPagos(this.valorPagoTotal, this.parametros.ciclosPagos, assinatura.SBQQ__Quantity__c.intValue(), this.creditoInicial);
                 this.itemDeManutencaoValoresPagos.CartaDeCredito__c = cartaCreditoReducao.Id;
                 itensDeManutencao.add(this.itemDeManutencaoValoresPagos);
             }
-        }
-
-        if (temValorDeMulta()) {
-            this.itemDeManutencaoMulta = this.factoryItemDeManutencao.definirItemDeMulta(this.parametros.ciclosRestantes(), this.parametros.multa(), assinatura.DiariasNaoUtilizadas__c.intValue());
-            this.itemDeManutencaoMulta.QuoteLine__c = this.quoteLineAtualId;
-            itensDeManutencao.add(this.itemDeManutencaoMulta);
         }
 
         this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(assinatura.SBQQ__NetPrice__c, this.parametros.diariasAlteradas, this.parametros.cicloAtual, this.parametros.totalCiclos);

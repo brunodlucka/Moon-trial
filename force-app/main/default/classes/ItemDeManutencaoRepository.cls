@@ -166,6 +166,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
     /** utilizado pela calculadora de redução */
     public Item_de_manutencao__c obterItemDeManutencaoValoresPagosMaisRecente(Id assinaturaId) {
         List<Item_de_manutencao__c> itensValoresPagos = [SELECT Id, 
+                                                                Quantidade__c,
                                                                 ValorTotal__c,
                                                                 CiclosTotais__c,
                                                                 CartaDeCredito__c
@@ -179,6 +180,20 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
         if (!itensValoresPagos.isEmpty()) return itensValoresPagos[0];
 
         return null;
+    }
+
+    /** utilizado pela calculadora de redução */
+    public List<Item_de_manutencao__c> obterValoresPagosGeradosPelaAssinatura(Id assinaturaId) {
+        return [SELECT Id, 
+                        Quantidade__c,
+                        ValorTotal__c,
+                        CiclosTotais__c,
+                        CartaDeCredito__c
+                FROM Item_de_manutencao__c
+                WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS
+                AND Assinatura__c =: assinaturaId
+                AND CartaDeCredito__c != null
+                ORDER BY CreatedDate ASC];
     }
 
     /** utilizado pela calculadora de redução */

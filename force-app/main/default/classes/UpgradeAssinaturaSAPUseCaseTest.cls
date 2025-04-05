@@ -449,6 +449,7 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                         Valor_Total_Bruto_da_Assinatura__c,
                         Valor_Total_Liquido_da_Assinatura__c,
                         SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__Product__r.Name,
                         SBQQ__Product__r.Categoria_SAP__c,
                         SBQQ__Product__r.Control_Account__c,
                         SBQQ__Product__r.IdSAP__c,

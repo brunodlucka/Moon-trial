@@ -153,7 +153,7 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
     }
 
-    public ReconciliationResponse criarReconciliacaoPorNotaFiscalDeEntrada(Reconciliation payloadRecon) {
+    public ReconciliationResponse criarReconciliacaoParaCancelamento(Reconciliation payloadRecon) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriarReconciliacaoSAP')

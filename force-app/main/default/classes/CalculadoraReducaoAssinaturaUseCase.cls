@@ -44,16 +44,35 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularCredito() {
-        Item_de_manutencao__c itemDeManutencaoValoresPagos = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinatura.Id);
-        Decimal valorPagoRecente = itemDeManutencaoValoresPagos?.ValorTotal__c ?? 0;
-        Decimal ciclosPagoRecente = itemDeManutencaoValoresPagos?.CiclosTotais__c ?? 0;
-        Decimal valorPagoDelta = this.fatura.valorPago - valorPagoRecente;
-        System.debug('Valor pago delta: ' + valorPagoDelta);
-        Decimal ciclosPagosDelta = this.fatura.ciclosPagos - ciclosPagoRecente;
-        System.debug('ciclos pagos delta: ' + ciclosPagosDelta);
-        Decimal novoValorCredito = valorPagoDelta - (obterValorUnitarioVindi() * (diariasContratadas() - this.diariasAlteradas) / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * ciclosPagosDelta);
-        System.debug('novo valor de credito: ' + novoValorCredito);
-        this.resultado.credito = novoValorCredito < 0 ? 0 : novoValorCredito;
+        Decimal credito = 0;
+        Decimal valorPagoRecente = 0;
+        Decimal vpAtual = 0;
+
+        List<Item_de_manutencao__c> itensValoresPagos = this.itemDeManutRepo.obterValoresPagosGeradosPelaAssinatura(this.assinatura.Id);
+
+        // calcula o proporcional relacionado aos creditos anteriores
+        if (!itensValoresPagos.isEmpty()) {
+            for (Item_de_manutencao__c imVp : itensValoresPagos) {
+                if (valorPagoRecente == 0) {
+                    credito += imVp.ValorTotal__c / imVp.Quantidade__c * this.diariasAlteradas;
+                } else {
+                    Decimal valorPagoDelta = imVp.ValorTotal__c - valorPagoRecente;
+                    credito += valorPagoDelta / imVp.Quantidade__c * this.diariasAlteradas;
+                }
+
+                valorPagoRecente = imVp.ValorTotal__c;
+            }
+        }
+
+        // calcula o crédito para o momento da manutenção
+        if (this.fatura.valorPago > 0 && this.fatura.valorPago - valorPagoRecente == 0)
+            vpAtual = this.fatura.valorPago;
+        else if (this.fatura.valorPago > 0 && this.fatura.valorPago - valorPagoRecente > 0)
+            vpAtual = this.fatura.valorPago - valorPagoRecente;
+
+        credito += vpAtual / diariasContratadas() * this.diariasAlteradas;
+        
+        this.resultado.credito = credito;
     }
 
     protected override void calcularNovaMensalidadeTotal() {
