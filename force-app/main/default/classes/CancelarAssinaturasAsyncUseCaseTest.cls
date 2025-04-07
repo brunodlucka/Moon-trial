@@ -235,6 +235,24 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         request.Named_Credential__c = 'SAP';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CancelarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments({id})/CancelbyCurrentSystemDate';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
 
         List<Empresa__c> configIds = new List<Empresa__c>();
@@ -263,7 +281,7 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
-        mockServices(conta);
+        mockServices(conta, assinatura);
 
         Set<Id> assinaturaIds = new Set<Id> { assinatura.Id };
 
@@ -285,7 +303,7 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         caso.Motivo_do_cancelamento__c = CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
         update caso;
 
-        mockServices(conta);
+        mockServices(conta, assinatura);
 
         Set<Id> assinaturaIds = new Set<Id> { assinatura.Id };
 
@@ -298,7 +316,7 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         System.assert(String.isNotEmpty(casoCancel.Id_Fatura_Vindi__c));
     }
 
-    private static void mockServices(Account conta) {        
+    private static void mockServices(Account conta, SBQQ__Subscription__c assinatura) {        
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockCriaFaturaVindi = new StaticResourceCalloutMock();
@@ -361,6 +379,15 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         StaticResourceCalloutMock mockNE = new StaticResourceCalloutMock();
         mockNE.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseInvoices', mockNE);
+
+        StaticResourceCalloutMock mockGetIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockGetIncomingPaymentsSAP.setStaticResource('GetPedidosVendaSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments?$filter=JournalRemarks+eq+\'Desconto%20de%20arredondamento%20para%20equalização%20de%20valor%20mensal%20SAP%20x%20Vindi%20-%20'+assinatura.Name+'\'+&$orderby=DocNum+desc&$top=1', mockGetIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockCancelIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        mockCancelIncomingPaymentsSAP.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(229922)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

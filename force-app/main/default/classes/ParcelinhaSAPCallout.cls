@@ -41,6 +41,7 @@ public class ParcelinhaSAPCallout extends BaseCallOut {
     public class Parcelinha {
         public String DocEntry { get; set; }
         public Decimal DocTotal { get; set; }
+        public String DocDate { get; set; }
         public String DueDate { get; set; }
         public Decimal InsTotal { get; set; }
         public Integer InstlmntID { get; set; }

@@ -84,6 +84,12 @@ public class DowngradeAssinaturaUseCase {
 
         this.factoryItemDeManutencao = new ItemDeManutencaoFactory(this.assinaturaAtual, this.casoDowngrade);
 
+        if (temValorDeMulta()) {
+            this.itemDeManutencaoMulta = this.factoryItemDeManutencao.definirItemDeMulta(this.parametros.totalCiclosNovoPlano, this.parametros.totalMultas(), this.assinaturaAtual.DiariasNaoUtilizadas__c.intValue());
+            this.itemDeManutencaoMulta.QuoteLine__c = this.linhaCotacaoPlanoAtualAntigoId;
+            itensDeManutencao.add(this.itemDeManutencaoMulta);
+        }
+
         this.creditoInicial = this.parametros.credito.setScale(2, RoundingMode.DOWN);
         
         if (this.creditoInicial > 0) {
@@ -95,6 +101,8 @@ public class DowngradeAssinaturaUseCase {
             this.cartaDeCreditoRepo.cadastrar(cartaCreditoDowngrade);
 
             if (cartaCreditoDowngrade.Id != null) {
+                Decimal valorMultaRecalc = this.itemDeManutencaoMulta != null ? this.itemDeManutencaoMulta.ValorTotal__c : 0;
+
                 Decimal creditoParaAbater = this.creditoInicial;
                 
                 SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = new SBQQ__QuoteLine__c(
@@ -109,7 +117,7 @@ public class DowngradeAssinaturaUseCase {
                     SBQQ__NetPrice__c = this.parametros.valorLiquidoUnitarioPlanoDowngrade
                 );
 
-                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaCotacaoProdutoAtual, linhaProdNovo, this.casoDowngrade, creditoParaAbater, this.parametros.totalCiclosNovoPlano, this.parametros.totalMultas(), this.parametros.diariasRestantesContratadasDoPlanoAtual, this.parametros.quantidadeDiariasDowngrade);
+                CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(linhaCotacaoProdutoAtual, linhaProdNovo, this.casoDowngrade, creditoParaAbater, this.parametros.totalCiclosNovoPlano, valorMultaRecalc, this.parametros.diariasRestantesContratadasDoPlanoAtual, this.parametros.quantidadeDiariasDowngrade);
                 calculadora.executar();
 
                 // cria o resgate de consumo de credito para vincular aos resgates de credito
@@ -147,12 +155,6 @@ public class DowngradeAssinaturaUseCase {
                 this.itemDeManutencaoValoresPagos.CartaDeCredito__c = cartaCreditoDowngrade.Id;
                 itensDeManutencao.add(this.itemDeManutencaoValoresPagos);
             }
-        }
-
-        if (temValorDeMulta()) {
-            this.itemDeManutencaoMulta = this.factoryItemDeManutencao.definirItemDeMulta(this.parametros.totalCiclosNovoPlano, this.parametros.totalMultas(), this.assinaturaAtual.DiariasNaoUtilizadas__c.intValue());
-            this.itemDeManutencaoMulta.QuoteLine__c = this.linhaCotacaoPlanoAtualAntigoId;
-            itensDeManutencao.add(this.itemDeManutencaoMulta);
         }
 
         this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(this.assinaturaAtual.SBQQ__NetPrice__c, this.parametros.quantidadeDiariasDowngrade, this.parametros.cicloAtual, this.parametros.totalCiclos);

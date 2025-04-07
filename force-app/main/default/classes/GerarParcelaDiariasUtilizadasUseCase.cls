@@ -4,6 +4,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
     private static final String SEQUENCECODE = '-2';
     private static final String ITEMCODE = '000000';
     private static final String USAGE = '22';
+    private static final String COSTINGCODE = '11212200';
     
     ParcelaSAPCallout parcelaSAPCallout;
 	ParametrosEntrada entrada;
@@ -70,13 +71,14 @@ public class GerarParcelaDiariasUtilizadasUseCase {
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = this.entrada.itemDiariasUtilizadas.ValorProporcional__c;
+        item.UnitPrice = this.entrada.itemDiariasUtilizadas.ValorTotal__c;
         item.Usage = USAGE;
         item.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
         item.U_Category = sub.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
         item.U_IdAux = this.entrada.itemDiariasUtilizadas.Name;
+        item.CostingCode = COSTINGCODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;

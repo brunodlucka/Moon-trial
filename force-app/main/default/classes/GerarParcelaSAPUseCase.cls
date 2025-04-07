@@ -94,7 +94,10 @@ public class GerarParcelaSAPUseCase {
             if (this.evitarSaveLog) {
                 throw ex;
             } else {
-                new Log().excecao(ex);
+                Log logEx = new Log();
+                logEx.excecaoSemSalvar(ex);
+                logEx.setContaId(this.conta.Id);
+                logEx.salvar();
             }
         }
     }

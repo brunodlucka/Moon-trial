@@ -10,6 +10,7 @@ public class CriarCartaDeCreditoSAPUseCase {
     Carta_de_Credito__c cartaCredito;
     Item_de_manutencao__c itemDeManutencaoDiarias;
     Id contaId;
+    List<Item_de_manutencao__c> itensValoresPagos = new List<Item_de_manutencao__c>();
 
     CartaDeCreditoRepository cartaCreditoRepo;
     CriarCartaDeCreditoSAPCallout cartaCreditoSAPCallout;
@@ -48,16 +49,9 @@ public class CriarCartaDeCreditoSAPUseCase {
         this.contaId = this.itemDeManutencaoDiarias.Conta__c;
     }
 
-    public CriarCartaDeCreditoSAPUseCase(Carta_de_Credito__c cartaDeCredito, Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
-        this(log, token);
-        this.cartaCredito = cartaDeCredito;
-        this.itemDeManutencaoDiarias = itemDeManutencaoDiarias;
-        this.contaId = this.itemDeManutencaoDiarias.Conta__c;
-    }
-
     public void executar() {
         try {
-            criarCartaDeCreditoNoSAP();
+            criarDevolucaoSaidaNoSAP();
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);
         } finally {
@@ -68,25 +62,48 @@ public class CriarCartaDeCreditoSAPUseCase {
         }
     }
 
-    private void criarCartaDeCreditoNoSAP() {
+    private void criarDevolucaoSaidaNoSAP() {
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
 
         if (this.cartaCredito != null) {
-            item.UnitPrice = this.cartaCredito.Valor_inicial__c;
+            if (this.itensValoresPagos.isEmpty()) {
+                item.UnitPrice = this.cartaCredito.Valor_inicial__c;
+                item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
+                request.DocumentLines.add(item);    
+            } else { // utilizado para informar os itens de valores pagos da carta de cancelamento
+                for (Item_de_manutencao__c imValorPago : this.itensValoresPagos) {
+                    if (String.isEmpty(request.Comments)) {
+                        request.Comments = imValorPago.Assinatura__r.Name;
+                    } else {
+                        request.Comments += '\r';
+                        request.Comments += imValorPago.Assinatura__r.Name;
+                    }
+        
+                    item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+                    item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
+                    item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
+                    item.UnitPrice = imValorPago.ValorTotal__c;
+                    item.Quantity = 1;
+                    item.CostingCode = imValorPago.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString();
+                    request.DocumentLines.add(item);
+                }   
+            }
 
             request.JournalMemo = String.format('Crédito gerado por manutenção de assinatura [{0}]', new String[] { this.cartaCredito.Caso__r.Assunto_do_Caso__c });
             request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
             request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
-
-            request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao> { item };
         } else if (this.itemDeManutencaoDiarias != null) {
-            request.JournalMemo = String.format('Estorno de {0} diária(s) não utilizada(s) gerado por cancelamento de assinatura - {1}', 
+            request.JournalMemo = String.format('Estorno de {0} diária(s) gerado por manutenção de assinatura - {1} [{2}]', 
                                                 new String[] { 
                                                     this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(),
-                                                    this.itemDeManutencaoDiarias.Assinatura__r.Name
+                                                    this.itemDeManutencaoDiarias.Assinatura__r.Name,
+                                                    this.itemDeManutencaoDiarias.Assunto__r.Name
                                                 });
             request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(Date.today());
@@ -94,9 +111,9 @@ public class CriarCartaDeCreditoSAPUseCase {
 
             // item do estorno das diarias reduzidas proporcional
             item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-            item.UnitPrice = this.itemDeManutencaoDiarias.Valor__c;
+            item.UnitPrice = this.itemDeManutencaoDiarias.ValorProporcional__c / this.itemDeManutencaoDiarias.Quantidade__c;
             item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
-            item.Usage = 22;
+            item.Usage = usagesSAP.UsageVendaPadrao__c.intValue();
             request.DocumentLines.add(item);
         }
         
@@ -113,8 +130,7 @@ public class CriarCartaDeCreditoSAPUseCase {
                 this.cartaCredito.Criado_No_SAP__c = true;
 
                 if (this.persistir) this.cartaCreditoRepo.atualizar(this.cartaCredito);
-            } 
-            if (this.itemDeManutencaoDiarias != null) {
+            } else if (this.itemDeManutencaoDiarias != null) {
                 this.itemDeManutencaoDiarias.DocEntry__c = response.obterDocEntry().toString();
                 this.itemDeManutencaoDiarias.DocNum__c = response.obterDocNum().toString();
                 this.itemDeManutencaoDiarias.TransNum__c = response.obterTransNum().toString();
@@ -124,5 +140,9 @@ public class CriarCartaDeCreditoSAPUseCase {
 
     public Carta_de_Credito__c obterCartaDeCreditoAtualizada() {
         return this.cartaCredito;
+    }
+
+    public void definirItensDeValoresPagosParaCartaDeCancelamento(List<Item_de_manutencao__c> itensValoresPagos) {
+        this.itensValoresPagos = itensValoresPagos;
     }
 }

@@ -62,6 +62,7 @@ public class CancelarAssinaturasAsyncUseCase {
         ParcelaSAPCallout parcelaSAPCallout;
         ReconciliacaoSAPCallOut reconciliacaoSAPCallout;
         ParcelinhaSAPCallout parcelinhaSAPCallout;
+        PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     
         /* parametros estaticos */
         private final String IDVINDI_MULTA_CANCELAMENTO = ConfiguracaoEmpresaUtils.obterProdutoMultaCancelamentoIdVindi();
@@ -91,7 +92,8 @@ public class CancelarAssinaturasAsyncUseCase {
             this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.token);
             this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallOut(this.log, this.token);
             this.parcelinhaSAPCallout = new ParcelinhaSAPCallout(this.log, this.token);
-    
+            this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
+
             this.casoCancelamento = this.caseRepo.obterPorId(casoId);
             this.itensDeManutencao = this.itemDeManutRepo.obterItensDeManutencaoPorCaso(casoId);
             this.itensDebitosPendentes = this.itemDeManutRepo.obterItensDebitosPendentesParaCancelamento(assinaturaIds);
@@ -169,9 +171,9 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private void criacaoDeCreditoEReconciliacaoDosItensNoSAP() {
             if (this.cartaDeCredito?.Id != null) {
-                // criar NE do valor pago calculado
-                CriarNotaFiscalEntradaSAPUseCase useCase = new CriarNotaFiscalEntradaSAPUseCase(this.conta, this.cartaDeCredito, this.mapAssinaturaItemValorPago.values(), this.log, this.token);
-                useCase.executar();
+                CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(this.cartaDeCredito, this.log, this.token);
+                useCaseCarta.definirItensDeValoresPagosParaCartaDeCancelamento(this.mapAssinaturaItemValorPago.values());
+                useCaseCarta.executar();
                 this.listaAtualizacoesSalesforce.add(this.cartaDeCredito);
 
                 // gera as reconciliações dos itens de manutenção com a nota de entrada
@@ -223,7 +225,7 @@ public class CancelarAssinaturasAsyncUseCase {
                     }
 
                     if (!reconPayload.InternalReconciliationOpenTransRows.isEmpty()) {
-                        ReconciliacaoSAPCallOut.ReconciliationResponse responseRecon = this.reconciliacaoSAPCallout.criarReconciliacaoPorNotaFiscalDeEntrada(reconPayload);
+                        ReconciliacaoSAPCallOut.ReconciliationResponse responseRecon = this.reconciliacaoSAPCallout.criarReconciliacaoParaCancelamento(reconPayload);
 
                         // atualiza ReconNum nos resgates de credito
                         if (String.isNotEmpty(responseRecon?.ReconNum)) {
@@ -341,6 +343,8 @@ public class CancelarAssinaturasAsyncUseCase {
                         && sub.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.CANCELADO) {
                             this.mapContratosFilho.put(sub.SBQQ__Contract__c, sub.SBQQ__Contract__r);
                     } 
+
+                    cancelarDescontoDeArredondamentoParcelao(sub);
                     
                     if (this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS) {
                         estornarParcelao(sub);
@@ -379,6 +383,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 }
             } catch (Exception ex) {
                 System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
+                this.log.excecaoSemSalvar(ex);
             }
         }
     
@@ -389,6 +394,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.clienteTemPedidoAbertoSAP = pedidoResponse.clienteTemPedidoAberto();
             } catch (Exception ex) {
                 this.clienteTemPedidoAbertoSAP = true;
+                this.log.excecaoSemSalvar(ex);
             }
         }
     
@@ -425,6 +431,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
             } catch (Exception ex) {
                 System.debug('Exception Cancelamento - cancelarAssinaturaSAP - ' + ex.getStackTraceString());
+                this.log.excecaoSemSalvar(ex);
             }
         }
     
@@ -456,6 +463,7 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
+            System.debug('lb >>> ' + sub.SBQQ__QuoteLine__r.DocEntry__c);
             ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
 
             if (parcelinhaResponse != null && !parcelinhaResponse.value.isEmpty()) {
@@ -464,16 +472,26 @@ public class CancelarAssinaturasAsyncUseCase {
                 for (ParcelinhaSAPCallout.Parcelinha parcelinha : parcelinhaResponse.value) {
                     String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
-    
-                    if (indexParcelinha >= cicloAtual) {
-                        Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
-    
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+
+                    // parcela unica
+                    if (parcelinhaResponse.value.size() == 1 && parcelinhaResponse.value[0].DocTotal == parcelinhaResponse.value[0].InsTotal) {
                         if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
-                            installment.InstallmentId = (indexParcelinha + 1).toString();
+                            installment.InstallmentId = '1';
                             installment.Total = saldoParcelinha;
-    
-                            mapParcelinhasParaAtualizar.put(indexParcelinha + 1, installment);
+
+                            mapParcelinhasParaAtualizar.put(1, installment);
+                        }
+                    } else {
+                        if (indexParcelinha >= cicloAtual) {
+                            if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                                ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
+                                installment.InstallmentId = (indexParcelinha + 1).toString();
+                                installment.Total = saldoParcelinha;
+        
+                                mapParcelinhasParaAtualizar.put(indexParcelinha + 1, installment);
+                            }
                         }
                     }
     
@@ -523,6 +541,13 @@ public class CancelarAssinaturasAsyncUseCase {
                 }
             }
         }
+
+        private void cancelarDescontoDeArredondamentoParcelao(SBQQ__Subscription__c sub) {
+            PagamentosRecebidosSAPCallout.DescontoListResponse descArredondamento = this.pagamentosRecebidosSAPCallout.obterDescontoDeArredondamento(sub.Name);
+            if (descArredondamento != null && !descArredondamento.value.isEmpty() && String.isNotEmpty(descArredondamento.value[0].DocEntry)) {
+                this.pagamentosRecebidosSAPCallout.cancelarPagamentoRecebido(descArredondamento.value[0].DocEntry);
+            }
+        }
     
         private void estornarParcelao(SBQQ__Subscription__c sub) {
             // obtem o parcelão atual para capturar o saldo devedor para estornar
@@ -539,12 +564,13 @@ public class CancelarAssinaturasAsyncUseCase {
                 requestSaldoNaoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
                 requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
+                requestSaldoNaoPago.JournalMemo = 'Estorno do parcelão atual após desistência dentro dos 7 dias - ' + sub.Name;
     
                 itemSaldoNaoPago.UnitPrice = saldo;
                 itemSaldoNaoPago.BaseType = '13';
                 itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
                 itemSaldoNaoPago.BaseLine = '0';
-                itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após Desistência dentro dos 7 dias.';
+                itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';
                 requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
@@ -559,6 +585,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 requestSaldoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
                 requestSaldoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
+                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
     
                 itemSaldoPago.UnitPrice = this.valorPago;
                 itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';

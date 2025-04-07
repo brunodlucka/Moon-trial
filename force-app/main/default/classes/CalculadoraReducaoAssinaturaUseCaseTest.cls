@@ -30,6 +30,18 @@ public class CalculadoraReducaoAssinaturaUseCaseTest {
         assinatura.SBQQ__OriginalQuoteLine__c = linhaCotacao.Id;
         update assinatura;
 
+        Carta_de_Credito__c carta = TestUtils.criarCartaDeCredito(caso, 400);
+        insert carta;
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c imVp1 = factoryItem.definirItemValoresPagos(500, 1, 10, 200);
+        imVp1.CartaDeCredito__c = carta.Id;
+        insert imVp1;
+        Item_de_manutencao__c imVp2 = factoryItem.definirItemValoresPagos(1000, 2, 9, 200);
+        imVp2.CartaDeCredito__c = carta.Id;
+        insert imVp2;
+
+
         Empresa__c empresa = new Empresa__c();
         empresa.Name = 'PercentualMultaNaoCompensatoria';
         empresa.Valor__c = '0.3';
