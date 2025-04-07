@@ -43,7 +43,15 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>PedidoDeVendaBonificacaoExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeVendaBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -52,6 +60,14 @@
     </values>
     <values>
         <field>PedidoDeVendaConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaItemCartaExpirada__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -64,6 +80,10 @@
     </values>
     <values>
         <field>PedidoDeVendaRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoCancelamento__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -88,6 +108,10 @@
     </values>
     <values>
         <field>PrazoPadraoPVRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageVendaPadrao__c</field>
         <value xsi:nil="true"/>
     </values>
 </CustomMetadata>

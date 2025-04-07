@@ -151,7 +151,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno('AS-0089');
         Contact contatoPrincipal = contatoRepo.obterContatoPrincipalDa(conta);
         casoInvoluntario.AccountId = conta.Id;
-        casoInvoluntario.ContactId = contatoPrincipal.Id;
+        casoInvoluntario.ContactId = contatoPrincipal?.Id;
         casoInvoluntario.Origin = CasePickListsValues.AUTOMATICO;
         casoInvoluntario.RecordTypeId = CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA;
         casoInvoluntario.Assunto__c = assunto?.Id;

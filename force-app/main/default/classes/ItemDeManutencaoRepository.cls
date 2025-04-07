@@ -166,6 +166,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
     /** utilizado pela calculadora de redução */
     public Item_de_manutencao__c obterItemDeManutencaoValoresPagosMaisRecente(Id assinaturaId) {
         List<Item_de_manutencao__c> itensValoresPagos = [SELECT Id, 
+                                                                Quantidade__c,
                                                                 ValorTotal__c,
                                                                 CiclosTotais__c,
                                                                 CartaDeCredito__c
@@ -179,6 +180,20 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
         if (!itensValoresPagos.isEmpty()) return itensValoresPagos[0];
 
         return null;
+    }
+
+    /** utilizado pela calculadora de redução */
+    public List<Item_de_manutencao__c> obterValoresPagosGeradosPelaAssinatura(Id assinaturaId) {
+        return [SELECT Id, 
+                        Quantidade__c,
+                        ValorTotal__c,
+                        CiclosTotais__c,
+                        CartaDeCredito__c
+                FROM Item_de_manutencao__c
+                WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS
+                AND Assinatura__c =: assinaturaId
+                AND CartaDeCredito__c != null
+                ORDER BY CreatedDate ASC];
     }
 
     /** utilizado pela calculadora de redução */
@@ -261,7 +276,29 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         TransNum__c
                     FROM Item_de_manutencao__c
                     WHERE Caso__c =: casoId];
-    }    
+    }  
+    
+    public List<Item_de_manutencao__c> obterItensDeManutencaoPorIdDaFatura(String idFaturaVindi, String vindiId) {
+        return [SELECT Id,
+                        IdFaturaVindi__c,
+                        DocEntry__c,
+                        DocEntryRef__c,
+                        Assinatura__r.Name,
+                        IdVindi__c,
+                        Valor__c,
+                        ValorLiquido__c,
+                        Conta__r.Id_SAP_txt__c, 
+                        Conta__r.Id_SAP__c, 
+                        Conta__r.Id_Vindi__c, 
+                        Conta__r.Numero_do_Documento_1__c
+                    FROM Item_de_manutencao__c
+                    WHERE (DocEntry__c != null OR DocEntryRef__c != null) 
+                        AND IdVindi__c != null AND ((IdFaturaVindi__c = :idFaturaVindi AND RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MULTA AND ValorLiquido__c > 0) 
+                        OR 
+                        (RecordTypeId NOT IN (:ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, :ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS)
+                        AND Conta__r.Id_Vindi__c = :vindiId)) ORDER BY Assinatura__r.Name];
+
+    }  
 
     public List<Item_de_manutencao__c> obterItensDebitosPendentesParaCancelamento(Set<Id> assinaturaIds) {
         Set<Id> tiposDeRegistroIds = new Set<Id> {

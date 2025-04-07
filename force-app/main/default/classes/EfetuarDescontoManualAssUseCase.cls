@@ -47,7 +47,13 @@ public class EfetuarDescontoManualAssUseCase extends EfetuarDescontoAssinaturaAb
     }
 
     protected override void realizarOperacoesSAP() {
-        ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(montarComando(), this.parcelinhasParaDescontar);
+        ReconciliacaoSAPCallOut.ReconciliationResponse response;
+        if (this.parcelinhasParaDescontar.isEmpty()) {
+            response = this.reconciliacaoSAPCallOut.criarComResposta(montarComando());
+        } else {
+            response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(montarComando(), this.parcelinhasParaDescontar);
+        }
+        
         this.itemDeManutencao.ReconNum__c = response?.ReconNum;
         this.resgateDeCredito.ReconNum__c = response?.ReconNum;
     }

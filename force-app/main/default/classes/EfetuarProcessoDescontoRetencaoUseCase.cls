@@ -57,9 +57,9 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             desconto.DocDate = String.valueOf(Datetime.now());
             desconto.DueDate = String.valueOf(Datetime.now());
             desconto.CashSum = this.valorTotalDesconto;
-            desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
+            desconto.JournalRemarks = 'Desconto de retenção na assinatura - ' + this.itemDeManutencao.Name + ' - ' + this.assinatura.Name;
     
-            if (this.parcelinhasParaDescontar != null) {
+            if (!this.parcelinhasParaDescontar.isEmpty()) {
                 for (Integer numParcelinha : this.parcelinhasParaDescontar.keySet()) {
                     PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
                     paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;

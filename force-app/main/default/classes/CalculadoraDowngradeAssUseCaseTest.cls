@@ -4,6 +4,7 @@ public class CalculadoraDowngradeAssUseCaseTest {
     @testSetup
     public static void criarDadosTesteConsulta() {
         Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, QuotePickListsValues.DOWNGRADE, true);
         
@@ -22,6 +23,21 @@ public class CalculadoraDowngradeAssUseCaseTest {
         insert linhaBasico;
         
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linhaBasico);
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+        
+        Carta_de_Credito__c carta = TestUtils.criarCartaDeCredito(caso, 400);
+        insert carta;
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c imVp1 = factoryItem.definirItemValoresPagos(500, 1, 10, 200);
+        imVp1.CartaDeCredito__c = carta.Id;
+        insert imVp1;
+        Item_de_manutencao__c imVp2 = factoryItem.definirItemValoresPagos(1000, 2, 9, 200);
+        imVp2.CartaDeCredito__c = carta.Id;
+        insert imVp2;
         
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ConsultaFaturaVindi';
