@@ -3,6 +3,18 @@
     <label>Prazo Padrão</label>
     <protected>false</protected>
     <values>
+        <field>NotaDeEntradaCartaDeCredito__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaTaxCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeCompraBonificacao__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -31,6 +43,10 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>PedidoDeVendaBonificacaoExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeVendaBonificacao__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -48,6 +64,10 @@
     </values>
     <values>
         <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaItemCartaExpirada__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -89,5 +109,9 @@
     <values>
         <field>PrazoPadraoPVRessarcimento__c</field>
         <value xsi:type="xsd:double">15.0</value>
+    </values>
+    <values>
+        <field>UsageVendaPadrao__c</field>
+        <value xsi:nil="true"/>
     </values>
 </CustomMetadata>

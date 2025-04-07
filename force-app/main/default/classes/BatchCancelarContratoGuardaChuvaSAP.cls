@@ -31,10 +31,14 @@ public without sharing class BatchCancelarContratoGuardaChuvaSAP implements Data
             }
         }
 
+        System.debug('<<< idContratoMap >>>> ' + idContratoMap);
+
         if(!idContratoMap.isEmpty()){
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasParaCancelamentoSAP(idContratoMap.keySet());
             Set<Id> contratosCancelados = new Set<Id>();
             List<Contract> contratosParaAtualizar = new List<Contract>();
+
+            System.debug('<<< assinaturas >>>> ' + assinaturas);
 
             for (SBQQ__Subscription__c assinatura : assinaturas) {
                 
@@ -61,8 +65,13 @@ public without sharing class BatchCancelarContratoGuardaChuvaSAP implements Data
 
     private Boolean verificaSeClientePossuiPedidoAbertoNoSAP(Contract contrato) {
         try {
+            System.debug('<<< verificaSeClientePossuiPedidoAbertoNoSAP >>>> ');
             String idSAP = contrato.Account.Id_SAP_txt__c ?? contrato.Account.Id_SAP__c;
             PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(montarFiltro(idSAP));
+
+            System.debug('<<< pedidoResponse >>>> ' + pedidoResponse);
+            System.debug('<<< pedidoResponse.clienteTemPedidoAberto() >>>> ' + pedidoResponse.clienteTemPedidoAberto());
+
             return pedidoResponse.clienteTemPedidoAberto();
         } catch (Exception ex) {
             System.debug('Exception Cancelamento - BatchCancelarContratoGuardaChuvaSAP - verificaSeClientePossuiPedidoAbertoNoSAP - ' + ex.getStackTraceString());

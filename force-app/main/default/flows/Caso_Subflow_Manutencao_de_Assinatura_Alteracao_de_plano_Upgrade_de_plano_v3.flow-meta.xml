@@ -48,6 +48,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -147,6 +148,7 @@
             </value>
         </inputParameters>
         <nameSegment>UpgradePlanoController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
@@ -344,7 +346,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>31/01/2025 - Leonardo Barão
+    <description>14/03/2025 - Otavio Passarelli
+Ajuste no fluxo para permitir que seja feito Upgrade mesmo que já exista uma oportunidade na fase &quot;Em Renovação&quot; [US 8927].
+
+31/01/2025 - Leonardo Barão
 Refatoração no fluxo removendo as criações nos objetos e ajustando o objeto modelo para transportar as informações para o Apex.
 
 28/03/2024 - Leonardo Barão
@@ -509,6 +514,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <operator>EqualTo</operator>
             <value>
                 <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

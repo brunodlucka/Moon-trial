@@ -42,6 +42,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
 
         SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaTabelaPreco2, 7);
         linha.IdVindiItemAssinatura__c = '799523';
+        linha.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linha;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(acc, true);
@@ -51,6 +52,8 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         insert contratoFilho;
         
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, acc, produto, contratoFilho, linha);
+        assinatura.SBQQ__OriginalQuoteLine__c = linha.Id;
+        update assinatura;
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         Request_Parameters__c request = new Request_Parameters__c();

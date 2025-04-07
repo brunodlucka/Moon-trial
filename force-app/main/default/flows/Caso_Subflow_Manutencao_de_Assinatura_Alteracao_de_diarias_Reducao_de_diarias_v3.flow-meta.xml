@@ -293,7 +293,6 @@
         <offset>0</offset>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirReducaoAssinaturaModel</name>
         <label>Atribuir Redução Assinatura Model</label>

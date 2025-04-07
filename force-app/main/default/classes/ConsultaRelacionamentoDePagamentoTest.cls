@@ -48,6 +48,7 @@ public class ConsultaRelacionamentoDePagamentoTest {
         itemDeManutMulta.Valor__c = 200;
         itemDeManutMulta.IdFaturaVindi__c = idFaturaVindi;
         itemDeManutMulta.ValorLiquido__c = 222;
+        itemDeManutMulta.DocEntry__c = '123123';
         listItensDeManutencao.add(itemDeManutMulta);
 
         Item_de_manutencao__c itemDeManutDiariasUtilizadas = new Item_de_manutencao__c();
@@ -56,6 +57,7 @@ public class ConsultaRelacionamentoDePagamentoTest {
         itemDeManutDiariasUtilizadas.Caso__c = caso.Id;
         itemDeManutDiariasUtilizadas.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS;
         itemDeManutDiariasUtilizadas.Valor__c = 500;
+        itemDeManutDiariasUtilizadas.DocEntry__c = '123123';
         listItensDeManutencao.add(itemDeManutDiariasUtilizadas);
 
         Item_de_manutencao__c itemDeManutencaoSemRelacionamentoSap = new Item_de_manutencao__c();
@@ -74,6 +76,7 @@ public class ConsultaRelacionamentoDePagamentoTest {
         itemDeManutencaoMultaNaoCompensatoria.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
         itemDeManutencaoMultaNaoCompensatoria.Valor__c = 500;
         itemDeManutencaoMultaNaoCompensatoria.IdVindi__c = '12345677';
+        itemDeManutencaoMultaNaoCompensatoria.DocEntry__c = '123123';
         listItensDeManutencao.add(itemDeManutencaoMultaNaoCompensatoria);
 
         insert listItensDeManutencao;
@@ -92,8 +95,21 @@ public class ConsultaRelacionamentoDePagamentoTest {
         RestContext.request = request;
         RestContext.response = response;
 
+        List<SBQQ__QuoteLine__c> linhas = [SELECT Id,
+                       IdVindiItemAssinatura__c,
+                       DocEntry__c,  
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Numero_do_Documento_1__c,
+                       (SELECT ID, Name FROM SBQQ__Subscriptions__r)
+            FROM SBQQ__QuoteLine__c];
+
         Test.startTest();
             WebhookConsultaRelacionamentoDePagamento.obterRelacionamentosDePagamento();
+
+            RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, new List<Item_de_manutencao__c>());
+            String bodyRetorno = useCase.construirResultado();
         Test.stopTest();
 
         System.AssertEquals(response.statusCode, 200);
