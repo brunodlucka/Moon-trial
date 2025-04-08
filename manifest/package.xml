@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>URLNovoSite</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>modalNovoSiteComunidade</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Comunidade1</members>
-		<name>SiteDotCom</name>
-	</types>
-	<types>
-		<members>imagemPopUpSiteComunidade</members>
-		<name>StaticResource</name>
+		<members>AnaliseCreditoClearSaleUseCase</members>
+		<members>AnaliseCreditoClearSaleUseCaseTest</members>
+		<members>OpportunityTriggerHandler</members>
+		<members>PreAnaliseDeCreditoUseCase</members>
+		<members>PreAnaliseDeCreditoUseCaseTest</members>
+		<members>ValidarAdimplenciaDeReativacaoUCTest</members>
+		<members>ValidarAdimplenciaDeReativacaoUseCase</members>
+		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
 </Package>

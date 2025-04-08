@@ -38,6 +38,8 @@ public class AnaliseCreditoClearSaleUseCaseTest {
     }
 
     @isTest static void atualizaOportunidadeDadosClearSaleSucesso() {
+
+        Test.startTest();
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('PostClearSale');
         Test.setMock(HttpCalloutMock.class, mock);
@@ -46,10 +48,9 @@ public class AnaliseCreditoClearSaleUseCaseTest {
                         Id, 
                         StageName
                         FROM Opportunity LIMIT 1];
-        Test.startTest();
-        op.StageName = 'Análise de Crédito';
-        op.Bypass_Validacao__c = true;
-        update op;
+
+        AnaliseCreditoClearSaleUseCase.IntegradorOportunidadeClearSale integrador = new AnaliseCreditoClearSaleUseCase.IntegradorOportunidadeClearSale(op.Id);
+        integrador.iniciar();
         Test.stopTest();
 
         Opportunity opUpdated = [SELECT 
@@ -96,7 +97,7 @@ public class AnaliseCreditoClearSaleUseCaseTest {
         opp.ClearSale_Compra__c               = 7;
 
         test.startTest();
-            AnaliseCreditoClearSaleUseCase useCase = new AnaliseCreditoClearSaleUseCase(null,null);
+            AnaliseCreditoClearSaleUseCase useCase = new AnaliseCreditoClearSaleUseCase(null);
             useCase.atualizarOportunidadeAtualComConsultaExistente(op,opp);
         test.stopTest();
 
