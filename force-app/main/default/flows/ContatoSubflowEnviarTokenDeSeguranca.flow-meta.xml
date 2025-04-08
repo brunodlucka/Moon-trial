@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <description>Envia o token gerado para o e-mail do Contato</description>
         <name>EnviaEmailComToken</name>
         <label>Envia email com Token</label>
         <locationX>176</locationX>
@@ -61,7 +62,7 @@
         <actionName>GeradorTokenAtendimentoController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>AtualizaTokenNoContato</targetReference>
+            <targetReference>CriaAtividadeNoContato</targetReference>
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <nameSegment>GeradorTokenAtendimentoController</nameSegment>
@@ -82,13 +83,6 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>input_ContactRecord.Email</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>TelefoneCliente</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>input_ContactRecord.MobilePhone</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -127,9 +121,9 @@
 Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens de segurança para o e-mail do contato no qual o fluxo foi iniciado.</description>
     <environments>Default</environments>
     <formulas>
-        <name>concatena_DescricaoEToken</name>
-        <dataType>String</dataType>
-        <expression>&apos;Código de segurança gerado para validação do cliente: &apos;+{!TokenSeguranca}</expression>
+        <name>DataAgora</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
     </formulas>
     <interviewLabel>Contato - Subflow - Enviar Token de Segurança {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contato - Subflow - Enviar Token de Segurança</label>
@@ -156,9 +150,9 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <name>CriaAtividadeNoContato</name>
         <label>Cria atividade no contato</label>
         <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationY>566</locationY>
         <connector>
-            <targetReference>EnviaEmailComToken</targetReference>
+            <targetReference>AtualizaTokenNoContato</targetReference>
         </connector>
         <faultConnector>
             <isGoTo>true</isGoTo>
@@ -167,7 +161,7 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <inputAssignments>
             <field>Description</field>
             <value>
-                <elementReference>concatena_DescricaoEToken</elementReference>
+                <stringValue>Código de segurança gerado e enviado ao cliente</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -219,6 +213,10 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <connector>
             <targetReference>ObterEmailTemplate</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>LogNaoFoiPossivelGerarOToken</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DisplayName</field>
@@ -240,6 +238,10 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <connector>
             <targetReference>AtribuiInformacoesDoEmail</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>LogNaoFoiPossivelGerarOToken</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -257,9 +259,9 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <name>AtualizaTokenNoContato</name>
         <label>Atualiza token no contato</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <connector>
-            <targetReference>CriaAtividadeNoContato</targetReference>
+            <targetReference>EnviaEmailComToken</targetReference>
         </connector>
         <faultConnector>
             <targetReference>LogNaoFoiPossivelGerarOToken</targetReference>
@@ -275,7 +277,7 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
         <inputAssignments>
             <field>DataDeEnvioDoToken__c</field>
             <value>
-                <elementReference>$Flow.CurrentDateTime</elementReference>
+                <elementReference>DataAgora</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -296,9 +298,9 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
     <status>Active</status>
     <subflows>
         <name>LogNaoFoiPossivelGerarOToken</name>
-        <label>Log - Não foi possível gerar o token</label>
-        <locationX>704</locationX>
-        <locationY>674</locationY>
+        <label>Log - Não foi possível gerar/enviar o token</label>
+        <locationX>440</locationX>
+        <locationY>782</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -352,13 +354,6 @@ Flow chamado pela Action &quot;Enviar Token&quot; do Contato, para enviar tokens
     </variables>
     <variables>
         <name>NomeCliente</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>TelefoneCliente</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

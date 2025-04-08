@@ -4,7 +4,7 @@
     <assignments>
         <name>AtribuiCasoClienteNaoValidado</name>
         <label>Atribui caso cliente não validado</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>AssuntoDefinido</assignToReference>
@@ -64,7 +64,7 @@
     <decisions>
         <name>TokenExpirado</name>
         <label>Token expirado?</label>
-        <locationX>248</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>TokenValido</targetReference>
@@ -89,7 +89,7 @@
     <decisions>
         <name>TokenValido</name>
         <label>Token válido?</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>ObterAssuntoClienteNaoValidado</targetReference>
@@ -156,8 +156,8 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
     <recordCreates>
         <name>CriaCasoDeValidacao</name>
         <label>Cria caso de validação</label>
-        <locationX>446</locationX>
-        <locationY>866</locationY>
+        <locationX>578</locationX>
+        <locationY>890</locationY>
         <faultConnector>
             <targetReference>LogErroAoCriaraCaso</targetReference>
         </faultConnector>
@@ -186,9 +186,21 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Validação do código de segurança do cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Automático</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
-                <stringValue>Novo</stringValue>
+                <stringValue>Finalizado</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -203,12 +215,15 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
     <recordLookups>
         <name>ObterAssuntoClienteNaoValidado</name>
         <label>Obter assunto cliente não validado</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>AtribuiCasoClienteNaoValidado</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>LogErroObterAssunto</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
@@ -230,6 +245,10 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
         <connector>
             <targetReference>AtribuiCasoClienteValidado</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>LogErroObterAssunto</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Name</field>
@@ -250,19 +269,22 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>GeraEnviaNovoToken</targetReference>
+        </connector>
         <fields>
             <name>MenssagemTokenExpirado</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O código atingiu o &lt;strong&gt;tempo limite de 10 minutos&lt;/strong&gt;. Por favor, reenvie o código ao cliente para fazer uma nova validação.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Sair</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Reenviar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
         <name>TelaMensagemTokenInvalido</name>
         <label>Tela mensagem token inválido</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -272,10 +294,26 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
         </connector>
         <fields>
             <name>MensagemTokenInvalido</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(237, 0, 0);&quot;&gt;Código &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(237, 0, 0);&quot;&gt;inválido&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(237, 0, 0);&quot;&gt;!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(27, 27, 27);&quot;&gt;Um caso de &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(27, 27, 27);&quot;&gt;cliente não validado&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(27, 27, 27);&quot;&gt; será criado, deseja prosseguir?&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(27, 27, 27);&quot;&gt;Código digitado: {!InsiraOCodigoDeSegurancaAbaixo}&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(27, 27, 27);&quot;&gt;Código gerado: {!recordId.TokenDeSeguranca__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 0, 0); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Código &lt;/span&gt;&lt;strong style=&quot;color: rgb(237, 0, 0); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;inválido&lt;/strong&gt;&lt;span style=&quot;color: rgb(237, 0, 0); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(27, 27, 27); background-color: rgb(255, 255, 255);&quot;&gt;Um caso de &lt;/span&gt;&lt;strong style=&quot;color: rgb(27, 27, 27); background-color: rgb(255, 255, 255);&quot;&gt;cliente não validado&lt;/strong&gt;&lt;span style=&quot;color: rgb(27, 27, 27); background-color: rgb(255, 255, 255);&quot;&gt; será criado, deseja prosseguir?&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Prosseguir</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>TelaMensagemTokenReenviado</name>
+        <label>Tela mensagem token reenviado</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemTokenReenviado</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Um &lt;strong&gt;novo código&lt;/strong&gt; foi gerado e enviado ao cliente!&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -302,7 +340,7 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
     <screens>
         <name>TelaValidarToken</name>
         <label>Tela validar token</label>
-        <locationX>248</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -328,7 +366,7 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>122</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>TelaValidarToken</targetReference>
@@ -336,10 +374,57 @@ LEN({!InsiraOCodigoDeSegurancaAbaixo}) = 6
     </start>
     <status>Active</status>
     <subflows>
+        <name>GeraEnviaNovoToken</name>
+        <label>Gera e envia novo token</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>TelaMensagemTokenReenviado</targetReference>
+        </connector>
+        <flowName>ContatoSubflowEnviarTokenDeSeguranca</flowName>
+        <inputAssignments>
+            <name>input_ContactRecord</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>LogErroAoCriaraCaso</name>
         <label>Log - Erro ao criar caso</label>
-        <locationX>842</locationX>
-        <locationY>974</locationY>
+        <locationX>1370</locationX>
+        <locationY>998</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_Nomeflow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>LogErroObterAssunto</name>
+        <label>Log - Erro ao obter assunto</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
