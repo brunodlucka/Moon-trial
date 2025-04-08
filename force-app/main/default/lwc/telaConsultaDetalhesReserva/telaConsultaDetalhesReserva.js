@@ -170,8 +170,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     connectedCallback() {
 
-        console.log('RecordId::: ' + this.recordId);
-
         this.obterDispositivo();
 
         this.usuarioComunidade = this.isCommunity();
@@ -324,8 +322,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     }
 
     obterInformativos(hotelCode) {
-            // let hotelCode = this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c;
-            // console.log('Hotel code::: ' + hotelCode);
             obterInformativos({ hotelCode: hotelCode }
             ).then((result) => {
                 this.informativos = result;
