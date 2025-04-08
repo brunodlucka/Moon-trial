@@ -263,6 +263,14 @@
                 </div>
             </apex:repeat>
 
+            <apex:repeat value="{!informativos}" var="informativo" >
+
+                <p class="negrito fs-12 fonte-tipo mb-8" align="center"> 
+                    &bull; {!informativo}
+                </p>
+
+            </apex:repeat>
+
             <div >
                 <p class="negrito fs-16 fonte-tipo mb-8"> 
                     {!$Label.txtTituloCondicoesGeraisVoucherReserva}

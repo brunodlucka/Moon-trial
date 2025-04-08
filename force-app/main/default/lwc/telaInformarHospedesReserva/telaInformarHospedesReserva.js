@@ -8,6 +8,7 @@ import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import telaDeResgateDiariasPalavraAdultos from'@salesforce/label/c.telaDeResgateDiariasPalavraAdultos';
 import telaDeResgateDiariasPalavraCriancas from'@salesforce/label/c.telaDeResgateDiariasPalavraCriancas';
 import telaDeResgateDiariasPalavraQuartos from'@salesforce/label/c.telaDeResgateDiariasPalavraQuartos';
+import obterInformativos from '@salesforce/apex/InformativosDaHotelariaUseCase.obterInformativosParaExibir';
 
 import telaInformarHospedesReservaTitulo from'@salesforce/label/c.telaInformarHospedesReservaTitulo';
 import msgInformarHospedesReservaMensagemNaoPodeAlterar from'@salesforce/label/c.msgInformarHospedesReservaMensagemNaoPodeAlterar';
@@ -27,6 +28,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api hospedes;
     @api mostrarDetalhesDoHotelOmnibees;
     @api informacoesResgateDiarias;
+    @track informativos = [];
     modo = 2;
 
     possuiCrianca = false;
@@ -48,6 +50,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         this.posicionarComponenteNaTela();
         this.inicializarObjetoPrincipal();
         this.verificarSePossuiCriancaNaReserva();
+        this.obterInformativos();
 
         Promise.all([
             loadScript(this, jQueryV2)
@@ -139,6 +142,16 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                 }
             }
         }
+    }
+
+    obterInformativos() {
+        let hotelCode = this.hotel.hotelCode.toString();
+        obterInformativos({ hotelCode: hotelCode }
+        ).then((result) => {
+            this.informativos = result;
+        }).catch((error) => {
+            toastErro(error.body.message, this, error);
+        })
     }
 
     definirBordaEntreColunas() {
