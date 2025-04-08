@@ -176,13 +176,21 @@
                                                                         </div>
                                                                     </template>
                                                                 </template>
-                                                                <br>
+                                                                <template if:true={informativos}>
+                                                                    <template for:each={informativos} for:item="informativo">
+                                                                        <li key={informativo}>                                                                            
+                                                                            <span>● {informativo} </span>
+                                                                            <br>
+                                                                            <br>
+                                                                        </li>                                    
+                                                                    </template>
+                                                                </template>
                                                                 <span>● {tarifa.ratePlan.regimeAlimentacao}</span>
                                                                 <template if:true={tarifa.ratePlan.extrasIncluidos}>
                                                                     <br>
                                                                     <br>
                                                                     <span>● {tarifa.ratePlan.extrasIncluidos}</span>
-                                                                </template>
+                                                                </template>                                                                                                                                
                                                             </lightning-layout-item>
                                                             <template if:false={paginaAbertaPeloSite}>
                                                                 <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"

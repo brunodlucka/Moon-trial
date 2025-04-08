@@ -3,6 +3,7 @@ public without sharing class VoucherReservaPdfController {
     public ReservaDTO reserva {get; set;}
     public Boolean renderizar {get; set;}
     public String txtQtdAdultosECriancasEQuartos {get; set;}
+    public List<String> informativos {get; set;}
     private ResgateRepository resgateRepo;
     private ItemdeResgateRepository itemDeResgateRepo;
     private HospedeRepository hospedeRepo;
@@ -16,6 +17,7 @@ public without sharing class VoucherReservaPdfController {
         Resgate__c resgate = this.resgateRepo.obterPorId(resgateId);
 
         this.reserva = estruturarReserva(new ResgateWrapper(resgate));
+        this.informativos = InformativosDaHotelariaUseCase.obterInformativosParaExibir(resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);
 
         preencherInformacoesAdicionais();
 

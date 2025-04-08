@@ -272,6 +272,15 @@
                                                                         <span class="mensagemNaoReembolsavel">● {tarifa.politicaDeCancelamento}</span>
                                                                 </template>
                                                                 <br><br>
+                                                                <template if:true={informativos}>
+                                                                    <template for:each={informativos} for:item="informativo">
+                                                                        <li key={informativo}>
+                                                                            <span>● {informativo} </span>
+                                                                            <br>
+                                                                            <br>
+                                                                        </li>                                    
+                                                                    </template>
+                                                                </template>
                                                                 <span>● {tarifa.regimeDeAlimentacao}</span>
                                                                 <template if:true={tarifa.extrasIncluidos}>
                                                                     <br><br>

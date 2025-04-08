@@ -1,6 +1,7 @@
 import { LightningElement, api, track } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
 import consultaCarencia from '@salesforce/apex/VerificaCarenciaConfirmaQuartoController.emCarencia';
+import obterInformativos from '@salesforce/apex/InformativosDaHotelariaUseCase.obterInformativosParaExibir';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
@@ -27,6 +28,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     @api imagemquartos = [];
     @track quartosDisponiveis = [];
     @track quartosEscolhidos = [];
+    @track informativos = [];
     label = {
         msgAguardeCarregarSpinner
     };
@@ -83,6 +85,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             this.obterListaDivididaDeComodidades();
             this.obterListaOcupacaoMaxima();
             this.quartoTemTarifa();
+            this.obterInformativos();
         } catch (erro) {
             console.error(erro);
             console.error(JSON.stringify(erro));
@@ -120,6 +123,15 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
                 }
             }
         }
+    }
+    obterInformativos() {
+        let hotelCode = this.hotel.hotelCode.toString();
+                obterInformativos({ hotelCode: hotelCode }
+                ).then((result) => {
+                    this.informativos = result;
+            }).catch((error) => {
+                toastErro(error.body.message, this, error);
+            })
     }
     obterListaOcupacaoMaxima() {
         this.quartosDisponiveis.forEach(quarto => {
