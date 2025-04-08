@@ -11,6 +11,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>unfiled$public/EmailParaEnvioDoTokenDeSeguranca</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
 		<members>Pagina_de_registro_Contato_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
