@@ -9,6 +9,7 @@ Impede a alteração dos campos Nome, Data de Nascimento, Celular e Email por qu
 			$Profile.Name != &apos;Gestão Atendimento&apos;,
 			$Profile.Name != &apos;System Administrator&apos;,
 			$Profile.Name != &apos;Administrador do sistema&apos;,
+			$Profile.Name != &apos;Gestão de Vendas&apos;,
 			OR(
 			  ISCHANGED(Name),
 			  ISCHANGED(Data_de_Nascimento__c),
