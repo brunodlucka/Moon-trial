@@ -23,7 +23,7 @@ global with sharing class WebhookConsultaRelacionamentoDePagamento {
             List<Item_de_manutencao__c> itens = itemDeManutencaoRepo.obterItensDeManutencaoPorIdDaFatura(idFatura, idVindi);
 
             for (Item_de_manutencao__c item : itens) {
-                if(String.isNotEmpty(item.IdFaturaVindi__c)){
+                if(String.isNotEmpty(item.IdFaturaVindi__c) && item.IdFaturaVindi__c == idFatura){
                     itemComVinculoFatura = true;
                     break;
                 }
