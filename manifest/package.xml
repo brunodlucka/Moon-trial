@@ -1,23 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CancelarAssinaturasAsyncUseCase</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CasoTipoDeRegistro</members>
+		<members>CasoTipoDeRegistroTest</members>
+		<members>DiariasExpiradasIntegracaoSAPUseCase</members>
+        <members>DiariasExpiradasIntegracaoSAPUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.AmenidadesSimplificadas__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
-		<name>Layout</name>
 	</types>
 	<version>63.0</version>
 </Package>

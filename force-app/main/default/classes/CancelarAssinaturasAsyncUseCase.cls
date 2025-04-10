@@ -148,6 +148,10 @@ public class CancelarAssinaturasAsyncUseCase {
         }
 
         private void realizarOperacoesSalesforce() {
+            if (this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS && this.valorPago > 0) {
+                criarCasoDeReembolso();
+            }
+
             for (Item_de_manutencao__c imVp : this.mapAssinaturaItemValorPago.values()) {
                 this.listaAtualizacoesSalesforce.add(imVp);
             }
@@ -386,6 +390,21 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.log.excecaoSemSalvar(ex);
             }
         }
+
+        private void criarCasoDeReembolso() {
+            Case casoReembolso = new Case();
+            casoReembolso.AccountId = this.conta.Id;
+            casoReembolso.ContactId = new ContactRepository().obterContatoPrincipalDa(this.conta)?.Id;
+            casoReembolso.Assunto__c = new AdministracaodeAssuntosRepository().obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.REEMBOLSO_7_DIAS).Id;
+            casoReembolso.RecordTypeId = CasoTipoDeRegistro.FINANCEIRO;
+            casoReembolso.Protocolo__c = this.casoCancelamento.Protocolo__c;
+            casoReembolso.Description = 'Valor pago: ' + this.valorPago.toPlainString();
+            casoReembolso.Origin = CasePickListsValues.AUTOMATICO;
+            casoReembolso.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+            casoReembolso.Status = CasePickListsValues.FINALIZADO;
+            casoReembolso.Categoria__c = CasePickListsValues.AUTOMATICO;
+            this.listaAtualizacoesSalesforce.add(casoReembolso);
+        }
     
         private void verificaSeClientePossuiPedidoAbertoNoSAP() {
             try {
@@ -550,6 +569,7 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void estornarParcelao(SBQQ__Subscription__c sub) {
+            Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
             // obtem o parcelão atual para capturar o saldo devedor para estornar
             ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
     
@@ -576,7 +596,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
             }
     
-            if (this.valorPago > 0) {
+            if (imValorPago != null) {
                 // lança um creditNotes do valor Pago pelo Cliente.
                 CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
@@ -587,7 +607,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
                 requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
     
-                itemSaldoPago.UnitPrice = this.valorPago;
+                itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
                 itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
                 requestSaldoPago.DocumentLines.add(itemSaldoPago);
     

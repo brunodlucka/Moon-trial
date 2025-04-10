@@ -6,6 +6,7 @@ public class CasoTipoDeRegistro {
     public static final Id MANUTENCAO_ASSINATURA;
     public static final Id RESERVA;
     public static final Id REDUCAO;
+    public static final Id FINANCEIRO;
 
      static {
         Map<String, Schema.RecordTypeInfo> tipoDeRegistroPorNome = Schema.SObjectType.Case
@@ -18,5 +19,6 @@ public class CasoTipoDeRegistro {
         MANUTENCAO_ASSINATURA = tipoDeRegistroPorNome.get('Manutencao_de_Assinatura').getRecordTypeId();
         RESERVA = tipoDeRegistroPorNome.get('Reservas').getRecordTypeId();
         REDUCAO = tipoDeRegistroPorNome.get('Reducao').getRecordTypeId();
+        FINANCEIRO = tipoDeRegistroPorNome.get('Financeiro').getRecordTypeId();
     } 
 }

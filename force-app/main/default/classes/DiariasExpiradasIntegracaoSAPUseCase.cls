@@ -122,7 +122,7 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
             item.CostingCode = COSTING_CODE;
             item.AgreementRowNumber = '1';
             item.Quantity = 1;
-            item.UnitPrice = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? ativo.Preco_de_lista__c : ativo.Preco_liquido__c;
+            item.UnitPrice = ativo.Preco_liquido__c;
             item.LineTotal = item.UnitPrice;
             item.ItemCode = '000013';
             item.U_Category = ativo.Product2.Categoria_SAP__c;
