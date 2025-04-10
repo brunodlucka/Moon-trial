@@ -15,6 +15,7 @@ public without sharing class ContratoPaiRepository extends AbstractRepository {
                                                 Status__c,
                                                 Data_Ultima_Alteracao_Forma_Pagamento__c,
                                                 Data_Vencimento__c,
+                                                DataDoProvavelVencimento__c,
                                                 Id_Assinatura_Vindi__c,
                                                 Data_Inicio__c,
                                                 Data_Encerramento__c,
