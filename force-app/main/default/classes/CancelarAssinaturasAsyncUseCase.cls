@@ -395,7 +395,7 @@ public class CancelarAssinaturasAsyncUseCase {
             Case casoReembolso = new Case();
             casoReembolso.AccountId = this.conta.Id;
             casoReembolso.ContactId = new ContactRepository().obterContatoPrincipalDa(this.conta)?.Id;
-            casoReembolso.Assunto__c = new AdministracaodeAssuntosRepository().obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.REEMBOLSO_7_DIAS).Id;
+            casoReembolso.Assunto__c = new AdministracaodeAssuntosRepository().obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.REEMBOLSO_7_DIAS)?.Id;
             casoReembolso.RecordTypeId = CasoTipoDeRegistro.FINANCEIRO;
             casoReembolso.Protocolo__c = this.casoCancelamento.Protocolo__c;
             casoReembolso.Description = 'Valor pago: ' + this.valorPago.toPlainString();
