@@ -146,8 +146,8 @@
                 <field>Descricao_do_hotel_Omnibees__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Amenidades__c</field>
+                <behavior>Edit</behavior>
+                <field>AmenidadesSimplificadas__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>

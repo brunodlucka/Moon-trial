@@ -430,17 +430,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AmenidadesSimplificadas__c</fieldItem>
-                <identifier>RecordAmenidadesSimplificadas__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Amenidades__c</fieldItem>
-                <identifier>RecordAmenidades_cField</identifier>
+                <identifier>RecordAmenidadesSimplificadas_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-a5d974ff-3d96-4405-b43b-a0f7ab258d7d</name>
