@@ -11,11 +11,16 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     public AgregarInformacoesDeCobrancaUseCase(String jsonWebHook, Account conta) {
         this.data = (Data) JSON.deserialize(jsonWebHook, Data.class);
+        System.debug('Data do agregador::: ' + this.data);
+        System.debug('Conta do agregador::: ' + conta);
         this.conta = conta;
         this.caseRepo = new CaseRepository();
         this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(conta.Id);
+        System.debug('Caso aberto de cobrança::: ' + this.casoAbertoDeCobranca);
         this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
+        System.debug('Possui caso aberto de cobrança::: ' + possuiCasoDeCobrancaAberto);
         this.faturaJaAgregada = verificarFaturaJaAgregada();
+        System.debug('Fatura já foi agregada::: ' + faturaJaAgregada);
     }
 
     public Boolean possuiCasoDeCobrancaAberto() {
@@ -26,8 +31,10 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         if (casoAbertoDeCobranca != null) {
 
-            List<String> faturasInadimplentesIds = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.split(',');
+            // List<String> faturasInadimplentesIds = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.split(',');
             String faturaId = data.bill != null ? data.bill.id : data.charge.bill.id;
+            System.debug('Fatura Id na checagem de já agregado::: ' + faturaId);
+            System.debug('Ids vinculados:::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);
 
             return casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.contains(faturaId); 
                        
@@ -147,6 +154,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     public class Data {
         public Charge charge { get; set; }
         public Bill bill { get; set; }
+        public String id { get; set; }
     }
 
     public class Charge {
@@ -159,5 +167,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         public String id { get; set; }
         public String amount { get; set; }
         public Datetime created_at { get; set; }
+        public List<Charge> charges { get; set; }
     }
 }
