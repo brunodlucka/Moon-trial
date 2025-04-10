@@ -69,12 +69,46 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
             Administracao_Hotelaria__c hotelNovo = new Administracao_Hotelaria__c();
             hotelNovo.Id                      = hotel.Id;
             hotelNovo.Amenidades__c           = amenidades;
+            hotelNovo.AmenidadesSimplificadas__c = simplificarAmenidades(amenidades);
             hotelNovo.Email_hotel_Omnibees__c = email;
             hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
-            hotelNovo.Rede_do_hotel_Omnibees__c       = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
+            hotelNovo.Rede_do_hotel_Omnibees__c = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
             hotelNovo.URLsDeImagens__c        = JSON.serialize(urlsDeImagens);
             listaHoteisAtualizar.add(hotelNovo);
         }
+
+    }
+
+    private String simplificarAmenidades(String amenidadesJSON){
+
+        if(String.isEmpty(amenidadesJSON)) return null;
+
+        Map<String, Object> amenidadesMap = (Map<String, Object>) JSON.deserializeUntyped(amenidadesJSON);
+
+        List<Object> roomAmenities = (List<Object>) amenidadesMap.get('RoomAmenities');
+        List<Object> hotelAmenities = (List<Object>) amenidadesMap.get('HotelAmenities');
+
+        List<String> amenidadesQuarto = new List<String>();
+        List<String> amenidadesHotel = new List<String>();
+
+        for (Object item : roomAmenities) {
+            Map<String, Object> amenidade = (Map<String, Object>) item;
+            String nome = (String) amenidade.get('RoomAmenity');
+            amenidadesQuarto.add(nome);
+        }
+
+        for (Object item : hotelAmenities) {
+        Map<String, Object> amenidade = (Map<String, Object>) item;
+        String nome = (String) amenidade.get('HotelAmenity');
+        amenidadesHotel.add(nome);
+        }
+
+        String amenidadesQuartoConcatenadas = amenidadesQuarto.size() > 0 ? 'Amenidades Quarto: ' + String.join(amenidadesQuarto, ', ') : '';
+        String amenidadesHotelConcatenadas = amenidadesHotel.size() > 0 ? ' Amenidades Hotel: ' + String.join(amenidadesHotel, ', ') : '';
+
+        String resultado = amenidadesQuartoConcatenadas + amenidadesHotelConcatenadas;
+
+        return resultado;
 
     }
 
