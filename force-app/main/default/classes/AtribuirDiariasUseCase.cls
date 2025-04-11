@@ -85,5 +85,6 @@ public class AtribuirDiariasUseCase {
         @AuraEnabled public String dataFinal {get; set;}
         @AuraEnabled public Decimal valorCredito {get; set;}
         @AuraEnabled public String valorCreditoEmString {get; set;}
+        @AuraEnabled public Decimal valorTotalMulta {get; set;}
     }
 }
