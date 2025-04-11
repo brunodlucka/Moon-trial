@@ -154,7 +154,7 @@ public class RevisaoDeNoShowUseCaseTest {
         List<String> assinaturaIds = new List<String>{subId};
 
         Test.startTest();
-            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds, true, 200);
+            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds, true, 200, null);
         Test.stopTest();
     }
 }
