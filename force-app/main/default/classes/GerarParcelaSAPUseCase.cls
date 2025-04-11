@@ -192,7 +192,11 @@ public class GerarParcelaSAPUseCase {
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
             parcela.PaymentGroupCode = 25;
 
-            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+            Contrato_Pai__c cp = new ContratoPaiRepository().obterPor(conta.Id);
+
+            Date dataVencimento;
+            if (cp?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) dataVencimento = cp.DataDoProvavelVencimento__c;
+            else dataVencimento = contrato.Data_do_primeiro_vencimento__c;
 
             Decimal valorUnidade = (linha.SBQQ__NetPrice__c / linha.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
             this.valorMensalVindi = valorUnidade * linha.SBQQ__Quantity__c;

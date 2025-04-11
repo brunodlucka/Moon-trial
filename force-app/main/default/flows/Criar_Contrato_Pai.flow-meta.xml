@@ -84,7 +84,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>01/09/2023 - André Pereira
+    <description>09/04/2025 - Leonardo Barão
+Incluindo formulaDiaCobranca com base na Data de vencimento da Oportunidade, passando o valor no campo Dia da cobrança do Contrato Pai.
+
+01/09/2023 - André Pereira
 
 * Atualizar o contrato filho no caso de reativação associando o id do contrato pai.
 
@@ -97,6 +100,12 @@
         <name>DataHoje</name>
         <dataType>Date</dataType>
         <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>formulaDiaCobranca</name>
+        <dataType>Number</dataType>
+        <expression>VALUE(MID({!Obter_Oportunidade.Data_de_Vencimento__c}, 9, 2))</expression>
+        <scale>0</scale>
     </formulas>
     <interviewLabel>Criar Contrato Pai {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contrato - Subflow - Criar Contrato Pai</label>
@@ -161,6 +170,12 @@
             <field>Data_Vencimento__c</field>
             <value>
                 <elementReference>DataVencimentoPagamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Dia_Vencimento__c</field>
+            <value>
+                <elementReference>formulaDiaCobranca</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -238,6 +253,12 @@
             <field>Data_Vencimento__c</field>
             <value>
                 <elementReference>DataVencimentoPagamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Dia_Vencimento__c</field>
+            <value>
+                <elementReference>formulaDiaCobranca</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

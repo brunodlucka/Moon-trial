@@ -118,8 +118,8 @@ public abstract class CancelamentoAssinaturasAbstract {
     
             atualizarValoresCasoCancelamento();
 
-            //Cancelamento por Desistencia (dentro dos 7 dias) e com método de pagamento Cartão de Crédito -> não deve gerar carta de crédito. US8604
-            if (deveCriarCartaDeCredito(this.casoCancelamento.Motivo_do_cancelamento__c, this.contratoPai.Forma_Pagamento__c)) {
+            // Cancelamento por Desistencia (dentro dos 7 dias) -> não deve gerar carta de crédito. US8604
+            if (deveCriarCartaDeCredito(this.casoCancelamento.Motivo_do_cancelamento__c)) {
                 criarCartaDeCredito();
             }
 
@@ -167,9 +167,8 @@ public abstract class CancelamentoAssinaturasAbstract {
             this.listaItemDeManut.add(factoryItem.definirItemDeDiariasNaoUtilizadas(sub.DiariasNaoUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
     }
 
-    private Boolean deveCriarCartaDeCredito(String motivo, String pagamento){
-        return !(motivo == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS
-                && (pagamento == ContratoPaiPickListsValues.CARTAO_CREDITO || pagamento == ContratoPaiPickListsValues.DEBITO_CONTA || pagamento == ContratoPaiPickListsValues.PIX));
+    private Boolean deveCriarCartaDeCredito(String motivo){
+        return !(motivo == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS);
     }
 
     private void atualizarValoresCasoCancelamento() {
@@ -323,13 +322,11 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarResgatesDeCredito() {
-        if (!this.listaItemDeManutAbater.isEmpty()) {
+        if (!this.listaItemDeManutAbater.isEmpty() && this.cartaDeCredito?.Id != null) {
             // cria o resgate de consumo de credito para vincular aos resgates de credito
             Resgate__c resgateCancelamento = new Resgate__c();
-            if (this.cartaDeCredito?.Id != null) {
-                resgateCancelamento = new ResgateFactory().criarResgate(this.cartaDeCredito, ResgateTipoDeRegistro.CONSUMO_CREDITO);
-                this.resgateRepo.cadastrar(resgateCancelamento);
-            }
+            resgateCancelamento = new ResgateFactory().criarResgate(this.cartaDeCredito, ResgateTipoDeRegistro.CONSUMO_CREDITO);
+            this.resgateRepo.cadastrar(resgateCancelamento);
 
             this.creditoParaRateio = this.valorPago;
 

@@ -73,6 +73,8 @@
 		<members>CaseRepository</members>
 		<members>CaseRepositoryTest</members>
 		<members>CaseTriggerHandler</members>
+		<members>CasoTipoDeRegistro</members>
+		<members>CasoTipoDeRegistroTest</members>        
 		<members>ClienteSAPCallout</members>
 		<members>ClienteSAPCalloutTest</members>
 		<members>ConfiguracaoEmpresaUtils</members>
@@ -84,6 +86,8 @@
 		<members>ContractRepositoryTest</members>
 		<members>ContratoPaiPickListsValues</members>
 		<members>ContratoPaiPickListsValuesTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>        
 		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
 		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
 		<members>CriarCartaDeCreditoSAPCallout</members>
@@ -251,6 +255,7 @@
 		<members>CasoScreenFlowTransferenciaCartaDeCredito</members>
 		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
 		<members>CotacaoSubflowCriarCotacaoBonificacao</members>
+        <members>Criar_Contrato_Pai</members>
 		<members>Inscricao_Subflow_Criacao_de_ativos</members>
 		<name>Flow</name>
 	</types>
