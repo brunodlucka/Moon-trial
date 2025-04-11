@@ -75,14 +75,15 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
     
         private void criarCasoDeInadimplencia() {
 
-            AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(jsonWebHook, conta);
+            AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(jsonWebHook, conta.Id);
+            CobrancaRejeitadaVindiUseCase cobrancaRejeitadaVindiUseCase = new CobrancaRejeitadaVindiUseCase();
 
             if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
                 agregadorDeCobrancas.agregarInformacoesDeCobranca();
                 this.retornoProcessos.add('Dados da cobrança foram agregados ao caso existente.');
             }
     
-            else if (atingiuLimiteCobranca() && !agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
+            else if (atingiuLimiteCobranca() && !agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !cobrancaRejeitadaVindiUseCase.possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
 
                 CobrancaRejeitadaVindi__b cobrancaRejeitadaVindi = new CobrancaRejeitadaVindi__b(); 
                 cobrancaRejeitadaVindi.DataParaCriacaoDoCaso__c  = System.today().addDays(15);
@@ -101,10 +102,10 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             }
         }
 
-        private Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi){
-            List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
-            return (cobrancaRegeitadaVindi.size() > 0);
-        }
+        // private Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi){
+        //     List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
+        //     return (cobrancaRegeitadaVindi.size() > 0);
+        // }
     
         private Boolean atingiuLimiteCobranca() {
             WebHookCobrancaRejeitadaUseCase.PaymentMethod paymentMethod = this.data.charge.payment_method;

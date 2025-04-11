@@ -135,10 +135,10 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
         }
     }
 
-    private static Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi) {
-        List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
-        return (cobrancaRegeitadaVindi.size() > 0);
-    }
+    // private static Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi) {
+    //     List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
+    //     return (cobrancaRegeitadaVindi.size() > 0);
+    // }
 
     private static void criarCasos(
         List<FaturaVindiCallout.BillExtension> bills, 
@@ -149,35 +149,36 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
         List<Case> casoList = new List<Case>();
         List<Protocolo__c> protocoloList = new List<Protocolo__c>();
         List<QueueSobject> filaCobrancaList = [SELECT QueueId, Queue.Name, SobjectType FROM QueueSobject WHERE Queue.Name = 'Fila Cobrança' AND SobjectType = 'Case'];
+        CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
 
         for(FaturaVindiCallout.BillExtension fatura : bills) {
 
             for(FaturaVindiCallout.Charge charge : fatura.charges) {
 
                 Account conta = contaPorCustomerIdVindiMap.get(String.valueOf(fatura.customer.id));
-                String data = '{"charge":' + JSON.serialize(charge).removeEnd('}') + ',"bill": {"id":"' + fatura.id + '"}}}';
 
-                AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta);
+                if(charge.isCobrancaBoleto() && conta != null) {
 
-                if(agregador.possuiCasoDeCobrancaAberto) {
-                    if(agregador.faturaJaAgregada) {
-                        System.debug('Fatura já agregada, continue');
-                        continue;
-                    } else {
-                        agregador.agregarInformacoesDeCobranca();
-                    }
-                } else {
-                    if(charge.isCobrancaBoleto() && conta != null) {
+                    AgregarInformacoesDeCobrancaUseCase.Data data = new AgregarInformacoesDeCobrancaUseCase.Data();
+                    data.charge.amount  = fatura.amount;
+                    data.charge.bill.id = fatura.id;
+                    data.charge.due_at  = fatura.due_at;
 
-                        if(possuiRegistroCobrancaRejeitadaVindi(fatura.id)) {
-                            CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
-                            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(fatura.id);
+                    AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta.Id);
+
+                    if(agregador.possuiCasoDeCobrancaAberto) {
+                        if(agregador.faturaJaAgregada) {
+                            System.debug('Fatura já agregada, continue');
+                            continue;
+                        } else {
+                            agregador.agregarInformacoesDeCobranca();
                         }
-
+                    } else {
+                        
                         if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
                             criarProtocolo(protocoloList, conta);
                         }
-
+                        
                         Case caso = new Case();
                         caso.AccountId = conta.Id;
                         if(conta.Contacts.size() > 0){
@@ -199,6 +200,50 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
                         casoList.add(caso);
                     }
                 }
+
+                // String data = '{"charge":' + JSON.serialize(charge).removeEnd('}') + ',"bill": {"id":"' + fatura.id + '"}}}';
+
+                // AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta);
+
+                // if(agregador.possuiCasoDeCobrancaAberto) {
+                //     if(agregador.faturaJaAgregada) {
+                //         System.debug('Fatura já agregada, continue');
+                //         continue;
+                //     } else {
+                //         agregador.agregarInformacoesDeCobranca();
+                //     }
+                // } else {
+                //     if(charge.isCobrancaBoleto() && conta != null) {
+
+                //         if(cobrancaRejeitadaUseCase.possuiRegistroCobrancaRejeitadaVindi(fatura.Id)) {                            
+                //             cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(fatura.id);
+                //         }
+
+                //         if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
+                //             criarProtocolo(protocoloList, conta);
+                //         }
+
+                //         Case caso = new Case();
+                //         caso.AccountId = conta.Id;
+                //         if(conta.Contacts.size() > 0){
+                //             caso.ContactId = conta.Contacts.get(0).Id;
+                //         }
+                //         caso.Origin = CasePickListsValues.AUTOMATICO;
+                //         caso.Id_Fatura_Vindi__c = fatura.id;
+                //         caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
+                //         caso.Assunto__c = administracaoDeAssuntos?.Id; 
+                //         caso.Vencimento_da_fatura__c = Date.newInstance(fatura.due_at.year(), fatura.due_at.month(), fatura.due_at.day());
+                //         caso.Forma_de_pagamento__c = OpportunityPickListsValues.BOLETO;
+                //         caso.Status = CasePickListsValues.NOVO;
+                //         caso.Categoria__c = CasePickListsValues.AUTOMATICO;
+                //         String valor = fatura.amount;
+                //         Decimal strToDec = decimal.valueOf(valor);
+                //         caso.Valor_da_Fatura__c = strToDec;
+                //         caso.Protocolo__c = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].Protocolo__c : null;
+                //         caso.OwnerId = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].OwnerId : filaCobrancaList[0].QueueId;
+                //         casoList.add(caso);
+                //     }
+                // }
             }
         }
         

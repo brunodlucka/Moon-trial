@@ -1,26 +1,42 @@
 public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     Data data;
-    Account conta;
-    Case casoAbertoDeCobranca;
+    // Account conta;
+    public Case casoAbertoDeCobranca;
     public Boolean possuiCasoDeCobrancaAberto;
     public Boolean faturaJaAgregada;
+    String faturaParaAgregar;
     CaseRepository caseRepo;
 
     public AgregarInformacoesDeCobrancaUseCase() {}
 
-    public AgregarInformacoesDeCobrancaUseCase(String jsonWebHook, Account conta) {
-        this.data = (Data) JSON.deserialize(jsonWebHook, Data.class);
-        System.debug('Data do agregador::: ' + this.data);
-        System.debug('Conta do agregador::: ' + conta);
-        this.conta = conta;
+    public AgregarInformacoesDeCobrancaUseCase(AgregarInformacoesDeCobrancaUseCase.Data data, Id contaId) {
+        this.data = data;
         this.caseRepo = new CaseRepository();
-        this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(conta.Id);
-        System.debug('Caso aberto de cobrança::: ' + this.casoAbertoDeCobranca);
+        this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(contaId);
         this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
-        System.debug('Possui caso aberto de cobrança::: ' + possuiCasoDeCobrancaAberto);
         this.faturaJaAgregada = verificarFaturaJaAgregada();
-        System.debug('Fatura já foi agregada::: ' + faturaJaAgregada);
+    }
+
+    // public AgregarInformacoesDeCobrancaUseCase(Id contaId, String faturaId) {
+    //     this.caseRepo = new CaseRepository();
+    //     this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(contaId);
+    //     this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
+    //     this.faturaParaAgregar = faturaId;
+    //     this.faturaJaAgregada = verificarFaturaJaAgregada();
+    // }
+
+    public AgregarInformacoesDeCobrancaUseCase(String jsonWebHook, Id contaId) {
+        this.data = (Data) JSON.deserialize(jsonWebHook, Data.class);
+        System.debug('DATA::: ' + data);
+        // this.conta = conta;
+        this.caseRepo = new CaseRepository();
+        this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(contaId);
+        System.debug('casoAbertoDeCobranca::: ' + casoAbertoDeCobranca);
+        this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
+        System.debug('possuiCasoDeCobrancaAberto::: ' + possuiCasoDeCobrancaAberto);
+        this.faturaJaAgregada = verificarFaturaJaAgregada();
+        System.debug('faturaJaAgregada::: ' + faturaJaAgregada);
     }
 
     public Boolean possuiCasoDeCobrancaAberto() {
@@ -33,8 +49,8 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
             // List<String> faturasInadimplentesIds = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.split(',');
             String faturaId = data.bill != null ? data.bill.id : data.charge.bill.id;
-            System.debug('Fatura Id na checagem de já agregado::: ' + faturaId);
-            System.debug('Ids vinculados:::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);
+            System.debug('Fatura Id sendo verificada::: ' + faturaId);
+            System.debug('Campo de faturas já agregadas::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);       
 
             return casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.contains(faturaId); 
                        
@@ -44,6 +60,8 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     }
 
     public void agregarInformacoesDeCobranca() {
+
+        System.debug('Entrou para agregar cobrança');
 
         Date vencimentoDaFatura = data.charge.due_at.date();
 
@@ -57,7 +75,23 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         update casoAbertoDeCobranca;
     }
 
+    // public void agregarInformacoesDeCobranca(Date vencimento, Decimal valor, String idVindi) {
+
+    //     Date vencimentoDaFatura = vencimento;
+
+    //     casoAbertoDeCobranca.QuantidadeDeFaturas__c += 1;
+    //     casoAbertoDeCobranca.ValorTotalEmAtraso__c += Decimal.valueOf(valor);
+    //     casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c += idVindi + '#' + String.valueOf(vencimentoDaFatura).removeEnd(' 00:00:00') + ',';
+    //     casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c = vencimentoDaFatura < casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c ? vencimentoDaFatura : casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c;
+
+    //     criarPostagemNoChatter('Cobrança');
+
+    //     update casoAbertoDeCobranca;
+    // }
+
     public void deduzirInformacoesDeCobranca() {
+
+        System.debug('Entrou para deduzir cobrança');
 
         casoAbertoDeCobranca.QuantidadeDeFaturas__c -= 1;
         casoAbertoDeCobranca.ValorTotalEmAtraso__c -= Decimal.valueOf(data.bill.amount);
@@ -103,6 +137,8 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     }
 
     public void criarPostagemNoChatter(String tipo) {
+
+        System.debug('Entrou para postar no chatter');
 
         String faturaId = data.bill != null ? data.bill.id : data.charge.bill.id;
 
@@ -154,19 +190,36 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     public class Data {
         public Charge charge { get; set; }
         public Bill bill { get; set; }
-        public String id { get; set; }
+        // public String id { get; set; }
+
+        public Data() {
+            this.charge = new AgregarInformacoesDeCobrancaUseCase.Charge();
+            this.bill = new AgregarInformacoesDeCobrancaUseCase.Bill();
+        }
     }
 
     public class Charge {
         public String amount { get; set; }
         public Datetime due_at { get; set; }
         public Bill bill { get; set; }
+
+        public Charge() {
+            this.amount = null;
+            this.due_at = null;
+            this.bill = new AgregarInformacoesDeCobrancaUseCase.Bill();
+        }
     }
 
     public class Bill {
         public String id { get; set; }
         public String amount { get; set; }
         public Datetime created_at { get; set; }
-        public List<Charge> charges { get; set; }
+        // public List<Charge> charges { get; set; }
+
+        public Bill() {
+            this.id = null;
+            this.amount = null;
+            this.created_at = null;
+        }
     }
 }

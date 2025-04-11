@@ -13,7 +13,7 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
     CaseRepository caseRepo;
     FilaRepository filaRepo;
 
-    Id idCasoVinculado;
+    // Id idCasoVinculado;
 
     public WebHookCobrancaCanceladaUseCase() {
         this.log = new Log();
@@ -28,7 +28,7 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
         Data data = (Data) JSON.deserialize(webHookData.event.data, Data.class);
         Account conta = obterContaComContatoPrincipal(data?.charge?.customer?.id);
 
-        this.log.add(LogTipo.WEBHOOK_COBRANCA_CANCELADA, JSON.serialize(data), '');
+        this.log.add(LogTipo.WEBHOOK_COBRANCA_CANCELADA, JSON.serialize(data), 'É, entrou aqui, cambio desligo');
         
         try {
             if (conta == null) { 
@@ -36,21 +36,21 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
                                                             new List<String> { data?.charge?.customer?.id }));
             }
 
-            if (podeGerarCasoDeCobrancaCancelada(data)) {
+            // if (podeGerarCasoDeCobrancaCancelada(data)) {
 
-                AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webHookdata.event.data, conta);
+            //     AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(webHookdata.event.data, conta);
 
-                if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
-                    agregadorDeCobrancas.agregarInformacoesDeCobranca();
-                } else {
-                    criarCasoDeCobrancaCancelada(data, conta);
-                }
-            }
+            //     if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
+            //         agregadorDeCobrancas.agregarInformacoesDeCobranca();
+            //     } else {
+            //         criarCasoDeCobrancaCancelada(data, conta);
+            //     }
+            // }
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.setContaId(conta?.Id);
-            this.log.setCasoId(this.idCasoVinculado);
+            // this.log.setCasoId(this.idCasoVinculado);
             this.log.salvar();
         }
     }
@@ -59,27 +59,27 @@ public class WebHookCobrancaCanceladaUseCase implements IWebHookActionUseCase {
         return data?.charge?.payment_method?.public_name == 'Débito em conta' && Decimal.valueOf(data?.charge?.amount) > 1;
     }
 
-    private void criarCasoDeCobrancaCancelada(Data data, Account conta) {
-        Case casoCobrancaCancelada = new Case();
-        casoCobrancaCancelada.Id_Fatura_Vindi__c = data?.charge?.bill?.id;
-        casoCobrancaCancelada.Vencimento_da_fatura__c = data?.charge?.due_at?.date();
-        casoCobrancaCancelada.Forma_de_pagamento__c = data?.charge?.payment_method?.public_name;
-        casoCobrancaCancelada.Valor_da_Fatura__c = Decimal.valueOf(data?.charge?.amount);
-        casoCobrancaCancelada.Description = 'Cobrança cancelada';
-        casoCobrancaCancelada.AccountId = conta?.Id;
-        casoCobrancaCancelada.ContactId = conta?.Contacts?.Id;
-        casoCobrancaCancelada.Origin = 'Automático';
-        casoCobrancaCancelada.Tipo_de_atendimento__c = 'Ativo';
-        casoCobrancaCancelada.Assunto__c = obterIdAdministracaoDeAssuntoCobrancaManual();
-        casoCobrancaCancelada.Protocolo__c = obterProtocoloId(conta);
-        casoCobrancaCancelada.OwnerId = obterOwnerId(conta?.Id);
-        casoCobrancaCancelada.QuantidadeDeFaturas__c  = 1;
-        casoCobrancaCancelada.ValorTotalEmAtraso__c   = casoCobrancaCancelada.Valor_da_Fatura__c;
-        casoCobrancaCancelada.VencimentoDaFaturaMaisAntiga__c = casoCobrancaCancelada.Vencimento_da_fatura__c;
-        casoCobrancaCancelada.Ids_Faturas_Inadimplentes_Vindi__c = casoCobrancaCancelada.Id_Fatura_Vindi__c + '#' + String.valueOf(casoCobrancaCancelada.Vencimento_da_fatura__c).removeEnd(' 00:00:00') + ',';
-        this.caseRepo.cadastrar(casoCobrancaCancelada);
-        this.idCasoVinculado = casoCobrancaCancelada.Id;
-    }
+    // private void criarCasoDeCobrancaCancelada(Data data, Account conta) {
+    //     Case casoCobrancaCancelada = new Case();
+    //     casoCobrancaCancelada.Id_Fatura_Vindi__c = data?.charge?.bill?.id;
+    //     casoCobrancaCancelada.Vencimento_da_fatura__c = data?.charge?.due_at?.date();
+    //     casoCobrancaCancelada.Forma_de_pagamento__c = data?.charge?.payment_method?.public_name;
+    //     casoCobrancaCancelada.Valor_da_Fatura__c = Decimal.valueOf(data?.charge?.amount);
+    //     casoCobrancaCancelada.Description = 'Cobrança cancelada';
+    //     casoCobrancaCancelada.AccountId = conta?.Id;
+    //     casoCobrancaCancelada.ContactId = conta?.Contacts?.Id;
+    //     casoCobrancaCancelada.Origin = 'Automático';
+    //     casoCobrancaCancelada.Tipo_de_atendimento__c = 'Ativo';
+    //     casoCobrancaCancelada.Assunto__c = obterIdAdministracaoDeAssuntoCobrancaManual();
+    //     casoCobrancaCancelada.Protocolo__c = obterProtocoloId(conta);
+    //     casoCobrancaCancelada.OwnerId = obterOwnerId(conta?.Id);
+    //     casoCobrancaCancelada.QuantidadeDeFaturas__c  = 1;
+    //     casoCobrancaCancelada.ValorTotalEmAtraso__c   = casoCobrancaCancelada.Valor_da_Fatura__c;
+    //     casoCobrancaCancelada.VencimentoDaFaturaMaisAntiga__c = casoCobrancaCancelada.Vencimento_da_fatura__c;
+    //     casoCobrancaCancelada.Ids_Faturas_Inadimplentes_Vindi__c = casoCobrancaCancelada.Id_Fatura_Vindi__c + '#' + String.valueOf(casoCobrancaCancelada.Vencimento_da_fatura__c).removeEnd(' 00:00:00') + ',';
+    //     this.caseRepo.cadastrar(casoCobrancaCancelada);
+    //     this.idCasoVinculado = casoCobrancaCancelada.Id;
+    // }
 
     private Account obterContaComContatoPrincipal(String idVindi) {
         return this.accountRepo.obterPorIdVindi(idVindi);

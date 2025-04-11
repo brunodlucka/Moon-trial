@@ -20,9 +20,9 @@ public without sharing class BatchCobrancaRejeitadaVindi implements Database.Bat
         List<CobrancaRejeitadaVindi__b> cobrancasQueDevemCriarCaso = new List<CobrancaRejeitadaVindi__b>();
 
         for (CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista) {
-            if(cobranca.DataParaCriacaoDoCaso__c <= System.today()){
+            // if(cobranca.DataParaCriacaoDoCaso__c <= System.today()){
                 cobrancasQueDevemCriarCaso.add(cobranca);
-            }
+            // }
         }
 
         if(cobrancasQueDevemCriarCaso.size() > 0){

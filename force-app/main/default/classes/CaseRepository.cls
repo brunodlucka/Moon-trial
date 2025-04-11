@@ -247,10 +247,10 @@ public class CaseRepository extends AbstractRepository {
                 AND Status != 'Finalizado' LIMIT 1];
 
         if (casos.size() > 0) {
-            System.debug('ACHOOOOU');
+            System.debug('Achou um caso de cobrança');
             return casos[0];
         }
-        System.debug('NUULLLL');
+        System.debug('Não achou caso de cobrança, retornando nulo');
         return null;                
     }
 
