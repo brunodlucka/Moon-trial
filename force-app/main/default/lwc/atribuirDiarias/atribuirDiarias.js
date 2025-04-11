@@ -11,13 +11,24 @@ const SALVAR = "salvar";
 export default class AtribuirDiarias extends LightningElement {
 
     @api inputValor; // Recebe um valor do Flow
+    @api inputValorComplemento; // Recebe um valor do Flow
     @api outputValor; // Retorna um valor ao Flow
+    @api outputValorTotalMulta;
+    @api outputValorComplementoAUtilizar;
+
+    @api outputValorTotal; //REMOVER
+
+    @track valorTotalMultaHotel; 
     @track detalhesAssinaturaDTO;
     @track carregouDados = false;
     @track loadSpinner = false;
     @track isDialogVisible = false;
 
+    @track complementoAUtilizar = 0;
+
     connectedCallback() {
+        this.valorTotalMultaHotel = 0;
+        this.inputValorComplemento = this.inputValorComplemento || 0;
         this.consultarAssinaturas();
     }
 
@@ -97,11 +108,34 @@ export default class AtribuirDiarias extends LightningElement {
         }
     }
 
+    handleComplementoAUtilizarChange(event) {
+
+        let valorInput = parseFloat(event.target.value) || 0;
+
+        if(valorInput <= this.inputValorComplemento){
+            this.complementoAUtilizar = valorInput;
+        }else{
+            this.complementoAUtilizar = 0;
+        }
+        
+        this.construirResultado();
+    }
+
     
     construirResultado() {
+        console.log('<<<<< construirResultado >>>>>');
+        console.log('<<<<< this.outputValor >>>>>' + this.outputValor);
+
+        this.valorTotalMultaHotel = this.complementoAUtilizar + this.detalhesAssinaturaDTO.valorCreditoTotal || 0;
+        this.detalhesAssinaturaDTO.valorTotalMulta = this.valorTotalMultaHotel;
+
+        this.outputValorTotalMulta = this.detalhesAssinaturaDTO.valorTotalMulta;
+        this.outputValorComplementoAUtilizar = this.complementoAUtilizar;
+
         this.loadSpinner = true;
         this.outputValor = JSON.stringify(this.detalhesAssinaturaDTO);
         this.loadSpinner = false;
+        console.log('<<<<< this.outputValor 2 >>>>>' + this.outputValor);
     }
 
     closeModalClick(event) {

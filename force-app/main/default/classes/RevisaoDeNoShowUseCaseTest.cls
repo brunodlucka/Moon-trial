@@ -88,6 +88,9 @@ public class RevisaoDeNoShowUseCaseTest {
         requests.add(request);
 
         insert requests;
+
+        Request_Parameters__c parametroCriarCartaDeCreditoSAP = CriarCartaDeCreditoSAPCalloutFixtures.criarParametroCriarCartaDeCreditoSAP();
+        insert parametroCriarCartaDeCreditoSAP;
     }
 
     @isTest
@@ -138,6 +141,11 @@ public class RevisaoDeNoShowUseCaseTest {
         mockPV.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/Orders(229922)/Cancel', mockPV);
 
+        StaticResourceCalloutMock criarCartaDeCreditoSAPSucessoMock = new StaticResourceCalloutMock();
+        criarCartaDeCreditoSAPSucessoMock.setStatusCode(201);
+        criarCartaDeCreditoSAPSucessoMock.setStaticResource('CriarCartaDeCreditoSAPSucesso');
+        multiStaticMock.addRequestMock('callout:SAP/CreditNotes', criarCartaDeCreditoSAPSucessoMock);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         String subId = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1].Id;
@@ -146,7 +154,7 @@ public class RevisaoDeNoShowUseCaseTest {
         List<String> assinaturaIds = new List<String>{subId};
 
         Test.startTest();
-            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds);
+            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds, true, 200);
         Test.stopTest();
     }
 }

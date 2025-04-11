@@ -92,6 +92,7 @@
                             </p>
                         </div>
                     </div>
+                    
                 </div>
             </div>
             <div slot="footer">
@@ -99,6 +100,33 @@
             </div>
         </lightning-quick-action-panel>
     </div>
+
+    <lightning-card title="">
+        <div class="slds-p-around_medium slds-grid slds-wrap">
+            
+            <div class="slds-col slds-size_1-of-4 slds-p-around_x-small">
+                <lightning-input type="number" formatter="currency" step=".01" label="Valor de Complemento: " value={inputValorComplemento} read-only="true"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4 slds-p-around_x-small">
+                <lightning-input 
+                type="number" 
+                formatter="currency" 
+                step=".01" 
+                label="Valor de Complemento a Utilizar: " 
+                onchange={handleComplementoAUtilizarChange}
+                max={inputValorComplemento}></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4 slds-p-around_x-small">
+                <lightning-input type="number" formatter="currency" step=".01" label="Valor Total de Multa Hotel: " value={valorTotalMultaHotel} read-only="true"></lightning-input>
+            </div>
+
+        </div>
+        <div class="slds-p-around_medium">
+            
+        </div>
+    </lightning-card>
 
     <c-confirmation-dialog title='Perdão de No-Show' 
                             message='Atribuição salva com sucesso!' 
