@@ -8,7 +8,11 @@
     <targetConfigs>
         <targetConfig targets="lightning__FlowScreen">
             <property name="inputValor" type="String" label="Valor de Entrada" description="Valor enviado pelo Flow"/>
+            <property name="inputValorComplemento" type="String" label="Valor de Entrada Complemento" description="Valor enviado pelo Flow"/>
             <property name="outputValor" type="String" label="Valor de Saída" description="Valor retornado ao Flow" role="outputOnly"/>
+            <property name="outputValorTotalMulta" type="String" label="Valor Total" description="Valor retornado ao Flow" role="outputOnly"/>
+            <property name="outputValorComplementoAUtilizar" type="String" label="Valor Complemento a Utilizar" description="Valor retornado ao Flow" role="outputOnly"/>
+            <property name="outputValorTotal" type="String" label="REMOVER" description="Valor retornado ao Flow" role="outputOnly"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

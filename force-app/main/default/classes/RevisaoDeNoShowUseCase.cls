@@ -78,18 +78,24 @@ public class RevisaoDeNoShowUseCase {
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
-        if(aposCheckout){
-            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds);
-        }   
+        Decimal valorParaCalculo = resgate.ValorOriginalDoComplemento__c ?? 0;
+        Decimal saldoComplemento = valorParaCalculo - resgate.ValorComplemento__c; 
+
+        if(aposCheckout || saldoComplemento > 0){
+            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento, resgate.CartaDeCredito__c);
+        }
+
+
     }
 
     @future(callout=true)
-    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds){
+    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds, Boolean aposCheckout, Decimal saldoComplemento, String cartaId){
 
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
 
         PedidoSAPCallout pedidoCallout = new PedidoSAPCallout(log, token);
+        CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout = new CriarCartaDeCreditoSAPCallout(log, token);
 
         SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
         ResgateRepository resgateRepo = new ResgateRepository();
@@ -97,13 +103,65 @@ public class RevisaoDeNoShowUseCase {
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
         SBQQ__Subscription__c subPadrao = assinaturas[0];
 
-        Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
-        Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
-        
-        List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+        try {
 
-        if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+            CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface retornoCarta;
 
+            if(saldoComplemento > 0){
+                retornoCarta = criarCartaDeCredito(subPadrao, saldoComplemento, creditNotesSAPCAllout);
+            }
+
+            if(aposCheckout){
+            
+                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
+                Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
+                
+                List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+    
+                if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+            }
+
+            if(cartaId != null && retornoCarta != null){
+
+                CartaDeCreditoRepository cartaCreditoRepo = new CartaDeCreditoRepository();
+
+                if (retornoCarta.obterDocEntry() != null) {
+                    Carta_de_Credito__c cartaCredito = new Carta_de_Credito__c();
+                    cartaCredito.Id = cartaId;
+                    cartaCredito.DocEntry_SAP__c = retornoCarta.obterDocEntry().toString();
+                    cartaCredito.TransNum_SAP__c = retornoCarta.obterTransNum().toString();
+                    cartaCredito.Criado_No_SAP__c = true;
+    
+                    cartaCreditoRepo.atualizar(cartaCredito);
+                }
+            }
+            
+        } catch (Exception ex) {
+            log.excecaoSemSalvar(ex);
+        } finally{
+            log.setContaId(subPadrao.SBQQ__Account__c);
+            log.setResgateId(resgateId);    
+            log.salvar();
+        }
+
+    }
+
+    public static CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface criarCartaDeCredito(SBQQ__Subscription__c assinatura, Decimal saldo, CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout){
+        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestCartaSaldoComplemento = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoComplemento = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+        requestCartaSaldoComplemento.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
+        requestCartaSaldoComplemento.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+        requestCartaSaldoComplemento.DocDate = String.valueOf(Date.today());
+        requestCartaSaldoComplemento.DocDueDate = String.valueOf(Date.today());
+        requestCartaSaldoComplemento.JournalMemo = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
+
+        itemSaldoComplemento.UnitPrice = saldo;
+        itemSaldoComplemento.FreeText = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
+        requestCartaSaldoComplemento.DocumentLines.add(itemSaldoComplemento);
+
+        CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = creditNotesSAPCAllout.criarCreditNotes(requestCartaSaldoComplemento);
+        return response;
     }
 
     public class DetalhesAssinaturaDTO {
