@@ -78,7 +78,8 @@ public class RevisaoDeNoShowUseCase {
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
-        Decimal saldoComplemento = resgate.ValorOriginalDoComplemento__c ?? 0 - resgate.ValorComplemento__c; 
+        Decimal valorParaCalculo = resgate.ValorOriginalDoComplemento__c ?? 0;
+        Decimal saldoComplemento = valorParaCalculo - resgate.ValorComplemento__c; 
 
         if(aposCheckout || saldoComplemento > 0){
             realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento);
@@ -140,6 +141,7 @@ public class RevisaoDeNoShowUseCase {
         itemSaldoComplemento.UnitPrice = saldo;
         itemSaldoComplemento.BaseType = '13';
         itemSaldoComplemento.BaseLine = '0';
+        itemSaldoComplemento.BaseEntry = assinatura.SBQQ__OriginalQuoteLine__r.DocEntry__c;
         itemSaldoComplemento.FreeText = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
         requestCartaSaldoComplemento.DocumentLines.add(itemSaldoComplemento);
 

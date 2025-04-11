@@ -30,7 +30,6 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
@@ -135,7 +134,7 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>10/04/2025 - Junior Zandrowski
+    <description>11/04/2025 - Junior Zandrowski
 Melhorias | Complementos solicitadas na US 9298.
 
 18/02/2025 - Junior Zandrowski
@@ -155,7 +154,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <formulas>
         <name>complementoAUtilizarSemMargem</name>
         <dataType>Currency</dataType>
-        <expression>{!valorComplementoAUtilizarFormula} / (1 + {!ObterMargem.Margem__c})</expression>
+        <expression>{!valorComplementoAUtilizarFormula} / (1 + ({!ObterMargem.Margem__c} / 100.0))</expression>
         <scale>2</scale>
     </formulas>
     <formulas>
@@ -179,6 +178,11 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <dataType>Number</dataType>
         <expression>VALUE({!atribuirDiarias.outputValorComplementoAUtilizar})</expression>
         <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>valorComplementoEmStringFormula</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!Reservas.firstSelectedRow.ValorComplemento__c})</expression>
     </formulas>
     <interviewLabel>Caso - Screen Flow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Screen Flow - Revisão de NoShow</label>
@@ -213,14 +217,6 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <isGoTo>true</isGoTo>
             <targetReference>TelaErro</targetReference>
         </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
-            </value>
-        </filters>
         <inputAssignments>
             <field>ValorComplementoSemMargem__c</field>
             <value>
@@ -240,9 +236,6 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             </value>
         </inputAssignments>
         <object>Resgate__c</object>
-        <operationMultMatchingRecords>UpdateLatestRecord</operationMultMatchingRecords>
-        <operationOneMatchingRecord>UpdateAllRecords</operationOneMatchingRecord>
-        <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
@@ -1146,7 +1139,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <inputParameters>
                         <name>inputValorComplemento</name>
                         <value>
-                            <elementReference>Reservas.firstSelectedRow.ValorComplemento__c</elementReference>
+                            <elementReference>valorComplementoEmStringFormula</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1400,7 +1393,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorDeComplementoUsadoNoRGTValor</name>
-                    <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.ValorComplemento__c}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.ValorComplemento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>

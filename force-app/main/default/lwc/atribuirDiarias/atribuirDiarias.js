@@ -28,7 +28,7 @@ export default class AtribuirDiarias extends LightningElement {
 
     connectedCallback() {
         this.valorTotalMultaHotel = 0;
-        this.inputValorComplemento = this.inputValorComplemento || 0;
+        this.inputValorComplemento = parseFloat(this.inputValorComplemento) || 0;
         this.consultarAssinaturas();
     }
 
