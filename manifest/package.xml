@@ -138,6 +138,7 @@
 		<members>Item_de_manutencao__c.Valores_pagos</members>
 		<members>Resgate__c.Consumo_credito</members>
 		<members>Resgate__c.RegistrosExpirados</members>
+		<members>Resgate__c.Reserva_Clube_Montreal</members>
 		<members>Resgate_de_Credito__c.Abatimento_diarias_utilizadas</members>
 		<members>Resgate_de_Credito__c.Abatimento_mensalidade</members>
 		<members>Resgate_de_Credito__c.Abatimento_mensalidade_atual</members>

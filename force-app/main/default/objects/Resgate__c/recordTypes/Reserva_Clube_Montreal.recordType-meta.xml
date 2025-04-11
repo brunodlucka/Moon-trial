@@ -16,6 +16,14 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Perdão de noshow - Devolvido integral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Perdão de noshow - Devolvido parcial</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Utilizado</fullName>
             <default>false</default>
         </values>
