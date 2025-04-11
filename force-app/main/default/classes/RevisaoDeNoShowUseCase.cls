@@ -82,14 +82,14 @@ public class RevisaoDeNoShowUseCase {
         Decimal saldoComplemento = valorParaCalculo - resgate.ValorComplemento__c; 
 
         if(aposCheckout || saldoComplemento > 0){
-            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento);
+            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento, resgate.CartaDeCredito__c);
         }
 
 
     }
 
     @future(callout=true)
-    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds, Boolean aposCheckout, Decimal saldoComplemento){
+    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds, Boolean aposCheckout, Decimal saldoComplemento, String cartaId){
 
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
@@ -105,8 +105,10 @@ public class RevisaoDeNoShowUseCase {
 
         try {
 
+            CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface retornoCarta;
+
             if(saldoComplemento > 0){
-                criarCartaDeCredito(subPadrao, saldoComplemento, creditNotesSAPCAllout);
+                retornoCarta = criarCartaDeCredito(subPadrao, saldoComplemento, creditNotesSAPCAllout);
             }
 
             if(aposCheckout){
@@ -117,6 +119,21 @@ public class RevisaoDeNoShowUseCase {
                 List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
     
                 if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+            }
+
+            if(cartaId != null && retornoCarta != null){
+
+                CartaDeCreditoRepository cartaCreditoRepo = new CartaDeCreditoRepository();
+
+                if (retornoCarta.obterDocEntry() != null) {
+                    Carta_de_Credito__c cartaCredito = new Carta_de_Credito__c();
+                    cartaCredito.Id = cartaId;
+                    cartaCredito.DocEntry_SAP__c = retornoCarta.obterDocEntry().toString();
+                    cartaCredito.TransNum_SAP__c = retornoCarta.obterTransNum().toString();
+                    cartaCredito.Criado_No_SAP__c = true;
+    
+                    cartaCreditoRepo.atualizar(cartaCredito);
+                }
             }
             
         } catch (Exception ex) {
@@ -129,7 +146,7 @@ public class RevisaoDeNoShowUseCase {
 
     }
 
-    public static void criarCartaDeCredito(SBQQ__Subscription__c assinatura, Decimal saldo, CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout){
+    public static CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface criarCartaDeCredito(SBQQ__Subscription__c assinatura, Decimal saldo, CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout){
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestCartaSaldoComplemento = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoComplemento = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
@@ -137,15 +154,14 @@ public class RevisaoDeNoShowUseCase {
         requestCartaSaldoComplemento.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
         requestCartaSaldoComplemento.DocDate = String.valueOf(Date.today());
         requestCartaSaldoComplemento.DocDueDate = String.valueOf(Date.today());
+        requestCartaSaldoComplemento.JournalMemo = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
 
         itemSaldoComplemento.UnitPrice = saldo;
-        itemSaldoComplemento.BaseType = '13';
-        itemSaldoComplemento.BaseLine = '0';
-        itemSaldoComplemento.BaseEntry = assinatura.SBQQ__OriginalQuoteLine__r.DocEntry__c;
         itemSaldoComplemento.FreeText = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
         requestCartaSaldoComplemento.DocumentLines.add(itemSaldoComplemento);
 
-        creditNotesSAPCAllout.criarCreditNotes(requestCartaSaldoComplemento);
+        CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = creditNotesSAPCAllout.criarCreditNotes(requestCartaSaldoComplemento);
+        return response;
     }
 
     public class DetalhesAssinaturaDTO {

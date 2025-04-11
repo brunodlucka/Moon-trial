@@ -3,8 +3,8 @@
     <actionCalls>
         <name>ProcessoDeAprovacaoRevisaoNoShow</name>
         <label>Processo de Aprovação Revisão de No-Show</label>
-        <locationX>314</locationX>
-        <locationY>1778</locationY>
+        <locationX>468</locationX>
+        <locationY>2078</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -36,7 +36,7 @@
     <assignments>
         <name>AtribuirApresentarMensagem</name>
         <label>Atribuir Apresentar Mensagem</label>
-        <locationX>1018</locationX>
+        <locationX>1194</locationX>
         <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>apresentarMensagem</assignToReference>
@@ -53,7 +53,7 @@
     <assignments>
         <name>AtribuirQuantidadeDeDiarias</name>
         <label>Atribuir Quantidade de Diárias</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>quantidadeDeDiarias</assignToReference>
@@ -69,7 +69,7 @@
     <assignments>
         <name>AtribuirValorSaida</name>
         <label>Atribuir Valor de Saida</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>jsonParaComentarios</assignToReference>
@@ -90,7 +90,7 @@
     <decisions>
         <name>ComplementoUtilizado</name>
         <label>Complemento Utilizado?</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>1322</locationY>
         <defaultConnector>
             <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
@@ -113,9 +113,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>ExisteSaldoDeComplemento</name>
+        <label>Existe Saldo de Complemento?</label>
+        <locationX>182</locationX>
+        <locationY>1538</locationY>
+        <defaultConnector>
+            <targetReference>AtualizarReserva</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>HaSaldo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>saldoComplementoFormula</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CriarCartaDeCredito</targetReference>
+            </connector>
+            <label>Existe Saldo</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>ValidaOutput</name>
         <label>Valida Output</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>890</locationY>
         <defaultConnector>
             <targetReference>AtribuirApresentarMensagem</targetReference>
@@ -135,6 +160,9 @@
         </rules>
     </decisions>
     <description>11/04/2025 - Junior Zandrowski
+Incluso criação de carta de crédito para quando exista saldo restante do complemento.
+
+11/04/2025 - Junior Zandrowski
 Melhorias | Complementos solicitadas na US 9298.
 
 18/02/2025 - Junior Zandrowski
@@ -208,8 +236,8 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordCreates>
         <name>AtualizarReserva</name>
         <label>Atualizar Reserva</label>
-        <locationX>50</locationX>
-        <locationY>1538</locationY>
+        <locationX>182</locationX>
+        <locationY>1838</locationY>
         <connector>
             <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
         </connector>
@@ -217,6 +245,12 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <isGoTo>true</isGoTo>
             <targetReference>TelaErro</targetReference>
         </faultConnector>
+        <inputAssignments>
+            <field>CartaDeCredito__c</field>
+            <value>
+                <elementReference>cartaDeCreditoId</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>ValorComplementoSemMargem__c</field>
             <value>
@@ -238,10 +272,51 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <object>Resgate__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordCreates>
+        <name>CriarCartaDeCredito</name>
+        <label>Criar Carta de Crédito</label>
+        <locationX>50</locationX>
+        <locationY>1646</locationY>
+        <assignRecordIdToReference>cartaDeCreditoId</assignRecordIdToReference>
+        <connector>
+            <targetReference>AtualizarReserva</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Caso__c</field>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Complemento de reserva</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Valor_inicial__c</field>
+            <value>
+                <elementReference>saldoComplementoFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Valor_pago__c</field>
+            <value>
+                <elementReference>saldoComplementoFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Carta_de_Credito__c</object>
+    </recordCreates>
     <recordLookups>
         <name>ObterAtivos</name>
         <label>Obter Ativos</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -263,7 +338,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterIdDoTipoDeRegistro</name>
         <label>Obter Id do Tipo de Registro</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -292,11 +367,11 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterMargem</name>
         <label>Obter Margem</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1430</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>AtualizarReserva</targetReference>
+            <targetReference>ExisteSaldoDeComplemento</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -313,7 +388,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterResgatesElegiveis</name>
         <label>Obter Resgates Elegíveis</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -341,7 +416,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordUpdates>
         <name>AtualizarCaso</name>
         <label>Atualizar Caso</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>1214</locationY>
         <connector>
             <targetReference>ComplementoUtilizado</targetReference>
@@ -422,7 +497,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>EscolhaDoResgate</name>
         <label>Escolha do Resgate</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -489,7 +564,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaDeConfirmacao</name>
         <label>Tela de Confirmação</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1006,7 +1081,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaDeJustificativa</name>
         <label>Tela de Justificativa</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1238,7 +1313,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaErro</name>
         <label>Tela de Erro</label>
-        <locationX>754</locationX>
+        <locationX>930</locationX>
         <locationY>1322</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1259,8 +1334,8 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaFinalizacao</name>
         <label>Tela de Finalização</label>
-        <locationX>314</locationX>
-        <locationY>1886</locationY>
+        <locationX>468</locationX>
+        <locationY>2186</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1297,7 +1372,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaRevisaoMultaAplicada</name>
         <label>Tela de Revisão de Multa Aplicada</label>
-        <locationX>666</locationX>
+        <locationX>831</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1613,7 +1688,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>540</locationX>
+        <locationX>705</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterIdDoTipoDeRegistro</targetReference>
@@ -1629,6 +1704,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <value>
             <booleanValue>false</booleanValue>
         </value>
+    </variables>
+    <variables>
+        <name>cartaDeCreditoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>jsonParaComentarios</name>
