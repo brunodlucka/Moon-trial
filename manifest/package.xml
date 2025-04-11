@@ -47,6 +47,7 @@
 		<members>Item_de_manutencao__c.ValorTotal__c</members>
 		<members>Item_de_manutencao__c.ValorUtilizado__c</members>
 		<members>Item_de_manutencao__c.Valor__c</members>
+		<members>Opportunity.Data_de_Vencimento__c</members>
 		<members>ParametrosSAP__mdt.NotaDeEntradaCartaDeCredito__c</members>
 		<members>ParametrosSAP__mdt.NotaDeEntradaItemCode__c</members>
 		<members>ParametrosSAP__mdt.NotaDeEntradaTaxCode__c</members>
