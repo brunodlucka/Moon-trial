@@ -305,6 +305,7 @@
     </types>
 	<types>
         <members>Pagina_de_registro_Caso_Geral_Padrao</members>
+        <members>Pagina_de_registro_Caso_Financeiro_Padrao</members>
         <name>FlexiPage</name>
     </types>
 	<version>62.0</version>
