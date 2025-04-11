@@ -47,13 +47,6 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$User.Alias</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>hbres</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
                 <leftValueReference>$Record.Status</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
