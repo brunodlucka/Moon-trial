@@ -21,6 +21,8 @@
 		<members>Case.QuantidadeDeAtivosReserva__c</members>
 		<members>Case.ValorDeMultaCobrado__c</members>
 		<members>Case.ValorTotalDaReserva__c</members>
+		<members>Case.ValorDeComplementoNaReserva__c</members>
+        <members>Case.ValorDeComplementoUtilizado__c</members>
 		<members>Contract.ImpossibilidadeDeCancelamentoSAP__c</members>
 		<members>Gerar_PDF_Event__e.ResgateCreditoId__c</members>
 		<members>Item_de_manutencao__c.Assinatura__c</members>
@@ -71,6 +73,7 @@
 		<members>Resgate__c.ValorDeUtilizacao__c</members>
 		<members>Resgate__c.ValorTotalAtivosExpirados__c</members>
 		<members>Resgate__c.ValorTotalDeCreditoExpirado__c</members>
+		<members>Resgate__c.ValorOriginalDoComplemento__c</members>
 		<members>Resgate_de_Credito__c.Carta_de_credito__c</members>
 		<members>Resgate_de_Credito__c.ItemDeManutencao__c</members>
 		<members>Resgate_de_Credito__c.QuoteLine__c</members>
