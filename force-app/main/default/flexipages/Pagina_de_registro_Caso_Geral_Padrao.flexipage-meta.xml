@@ -525,8 +525,18 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.MultaCancelamento__c</fieldItem>
-                <identifier>RecordMultaCancelamento_cField</identifier>
+                <fieldItem>Record.ValorDeComplementoNaReserva__c</fieldItem>
+                <identifier>RecordValorDeComplementoNaReserva_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorDeComplementoUtilizado__c</fieldItem>
+                <identifier>RecordValorDeComplementoUtilizado_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-e615119c-5dba-432b-95b8-963f6ca08109</name>
@@ -561,6 +571,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.PerdaoNoShowAprovado__c</fieldItem>
                 <identifier>RecordPerdaoNoShowAprovado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MultaCancelamento__c</fieldItem>
+                <identifier>RecordMultaCancelamento_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-099b9b1b-5dbb-4185-8bac-5d7bd2800e96</name>
@@ -1033,6 +1053,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Zona__c</fieldItem>
                 <identifier>RecordZona_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Id_Fatura_Vindi__c</fieldItem>
+                <identifier>RecordId_Fatura_Vindi_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-dd89e2b7-eb82-44d8-a39e-7623c166927f</name>

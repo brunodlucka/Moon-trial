@@ -16,6 +16,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
 		<members>CasoScreenFlowRevisaoDeNoShow</members>
 		<name>Flow</name>
 	</types>
@@ -23,5 +27,5 @@
 		<members>atribuirDiarias</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>
