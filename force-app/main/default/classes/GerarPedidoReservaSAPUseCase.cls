@@ -24,6 +24,8 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
 
             gerarPedidosDo(resgate);
         } catch (Exception ex) {
+            System.debug('Exception message -> ' + ex.getMessage());
+            System.debug(ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.setContaId(resgate.Conta__c);

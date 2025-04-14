@@ -49,6 +49,8 @@ public class ReducaoAssinaturaAsyncUseCase {
     }
 
     public class ReducaoAssinaturaAsync {
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
         Account conta;
         SBQQ__Subscription__c assinatura;
         SBQQ__QuoteLine__c quoteLineAtual;
@@ -348,7 +350,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                         paymentInvoices.InvoiceType = 'it_Invoice';
                         paymentInvoices.SumApplied = totalDescontoRestante;
                         paymentInvoices.InstallmentId = 1;
-                        paymentInvoices.DistributionRule = '11212200';
+                        paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                         listParcelinhas.add(paymentInvoices);
 
                         totalDesconto += totalDescontoRestante;
@@ -365,7 +367,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                                 paymentInvoices.InvoiceType = 'it_Invoice';
                                 paymentInvoices.SumApplied = valorDescontoRateado;
                                 paymentInvoices.InstallmentId = parcelaInicio;
-                                paymentInvoices.DistributionRule = '11212200';
+                                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                                 listParcelinhas.add(paymentInvoices);
     
                                 totalDesconto += valorDescontoRateado;
@@ -397,7 +399,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                                 paymentInvoices.InvoiceType = 'it_Invoice';
                                 paymentInvoices.SumApplied = payInvoice.SumApplied;
                                 paymentInvoices.InstallmentId = payInvoice.InstallmentId;
-                                paymentInvoices.DistributionRule = '11212200';
+                                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                                 listParcelinhas.add(paymentInvoices);
                             }
                         }
@@ -422,7 +424,7 @@ public class ReducaoAssinaturaAsyncUseCase {
                         descontoRecalculado.DocDate = String.valueOf(Datetime.now());
                         descontoRecalculado.DueDate = String.valueOf(Datetime.now());
                         descontoRecalculado.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-                        descontoRecalculado.CashAccount = '441010002';
+                        descontoRecalculado.CashAccount = codeSAP.DescontoCashAccount__c;
                         descontoRecalculado.CashSum = totalDesconto;
                         descontoRecalculado.JournalRemarks = String.format('Desconto de retenção referente ao item {0} reaplicado após redução de {1} diária(s) - {2}', new List<String> {
                             iDesconto.Name,

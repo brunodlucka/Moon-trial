@@ -3,6 +3,38 @@
     <label>Usage</label>
     <protected>false</protected>
     <values>
+        <field>CompraCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CompraNoShowCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DescontoCashAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DescontoDistributionRule__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ItemBonificadoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ItemExpiradoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>MultaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>MultaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>NotaDeEntradaCartaDeCredito__c</field>
         <value xsi:type="xsd:double">18.0</value>
     </values>
@@ -111,7 +143,27 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>TaxaProrrogacaoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageMulta__c</field>
+        <value xsi:type="xsd:double">33.0</value>
+    </values>
+    <values>
+        <field>UsageTaxaProrrogacao__c</field>
+        <value xsi:type="xsd:double">32.0</value>
+    </values>
+    <values>
         <field>UsageVendaPadrao__c</field>
         <value xsi:type="xsd:double">22.0</value>
+    </values>
+    <values>
+        <field>VendaCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>VendaItemCode__c</field>
+        <value xsi:nil="true"/>
     </values>
 </CustomMetadata>

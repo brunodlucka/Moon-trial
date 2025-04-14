@@ -13,6 +13,8 @@ public class CancelarComplementoSAPUseCase {
     }
     
     public class CancelarComplementoSAP {
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+
         Resgate__c resgate;
         Carta_de_Credito__c cartaDeCredito;
         Product2 produtoComplemento;
@@ -82,9 +84,6 @@ public class CancelarComplementoSAPUseCase {
                 if (!resultComplementoDocs.isEmpty() || Test.isRunningTest()) {
                     CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = montarRequestCartaDeCreditoComplementoSAP();
                     request.DocumentLines[0].UnitPrice = this.resgate.ValorComplemento__c - this.cartaDeCredito.Valor_inicial__c;
-                    request.DocumentLines[0].BaseType = '13';
-                    request.DocumentLines[0].BaseEntry = Test.isRunningTest() ? 'fake_id' : resultComplementoDocs[0].DocEntry__c;
-                    request.DocumentLines[0].BaseLine = '0';
                     this.cartaCreditoSAPCallout.criarCreditNotes(request);
                 }
             }
@@ -107,7 +106,7 @@ public class CancelarComplementoSAPUseCase {
                 item.FreeText = String.format('Cancelamento de reserva com complemento {0}.', new List<String> { this.resgate.Numero_da_reserva__c });
             }
             
-            item.Usage = 52;
+            item.Usage = usagesSAP.PedidoDeCompraComplemento__c.intValue();
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             
             request.DocumentLines.add(item);
