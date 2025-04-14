@@ -22,6 +22,7 @@
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<members>GerarPedidoSAPAbstract</members>
 		<members>GerarPedidosConversaoSAPUseCaseTest</members>
