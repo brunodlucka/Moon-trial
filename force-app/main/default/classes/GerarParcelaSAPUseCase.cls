@@ -4,12 +4,8 @@
  * @Data: 10/05/2022
  */
 public class GerarParcelaSAPUseCase {
-    private static final String UM = '1';
-    private static final String DOC_TYPE = 'I';
-    private static final String SEQUENCECODE = '-2';
-    private static final String ITEMCODE = '000000';
-    private static final String USAGE = '22';
-    private static final String COSTING_CODE = '11212200';
+    ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
     AssetRepository diariaRepo;
     ParcelaSAPCallout parcelaSAPCallout;
@@ -148,8 +144,6 @@ public class GerarParcelaSAPUseCase {
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
-        parcela.BPL_IDAssignedToInvoice = UM;
-        parcela.DocType = DOC_TYPE;
         parcela.PaymentGroupCode = -1;
 
         Set<Id> linhaDeCotacaoId = new Set<Id>();
@@ -159,7 +153,6 @@ public class GerarParcelaSAPUseCase {
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
-        parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
         parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
@@ -173,19 +166,17 @@ public class GerarParcelaSAPUseCase {
         }
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE;
+        taxExtension.MainUsage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         parcela.TaxExtension = taxExtension;        
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.ItemCode = ITEMCODE;
+        item.ItemCode = codeSAP.VendaItemCode__c;
         item.Quantity = linha.SBQQ__Quantity__c.intValue();
         item.UnitPrice = linha.SBQQ__NetPrice__c;
-        item.Usage = USAGE;
+        item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
-        item.AgreementRowNumber = UM;
         item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
-        item.U_TypeId = UM;
-        item.CostingCode = COSTING_CODE;
+        item.CostingCode = codeSAP.VendaCostingCode__c;
 
         if(linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
@@ -256,7 +247,7 @@ public class GerarParcelaSAPUseCase {
                 paymentInvoices.InvoiceType = 'it_Invoice';
                 paymentInvoices.SumApplied = valorDesc;
                 paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
-                paymentInvoices.DistributionRule = '11212200';
+                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                 listParcelinhas.add(paymentInvoices);
             }
         }
@@ -268,7 +259,7 @@ public class GerarParcelaSAPUseCase {
             desconto.DocDate = String.valueOf(Datetime.now());
             desconto.DueDate = String.valueOf(this.contrato.EndDate);
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-            desconto.CashAccount = '441010002';
+            desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.CashSum = totalDesconto;
             desconto.JournalRemarks = String.isNotEmpty(this.comentarioDesconto) ? this.comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
             desconto.PaymentInvoices = listParcelinhas;

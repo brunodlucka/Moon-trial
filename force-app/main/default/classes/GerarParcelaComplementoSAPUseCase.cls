@@ -12,11 +12,8 @@ public class GerarParcelaComplementoSAPUseCase {
     }
 
     public class GerarParcelaComplementoSAP {
-        private final String UM = '1';
-        private final String DOC_TYPE = 'I';
-        private final String SEQUENCECODE = '-2';
-        private final String USAGE = '52';
-        private final String COSTING_CODE = '11212200';
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+        ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
 
         Resgate__c resgate;
         Log log;
@@ -69,9 +66,6 @@ public class GerarParcelaComplementoSAPUseCase {
             Product2 produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
             
             ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-            parcela.BPL_IDAssignedToInvoice = UM;
-            parcela.DocType = DOC_TYPE;
-            parcela.SequenceCode = SEQUENCECODE;
             parcela.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
             parcela.DocDate = this.resgate.CreatedDate.format('yyyy-MM-dd');
             parcela.DocDueDate = this.resgate.Check_out__c.format('yyyy-MM-dd');        
@@ -82,12 +76,12 @@ public class GerarParcelaComplementoSAPUseCase {
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
-            item.Usage = USAGE;
-            item.U_TypeId = UM;
-            item.CostingCode = COSTING_CODE;
+            item.Usage = usageSAP.PedidoDeCompraComplemento__c.intValue().toString();
+            item.U_TypeId = '1';
+            item.CostingCode = codeSAP.VendaCostingCode__c;
             item.Quantity = 1;
             item.UnitPrice = this.resgate.ValorComplemento__c;
-            item.U_Category = '28';
+            item.U_Category = produtoComplemento.Categoria_SAP__c;
             
             parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
     

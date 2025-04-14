@@ -19,15 +19,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected Product2 produtoComplemento;
 
     protected PedidoSAPCallout pedidoSAPCallout;
-    protected final String COSTING_CODE_VENDA = '11212200';
-    protected final String COSTING_CODE_COMPRA = '11212500';
-    protected final String COSTING_CODE_COMPRA_NO_SHOW = '11212300'; // Utilizado para casos de No-Show em que houve o perdão da multa autorizado pelo gestor.
     protected final String CONVERSAO = 'Reserva Omnibees';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
     protected final String NUM_AT_CARD_PV = System.Label.textoParaPVDeReserva;
     protected final String NUM_AT_CARD_PC = System.Label.textoParaPCDeReserva;
 
+    protected ParametrosSAP__mdt codeSAP;
     protected ParametrosSAP__mdt prazosSAP;
     protected ParametrosSAP__mdt usagesSAP; 
 
@@ -44,6 +42,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
 
+        this.codeSAP = ParametrosSAP__mdt.getInstance('Code');
         this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
         this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }
@@ -130,7 +129,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.Quantity = 1;
             item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
             item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-            item.CostingCode = COSTING_CODE_VENDA;
+            item.CostingCode = codeSAP.VendaCostingCode__c;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_Category = this.produtoComplemento.Categoria_SAP__c;
@@ -150,7 +149,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.Quantity = 1;
                 item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_VENDA;
+                item.CostingCode = codeSAP.VendaCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_AssetCode = ativo.Id;
@@ -232,7 +231,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
-            item.CostingCode = autorizadoGestor ? COSTING_CODE_COMPRA_NO_SHOW : COSTING_CODE_COMPRA;
+            item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
@@ -261,7 +260,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = autorizadoGestor ? COSTING_CODE_COMPRA_NO_SHOW : COSTING_CODE_COMPRA;
+                item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');

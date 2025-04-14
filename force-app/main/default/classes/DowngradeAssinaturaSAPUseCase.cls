@@ -5,6 +5,9 @@
  * Data: 28/03/2024
  */
 public class DowngradeAssinaturaSAPUseCase {
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+    ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
+
     Log log;
     TokenSAP token;
 
@@ -293,7 +296,7 @@ public class DowngradeAssinaturaSAPUseCase {
                             paymentInvoices.InvoiceType = 'it_Invoice';
                             paymentInvoices.SumApplied = payInvoice.SumApplied;
                             paymentInvoices.InstallmentId = payInvoice.InstallmentId;
-                            paymentInvoices.DistributionRule = '11212200';
+                            paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                             listParcelinhas.add(paymentInvoices);
                         }
                     }
@@ -318,7 +321,7 @@ public class DowngradeAssinaturaSAPUseCase {
                     descontoRecalculado.DocDate = String.valueOf(Datetime.now());
                     descontoRecalculado.DueDate = String.valueOf(Datetime.now());
                     descontoRecalculado.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-                    descontoRecalculado.CashAccount = '441010002';
+                    descontoRecalculado.CashAccount = codeSAP.DescontoCashAccount__c;
                     descontoRecalculado.CashSum = totalDesconto;
                     descontoRecalculado.JournalRemarks = String.format('Desconto de retenção referente ao item {0} reaplicado após redução de {1} diária(s) - {2}', new List<String> {
                         iDesconto.Name,
@@ -370,12 +373,9 @@ public class DowngradeAssinaturaSAPUseCase {
     private ParcelaSAPCallout.Parcela criarNovoParcelao(SBQQ__Subscription__c assinatura, Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhas) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
-        parcela.BPL_IDAssignedToInvoice = '1';
-        parcela.DocType = 'I';
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = assinatura.SBQQ__Contract__r.ContractNumber;
-        parcela.SequenceCode = '-2';
         parcela.SequenceSerial = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario(assinatura.SBQQ__Contract__r.ContractNumber, assinatura.SBQQ__Contract__r.StartDate, 
                                             assinatura.SBQQ__Contract__r.EndDate);
@@ -386,18 +386,18 @@ public class DowngradeAssinaturaSAPUseCase {
         });
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = '22';
+        taxExtension.MainUsage = usageSAP.UsageVendaPadrao__c.intValue().toString();
         parcela.TaxExtension = taxExtension;  
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.ItemCode = '000000';
+        item.ItemCode = codeSAP.VendaItemCode__c;
         item.Quantity = assinatura.SBQQ__Quantity__c;
-        item.Usage = '22';
+        item.Usage = usageSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = '1';
         item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = '1';
-        item.CostingCode = '11212200';
+        item.CostingCode = codeSAP.VendaCostingCode__c;
         item.UnitPrice = assinatura.SBQQ__NetPrice__c;
 
         Decimal valorTotalCabecalho = assinatura.SBQQ__Quantity__c * assinatura.SBQQ__NetPrice__c;
@@ -463,7 +463,7 @@ public class DowngradeAssinaturaSAPUseCase {
             paymentInvoices.InvoiceType = 'it_Invoice';
             paymentInvoices.SumApplied = valorDesc;
             paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
-            paymentInvoices.DistributionRule = '11212200';
+            paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
             listParcelinhas.add(paymentInvoices);
         }
 
@@ -474,7 +474,7 @@ public class DowngradeAssinaturaSAPUseCase {
             desconto.DocDate = String.valueOf(Datetime.now());
             desconto.DueDate = String.valueOf(Datetime.now());
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-            desconto.CashAccount = '441010002';
+            desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.CashSum = totalDesconto;
             desconto.JournalRemarks = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + this.assinaturaDowngrade.Name;
             desconto.PaymentInvoices = listParcelinhas;

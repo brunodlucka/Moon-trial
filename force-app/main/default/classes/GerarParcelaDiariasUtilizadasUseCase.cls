@@ -1,11 +1,7 @@
 public class GerarParcelaDiariasUtilizadasUseCase {
-    private static final String UM = '1';
-    private static final String DOC_TYPE = 'I';
-    private static final String SEQUENCECODE = '-2';
-    private static final String ITEMCODE = '000000';
-    private static final String USAGE = '22';
-    private static final String COSTINGCODE = '11212200';
-    
+    ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
     ParcelaSAPCallout parcelaSAPCallout;
 	ParametrosEntrada entrada;
 
@@ -57,28 +53,23 @@ public class GerarParcelaDiariasUtilizadasUseCase {
     private ParcelaSAPCallout.Parcela montarParcelaParaDiariaUtilizadaEmCancelamento(SBQQ__Subscription__c sub) {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
-        parcela.BPL_IDAssignedToInvoice = UM;
-        parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(Date.today());
         parcela.NumAtCard = 'Diárias utilizadas - ' + sub.SBQQ__Contract__r.ContractNumber;
-        parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = sub.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario(sub);
         parcela.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
         parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.ItemCode = ITEMCODE;
+        item.ItemCode = codeSAP.VendaItemCode__c;
         item.Quantity = 1;
         item.UnitPrice = this.entrada.itemDiariasUtilizadas.ValorTotal__c;
-        item.Usage = USAGE;
+        item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-        item.AgreementRowNumber = UM;
         item.U_Category = sub.SBQQ__Product__r.Categoria_SAP__c;
-        item.U_TypeId = UM;
         item.U_IdAux = this.entrada.itemDiariasUtilizadas.Name;
-        item.CostingCode = COSTINGCODE;
+        item.CostingCode = codeSAP.VendaCostingCode__c;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;

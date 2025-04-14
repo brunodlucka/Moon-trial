@@ -1,11 +1,6 @@
 public class GerarParcelaMultaSAPUseCase {
-    private static final String UM = '1';
-    private static final String DOC_TYPE = 'I';
-    private static final String SEQUENCECODE = '35';
-    private static final String ITEMCODE = '000506';
-    private static final String USAGE = '33';
-    private static final String CONTROL_ACCOUNT_PARA_PARCELA_MULTA = '112010024';
-    private static final String COSTING_CODE = '11212200';
+    ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
     ParcelaSAPCallout parcelaSAPCallout;
     ParametrosEntrada parametros;
@@ -56,31 +51,26 @@ public class GerarParcelaMultaSAPUseCase {
     private ParcelaSAPCallout.Parcela montarParcelaParaMultas() {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
-        parcela.BPL_IDAssignedToInvoice = UM;
-        parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
         parcela.NumAtCard = obterDescNumAtCard() + this.parametros.assinatura.SBQQ__Contract__r.ContractNumber;
-        parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario();
-        parcela.ControlAccount = CONTROL_ACCOUNT_PARA_PARCELA_MULTA;
+        parcela.ControlAccount = codeSAP.MultaControlAccount__c;
         parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE;
+        taxExtension.MainUsage = usagesSAP.UsageMulta__c.intValue().toString();
         parcela.TaxExtension = taxExtension;  
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.ItemCode = ITEMCODE;
+        item.ItemCode = codeSAP.MultaItemCode__c;
         item.Quantity = 1;
         item.UnitPrice = this.parametros.itemMulta.ValorTotal__c;
-        item.Usage = USAGE;
+        item.Usage = usagesSAP.UsageMulta__c.intValue().toString();
         item.AgreementNo = this.parametros.assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-        item.AgreementRowNumber = UM;
         item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
-        item.U_TypeId = UM;
-        item.CostingCode = COSTING_CODE;
+        item.CostingCode = codeSAP.VendaCostingCode__c;
         item.U_IdAux = this.parametros.itemMulta.Name;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 

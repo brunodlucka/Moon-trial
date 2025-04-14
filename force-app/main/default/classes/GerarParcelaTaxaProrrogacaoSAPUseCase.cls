@@ -4,6 +4,9 @@
  * Data: 17/07/2023
  */
 public class GerarParcelaTaxaProrrogacaoSAPUseCase {
+    ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
     ParcelaSAPCallout parcelaSAPCallout;
     ParametrosEntrada parametros;
 
@@ -28,9 +31,6 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
 
     private ParcelaSAPCallout.Parcela montarParcelaTaxaDeProrrogacao() {
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-        parcela.SequenceCode = '-2';
-        parcela.DocType = 'I';
-        parcela.BPL_IDAssignedToInvoice = '1';
         parcela.NumAtCard = this.parametros.assinatura.Name;
         parcela.DocDate = String.valueOf(this.parametros.casoProrrogacao.CreatedDate);
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
@@ -40,14 +40,14 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         parcela.Comments = montarComentario();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = '32'; // FIXME: variável de ambiente hardcoded
+        taxExtension.MainUsage = usagesSAP.UsageTaxaProrrogacao__c.intValue().toString();
         parcela.TaxExtension = taxExtension;  
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.Usage = '32';
+        item.Usage = usagesSAP.UsageTaxaProrrogacao__c.intValue().toString();
         item.U_TypeId = '1';
-        item.ItemCode = '000011';
-        item.CostingCode = '11212200';
+        item.ItemCode = codeSAP.TaxaProrrogacaoItemCode__c;
+        item.CostingCode = codeSAP.VendaCostingCode__c;
         item.AgreementRowNumber = '1';
         item.Quantity = 1;
         item.UnitPrice = this.parametros.itemDeManutencao.Valor__c;

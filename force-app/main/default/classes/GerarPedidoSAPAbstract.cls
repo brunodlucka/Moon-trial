@@ -6,8 +6,6 @@
 public abstract class GerarPedidoSAPAbstract {
     protected List<Resgate__c> resgates;
 
-    protected final String COSTING_CODE_VENDA = '11212200';
-    protected final String COSTING_CODE_COMPRA = '11212500';
     protected final String CONVERSAO = 'Conversão';
     protected final String RESSARCIMENTO = 'Ressarcimento de hotel não conveniado';
     protected final String UM = '1';
@@ -38,6 +36,7 @@ public abstract class GerarPedidoSAPAbstract {
     protected List<Asset> ativosAAtualizar;
     protected Account contaParaAtualizar;
 
+    protected ParametrosSAP__mdt codeSAP;
     protected ParametrosSAP__mdt prazosSAP;
     protected ParametrosSAP__mdt usagesSAP; 
 
@@ -54,6 +53,7 @@ public abstract class GerarPedidoSAPAbstract {
         this.ativosAAtualizar = new List<Asset>();
         this.resgates = resgates;
 
+        this.codeSAP = ParametrosSAP__mdt.getInstance('Code');
         this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
         this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }
@@ -122,7 +122,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.Quantity = 1;
                 item.UnitPrice = ativoSub.Preco_liquido__c;
                 item.LineTotal = ativoSub.Preco_liquido__c * item.Quantity;
-                item.CostingCode = COSTING_CODE_VENDA;
+                item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
@@ -182,7 +182,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.UnitPrice = ativoSub.Valor_de_resgate__c;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_COMPRA;
+                item.CostingCode = codeSAP?.CompraCostingCode__c;
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
@@ -256,7 +256,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
-                item.CostingCode = COSTING_CODE_VENDA;
+                item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
 
@@ -318,7 +318,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.U_Category = ativoSub.Product2.Categoria_SAP__c;
                 item.UnitPrice = ativoSub.Valor_de_resgate__c;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_VENDA;
+                item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
                 itens.add(item);

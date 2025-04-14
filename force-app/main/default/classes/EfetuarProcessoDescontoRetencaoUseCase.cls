@@ -7,6 +7,8 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
     }
 
     public class GerarDesconto extends EfetuarDescontoAssinaturaAbstract implements Queueable, Database.AllowsCallouts {
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
         ParametrosProcesso parametroProcesso;
 
         public GerarDesconto(ParametrosProcesso parametroProcesso) {
@@ -53,7 +55,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             desconto.BPLID = 1;
             desconto.DocType  = 'C';
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
-            desconto.CashAccount = '441010002';
+            desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.DocDate = String.valueOf(Datetime.now());
             desconto.DueDate = String.valueOf(Datetime.now());
             desconto.CashSum = this.valorTotalDesconto;
@@ -66,7 +68,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
                     paymentInvoices.InvoiceType = 'it_Invoice';
                     paymentInvoices.SumApplied = this.valorTotalDesconto / this.ciclosDescontados;
                     paymentInvoices.InstallmentId = numParcelinha;
-                    paymentInvoices.DistributionRule = '11212200';
+                    paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                     desconto.PaymentInvoices.add(paymentInvoices);
                 }
             } else {
@@ -75,7 +77,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
                 paymentInvoices.InvoiceType = 'it_Invoice';
                 paymentInvoices.SumApplied = desconto.CashSum;
                 paymentInvoices.InstallmentId = 1;
-                paymentInvoices.DistributionRule = '11212200';
+                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                 desconto.PaymentInvoices.add(paymentInvoices);
             }
     
