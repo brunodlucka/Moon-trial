@@ -1,119 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>53.0</apiVersion>
-    <decisions>
-        <name>Motivo_do_Insucesso</name>
-        <label>Motivo do Insucesso</label>
-        <locationX>974</locationX>
-        <locationY>242</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Nao_gostou_do_conceito_de_Clube_de_Hospedagem</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Não gostou do conceito de Clube de Hospedagem</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Nao_gostou_do_conceito_de_Clube_de_Hospedagem</targetReference>
-            </connector>
-            <label>Não gostou do conceito de Clube de Hospedagem</label>
-        </rules>
-        <rules>
-            <name>Achou_caro</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Achou caro</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Achou_caro</targetReference>
-            </connector>
-            <label>Achou caro</label>
-        </rules>
-        <rules>
-            <name>Sem_sucesso_na_sequencia_de_contatos</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Sem sucesso na sequência de contatos</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Sem_sucesso_na_sequencia_de_contatos</targetReference>
-            </connector>
-            <label>Sem sucesso na sequência de contatos</label>
-        </rules>
-        <rules>
-            <name>Nao_possui_forma_de_pagamento_valida</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Não possui forma de pagamento válida</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Nao_possui_forma_de_pagamento_valida</targetReference>
-            </connector>
-            <label>Não possui forma de pagamento válida</label>
-        </rules>
-        <rules>
-            <name>Desistencia_da_compra</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Desistência da compra</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Desistencia_da_compra</targetReference>
-            </connector>
-            <label>Desistência da compra</label>
-        </rules>
-        <rules>
-            <name>Oportunidade_Perdida_pois_uma_nova_Oportunidade_foi_criada_pelo_Site</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Oportunidade_Perdida_pois_uma_nova_Oportunidade_foi_criada_pelo_Site</targetReference>
-            </connector>
-            <label>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
-        </rules>
-        <rules>
-            <name>Recusado_pelo_Analista_de_Credito</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Picklist_Motivo_do_Insucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Recusado pelo Analista de Crédito</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Recusado_pelo_Analista_de_Credito</targetReference>
-            </connector>
-            <label>Recusado pelo Analista de Crédito</label>
-        </rules>
-    </decisions>
-    <description>05/07/2024 - Leonardo Barão
+    <constants>
+        <name>cons_NomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oportunidade - Screen Flow - Botão Perder Oportunidade</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>cons_NomeProcesso</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Fluxo para perder Oportunidades</stringValue>
+        </value>
+    </constants>
+    <description>09/04/2025 - Otavio Passarelli
+Refatoração do flow para substituição dos multiplos updates, decision e assigments, por um único Update no final, de modo a contemplar todos os valores do campo &quot;Motivo de insucesso&quot;.
+
+05/07/2024 - Leonardo Barão
 Removendo desmarque do ByPass na Oportunidade. (7902)</description>
     <dynamicChoiceSets>
         <name>MotivodoInsucesso</name>
@@ -125,7 +30,7 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Oportunidade - Botão Perder Oportunidade</label>
+    <label>Oportunidade - Screen Flow - Botão Perder Oportunidade</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -146,40 +51,19 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
     </processMetadataValues>
     <processType>Flow</processType>
     <recordUpdates>
-        <name>Alterar_Fase_Fechado_Perdido</name>
-        <label>Alterar Fase - Fechado Perdido</label>
-        <locationX>974</locationX>
-        <locationY>650</locationY>
+        <name>AtualizaOportunidadeParaFechadaPerdida</name>
+        <label>Atualiza oportunidade para Fechada-Perdida</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <faultConnector>
+            <targetReference>LogErroAoPerderOportunidade</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>StageName</field>
-            <value>
-                <stringValue>Fechado Perdido</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Ativar_ByPass</name>
-        <label>Ativar ByPass</label>
-        <locationX>974</locationX>
-        <locationY>542</locationY>
-        <connector>
-            <targetReference>Alterar_Fase_Fechado_Perdido</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
+                <elementReference>recordId.Id</elementReference>
             </value>
         </filters>
         <inputAssignments>
@@ -188,24 +72,6 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
                 <booleanValue>true</booleanValue>
             </value>
         </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Achou_caro</name>
-        <label>Atualizar - Achou caro</label>
-        <locationX>314</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
         <inputAssignments>
             <field>Description</field>
             <value>
@@ -215,187 +81,13 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
         <inputAssignments>
             <field>Motivo_do_Insucesso__c</field>
             <value>
-                <stringValue>Achou caro</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Desistencia_da_compra</name>
-        <label>Atualizar - Desistência da compra</label>
-        <locationX>1106</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
+                <elementReference>Picklist_Motivo_do_Insucesso</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
+            <field>StageName</field>
             <value>
-                <stringValue>Desistência da compra</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Nao_gostou_do_conceito_de_Clube_de_Hospedagem</name>
-        <label>Atualizar - Não gostou do conceito de Clube de Hospedagem</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
-            <value>
-                <stringValue>Não gostou do conceito de Clube de Hospedagem</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Nao_possui_forma_de_pagamento_valida</name>
-        <label>Atualizar - Não possui forma de pagamento válida</label>
-        <locationX>842</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
-            <value>
-                <stringValue>Não possui forma de pagamento válida</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Oportunidade_Perdida_pois_uma_nova_Oportunidade_foi_criada_pelo_Site</name>
-        <label>Atualizar - Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
-        <locationX>1370</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
-            <value>
-                <stringValue>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Recusado_pelo_Analista_de_Credito</name>
-        <label>Atualizar - Recusado pelo Analista de Crédito</label>
-        <locationX>1634</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
-            <value>
-                <stringValue>Recusado pelo Analista de Crédito</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Sem_sucesso_na_sequencia_de_contatos</name>
-        <label>Atualizar - Sem sucesso na sequência de contatos</label>
-        <locationX>578</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>Ativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>Descricao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Motivo_do_Insucesso__c</field>
-            <value>
-                <stringValue>Sem sucesso na sequência de contatos</stringValue>
+                <stringValue>Fechado Perdido</stringValue>
             </value>
         </inputAssignments>
         <object>Opportunity</object>
@@ -404,13 +96,13 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
     <screens>
         <name>Aviso</name>
         <label>Aviso</label>
-        <locationX>974</locationX>
+        <locationX>176</locationX>
         <locationY>134</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Motivo_do_Insucesso</targetReference>
+            <targetReference>AtualizaOportunidadeParaFechadaPerdida</targetReference>
         </connector>
         <fields>
             <name>Mensagem</name>
@@ -437,19 +129,71 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
+    <screens>
+        <name>TelaMensagemErrAoPerderOpp</name>
+        <label>Tela mensagem erro ao perder Opp</label>
+        <locationX>440</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemErroAoPerderOpp</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não foi possível perder a oportunidade. Por favor, entre em contato com um administrador do sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
-        <locationX>848</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Aviso</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>LogErroAoPerderOportunidade</name>
+        <label>Log - Erro ao perder oportunidade</label>
+        <locationX>440</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>TelaMensagemErrAoPerderOpp</targetReference>
+        </connector>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>recordId</name>
-        <dataType>String</dataType>
+        <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
     </variables>
 </Flow>
