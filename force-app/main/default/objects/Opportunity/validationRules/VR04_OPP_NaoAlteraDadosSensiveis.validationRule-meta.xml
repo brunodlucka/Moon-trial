@@ -10,8 +10,9 @@ $Profile.Name != &apos;Gestão Atendimento&apos;,
 $Profile.Name != &apos;System Administrator&apos;,
 $Profile.Name != &apos;Administrador do sistema&apos;,
 $Profile.Name != &apos;Usuário Integração&apos;,
+$Profile.Name != &apos;Gestão de Vendas&apos;,
 ISCHANGED(Name)
 )</errorConditionFormula>
-    <errorDisplayField>AccountId</errorDisplayField>
+    <errorDisplayField>Name</errorDisplayField>
     <errorMessage>Opa! O seu perfil não possui permissão para alterar o Nome da oportunidade. Por favor, entre em contato com a Gestão de Atendimento [VR01_OPP]</errorMessage>
 </ValidationRule>
