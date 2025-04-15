@@ -33,7 +33,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirApresentarMensagem</name>
         <label>Atribuir Apresentar Mensagem</label>
@@ -160,7 +159,10 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>11/04/2025 - Junior Zandrowski
+    <description>15/04/2025 - Junior Zandrowski
+Adicionado Motivo de Perdão de No-Show no campo da Reserva|Resgate.
+
+11/04/2025 - Junior Zandrowski
 Incluso criação de carta de crédito para quando exista saldo restante do complemento.
 
 11/04/2025 - Junior Zandrowski
@@ -250,6 +252,12 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <field>CartaDeCredito__c</field>
             <value>
                 <elementReference>cartaDeCreditoId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MotivoPerdaoNoShow__c</field>
+            <value>
+                <elementReference>Justificativa</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
