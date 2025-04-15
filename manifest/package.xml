@@ -1,40 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>InformativosDaHotelariaUseCase</members>
-		<members>InformativosDaHotelariaUseCaseTest</members>
-		<members>VoucherReservaPdfController</members>
-		<members>VoucherReservaPdfControllerTest</members>
+		<members>GeradorTokenAtendimentoController</members>
+		<members>GeradorTokenAtendimentoControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>VoucherReservaPdf</members>
-		<name>ApexPage</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Layout_Compacto_Informativo_Geral</members>
-		<name>CompactLayout</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Data_de_inicio_do_informativo__c</members>
-		<members>ItensHotelaria__c.Data_de_termino_do_informativo__c</members>
-		<members>ItensHotelaria__c.Informativo__c</members>
+		<members>Contact.DataDeEnvioDoToken__c</members>
+		<members>Contact.TokenDeSeguranca__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<members>Pagina_de_registro_Informativos_Geral</members>
+		<members>unfiled$public/EmailParaEnvioDoTokenDeSeguranca</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Contato_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>listagemDeQuartosOmnibees</members>
-		<members>telaConsultaDetalhesReserva</members>
-		<members>telaInformarHospedesReserva</members>
-		<name>LightningComponentBundle</name>
+		<members>ContatoScreenflowValidaTokenDeSeguranca</members>
+		<members>ContatoSubflowEnviarTokenDeSeguranca</members>
+		<name>Flow</name>
 	</types>
 	<types>
-		<members>ItensHotelaria__c.Informativo</members>
-		<name>RecordType</name>
+		<members>Contact.ValidarCodigo</members>
+		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>Contact.GerarCodigo</members>
+		<name>WebLink</name>
 	</types>
 	<version>62.0</version>
 </Package>

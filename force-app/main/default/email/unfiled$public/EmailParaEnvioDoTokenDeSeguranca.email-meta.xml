@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>07/04/2025 - Otavio Passarelli - Email enviado para clientes com token de segurança para validação do atendimento na central</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>PapelTimbradoPadrao</letterhead>
+    <name>Email para envio do Token de Segurança</name>
+    <style>freeForm</style>
+    <subject>Aqui está o seu código de segurança Montreal!</subject>
+    <textOnly>Olá, {!Contact.Name}!
+
+Agradecemos o seu contato com a nossa Central de Atendimento. Para garantir a segurança das suas informações e dar continuidade ao seu atendimento, solicitamos que informe o seguinte código de verificação:
+
+{!Contact.TokenDeSeguranca__c}
+
+Este código é válido por 10 minutos e deve ser informado ao atendente para prosseguirmos com a sua solicitação.
+
+Lembramos que este procedimento é fundamental para a sua segurança e visa proteger os seus dados pessoais.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
