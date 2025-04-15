@@ -25,6 +25,7 @@ import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibees
 import verificarTipoDeCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.verificarTipoDeCancelamento';
 import gerarVoucher from '@salesforce/apex/DetalhesConsultaReservaController.gerarVoucherEmBase64';
 import gerarVoucherDocument from '@salesforce/apex/DetalhesConsultaReservaController.gerarVoucherDocument';
+import obterInformativos from '@salesforce/apex/InformativosDaHotelariaUseCase.obterInformativosParaExibir';
 import { toastErro, toastAviso, toastSucesso } from 'c/showToast';
 import { loadScript } from 'lightning/platformResourceLoader';
 import { loadStyle } from 'lightning/platformResourceLoader';
@@ -69,6 +70,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @track cancelamentoSemMulta = false;
     @track cancelamentoBloqueado = false;
     @track usuarioComunidade;
+    @track informativos = [];
     botaoVoltarVisivel;
     botaoCancelarAlterarVisivel;
 
@@ -307,6 +309,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.atribuirListaIconeDeHospedesPorQuarto();
             this.obterDescricaoDeHoteis();
             this.exibirAlterarReserva();
+            this.obterInformativos(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);
             this.hotel = {
                 nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
                 enderecoDoHotel: this.resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c
@@ -317,6 +320,15 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.loadSpinner = false;
         });
     }
+
+    obterInformativos(hotelCode) {
+            obterInformativos({ hotelCode: hotelCode }
+            ).then((result) => {
+                this.informativos = result;
+            }).catch((error) => {
+                toastErro(error.body.message, this, error);
+            })
+        }
 
     atribuirNumeroDosQuartos() {
         let n = 1;
