@@ -30,9 +30,11 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirApresentarMensagem</name>
         <label>Atribuir Apresentar Mensagem</label>
@@ -87,6 +89,12 @@
         <choiceText>Autorizado pelo hotel</choiceText>
         <dataType>String</dataType>
     </choices>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
     <decisions>
         <name>ComplementoUtilizado</name>
         <label>Complemento Utilizado?</label>
@@ -159,7 +167,10 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>11/04/2025 - Junior Zandrowski
+    <description>15/04/2025 - Junior Zandrowski
+Adicionado Motivo de Perdão de No-Show no campo da Reserva|Resgate.
+
+11/04/2025 - Junior Zandrowski
 Incluso criação de carta de crédito para quando exista saldo restante do complemento.
 
 11/04/2025 - Junior Zandrowski
@@ -245,10 +256,24 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <isGoTo>true</isGoTo>
             <targetReference>TelaErro</targetReference>
         </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
         <inputAssignments>
             <field>CartaDeCredito__c</field>
             <value>
                 <elementReference>cartaDeCreditoId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MotivoPerdaoNoShow__c</field>
+            <value>
+                <elementReference>Justificativa</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -270,6 +295,9 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             </value>
         </inputAssignments>
         <object>Resgate__c</object>
+        <operationMultMatchingRecords>UpdateLatestRecord</operationMultMatchingRecords>
+        <operationOneMatchingRecord>UpdateAllRecords</operationOneMatchingRecord>
+        <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>

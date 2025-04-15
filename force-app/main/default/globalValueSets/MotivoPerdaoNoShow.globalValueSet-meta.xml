@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Autorizado pelo hotel</fullName>
+        <default>false</default>
+        <label>Autorizado pelo hotel</label>
+    </customValue>
+    <customValue>
+        <fullName>Autorizado pelo gestor</fullName>
+        <default>false</default>
+        <label>Autorizado pelo gestor</label>
+    </customValue>
+    <masterLabel>Motivo Perdão NoShow</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

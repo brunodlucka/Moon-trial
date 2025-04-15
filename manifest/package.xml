@@ -12,6 +12,7 @@
 	<types>
 		<members>Case.ValorDeComplementoNaReserva__c</members>
 		<members>Case.ValorDeComplementoUtilizado__c</members>
+		<members>Resgate__c.MotivoPerdaoNoShow__c</members>
 		<members>Resgate__c.ValorOriginalDoComplemento__c</members>
 		<name>CustomField</name>
 	</types>
@@ -22,6 +23,10 @@
 	<types>
 		<members>CasoScreenFlowRevisaoDeNoShow</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>MotivoPerdaoNoShow</members>
+		<name>GlobalValueSet</name>
 	</types>
 	<types>
 		<members>atribuirDiarias</members>
