@@ -1,92 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarComplementoSAPUseCase</members>
-		<members>CancelarComplementoSAPUseCaseTest</members>
-		<members>CartaExpiradaIntegracaoSAPUseCase</members>
-		<members>CartaExpiradaIntegracaoSAPUseCaseTest</members>
-		<members>DiariasExpiradasIntegracaoSAPUseCase</members>
-		<members>DiariasExpiradasIntegracaoSAPUseCaseTest</members>
-		<members>DowngradeAssinaturaSAPUseCase</members>
-		<members>DowngradeAssinaturaSAPUseCaseTest</members>
-		<members>EfetuarDescontoRetencaoUseCaseTest</members>
-		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
-		<members>GerarParcTxProrrogacaoSAPTest</members>
-		<members>GerarParcelaComplementoSAPUseCase</members>
-		<members>GerarParcelaComplementoSAPUseCaseTest</members>
-		<members>GerarParcelaDiariasUtilizadasUseCase</members>
-		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
-		<members>GerarParcelaMultaSAPUseCase</members>
-		<members>GerarParcelaMultaSAPUseCaseTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoReservaSAPUseCase</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>GerarPedidoSAPAbstract</members>
-		<members>GerarPedidosConversaoSAPUseCaseTest</members>
-		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
-		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
-		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
-		<members>ReducaoAssinaturaAsyncUseCase</members>
-		<members>ReducaoAssinaturaAsyncUseCaseTest</members>
-		<members>UpgradeAssinaturaSAPUseCase</members>
-		<members>UpgradeAssinaturaSAPUseCaseTest</members>
-		<name>ApexClass</name>
+		<members>ItensHotelaria__c.LayoutCompactoContatoComercialGeral</members>
+		<name>CompactLayout</name>
 	</types>
 	<types>
-		<members>ParametrosSAP__mdt.CompraCostingCode__c</members>
-		<members>ParametrosSAP__mdt.CompraNoShowCostingCode__c</members>
-		<members>ParametrosSAP__mdt.DescontoCashAccount__c</members>
-		<members>ParametrosSAP__mdt.DescontoDistributionRule__c</members>
-		<members>ParametrosSAP__mdt.ItemBonificadoItemCode__c</members>
-		<members>ParametrosSAP__mdt.ItemExpiradoItemCode__c</members>
-		<members>ParametrosSAP__mdt.MultaControlAccount__c</members>
-		<members>ParametrosSAP__mdt.MultaItemCode__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaCartaDeCredito__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaItemCode__c</members>
-		<members>ParametrosSAP__mdt.NotaDeEntradaTaxCode__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraBonificacao__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraComplemento__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraConversao__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraHotelPool__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraPerdaoNoShow__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraReserva__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeCompraRessarcimento__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaBonificacaoExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaBonificacao__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaCartaExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaComplemento__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaConversao__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaDiariasExpiradas__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaItemCartaExpirada__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaPerdaoNoShow__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaReserva__c</members>
-		<members>ParametrosSAP__mdt.PedidoDeVendaRessarcimento__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoCancelamento__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPCConversao__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPCReserva__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPCRessarcimento__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPVConversao__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPVReserva__c</members>
-		<members>ParametrosSAP__mdt.PrazoPadraoPVRessarcimento__c</members>
-		<members>ParametrosSAP__mdt.TaxaProrrogacaoItemCode__c</members>
-		<members>ParametrosSAP__mdt.UsageMulta__c</members>
-		<members>ParametrosSAP__mdt.UsageTaxaProrrogacao__c</members>
-		<members>ParametrosSAP__mdt.UsageVendaPadrao__c</members>
-		<members>ParametrosSAP__mdt.VendaCostingCode__c</members>
-		<members>ParametrosSAP__mdt.VendaItemCode__c</members>
+		<members>Administracao_Hotelaria__c.CidadeOmnibeesFormula__c</members>
+		<members>Administracao_Hotelaria__c.EstadoOmnibeesFormula__c</members>
+		<members>Administracao_Hotelaria__c.UFOmnibeesFormula__c</members>
+		<members>ItensHotelaria__c.CargoContatoComercial__c</members>
+		<members>ItensHotelaria__c.DataNascimentoContatoComercial__c</members>
+		<members>ItensHotelaria__c.EmailContatoComercial__c</members>
+		<members>ItensHotelaria__c.NomeContatoComercial__c</members>
+		<members>ItensHotelaria__c.TelefoneContatoComercial__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ParametrosSAP.Code</members>
-		<members>ParametrosSAP.Usage</members>
-		<name>CustomMetadata</name>
+		<members>PaginaDeRegistroContatoComercialGeral</members>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
-		<name>Layout</name>
+		<members>ItensHotelaria__c.ContatoComercial</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>ItensHotelaria__c.ContatoComercial</members>
+		<name>RecordType</name>
 	</types>
 	<version>63.0</version>
 </Package>
