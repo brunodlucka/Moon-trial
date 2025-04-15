@@ -320,6 +320,7 @@ public class FaturaVindiCallout extends BaseCallOut {
         public LastTransaction last_transaction { get; set; }
 
         public Boolean isCobrancaBoleto() {
+            System.debug('PAYMENT METHOD::: ' + payment_method.type);
             return 
             VindiUtils.PaymentTypeBankSlip.equalsIgnoreCase(payment_method.type) 
             || 

@@ -21,8 +21,14 @@ public without sharing class BatchCobrancaRejeitadaVindi implements Database.Bat
 
         for (CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista) {
             // if(cobranca.DataParaCriacaoDoCaso__c <= System.today()){
-                cobrancasQueDevemCriarCaso.add(cobranca);
+            //     cobrancasQueDevemCriarCaso.add(cobranca);
             // }
+
+            // if (cobranca.IdVindiFatura__c != '16089925') {
+            //     cobrancasQueDevemCriarCaso.add(cobranca);
+            // }
+
+            cobrancasQueDevemCriarCaso.add(cobranca);
         }
 
         if(cobrancasQueDevemCriarCaso.size() > 0){

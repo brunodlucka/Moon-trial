@@ -75,12 +75,16 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
     
         private void criarCasoDeInadimplencia() {
 
+            System.debug('CobrancaRejeitada JsonWebHook::: ' + jsonWebHook);
+
             AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(jsonWebHook, conta.Id);
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaVindiUseCase = new CobrancaRejeitadaVindiUseCase();
 
             if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
                 agregadorDeCobrancas.agregarInformacoesDeCobranca();
+
                 this.retornoProcessos.add('Dados da cobrança foram agregados ao caso existente.');
+                this.log.setCasoId(agregadorDeCobrancas.casoAbertoDeCobranca.Id);
             }
     
             else if (atingiuLimiteCobranca() && !agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !cobrancaRejeitadaVindiUseCase.possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
@@ -101,11 +105,6 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
                 this.retornoProcessos.add('Não atendeu os requisitos para criar um caso de inadimplência.');
             }
         }
-
-        // private Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi){
-        //     List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
-        //     return (cobrancaRegeitadaVindi.size() > 0);
-        // }
     
         private Boolean atingiuLimiteCobranca() {
             WebHookCobrancaRejeitadaUseCase.PaymentMethod paymentMethod = this.data.charge.payment_method;

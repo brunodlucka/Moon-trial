@@ -82,11 +82,15 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
 
             if (agregador.possuiCasoDeCobrancaAberto) {
                 if (agregador.faturaJaAgregada) {
+                    System.debug('CobrancaRejeitadaVindiUseCase continue');
                     continue;
                 } else {
+                    System.debug('CobrancaRejeitadaVindiUseCase entrou para agregar');
                     agregador.agregarInformacoesDeCobranca();
+                    adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
                 }
             } else {
+                System.debug('CobrancaRejeitadaVindiUseCase entrou para criar caso');
 
                 contasIds.add(cobranca.Conta__r.Id);            
     
@@ -115,10 +119,12 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
                 casoInadimplencia.Ids_Faturas_Inadimplentes_Vindi__c = cobranca.IdVindiFatura__c + '#' + String.valueOf(cobranca.VencimentoDaFatura__c.date()).removeEnd(' 00:00:00') + ',';
     
                 casos.add(casoInadimplencia);
+
+                adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
     
-                CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
-                registroParaExcluir.IdVindiFatura__c = cobranca.IdVindiFatura__c;
-                registrosParaExcluir.add(registroParaExcluir);
+                // CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
+                // registroParaExcluir.IdVindiFatura__c = cobranca.IdVindiFatura__c;
+                // registrosParaExcluir.add(registroParaExcluir);
             }
         }
 
@@ -154,6 +160,13 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         } finally{
             enfileirarExclusaoDeRegistros(registrosParaExcluir);
         }
+    }
+
+    public static void adicionarRegistroParaExclusao(List<CobrancaRejeitadaVindi__b> registrosParaExcluir, String idVindiFatura) {
+        CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
+        registroParaExcluir.IdVindiFatura__c = idVindiFatura;
+        registrosParaExcluir.add(registroParaExcluir);
+
     }
 
     public void buscarRegistrosDeCobrancaParaExcluir(String idFatura){

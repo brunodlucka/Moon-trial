@@ -48,11 +48,17 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         if (casoAbertoDeCobranca != null) {
 
             // List<String> faturasInadimplentesIds = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.split(',');
-            String faturaId = data.bill != null ? data.bill.id : data.charge.bill.id;
+            String faturaId = data?.bill?.id != null ? data.bill.id : data.charge.bill.id;
             System.debug('Fatura Id sendo verificada::: ' + faturaId);
-            System.debug('Campo de faturas já agregadas::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);       
+            System.debug('Campo de faturas já agregadas::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);
+            
+            if (casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c != null) {
+                return casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.contains(faturaId);
+            } else {
+                return false;
+            }
 
-            return casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.contains(faturaId); 
+             
                        
         } else {
             return false;
@@ -88,6 +94,24 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     //     update casoAbertoDeCobranca;
     // }
+
+    public void cancelarInformacoesDeCobranca() {
+
+        System.debug('Entrou para cancelar cobrança');
+
+        casoAbertoDeCobranca.QuantidadeDeFaturas__c -= 1;
+        casoAbertoDeCobranca.ValorTotalEmAtraso__c -= Decimal.valueOf(data.bill.charges[0].amount);
+
+        if (casoAbertoDeCobranca.QuantidadeDeFaturas__c == 0 && casoAbertoDeCobranca.ValorTotalEmAtraso__c == 0) {
+            casoAbertoDeCobranca.Status = CasePickListsValues.FINALIZADO;
+        }
+
+        atualizarVencimentoMaisAntigo();
+
+        criarPostagemNoChatter('Fatura Cancelada');
+
+        update casoAbertoDeCobranca;
+    }
 
     public void deduzirInformacoesDeCobranca() {
 
@@ -140,7 +164,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         System.debug('Entrou para postar no chatter');
 
-        String faturaId = data.bill != null ? data.bill.id : data.charge.bill.id;
+        String faturaId = data?.bill?.id != null ? data.bill.id : data.charge.bill.id;
 
         ChatterPostParaUsuarioConvidado__e event = new ChatterPostParaUsuarioConvidado__e();
 
@@ -150,12 +174,18 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
             event.Data_de_Vencimento__c              = data.charge.due_at.date();
             event.Valor__c                           = data.charge.amount;
             event.Status__c                          = 'Vencido';            
-        } else {
+        } else if (tipo == 'Pagamento') {
             event.ParentId__c                        = casoAbertoDeCobranca.Id;
             event.Fatura_Id__c                       = faturaId;
             event.Data_de_Vencimento__c              = data.bill.created_at.date();
             event.Valor__c                           = data.bill.amount;
             event.Status__c                          = 'Pagamento Efetuado';
+        } else {
+            event.ParentId__c                        = casoAbertoDeCobranca.Id;
+            event.Fatura_Id__c                       = faturaId;
+            event.Data_de_Vencimento__c              = data.bill.created_at.date();
+            event.Valor__c                           = data.bill.charges[0].amount;
+            event.Status__c                          = 'Fatura Cancelada';
         }
 
         Database.SaveResult result = EventBus.publish(event);       
@@ -165,18 +195,34 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         List<FeedItem> feedItems = new List<FeedItem>();
 
-        String dataDeVencimentoOuPagamento;
+        // String dataDeVencimentoOuPagamento;
+        String dataDoEvento;
         String numeroDaFatura;
 
-        for (ChatterPostParaUsuarioConvidado__e evento : eventos) {
+        for (ChatterPostParaUsuarioConvidado__e evento : eventos) {            
 
-            dataDeVencimentoOuPagamento = evento.Status__c == 'Vencido' ? 'Data de Vencimento' : 'Data do Pagamento';
-            numeroDaFatura = evento.Status__c == 'Vencido' ? 'Número da Fatura em Aberto' : 'Número da Fatura Paga';
+            switch on evento.Status__c {
+                when 'Vencido' {
+                    dataDoEvento = 'Data de Vencimento';
+                    numeroDaFatura = 'Número da Fatura em Aberto';
+                }
+                when 'Pagamento Efetuado' {
+                    dataDoEvento = 'Data do Pagamento';
+                    numeroDaFatura = 'Número da Fatura Paga';
+                }
+                when 'Fatura Cancelada' {
+                    dataDoEvento = 'Data de Cancelamento da Fatura';
+                    numeroDaFatura = 'Número da Fatura Cancelada';
+                }
+            }
+
+            // dataDeVencimentoOuPagamento = evento.Status__c == 'Vencido' ? 'Data de Vencimento' : 'Data do Pagamento';
+            // numeroDaFatura = evento.Status__c == 'Vencido' ? 'Número da Fatura em Aberto' : 'Número da Fatura Paga';
 
             FeedItem feed = new FeedItem();
             feed.ParentId = evento.ParentId__c;
             feed.IsRichText = true;
-            feed.Body = '<b>' + dataDeVencimentoOuPagamento + ': </b>' + String.valueOf(evento.Data_de_Vencimento__c.format('dd/MM/yyyy')) + '<p></p>'+
+            feed.Body = '<b>' + dataDoEvento + ': </b>' + String.valueOf(evento.Data_de_Vencimento__c.format('dd/MM/yyyy')) + '<p></p>'+
                     '<b>' + numeroDaFatura + ': </b>' + evento.Fatura_Id__c + '<p></p>' +
                     '<b> Valor da Fatura: </b>' + Decimal.valueOf(evento.Valor__c).setScale(2) + '<p></p>' +
                     '<b> Status: </b>' + evento.Status__c;
@@ -214,6 +260,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         public String id { get; set; }
         public String amount { get; set; }
         public Datetime created_at { get; set; }
+        public List<Charge> charges { get; set; }
         // public List<Charge> charges { get; set; }
 
         public Bill() {

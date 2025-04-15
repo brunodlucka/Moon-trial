@@ -17,7 +17,6 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
 
     public void execute(WebHookData webhookData) {
         System.debug('Webhook Data::: ' + webhookData);
-        Case casoAberto;
         Account conta;
 
         try {
@@ -27,7 +26,11 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
             List<String> retornoProcessos = new List<String>();
 
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
-            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
+
+            if (cobrancaRejeitadaUseCase.possuiRegistroCobrancaRejeitadaVindi(data.bill.id)) {
+                retornoProcessos.add('Cliente possuía uma cobrança que geraria caso em até 15 dias. O registro foi removido com sucesso.');
+                cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
+            }
 
             if(conta != null) {
 
@@ -36,15 +39,16 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
                     conta.Id
                 );
 
-                casoAberto = agregadorDeCobrancas.casoAbertoDeCobranca;
-
                 if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto) {
+
                     if (agregadorDeCobrancas.faturaJaAgregada) {
-                        agregadorDeCobrancas.deduzirInformacoesDeCobranca();
+                        agregadorDeCobrancas.cancelarInformacoesDeCobranca();
                         retornoProcessos.add('A fatura cancelada foi deduzida do caso de cobrança com sucesso.');
                     } else {
                         retornoProcessos.add('A fatura cancelada não fazia parte de um caso de cobrança existente.');
                     }
+
+                    this.log.setCasoId(agregadorDeCobrancas.casoAbertoDeCobranca.Id);
                 } else {
                     retornoProcessos.add('Não há caso de cobrança aberto para o cliente.');
                 }
@@ -54,7 +58,6 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
             System.debug('Exception WebHookFaturaCanceladaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
         } finally {
-            this.log.setCasoId(casoAberto?.Id);
             this.log.setContaId(conta?.Id);
             this.log.salvar();
         }
