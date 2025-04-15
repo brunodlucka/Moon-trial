@@ -1,32 +1,36 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ItensHotelaria__c.LayoutCompactoContatoComercialGeral</members>
-		<name>CompactLayout</name>
+		<members>AtribuirDiariasUseCase</members>
+		<members>AtribuirDiariasUseCaseTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>RevisaoDeNoShowUseCase</members>
+		<members>RevisaoDeNoShowUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c.CidadeOmnibeesFormula__c</members>
-		<members>Administracao_Hotelaria__c.EstadoOmnibeesFormula__c</members>
-		<members>Administracao_Hotelaria__c.UFOmnibeesFormula__c</members>
-		<members>ItensHotelaria__c.CargoContatoComercial__c</members>
-		<members>ItensHotelaria__c.DataNascimentoContatoComercial__c</members>
-		<members>ItensHotelaria__c.EmailContatoComercial__c</members>
-		<members>ItensHotelaria__c.NomeContatoComercial__c</members>
-		<members>ItensHotelaria__c.TelefoneContatoComercial__c</members>
+		<members>Case.ValorDeComplementoNaReserva__c</members>
+		<members>Case.ValorDeComplementoUtilizado__c</members>
+		<members>Resgate__c.MotivoPerdaoNoShow__c</members>
+		<members>Resgate__c.ValorOriginalDoComplemento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>PaginaDeRegistroContatoComercialGeral</members>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>ItensHotelaria__c.ContatoComercial</members>
-		<name>ListView</name>
+		<members>CasoScreenFlowRevisaoDeNoShow</members>
+		<name>Flow</name>
 	</types>
 	<types>
-		<members>ItensHotelaria__c.ContatoComercial</members>
-		<name>RecordType</name>
+		<members>MotivoPerdaoNoShow</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>atribuirDiarias</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>63.0</version>
 </Package>
