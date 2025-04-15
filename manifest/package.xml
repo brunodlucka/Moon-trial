@@ -1,40 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>InformativosDaHotelariaUseCase</members>
-		<members>InformativosDaHotelariaUseCaseTest</members>
-		<members>VoucherReservaPdfController</members>
-		<members>VoucherReservaPdfControllerTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>VoucherReservaPdf</members>
-		<name>ApexPage</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Layout_Compacto_Informativo_Geral</members>
-		<name>CompactLayout</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Data_de_inicio_do_informativo__c</members>
-		<members>ItensHotelaria__c.Data_de_termino_do_informativo__c</members>
-		<members>ItensHotelaria__c.Informativo__c</members>
+		<members>Item_de_resgate__c.Consideracoes_Finais__c</members>
+		<members>Item_de_resgate__c.Consultou_as_opcoes_disponiveis__c</members>
+		<members>Item_de_resgate__c.Detalhes_do_Motivo_da_Escolha__c</members>
+		<members>Item_de_resgate__c.Motivo_da_Escolha__c</members>
+		<members>Item_de_resgate__c.Nome_Fantasia__c</members>
+		<members>Item_de_resgate__c.Recomenda_a_inclusao_permanencia__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<members>Pagina_de_registro_Informativos_Geral</members>
+		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
 		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>listagemDeQuartosOmnibees</members>
-		<members>telaConsultaDetalhesReserva</members>
-		<members>telaInformarHospedesReserva</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Informativo</members>
-		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>
