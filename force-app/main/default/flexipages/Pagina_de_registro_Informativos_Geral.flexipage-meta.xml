@@ -35,7 +35,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Data_de_inicio_do_informativo__c</fieldItem>
                 <identifier>RecordData_de_inicio_do_informativo__cField</identifier>
@@ -45,7 +45,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Data_de_termino_do_informativo__c</fieldItem>
                 <identifier>RecordData_de_termino_do_informativo__cField</identifier>
@@ -59,7 +59,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>required</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Informativo__c</fieldItem>
                 <identifier>RecordInformativo__cField</identifier>
