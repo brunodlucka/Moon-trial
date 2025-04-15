@@ -35,5 +35,5 @@
 		<members>ItensHotelaria__c.Informativo</members>
 		<name>RecordType</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
