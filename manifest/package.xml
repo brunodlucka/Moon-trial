@@ -12,13 +12,16 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
+		<members>ItensHotelaria__c.Layout_Compacto_Informativo_Geral</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
 		<members>ItensHotelaria__c.Data_de_inicio_do_informativo__c</members>
 		<members>ItensHotelaria__c.Data_de_termino_do_informativo__c</members>
 		<members>ItensHotelaria__c.Informativo__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
 		<members>Pagina_de_registro_Informativos_Geral</members>
 		<name>FlexiPage</name>
 	</types>
