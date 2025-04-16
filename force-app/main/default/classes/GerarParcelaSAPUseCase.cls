@@ -185,9 +185,20 @@ public class GerarParcelaSAPUseCase {
 
             Contrato_Pai__c cp = new ContratoPaiRepository().obterPor(conta.Id);
 
-            Date dataVencimento;
-            if (cp?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) dataVencimento = cp.DataDoProvavelVencimento__c;
-            else dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+
+            if (cp?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) {
+                DiasDebitoAdd__c diasDebitoSLA = DiasDebitoAdd__c.getInstance();
+
+                switch on cp.Banco__c {
+                    when 'santander' { dataVencimento.addDays(diasDebitoSLA.Santander__c.intValue()); }
+                    when 'caixa' { dataVencimento.addDays(diasDebitoSLA.Caixa__c.intValue()); }
+                    when 'banco_de_brasilia' { dataVencimento.addDays(diasDebitoSLA.BancoDeBrasilia__c.intValue()); }
+                    when 'banco_do_brasil' { dataVencimento.addDays(diasDebitoSLA.BancoDoBrasil__c.intValue()); }
+                    when 'bradesco' { dataVencimento.addDays(diasDebitoSLA.Bradesco__c.intValue()); }
+                    when 'itau' { dataVencimento.addDays(diasDebitoSLA.Itau__c.intValue()); }
+                }
+            }
 
             Decimal valorUnidade = (linha.SBQQ__NetPrice__c / linha.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
             this.valorMensalVindi = valorUnidade * linha.SBQQ__Quantity__c;

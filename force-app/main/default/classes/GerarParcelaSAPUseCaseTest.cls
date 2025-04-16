@@ -67,6 +67,17 @@ public class GerarParcelaSAPUseCaseTest {
         requests.add(request);
 
         insert requests;
+
+        DiasDebitoAdd__c slaProcessamentoBancario = new DiasDebitoAdd__c();
+
+        slaProcessamentoBancario.Itau__c = 6;
+        slaProcessamentoBancario.BancoDoBrasil__c = 4;
+        slaProcessamentoBancario.Bradesco__c = 4;
+        slaProcessamentoBancario.BancoDeBrasilia__c = 3;
+        slaProcessamentoBancario.Santander__c = 3;
+        slaProcessamentoBancario.Caixa__c = 3;
+
+        insert slaProcessamentoBancario;
     }
 
     @isTest 
