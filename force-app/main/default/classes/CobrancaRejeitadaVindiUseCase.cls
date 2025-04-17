@@ -18,7 +18,7 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         }
     }
 
-    public void criarCasoDeInadimplencia(List<CobrancaRejeitadaVindi__b> cobrancasRejeitadasLista){
+    public void criarCasoDeInadimplencia(List<CobrancaRejeitadaVindi__b> cobrancasRejeitadasLista) {
         List<CobrancaRejeitadaVindi__b> registrosParaExcluir = new List<CobrancaRejeitadaVindi__b>();
         AdministracaodeAssuntosRepository admAssuntoRepo     = new AdministracaodeAssuntosRepository();
         Map<String,Protocolo__c> protocoloMap                = new Map<String,Protocolo__c>();
@@ -32,39 +32,55 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         Administracao_de_Assuntos__c assunto = admAssuntoRepo.obterPor(WebHookEventType.CHARGE_REJECTED);
         Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
 
-        for(CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista){
+        for(CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista) {
 
-            contasIds.add(cobranca.Conta__r.Id);            
+            AgregarInformacoesDeCobrancaUseCase.Data data = new AgregarInformacoesDeCobrancaUseCase.Data();
+            data.charge.bill.id = cobranca.IdVindiFatura__c;
+            data.charge.amount  = String.valueOf(cobranca.ValorDaFatura__c);
+            data.charge.due_at  = cobranca.VencimentoDaFatura__c.date();
 
-            Protocolo__c protocoloInadimplencia = new Protocolo__c();
-            protocoloInadimplencia.Conta__c = cobranca.Conta__r.Id;
-            protocoloMap.put(cobranca.Conta__r.Id,protocoloInadimplencia);
+            AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, cobranca.Conta__r.Id);
 
-            Case casoInadimplencia    = new Case();
+            if (agregador.possuiCasoDeCobrancaAberto) {
 
-            casoInadimplencia.Status                             = CasePickListsValues.NOVO;
-            casoInadimplencia.Origin                             = CasePickListsValues.AUTOMATICO;
-            casoInadimplencia.Tipo_de_atendimento__c             = CasePickListsValues.ATIVO;
-            casoInadimplencia.Categoria__c                       = CasePickListsValues.AUTOMATICO;
-            casoInadimplencia.RecordTypeId                       = CasoTipoDeRegistro.COBRANCA;
-            casoInadimplencia.Assunto__c                         = assunto.Id;
-            casoInadimplencia.AccountId                          = cobranca.Conta__r.Id;
-            casoInadimplencia.Id_Fatura_Vindi__c                 = cobranca.IdVindiFatura__c;
-            casoInadimplencia.Valor_da_Fatura__c                 = cobranca.ValorDaFatura__c;
-            casoInadimplencia.Vencimento_da_fatura__c            = cobranca.VencimentoDaFatura__c.date();
-            casoInadimplencia.Forma_de_pagamento__c              = cobranca.FormaDePagamento__c;
-            casoInadimplencia.Description                        = cobranca.MensagemDoGateway__c;
-            casoInadimplencia.OwnerId                            = filaId;
-            casoInadimplencia.QuantidadeDeFaturas__c             = 1;
-            casoInadimplencia.ValorTotalEmAtraso__c              = cobranca.ValorDaFatura__c;
-            casoInadimplencia.VencimentoDaFaturaMaisAntiga__c    = cobranca.VencimentoDaFatura__c.date();
-            casoInadimplencia.Ids_Faturas_Inadimplentes_Vindi__c = cobranca.IdVindiFatura__c + '#' + String.valueOf(cobranca.VencimentoDaFatura__c.date()).removeEnd(' 00:00:00') + ',';
+                if (agregador.faturaJaAgregada) {
+                    continue;
+                } else {
+                    agregador.agregarInformacoesDeCobranca();
+                    adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
+                }
+            } else {
 
-            casos.add(casoInadimplencia);
+                contasIds.add(cobranca.Conta__r.Id);            
+    
+                Protocolo__c protocoloInadimplencia = new Protocolo__c();
+                protocoloInadimplencia.Conta__c = cobranca.Conta__r.Id;
+                protocoloMap.put(cobranca.Conta__r.Id,protocoloInadimplencia);
+    
+                Case casoInadimplencia    = new Case();
+    
+                casoInadimplencia.Status                             = CasePickListsValues.NOVO;
+                casoInadimplencia.Origin                             = CasePickListsValues.AUTOMATICO;
+                casoInadimplencia.Tipo_de_atendimento__c             = CasePickListsValues.ATIVO;
+                casoInadimplencia.Categoria__c                       = CasePickListsValues.AUTOMATICO;
+                casoInadimplencia.RecordTypeId                       = CasoTipoDeRegistro.COBRANCA;
+                casoInadimplencia.Assunto__c                         = assunto.Id;
+                casoInadimplencia.AccountId                          = cobranca.Conta__r.Id;
+                casoInadimplencia.Id_Fatura_Vindi__c                 = cobranca.IdVindiFatura__c;
+                casoInadimplencia.Valor_da_Fatura__c                 = cobranca.ValorDaFatura__c;
+                casoInadimplencia.Vencimento_da_fatura__c            = cobranca.VencimentoDaFatura__c.date();
+                casoInadimplencia.Forma_de_pagamento__c              = cobranca.FormaDePagamento__c;
+                casoInadimplencia.Description                        = cobranca.MensagemDoGateway__c;
+                casoInadimplencia.OwnerId                            = filaId;
+                casoInadimplencia.QuantidadeDeFaturas__c             = 1;
+                casoInadimplencia.ValorTotalEmAtraso__c              = cobranca.ValorDaFatura__c;
+                casoInadimplencia.VencimentoDaFaturaMaisAntiga__c    = cobranca.VencimentoDaFatura__c.date();
+                casoInadimplencia.Ids_Faturas_Inadimplentes_Vindi__c = cobranca.IdVindiFatura__c + '#' + String.valueOf(cobranca.VencimentoDaFatura__c.date()).removeEnd(' 00:00:00') + ',';
+    
+                casos.add(casoInadimplencia);
 
-            CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
-            registroParaExcluir.IdVindiFatura__c = cobranca.IdVindiFatura__c;
-            registrosParaExcluir.add(registroParaExcluir);
+                adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
+            }
         }
 
         Map<String, Contact> contatoMap = contactRepo.obterMapPorIdsConta(contasIds);
@@ -101,6 +117,13 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         }
     }
 
+    public static void adicionarRegistroParaExclusao(List<CobrancaRejeitadaVindi__b> registrosParaExcluir, String idVindiFatura) {
+        CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
+        registroParaExcluir.IdVindiFatura__c = idVindiFatura;
+        registrosParaExcluir.add(registroParaExcluir);
+
+    }
+
     public void buscarRegistrosDeCobrancaParaExcluir(String idFatura){
         List<CobrancaRejeitadaVindi__b> cobrancaRejeitadaLista = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idFatura];
 
@@ -109,5 +132,10 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
 
     private void enfileirarExclusaoDeRegistros(List<CobrancaRejeitadaVindi__b> cobrancasRejeitadasLista){
         System.enqueueJob(new CobrancaRejeitadaVindiUseCase(cobrancasRejeitadasLista));
+    }
+
+    public Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi) {
+        List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
+        return (cobrancaRegeitadaVindi.size() > 0);
     }
 }

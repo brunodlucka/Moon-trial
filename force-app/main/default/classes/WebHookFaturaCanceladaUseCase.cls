@@ -6,41 +6,60 @@
  */
 public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
     private CaseRepository caseRepo;
+    private AccountRepository accountRepo;
     Log log;
 
     public WebHookFaturaCanceladaUseCase() {
         this.caseRepo = new CaseRepository();
+        this.accountRepo = new AccountRepository();
         this.log = new Log();
     }
 
     public void execute(WebHookData webhookData) {
-        Case casoAberto;
+        Account conta;
+        Case caso;
 
         try {
             Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
-            casoAberto = this.caseRepo.obterCasoDeCobrancaManualViaIdFatura(data.bill.id);
+            conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
+            List<String> retornoProcessos = new List<String>();
 
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
-            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
 
-            if (casoAberto == null) { 
-                throw new GenericException(String.format('Não foi encontrado nenhum caso aberto de cobrança manual com o Id de fatura {0}', 
-                                                        new List<String> { data.bill.id })); 
+            if (cobrancaRejeitadaUseCase.possuiRegistroCobrancaRejeitadaVindi(data.bill.id)) {
+                retornoProcessos.add('Cliente possuía uma cobrança que geraria caso em até 15 dias. O registro foi removido com sucesso.');
+                cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
             }
 
-            casoAberto.Status = CasePickListsValues.FINALIZADO;
-            casoAberto.Caso_finalizado_pelo_webhook__c = true;
-            casoAberto.OwnerId = casoAberto?.OwnerId ?? new UserRepository().obterUsuarioParaFinalizarCaso().Id;
-            casoAberto.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_FATURA_CANCELADA;
-            this.caseRepo.atualizar(casoAberto);
+            if(conta != null) {
 
-            this.log.add(LogTipo.WEBHOOK_FATURA_CANCELADA, webhookData.event.data, 'O caso foi finalizado com sucesso');
+                AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(
+                    webhookData.event.data, 
+                    conta.Id
+                );
+
+                if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto) {
+
+                    if (agregadorDeCobrancas.faturaJaAgregada) {
+                        agregadorDeCobrancas.cancelarInformacoesDeCobranca();
+                        retornoProcessos.add('A fatura cancelada foi deduzida do caso de cobrança com sucesso.');
+                        caso = agregadorDeCobrancas.casoAbertoDeCobranca;
+                    } else {
+                        retornoProcessos.add('A fatura cancelada não fazia parte de um caso de cobrança existente.');
+                    }
+
+                    
+                } else {
+                    retornoProcessos.add('Não há caso de cobrança aberto para o cliente.');
+                }
+            }
+            this.log.add(LogTipo.WEBHOOK_FATURA_CANCELADA, webhookData.event.data, String.join(retornoProcessos, ' '));
         } catch (Exception ex) {
             System.debug('Exception WebHookFaturaCanceladaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
         } finally {
-            this.log.setCasoId(casoAberto?.Id);
-            this.log.setContaId(casoAberto?.AccountId);
+            this.log.setContaId(conta?.Id);
+            this.log.setCasoId(caso?.Id);
             this.log.salvar();
         }
     }
@@ -50,6 +69,11 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
     }
 
     public class Bill {
+        public String id { get; set; }
+        public Customer customer { get; set; }
+    }
+
+    public class Customer {
         public String id { get; set; }
     }
 }
