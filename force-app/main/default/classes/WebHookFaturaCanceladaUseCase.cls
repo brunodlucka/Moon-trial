@@ -16,12 +16,11 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
     }
 
     public void execute(WebHookData webhookData) {
-        System.debug('Webhook Data::: ' + webhookData);
         Account conta;
+        Case caso;
 
         try {
             Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
-            System.debug('DATA::: ' + data);
             conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
             List<String> retornoProcessos = new List<String>();
 
@@ -44,11 +43,12 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
                     if (agregadorDeCobrancas.faturaJaAgregada) {
                         agregadorDeCobrancas.cancelarInformacoesDeCobranca();
                         retornoProcessos.add('A fatura cancelada foi deduzida do caso de cobrança com sucesso.');
+                        caso = agregadorDeCobrancas.casoAbertoDeCobranca;
                     } else {
                         retornoProcessos.add('A fatura cancelada não fazia parte de um caso de cobrança existente.');
                     }
 
-                    this.log.setCasoId(agregadorDeCobrancas.casoAbertoDeCobranca.Id);
+                    
                 } else {
                     retornoProcessos.add('Não há caso de cobrança aberto para o cliente.');
                 }
@@ -59,6 +59,7 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.setContaId(conta?.Id);
+            this.log.setCasoId(caso?.Id);
             this.log.salvar();
         }
     }

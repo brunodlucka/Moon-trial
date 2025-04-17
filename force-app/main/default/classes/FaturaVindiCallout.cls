@@ -182,9 +182,6 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         BillResponse faturaResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
-        System.debug('faturaResponse...');
-        System.debug(faturaResponse);
-
         return faturaResponse;
     }
 
@@ -320,7 +317,6 @@ public class FaturaVindiCallout extends BaseCallOut {
         public LastTransaction last_transaction { get; set; }
 
         public Boolean isCobrancaBoleto() {
-            System.debug('PAYMENT METHOD::: ' + payment_method.type);
             return 
             VindiUtils.PaymentTypeBankSlip.equalsIgnoreCase(payment_method.type) 
             || 

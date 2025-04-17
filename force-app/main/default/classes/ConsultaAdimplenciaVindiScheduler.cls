@@ -12,27 +12,18 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
             Integer quantidadeDiasDataFinalConsultaBoleto = ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto();
             Date dataCompensacaoBoleto = Date.today().addDays(-quantidadeDiasCompensacaoBoleto);
             Date dataFinalConsultaBoleto = Date.today().addDays(-quantidadeDiasDataFinalConsultaBoleto);
-            // Date dataCompensacaoBoleto = Date.today().addDays(-2);
-            // Date dataFinalConsultaBoleto = Date.today();
             String URL_API_CONSULTA_INADIMPLENCIA_VINDI = 'due_at%3C={0}+AND+due_at%3E{1}+AND+payment_method_id={2}+AND+status=pending';
-            System.debug('URL API::: ' + URL_API_CONSULTA_INADIMPLENCIA_VINDI);
             String idMetodoPagamento = String.valueOf(ConfiguracaoEmpresaUtils.obterIdMetodoPagamento());
             String consultaUrl = String.format(URL_API_CONSULTA_INADIMPLENCIA_VINDI, new String[]{dataCompensacaoBoleto.format(),dataFinalConsultaBoleto.format(), idMetodoPagamento});
-            System.debug('Consulta URL::: ' + consultaUrl);
             
             FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
             FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarFaturasVindi(consultaUrl);
 
             if(resposta.bills.isEmpty()) { return; }
             
-            System.debug('Resposta Vindi: ' + resposta);
-            
             List<String> idClienteVindiList = obterIdsClienteVindi(resposta.bills);
-            System.debug('IdClienteVindiList::: ' + idClienteVindiList);
             List<String> idFaturaVindiList = obterIdsFaturaVindi(resposta.bills);
-            System.debug('idFaturaVindiList::: ' + idFaturaVindiList);
             List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList WITH SECURITY_ENFORCED];
-            System.debug('Conta List::: ' + contaList);
             List<Case> casoList = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :idFaturaVindiList WITH SECURITY_ENFORCED];
             Map<String, Account> contaPorCustomerIdVindiMap = obterContaPorCustomerIdVindi(contaList);
             AdministracaodeAssuntosRepository AdministracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
@@ -102,7 +93,6 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
             casosPorContaMap.get(caso.AccountId).add(caso);
         }
-        System.debug('Map de casos abertos por conta: ' + casosPorContaMap);
         return casosPorContaMap;
     }
 
@@ -150,14 +140,10 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
         CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
 
         for(FaturaVindiCallout.BillExtension fatura : bills) {
-            System.debug('Entrei no for da fatura');
 
             for(FaturaVindiCallout.Charge charge : fatura.charges) {
-                System.debug('Entrei no for da charge');
 
                 Account conta = contaPorCustomerIdVindiMap.get(String.valueOf(fatura.customer.id));
-                System.debug('Conta::: ' + conta);
-                System.debug('Charge payment method::: ' + charge.payment_method);
 
                 if(charge.isCobrancaBoleto() && conta != null) {
 
@@ -169,15 +155,13 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
                     AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta.Id);
 
                     if(agregador.possuiCasoDeCobrancaAberto) {
+                        
                         if(agregador.faturaJaAgregada) {
-                            System.debug('Fatura já agregada, continue');
                             continue;
                         } else {
                             agregador.agregarInformacoesDeCobranca();
                         }
                     } else {
-
-                        System.debug('Boleto, entrei para criar caso');
                         
                         if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
                             criarProtocolo(protocoloList, conta);

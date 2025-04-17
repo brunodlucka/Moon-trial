@@ -75,8 +75,6 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
     
         private void criarCasoDeInadimplencia() {
 
-            System.debug('CobrancaRejeitada JsonWebHook::: ' + jsonWebHook);
-
             AgregarInformacoesDeCobrancaUseCase agregadorDeCobrancas = new AgregarInformacoesDeCobrancaUseCase(jsonWebHook, conta.Id);
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaVindiUseCase = new CobrancaRejeitadaVindiUseCase();
 

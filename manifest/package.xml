@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
+		<members>AgregarInformacoesDeCobrancaUseCase</members>
+		<members>AgregarInformacoesDeCobrancaUseCaseTest</members>
+		<members>Balde9339</members>
+		<members>Balde9339Teste</members>
+		<members>BatchCobrancaRejeitadaVindiTest</members>
+		<members>CobrancaRejeitadaVindiUseCase</members>
+		<members>ConsultaAdimplenciaVindiScheduler</members>
+		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
+		<members>WebHookCobrancaCanceladaUseCase</members>
+		<members>WebHookCobrancaCanceladaUseCaseTest</members>
+		<members>WebHookCobrancaRejeitadaUseCase</members>
+		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>WebHookFaturaCanceladaUseCase</members>
+		<members>WebHookFaturaCanceladaUseCaseTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c.AmenidadesSimplificadas__c</members>
+		<members>Account.DevePassarPorBalde__c</members>
+		<members>Account.JaPassouPorBalde__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<name>FlexiPage</name>
+		<members>GetBillsResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>63.0</version>
 </Package>

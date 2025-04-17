@@ -53,7 +53,6 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                     agregadorDeCobrancas.deduzirInformacoesDeCobranca();
 
                     retornoProcessos.add('Fatura deduzida do caso de inadimplência.');
-                    System.debug('Log Caso::: ' + agregadorDeCobrancas.casoAbertoDeCobranca + ' / ' + agregadorDeCobrancas.casoAbertoDeCobranca.Id);
                     this.log.setCasoId(agregadorDeCobrancas.casoAbertoDeCobranca.Id);
                 }
             }

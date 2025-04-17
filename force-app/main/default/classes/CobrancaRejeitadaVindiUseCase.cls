@@ -18,33 +18,6 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         }
     }
 
-    // public Map<Id, List<String>> obterMapaDeFaturasAgregadasPorConta(List<CobrancaRejeitadaVindi__b> cobrancasRejeitadasLista) {
-
-    //     Set<Id> contasIds = new Set<Id>();
-    //     for (CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista) {
-    //         contasIds.add(cobranca.Conta__r.Id);
-    //     }
-
-    //     List<Case> casosAbertosDeCobranca = caseRepo.obterCasosNaoFinalizadosCobrancaManualPor(contasIds);
-
-    //     Map<Id, List<String>> faturasAgregadasPorContaMap = new Map<Id, List<String>>();
-
-    //     for (Case casoAbertoDeCobranca : casosAbertosDeCobranca) {
-
-    //         if (!faturasAgregadasPorContaMap.containsKey(casoAbertoDeCobranca.AccountId)) {
-    //             faturasAgregadasPorContaMap.put(casoAbertoDeCobranca.AccountId, new List<String>());
-    //         }
-
-    //         List<String> listaDeFaturasAgregadas = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c.split(',');
-
-    //         for (String faturaAgregada : listaDeFaturasAgregadas) {
-    //             faturasAgregadasPorContaMap.get(casoAbertoDeCobranca.AccountId).add(faturaAgregada.substringBefore('#'));
-    //         }
-    //     }
-
-    //     return faturasAgregadasPorContaMap;
-    // }
-
     public void criarCasoDeInadimplencia(List<CobrancaRejeitadaVindi__b> cobrancasRejeitadasLista) {
         List<CobrancaRejeitadaVindi__b> registrosParaExcluir = new List<CobrancaRejeitadaVindi__b>();
         AdministracaodeAssuntosRepository admAssuntoRepo     = new AdministracaodeAssuntosRepository();
@@ -59,38 +32,24 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
         Administracao_de_Assuntos__c assunto = admAssuntoRepo.obterPor(WebHookEventType.CHARGE_REJECTED);
         Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
 
-        // Map<Id, List<String>> faturasAgregadasPorContaMap = obterMapaDeFaturasAgregadasPorConta(cobrancasRejeitadasLista);
-
         for(CobrancaRejeitadaVindi__b cobranca : cobrancasRejeitadasLista) {
 
-            // AgregarInformacoesDeCobrancaUseCase.Charge charge = new AgregarInformacoesDeCobrancaUseCase.Charge();
-            // System.debug('Charge antes de preencher::: ' + charge);
-            // charge.bill.id = cobranca.IdVindiFatura__c;
-            // charge.amount  = String.valueOf(cobranca.ValorDaFatura__c);
-            // charge.due_at  = cobranca.VencimentoDaFatura__c.date();
-            // System.debug('Charge depois de preencher::: ' + charge);
-
             AgregarInformacoesDeCobrancaUseCase.Data data = new AgregarInformacoesDeCobrancaUseCase.Data();
-            System.debug('CobrancaRejeitadaVindiUseCase DATA antes de preencher::: ' + data);
             data.charge.bill.id = cobranca.IdVindiFatura__c;
             data.charge.amount  = String.valueOf(cobranca.ValorDaFatura__c);
             data.charge.due_at  = cobranca.VencimentoDaFatura__c.date();
 
-            System.debug('CobrancaRejeitadaVindiUseCase DATA depois de preencher::: ' + data);
-
             AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, cobranca.Conta__r.Id);
 
             if (agregador.possuiCasoDeCobrancaAberto) {
+
                 if (agregador.faturaJaAgregada) {
-                    System.debug('CobrancaRejeitadaVindiUseCase continue');
                     continue;
                 } else {
-                    System.debug('CobrancaRejeitadaVindiUseCase entrou para agregar');
                     agregador.agregarInformacoesDeCobranca();
                     adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
                 }
             } else {
-                System.debug('CobrancaRejeitadaVindiUseCase entrou para criar caso');
 
                 contasIds.add(cobranca.Conta__r.Id);            
     
@@ -121,10 +80,6 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
                 casos.add(casoInadimplencia);
 
                 adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
-    
-                // CobrancaRejeitadaVindi__b registroParaExcluir = new CobrancaRejeitadaVindi__b();
-                // registroParaExcluir.IdVindiFatura__c = cobranca.IdVindiFatura__c;
-                // registrosParaExcluir.add(registroParaExcluir);
             }
         }
 

@@ -1,7 +1,6 @@
 public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     Data data;
-    // Account conta;
     public Case casoAbertoDeCobranca;
     public Boolean possuiCasoDeCobrancaAberto;
     public Boolean faturaJaAgregada;
@@ -18,25 +17,12 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         this.faturaJaAgregada = verificarFaturaJaAgregada();
     }
 
-    // public AgregarInformacoesDeCobrancaUseCase(Id contaId, String faturaId) {
-    //     this.caseRepo = new CaseRepository();
-    //     this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(contaId);
-    //     this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
-    //     this.faturaParaAgregar = faturaId;
-    //     this.faturaJaAgregada = verificarFaturaJaAgregada();
-    // }
-
     public AgregarInformacoesDeCobrancaUseCase(String jsonWebHook, Id contaId) {
         this.data = (Data) JSON.deserialize(jsonWebHook, Data.class);
-        System.debug('DATA::: ' + data);
-        // this.conta = conta;
         this.caseRepo = new CaseRepository();
         this.casoAbertoDeCobranca = caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(contaId);
-        System.debug('casoAbertoDeCobranca::: ' + casoAbertoDeCobranca);
         this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
-        System.debug('possuiCasoDeCobrancaAberto::: ' + possuiCasoDeCobrancaAberto);
         this.faturaJaAgregada = verificarFaturaJaAgregada();
-        System.debug('faturaJaAgregada::: ' + faturaJaAgregada);
     }
 
     public Boolean possuiCasoDeCobrancaAberto() {
@@ -47,10 +33,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         if (casoAbertoDeCobranca != null) {
 
-            // List<String> faturasInadimplentesIds = casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.split(',');
             String faturaId = data?.bill?.id != null ? data.bill.id : data.charge.bill.id;
-            System.debug('Fatura Id sendo verificada::: ' + faturaId);
-            System.debug('Campo de faturas já agregadas::: ' + casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c);
             
             if (casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c != null) {
                 return casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c?.contains(faturaId);
@@ -58,16 +41,12 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
                 return false;
             }
 
-             
-                       
         } else {
             return false;
         }        
     }
 
     public void agregarInformacoesDeCobranca() {
-
-        System.debug('Entrou para agregar cobrança');
 
         Date vencimentoDaFatura = data.charge.due_at.date();
 
@@ -81,41 +60,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         update casoAbertoDeCobranca;
     }
 
-    // public void agregarInformacoesDeCobranca(Date vencimento, Decimal valor, String idVindi) {
-
-    //     Date vencimentoDaFatura = vencimento;
-
-    //     casoAbertoDeCobranca.QuantidadeDeFaturas__c += 1;
-    //     casoAbertoDeCobranca.ValorTotalEmAtraso__c += Decimal.valueOf(valor);
-    //     casoAbertoDeCobranca.Ids_Faturas_Inadimplentes_Vindi__c += idVindi + '#' + String.valueOf(vencimentoDaFatura).removeEnd(' 00:00:00') + ',';
-    //     casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c = vencimentoDaFatura < casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c ? vencimentoDaFatura : casoAbertoDeCobranca.VencimentoDaFaturaMaisAntiga__c;
-
-    //     criarPostagemNoChatter('Cobrança');
-
-    //     update casoAbertoDeCobranca;
-    // }
-
-    public void cancelarInformacoesDeCobranca() {
-
-        System.debug('Entrou para cancelar cobrança');
-
-        casoAbertoDeCobranca.QuantidadeDeFaturas__c -= 1;
-        casoAbertoDeCobranca.ValorTotalEmAtraso__c -= Decimal.valueOf(data.bill.charges[0].amount);
-
-        if (casoAbertoDeCobranca.QuantidadeDeFaturas__c == 0 && casoAbertoDeCobranca.ValorTotalEmAtraso__c == 0) {
-            casoAbertoDeCobranca.Status = CasePickListsValues.FINALIZADO;
-        }
-
-        atualizarVencimentoMaisAntigo();
-
-        criarPostagemNoChatter('Fatura Cancelada');
-
-        update casoAbertoDeCobranca;
-    }
-
     public void deduzirInformacoesDeCobranca() {
-
-        System.debug('Entrou para deduzir cobrança');
 
         casoAbertoDeCobranca.QuantidadeDeFaturas__c -= 1;
         casoAbertoDeCobranca.ValorTotalEmAtraso__c -= Decimal.valueOf(data.bill.amount);
@@ -127,6 +72,22 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         atualizarVencimentoMaisAntigo();
 
         criarPostagemNoChatter('Pagamento');
+
+        update casoAbertoDeCobranca;
+    }
+
+    public void cancelarInformacoesDeCobranca() {
+
+        casoAbertoDeCobranca.QuantidadeDeFaturas__c -= 1;
+        casoAbertoDeCobranca.ValorTotalEmAtraso__c -= Decimal.valueOf(data.bill.charges[0].amount);
+
+        if (casoAbertoDeCobranca.QuantidadeDeFaturas__c == 0 && casoAbertoDeCobranca.ValorTotalEmAtraso__c == 0) {
+            casoAbertoDeCobranca.Status = CasePickListsValues.FINALIZADO;
+        }
+
+        atualizarVencimentoMaisAntigo();
+
+        criarPostagemNoChatter('Fatura Cancelada');
 
         update casoAbertoDeCobranca;
     }
@@ -162,8 +123,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     public void criarPostagemNoChatter(String tipo) {
 
-        System.debug('Entrou para postar no chatter');
-
         String faturaId = data?.bill?.id != null ? data.bill.id : data.charge.bill.id;
 
         ChatterPostParaUsuarioConvidado__e event = new ChatterPostParaUsuarioConvidado__e();
@@ -195,7 +154,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         List<FeedItem> feedItems = new List<FeedItem>();
 
-        // String dataDeVencimentoOuPagamento;
         String dataDoEvento;
         String numeroDaFatura;
 
@@ -216,9 +174,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
                 }
             }
 
-            // dataDeVencimentoOuPagamento = evento.Status__c == 'Vencido' ? 'Data de Vencimento' : 'Data do Pagamento';
-            // numeroDaFatura = evento.Status__c == 'Vencido' ? 'Número da Fatura em Aberto' : 'Número da Fatura Paga';
-
             FeedItem feed = new FeedItem();
             feed.ParentId = evento.ParentId__c;
             feed.IsRichText = true;
@@ -236,7 +191,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     public class Data {
         public Charge charge { get; set; }
         public Bill bill { get; set; }
-        // public String id { get; set; }
 
         public Data() {
             this.charge = new AgregarInformacoesDeCobrancaUseCase.Charge();
@@ -261,7 +215,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         public String amount { get; set; }
         public Datetime created_at { get; set; }
         public List<Charge> charges { get; set; }
-        // public List<Charge> charges { get; set; }
 
         public Bill() {
             this.id = null;
