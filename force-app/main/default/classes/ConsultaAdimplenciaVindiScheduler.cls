@@ -6,7 +6,7 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
     @TestVisible
     @Future(callout=true)
-    public static void executeAsync() {
+    private static void executeAsync() {
         try {
             Integer quantidadeDiasCompensacaoBoleto = ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto();
             Integer quantidadeDiasDataFinalConsultaBoleto = ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto();

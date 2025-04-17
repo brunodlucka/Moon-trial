@@ -4,7 +4,6 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
     public Case casoAbertoDeCobranca;
     public Boolean possuiCasoDeCobrancaAberto;
     public Boolean faturaJaAgregada;
-    String faturaParaAgregar;
     CaseRepository caseRepo;
 
     public AgregarInformacoesDeCobrancaUseCase() {}

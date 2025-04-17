@@ -23,8 +23,6 @@ public without sharing class BatchCobrancaRejeitadaVindi implements Database.Bat
             if(cobranca.DataParaCriacaoDoCaso__c <= System.today()){
                 cobrancasQueDevemCriarCaso.add(cobranca);
             }
-
-            cobrancasQueDevemCriarCaso.add(cobranca);
         }
 
         if(cobrancasQueDevemCriarCaso.size() > 0){
