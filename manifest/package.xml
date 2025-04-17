@@ -8,6 +8,7 @@
 	<types>
 		<members>Carta_de_Credito__c.ValorResgatadoAnterior__c</members>
 		<members>Carta_de_Credito__c.Valor_resgatado__c</members>
+		<members>Item_de_manutencao__c.DataCriacaoVindi__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>63.0</version>
