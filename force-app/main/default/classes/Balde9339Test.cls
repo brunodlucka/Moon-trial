@@ -1,5 +1,5 @@
 @isTest
-public without sharing class Balde9339Teste {
+public without sharing class Balde9339Test {
 
     @TestSetup
     static void makeData() {
