@@ -126,7 +126,7 @@ public class RevisaoDeNoShowUseCase {
                 Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
                 
     
-                if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+                if (resgates.size() > 0 && resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) new GerarPedidoReservaSAPUseCase(resgates).executar();
             }
 
             if(cartaId != null && retornoCarta != null){

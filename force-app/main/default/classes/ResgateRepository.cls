@@ -276,8 +276,7 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE Id = :resgateId
                 AND CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
-                AND Administracao_Hotelaria__r.Name != null
-                AND Status__c = :ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL];
+                AND Administracao_Hotelaria__r.Name != null];
     }
 
     // Query utilizada para gerar os pedidos de venda, baseado numa lista de resgates populado pelo método obterResgatesParaGerarPedidoDeVenda da classe AssetRepository
