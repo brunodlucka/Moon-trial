@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContatoComercial</fullName>
+    <columns>NAME</columns>
+    <columns>Hotel__c</columns>
+    <columns>NomeContatoComercial__c</columns>
+    <columns>CargoContatoComercial__c</columns>
+    <columns>EmailContatoComercial__c</columns>
+    <columns>TelefoneContatoComercial__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>ItensHotelaria__c.ContatoComercial</value>
+    </filters>
+    <label>Contato Comercial</label>
+</ListView>

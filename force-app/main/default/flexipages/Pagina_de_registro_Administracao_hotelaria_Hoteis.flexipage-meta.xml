@@ -253,10 +253,30 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Email_Hotel_Omnibees__c</fieldItem>
-                <identifier>RecordEmail_Hotel_Omnibees_cField</identifier>
+                <fieldItem>Record.CidadeOmnibeesFormula__c</fieldItem>
+                <identifier>RecordCidadeOmnibeesFormula_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.EstadoOmnibeesFormula__c</fieldItem>
+                <identifier>RecordEstadoOmnibeesFormula_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.UFOmnibeesFormula__c</fieldItem>
+                <identifier>RecordUFOmnibeesFormula_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-41460473-abf3-47d3-b400-b525315bdb08</name>
@@ -271,6 +291,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Localizacao__c</fieldItem>
                 <identifier>RecordLocalizacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Email_Hotel_Omnibees__c</fieldItem>
+                <identifier>RecordEmail_Hotel_Omnibees_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -427,10 +457,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Amenidades__c</fieldItem>
-                <identifier>RecordAmenidades_cField</identifier>
+                <fieldItem>Record.AmenidadesSimplificadas__c</fieldItem>
+                <identifier>RecordAmenidadesSimplificadas_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-a5d974ff-3d96-4405-b43b-a0f7ab258d7d</name>
@@ -917,6 +947,74 @@
                 </componentInstanceProperties>
                 <componentName>lst:dynamicRelatedList</componentName>
                 <identifier>lst_dynamicRelatedList2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>adminFilters</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>RECORDTYPE|EQUALS|[&quot;ContatoComercial&quot;]</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>maxRecordsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Administracao_Hotelaria__c.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>Visitas_tecnicas__r</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListDisplayType</name>
+                    <value>ADVGRID</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListFieldAliases</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>NAME</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>NomeContatoComercial__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>CargoContatoComercial__c</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListLabel</name>
+                    <value>Contato Comercial</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldAlias</name>
+                    <value>CREATED_DATE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>sortFieldOrder</name>
+                    <value>Descending</value>
+                </componentInstanceProperties>
+                <componentName>lst:dynamicRelatedList</componentName>
+                <identifier>lst_dynamicRelatedList4</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
