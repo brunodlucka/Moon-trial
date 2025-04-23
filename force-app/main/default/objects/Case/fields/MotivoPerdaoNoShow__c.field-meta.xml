@@ -10,6 +10,18 @@
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
-        <valueSetName>MotivoPerdaoNoShow</valueSetName>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Autorizado pelo hotel</fullName>
+                <default>false</default>
+                <label>Autorizado pelo hotel</label>
+            </value>
+            <value>
+                <fullName>Autorizado pelo gestor</fullName>
+                <default>false</default>
+                <label>Autorizado pelo gestor</label>
+            </value>
+        </valueSetDefinition>
     </valueSet>
 </CustomField>

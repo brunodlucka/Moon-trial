@@ -100,6 +100,7 @@ public class RevisaoDeNoShowUseCase {
 
         SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
         ResgateRepository resgateRepo = new ResgateRepository();
+        CaseRepository caseRepo = new CaseRepository();
 
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
         SBQQ__Subscription__c subPadrao = assinaturas[0];
@@ -113,11 +114,17 @@ public class RevisaoDeNoShowUseCase {
             }
 
             if(aposCheckout){
-            
-                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
-                Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
                 
+                String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgateId);
                 List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+
+                if(resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL || 
+                  (resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL && motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_HOTEL)){
+                    Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
+                }
+
+                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
+                
     
                 if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
             }
