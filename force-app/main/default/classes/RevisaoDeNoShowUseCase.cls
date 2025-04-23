@@ -78,8 +78,9 @@ public class RevisaoDeNoShowUseCase {
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
+        Decimal valorComplemento = resgate.ValorComplemento__c ?? 0;
         Decimal valorParaCalculo = resgate.ValorOriginalDoComplemento__c ?? 0;
-        Decimal saldoComplemento = valorParaCalculo - resgate.ValorComplemento__c; 
+        Decimal saldoComplemento = valorParaCalculo - valorComplemento; 
 
         if(aposCheckout || saldoComplemento > 0){
             realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento, resgate.CartaDeCredito__c);
@@ -99,6 +100,7 @@ public class RevisaoDeNoShowUseCase {
 
         SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
         ResgateRepository resgateRepo = new ResgateRepository();
+        CaseRepository caseRepo = new CaseRepository();
 
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
         SBQQ__Subscription__c subPadrao = assinaturas[0];
@@ -112,13 +114,19 @@ public class RevisaoDeNoShowUseCase {
             }
 
             if(aposCheckout){
-            
-                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
-                Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
                 
+                String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgateId);
                 List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
+
+                if(resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL || 
+                  (resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL && motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_HOTEL)){
+                    Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
+                }
+
+                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
+                
     
-                if (resgates.size() > 0) new GerarPedidoReservaSAPUseCase(resgates).executar();
+                if (resgates.size() > 0 && resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) new GerarPedidoReservaSAPUseCase(resgates).executar();
             }
 
             if(cartaId != null && retornoCarta != null){
