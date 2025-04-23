@@ -1,32 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ItensHotelaria__c.LayoutCompactoContatoComercialGeral</members>
-		<name>CompactLayout</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.CidadeOmnibeesFormula__c</members>
-		<members>Administracao_Hotelaria__c.EstadoOmnibeesFormula__c</members>
-		<members>Administracao_Hotelaria__c.UFOmnibeesFormula__c</members>
-		<members>ItensHotelaria__c.CargoContatoComercial__c</members>
-		<members>ItensHotelaria__c.DataNascimentoContatoComercial__c</members>
-		<members>ItensHotelaria__c.EmailContatoComercial__c</members>
-		<members>ItensHotelaria__c.NomeContatoComercial__c</members>
-		<members>ItensHotelaria__c.TelefoneContatoComercial__c</members>
+		<members>Item_de_resgate__c.Consideracoes_Finais__c</members>
+		<members>Item_de_resgate__c.Consultou_as_opcoes_disponiveis__c</members>
+		<members>Item_de_resgate__c.Detalhes_do_Motivo_da_Escolha__c</members>
+		<members>Item_de_resgate__c.Motivo_da_Escolha__c</members>
+		<members>Item_de_resgate__c.Nome_Fantasia__c</members>
+		<members>Item_de_resgate__c.Recomenda_a_inclusao_permanencia__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>PaginaDeRegistroContatoComercialGeral</members>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
 		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.ContatoComercial</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.ContatoComercial</members>
-		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>
