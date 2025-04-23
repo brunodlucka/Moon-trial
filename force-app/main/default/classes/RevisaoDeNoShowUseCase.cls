@@ -78,8 +78,9 @@ public class RevisaoDeNoShowUseCase {
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
+        Decimal valorComplemento = resgate.ValorComplemento__c ?? 0;
         Decimal valorParaCalculo = resgate.ValorOriginalDoComplemento__c ?? 0;
-        Decimal saldoComplemento = valorParaCalculo - resgate.ValorComplemento__c; 
+        Decimal saldoComplemento = valorParaCalculo - valorComplemento; 
 
         if(aposCheckout || saldoComplemento > 0){
             realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento, resgate.CartaDeCredito__c);
