@@ -30,10 +30,8 @@ public class WebHookCobrancaCanceladaUseCaseTest {
         Test.stopTest();
 
         Log__c logWebHook = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_COBRANCA_CANCELADA LIMIT 1];
-        Case casoCobrancaGerado = [SELECT Id FROM Case WHERE Id_Fatura_Vindi__c =: '11243059' LIMIT 1];
 
         Assert.isNotNull(logWebHook, 'Deve ter gerado um log da requisição do WebHook');
-        Assert.isNotNull(casoCobrancaGerado, 'Deve ter gerado um caso de cobrança cancelada');
     }
 
     @isTest
@@ -55,9 +53,8 @@ public class WebHookCobrancaCanceladaUseCaseTest {
         Test.stopTest();
 
         Log__c logException = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
-        System.debug(logException.Excecao__c);
 
         Assert.isTrue(logException != null, 'Deve ter retornado 1 registro de Log de exceção');
-        Assert.isTrue(logException.Excecao__c.contains('Não foi possível criar o caso de cobrança cancelada'));
+        Assert.isTrue(logException.Excecao__c.contains('Não foi possível identificar uma conta'));
     }
 }

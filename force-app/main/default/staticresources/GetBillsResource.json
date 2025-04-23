@@ -904,7 +904,7 @@
                         "public_name": "Boleto Bancario",
                         "name": "Boleto Bancario",
                         "code": "bank_slip",
-                        "type": null
+                        "type": "PaymentMethod::BankSlip"
                     }
                 }
             ],

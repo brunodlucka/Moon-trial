@@ -21,8 +21,6 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
             if(resposta.bills.isEmpty()) { return; }
             
-            System.debug('Resposta Vindi: ' + resposta);
-            
             List<String> idClienteVindiList = obterIdsClienteVindi(resposta.bills);
             List<String> idFaturaVindiList = obterIdsFaturaVindi(resposta.bills);
             List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList WITH SECURITY_ENFORCED];
@@ -36,9 +34,8 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
             CaseRepository caseRepository = new CaseRepository();
             List<Case> casoAbertoList = caseRepository.obterCasosNaoFinalizadosCobrancaManualPor(idContaSet);
             Map<Id, List<Case>> casosAbertosPorContaMap = obterMapDeCasosPorConta(casoAbertoList);
-            Map<String, Case> casoPorFaturaVindiIdMap = obterCasoPorFaturaId(casoList);
 
-            criarCasos(resposta.bills, contaPorCustomerIdVindiMap, casoPorFaturaVindiIdMap, administracaoDeAssuntos, casosAbertosPorContaMap);
+            criarCasos(resposta.bills, contaPorCustomerIdVindiMap, administracaoDeAssuntos, casosAbertosPorContaMap);
 
             faturaVindiCallout.salvarLogs();
         } catch (Exception ex) {
@@ -96,7 +93,6 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
             casosPorContaMap.get(caso.AccountId).add(caso);
         }
-        System.debug('Map de casos abertos por conta: ' + casosPorContaMap);
         return casosPorContaMap;
     }
 
@@ -132,53 +128,75 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
         }
     }
 
-    private static void criarCasos(List<FaturaVindiCallout.BillExtension> bills, Map<String, Account> contaPorCustomerIdVindiMap, Map<String, Case> casoPorFaturaVindiIdMap, Administracao_de_Assuntos__c administracaoDeAssuntos, Map<Id, List<Case>> casosAbertosPorContaMap) {
+    private static void criarCasos(
+        List<FaturaVindiCallout.BillExtension> bills, 
+        Map<String, Account> contaPorCustomerIdVindiMap, 
+        Administracao_de_Assuntos__c administracaoDeAssuntos, 
+        Map<Id, List<Case>> casosAbertosPorContaMap
+    ) {
         List<Case> casoList = new List<Case>();
         List<Protocolo__c> protocoloList = new List<Protocolo__c>();
         List<QueueSobject> filaCobrancaList = [SELECT QueueId, Queue.Name, SobjectType FROM QueueSobject WHERE Queue.Name = 'Fila Cobrança' AND SobjectType = 'Case'];
+        CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
 
         for(FaturaVindiCallout.BillExtension fatura : bills) {
-            
-            if(existeCasoPara(fatura, casoPorFaturaVindiIdMap)) {
-                continue;
-            }
 
             for(FaturaVindiCallout.Charge charge : fatura.charges) {
+
                 Account conta = contaPorCustomerIdVindiMap.get(String.valueOf(fatura.customer.id));
+
                 if(charge.isCobrancaBoleto() && conta != null) {
-                    if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
-                        criarProtocolo(protocoloList, conta);
+
+                    AgregarInformacoesDeCobrancaUseCase.Data data = new AgregarInformacoesDeCobrancaUseCase.Data();
+                    data.charge.amount  = fatura.amount;
+                    data.charge.bill.id = fatura.id;
+                    data.charge.due_at  = fatura.due_at;
+
+                    AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta.Id);
+
+                    if(agregador.possuiCasoDeCobrancaAberto) {
+                        
+                        if(agregador.faturaJaAgregada) {
+                            continue;
+                        } else {
+                            agregador.agregarInformacoesDeCobranca();
+                        }
+                    } else {
+                        
+                        if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
+                            criarProtocolo(protocoloList, conta);
+                        }
+                        
+                        Case caso = new Case();
+                        caso.AccountId = conta.Id;
+                        if(conta.Contacts.size() > 0){
+                            caso.ContactId = conta.Contacts.get(0).Id;
+                        }
+                        caso.Origin = CasePickListsValues.AUTOMATICO;
+                        caso.Id_Fatura_Vindi__c = fatura.id;
+                        caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
+                        caso.Assunto__c = administracaoDeAssuntos?.Id; 
+                        caso.Vencimento_da_fatura__c = Date.newInstance(fatura.due_at.year(), fatura.due_at.month(), fatura.due_at.day());
+                        caso.Forma_de_pagamento__c = OpportunityPickListsValues.BOLETO;
+                        caso.Status = CasePickListsValues.NOVO;
+                        caso.Categoria__c = CasePickListsValues.AUTOMATICO;
+                        String valor = fatura.amount;
+                        Decimal strToDec = decimal.valueOf(valor);
+                        caso.Valor_da_Fatura__c = strToDec;
+                        caso.Protocolo__c = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].Protocolo__c : null;
+                        caso.OwnerId = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].OwnerId : filaCobrancaList[0].QueueId;
+                        caso.QuantidadeDeFaturas__c = 1;
+                        caso.ValorTotalEmAtraso__c  = Decimal.valueOf(fatura.amount);
+                        caso.VencimentoDaFaturaMaisAntiga__c = fatura.due_at.date();
+                        caso.Ids_Faturas_Inadimplentes_Vindi__c = fatura.id + '#' + String.valueOf(fatura.due_at.date()).removeEnd(' 00:00:00') + ',';
+                        casoList.add(caso);
                     }
-                    
-                    Case caso = new Case();
-                    caso.AccountId = conta.Id;
-                    if(conta.Contacts.size() > 0){
-                        caso.ContactId = conta.Contacts.get(0).Id;
-                    }
-                    caso.Origin = CasePickListsValues.AUTOMATICO;
-                    caso.Id_Fatura_Vindi__c = fatura.id;
-                    caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
-                    caso.Assunto__c = administracaoDeAssuntos?.Id; 
-                    caso.Vencimento_da_fatura__c = Date.newInstance(fatura.due_at.year(), fatura.due_at.month(), fatura.due_at.day());
-                    caso.Forma_de_pagamento__c = OpportunityPickListsValues.BOLETO;
-                    caso.Status = CasePickListsValues.NOVO;
-                    caso.Categoria__c = CasePickListsValues.AUTOMATICO;
-                    String valor = fatura.amount;
-                    Decimal strToDec = decimal.valueOf(valor);
-                    caso.Valor_da_Fatura__c = strToDec;
-                    caso.Protocolo__c = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].Protocolo__c : null;
-                    caso.OwnerId = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].OwnerId : filaCobrancaList[0].QueueId;
-                    casoList.add(caso);  
                 }
             }
         }
-
+        
         insert protocoloList;
         preencherIdProtocoloNoCaso(protocoloList, casoList);
         insert casoList;
-    }
-    
-     private static Boolean existeCasoPara(FaturaVindiCallout.BillExtension fatura, Map<String, Case> casoPorFaturaVindiIdMap){
-        return casoPorFaturaVindiIdMap.get(String.valueOf(fatura.id)) != null;
     }
 }

@@ -267,7 +267,7 @@ public class GerarParcelaSAPUseCase {
             desconto.CardCode = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
             desconto.BPLID = 1;
             desconto.DocType  = 'C';
-            desconto.DocDate = String.valueOf(Datetime.now());
+            desconto.DocDate = String.valueOf(this.contrato.StartDate);
             desconto.DueDate = String.valueOf(this.contrato.EndDate);
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
             desconto.CashAccount = codeSAP.DescontoCashAccount__c;

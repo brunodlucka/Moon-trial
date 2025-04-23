@@ -7,6 +7,8 @@
 		<members>CriarCartaDeCreditoSAPSchedulerTest</members>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

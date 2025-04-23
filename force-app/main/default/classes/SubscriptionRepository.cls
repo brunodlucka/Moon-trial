@@ -46,7 +46,6 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__r.Id_SAP_txt__c,
         SBQQ__Account__r.Type,
         SBQQ__ProductSubscriptionType__c,
-        SBQQ__Contract__r,
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
         SBQQ__Contract__r.ID_Assinatura_SAP__c,
@@ -603,8 +602,8 @@ public class SubscriptionRepository extends AbstractRepository {
       WHERE
         SBQQ__OriginalQuoteLine__r.DocEntry__c = NULL
         AND SBQQ__EndDate__c >= 2023-01-15
-        AND SBQQ__ListPrice__c != NULL
-        AND SBQQ__ListPrice__c > 0
+        AND SBQQ__NetPrice__c != NULL
+        AND SBQQ__NetPrice__c > 0
         AND SBQQ__StartDate__c > 2022-02-01
         AND SBQQ__Contract__r.ID_Assinatura_SAP__c != NULL
         AND SBQQ__Product__r.SBQQ__SortOrder__c != null
