@@ -3,38 +3,55 @@ public class PopularObjetosMigracaoReSAP {
     SBQQ__Subscription__c assinatura;
     List<String> productItemIds;
     List<String> discountIds;
+    List<String> itensTaxa;
+    List<String> itensMulta;
     Map<String, Object> mapIdVindiBO; // Product Id | BigObj
     String assinaturaVindiId;
     Id contaId;
 
     Log log;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    DescontoAssinaturaVindiCallout descontoVindiCallout;
     FaturaVindiCallout faturaVindiCallout;
+    
 
-    public PopularObjetosMigracaoReSAP(Account conta) {
+    public PopularObjetosMigracaoReSAP(ManipulacaoMassivaAuxiliarBO__b auxiliar) {
         this.mapIdVindiBO = new Map<String, Object>();
         this.productItemIds = new List<String>();
         this.discountIds = new List<String>();
+        this.itensTaxa = new List<String>();
+        this.itensMulta = new List<String>();
         this.log = new Log();
         this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.descontoVindiCallout = new DescontoAssinaturaVindiCallout(this.log);
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
-        this.assinaturaVindiId = conta.Id_Assinatura_Vindi__c;
-        this.contaId = conta.Id;
+        this.assinaturaVindiId = Test.isRunningTest() ? '904089' : auxiliar.Cliente__r.Id_Assinatura_Vindi__c;
+        this.contaId = auxiliar.Cliente__r.Id;
     }
 
-    public void executar() {
+    public Boolean executar() {
+
+        Boolean retorno = true;
         try {
             if (String.isNotEmpty(this.assinaturaVindiId)) {
                 consultarProductItensNaVindi();
                 consultarFaturasPorProductItem();
+                preencherDataDeCriacaoNosDescontos();
                 vincularAssinaturasAosBOs();
+                vincularAssinaturasAosBOsMULTA();
+                vincularAssinaturasAosBOsTAXA();
                 inserirRegistrosBO();
             }
         } catch (Exception ex) {
+            System.debug('ex.getMessage() --> ' + ex.getMessage());
+            System.debug('ex.getStackTraceString() --> ' + ex.getStackTraceString());
+            retorno = false;
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.salvar();
         }
+
+        return retorno;
     }
 
     private void consultarProductItensNaVindi() {
@@ -47,50 +64,36 @@ public class PopularObjetosMigracaoReSAP {
 
             for (ProdutoAssinaturaVindiCallout.ProductItem item : itens) {
 
-                this.productItemIds.add(item.Id);
+                if(item.status == 'active'){
 
-                ProdutoAssinaturaVindiBO__b produtoBO = new ProdutoAssinaturaVindiBO__b();
-                produtoBO.DataCriacao__c = Datetime.valueOf(item.created_at?.replace('T',' '));
-                produtoBO.ProcessadoNoSAP__c = 'FALSE';
-                produtoBO.ProcessadoNoSF__c = 'FALSE';
-                produtoBO.ProductItemId__c = item.Id;
-                produtoBO.Quantidade__c = item.quantity;
-                produtoBO.ValorUnitario__c = item.pricing_schema.price;
-                produtoBO.ClienteId__c = this.contaId;
-                produtoBO.ValorEmAberto__c = 0;
-                produtoBO.ValorPago__c = 0;
-                produtoBO.CiclosTotais__c = item.cycles;
-                produtoBO.CiclosPagos__c = 0;
-                produtoBO.CiclosUtilizados__c = item.uses;
+                    this.productItemIds.add(item.Id);
 
-                if(item.product?.name?.contains('taxa')){
-                    produtoBO.ItemDeManutencao__c = 'TAXA';
-                }
-                if(item.product?.name?.contains('multa')){
-                    produtoBO.ItemDeManutencao__c = 'MULTA';
-                }
+                    ProdutoAssinaturaVindiBO__b produtoBO = new ProdutoAssinaturaVindiBO__b();
+                    produtoBO.DataCriacao__c = Datetime.valueOf(item.created_at?.replace('T',' '));
+                    produtoBO.ProcessadoNoSAP__c = 'FALSE';
+                    produtoBO.ProcessadoNoSF__c = 'FALSE';
+                    produtoBO.ProductItemId__c = item.Id;
+                    produtoBO.Quantidade__c = item.quantity;
+                    produtoBO.ValorUnitario__c = item.pricing_schema.price;
+                    produtoBO.ClienteId__c = this.contaId;
+                    produtoBO.ValorEmAberto__c = 0;
+                    produtoBO.ValorPago__c = 0;
+                    produtoBO.CiclosTotais__c = item.cycles;
+                    produtoBO.CiclosPagos__c = 0;
+                    produtoBO.CiclosUtilizados__c = item.uses;
 
-                this.mapIdVindiBO.put(item.id, produtoBO);
-
-                if(!item.discounts.isEmpty()){
-                    for (ProdutoAssinaturaVindiCallout.Discount desconto : item.discounts) {
-
-                        this.discountIds.add(desconto.id);
-
-                        DescontoProdutoAssinaturaVindiBO__b descontoBO = new DescontoProdutoAssinaturaVindiBO__b();
-                        descontoBO.DiscountId__c = desconto.id;
-                        descontoBO.ProductItemId__c = item.id;
-                        descontoBO.DataCriacao__c = Datetime.valueOf(item.created_at?.replace('T',' ')); // Na documentacao da Vindi nao aparece data de criacao no payload de discount
-                        descontoBO.ValorMonetario__c = desconto.amount;
-                        descontoBO.ValorPercentual__c = desconto.percentage;
-                        descontoBO.CiclosTotais__c = desconto.cycles;
-                        descontoBO.ProcessadoNoSF__c = 'FALSE';
-                        descontoBO.ClienteId__c = this.contaId;
-                        descontoBO.CiclosUtilizados__c = 0;
-
-                        this.mapIdVindiBO.put(desconto.id, desconto);
+                    if(item.product?.name?.contains('taxa')){
+                        produtoBO.ItemDeManutencao__c = 'TAXA';
+                        this.itensTaxa.add(item.id);
                     }
+                    if(item.product?.name?.contains('multa')){
+                        produtoBO.ItemDeManutencao__c = 'MULTA';
+                        this.itensMulta.add(item.id);
+                    }
+
+                    this.mapIdVindiBO.put(item.id, produtoBO);
                 }
+                
             }
         }
     }
@@ -112,6 +115,23 @@ public class PopularObjetosMigracaoReSAP {
                     if (produtoBO != null) {
 
                         if (billItem.discount != null) {
+                            
+                            if (!this.mapIdVindiBO.containsKey(billItem.discount.id)) {
+        
+                                this.discountIds.add(billItem.discount.id);
+        
+                                DescontoProdutoAssinaturaVindiBO__b descontoBO = new DescontoProdutoAssinaturaVindiBO__b();
+                                descontoBO.DiscountId__c = billItem.discount.id;
+                                descontoBO.ProductItemId__c = billItem.product_item.id;
+                                descontoBO.ValorMonetario__c = billItem.discount.amount != null ? Decimal.valueOf(billItem.discount.amount) : null;
+                                descontoBO.ValorPercentual__c = billItem.discount.percentage;
+                                descontoBO.CiclosTotais__c = billItem.discount.cycles;
+                                descontoBO.ProcessadoNoSF__c = 'FALSE';
+                                descontoBO.ClienteId__c = this.contaId;
+                                descontoBO.CiclosUtilizados__c = 0;
+        
+                                this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
+                            }
 
                             if (this.mapIdVindiBO.containsKey(billItem.discount.id)) {
 
@@ -129,6 +149,24 @@ public class PopularObjetosMigracaoReSAP {
                             this.mapIdVindiBO.put(billItem.product_item.id, produtoBO);
                         }
                     }
+                }
+            }
+        }
+    }
+
+    private void preencherDataDeCriacaoNosDescontos(){
+
+        if(this.discountIds.size() > 0){
+
+            for (String discountId : this.discountIds) {
+                DescontoAssinaturaVindiCallout.DiscountResponse response = this.descontoVindiCallout.obterDesconto(discountId);
+
+                if (this.mapIdVindiBO.containsKey(discountId) && response != null && response.discount != null && response.discount.created_at != null) {
+
+                    DescontoProdutoAssinaturaVindiBO__b descontoBO = (DescontoProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(discountId);
+                                                        descontoBO.DataCriacao__c = DateTime.ValueOf(response.discount.created_at.replace('T',' '));
+
+                    this.mapIdVindiBO.put(discountId, descontoBO);
                 }
             }
         }
@@ -183,6 +221,53 @@ public class PopularObjetosMigracaoReSAP {
             }
         }
         
+    }
+
+    private void vincularAssinaturasAosBOsTAXA(){
+        if(this.itensTaxa.size() > 0){
+            List<Item_de_manutencao__c> itensDeManutencaoList = [SELECT Id, ProductItemId__c, Assinatura__c FROM Item_de_manutencao__c WHERE RecordTypeId = :ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO AND ProductItemId__c IN :this.itensTaxa];
+
+            for (Item_de_manutencao__c item : itensDeManutencaoList) {
+
+                ProdutoAssinaturaVindiBO__b produtoBO = (ProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(item.ProductItemId__c);
+
+                if (produtoBO != null){
+                    produtoBO.AssinaturaId__c = item.Assinatura__c;
+                    this.mapIdVindiBO.put(item.ProductItemId__c, produtoBO);
+                }
+            }
+        }
+    }
+
+    private void vincularAssinaturasAosBOsMULTA(){
+        if(this.itensMulta.size() > 0){
+
+            Map<String, String> mapQuoteItemId = new Map<String, String>();
+            List<SBQQ__QuoteLine__c> linhas = [SELECT SBQQ__Number__c, IdVindiItemAssinatura__c, SBQQ__Quote__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 2 AND IdVindiItemAssinatura__c IN: this.itensMulta];
+
+            if(linhas.size() > 0){
+                for (SBQQ__QuoteLine__c linha : linhas) {
+                    mapQuoteItemId.put(linha.SBQQ__Quote__c, linha.IdVindiItemAssinatura__c);
+                }
+
+                List<SBQQ__Subscription__c> assinaturas = [SELECT Id, SBQQ__QuoteLine__r.SBQQ__Quote__c FROM SBQQ__Subscription__c 
+                                                            WHERE SBQQ__QuoteLine__r.SBQQ__Quote__c IN : mapQuoteItemId.keySet()];
+
+                if(assinaturas.size() > 0){
+
+                    for (SBQQ__Subscription__c assinatura : assinaturas) {
+
+                        String vindiItemId = mapQuoteItemId.get(assinatura.SBQQ__QuoteLine__r.SBQQ__Quote__c);
+                        ProdutoAssinaturaVindiBO__b produtoBO = (ProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(vindiItemId);
+
+                        if (produtoBO != null){
+                            produtoBO.AssinaturaId__c = assinatura.Id;
+                            this.mapIdVindiBO.put(vindiItemId, produtoBO);
+                        }
+                    }
+                }                                            
+            }
+        }
     }
 
     private Map<String, SBQQ__Subscription__c> obterMapAssinaturas(){

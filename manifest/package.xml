@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ProdutoAssinaturaVindiBO__b</members>
+		<members>BatchBOsMigracaoReSAP</members>
+		<members>BatchBOsMigracaoReSAPTest</members>
+		<members>DescontoAssinaturaVindiCallout</members>
+		<members>DescontoAssinaturaVindiCalloutTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>PopularObjetosMigracaoReSAP</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
 		<members>DescontoProdutoAssinaturaVindiBO__b</members>
+		<members>ManipulacaoMassivaAuxiliarBO__b</members>
+		<members>ProdutoAssinaturaVindiBO__b</members>
 		<name>CustomObject</name>
 	</types>
 	<version>62.0</version>
