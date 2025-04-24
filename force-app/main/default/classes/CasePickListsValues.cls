@@ -19,6 +19,7 @@ public class CasePickListsValues {
     // Categoria__c
     public static final String AUTOMATICO = 'Automático';
     public static final String SOLICITACAO = 'Solicitação';
+    public static final String FIDELIZA = 'Fideliza';
     // Categoria__c
 
     // Status
