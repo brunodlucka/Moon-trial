@@ -4,7 +4,7 @@
  * @Data: 10/11/2021
  */
 
-public class CaseRepository extends AbstractRepository {
+ public class CaseRepository extends AbstractRepository {
     public Case obterPorId (Id idDoCaso) {
         List<Case> casos = [
             SELECT Id,
@@ -160,7 +160,8 @@ public class CaseRepository extends AbstractRepository {
                 WHERE LastModifiedDate <=: dataCorteInativos
                     AND Status !=: CasePickListsValues.FINALIZADO 
                     AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
-                    AND Assunto__r.Id_externo__c !=: 'AS-0083'];
+                    AND Assunto__r.Id_externo__c !=: 'AS-0083'
+                    AND Categoria__c !=: CasePickListsValues.FIDELIZA];
     }
 
     public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){

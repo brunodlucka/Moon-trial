@@ -1,37 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-    <types>
-        <members>AtribuirDiariasUseCase</members>
-        <members>AtribuirDiariasUseCaseTest</members>
-        <members>ResgateRepository</members>
-        <members>ResgateRepositoryTest</members>
-        <members>RevisaoDeNoShowUseCase</members>
-        <members>RevisaoDeNoShowUseCaseTest</members>
-        <name>ApexClass</name>
-    </types>
-    <types>
-        <members>Case.ValorDeComplementoNaReserva__c</members>
-        <members>Case.ValorDeComplementoUtilizado__c</members>
-		<members>Case.MotivoPerdaoNoShow__c</members>
-        <members>Resgate__c.ValorOriginalDoComplemento__c</members>
-		<members>Resgate__c.MotivoPerdaoNoShow__c</members>
-        <name>CustomField</name>
-    </types>
-    <types>
-        <members>Pagina_de_registro_Caso_Geral_Padrao</members>
-        <name>FlexiPage</name>
-    </types>
-    <types>
-        <members>CasoScreenFlowRevisaoDeNoShow</members>
-        <name>Flow</name>
-    </types>
-    <types>
-        <members>atribuirDiarias</members>
-        <name>LightningComponentBundle</name>
-    </types>
-		<types>
-		<members>MotivoPerdaoNoShow</members>
-		<name>GlobalValueSet</name>
+	<types>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>CaseRepository</members>
+		<name>ApexClass</name>
 	</types>
-    <version>62.0</version>
+	<version>62.0</version>
 </Package>
