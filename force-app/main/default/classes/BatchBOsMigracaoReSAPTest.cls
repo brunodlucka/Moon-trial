@@ -117,6 +117,11 @@ public class BatchBOsMigracaoReSAPTest {
         mockDiscount.setStatusCode(200);
         multiMock.addRequestMock('callout:Vindi/discounts/69587', mockDiscount);
 
+        StaticResourceCalloutMock mockDiscount2 = new StaticResourceCalloutMock();
+        mockDiscount2.setStaticResource('PostDiscountResource');
+        mockDiscount2.setStatusCode(200);
+        multiMock.addRequestMock('callout:Vindi/discounts/96676', mockDiscount2);
+
         StaticResourceCalloutMock mockProduct = new StaticResourceCalloutMock();
         mockProduct.setStaticResource('GetProductItemsResource');
         mockProduct.setStatusCode(200);

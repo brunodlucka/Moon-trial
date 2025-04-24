@@ -81,11 +81,13 @@ public class PopularObjetosMigracaoReSAP {
                     produtoBO.CiclosPagos__c = 0;
                     produtoBO.CiclosUtilizados__c = item.uses;
 
-                    if(item.product?.name?.contains('taxa')){
+                    String nomeProduto = item.product?.name != null ? item.product.name.toLowerCase() : null;
+
+                    if(nomeProduto != null && nomeProduto.contains('taxa')){
                         produtoBO.ItemDeManutencao__c = 'TAXA';
                         this.itensTaxa.add(item.id);
                     }
-                    if(item.product?.name?.contains('multa')){
+                    if(nomeProduto != null && nomeProduto.contains('multa')){
                         produtoBO.ItemDeManutencao__c = 'MULTA';
                         this.itensMulta.add(item.id);
                     }
@@ -298,7 +300,8 @@ public class PopularObjetosMigracaoReSAP {
 
         Map<String, SBQQ__Subscription__c> mapItemIdAssinatura = new Map<String, SBQQ__Subscription__c>();
 
-        List<SBQQ__Subscription__c> assinaturas = [SELECT Id, SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c FROM SBQQ__Subscription__c 
+        List<SBQQ__Subscription__c> assinaturas = [SELECT Id, SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c 
+                                                    FROM SBQQ__Subscription__c 
                                                     WHERE SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c IN : this.productItemIds];
 
         for (SBQQ__Subscription__c assinatura : assinaturas) {
