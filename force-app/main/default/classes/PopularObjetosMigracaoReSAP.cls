@@ -126,51 +126,55 @@ public class PopularObjetosMigracaoReSAP {
 
             String status = bill.status;
 
-            for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+            if(status == 'open'|| status == 'paid'){
+                for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
 
-                if (this.mapIdVindiBO.containsKey(billItem.product_item.id)) {
-
-                    ProdutoAssinaturaVindiBO__b produtoBO = (ProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(billItem.product_item.id);
-
-                    if (produtoBO != null) {
-
-                        if (billItem.discount != null) {
-                            
-                            if (!this.mapIdVindiBO.containsKey(billItem.discount.id)) {
-        
-                                this.discountIds.add(billItem.discount.id);
-        
-                                DescontoProdutoAssinaturaVindiBO__b descontoBO = new DescontoProdutoAssinaturaVindiBO__b();
-                                descontoBO.DiscountId__c = billItem.discount.id;
-                                descontoBO.ProductItemId__c = billItem.product_item.id;
-                                descontoBO.ValorMonetario__c = billItem.discount.amount != null ? Decimal.valueOf(billItem.discount.amount) : null;
-                                descontoBO.ValorPercentual__c = billItem.discount.percentage;
-                                descontoBO.CiclosTotais__c = billItem.discount.cycles;
-                                descontoBO.ProcessadoNoSF__c = 'FALSE';
-                                descontoBO.ClienteId__c = this.contaId;
-                                descontoBO.CiclosUtilizados__c = 0;
-        
-                                this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
-                            }
-
-                            if (this.mapIdVindiBO.containsKey(billItem.discount.id)) {
-
-                                DescontoProdutoAssinaturaVindiBO__b descontoBO = (DescontoProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(billItem.discount.id);
-                                                                    descontoBO.CiclosUtilizados__c = descontoBO.CiclosUtilizados__c + 1;
+                    if (this.mapIdVindiBO.containsKey(billItem.product_item.id)) {
     
-                                this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
+                        ProdutoAssinaturaVindiBO__b produtoBO = (ProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(billItem.product_item.id);
+    
+                        if (produtoBO != null) {
+    
+                            if (billItem.discount != null) {
+                                
+                                if (!this.mapIdVindiBO.containsKey(billItem.discount.id)) {
+            
+                                    this.discountIds.add(billItem.discount.id);
+            
+                                    DescontoProdutoAssinaturaVindiBO__b descontoBO = new DescontoProdutoAssinaturaVindiBO__b();
+                                    descontoBO.DiscountId__c = billItem.discount.id;
+                                    descontoBO.ProductItemId__c = billItem.product_item.id;
+                                    descontoBO.ValorMonetario__c = billItem.discount.amount != null ? Decimal.valueOf(billItem.discount.amount) : null;
+                                    descontoBO.ValorPercentual__c = billItem.discount.percentage;
+                                    descontoBO.CiclosTotais__c = billItem.discount.cycles;
+                                    descontoBO.ProcessadoNoSF__c = 'FALSE';
+                                    descontoBO.ClienteId__c = this.contaId;
+                                    descontoBO.CiclosUtilizados__c = 0;
+            
+                                    this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
+                                }
+    
+                                if (this.mapIdVindiBO.containsKey(billItem.discount.id)) {
+    
+                                    DescontoProdutoAssinaturaVindiBO__b descontoBO = (DescontoProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(billItem.discount.id);
+                                                                        descontoBO.CiclosUtilizados__c = descontoBO.CiclosUtilizados__c + 1;
+        
+                                    this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
+                                }
+    
+                            } else {
+                                produtoBO.CiclosPagos__c = status == 'paid' ? produtoBO.CiclosPagos__c + 1 : produtoBO.CiclosPagos__c;
+                                produtoBO.ValorPago__c = status == 'paid' ? produtoBO.ValorPago__c + Decimal.valueOf(billItem.amount) : produtoBO.ValorPago__c;
+                                produtoBO.ValorEmAberto__c = status == 'open' ? produtoBO.ValorEmAberto__c + Decimal.valueOf(billItem.amount) : produtoBO.ValorEmAberto__c;
+    
+                                this.mapIdVindiBO.put(billItem.product_item.id, produtoBO);
                             }
-
-                        } else {
-                            produtoBO.CiclosPagos__c = status == 'paid' ? produtoBO.CiclosPagos__c + 1 : produtoBO.CiclosPagos__c;
-                            produtoBO.ValorPago__c = status == 'paid' ? produtoBO.ValorPago__c + Decimal.valueOf(billItem.amount) : produtoBO.ValorPago__c;
-                            produtoBO.ValorEmAberto__c = status == 'open' ? produtoBO.ValorEmAberto__c + Decimal.valueOf(billItem.amount) : produtoBO.ValorEmAberto__c;
-
-                            this.mapIdVindiBO.put(billItem.product_item.id, produtoBO);
                         }
                     }
                 }
             }
+
+            
         }
     }
 
