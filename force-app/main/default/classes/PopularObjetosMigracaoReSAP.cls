@@ -63,7 +63,6 @@ public class PopularObjetosMigracaoReSAP {
         if(itens != null && itens.size() > 0){
 
             for (ProdutoAssinaturaVindiCallout.ProductItem item : itens) {
-
                 if(item.status == 'active'){
 
                     this.productItemIds.add(item.Id);
@@ -92,6 +91,27 @@ public class PopularObjetosMigracaoReSAP {
                     }
 
                     this.mapIdVindiBO.put(item.id, produtoBO);
+
+                    if(item.discounts != null){
+                        for (ProdutoAssinaturaVindiCallout.Discount desconto : item.discounts) {
+                            if (!this.mapIdVindiBO.containsKey(desconto.id)) {
+        
+                                this.discountIds.add(desconto.id);
+        
+                                DescontoProdutoAssinaturaVindiBO__b descontoBO = new DescontoProdutoAssinaturaVindiBO__b();
+                                descontoBO.DiscountId__c = desconto.id;
+                                descontoBO.ProductItemId__c = item.id;
+                                descontoBO.ValorMonetario__c = desconto.amount;
+                                descontoBO.ValorPercentual__c = desconto.percentage;
+                                descontoBO.CiclosTotais__c = desconto.cycles;
+                                descontoBO.ProcessadoNoSF__c = 'FALSE';
+                                descontoBO.ClienteId__c = this.contaId;
+                                descontoBO.CiclosUtilizados__c = 0;
+        
+                                this.mapIdVindiBO.put(desconto.id, descontoBO);
+                            }
+                        }
+                    }
                 }
                 
             }
