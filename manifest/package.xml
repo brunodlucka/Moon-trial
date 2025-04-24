@@ -23,5 +23,10 @@
 		<members>ParametrosMigracaoRESAP.Padrao</members>
 		<name>CustomMetadata</name>
 	</types>
+	<types>
+		<members>Item_de_manutencao__c.SaldoInadimplenteMigracao</members>
+		<members>Item_de_manutencao__c.ValoresPagosMigracao</members>
+		<name>RecordType</name>
+	</types>
 	<version>63.0</version>
 </Package>
