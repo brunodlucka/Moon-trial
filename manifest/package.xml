@@ -13,15 +13,23 @@
 		<members>CartaDeCreditoRepositoryTest</members>
 		<members>CriarCartaDeCreditoSAPScheduler</members>
 		<members>CriarCartaDeCreditoSAPSchedulerTest</members>
+		<members>DowngradeAssinaturaSAPUseCaseTest</members>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>IdExternoDeAdministracaodeAssuntos</members>
 		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>ItemDeManutencaoTipoDeRegistro</members>
 		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<members>ResgateCreditoTriggerHandler</members>
+		<members>ResgateDeCreditoTipoDeRegistro</members>
+		<members>ResgateDeCreditoTipoDeRegistroTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ResgateCreditoTrigger</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
 		<members>Carta_de_Credito__c.ValorResgatadoAnterior__c</members>
@@ -38,6 +46,7 @@
 	<types>
 		<members>Item_de_manutencao__c.SaldoInadimplenteMigracao</members>
 		<members>Item_de_manutencao__c.ValoresPagosMigracao</members>
+		<members>Resgate_de_Credito__c.Conversao</members>
 		<name>RecordType</name>
 	</types>
 	<version>63.0</version>

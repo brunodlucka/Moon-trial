@@ -1,4 +1,4 @@
-trigger ResgateCreditoTrigger on Resgate_de_Credito__c (after insert) {
+trigger ResgateCreditoTrigger on Resgate_de_Credito__c (after insert, before insert) {
 
     if(!TriggerSupport.resgateDeCreditoTriggerAtivada()){
         return;
@@ -9,5 +9,9 @@ trigger ResgateCreditoTrigger on Resgate_de_Credito__c (after insert) {
 
     if(Trigger.isAfter && Trigger.isInsert){
         handler.onAfterInsert();
+    }
+
+    if (Trigger.isBefore && Trigger.isInsert) {
+        handler.onBeforeInsert();
     }
 }
