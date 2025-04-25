@@ -10,6 +10,10 @@
 		<members>PopularObjetosMigracaoReSAP</members>
 		<members>ProdutoAssinaturaVindiCallout</members>
 		<members>ProdutoAssinaturaVindiCalloutTest</members>
+		<members>BatchResgatesDeCreditoMigracao</members>
+		<members>ResgatesDeCreditoMigracaoUseCase</members>
+		<members>BatchResgatesDeCreditoMigracaoTeste</members>
+
 		<name>ApexClass</name>
 	</types>
 	<types>
