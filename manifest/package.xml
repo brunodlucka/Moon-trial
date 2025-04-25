@@ -8,6 +8,8 @@
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
 		<members>PopularObjetosMigracaoReSAP</members>
+		<members>ProdutoAssinaturaVindiCallout</members>
+		<members>ProdutoAssinaturaVindiCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
