@@ -1,5 +1,5 @@
 @isTest
-public class BatchResgatesDeCreditoMigracaoTeste {
+public class BatchResgatesDeCreditoMigracaoTest {
     @TestSetup
     static void makeData(){
 
