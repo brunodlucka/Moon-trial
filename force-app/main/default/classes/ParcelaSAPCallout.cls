@@ -20,7 +20,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);            
 
-        return (Parcela) JSON.deserialize(response.getBody(), Parcela.class);
+        return (Parcela) JSON.deserialize(response.getBody().replace('T00:00:00Z', ''), Parcela.class);
     }
     
     public Parcela criarParcela(Parcela parcela) {
@@ -36,7 +36,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
             .setHeader(header)
             .send();
 
-        parcela = (Parcela)JSON.deserialize(response.getBody(), Parcela.class);
+        parcela = (Parcela)JSON.deserialize(response.getBody().replace('T00:00:00Z', ''), Parcela.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
         System.debug('PARCELA API: ' + parcela);
         return parcela;
@@ -75,7 +75,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
 
         }
 
-        ParcelaListResponse getResult = (ParcelaListResponse)JSON.deserialize(response.getBody(), ParcelaListResponse.class);
+        ParcelaListResponse getResult = (ParcelaListResponse)JSON.deserialize(response.getBody().replace('T00:00:00Z', ''), ParcelaListResponse.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
        
         return getResult?.value;
@@ -111,7 +111,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
 
         if (response.getStatusCode() == StatusCode.OK)
-            return (Parcela) JSON.deserialize(response.getBody(), Parcela.class);
+            return (Parcela) JSON.deserialize(response.getBody().replace('T00:00:00Z', ''), Parcela.class);
 
         return null;
     }
