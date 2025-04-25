@@ -126,7 +126,7 @@ public class PopularObjetosMigracaoReSAP {
         
         for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
 
-            String status = bill.status;
+            String status = bill.status == 'pending' ? 'open' : bill.status;
 
             if(status == 'open'|| status == 'paid'){
                 for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
