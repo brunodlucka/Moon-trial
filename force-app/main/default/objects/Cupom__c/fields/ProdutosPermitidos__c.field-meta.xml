@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProdutosPermitidos__c</fullName>
+    <inlineHelpText>Selecione ao menos um plano para poder ser utilizado com esse cupom. Após criar o cupom, não será possível alterar o(s) plano(s)!</inlineHelpText>
+    <label>Produtos permitidos</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Black Duplo</fullName>
+                <default>false</default>
+                <label>Black Duplo</label>
+            </value>
+            <value>
+                <fullName>Black Família</fullName>
+                <default>false</default>
+                <label>Black Família</label>
+            </value>
+            <value>
+                <fullName>Conforto Duplo</fullName>
+                <default>false</default>
+                <label>Conforto Duplo</label>
+            </value>
+            <value>
+                <fullName>Conforto Família</fullName>
+                <default>false</default>
+                <label>Conforto Família</label>
+            </value>
+            <value>
+                <fullName>Premium Duplo</fullName>
+                <default>false</default>
+                <label>Premium Duplo</label>
+            </value>
+            <value>
+                <fullName>Premium Família</fullName>
+                <default>false</default>
+                <label>Premium Família</label>
+            </value>
+            <value>
+                <fullName>Tranquilidade Duplo</fullName>
+                <default>false</default>
+                <label>Tranquilidade Duplo</label>
+            </value>
+            <value>
+                <fullName>Tranquilidade Família</fullName>
+                <default>false</default>
+                <label>Tranquilidade Família</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

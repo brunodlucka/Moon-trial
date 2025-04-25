@@ -15,4 +15,5 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String CANCELAMENTO_PLANO = 'AS-0018';
     public static final String CANCELAMENTO_INVOLUNTARIO_PLANO = 'AS-0089';
     public static final String REEMBOLSO_7_DIAS = 'AS-0104';
+    public static final String MIGRACAO_RESAP = 'AS-0105';
 }

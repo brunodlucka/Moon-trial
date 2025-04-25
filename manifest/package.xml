@@ -1,12 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>BatchCarregarIMDescontoRESAP</members>
+		<members>BatchCarregarIMDescontoRESAPTest</members>
+		<members>BatchCarregarIMProdutoRESAP</members>
+		<members>BatchCarregarIMProdutoRESAPTest</members>
+		<members>CarregarIMDescontoMigracaoRESAP</members>
+		<members>CarregarIMDescontoMigracaoRESAPTest</members>
+		<members>CarregarIMProdutoMigracaoRESAP</members>
+		<members>CarregarIMProdutoMigracaoRESAPTest</members>
 		<members>CartaDeCreditoRepository</members>
 		<members>CartaDeCreditoRepositoryTest</members>
 		<members>CriarCartaDeCreditoSAPScheduler</members>
 		<members>CriarCartaDeCreditoSAPSchedulerTest</members>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
