@@ -44,6 +44,14 @@ public class CarregarIMProdutoMigracaoRESAP {
         Item_de_manutencao__c imDefault = new Item_de_manutencao__c();
         imDefault.Conta__c = produtoBO.ClienteId__c;
         imDefault.DataCriacaoVindi__c = produtoBO.DataCriacao__c.date();
+        imDefault.IdVindi__c = produtoBO.ProductItemId__c;
+        imDefault.CiclosTotais__c = produtoBO.CiclosTotais__c;
+        imDefault.CiclosUtilizados__c = produtoBO.CiclosUtilizados__c;
+        imDefault.Quantidade__c = produtoBO.Quantidade__c;
+        imDefault.Valor__c = produtoBO.ValorUnitario__c;
+        imDefault.ValorTotal__c = produtoBO.ValorUnitario__c * produtoBO.Quantidade__c * produtoBO.CiclosTotais__c;
+        imDefault.ValorEmAberto__c = produtoBO.ValorEmAberto__c;
+        imDefault.ValorPago__c = produtoBO.ValorPago__c;
 
         if (produtoBO.AssinaturaId__c != null) {
             imDefault.Assinatura__c = produtoBO.AssinaturaId__c;
@@ -58,30 +66,15 @@ public class CarregarIMProdutoMigracaoRESAP {
     }
 
     private void criarIMSaldos(ProdutoAssinaturaVindiBO__b produtoBO) {
-        if (produtoBO.ValorEmAberto__c != null && produtoBO.ValorEmAberto__c > 0) {
-            Item_de_manutencao__c imSaldoInadimplente = inicializaItemDefault(produtoBO);
-            imSaldoInadimplente.RecordTypeId = ItemDeManutencaoTipoDeRegistro.SALDO_INADIMPLENTE_MIGRACAO;
-            imSaldoInadimplente.ValorTotal__c = produtoBO.ValorEmAberto__c;
-            this.itensParaCriar.add(imSaldoInadimplente);
-        }
-
-        if (produtoBO.ValorPago__c != null && produtoBO.ValorPago__c > 0) {
-            Item_de_manutencao__c imValorPagoMigracao = inicializaItemDefault(produtoBO);
-            imValorPagoMigracao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS_MIGRACAO;
-            imValorPagoMigracao.ValorTotal__c = produtoBO.ValorPago__c;
-            this.itensParaCriar.add(imValorPagoMigracao);
-        }
+        Item_de_manutencao__c imProductItem = inicializaItemDefault(produtoBO);
+        imProductItem.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI;
+        this.itensParaCriar.add(imProductItem);
     }
     
     private void criarIMProduto(ProdutoAssinaturaVindiBO__b produtoBO) {
         Item_de_manutencao__c imProduto = inicializaItemDefault(produtoBO);
 
-        imProduto.IdVindi__c = produtoBO.ProductItemId__c;
         imProduto.ValorUtilizado__c = produtoBO.ValorPago__c;
-        imProduto.CiclosTotais__c = produtoBO.CiclosTotais__c;
-        imProduto.CiclosUtilizados__c = produtoBO.CiclosPagos__c;
-        imProduto.ValorTotal__c = produtoBO.ValorUnitario__c * produtoBO.Quantidade__c * produtoBO.CiclosTotais__c;
-        imProduto.Valor__c = (imProduto.ValorTotal__c / produtoBO.CiclosTotais__c).setScale(2);
 
         if (produtoBO.ItemDeManutencao__c == 'TAXA') { //taxa de prorrogacao
             imProduto.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;

@@ -139,6 +139,7 @@ public class CarregarIMDescontoMigracaoRESAP {
         Item_de_manutencao__c imDefault = new Item_de_manutencao__c();
         imDefault.Conta__c = descontoBO.ClienteId__c;
         imDefault.DataCriacaoVindi__c = descontoBO.DataCriacao__c.date();
+        imDefault.IdVindi__c = descontoBO.DiscountId__c;
 
         if (descontoBO.AssinaturaId__c != null) {
             imDefault.Assinatura__c = descontoBO.AssinaturaId__c;

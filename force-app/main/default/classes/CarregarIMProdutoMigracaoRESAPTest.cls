@@ -50,6 +50,9 @@ public class CarregarIMProdutoMigracaoRESAPTest {
         prodBO.AssinaturaId__c = assinaturaAtual.Id;
         prodBO.ValorEmAberto__c = 100;
         prodBO.ValorPago__c = 100;
+        prodBO.ValorUnitario__c = 100;
+        prodBO.Quantidade__c = 1;
+        prodBO.CiclosTotais__c = 12;
         produtosBO.add(prodBO);
 
         prodBO = new ProdutoAssinaturaVindiBO__b();

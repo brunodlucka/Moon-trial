@@ -9,8 +9,7 @@ public class ItemDeManutencaoTipoDeRegistro {
     public static final Id ABATIMENTO_MULTA;
     public static final Id DIARIAS_REDUZIDAS;
     public static final Id DIARIAS_NAO_UTILIZADAS;
-    public static final Id SALDO_INADIMPLENTE_MIGRACAO;
-    public static final Id VALORES_PAGOS_MIGRACAO;
+    public static final Id MIGRACAO_ITEM_PRODUTO_VINDI;
 
     static {
         Map<String, Schema.RecordTypeInfo> tipoDeRegistroPorNome = Schema.SObjectType.Item_de_manutencao__c.getRecordTypeInfosByDeveloperName();
@@ -25,7 +24,6 @@ public class ItemDeManutencaoTipoDeRegistro {
         ABATIMENTO_MULTA = tipoDeRegistroPorNome.get('Abatimento_multa').getRecordTypeId();
         DIARIAS_REDUZIDAS = tipoDeRegistroPorNome.get('Diarias_reduzidas').getRecordTypeId();
         DIARIAS_NAO_UTILIZADAS = tipoDeRegistroPorNome.get('Diarias_nao_utilizadas').getRecordTypeId();
-        SALDO_INADIMPLENTE_MIGRACAO = tipoDeRegistroPorNome.get('SaldoInadimplenteMigracao').getRecordTypeId();
-        VALORES_PAGOS_MIGRACAO = tipoDeRegistroPorNome.get('ValoresPagosMigracao').getRecordTypeId();
+        MIGRACAO_ITEM_PRODUTO_VINDI = tipoDeRegistroPorNome.get('MigracaoItemDeProdutoVindi').getRecordTypeId();
     }
 }
