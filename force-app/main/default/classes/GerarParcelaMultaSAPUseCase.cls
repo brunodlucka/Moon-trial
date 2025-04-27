@@ -4,12 +4,12 @@ public class GerarParcelaMultaSAPUseCase {
 
     ParcelaSAPCallout parcelaSAPCallout;
     ParametrosEntrada parametros;
-    ProductRepository productRepo;
+
+    Date dataCriacao;
 
     public GerarParcelaMultaSAPUseCase(ParametrosEntrada parametros){
         this.parametros = parametros;
         this.parcelaSAPCallout = new ParcelaSAPCallout(parametros.log, parametros.token);
-        this.productRepo = new ProductRepository();
     }
 
     public void iniciar() {
@@ -49,9 +49,11 @@ public class GerarParcelaMultaSAPUseCase {
     }
 
     private ParcelaSAPCallout.Parcela montarParcelaParaMultas() {
+        Date dataDoc = this.dataCriacao ?? Date.today();
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
-        parcela.DocDate = String.valueOf(Date.today());
+        parcela.DocDate = String.valueOf(dataDoc);
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
         parcela.NumAtCard = obterDescNumAtCard() + this.parametros.assinatura.SBQQ__Contract__r.ContractNumber;
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
@@ -76,15 +78,16 @@ public class GerarParcelaMultaSAPUseCase {
 
         if (!multaDeCancelamento()) {
             parcela.NumberOfInstallments = this.parametros.itemMulta.CiclosTotais__c.intValue();
-        List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+            List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
             
-        for (Integer i = 0; i < this.parametros.itemMulta.CiclosTotais__c; i++) {
-            ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
-            parcelinha.Total = this.parametros.itemMulta.Valor__c;
-            parcelinha.DueDate = Date.today().addMonths(i);
-            parcelinhas.add(parcelinha);
-        }
-        parcela.DocumentInstallments = parcelinhas;
+            for (Integer i = 0; i < this.parametros.itemMulta.CiclosTotais__c; i++) {
+                ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+                parcelinha.Total = this.parametros.itemMulta.Valor__c;
+                parcelinha.DueDate = dataDoc.addMonths(i);
+                parcelinhas.add(parcelinha);
+            }
+
+            parcela.DocumentInstallments = parcelinhas;
         }
 
         return parcela;
@@ -118,6 +121,11 @@ public class GerarParcelaMultaSAPUseCase {
 
     public Boolean multaDeCancelamento() {
         return this.parametros.itemMulta.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA;
+    }
+
+    // setter data criação
+    public void setDataCriacaoParcela(Date dataCriacao) {
+        this.dataCriacao = dataCriacao;
     }
 
     public class ParametrosEntrada {
