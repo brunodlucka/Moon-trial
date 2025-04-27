@@ -174,6 +174,27 @@ public class ItemDeManutencaoRepositoryTest {
         System.assert(itens.isEmpty());
     }
 
+    @isTest
+    public static void deveObterValorTotalDescontoAdicionalAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        AggregateResult[] itens = new ItemDeManutencaoRepository().obterValorTotalDescontoAdicionalAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterMultaNaoCompensatoriaPorIdVindiTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterMultaNaoCompensatoriaPorIdVindi(new Set<String> { 'fake_id'} );
+        System.assert(itens.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterValoresPagosGeradosPelaAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<Item_de_manutencao__c> itens = new ItemDeManutencaoRepository().obterValoresPagosGeradosPelaAssinatura(assinatura.Id);
+        System.assert(itens.isEmpty());
+    }
+
     private static Item_de_manutencao__c obterPrimeiroItemDeManutencao() {
         return [SELECT Id FROM Item_de_manutencao__c LIMIT 1];
     }
