@@ -92,6 +92,12 @@ public class AccountRepository extends AbstractRepository {
                                 Id_SAP_txt__c,
                                 Validade_da_Analise_de_Credito__c,
                                 Retorno_Serasa__c,
+                                Limite_de_Credito__c,
+                                Informacoes_complemt_desatualizadas__c,
+                                Data_de_Ativacao__c,
+                                Marcacao_De_Reserva_Em_Processamento__c,
+                                IDSAPFornecedorTxt__c,
+                                IDSAPFornecedor__c,
                                 (SELECT Id, RecordType.DeveloperName, firstName FROM Contacts WHERE Principal__c = true)
 
         FROM Account

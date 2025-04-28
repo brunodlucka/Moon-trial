@@ -40,20 +40,26 @@ public class ContractRepository extends AbstractRepository {
   public List<Contract> obterPor(List<String> contractIds) {
     return [
       SELECT
-        Id,
-        AccountId,
-        ContractTerm,
-        Contrato_Pai__c,
-        //Name,
-        Contrato_Pai__r.Name,
-        Id_Assinatura_SAP__c,
-        ContractNumber,
-        SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
-        SBQQ__Quote__c,
-        StartDate,
-        EndDate,
-        Status,
-        Data_de_cancelamento__c
+            Id,
+            AccountId,
+            ContractTerm,
+            Contrato_Pai__c,
+            Contrato_Pai__r.Name,
+            Id_Assinatura_SAP__c,
+            ContractNumber,
+            SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
+            SBQQ__Quote__c,
+            StartDate,
+            EndDate,
+            Status,
+            Data_de_cancelamento__c,
+            Data_do_primeiro_vencimento__c,
+            Data_do_ultimo_vencimento__c,
+            Contrato_Pai__r.Em_Carencia_Contratual__c,
+            SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+            SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
+            SBQQ__PreserveBundleStructureUponRenewals__c,
+            SBQQ__Quote__r.CotacaoBonificacao__c
       FROM Contract
       WHERE Id IN :contractIds
     ];

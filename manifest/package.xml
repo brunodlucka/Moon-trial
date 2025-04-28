@@ -13,6 +13,19 @@
 		<members>BatchResgatesDeCreditoMigracao</members>
 		<members>ResgatesDeCreditoMigracaoUseCase</members>
 		<members>BatchResgatesDeCreditoMigracaoTest</members>
+		<members>BatchItensVigentesMigracao</members>
+		<members>BatchItensInadimplentesMigracao</members>
+		<members>BatchItensTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>ContractRepository</members>
+		<members>ContractRepositoryTest</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

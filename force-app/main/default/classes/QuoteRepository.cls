@@ -59,7 +59,11 @@ public class QuoteRepository extends AbstractRepository {
                     SBQQ__EndDate__c,
                     SBQQ__ExpirationDate__c,
                     SBQQ__TotalCustomerDiscountAmount__c,
-                    Dados_Pagamento_Enviado_a_Vindi__c
+                    Dados_Pagamento_Enviado_a_Vindi__c,
+                    SBQQ__Opportunity2__r.Origem_da_Oportunidade__c, 
+                    SBQQ__Status__c, 
+                    Recorrencia__c, 
+                    Parcelamento__c
                 FROM SBQQ__Quote__c WHERE Id IN: quotesIds];
     }
 

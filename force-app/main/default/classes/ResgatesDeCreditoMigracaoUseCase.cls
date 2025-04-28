@@ -107,6 +107,7 @@ public class ResgatesDeCreditoMigracaoUseCase {
                               resgateDeCreditoParaCriar.Conta__c = contaId;
                               resgateDeCreditoParaCriar.Carta_de_credito__c = cartaId;
                               resgateDeCreditoParaCriar.Resgate__c = resgateParaCriar.Id;
+                              resgateDeCreditoParaCriar.RecordTypeId = ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE;
 
         if(itemId != null){
             resgateDeCreditoParaCriar.ItemDeManutencao__c = itemId;
