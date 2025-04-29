@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-<types>
+	<types>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
 		<members>BatchBOsMigracaoReSAP</members>
 		<members>BatchBOsMigracaoReSAPTest</members>
+		<members>BatchItensInadimplentesMigracao</members>
+		<members>BatchItensTest</members>
+		<members>BatchItensVigentesMigracao</members>
+		<members>BatchResgatesDeCreditoMigracao</members>
+		<members>BatchResgatesDeCreditoMigracaoTest</members>
+		<members>ContractRepository</members>
+		<members>ContractRepositoryTest</members>
 		<members>DescontoAssinaturaVindiCallout</members>
 		<members>DescontoAssinaturaVindiCalloutTest</members>
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
-		<members>PopularObjetosMigracaoReSAP</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>BatchResgatesDeCreditoMigracao</members>
-		<members>ResgatesDeCreditoMigracaoUseCase</members>
-		<members>BatchResgatesDeCreditoMigracaoTest</members>
-		<members>BatchItensVigentesMigracao</members>
-		<members>BatchItensInadimplentesMigracao</members>
-		<members>BatchItensTest</members>
-		<members>QuoteRepository</members>
-		<members>QuoteRepositoryTest</members>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>ContractRepository</members>
-		<members>ContractRepositoryTest</members>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>ItemDeManutencaoTipoDeRegistro</members>
 		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<members>PopularObjetosMigracaoReSAP</members>
+		<members>ProdutoAssinaturaVindiCallout</members>
+		<members>ProdutoAssinaturaVindiCalloutTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
+		<members>ResgatesDeCreditoMigracaoUseCase</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Resgate_de_Credito__c.ItemDeManutencaoAbatimento__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
 		<members>DescontoProdutoAssinaturaVindiBO__b</members>
 		<members>ManipulacaoMassivaAuxiliarBO__b</members>
 		<members>ProdutoAssinaturaVindiBO__b</members>
 		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Resgate_de_credito__c.ItemDeManutencaoAbatimento__c</members>
-		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>
