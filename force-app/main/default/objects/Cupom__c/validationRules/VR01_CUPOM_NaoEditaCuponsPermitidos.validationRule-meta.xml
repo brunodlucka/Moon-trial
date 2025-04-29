@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_CUPOM_NaoEditaCuponsPermitidos</fullName>
+    <active>true</active>
+    <description>24/04/2025 - Otavio Passarelli
+Impede que os produtos permitidos inseridos na criação do cupom sejam posteriormente alterados [US 9192].</description>
+    <errorConditionFormula>AND(
+				ISCHANGED(ProdutosPermitidos__c),
+				NOT(CONTAINS($Profile.Name, &apos;Admin&apos;))
+)</errorConditionFormula>
+    <errorDisplayField>ProdutosPermitidos__c</errorDisplayField>
+    <errorMessage>Não é permitido alterar os produtos após a criação do cupom. Por favor, crie um novo cupom ou entre em contato com a Gerência de Marketing - GMK [VR01_CUPOM]</errorMessage>
+</ValidationRule>
