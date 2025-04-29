@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
+<types>
 		<members>BatchBOsMigracaoReSAP</members>
 		<members>BatchBOsMigracaoReSAPTest</members>
 		<members>DescontoAssinaturaVindiCallout</members>
@@ -33,6 +33,10 @@
 		<members>ManipulacaoMassivaAuxiliarBO__b</members>
 		<members>ProdutoAssinaturaVindiBO__b</members>
 		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Resgate_de_credito__c.ItemDeManutencaoAbatimento__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>

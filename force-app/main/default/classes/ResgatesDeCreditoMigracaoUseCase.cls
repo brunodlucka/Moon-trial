@@ -71,7 +71,7 @@ public class ResgatesDeCreditoMigracaoUseCase {
 
                     String cartaId = this.itemCartaMap.get(item.Id).Id;
 
-                    alimentarRegistrosParaCriar(registrosParaCriar, item.Conta__c, cartaId, itemMultaNaoCompensatoria.Id, null);
+                    alimentarRegistrosParaCriar(registrosParaCriar, item.Conta__c, cartaId, itemMultaNaoCompensatoria.Id, null, item.Id);
                     alimentarItensParaAtualizar(item.Id, cartaId);
 
                 }
@@ -84,7 +84,7 @@ public class ResgatesDeCreditoMigracaoUseCase {
 
                     String cartaId = this.itemCartaMap.get(item.Id).Id;
 
-                    alimentarRegistrosParaCriar(registrosParaCriar, item.Conta__c, cartaId, null, idLinha);
+                    alimentarRegistrosParaCriar(registrosParaCriar, item.Conta__c, cartaId, null, idLinha, item.Id);
                     alimentarItensParaAtualizar(item.Id, cartaId);
                 }
             }
@@ -94,7 +94,7 @@ public class ResgatesDeCreditoMigracaoUseCase {
 
     }
 
-    public void alimentarRegistrosParaCriar(List<SObject> registrosParaCriar, String contaId, String cartaId, String itemId, String linhaId){
+    public void alimentarRegistrosParaCriar(List<SObject> registrosParaCriar, String contaId, String cartaId, String itemId, String linhaId, String itemAbatimento){
 
         Resgate__c resgateParaCriar = new Resgate__c();
                    resgateParaCriar.Conta__c = contaId;
@@ -108,6 +108,7 @@ public class ResgatesDeCreditoMigracaoUseCase {
                               resgateDeCreditoParaCriar.Carta_de_credito__c = cartaId;
                               resgateDeCreditoParaCriar.Resgate__c = resgateParaCriar.Id;
                               resgateDeCreditoParaCriar.RecordTypeId = ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE;
+                              resgateDeCreditoParaCriar.ItemDeManutencaoAbatimento__c = itemAbatimento;
 
         if(itemId != null){
             resgateDeCreditoParaCriar.ItemDeManutencao__c = itemId;

@@ -80,6 +80,7 @@ public class PopularObjetosMigracaoReSAP {
                     produtoBO.CiclosTotais__c = item.cycles;
                     produtoBO.CiclosPagos__c = 0;
                     produtoBO.CiclosUtilizados__c = item.uses;
+                    produtoBO.ProductName__c = item.product?.name;
 
                     String nomeProduto = item.product?.name != null ? item.product.name.toLowerCase() : null;
 
@@ -109,6 +110,7 @@ public class PopularObjetosMigracaoReSAP {
                                 descontoBO.ProcessadoNoSF__c = 'FALSE';
                                 descontoBO.ClienteId__c = this.contaId;
                                 descontoBO.CiclosUtilizados__c = 0;
+                                descontoBO.ProductName__c = item.product?.name;
         
                                 this.mapIdVindiBO.put(desconto.id, descontoBO);
                             }
@@ -152,6 +154,7 @@ public class PopularObjetosMigracaoReSAP {
                                     descontoBO.ProcessadoNoSF__c = 'FALSE';
                                     descontoBO.ClienteId__c = this.contaId;
                                     descontoBO.CiclosUtilizados__c = 0;
+                                    descontoBO.ProductName__c = billItem.product?.name;
             
                                     this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
                                 }
