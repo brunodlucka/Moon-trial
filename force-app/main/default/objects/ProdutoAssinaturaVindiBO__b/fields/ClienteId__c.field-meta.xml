@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ClienteId__c</fullName>
+    <label>Cliente Id</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Produto Assinaturas Vindi BO</relationshipLabel>
+    <relationshipName>Produto_Assinaturas_Vindi_BO</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

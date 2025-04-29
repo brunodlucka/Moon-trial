@@ -86,7 +86,8 @@ public class QuoteLineRepository extends AbstractRepository {
                                                 SBQQ__PricebookEntryId__c,
                                                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                                                 SBQQ__Quote__r.SBQQ__Type__c,
-                                                CiclosDePagamento__c
+                                                CiclosDePagamento__c,
+                                                SBQQ__Quote__r.Recorrencia__c
         FROM SBQQ__QuoteLine__c
         WHERE Id =: quoteLineId];
 

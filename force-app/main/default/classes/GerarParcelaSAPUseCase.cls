@@ -28,6 +28,11 @@ public class GerarParcelaSAPUseCase {
     Decimal valorMensalSAP = 0;
     Decimal valorMensalVindi = 0;
 
+    // Variáveis globais utilizadas na Migração ReSAP.
+    Boolean parcelaoInadimplente = false;
+    Decimal valorInadimplente = 0;
+    // <<------------------------------->>
+
     public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token) {
         this.conta = conta;
         this.linhas = linhas;
@@ -35,6 +40,19 @@ public class GerarParcelaSAPUseCase {
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
+    }
+
+    // Construtor utilizado na Migração ReSAP (Inadimplentes).
+    public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token, Boolean parcelaoInadimplente, Decimal valorInadimplente) {
+        this.conta = conta;
+        this.linhas = linhas;
+        this.contrato = contrato;
+        this.log = log;
+        this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
+
+        this.parcelaoInadimplente = parcelaoInadimplente;
+        this.valorInadimplente = valorInadimplente;
     }
 
     public GerarParcelaSAPUseCase habilitarConsultaDeParcelaCriada() {
@@ -60,7 +78,7 @@ public class GerarParcelaSAPUseCase {
                 if(!verificarSeParcelaJaExiste(parcela)) {
                     try {
                         parcela = this.parcelaSAPCallout.criarParcela(parcela);
-                        lancarDescontoDeArredondamentoParcelao(parcela);
+                        if(!this.parcelaoInadimplente) lancarDescontoDeArredondamentoParcelao(parcela);
                     } catch (Exception ex) {
                         String message = ex.getMessage();
 
@@ -171,23 +189,34 @@ public class GerarParcelaSAPUseCase {
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = codeSAP.VendaItemCode__c;
-        item.Quantity = linha.SBQQ__Quantity__c.intValue();
-        item.UnitPrice = linha.SBQQ__NetPrice__c;
+        item.Quantity = this.parcelaoInadimplente ? 1 : linha.SBQQ__Quantity__c.intValue();
+        item.UnitPrice = this.parcelaoInadimplente ? this.valorInadimplente : linha.SBQQ__NetPrice__c;
         item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.CostingCode = codeSAP.VendaCostingCode__c;
 
-        if(linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
+        if(!this.parcelaoInadimplente && linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
             parcela.PaymentGroupCode = 25;
 
             Contrato_Pai__c cp = new ContratoPaiRepository().obterPor(conta.Id);
 
-            Date dataVencimento;
-            if (cp?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) dataVencimento = cp.DataDoProvavelVencimento__c;
-            else dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+
+            if (cp?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) {
+                DiasDebitoAdd__c diasDebitoSLA = DiasDebitoAdd__c.getInstance();
+
+                switch on cp.Banco__c {
+                    when 'santander' { dataVencimento.addDays(diasDebitoSLA.Santander__c.intValue()); }
+                    when 'caixa' { dataVencimento.addDays(diasDebitoSLA.Caixa__c.intValue()); }
+                    when 'banco_de_brasilia' { dataVencimento.addDays(diasDebitoSLA.BancoDeBrasilia__c.intValue()); }
+                    when 'banco_do_brasil' { dataVencimento.addDays(diasDebitoSLA.BancoDoBrasil__c.intValue()); }
+                    when 'bradesco' { dataVencimento.addDays(diasDebitoSLA.Bradesco__c.intValue()); }
+                    when 'itau' { dataVencimento.addDays(diasDebitoSLA.Itau__c.intValue()); }
+                }
+            }
 
             Decimal valorUnidade = (linha.SBQQ__NetPrice__c / linha.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
             this.valorMensalVindi = valorUnidade * linha.SBQQ__Quantity__c;
@@ -256,7 +285,7 @@ public class GerarParcelaSAPUseCase {
             desconto.CardCode = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
             desconto.BPLID = 1;
             desconto.DocType  = 'C';
-            desconto.DocDate = String.valueOf(Datetime.now());
+            desconto.DocDate = String.valueOf(this.contrato.StartDate);
             desconto.DueDate = String.valueOf(this.contrato.EndDate);
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
             desconto.CashAccount = codeSAP.DescontoCashAccount__c;
