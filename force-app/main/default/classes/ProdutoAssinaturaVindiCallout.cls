@@ -129,6 +129,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
         public Product product { get; set; }
         public List<Discount> discounts { get; set; }   
         public PricingSchema pricing_schema { get; set; }
+        public String created_at { get; set; }
 
         public Integer obterQuantidadeDeParcelasRestantes() {
             return cycles - uses;

@@ -25,6 +25,22 @@ public class DescontoAssinaturaVindiCallout extends BaseCallOut {
         return descontoResponse;
     }
 
+    public DiscountResponse obterDesconto(String descontoId){
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+          .setCustomSettings('ObterDescontoVindi')
+          .addPath('/')
+          .addPath(descontoId)
+          .send();
+
+        DiscountResponse descontoResponse = ((DiscountResponse)JSON.deserialize(response.getBody(), DiscountResponse.class));
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return descontoResponse;
+
+    }
+
     // 13/01 - Gabriel Oliveira - ponto a ser refinado com o PO, não deletar pois será utilizado em US futura
     // public DiscountResponse removerDescontoNaAssinatura(String idDesconto) {
 

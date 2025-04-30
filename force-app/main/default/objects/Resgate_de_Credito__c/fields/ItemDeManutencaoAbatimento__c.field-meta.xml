@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ItemDeManutencaoAbatimento__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Campo utilizado para referenciar o item de manutenção de abatimento mensalidade ou multa que originou a criação do resgate de crédito. Utilizado exclusivamente para a migração do RESAP.</description>
+    <label>Item de manutenção</label>
+    <referenceTo>Item_de_manutencao__c</referenceTo>
+    <relationshipLabel>Resgates de crédito gerados pelo abatimento</relationshipLabel>
+    <relationshipName>ResgatesDeCreditoAbatimento</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

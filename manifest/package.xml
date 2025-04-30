@@ -5,14 +5,18 @@
 		<members>BatchCarregarIMDescontoRESAPTest</members>
 		<members>BatchCarregarIMProdutoRESAP</members>
 		<members>BatchCarregarIMProdutoRESAPTest</members>
+		<members>BatchIntegrarIMDescontoNoSAP</members>
 		<members>BatchIntegrarIMTaxaMultaNoSAP</members>
 		<members>BatchIntegrarIMTaxaMultaNoSAPTest</members>
+		<members>BatchIntegrarResgateCreditoNoSAP</members>
 		<members>CarregarIMDescontoMigracaoRESAP</members>
 		<members>CarregarIMDescontoMigracaoRESAPTest</members>
 		<members>CarregarIMProdutoMigracaoRESAP</members>
 		<members>CarregarIMProdutoMigracaoRESAPTest</members>
 		<members>CartaDeCreditoRepository</members>
 		<members>CartaDeCreditoRepositoryTest</members>
+		<members>CriarCartaDeCreditoSAPCallout</members>
+		<members>CriarCartaDeCreditoSAPCalloutTest</members>
 		<members>CriarCartaDeCreditoSAPScheduler</members>
 		<members>CriarCartaDeCreditoSAPSchedulerTest</members>
 		<members>DowngradeAssinaturaSAPUseCaseTest</members>
@@ -24,8 +28,10 @@
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
 		<members>IdExternoDeAdministracaodeAssuntos</members>
 		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>IntegrarIMDescontoNoSAP</members>
 		<members>IntegrarIMTaxaMultaNoSAP</members>
 		<members>IntegrarIMTaxaMultaNoSAPTest</members>
+		<members>IntegrarResgateCreditoNoSAP</members>
 		<members>ItemDeManutencaoRepository</members>
 		<members>ItemDeManutencaoRepositoryTest</members>
 		<members>ItemDeManutencaoTipoDeRegistro</members>
