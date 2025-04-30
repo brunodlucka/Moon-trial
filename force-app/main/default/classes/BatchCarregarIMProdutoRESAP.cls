@@ -1,6 +1,6 @@
 global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 50);
+        Database.executeBatch(this, 100);
     }
 
     public List<ProdutoAssinaturaVindiBO__b> start(Database.BatchableContext bc) {

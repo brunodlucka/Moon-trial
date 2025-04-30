@@ -29,9 +29,11 @@
 		<members>IdExternoDeAdministracaodeAssuntos</members>
 		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>IntegrarIMDescontoNoSAP</members>
+		<members>IntegrarIMDescontoNoSAPTest</members>
 		<members>IntegrarIMTaxaMultaNoSAP</members>
 		<members>IntegrarIMTaxaMultaNoSAPTest</members>
 		<members>IntegrarResgateCreditoNoSAP</members>
+		<members>IntegrarResgateCreditoNoSAPTest</members>
 		<members>ItemDeManutencaoRepository</members>
 		<members>ItemDeManutencaoRepositoryTest</members>
 		<members>ItemDeManutencaoTipoDeRegistro</members>
@@ -68,7 +70,8 @@
 	<types>
 		<members>Item_de_manutencao__c.MigracaoItemDeProdutoVindi</members>
 		<members>Resgate_de_Credito__c.Conversao</members>
+		<members>Item_de_manutencao__c.SaldoInadimplenteExCliente</members>
 		<name>RecordType</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>

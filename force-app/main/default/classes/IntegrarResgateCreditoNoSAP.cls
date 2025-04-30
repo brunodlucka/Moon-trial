@@ -1,3 +1,4 @@
+//IntegrarResgateCreditoNoSAPTest
 public class IntegrarResgateCreditoNoSAP {
     Log log;
     TokenSAP token;
