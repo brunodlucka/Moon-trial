@@ -305,12 +305,12 @@ public class ClienteSAPCallout extends BaseCallOut {
 
         public void converterDa (Account conta, Boolean fornecedor) {
             if (fornecedor) {
-                this.GroupCode = 114;
+                this.GroupCode = 115; //Parametrizar pós-resap
                 this.CardType = CARD_TYPE_FORNECEDOR;
                 this.CardCode = conta.IDSAPFornecedor__c;
                 this.LinkedBusinessPartner = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             } else {
-                this.GroupCode = 113;
+                this.GroupCode = 100; //Parametrizar pós-resap
                 this.CardType = CARD_TYPE;
                 this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             }
