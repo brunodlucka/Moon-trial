@@ -1,6 +1,6 @@
 global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 50);
+        Database.executeBatch(this, 100);
     }
 
     public List<ProdutoAssinaturaVindiBO__b> start(Database.BatchableContext bc) {
@@ -17,7 +17,7 @@ global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batcha
 
     public void finish(Database.BatchableContext bc) { 
         List<ProdutoAssinaturaVindiBO__b> itensBO = obterIMsProdutoParaCarregar();
-        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMProdutoRESAP(), 'Job Carregar IMs de produto RESAP', 1, 50);
+        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMProdutoRESAP(), 'Job Carregar IMs de produto RESAP', 1, 100);
     }
 
     @TestVisible
@@ -44,7 +44,8 @@ global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batcha
                     CiclosTotais__c,
                     ClienteId__c,
                     AssinaturaId__c,
-                    AssinaturaId__r.SBQQ__OriginalQuoteLine__c
+                    AssinaturaId__r.SBQQ__OriginalQuoteLine__c,
+                    ProductName__c
                 FROM ProdutoAssinaturaVindiBO__b 
                 WHERE ProcessadoNoSF__c = 'FALSE' 
                 LIMIT 1000];

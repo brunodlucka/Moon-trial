@@ -66,9 +66,14 @@ public class CarregarIMProdutoMigracaoRESAP {
     }
 
     private void criarIMSaldos(ProdutoAssinaturaVindiBO__b produtoBO) {
-        Item_de_manutencao__c imProductItem = inicializaItemDefault(produtoBO);
-        imProductItem.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI;
-        this.itensParaCriar.add(imProductItem);
+
+        String productName = produtoBO.ProductName__c != null ? produtoBO.ProductName__c.ToLowerCase() : '';
+        
+        if(!productName.contains('complemento')){
+            Item_de_manutencao__c imProductItem = inicializaItemDefault(produtoBO);
+            imProductItem.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI;
+            this.itensParaCriar.add(imProductItem);
+        }
     }
     
     private void criarIMProduto(ProdutoAssinaturaVindiBO__b produtoBO) {

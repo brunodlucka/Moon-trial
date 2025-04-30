@@ -1,6 +1,6 @@
 global class BatchCarregarIMDescontoRESAP implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 50);
+        Database.executeBatch(this, 100);
     }
 
     public List<DescontoProdutoAssinaturaVindiBO__b> start(Database.BatchableContext bc) {
@@ -17,7 +17,7 @@ global class BatchCarregarIMDescontoRESAP implements Schedulable, Database.Batch
 
     public void finish(Database.BatchableContext bc) { 
         List<DescontoProdutoAssinaturaVindiBO__b> itensBO = obterIMsDescontoParaCarregar();
-        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMDescontoRESAP(), 'Job Carregar IMs de desconto RESAP', 1, 50);
+        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMDescontoRESAP(), 'Job Carregar IMs de desconto RESAP', 1, 100);
     }
 
     @TestVisible

@@ -1,6 +1,6 @@
 global class BatchIntegrarIMTaxaMultaNoSAP implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 50);
+        Database.executeBatch(this, 100);
     }
 
     public List<Item_de_manutencao__c> start(Database.BatchableContext bc) {
@@ -17,7 +17,7 @@ global class BatchIntegrarIMTaxaMultaNoSAP implements Schedulable, Database.Batc
 
     public void finish(Database.BatchableContext bc) { 
         List<Item_de_manutencao__c> itens = obterIMsParaIntegrar();
-        if (!itens.isEmpty()) System.scheduleBatch(new BatchIntegrarIMTaxaMultaNoSAP(), 'Job Carregar IMs de taxa e multa no SAP', 1, 50);
+        if (!itens.isEmpty()) System.scheduleBatch(new BatchIntegrarIMTaxaMultaNoSAP(), 'Job Carregar IMs de taxa e multa no SAP', 1, 100);
     }
 
     private List<Item_de_manutencao__c> obterIMsParaIntegrar() {
@@ -58,6 +58,7 @@ global class BatchIntegrarIMTaxaMultaNoSAP implements Schedulable, Database.Batc
                 WHERE RecordTypeId IN: tipos
                 AND DocEntry__c = null
                 AND Assinatura__c != null
+                ORDER BY DataCriacaoVindi__c
                 LIMIT 1000];
     }
 }

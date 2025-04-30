@@ -1,6 +1,7 @@
+//IntegrarResgateCreditoNoSAPTest
 global class BatchIntegrarResgateCreditoNoSAP implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 50);
+        Database.executeBatch(this, 100);
     }
 
     public List<Resgate_de_Credito__c> start(Database.BatchableContext bc) {
@@ -17,7 +18,7 @@ global class BatchIntegrarResgateCreditoNoSAP implements Schedulable, Database.B
 
     public void finish(Database.BatchableContext bc) { 
         List<Resgate_de_Credito__c> resgatesCred = obterResgatesDeCreditoParaIntegrar();
-        if (!resgatesCred.isEmpty()) System.scheduleBatch(new BatchIntegrarResgateCreditoNoSAP(), 'Job reconciliar resgates de crédito no SAP', 1, 50);
+        if (!resgatesCred.isEmpty() && !Test.isRunningTest()) System.scheduleBatch(new BatchIntegrarResgateCreditoNoSAP(), 'Job reconciliar resgates de crédito no SAP', 1, 100);
     }
 
     private List<Resgate_de_Credito__c> obterResgatesDeCreditoParaIntegrar() {

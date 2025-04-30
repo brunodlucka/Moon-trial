@@ -33,6 +33,9 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
 
             String message = ex.getMessage();
 
+            System.debug('message --> ' + message);
+            System.debug('StackTrace --> ' + ex.getStackTraceString());
+
             if (message.contains('Read timed out')) {
 
                 ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
