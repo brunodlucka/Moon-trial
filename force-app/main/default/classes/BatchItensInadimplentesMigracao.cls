@@ -5,7 +5,7 @@ global class BatchItensInadimplentesMigracao implements Database.Batchable<sObje
 
     public void execute(SchedulableContext sc) {
         if(!Test.isRunningTest()){
-            Database.executeBatch(this,50);
+            Database.executeBatch(this,100);
         }
     }
 
@@ -83,12 +83,15 @@ global class BatchItensInadimplentesMigracao implements Database.Batchable<sObje
         }
     }
 
-    public void finish(Database.BatchableContext bc) {}
+    public void finish(Database.BatchableContext bc) {
+        List<Item_de_manutencao__c> itens = obterRegistrosParaProcessamento();
+        if (!itens.isEmpty() && !Test.isRunningTest()) System.scheduleBatch(new BatchItensInadimplentesMigracao(), 'Job Carregar IMs de Itens Inadimplentes no SAP', 1, 100);
+    }
 
     private List<Item_de_manutencao__c> obterRegistrosParaProcessamento(){
         return [SELECT Id, Assinatura__c, CiclosTotais__c, CiclosUtilizados__c, Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c, Conta__c, 
-                       Assinatura__r.SBQQ__Contract__c, Assinatura__r.SBQQ__Contract__r.SBQQ__Quote__c, ValorEmAberto__c
+                       Assinatura__r.SBQQ__Contract__c, Assinatura__r.SBQQ__Contract__r.SBQQ__Quote__c, ValorEmAberto__c, DataCriacaoVindi__c
                 FROM Item_de_manutencao__c 
-                WHERE RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI AND Assinatura__c <> null AND Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c = null AND CiclosRestantes__c = 0 AND ValorEmAberto__c > 0 AND Assinatura__r.SBQQ__Contract__c <> null AND Assinatura__r.SBQQ__Contract__r.SBQQ__Quote__c <> null];
+                WHERE RecordTypeId = :ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI AND Assinatura__c <> null AND Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c = null AND CiclosRestantes__c = 0 AND ValorEmAberto__c > 0 AND Assinatura__r.SBQQ__Contract__c <> null AND Assinatura__r.SBQQ__Contract__r.SBQQ__Quote__c <> null ORDER BY DataCriacaoVindi__c LIMIT 1000];
     }
 }
