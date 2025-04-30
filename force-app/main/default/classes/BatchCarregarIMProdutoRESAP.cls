@@ -44,7 +44,8 @@ global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batcha
                     CiclosTotais__c,
                     ClienteId__c,
                     AssinaturaId__c,
-                    AssinaturaId__r.SBQQ__OriginalQuoteLine__c
+                    AssinaturaId__r.SBQQ__OriginalQuoteLine__c,
+                    ProductName__c
                 FROM ProdutoAssinaturaVindiBO__b 
                 WHERE ProcessadoNoSF__c = 'FALSE' 
                 LIMIT 1000];
