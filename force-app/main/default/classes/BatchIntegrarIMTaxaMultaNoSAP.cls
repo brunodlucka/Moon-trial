@@ -17,7 +17,7 @@ global class BatchIntegrarIMTaxaMultaNoSAP implements Schedulable, Database.Batc
 
     public void finish(Database.BatchableContext bc) { 
         List<Item_de_manutencao__c> itens = obterIMsParaIntegrar();
-        if (!itens.isEmpty()) System.scheduleBatch(new BatchIntegrarIMTaxaMultaNoSAP(), 'Job Carregar IMs de taxa e multa no SAP', 1, 50);
+        if (!itens.isEmpty()) System.scheduleBatch(new BatchIntegrarIMTaxaMultaNoSAP(), 'Job Carregar IMs de taxa e multa no SAP', 1, 100);
     }
 
     private List<Item_de_manutencao__c> obterIMsParaIntegrar() {

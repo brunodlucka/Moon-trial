@@ -17,7 +17,7 @@ global class BatchCarregarIMProdutoRESAP implements Schedulable, Database.Batcha
 
     public void finish(Database.BatchableContext bc) { 
         List<ProdutoAssinaturaVindiBO__b> itensBO = obterIMsProdutoParaCarregar();
-        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMProdutoRESAP(), 'Job Carregar IMs de produto RESAP', 1, 50);
+        if (!itensBO.isEmpty()) System.scheduleBatch(new BatchCarregarIMProdutoRESAP(), 'Job Carregar IMs de produto RESAP', 1, 100);
     }
 
     @TestVisible

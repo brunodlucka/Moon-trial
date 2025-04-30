@@ -18,7 +18,7 @@ global class BatchIntegrarIMDescontoNoSAP implements Schedulable, Database.Batch
 
     public void finish(Database.BatchableContext bc) { 
         List<Item_de_manutencao__c> itens = obterIMsParaIntegrar();
-        if (!itens.isEmpty() && !Test.isRunningTest()) System.scheduleBatch(new BatchIntegrarIMDescontoNoSAP(), 'Job Carregar IMs de desconto de retenção no SAP', 1, 50);
+        if (!itens.isEmpty() && !Test.isRunningTest()) System.scheduleBatch(new BatchIntegrarIMDescontoNoSAP(), 'Job Carregar IMs de desconto de retenção no SAP', 1, 100);
     }
 
     private List<Item_de_manutencao__c> obterIMsParaIntegrar() {
