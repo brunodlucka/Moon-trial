@@ -26,6 +26,7 @@
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
 		<members>IdExternoDeAdministracaodeAssuntos</members>
 		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>IntegrarIMDescontoNoSAP</members>
