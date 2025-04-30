@@ -50,9 +50,11 @@ public class IntegrarIMTaxaMultaNoSAPTest {
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
 
         Item_de_manutencao__c itemTaxa = factory.definirItemDeProrrogacao(3, 300, 100, '123123');
+        itemTaxa.DataCriacaoVindi__c = System.today();
         insert itemTaxa;
         
         Item_de_manutencao__c itemMulta = factory.definirItemDeMulta(3, 300, 1);
+        itemMulta.DataCriacaoVindi__c = System.today();
         insert itemMulta;
     }
 
