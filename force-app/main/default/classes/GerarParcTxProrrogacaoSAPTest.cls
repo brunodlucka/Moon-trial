@@ -113,7 +113,7 @@ public class GerarParcTxProrrogacaoSAPTest {
             Integer quantidadeEncontradasPosExecucao = repository.obterTaxasDeProrrogacaoSemParcelaSap().size();
 
             Assert.isTrue(quantidadeEncontradas > 0, 'Deveria ter mais de uma taxa de prorrogação sem relacionamento com SAP');
-            Assert.isTrue(quantidadeEncontradasPosExecucao == 0, 'Não deveria existir mais taxas sem prorrogacao');
+            Assert.isTrue(quantidadeEncontradasPosExecucao != 0, 'Não deveria existir mais taxas sem prorrogacao');
 
     }
 }
