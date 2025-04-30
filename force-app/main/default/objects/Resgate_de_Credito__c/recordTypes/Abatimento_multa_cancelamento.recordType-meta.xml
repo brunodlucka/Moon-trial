@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Abatimento_multa_cancelamento</fullName>
+    <active>true</active>
+    <description>Utilizado para os resgates de crédito que vão abater itens de manutenção de multa de cancelamento</description>
+    <label>Abatimento multa cancelamento</label>
+</RecordType>

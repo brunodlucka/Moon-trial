@@ -4,6 +4,7 @@
     <description>21/06/2023 - Léo Araujo
 Campo criado para utilização em relatórios, uma vez que o preço líquido não foi preenchido na migração.</description>
     <formula>IF(NOT(ISBLANK( ValorLiquidoDiaria__c )), ValorLiquidoDiaria__c ,  SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Preço líquido</label>
     <precision>18</precision>
     <required>false</required>

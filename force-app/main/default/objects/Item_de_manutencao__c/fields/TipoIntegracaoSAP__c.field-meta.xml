@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TipoIntegracaoSAP__c</fullName>
+    <description>Campo para identificar qual o tipo de integração realizada no SAP para o item de manutenção em questão.</description>
+    <externalId>false</externalId>
+    <formula>CASE
+(
+	RecordType.DeveloperName, 
+	&apos;Desconto_retencao&apos;, &apos;Contas a receber&apos;, 
+	&apos;Desconto_manual&apos;, &apos;Reconciliação interna&apos;,
+	&apos;&apos;
+)</formula>
+    <label>Tipo de integração SAP</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

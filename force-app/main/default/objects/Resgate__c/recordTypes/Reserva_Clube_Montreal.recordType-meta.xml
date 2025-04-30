@@ -6,6 +6,17 @@
     <description>Registro para Reservas feitas pelo Clube Montreal.</description>
     <label>Reserva Clube Montreal</label>
     <picklistValues>
+        <picklist>MotivoPerdaoNoShow__c</picklist>
+        <values>
+            <fullName>Autorizado pelo gestor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Autorizado pelo hotel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Status__c</picklist>
         <values>
             <fullName>Cancelado</fullName>
@@ -13,6 +24,14 @@
         </values>
         <values>
             <fullName>Confirmado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Perdão de noshow - Devolvido integral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Perdão de noshow - Devolvido parcial</fullName>
             <default>false</default>
         </values>
         <values>

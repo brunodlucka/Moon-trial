@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ItemDeManutencao__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Campo utilizado para referenciar qual o item de manutenção está relacionado ao resgate de crédito criado (apenas para desconto em multa)</description>
+    <label>Item de manutenção</label>
+    <referenceTo>Item_de_manutencao__c</referenceTo>
+    <relationshipLabel>Resgates de Crédito</relationshipLabel>
+    <relationshipName>ResgatesDeCredito</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

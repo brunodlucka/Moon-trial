@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>16/01/2025 - Junior Zandrowski
+Evento criado para atender a US8908. Possui o objetivo de fazer novas tentativas de obter a Parcela no SAP em caso de Time Out na criação (falsos verdadeiros).</description>
+    <eventType>HighVolume</eventType>
+    <label>Processo Retry Parcela SAP</label>
+    <pluralLabel>Processo Retry Parcela SAP</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

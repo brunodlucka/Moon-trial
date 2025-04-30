@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreditosDevemSerInseridosSAP__c</fullName>
+    <description>31/07/2023 - Léo Araujo
+Quando TRUE, indica que os créditos primário e secundário provenientes de cancelamento involuntário devem ser inseridos no SAP.</description>
+    <formula>Caso__r.Assunto__r.Id_externo__c = &quot;AS-0089&quot; /* Cancelamento involuntário de plano */ &amp;&amp; RecordType.DeveloperName = &quot;Valores_pagos&quot;</formula>
+    <inlineHelpText>Quando TRUE, indica que os créditos primário e secundário provenientes de cancelamento involuntário devem ser inseridos no SAP</inlineHelpText>
+    <label>Créditos devem ser inseridos no SAP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

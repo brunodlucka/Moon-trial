@@ -3,8 +3,7 @@
     <fullName>Valor_Mensal__c</fullName>
     <description>06/09/21 - Gabriel Oliveira
 Campo para apresentar o valor mensal do plano na linha de cotação.</description>
-    <externalId>false</externalId>
-    <formula>SBQQ__NetTotal__c  /  SBQQ__Product__r.SBQQ__SubscriptionTerm__c</formula>
+    <formula>SBQQ__NetTotal__c / NULLVALUE(CiclosDePagamento__c, SBQQ__Product__r.SBQQ__SubscriptionTerm__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Valor Mensal</label>
     <precision>18</precision>

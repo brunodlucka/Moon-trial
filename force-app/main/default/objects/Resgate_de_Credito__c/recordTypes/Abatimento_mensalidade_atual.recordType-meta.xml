@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Abatimento_mensalidade_atual</fullName>
+    <active>true</active>
+    <description>Utilizado para registrar o resgate de crédito referente ao abatimento na mensalidade no produto atual que sofreu Up/Down</description>
+    <label>Abatimento mensalidade atual</label>
+</RecordType>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CanceladoNoSAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Junior Zandrowski - 28/02/2025
+Campo de controle criado para registrar quando uma carta de crédito foi cancelada no SAP.</description>
+    <label>Cancelado no SAP</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

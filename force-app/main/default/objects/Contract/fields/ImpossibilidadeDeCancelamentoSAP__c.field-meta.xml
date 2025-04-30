@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ImpossibilidadeDeCancelamentoSAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>05/03/2025 - Junior Zandrowski
+Campo criado para atender a US 9164, deve ser marcado quando não é possível cancelar o contrato guarda chuvas no SAP (por possuir pedidos em aberto).</description>
+    <label>Impossibilidade de Cancelamento no SAP</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

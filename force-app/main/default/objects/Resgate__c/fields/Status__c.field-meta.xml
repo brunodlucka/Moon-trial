@@ -2,7 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Status__c</fullName>
     <description>Iago Silva 19/01/2022: Campo responsável por controle do status da conversão.</description>
-    <externalId>false</externalId>
     <label>Status</label>
     <required>false</required>
     <trackHistory>true</trackHistory>
@@ -46,6 +45,16 @@
                 <fullName>Cancelado</fullName>
                 <default>false</default>
                 <label>Cancelado</label>
+            </value>
+            <value>
+                <fullName>Perdão de noshow - Devolvido parcial</fullName>
+                <default>false</default>
+                <label>Perdão de noshow - Devolvido parcial</label>
+            </value>
+            <value>
+                <fullName>Perdão de noshow - Devolvido integral</fullName>
+                <default>false</default>
+                <label>Perdão de noshow - Devolvido integral</label>
             </value>
         </valueSetDefinition>
     </valueSet>

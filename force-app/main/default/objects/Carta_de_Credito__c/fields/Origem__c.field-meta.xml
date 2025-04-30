@@ -3,7 +3,6 @@
     <fullName>Origem__c</fullName>
     <description>15/02/2022 - Léo Araujo
 Campo criado para demonstrar ao usuário o processo que deu origem à carta de crédito.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Processo que deu origem à carta de crédito.</inlineHelpText>
     <label>Origem</label>
     <required>false</required>
@@ -47,6 +46,11 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <fullName>Complemento de reserva</fullName>
                 <default>false</default>
                 <label>Complemento de reserva</label>
+            </value>
+            <value>
+                <fullName>Comunicado de óbito</fullName>
+                <default>false</default>
+                <label>Comunicado de óbito</label>
             </value>
             <value>
                 <fullName>Legado</fullName>

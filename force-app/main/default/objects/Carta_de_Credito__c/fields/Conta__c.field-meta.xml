@@ -3,13 +3,12 @@
     <fullName>Conta__c</fullName>
     <description>09/02/2022 - Léo Araujo
 Campo criado para relacionar a conta utilizada durante o processo de manutenção ou cancelamento de uma assinatura.</description>
-    <externalId>false</externalId>
     <label>Conta</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Cartas de Crédito</relationshipLabel>
     <relationshipName>Cartas_de_Credito</relationshipName>
     <relationshipOrder>0</relationshipOrder>
-    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <reparentableMasterDetail>true</reparentableMasterDetail>
     <trackTrending>false</trackTrending>
     <type>MasterDetail</type>
     <writeRequiresMasterRead>false</writeRequiresMasterRead>
