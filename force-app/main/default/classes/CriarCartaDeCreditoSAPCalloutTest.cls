@@ -45,7 +45,7 @@ public class CriarCartaDeCreditoSAPCalloutTest {
         System.assertEquals(18, documentoDoCorpoDaRequisicao.Usage);
 
         System.assertEquals('000000', documentoDoCorpoDaRequisicao.ItemCode);
-        System.assertEquals('11212200', documentoDoCorpoDaRequisicao.CostingCode);
+        System.assertEquals('11212300', documentoDoCorpoDaRequisicao.CostingCode);
     }
 
     @IsTest

@@ -6,6 +6,7 @@ public class ResgateDeCreditoTipoDeRegistro {
     public static final Id ABATIMENTO_MULTA;
     public static final Id ABATIMENTO_MULTA_CANCELAMENTO;
     public static final Id ABATIMENTO_DIARIAS_UTILIZADAS;
+    public static final Id CONVERSAO;
 
     static {
         Map<String, Schema.RecordTypeInfo> tipoDeRegistroPorNome = Schema.SObjectType.Resgate_de_Credito__c.getRecordTypeInfosByDeveloperName();
@@ -16,5 +17,6 @@ public class ResgateDeCreditoTipoDeRegistro {
         ABATIMENTO_MENSALIDADE_NOVO = tipoDeRegistroPorNome.get('Abatimento_mensalidade_novo').getRecordTypeId();
         ABATIMENTO_MULTA_CANCELAMENTO = tipoDeRegistroPorNome.get('Abatimento_multa_cancelamento').getRecordTypeId();
         ABATIMENTO_DIARIAS_UTILIZADAS = tipoDeRegistroPorNome.get('Abatimento_diarias_utilizadas').getRecordTypeId();
+        CONVERSAO = tipoDeRegistroPorNome.get('Conversao').getRecordTypeId();
     }
 }

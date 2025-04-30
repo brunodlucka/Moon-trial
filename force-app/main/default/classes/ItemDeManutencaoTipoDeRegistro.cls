@@ -25,6 +25,5 @@ public class ItemDeManutencaoTipoDeRegistro {
         DIARIAS_REDUZIDAS = tipoDeRegistroPorNome.get('Diarias_reduzidas').getRecordTypeId();
         DIARIAS_NAO_UTILIZADAS = tipoDeRegistroPorNome.get('Diarias_nao_utilizadas').getRecordTypeId();
         MIGRACAO_ITEM_PRODUTO_VINDI = tipoDeRegistroPorNome.get('MigracaoItemDeProdutoVindi').getRecordTypeId();
-        
     }
 }

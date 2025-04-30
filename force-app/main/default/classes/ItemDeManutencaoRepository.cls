@@ -62,6 +62,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
     public List<Item_de_manutencao__c> obterTaxasDeProrrogacaoSemParcelaSap() {
 
         return [SELECT Id,
+                    Name,
                     Valor__c,
                     CreatedDate,
                     Assinatura__r.Name,

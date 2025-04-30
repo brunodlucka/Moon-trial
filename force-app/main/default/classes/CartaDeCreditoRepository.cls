@@ -31,9 +31,12 @@ public class CartaDeCreditoRepository extends AbstractRepository {
         ];
     }
 
-    public  List<Carta_de_Credito__c>  obterCartasSemVinculoSAP () {
+    public List<Carta_de_Credito__c>  obterCartasSemVinculoSAP() {
+        ParametrosMigracaoRESAP__mdt paramsMigracao = ParametrosMigracaoRESAP__mdt.getInstance('Padrao');
+
         return [
             SELECT Id, 
+                Name,
                 Valor_inicial__c,
                 Valor_resgatado__c,
                 Valor_disponivel__c,
@@ -56,8 +59,10 @@ public class CartaDeCreditoRepository extends AbstractRepository {
             	TransNum_para_diarias_utilzadas__c,
                 Criado_No_SAP__c,
                 Origem__c
-            	
-            FROM Carta_de_Credito__c WHERE Criado_No_SAP__c = false
+            FROM Carta_de_Credito__c 
+            WHERE Criado_No_SAP__c = false
+            AND Conta__r.Type =: paramsMigracao.TipoClienteCC__c
+            AND CreatedDate >=: paramsMigracao.DataCorteCC__c
         ];
     }
 

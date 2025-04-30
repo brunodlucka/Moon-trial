@@ -10,14 +10,18 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
     ParcelaSAPCallout parcelaSAPCallout;
     ParametrosEntrada parametros;
 
+    Date dataCriacao;
+
     public GerarParcelaTaxaProrrogacaoSAPUseCase(ParametrosEntrada parametros) {
         this.parametros = parametros;
         this.parcelaSAPCallout = new ParcelaSAPCallout(parametros.log, new TokenSAP(parametros.log));
     }
 
     public void iniciar() {
+        ParcelaSAPCallout.Parcela parcela;
+
         try {
-            ParcelaSAPCallout.Parcela parcela = this.parcelaSAPCallout.criarParcela(montarParcelaTaxaDeProrrogacao());
+            parcela = this.parcelaSAPCallout.criarParcela(montarParcelaTaxaDeProrrogacao());
 
             if (parcela.criada()) {
                 this.parametros.itemDeManutencao.DocEntry__c = parcela.DocEntry;
@@ -26,18 +30,39 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
             }
         } catch (Exception ex) {
             this.parametros.log.excecaoSemSalvar(ex);
+
+            String message = ex.getMessage();
+
+            System.debug('message --> ' + message);
+            System.debug('StackTrace --> ' + ex.getStackTraceString());
+
+            if (message.contains('Read timed out')) {
+
+                ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
+                event.ItemDeManutencaoId__c      = this.parametros.itemDeManutencao.Id;
+                event.CardCode__c                = parcela.CardCode;
+                event.NumAtCard__c               = parcela.NumAtCard;
+                event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
+                event.Tentativa__c               = 1;
+
+                EventBus.publish(event);
+            }
         }
     }
 
     private ParcelaSAPCallout.Parcela montarParcelaTaxaDeProrrogacao() {
+        Date dataDoc = this.dataCriacao ?? this.parametros.casoProrrogacao.CreatedDate.date();
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.NumAtCard = this.parametros.assinatura.Name;
-        parcela.DocDate = String.valueOf(this.parametros.casoProrrogacao.CreatedDate);
+        parcela.DocDate = String.valueOf(dataDoc);
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
         parcela.ControlAccount = String.valueOf(this.parametros.assinatura.SBQQ__Product__r.Control_Account__c);
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.Comments = montarComentario();
+        parcela.JournalMemo = 'Parcela - Taxa de prorrogação - ' + this.parametros.assinatura.Name;
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usagesSAP.UsageTaxaProrrogacao__c.intValue().toString();
@@ -53,6 +78,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         item.UnitPrice = this.parametros.itemDeManutencao.Valor__c;
         item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.AgreementNo = this.parametros.assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+        item.U_IdAux = this.parametros.itemDeManutencao.Name;
 
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
@@ -61,13 +87,18 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
 
     public String montarComentario() {
         Date dataInicio = this.parametros.assinatura.SBQQ__SubscriptionStartDate__c;
-        Date dataFim = this.parametros.assinatura.SBQQ__EndDate__c.addMonths(this.parametros.mesesProrrogados);
+        Date dataFim = this.parametros.mesesProrrogados != null ? this.parametros.assinatura.SBQQ__EndDate__c.addMonths(this.parametros.mesesProrrogados) : this.parametros.assinatura.SBQQ__EndDate__c;
 
         return String.format('Taxa de prorrogação da assinatura {0}. Validade de {1} à {2}', new String[] { 
             this.parametros.assinatura.Name,
             CSUtils.formatDate(dataInicio, 'dd/MM/yyyy'),
             CSUtils.formatDate(dataFim, 'dd/MM/yyyy')
         });
+    }
+
+    // setter data criação
+    public void setDataCriacaoParcela(Date dataCriacao) {
+        this.dataCriacao = dataCriacao;
     }
 
     public class ParametrosEntrada {

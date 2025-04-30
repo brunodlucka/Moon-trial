@@ -3,6 +3,7 @@ public class CartaDeCreditoRepositoryTest {
     public static Account criarConta () {
         Account conta = TestUtils.criarConta(false);
     
+        conta.Type = AccountPickListsValues.CLIENTE;
         conta.Name = 'João da Silva';
         conta.Celular__c = '11988776655';
 
