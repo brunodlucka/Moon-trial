@@ -225,7 +225,7 @@ global class ProcessoRetryObterParcelaSAPUseCaseTest {
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
-        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
         item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};

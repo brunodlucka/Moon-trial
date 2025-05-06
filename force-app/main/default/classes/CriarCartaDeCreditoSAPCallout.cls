@@ -125,13 +125,30 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public String JournalMemo;
 
         public String DocType = 'I';
-        public String ControlAccount = '215040001';
+        public String ControlAccount = formatarControlAccount('215040001');
         public Integer BPL_IDAssignedToInvoice = 1;
 
         public List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
         
         public String converterParaJSON () {
             return JSON.serialize(this, true);
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
     }
 

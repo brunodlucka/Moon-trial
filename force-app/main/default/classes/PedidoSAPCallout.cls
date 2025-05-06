@@ -177,6 +177,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String Usage { get; set; }
         public String U_ConvertionId { get; set; }
         public String U_Category { get; set; }
+        public String CostingCode2 { get; set; }
         public String CostingCode { get; set; }
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }

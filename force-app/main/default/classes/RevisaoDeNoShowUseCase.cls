@@ -159,7 +159,7 @@ public class RevisaoDeNoShowUseCase {
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoComplemento = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
         requestCartaSaldoComplemento.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
-        requestCartaSaldoComplemento.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+        requestCartaSaldoComplemento.ControlAccount = formatarControlAccount(String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c));
         requestCartaSaldoComplemento.DocDate = String.valueOf(Date.today());
         requestCartaSaldoComplemento.DocDueDate = String.valueOf(Date.today());
         requestCartaSaldoComplemento.JournalMemo = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
@@ -170,6 +170,23 @@ public class RevisaoDeNoShowUseCase {
 
         CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = creditNotesSAPCAllout.criarCreditNotes(requestCartaSaldoComplemento);
         return response;
+    }
+
+    private static String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
 
     public class DetalhesAssinaturaDTO {

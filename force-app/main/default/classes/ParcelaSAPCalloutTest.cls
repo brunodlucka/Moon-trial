@@ -83,7 +83,7 @@ public class ParcelaSAPCalloutTest {
         item.Usage = '22';
         item.AgreementNo = '621703';
         item.AgreementRowNumber = '1';
-        item.U_Category = '17';
+        item.CostingCode2 = '17';
         item.U_TypeId = '1';
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 

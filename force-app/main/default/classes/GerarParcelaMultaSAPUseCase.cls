@@ -30,7 +30,7 @@ public class GerarParcelaMultaSAPUseCase {
                     event.ItemDeManutencaoId__c      = this.parametros.itemMulta.Id;
                     event.CardCode__c                = parcela.CardCode;
                     event.NumAtCard__c               = parcela.NumAtCard;
-                    event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                    event.UCategory__c               = parcela.DocumentLines[0].CostingCode2;
                     event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
                     event.Tentativa__c               = 1;
 
@@ -58,7 +58,7 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.NumAtCard = obterDescNumAtCard() + this.parametros.assinatura.SBQQ__Contract__r.ContractNumber;
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario();
-        parcela.ControlAccount = codeSAP.MultaControlAccount__c;
+        parcela.ControlAccount = formatarControlAccount(codeSAP.MultaControlAccount__c);
         parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
@@ -71,7 +71,7 @@ public class GerarParcelaMultaSAPUseCase {
         item.UnitPrice = this.parametros.itemMulta.ValorTotal__c;
         item.Usage = usagesSAP.UsageMulta__c.intValue().toString();
         item.AgreementNo = this.parametros.assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-        item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.CostingCode = codeSAP.VendaCostingCode__c;
         item.U_IdAux = this.parametros.itemMulta.Name;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
@@ -91,6 +91,23 @@ public class GerarParcelaMultaSAPUseCase {
         }
 
         return parcela;
+    }
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
 
     public String montarComentario() {

@@ -290,7 +290,7 @@ public class GerarParcelaSAPUseCaseTest {
         outraParcelaDentroDoMesmoContrato.DocNum = '4319241'; 
         outraParcelaDentroDoMesmoContrato.TransNum = '7245382'; 
 
-        outraParcelaDentroDoMesmoContrato.DocumentLines[0].U_Category = '18';
+        outraParcelaDentroDoMesmoContrato.DocumentLines[0].CostingCode2 = '18';
         outraParcelaDentroDoMesmoContrato.DocumentLines[0].UnitPrice = outraParcelaDentroDoMesmoContrato.DocumentLines[0].UnitPrice + 150;
        
         getInvoicesHttpCalloutMock.addItemResult(outraParcelaDentroDoMesmoContrato);
@@ -411,7 +411,7 @@ public class GerarParcelaSAPUseCaseTest {
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
-        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
         item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};

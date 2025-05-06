@@ -113,7 +113,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PV;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
-        pedido.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
+        pedido.ControlAccount = formatarControlAccount(String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c));
         pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
@@ -132,7 +132,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.CostingCode = codeSAP.VendaCostingCode__c;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_TypeId = UM;
             item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
@@ -151,7 +151,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = codeSAP.VendaCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_AssetCode = ativo.Id;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
@@ -172,6 +172,23 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         return pedido;
     }   
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
+    }
 
     protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura, Boolean autorizadoGestor) {
 
@@ -211,7 +228,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PC;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
-        pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
+        pedido.ControlAccount = formatarControlAccount(String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c));
         pedido.U_Mon_Resgate = resgate.Name;
 
         String usage;
@@ -235,7 +252,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
-            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
@@ -262,7 +279,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
                 item.U_TypeId = UM;

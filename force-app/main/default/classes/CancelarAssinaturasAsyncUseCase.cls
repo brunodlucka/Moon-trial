@@ -538,10 +538,10 @@ public class CancelarAssinaturasAsyncUseCase {
                     requestSaldoNaoPago.JournalMemo = 'Fechamento de parcela de débito pendente gerado por cancelamento de assinatura - ' + itemDebito.Assinatura__r.Name;
         
                     if (itemDebito.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA) { // multa nao compensatoria
-                        requestSaldoNaoPago.ControlAccount = '112010024';
+                        requestSaldoNaoPago.ControlAccount = formatarControlAccount('112010024');
                         itemSaldoNaoPago.ItemCode = '000506';
                     } else { // taxa de prorrogação
-                        requestSaldoNaoPago.ControlAccount = itemDebito.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString();
+                        requestSaldoNaoPago.ControlAccount = formatarControlAccount(itemDebito.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString());
                         itemSaldoNaoPago.ItemCode = '000011';
                     }
                         
@@ -559,6 +559,23 @@ public class CancelarAssinaturasAsyncUseCase {
                     }
                 }
             }
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
 
         private void cancelarDescontoDeArredondamentoParcelao(SBQQ__Subscription__c sub) {
@@ -581,7 +598,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
     
                 requestSaldoNaoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
-                requestSaldoNaoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+                requestSaldoNaoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
                 requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
                 requestSaldoNaoPago.JournalMemo = 'Estorno do parcelão atual após desistência dentro dos 7 dias - ' + sub.Name;
@@ -602,7 +619,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
     
                 requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
-                requestSaldoPago.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+                requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
                 requestSaldoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
                 requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
