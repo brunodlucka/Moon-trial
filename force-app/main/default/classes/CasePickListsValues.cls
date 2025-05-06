@@ -19,6 +19,7 @@ public class CasePickListsValues {
     // Categoria__c
     public static final String AUTOMATICO = 'Automático';
     public static final String SOLICITACAO = 'Solicitação';
+    public static final String FIDELIZA = 'Fideliza';
     // Categoria__c
 
     // Status
@@ -53,6 +54,7 @@ public class CasePickListsValues {
 
     //Motivo_do_cancelamento__c
     public static final String CLIENTE_INADIMPLENTE_EM_4_PARCELAS = 'Cliente inadimplente em 4 parcelas';
+    public static final String DESISTENCIA_DENTRO_7_DIAS = 'Desistência dentro 7 dias';
     //Motivo_do_cancelamento__c
 
     //Motivo_da_finalizacao__c
@@ -66,6 +68,10 @@ public class CasePickListsValues {
     public static final String TOTAL = 'Total';
     //Cancelamento_Parcial_ou_Total__c
 
+    //MotivoPerdaoNoShow__c
+    public static final String AUTORIZADO_HOTEL = 'Autorizado pelo hotel';
+    public static final String AUTORIZADO_GESTOR = 'Autorizado pelo gestor';
+    //MotivoPerdaoNoShow__c
 
     // Assunto__r.Name
     public static final String ASSUNTO_COBRANCA_MANUAL = 'Cobrança manual';
