@@ -197,7 +197,7 @@ public class PedidoSAPCalloutTest {
         item.UnitPrice = 708.21;
         item.LineTotal = 708.21;
         item.U_ConvertionId = '167';
-        item.U_Category = 'Básico Duplo';
+        item.CostingCode2 = 'Básico Duplo';
         item.U_TypeId = '1';
         item.Usage = '16';
         item.CostingCode = '11212200';
@@ -243,7 +243,7 @@ public class PedidoSAPCalloutTest {
         item.UnitPrice = 708.21;
         item.LineTotal = 708.21;
         item.U_ConvertionId = '167';
-        item.U_Category = 'Básico Duplo';
+        item.CostingCode2 = 'Básico Duplo';
         item.U_TypeId = '1';
         item.Usage = '40';
         item.CostingCode = '11212200';

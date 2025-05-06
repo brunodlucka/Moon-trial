@@ -34,7 +34,7 @@ public class CriarCartaDeCreditoSAPCalloutTest {
         System.assertEquals(1, corpoDaRequisicao.BPL_IDAssignedToInvoice);
         
         System.assertEquals('I', corpoDaRequisicao.DocType);
-        System.assertEquals('215040001', corpoDaRequisicao.ControlAccount);
+        System.assertEquals('2.15.04.00.01', corpoDaRequisicao.ControlAccount);
     }
 
     @IsTest

@@ -72,7 +72,7 @@ public class GerarParcelaComplementoSAPUseCase {
             parcela.SequenceSerial = this.resgate.Conta__r.Id_Assinatura_Vindi__c;
             parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
             parcela.NumAtCard = this.resgate.Name;
-            parcela.ControlAccount = String.valueOf(produtoComplemento.Control_Account__c);
+            parcela.ControlAccount = formatarControlAccount(String.valueOf(produtoComplemento.Control_Account__c));
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
@@ -81,11 +81,28 @@ public class GerarParcelaComplementoSAPUseCase {
             item.CostingCode = codeSAP.VendaCostingCode__c;
             item.Quantity = 1;
             item.UnitPrice = this.resgate.ValorComplemento__c;
-            item.U_Category = produtoComplemento.Categoria_SAP__c;
+            item.CostingCode2 = produtoComplemento.Categoria_SAP__c;
             
             parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
     
             return parcela;
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
     
         private String montarComentario(String numeroReserva) {

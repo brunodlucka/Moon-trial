@@ -6,6 +6,13 @@
 public class GerarParcelaSAPUseCase {
     ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+    
+    private static final String UM = '1';
+    private static final String DOC_TYPE = 'I';
+    private static final String SEQUENCECODE = '-2';
+    private static final String ITEMCODE = '000000';
+    private static final String USAGE = '22';
+    private static final String COSTING_CODE = '11212200';
 
     AssetRepository diariaRepo;
     ParcelaSAPCallout parcelaSAPCallout;
@@ -88,7 +95,7 @@ public class GerarParcelaSAPUseCase {
                             event.QuoteLineId__c = linha.Id;
                             event.CardCode__c = parcela.CardCode;
                             event.NumAtCard__c = parcela.NumAtCard;
-                            event.UCategory__c = parcela.DocumentLines[0].U_Category;
+                            event.UCategory__c = parcela.DocumentLines[0].CostingCode2;
                             event.UnitPrice__c = parcela.DocumentLines[0].UnitPrice;
                             event.Tentativa__c = 1;
 
@@ -135,7 +142,7 @@ public class GerarParcelaSAPUseCase {
                     
                     for (ParcelaSAPCallout.ItemParcela documentLine : invoice.DocumentLines) {
                     
-                        if(documentLine.U_Category == currentDocumentLine.U_Category 
+                        if(documentLine.CostingCode2 == currentDocumentLine.CostingCode2 
                         && documentLine.UnitPrice == currentDocumentLine.UnitPrice)
                             {
                                 parcelaEncontrada = invoice;
@@ -160,8 +167,13 @@ public class GerarParcelaSAPUseCase {
     }
 
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
+        Boolean isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
+        String payGroupCode = '';
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+        parcela.BPL_IDAssignedToInvoice = UM;
+        parcela.DocType = DOC_TYPE;
         parcela.PaymentGroupCode = -1;
 
         Set<Id> linhaDeCotacaoId = new Set<Id>();
@@ -171,9 +183,21 @@ public class GerarParcelaSAPUseCase {
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
+        parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
-        parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+        String controlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+
+        if (controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            parcela.ControlAccount = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
         if (!assinaturas.isEmpty()) {
             parcela.JournalMemo = String.format('Parcelão - {0} - {1}', new String[] { 
                 assinaturas[0].Name,
@@ -193,13 +217,18 @@ public class GerarParcelaSAPUseCase {
         item.UnitPrice = this.parcelaoInadimplente ? this.valorInadimplente : linha.SBQQ__NetPrice__c;
         item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
-        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.CostingCode = codeSAP.VendaCostingCode__c;
 
         if(!this.parcelaoInadimplente && linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
-            parcela.PaymentGroupCode = 25;
+
+            if(isSandbox){
+                parcela.PaymentGroupCode = 1;
+            }else {
+                parcela.PaymentGroupCode = 38;
+            }
 
             Contrato_Pai__c cp = new ContratoPaiRepository().obterPor(conta.Id);
 

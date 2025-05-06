@@ -94,7 +94,7 @@ public class CancelarComplementoSAPUseCase {
             CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
             request.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
-            request.ControlAccount = String.valueOf(this.produtoComplemento.Control_Account__c);
+            request.ControlAccount = formatarControlAccount(String.valueOf(this.produtoComplemento.Control_Account__c));
 
             if (possuiCarta()) {
                 request.DocDate = String.valueOf(this.cartaDeCredito.Data_de_emissao__c);
@@ -111,6 +111,23 @@ public class CancelarComplementoSAPUseCase {
             
             request.DocumentLines.add(item);
             return request;
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
 
         private Boolean possuiCarta() {

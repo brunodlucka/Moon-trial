@@ -42,7 +42,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
                 event.ItemDeManutencaoId__c      = this.parametros.itemDeManutencao.Id;
                 event.CardCode__c                = parcela.CardCode;
                 event.NumAtCard__c               = parcela.NumAtCard;
-                event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                event.UCategory__c               = parcela.DocumentLines[0].CostingCode2;
                 event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
                 event.Tentativa__c               = 1;
 
@@ -58,7 +58,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         parcela.NumAtCard = this.parametros.assinatura.Name;
         parcela.DocDate = String.valueOf(dataDoc);
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
-        parcela.ControlAccount = String.valueOf(this.parametros.assinatura.SBQQ__Product__r.Control_Account__c);
+        parcela.ControlAccount = formatarControlAccount(String.valueOf(this.parametros.assinatura.SBQQ__Product__r.Control_Account__c));
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.Comments = montarComentario();
@@ -76,13 +76,30 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         item.AgreementRowNumber = '1';
         item.Quantity = 1;
         item.UnitPrice = this.parametros.itemDeManutencao.Valor__c;
-        item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.AgreementNo = this.parametros.assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.U_IdAux = this.parametros.itemDeManutencao.Name;
 
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;
+    }
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
 
     public String montarComentario() {

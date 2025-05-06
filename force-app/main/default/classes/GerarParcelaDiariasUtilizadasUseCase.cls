@@ -30,7 +30,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
                     event.ItemDeManutencaoId__c      = this.entrada.itemDiariasUtilizadas.Id;
                     event.CardCode__c                = parcela.CardCode;
                     event.NumAtCard__c               = parcela.NumAtCard;
-                    event.UCategory__c               = parcela.DocumentLines[0].U_Category;
+                    event.UCategory__c               = parcela.DocumentLines[0].CostingCode2;
                     event.UnitPrice__c               = parcela.DocumentLines[0].UnitPrice;
                     event.Tentativa__c               = 1;
 
@@ -58,7 +58,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
         parcela.NumAtCard = 'Diárias utilizadas - ' + sub.SBQQ__Contract__r.ContractNumber;
         parcela.SequenceSerial = sub.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario(sub);
-        parcela.ControlAccount = String.valueOf(sub.SBQQ__Product__r.Control_Account__c);
+        parcela.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
         parcela.JournalMemo = obterNomeParcelao();
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
@@ -67,12 +67,29 @@ public class GerarParcelaDiariasUtilizadasUseCase {
         item.UnitPrice = this.entrada.itemDiariasUtilizadas.ValorTotal__c;
         item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-        item.U_Category = sub.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = sub.SBQQ__Product__r.Categoria_SAP__c;
         item.U_IdAux = this.entrada.itemDiariasUtilizadas.Name;
         item.CostingCode = codeSAP.VendaCostingCode__c;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;
+    }
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
     
     public String montarComentario(SBQQ__Subscription__c sub) {

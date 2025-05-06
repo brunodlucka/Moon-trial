@@ -84,10 +84,27 @@ public abstract class GerarPedidoSAPAbstract {
         pedido.DocDate = String.valueOf(Date.today());
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
-        pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);      
+        pedido.ControlAccount = formatarControlAccount(String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c));      
         pedido.U_Mon_Resgate = resgate.Name;
 
         return pedido;
+    }
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
 
     protected PedidoSAPCallout.Pedido montarPedidoDeVendaConversao(SBQQ__Subscription__c assinatura, Resgate__c resgate, Map<Id, List<Asset>> mapAtivosPV, String dataEncerramentoCaso) {
@@ -126,7 +143,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
-                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
+                item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
 
                 if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
@@ -176,21 +193,23 @@ public abstract class GerarPedidoSAPAbstract {
             
             for (Asset ativoSub : ativosDaAssinatura) {
 
+                Decimal valorUnitarioDiaria;
+                valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
+                valorTotalResgateRateado += valorUnitarioDiaria;
+
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
-                item.UnitPrice = ativoSub.Valor_de_resgate__c;
+                item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = codeSAP?.CompraCostingCode__c;
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
-                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
+                item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
                 itens.add(item);
-
-                valorTotalResgateRateado += item.UnitPrice;
             }
         }
 
@@ -229,7 +248,7 @@ public abstract class GerarPedidoSAPAbstract {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         pedido.CardCode = subPadrao.SBQQ__Account__r.Id_SAP_txt__c ?? subPadrao.SBQQ__Account__r.Id_SAP__c;
         pedido.SequenceSerial = subPadrao.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
-        pedido.ControlAccount = subPadrao.SBQQ__Product__r.Control_Account__c.toString();
+        pedido.ControlAccount = formatarControlAccount(subPadrao.SBQQ__Product__r.Control_Account__c.toString());
 
         Integer prazoHotelaria = resgate.Administracao_Hotelaria__r?.PrazoPagamento__c != null ? Integer.valueOf(resgate.Administracao_Hotelaria__r.PrazoPagamento__c) : null;
         Integer prazoPadrao = Integer.valueOf(prazosSAP.PrazoPadraoPVRessarcimento__c);
@@ -255,7 +274,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.LineTotal = item.UnitPrice;
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
-                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
+                item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
@@ -309,21 +328,24 @@ public abstract class GerarPedidoSAPAbstract {
             for (Asset ativoSub : ativosDaAssinatura) {
                 if (String.isEmpty(pedido.CardCode)) ativoSub.Product2.Control_Account__c.toString();
 
+                Decimal valorUnitarioDiaria;
+                valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativoSub.Valor_de_resgate__c);
+                valorTotalResgateRateado += valorUnitarioDiaria;
+
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.Quantity = 1;
                 item.FreeText = RESSARCIMENTO;
                 item.Usage = ativoSub.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
-                item.U_Category = ativoSub.Product2.Categoria_SAP__c;
-                item.UnitPrice = ativoSub.Valor_de_resgate__c;
+                item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
+                item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
                 itens.add(item);
 
-                valorTotalResgateRateado += item.UnitPrice;
             }
         }
 
@@ -337,6 +359,17 @@ public abstract class GerarPedidoSAPAbstract {
         }
 
         return montarPedidoRessarcimento(resgate, pedido, itens, dataEncerramentoCaso);
+    }
+
+    protected Decimal calcularValorUnitarioDiaria(Resgate__c resgate, Decimal valorTotalLiquido, Decimal valorDiariaLiquida ) {
+
+        if (valorTotalLiquido != null && valorTotalLiquido > 0) {
+            Decimal valorUnitario =  (valorDiariaLiquida / valorTotalLiquido) * (resgate.ValorDeUtilizacao__c);
+
+            return valorUnitario.setScale(2, RoundingMode.DOWN);
+        }
+
+        return 0;
     }
 
     private Decimal valorUnitarioDiariaReembolso(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor_de_reembolso__c / totalDiarias;}

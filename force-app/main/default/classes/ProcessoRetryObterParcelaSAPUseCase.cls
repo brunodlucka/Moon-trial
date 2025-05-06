@@ -41,7 +41,7 @@ public class ProcessoRetryObterParcelaSAPUseCase {
             
             for (ParcelaSAPCallout.Parcela invoice : parcelas) {
                 for (ParcelaSAPCallout.ItemParcela documentLine : invoice.DocumentLines) {
-                    if(documentLine.U_Category == event.UCategory__c && documentLine.UnitPrice == event.UnitPrice__c && 
+                    if(documentLine.CostingCode2 == event.UCategory__c && documentLine.UnitPrice == event.UnitPrice__c && 
                       (!verificarIdAuxiliar || (verificarIdAuxiliar && documentLine.U_IdAux == itemManutencaoReferencia.Name))){
                         parcelaEncontrada = invoice;
                         break;

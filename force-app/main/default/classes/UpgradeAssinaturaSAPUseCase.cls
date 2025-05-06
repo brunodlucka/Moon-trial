@@ -259,7 +259,7 @@ public class UpgradeAssinaturaSAPUseCase {
         parcela.SequenceSerial = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario(assinatura.SBQQ__Contract__r.ContractNumber, assinatura.SBQQ__Contract__r.StartDate, 
                                             assinatura.SBQQ__Contract__r.EndDate);
-        parcela.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+        parcela.ControlAccount = formatarControlAccount(String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c));
         parcela.JournalMemo = String.format('Parcelão - {0} - {1}', new String[] { 
             assinatura.Name,
             assinatura.SBQQ__Product__r.Name
@@ -276,7 +276,7 @@ public class UpgradeAssinaturaSAPUseCase {
         item.Usage = usageSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = '1';
-        item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = '1';
         item.CostingCode = codeSAP.VendaCostingCode__c;
 
@@ -326,6 +326,23 @@ public class UpgradeAssinaturaSAPUseCase {
         ParcelaSAPCallout.Parcela parcelaResponse = this.parcelaSAPCallout.criarParcela(parcela);
 
         return parcelaResponse;
+    }
+
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
     }
 
     private void lancarDescontoDeArredondamentoParcelao(ParcelaSAPCallout.Parcela parcela) {

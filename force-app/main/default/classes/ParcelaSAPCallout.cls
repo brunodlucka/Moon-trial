@@ -156,7 +156,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String AgreementNo { get; set; }
         public String AgreementRowNumber { get; set; }
         public String Usage { get; set; }
-        public String U_Category { get; set; }
+        public String CostingCode2 { get; set; }
         public String U_TypeId { get; set; }
         public String U_IdAux { get; set; }
         public String CostingCode { get; set; }

@@ -1,78 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCarregarIMDescontoRESAP</members>
-		<members>BatchCarregarIMDescontoRESAPTest</members>
-		<members>BatchCarregarIMProdutoRESAP</members>
-		<members>BatchCarregarIMProdutoRESAPTest</members>
-		<members>BatchIntegrarIMDescontoNoSAP</members>
-		<members>BatchIntegrarIMTaxaMultaNoSAP</members>
-		<members>BatchIntegrarIMTaxaMultaNoSAPTest</members>
-		<members>BatchIntegrarResgateCreditoNoSAP</members>
-		<members>CarregarIMDescontoMigracaoRESAP</members>
-		<members>CarregarIMDescontoMigracaoRESAPTest</members>
-		<members>CarregarIMProdutoMigracaoRESAP</members>
-		<members>CarregarIMProdutoMigracaoRESAPTest</members>
-		<members>CartaDeCreditoRepository</members>
-		<members>CartaDeCreditoRepositoryTest</members>
+		<members>CancelarAssinaturasAsyncUseCase</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CancelarComplementoSAPUseCase</members>
+		<members>CancelarComplementoSAPUseCaseTest</members>
 		<members>CriarCartaDeCreditoSAPCallout</members>
 		<members>CriarCartaDeCreditoSAPCalloutTest</members>
-		<members>CriarCartaDeCreditoSAPScheduler</members>
-		<members>CriarCartaDeCreditoSAPSchedulerTest</members>
+		<members>DowngradeAssinaturaSAPUseCase</members>
 		<members>DowngradeAssinaturaSAPUseCaseTest</members>
-		<members>GerarParcTxProrrogacaoSAPTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>GerarParcelaDiariasUtilizadasUseCase</members>
+		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
 		<members>GerarParcelaMultaSAPUseCase</members>
 		<members>GerarParcelaMultaSAPUseCaseTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>IntegrarIMDescontoNoSAP</members>
-		<members>IntegrarIMDescontoNoSAPTest</members>
-		<members>IntegrarIMTaxaMultaNoSAP</members>
-		<members>IntegrarIMTaxaMultaNoSAPTest</members>
-		<members>IntegrarResgateCreditoNoSAP</members>
-		<members>IntegrarResgateCreditoNoSAPTest</members>
-		<members>ItemDeManutencaoRepository</members>
-		<members>ItemDeManutencaoRepositoryTest</members>
-		<members>ItemDeManutencaoTipoDeRegistro</members>
-		<members>ItemDeManutencaoTipoDeRegistroTest</members>
-		<members>ResgateCreditoTriggerHandler</members>
-		<members>ResgateDeCreditoTipoDeRegistro</members>
-		<members>ResgateDeCreditoTipoDeRegistroTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
+		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
+		<members>RevisaoDeNoShowUseCase</members>
+		<members>RevisaoDeNoShowUseCaseTest</members>
+		<members>UpgradeAssinaturaSAPUseCase</members>
+		<members>UpgradeAssinaturaSAPUseCaseTest</members>
+		<members>CartaExpiradaIntegracaoSAPUseCase</members>
+		<members>CartaExpiradaIntegracaoSAPUseCaseTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>DiariasExpiradasIntegracaoSAPUseCase</members>
+		<members>DiariasExpiradasIntegracaoSAPUseCaseTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<members>PedidoSAPCalloutTest</members>
+		<members>ProcessoRetryObterParcelaSAPUseCase</members>
+		<members>ProcessoRetryObterParcelaSAPUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ResgateCreditoTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Carta_de_Credito__c.ValorResgatadoAnterior__c</members>
-		<members>Carta_de_Credito__c.Valor_resgatado__c</members>
-		<members>Item_de_manutencao__c.DataCriacaoVindi__c</members>
-		<members>Item_de_manutencao__c.ValorEmAberto__c</members>
-		<members>Item_de_manutencao__c.ValorPago__c</members>
-		<members>ParametrosMigracaoRESAP__mdt.DataCorteCC__c</members>
-		<members>ParametrosMigracaoRESAP__mdt.TipoClienteCC__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>ParametrosMigracaoRESAP.Padrao</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Migração item de produto Vindi</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Item_de_manutencao__c.MigracaoItemDeProdutoVindi</members>
-		<members>Resgate_de_Credito__c.Conversao</members>
-		<members>Item_de_manutencao__c.SaldoInadimplenteExCliente</members>
-		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>
