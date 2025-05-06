@@ -18,7 +18,6 @@
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members> 
 		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoCompraReservaSAPUseCaseTest</members>
 		<members>GerarPedidoSAPAbstract</members>
 		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
 		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
