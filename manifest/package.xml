@@ -16,9 +16,13 @@
 		<members>GerarParcelaMultaSAPUseCase</members>
 		<members>GerarParcelaMultaSAPUseCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
-		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members> 
+		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
 		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
 		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
 		<members>RevisaoDeNoShowUseCase</members>
