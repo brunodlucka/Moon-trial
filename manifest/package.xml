@@ -4,6 +4,7 @@
 		<members>CasePickListsValues</members>
 		<members>CasePickListsValuesTest</members>
 		<members>Log</members>
+		<members>LogTest</members>
 		<members>LogTipo</members>
 		<members>LogTipoTest</members>
 		<members>RDStationCacheTokenManager</members>
