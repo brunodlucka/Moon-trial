@@ -1,42 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>BatchBOsMigracaoReSAP</members>
-		<members>BatchBOsMigracaoReSAPTest</members>
-		<members>BatchItensInadimplentesMigracao</members>
-		<members>BatchItensTest</members>
-		<members>BatchItensVigentesMigracao</members>
-		<members>BatchResgatesDeCreditoMigracao</members>
-		<members>BatchResgatesDeCreditoMigracaoTest</members>
-		<members>ContractRepository</members>
-		<members>ContractRepositoryTest</members>
-		<members>DescontoAssinaturaVindiCallout</members>
-		<members>DescontoAssinaturaVindiCalloutTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>ItemDeManutencaoTipoDeRegistro</members>
-		<members>ItemDeManutencaoTipoDeRegistroTest</members>
-		<members>PopularObjetosMigracaoReSAP</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>QuoteRepository</members>
-		<members>QuoteRepositoryTest</members>
-		<members>ResgatesDeCreditoMigracaoUseCase</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>Log</members>
+		<members>LogTipo</members>
+		<members>LogTipoTest</members>
+		<members>RDStationCacheTokenManager</members>
+		<members>RDStationCallbackController</members>
+		<members>RDStationCallbackControllerTest</members>
+		<members>RDStationEnviarDadosDeReservaUseCase</members>
+		<members>RDStationEnviarDadosDeReservaUseCaseTest</members>
+		<members>ResgateTriggerHandler</members>
+		<members>ResgateTriggerHandlerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Resgate_de_Credito__c.ItemDeManutencaoAbatimento__c</members>
+		<members>RDStationCallback</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
+		<members>Log__c.Tipo__c</members>
+		<members>Request_Parameters__c.Refresh_Token__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>DescontoProdutoAssinaturaVindiBO__b</members>
-		<members>ManipulacaoMassivaAuxiliarBO__b</members>
-		<members>ProdutoAssinaturaVindiBO__b</members>
+		<members>Request_Parameters__c</members>
 		<name>CustomObject</name>
 	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>

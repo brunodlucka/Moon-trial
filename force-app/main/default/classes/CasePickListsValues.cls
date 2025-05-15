@@ -76,6 +76,7 @@ public class CasePickListsValues {
     // Assunto__r.Name
     public static final String ASSUNTO_COBRANCA_MANUAL = 'Cobrança manual';
     public static final String ASSUNTO_ADICAO_DIARIAS = 'Adição de diárias';
+    public static final String ASSUNTO_MARCACAO_DE_RESERVA = 'Marcação de reserva';
     // Assunto__r.Name
 
     // Forma_de_pagamento__c
