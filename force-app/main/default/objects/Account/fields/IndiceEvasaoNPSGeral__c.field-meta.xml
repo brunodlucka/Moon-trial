@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IndiceEvasaoNPSGeral__c</fullName>
+    <description>Valor do campo calculado uma vez ao dia pelo Flow &quot;Conta - ScheduledFlow - Calcula índices prevenção de evasão&quot;.</description>
+    <externalId>false</externalId>
+    <label>Índice evasão NPS Geral</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

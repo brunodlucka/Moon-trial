@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Protocolo_Criacao_de_caso</members>
-		<name>Flow</name>
+		<members>Account.IndiceEvasaoAssinaturas__c</members>
+		<members>Account.IndiceEvasaoCasos__c</members>
+		<members>Account.IndiceEvasaoGeral__c</members>
+		<members>Account.IndiceEvasaoNPSGeral__c</members>
+		<members>Account.IndiceEvasaoNPSHospedagem__c</members>
+		<members>SurveyQuestionResponse__c.Conta__c</members>
+		<members>SurveyQuestionResponse__c.IndiceNPS__c</members>
+		<members>SurveyQuestionResponse__c.SurveyQuestionName__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Account.VR01_CONTA_NaoAlteraDadosSensiveis</members>
-		<members>Contact.VR01_CONTATO_NaoAlteraDadosSensiveis</members>
-		<members>Lead.VR11_LEAD_NaoAlteraDadosSensiveis</members>
-		<members>Opportunity.VR04_OPP_NaoAlteraDadosSensiveis</members>
-		<name>ValidationRule</name>
+		<members>Pagina_de_registro_Conta_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>ContaScheduledFlowCalculaIndiceEvasaoCasos</members>
+		<members>ContaScheduledFlowCalculaIndiceEvasaoDeAssinaturas</members>
+		<members>ContaScheduledFlowCalculaIndicesPrevencaoDeEvasao</members>
+		<name>Flow</name>
 	</types>
 	<version>63.0</version>
 </Package>
