@@ -5,6 +5,7 @@
     <description>23/04/2025 - Otavio Passarelli
 Impede o uso do cupom para produtos que não estejam inclusos no campo &quot;ProdutosPermitidos__c&quot; do cupom em questão.</description>
     <errorConditionFormula>NOT(CONTAINS( ((IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Tranquilidade Duplo&apos;), &apos;Tranquilidade Duplo&apos;, null)) &amp;
+				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Taxa de Adesão&apos;), &apos;Taxa de Adesão&apos;, null)) &amp;										
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Tranquilidade Família&apos;), &apos;Tranquilidade Família&apos;, null)) &amp;
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Black Duplo&apos;), &apos;Black Duplo&apos;, null)) &amp;
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Black Família&apos;), &apos;Black Família&apos;, null)) &amp;
