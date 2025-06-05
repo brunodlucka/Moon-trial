@@ -4,5 +4,12 @@
 		<members>Protocolo_Criacao_de_caso</members>
 		<name>Flow</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>Account.VR01_CONTA_NaoAlteraDadosSensiveis</members>
+		<members>Contact.VR01_CONTATO_NaoAlteraDadosSensiveis</members>
+		<members>Lead.VR11_LEAD_NaoAlteraDadosSensiveis</members>
+		<members>Opportunity.VR04_OPP_NaoAlteraDadosSensiveis</members>
+		<name>ValidationRule</name>
+	</types>
+	<version>63.0</version>
 </Package>
