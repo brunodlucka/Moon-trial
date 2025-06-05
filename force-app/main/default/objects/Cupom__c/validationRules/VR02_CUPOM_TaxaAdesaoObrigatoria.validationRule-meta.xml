@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_CUPOM_TaxaAdesaoObrigatoria</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(INCLUDES(ProdutosPermitidos__c, &apos;Taxa de Adesão&apos;), false, true)</errorConditionFormula>
+    <errorDisplayField>ProdutosPermitidos__c</errorDisplayField>
+    <errorMessage>A Taxa de Adesão é obrigatória neste campo. Não se preocupe, ela é adicionada automaticamente pelo sistema apenas quando a Cotação é de Adesão ou Reativação [VR02_CUPOM]</errorMessage>
+</ValidationRule>

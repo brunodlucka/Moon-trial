@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ProdutosPermitidos__c</fullName>
+    <defaultValue>&apos;Taxa de Adesão&apos;</defaultValue>
     <inlineHelpText>Selecione ao menos um plano para poder ser utilizado com esse cupom. Após criar o cupom, não será possível alterar o(s) plano(s)!</inlineHelpText>
     <label>Produtos permitidos</label>
     <required>false</required>
@@ -50,6 +51,11 @@
                 <fullName>Tranquilidade Família</fullName>
                 <default>false</default>
                 <label>Tranquilidade Família</label>
+            </value>
+            <value>
+                <fullName>Taxa de Adesão</fullName>
+                <default>false</default>
+                <label>Taxa de Adesão</label>
             </value>
         </valueSetDefinition>
     </valueSet>
