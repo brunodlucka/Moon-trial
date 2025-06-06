@@ -35,7 +35,7 @@ public class DefinirMensagemDeCancelamentoTest {
             for (OmnibeesData.CancelPenalty  cancelPenalty : ratePlan.obterPoliticasDeCancelamento()) {
                 cancelPenalty.setNonRefundable(false);
                 cancelPenalty.obterDeadline().setAbsoluteDeadline(Date.newInstance(2022,12,12));
-                params.add(cancelPenalty.obterDeadline().obterAbsoluteDeadline().format());      
+                params.add(cancelPenalty.obterDeadline().obterAbsoluteDeadline().addDays(-1).format());      
             }   
         }
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> listaDeEstadiaEmQuarto =new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto>{roomStay};
@@ -141,7 +141,7 @@ public static void deveDefinirMensagemReembolsavelComBaseNoOffsetUnitMultiplier(
             cancelPenalty.setNonRefundable(false);
             cancelPenalty.obterDeadline().setOffsetUnitMultiplier(1);
             cancelPenalty.obterDeadline().setAbsoluteDeadline(null);
-            refundableDate = Date.valueOf(dataDeCheckIn.addDays(-cancelPenalty.obterDeadline().obterOffsetUnitMultiplier())).format();
+            refundableDate = Date.valueOf(dataDeCheckIn.addDays(-cancelPenalty.obterDeadline().obterOffsetUnitMultiplier())).addDays(-1).format();
             params.add(refundableDate);
         }   
     }
