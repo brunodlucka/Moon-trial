@@ -119,7 +119,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                     if (!dataCancelamentoGratis || dataCancelamentoGratis < dataAtual) {
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemNaoPodeAlterar;
                     } else {
-                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2])));
+                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2] - 1)));
                     }
 
                     return {

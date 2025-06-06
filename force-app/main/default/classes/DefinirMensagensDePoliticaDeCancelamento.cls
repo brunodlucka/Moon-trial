@@ -22,7 +22,7 @@ public class DefinirMensagensDePoliticaDeCancelamento {
                     if(!penalty.isNonRefundable() &&  penalty.obterDeadline().obterAbsoluteDeadline() != null) {
                         
                         Date refundableDate = penalty.obterDeadline().obterAbsoluteDeadline();                    
-                        String refundableDateFormated = refundableDate.format();
+                        String refundableDateFormated = refundableDate.addDays(-1).format();
                         List<Object> parameter = new List<Object>{refundableDateFormated};
 
                         String refundableAbsoluteDeadlineLabel = System.Label.LABS_SF_Cancel_Penalties_Refundable_Absolute_Deadline;
@@ -46,7 +46,7 @@ public class DefinirMensagensDePoliticaDeCancelamento {
                             continue;
                         }
 
-                        String refundableDateFormated = refundableDate.format();
+                        String refundableDateFormated = refundableDate.addDays(-1).format();
                         List<Object> parameter = new List<Object>{refundableDateFormated};
 
                         String refundableOffseUnitMultiplierLabel = System.Label.LABS_SF_Cancel_Penalties_Refundable_Offset_Unit_Multiplier; 
@@ -70,7 +70,7 @@ public class DefinirMensagensDePoliticaDeCancelamento {
                             continue;
                         }
 
-                        String refundableDateFormated = refundableDate.format();
+                        String refundableDateFormated = refundableDate.addDays(-1).format();
                         List<Object> parameter = new List<Object>{refundableDateFormated};
                         
 
