@@ -178,7 +178,7 @@ public static void deveDefinirMensagemReembolsavelComOffSetUnitMultiplier()
                 cancelPenalty.setNonRefundable(false);
                 cancelPenalty.obterDeadline().setAbsoluteDeadLine(null);
                 cancelPenalty.obterDeadline().setOffsetUnitMultiplier(0);
-                refundableDate = Date.valueOf(dataDeCheckIn.addDays(-1)).format();
+                refundableDate = Date.valueOf(dataDeCheckIn.addDays(-1)).addDays(-1).format();
                 params.add(refundableDate);            
             }   
         }

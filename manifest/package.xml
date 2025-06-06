@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account-Layout de página - Conta - Padrão</members>
-		<members>Lead-Layout de página - Lead - Padrão</members>
-		<members>Opportunity-Layout de página - Oportunidade - Geral</members>
-		<name>Layout</name>
+		<members>DefinirMensagemDeCancelamentoTest</members>
+		<members>DefinirMensagensDePoliticaDeCancelamento</members>
+		<members>ResgateFactory</members>
+		<members>ResgateFactoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>telaInformarHospedesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>63.0</version>
 </Package>
