@@ -20,5 +20,13 @@ global class CriarPedidoReservaSAPScheduler implements Database.Batchable<SObjec
         }
     }
 
-    global void finish(Database.BatchableContext bc) { }
+    global void finish(Database.BatchableContext bc) {
+        Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas();
+        Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
+
+        List<Resgate__c> resgates = new ResgateRepository().obterResgateDeReservasMontreal(dataDeValidacao);
+        if (!resgates.isEmpty() && !Test.isRunningTest()) {
+            System.scheduleBatch(new CriarPedidoReservaSAPScheduler(), 'Job Criar Pedido Reserva SAP', 0, 1);
+        }
+     }
 }

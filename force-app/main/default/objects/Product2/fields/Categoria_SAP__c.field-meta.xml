@@ -5,7 +5,7 @@
 Campo criado para armazenar o código da categoria do produto no SAP. É utilizado na criação de parcelas.</description>
     <externalId>false</externalId>
     <label>Categoria_SAP</label>
-    <length>3</length>
+    <length>4</length>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <type>Text</type>

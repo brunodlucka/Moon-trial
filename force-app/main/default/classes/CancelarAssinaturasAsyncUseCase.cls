@@ -136,6 +136,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 realizarOperacoesVindi();
                 criacaoEAtualizacaoDosItensNoSAP();
                 criacaoDeCreditoEReconciliacaoDosItensNoSAP();
+                // cancelarContratoGuardaChuva();
                 realizarOperacoesSalesforce();
             } catch (Exception ex) {
                 System.debug('Exception CancelAsync >>> ' + ex.getMessage());
@@ -343,8 +344,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 verificaSeClientePossuiPedidoAbertoNoSAP();
     
                 for (SBQQ__Subscription__c sub : this.assinaturaPorIdMap.values()) {
-                    if (!this.mapContratosFilho.containsKey(sub.SBQQ__Contract__c) 
-                        && sub.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.CANCELADO) {
+                    if (!this.mapContratosFilho.containsKey(sub.SBQQ__Contract__c)) {
                             this.mapContratosFilho.put(sub.SBQQ__Contract__c, sub.SBQQ__Contract__r);
                     } 
 
@@ -368,23 +368,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 }
 
                 estornarDebitosPendentes();
-
-                // cancelamento do contrato guarda-chuva
-                if (!this.mapContratosFilho.isEmpty()) {
-                    if (!this.clienteTemPedidoAbertoSAP) {
-                        for (Contract contratoFilho : this.mapContratosFilho.values()) {
-                            cancelarAssinaturaSAP(contratoFilho);
-                        }
-
-                        // limpa lista para não persistir atualização do contrato filho no SF
-                        this.mapContratosFilho.clear();
-                    } else {
-                        for (Id contratoFilhoId : this.mapContratosFilho.keySet()) {
-                            this.mapContratosFilho.get(contratoFilhoId).ImpossibilidadeDeCancelamentoSAP__c = true;
-                            this.listaAtualizacoesSalesforce.add(this.mapContratosFilho.get(contratoFilhoId));
-                        }
-                    }
-                }
+                
             } catch (Exception ex) {
                 System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
                 this.log.excecaoSemSalvar(ex);
@@ -423,6 +407,14 @@ public class CancelarAssinaturasAsyncUseCase {
     
         private void cancelarAssinaturaSAP(Contract contratoFilho) {
             try {
+
+                Decimal novaQuantidade = 0;
+                Decimal novoPreco = 0;
+                Decimal novoPrecoSemDesconto = 0;
+        
+                List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterDoContratoFilho(contratoFilho.Id);
+                List<String> idsCancelados = new List<String>();
+
                 AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
                 AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
                 subscriptionStatus.Status = 'asOnHold';
@@ -433,20 +425,44 @@ public class CancelarAssinaturasAsyncUseCase {
                 List<SBQQ__Subscription__c> assinaturasCanceladas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
 
                 for (SBQQ__Subscription__c subCancel : assinaturasCanceladas) {
-                    for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
-                        if (item.ItemNo == subCancel.SBQQ__Product__r.IdSAP__c) {
-                            listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
-                            break;
-                        }
+                    idsCancelados.add(subCancel.Id);
+                }
+
+                for (SBQQ__Subscription__c sub : assinaturas) {
+                    if(!idsCancelados.contains(sub.Id)){
+                        novaQuantidade += sub.SBQQ__Quantity__c == 0 ? 1 : sub.SBQQ__Quantity__c;
+                        novoPreco += sub.Valor_Total_Liquido_da_Assinatura__c;
+                        novoPrecoSemDesconto += sub.Valor_Total_Bruto_da_Assinatura__c;
                     }
                 }
+
+                for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
+                    if (item.ItemNo == assinaturasCanceladas[0].SBQQ__Product__r.IdSAP__c) {
+
+                        if(novoPreco > 0 && novoPrecoSemDesconto > 0 && novaQuantidade > 0){
+                            Decimal valorRateado = (novoPreco / novaQuantidade);
+                            Decimal valorRateadoSemDesc = (novoPrecoSemDesconto / novaQuantidade);
+        
+                            listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(novaQuantidade, valorRateado, valorRateadoSemDesc, item));
+                        }else {
+                            listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
+                        }
+                        break;
+                    }
+                }
+
 
                 subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
                 this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
                 
-                subscriptionStatus.Status = 'asTerminated';
-                subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
-                subscriptionStatus.TerminateDate = String.valueOf(Date.today());
+                if(novoPreco > 0 && novoPrecoSemDesconto > 0 && novaQuantidade > 0){
+                    subscriptionStatus.Status = 'asApproved';
+                }else{
+                    subscriptionStatus.Status = 'asTerminated';
+                    subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
+                    subscriptionStatus.TerminateDate = String.valueOf(Date.today());
+                }
+                
                 this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
             } catch (Exception ex) {
                 System.debug('Exception Cancelamento - cancelarAssinaturaSAP - ' + ex.getStackTraceString());
@@ -522,6 +538,7 @@ public class CancelarAssinaturasAsyncUseCase {
         }
 
         private void estornarDebitosPendentes() {
+            
             for (Item_de_manutencao__c itemDebito : this.itensDebitosPendentes) {
                 ParcelaSAPCallout.Parcela parcelaoItem = this.parcelaSAPCallout.obter(itemDebito.DocEntry__c);
 
@@ -538,7 +555,10 @@ public class CancelarAssinaturasAsyncUseCase {
                     requestSaldoNaoPago.JournalMemo = 'Fechamento de parcela de débito pendente gerado por cancelamento de assinatura - ' + itemDebito.Assinatura__r.Name;
         
                     if (itemDebito.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA) { // multa nao compensatoria
-                        requestSaldoNaoPago.ControlAccount = formatarControlAccount('112010024');
+
+                        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+                        
+                        requestSaldoNaoPago.ControlAccount = formatarControlAccount(codeSAP.MultaNaoCompensatoriaControlAccount__c);
                         itemSaldoNaoPago.ItemCode = '000506';
                     } else { // taxa de prorrogação
                         requestSaldoNaoPago.ControlAccount = formatarControlAccount(itemDebito.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString());
@@ -710,6 +730,25 @@ public class CancelarAssinaturasAsyncUseCase {
             }
 
             this.itensDebitosPendentes.addAll(this.itemDeManutRepo.obterItensDebitosPendentesParaCancelamento(assinaturaIdsAnteriores));
+        }
+        
+        private void cancelarContratoGuardaChuva() {
+        // cancelamento do contrato deve ocorrer após criação da carta de crédito
+            if (!this.mapContratosFilho.isEmpty()) {
+                if (!this.clienteTemPedidoAbertoSAP) {
+                    for (Contract contratoFilho : this.mapContratosFilho.values()) {
+                        cancelarAssinaturaSAP(contratoFilho);
+                    }
+
+                    // limpa lista para não persistir atualização do contrato filho no SF
+                    this.mapContratosFilho.clear();
+                } else {
+                    for (Id contratoFilhoId : this.mapContratosFilho.keySet()) {
+                        this.mapContratosFilho.get(contratoFilhoId).ImpossibilidadeDeCancelamentoSAP__c = true;
+                        this.listaAtualizacoesSalesforce.add(this.mapContratosFilho.get(contratoFilhoId));
+                    }
+                }
+            }
         }
     }
 

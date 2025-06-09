@@ -55,7 +55,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.DocDate = String.valueOf(Datetime.now());
         desconto.DueDate = String.valueOf(Datetime.now());
         desconto.Remarks = REMARKS;
-        desconto.CashAccount = CASHACCOUNT;
+        desconto.CashAccount = formatarCashAccount(CASHACCOUNT);
         desconto.CashSum = valorTotalDesconto;
         desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
@@ -80,5 +80,22 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         }
 
         return desconto;
+    }
+
+    private String formatarCashAccount(String cashAccount){
+
+        String cashAccountFormatada;
+
+        if (cashAccount != null && cashAccount.length() >= 9) {
+            String parte1 = cashAccount.substring(0, 1);
+            String parte2 = cashAccount.substring(1, 3);
+            String parte3 = cashAccount.substring(3, 5);
+            String parte4 = cashAccount.substring(5, 7);
+            String parte5 = cashAccount.substring(7, 9);
+            
+            cashAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return cashAccountFormatada;
     }
 }

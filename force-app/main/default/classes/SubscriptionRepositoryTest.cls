@@ -109,6 +109,15 @@ public class SubscriptionRepositoryTest {
     }
 
     @isTest
+    static void obterPorLinhasDeCotacaoMigracaoRESAPTest(){
+        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
+
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterPorLinhasDeCotacaoMigracaoReSAP(new Set<Id>{quoteLine.Id});
+
+        System.assert(!assinaturasResposta.isEmpty());
+    }
+
+    @isTest
     public static void obterAssinaturasSemParcelasSapNaLinhaDeCotacaoOriginalTest() {
 
         List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterAssinaturasSemParcelasSap();

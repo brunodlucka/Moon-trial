@@ -32,6 +32,8 @@ public class PedidoSAPCallout extends BaseCallOut {
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
+        System.debug('Path::: ' + path);
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setEndpoint('callout:SAP' + path)
@@ -39,6 +41,7 @@ public class PedidoSAPCallout extends BaseCallOut {
             .addPath(filtro.replaceAll(' ', '+'))
             .setHeader(header)
             .send();
+        System.debug('Endpoint::: ' + builder.getHttpRequest().getEndpoint());
 
         PedidoResponse pedidoResponse = (PedidoResponse)JSON.deserialize(response.getBody(), PedidoResponse.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);

@@ -98,6 +98,22 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
         return produtoResponse;
     }
 
+    public MigracaoResponse obterPorAssinaturaMigracao(String assinaturaVindiId) {
+
+        Map<String, String> paramsUrl = new Map<String, String>();
+                paramsUrl.put('subscriptions', assinaturaVindiId);
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+          .setCustomSettings('MigraçãoRESAP')
+          .setParams(paramsUrl)
+          .send();
+
+        MigracaoResponse produtoResponse = ((MigracaoResponse)JSON.deserialize(response.getBody(), MigracaoResponse.class));
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return produtoResponse;
+    }
+
     public void salvarLogs(Id contaId) {
         if(contaId != null){
             this.log.setContaId(contaId);
@@ -239,6 +255,37 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
 
         public List<ProductItem> obterItensDeProduto() {
             return product_items;
+        }
+    }
+
+    public class MigracaoResponse {
+
+        public List<ItemDeMigracao> results { get; set; }
+
+        public List<ItemDeMigracao> obterItensDeProduto() {
+            return results;
+        }
+    }
+
+    public class ItemDeMigracao {
+
+        public List<DescontoAssinaturaVindiCallout.Discount> discounts { get; set; }
+        public List<FaturaVindiCallout.BillExtension> bills { get; set; }  
+        public List<ProductItem> product_items { get; set; }
+        public String subscription_id { get; set; }
+        
+        public List<ProductItem> obterItensDeProduto() {
+            return product_items;
+        }
+
+        public Map<String, DescontoAssinaturaVindiCallout.Discount> obterMapaDeDescontosPorId() {
+            Map<String, DescontoAssinaturaVindiCallout.Discount> descontosPorIdMap = new Map<String, DescontoAssinaturaVindiCallout.Discount>();
+
+            for (DescontoAssinaturaVindiCallout.Discount desconto : discounts) {
+                descontosPorIdMap.put(desconto.id, desconto);
+            }
+
+            return descontosPorIdMap;
         }
     }
 

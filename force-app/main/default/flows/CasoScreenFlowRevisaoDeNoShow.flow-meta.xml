@@ -30,7 +30,6 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>63.0</apiVersion>
@@ -249,14 +248,6 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <isGoTo>true</isGoTo>
             <targetReference>TelaErro</targetReference>
         </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
-            </value>
-        </filters>
         <inputAssignments>
             <field>CartaDeCredito__c</field>
             <value>
@@ -288,9 +279,6 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             </value>
         </inputAssignments>
         <object>Resgate__c</object>
-        <operationMultMatchingRecords>UpdateLatestRecord</operationMultMatchingRecords>
-        <operationOneMatchingRecord>UpdateAllRecords</operationOneMatchingRecord>
-        <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
@@ -515,6 +503,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>EscolhaDoResgate</name>
         <label>Escolha do Resgate</label>

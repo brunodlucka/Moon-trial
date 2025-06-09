@@ -49,6 +49,9 @@ public class BatchIntegrarIMTaxaMultaNoSAPTest {
 
         ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
         Item_de_manutencao__c itemMulta = factory.definirItemDeMulta(3, 300, 1);
+        itemMulta.ValorEmAberto__c = 1;
+        itemMulta.ValorTotal__c = 1;
+        
         insert itemMulta;
     }
 

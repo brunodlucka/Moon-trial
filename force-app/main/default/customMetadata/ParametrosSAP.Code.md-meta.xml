@@ -3,36 +3,44 @@
     <label>Code</label>
     <protected>false</protected>
     <values>
+        <field>CartaControlAccount__c</field>
+        <value xsi:type="xsd:string">2.01.01.01.03</value>
+    </values>
+    <values>
         <field>CompraCostingCode__c</field>
-        <value xsi:type="xsd:string">11212500</value>
+        <value xsi:type="xsd:string">41000001</value>
     </values>
     <values>
         <field>CompraNoShowCostingCode__c</field>
-        <value xsi:type="xsd:string">11212300</value>
+        <value xsi:type="xsd:string">41000001</value>
     </values>
     <values>
         <field>DescontoCashAccount__c</field>
-        <value xsi:type="xsd:string">441010002</value>
+        <value xsi:type="xsd:string">4.01.11.01.02</value>
     </values>
     <values>
         <field>DescontoDistributionRule__c</field>
-        <value xsi:type="xsd:string">11212200</value>
+        <value xsi:type="xsd:string">41000001</value>
     </values>
     <values>
         <field>ItemBonificadoItemCode__c</field>
-        <value xsi:type="xsd:string">000535</value>
+        <value xsi:type="xsd:string">0000001</value>
     </values>
     <values>
         <field>ItemExpiradoItemCode__c</field>
-        <value xsi:type="xsd:string">000013</value>
+        <value xsi:type="xsd:string">0000010</value>
     </values>
     <values>
         <field>MultaControlAccount__c</field>
-        <value xsi:type="xsd:string">112010024</value>
+        <value xsi:type="xsd:string">101020103</value>
     </values>
     <values>
         <field>MultaItemCode__c</field>
-        <value xsi:type="xsd:string">000506</value>
+        <value xsi:type="xsd:string">0000011</value>
+    </values>
+    <values>
+        <field>MultaNaoCompensatoriaControlAccount__c</field>
+        <value xsi:type="xsd:string">112010024</value>
     </values>
     <values>
         <field>NotaDeEntradaCartaDeCredito__c</field>
@@ -40,11 +48,11 @@
     </values>
     <values>
         <field>NotaDeEntradaItemCode__c</field>
-        <value xsi:type="xsd:string">000536</value>
+        <value xsi:type="xsd:string">0000005</value>
     </values>
     <values>
         <field>NotaDeEntradaTaxCode__c</field>
-        <value xsi:type="xsd:string">5933-004</value>
+        <value xsi:type="xsd:string">5933-001</value>
     </values>
     <values>
         <field>PedidoDeCompraBonificacao__c</field>
@@ -144,7 +152,7 @@
     </values>
     <values>
         <field>TaxaProrrogacaoItemCode__c</field>
-        <value xsi:type="xsd:string">000011</value>
+        <value xsi:type="xsd:string">0000000</value>
     </values>
     <values>
         <field>UsageMulta__c</field>
@@ -160,10 +168,10 @@
     </values>
     <values>
         <field>VendaCostingCode__c</field>
-        <value xsi:type="xsd:string">11212200</value>
+        <value xsi:type="xsd:string">41000001</value>
     </values>
     <values>
         <field>VendaItemCode__c</field>
-        <value xsi:type="xsd:string">000000</value>
+        <value xsi:type="xsd:string">0000000</value>
     </values>
 </CustomMetadata>

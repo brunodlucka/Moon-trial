@@ -34,7 +34,7 @@ public class CriarCartaDeCreditoSAPCalloutTest {
         System.assertEquals(1, corpoDaRequisicao.BPL_IDAssignedToInvoice);
         
         System.assertEquals('I', corpoDaRequisicao.DocType);
-        System.assertEquals('2.15.04.00.01', corpoDaRequisicao.ControlAccount);
+        System.assertEquals('2.01.01.01.03', corpoDaRequisicao.ControlAccount);
     }
 
     @IsTest
@@ -44,8 +44,8 @@ public class CriarCartaDeCreditoSAPCalloutTest {
         System.assertEquals(1, documentoDoCorpoDaRequisicao.Quantity);
         System.assertEquals(18, documentoDoCorpoDaRequisicao.Usage);
 
-        System.assertEquals('000000', documentoDoCorpoDaRequisicao.ItemCode);
-        System.assertEquals('11212300', documentoDoCorpoDaRequisicao.CostingCode);
+        System.assertEquals('0000000', documentoDoCorpoDaRequisicao.ItemCode);
+        System.assertEquals('41000001', documentoDoCorpoDaRequisicao.CostingCode);
     }
 
     @IsTest

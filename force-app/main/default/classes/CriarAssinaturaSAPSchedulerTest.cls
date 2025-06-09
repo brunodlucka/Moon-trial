@@ -102,9 +102,13 @@ public class CriarAssinaturaSAPSchedulerTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
-        mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);
+        StaticResourceCalloutMock mockProductItems1 = new StaticResourceCalloutMock();
+        mockProductItems1.setStaticResource('GetSAPProductItemsResourceSucess');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems1);
+
+        StaticResourceCalloutMock mockProductItems2 = new StaticResourceCalloutMock();
+        mockProductItems2.setStaticResource('GetSAPProductItemsResourceSucess');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems2);
 
         // StaticResourceCalloutMock mockClienteSAP = new StaticResourceCalloutMock();
         // mockClienteSAP.setStaticResource('PostCadastroSapResource');
@@ -195,6 +199,17 @@ public class CriarAssinaturaSAPSchedulerTest {
                 'Message:Foi encontrada uma divergência entre o id da conta preenchido no contrato ' + contrato.Id + ' e na cotação ' + cotacao.Id + '.'
             )
         );
+    }
+
+    @isTest
+    public static void criarAssinaturaSAPUseCaseConstrutorTest() {
+
+        Log log = new Log();
+        Contract contrato = [SELECT Id FROM Contract LIMIT 1];
+        Account conta = [SELECT Id FROM Account LIMIT 1];
+        SBQQ__Quote__c quote = [SELECT Id FROM SBQQ__Quote__c LIMIT 1];
+
+        CriarAssinaturaSAPUseCase useCase = new CriarAssinaturaSAPUseCase(log, null, contrato, conta, quote);
     }
 
     private static Contract obterContrato() {

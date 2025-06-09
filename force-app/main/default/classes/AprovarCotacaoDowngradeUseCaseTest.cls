@@ -279,6 +279,10 @@ public class AprovarCotacaoDowngradeUseCaseTest {
         caso.Credito__c = 0;
         insert caso;
 
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(novaAssinaturaDowngrade, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeMulta(8, 30, 4);
+        insert itemDeManutencao;
+
         Test.getEventBus().deliver();
         Test.stopTest();
 

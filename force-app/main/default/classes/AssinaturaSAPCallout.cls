@@ -127,11 +127,14 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         public String PaymentTerms { get; set; }
 
         public Subscription converterItensRecebidosPeloGetDa(List<SBQQ__QuoteLine__c> quoteLines, Account conta, ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse, Contract contrato) {
+
+            String paymentTermString = '';
+
             List<BlanketAgreementsItemsLine> listaItemsLine = new List<BlanketAgreementsItemsLine>();
-            Map<String,SBQQ__QuoteLine__c> mapLines = new Map<String,SBQQ__QuoteLine__c>();
-            for(SBQQ__QuoteLine__c quoteline : quoteLines){
-                mapLines.put(quoteline.SBQQ__Product__r.IdSAP__c, quoteline);
-            }
+            // Map<String,SBQQ__QuoteLine__c> mapLines = new Map<String,SBQQ__QuoteLine__c>();
+            // for(SBQQ__QuoteLine__c quoteline : quoteLines){
+            //     mapLines.put(quoteline.SBQQ__Product__r.IdSAP__c, quoteline);
+            // }
             
             this.StartDate = String.valueOf(contrato.StartDate.addYears(-1));
             this.EndDate = String.valueOf(contrato.EndDate.addYears(2));
@@ -147,31 +150,53 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.U_StartDate = String.valueOf(contrato.StartDate);
             this.U_EndDate = String.valueOf(contrato.EndDate);
             Boolean recorrenciaMensal = (quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(quoteLines[0]?.SBQQ__Quote__r?.Recorrencia__c));
-            this.PaymentTerms = recorrenciaMensal ? '25' : '-1';
 
-            for(ItensAssinaturaSAPCallout.Value value : productItemsResponse.value) {
-                BlanketAgreementsItemsLine itemRecebido = new BlanketAgreementsItemsLine();
 
-                if(maplines.get(value.ItemCode) !=null) {
-                    SBQQ__QuoteLine__c linha = mapLines.get(value.ItemCode);
-                    itemRecebido.ItemNo = value.ItemCode;
-                    itemRecebido.ItemDescription = value.ItemName;
-                    itemRecebido.PlannedQuantity = Integer.valueOf(linha.SBQQ__Quantity__c);
-                    itemRecebido.ItemGroup = 104;
-                    itemRecebido.UnitPrice = linha.SBQQ__NetPrice__c;
-                    itemRecebido.U_PriceBefDi = linha.SBQQ__ListPrice__c;
-                    itemRecebido.FreeText = 'Gerado pelo Salesforce';
-                }else{
-                    itemRecebido.ItemNo = value.ItemCode;
-                    itemRecebido.ItemDescription = value.ItemName;
-                    itemRecebido.PlannedQuantity = 1;
-                    itemRecebido.ItemGroup = 104;
-                    itemRecebido.UnitPrice = 0;
-                    itemRecebido.U_PriceBefDi = 0;
-                    itemRecebido.FreeText = 'Gerado pelo Salesforce';
+            paymentTermString = recorrenciaMensal ? '1' : '-1';
+
+
+            this.PaymentTerms = paymentTermString;
+            
+            Integer qtdItemReserva = 0;
+            Decimal valorItemReserva = 0;
+            Decimal valorItemReservaSemDesconto = 0;
+
+            for (SBQQ__QuoteLine__c linha : quoteLines) {
+
+                if (linha.SBQQ__Product__r.Name == 'Taxa de Adesăo') {
+                    continue;
                 }
-                listaItemsLine.add(itemRecebido);
+
+                qtdItemReserva += linha.SBQQ__Quantity__c.intValue();
+                valorItemReserva += linha.SBQQ__NetTotal__c;
+                valorItemReservaSemDesconto += linha.SBQQ__ListTotal__c;
             }
+
+            BlanketAgreementsItemsLine itemRecebido = new BlanketAgreementsItemsLine();
+                                       itemRecebido.ItemNo = '0000002';
+                                       itemRecebido.PlannedQuantity = qtdItemReserva;
+                                       itemRecebido.ItemGroup = 104;
+                                       itemRecebido.UnitPrice = (valorItemReserva / qtdItemReserva);
+                                       itemRecebido.U_PriceBefDi = (valorItemReservaSemDesconto / qtdItemReserva);
+                                       itemRecebido.FreeText = 'Gerado pelo Salesforce';
+                                       itemRecebido.PriceCurrency = 'R$';
+                                       itemRecebido.AgreementRowNumber = 1;
+
+            listaItemsLine.add(itemRecebido);
+
+            List<String> itemNOs = new List<String>{'0000000', '0000001', '0000003', '0000004', '0000005', '0000006', '0000007', '0000008', '0000009', '0000010', '0000011', '0000015', '0000016', '0000134'};
+
+            for (String item : itemNOs) {
+                BlanketAgreementsItemsLine itemSemPrice = new BlanketAgreementsItemsLine();
+                itemSemPrice.ItemNo = item;
+                itemSemPrice.PlannedQuantity = 1;
+                itemSemPrice.ItemGroup = 104;
+                itemSemPrice.UnitPrice = null;
+                itemSemPrice.U_PriceBefDi = null;
+                itemSemPrice.FreeText = 'Gerado pelo Salesforce';
+                listaItemsLine.add(itemSemPrice);
+            }
+
             this.BlanketAgreements_ItemsLines = listaItemsLine;
             return this;
         }

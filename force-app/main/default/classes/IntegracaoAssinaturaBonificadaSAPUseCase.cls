@@ -48,40 +48,47 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         AssetRepository ativosRepo = new AssetRepository();
 
         List<SBQQ__Subscription__c> assinaturas = subscriptionRepo.obterPorId(assinaturasIds);
-        List<Asset> ativos = ativosRepo.obterPor(new List<Id>(assinaturasIds));
 
-        Map<Id, List<Asset>> assinaturaAtivosMap = new Map<Id, List<Asset>>();
+        if (!contratosGuardaChuvaCriados(assinaturas)) {
+            System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(assinaturasIds));
+        } else {
 
-        try {
-            for (Asset ativo : ativos) {
-                if(assinaturaAtivosMap.containsKey(ativo.SBQQ__CurrentSubscription__c)){
-                    assinaturaAtivosMap.get(ativo.SBQQ__CurrentSubscription__c).add(ativo);
-                }else {
-                    assinaturaAtivosMap.put(ativo.SBQQ__CurrentSubscription__c, new List<Asset>{ativo});
-                }
-            }
+            List<Asset> ativos = ativosRepo.obterPor(new List<Id>(assinaturasIds));
     
-            for (SBQQ__Subscription__c assinatura : assinaturas) {
-
-                ParcelaSAPCallout.Parcela parcela = parcelaSAPCallout.criarParcela(montarParcela(assinatura, assinaturaAtivosMap.get(assinatura.Id).size()));
-
-                if(parcela.criada()){
-
-                    SBQQ__QuoteLine__c linhaParaAtualizar = new SBQQ__QuoteLine__c(Id = assinatura.SBQQ__QuoteLine__c);
-                    linhaParaAtualizar.DocEntry__c = parcela.DocEntry;
-                    linhaParaAtualizar.DocNum__c   = parcela.DocNum;
-                    linhaParaAtualizar.TransNum__c = parcela.TransNum;
-
-                    linhasParaAtualizar.add(linhaParaAtualizar);
+            Map<Id, List<Asset>> assinaturaAtivosMap = new Map<Id, List<Asset>>();
+    
+            try {
+                for (Asset ativo : ativos) {
+                    if(assinaturaAtivosMap.containsKey(ativo.SBQQ__CurrentSubscription__c)){
+                        assinaturaAtivosMap.get(ativo.SBQQ__CurrentSubscription__c).add(ativo);
+                    }else {
+                        assinaturaAtivosMap.put(ativo.SBQQ__CurrentSubscription__c, new List<Asset>{ativo});
+                    }
                 }
+        
+                for (SBQQ__Subscription__c assinatura : assinaturas) {
+    
+                    ParcelaSAPCallout.Parcela parcela = parcelaSAPCallout.criarParcela(montarParcela(assinatura, assinaturaAtivosMap.get(assinatura.Id).size()));
+    
+                    if(parcela.criada()){
+    
+                        SBQQ__QuoteLine__c linhaParaAtualizar = new SBQQ__QuoteLine__c(Id = assinatura.SBQQ__QuoteLine__c);
+                        linhaParaAtualizar.DocEntry__c = parcela.DocEntry;
+                        linhaParaAtualizar.DocNum__c   = parcela.DocNum;
+                        linhaParaAtualizar.TransNum__c = parcela.TransNum;
+    
+                        linhasParaAtualizar.add(linhaParaAtualizar);
+                    }
+                }
+    
+    
+            } catch (Exception ex) {
+                System.debug('ex.getMessage() --> ' + ex.getMessage());
+                System.debug('ex.getStackTraceString() --> ' + ex.getStackTraceString());
+                log.excecaoSemSalvar(ex);
+            } finally {
+                log.salvar();
             }
-
-        } catch (Exception ex) {
-            System.debug('ex.getMessage() --> ' + ex.getMessage());
-            System.debug('ex.getStackTraceString() --> ' + ex.getStackTraceString());
-            log.excecaoSemSalvar(ex);
-        } finally {
-            log.salvar();
         }
 
     }
@@ -104,7 +111,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         item.UnitPrice          = sub.SBQQ__ListPrice__c;
         item.Usage              = usageBonificado;
         item.CostingCode2       = sub.SBQQ__Product__r.Categoria_SAP__c;
-        item.AgreementNo        = '';
+        item.AgreementNo        = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.U_TypeId           = '1';
         item.CostingCode        = codeSAP.VendaCostingCode__c;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
@@ -142,6 +149,20 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
 
     private Boolean assinaturaBonificadaCriada(Case caso){
         return caso.Assinatura_Gerada__c != null && this.casosAntigosMap.get(caso.Id).Assinatura_Gerada__c == null && caso.Assunto_do_Caso__c == BONIFICACAO && caso.BonificacaoDeDiariasAprovada__c;
+    }
+
+    private Boolean contratosGuardaChuvaCriados(List<SBQQ__Subscription__c> assinaturas) {
+
+        for (SBQQ__Subscription__c assinatura : assinaturas) {
+
+            if (assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c != null) {
+                continue;
+            } else {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void execute(System.FinalizerContext context){

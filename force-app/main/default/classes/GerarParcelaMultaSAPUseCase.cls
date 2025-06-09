@@ -60,6 +60,9 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.Comments = montarComentario();
         parcela.ControlAccount = formatarControlAccount(codeSAP.MultaControlAccount__c);
         parcela.JournalMemo = obterNomeParcelao();
+        parcela.DocType = 'I';
+        parcela.SequenceCode = '-2';
+        parcela.PaymentGroupCode = -1;
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usagesSAP.UsageMulta__c.intValue().toString();
@@ -77,6 +80,7 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         if (!multaDeCancelamento()) {
+            parcela.PaymentGroupCode = 1;
             parcela.NumberOfInstallments = this.parametros.itemMulta.CiclosTotais__c.intValue();
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
             

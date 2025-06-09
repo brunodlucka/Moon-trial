@@ -32,6 +32,9 @@ public class CarregarIMProdutoMigracaoRESAP {
                 preencherAtualizacoesBigObject(produtoBO);
             }
 
+            System.debug('Itens para criar size::: ' + itensParaCriar.size());
+            System.debug('Itens para criar::: ' + itensParaCriar);
+
             if (!this.registrosBOInserir.isEmpty() && !Test.isRunningTest()) Database.insertImmediate(this.registrosBOInserir);
             if (!this.registrosBOExcluir.isEmpty() && !Test.isRunningTest()) Database.deleteImmediate(this.registrosBOExcluir);
             if (!this.itensParaCriar.isEmpty()) Database.insert(this.itensParaCriar);
@@ -66,10 +69,13 @@ public class CarregarIMProdutoMigracaoRESAP {
     }
 
     private void criarIMSaldos(ProdutoAssinaturaVindiBO__b produtoBO) {
+        System.debug('Criar IM Saldo');
 
         String productName = produtoBO.ProductName__c != null ? produtoBO.ProductName__c.ToLowerCase() : '';
+        System.debug('Product Name::: ' + productName);
         
         if(!productName.contains('complemento')){
+            System.debug('Entrei para criar o item');
             Item_de_manutencao__c imProductItem = inicializaItemDefault(produtoBO);
             imProductItem.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MIGRACAO_ITEM_PRODUTO_VINDI;
             this.itensParaCriar.add(imProductItem);
@@ -77,6 +83,7 @@ public class CarregarIMProdutoMigracaoRESAP {
     }
     
     private void criarIMProduto(ProdutoAssinaturaVindiBO__b produtoBO) {
+        System.debug('Criar IM Produto');
         Item_de_manutencao__c imProduto = inicializaItemDefault(produtoBO);
 
         imProduto.ValorUtilizado__c = produtoBO.ValorPago__c;
@@ -91,10 +98,33 @@ public class CarregarIMProdutoMigracaoRESAP {
     }
 
     private void preencherAtualizacoesBigObject(ProdutoAssinaturaVindiBO__b produtoBO) {
-        this.registrosBOExcluir.add(produtoBO);
+        
+        ProdutoAssinaturaVindiBO__b produtoBOParaDeletar = new ProdutoAssinaturaVindiBO__b();
+        produtoBOParaDeletar.ProcessadoNoSF__c = produtoBO.ProcessadoNoSF__c;
+        produtoBOParaDeletar.ProductItemId__c = produtoBO.ProductItemId__c;
+        this.registrosBOExcluir.add(produtoBOParaDeletar);
 
-        ProdutoAssinaturaVindiBO__b produtoAtualizadoBO = produtoBO;
+        ProdutoAssinaturaVindiBO__b produtoAtualizadoBO = preencherNovosDados(produtoBO);
         produtoAtualizadoBO.ProcessadoNoSF__c = 'TRUE';
+        
+
         this.registrosBOInserir.add(produtoAtualizadoBO);
+    }
+
+    public static ProdutoAssinaturaVindiBO__b preencherNovosDados(ProdutoAssinaturaVindiBO__b produtoBO) {
+
+        ProdutoAssinaturaVindiBO__b produtoAtualizadoBO = new ProdutoAssinaturaVindiBO__b();
+        produtoAtualizadoBO.ProcessadoNoSF__c = produtoBO.ProcessadoNoSF__c;
+        produtoAtualizadoBO.ProductItemId__c = produtoBO.ProductItemId__c;
+        produtoAtualizadoBO.DataCriacao__c = produtoBO.DataCriacao__c;
+        produtoAtualizadoBO.ClienteId__c = produtoBO.ClienteId__c;
+        produtoAtualizadoBO.AssinaturaId__c = produtoBO.AssinaturaId__c;
+        produtoAtualizadoBO.ValorEmAberto__c = produtoBO.ValorEmAberto__c;
+        produtoAtualizadoBO.ValorPago__c = produtoBO.ValorPago__c;
+        produtoAtualizadoBO.ValorUnitario__c = produtoBO.ValorUnitario__c;
+        produtoAtualizadoBO.Quantidade__c = produtoBO.Quantidade__c;
+        produtoAtualizadoBO.CiclosTotais__c = produtoBO.CiclosTotais__c;
+
+        return produtoAtualizadoBO;
     }
 }

@@ -559,6 +559,29 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+  public List<SBQQ__Subscription__c> obterPorLinhasDeCotacaoMigracaoReSAP(
+    Set<Id> linhasDeCotacaoIds
+  ) {
+    return [
+      SELECT
+        Id,
+        Name,
+        SBQQ__QuoteLine__c,
+        SBQQ__OriginalQuoteLine__c,
+        SBQQ__Account__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        SBQQ__Product__r.Name,
+        CreatedDate,
+        SBQQ__StartDate__c
+      FROM SBQQ__Subscription__c
+      WHERE
+        (SBQQ__QuoteLine__c IN: linhasDeCotacaoIds
+        OR SBQQ__OriginalQuoteLine__c IN: linhasDeCotacaoIds) 
+        AND Status__c = :SubscriptionPickListsValues.ATIVO
+    ];
+  }
+
   public List<SBQQ__Subscription__c> obterPorLinhasDeCotacaoTodosStatus(
     Set<Id> linhasDeCotacaoIds
   ) {

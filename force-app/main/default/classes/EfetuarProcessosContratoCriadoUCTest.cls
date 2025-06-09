@@ -393,7 +393,7 @@ public class EfetuarProcessosContratoCriadoUCTest {
 
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);        
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);       
         
         StaticResourceCalloutMock mockAssinaturaVindi = new StaticResourceCalloutMock();
         mockAssinaturaVindi.setStaticResource('PostAssinaturaResource');
@@ -518,13 +518,17 @@ public class EfetuarProcessosContratoCriadoUCTest {
         mock2.setStaticResource('GetBillsResource');
         multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc', mock2);
 
+        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
+        mock2.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc&per_page=50', mock3);
+
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);
 
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaSAPResource');

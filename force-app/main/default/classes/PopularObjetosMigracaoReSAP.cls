@@ -13,9 +13,28 @@ public class PopularObjetosMigracaoReSAP {
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
     DescontoAssinaturaVindiCallout descontoVindiCallout;
     FaturaVindiCallout faturaVindiCallout;
+
+    ProdutoAssinaturaVindiCallout.ItemDeMigracao itemDeMigracao;
+
+    Map<String, String> nomeDeProdutoMap = new Map<String, String> {
+        'Básico Duplo'      =>   'Tranquilidade Duplo',
+        'Básico Triplo'     =>   'Tranquilidade Família',
+        'Black Triplo'      =>   'Black Família',
+        'Completo Duplo'    =>   'Tranquilidade Duplo',
+        'Completo Triplo'   =>   'Tranquilidade Família',
+        'Conforto Tripo'    =>   'Conforto Família',
+        'Exclusivo Duplo'   =>   'Conforto Duplo',
+        'Exclusivo Triplo'  =>   'Conforto Família',
+        'Ideal Duplo'       =>   'Conforto Duplo',
+        'Ideal Triplo'      =>   'Conforto Família',
+        'Plus Duplo'        =>   'Premium Duplo',
+        'Plus Triplo'       =>   'Premium Família',
+        'Requinte Duplo'    =>   'Premium Duplo',
+        'Requinte Triplo'   =>   'Premium Família'
+    };
     
 
-    public PopularObjetosMigracaoReSAP(ManipulacaoMassivaAuxiliarBO__b auxiliar) {
+    public PopularObjetosMigracaoReSAP(ManipulacaoMassivaAuxiliarBO__b auxiliar, ProdutoAssinaturaVindiCallout.ItemDeMigracao itemDeMigracao) {
         this.mapIdVindiBO = new Map<String, Object>();
         this.productItemIds = new List<String>();
         this.discountIds = new List<String>();
@@ -27,6 +46,7 @@ public class PopularObjetosMigracaoReSAP {
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
         this.assinaturaVindiId = Test.isRunningTest() ? '904089' : auxiliar.Cliente__r.Id_Assinatura_Vindi__c;
         this.contaId = auxiliar.Cliente__r.Id;
+        this.itemDeMigracao = itemDeMigracao;
     }
 
     public Boolean executar() {
@@ -56,9 +76,7 @@ public class PopularObjetosMigracaoReSAP {
 
     private void consultarProductItensNaVindi() {
 
-        ProdutoAssinaturaVindiCallout.ProductItemsResponse itemResp = this.produtoAssinaturaVindiCallout.obterPorAssinatura(this.assinaturaVindiId);
-
-        List<ProdutoAssinaturaVindiCallout.ProductItem> itens = itemResp.obterItensDeProduto();
+        List<ProdutoAssinaturaVindiCallout.ProductItem> itens = itemDeMigracao.obterItensDeProduto();
 
         if(itens != null && itens.size() > 0){
 
@@ -80,7 +98,8 @@ public class PopularObjetosMigracaoReSAP {
                     produtoBO.CiclosTotais__c = item.cycles;
                     produtoBO.CiclosPagos__c = 0;
                     produtoBO.CiclosUtilizados__c = item.uses;
-                    produtoBO.ProductName__c = item.product?.name;
+                    System.debug('Item Product Name::: ' + item.product?.name);
+                    produtoBO.ProductName__c = obterNomeDoProduto(item.product?.name);
 
                     String nomeProduto = item.product?.name != null ? item.product.name.toLowerCase() : null;
 
@@ -110,7 +129,8 @@ public class PopularObjetosMigracaoReSAP {
                                 descontoBO.ProcessadoNoSF__c = 'FALSE';
                                 descontoBO.ClienteId__c = this.contaId;
                                 descontoBO.CiclosUtilizados__c = 0;
-                                descontoBO.ProductName__c = item.product?.name;
+                                System.debug('Item Product Name Desconto::: ' + item.product?.name);
+                                descontoBO.ProductName__c = obterNomeDoProduto(item.product?.name);
         
                                 this.mapIdVindiBO.put(desconto.id, descontoBO);
                             }
@@ -123,10 +143,8 @@ public class PopularObjetosMigracaoReSAP {
     }
 
     private void consultarFaturasPorProductItem() {
-
-        FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.consultarPor(this.assinaturaVindiId);
         
-        for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+        for (FaturaVindiCallout.BillExtension bill : itemDeMigracao.bills) {
 
             String status = bill.status == 'pending' ? 'open' : bill.status;
 
@@ -154,7 +172,7 @@ public class PopularObjetosMigracaoReSAP {
                                     descontoBO.ProcessadoNoSF__c = 'FALSE';
                                     descontoBO.ClienteId__c = this.contaId;
                                     descontoBO.CiclosUtilizados__c = 0;
-                                    descontoBO.ProductName__c = billItem.product?.name;
+                                    descontoBO.ProductName__c = obterNomeDoProduto(billItem.product?.name);
             
                                     this.mapIdVindiBO.put(billItem.discount.id, descontoBO);
                                 }
@@ -185,15 +203,17 @@ public class PopularObjetosMigracaoReSAP {
 
     private void preencherDataDeCriacaoNosDescontos(){
 
+        Map<String, DescontoAssinaturaVindiCallout.Discount> descontosPorIdMap = itemDeMigracao.obterMapaDeDescontosPorId();
+
         if(this.discountIds.size() > 0){
 
             for (String discountId : this.discountIds) {
-                DescontoAssinaturaVindiCallout.DiscountResponse response = this.descontoVindiCallout.obterDesconto(discountId);
 
-                if (this.mapIdVindiBO.containsKey(discountId) && response != null && response.discount != null && response.discount.created_at != null) {
+                DescontoAssinaturaVindiCallout.Discount desconto = descontosPorIdMap.get(discountId);
+                if (this.mapIdVindiBO.containsKey(discountId) && desconto != null && desconto.created_at != null) {
 
                     DescontoProdutoAssinaturaVindiBO__b descontoBO = (DescontoProdutoAssinaturaVindiBO__b) this.mapIdVindiBO.get(discountId);
-                                                        descontoBO.DataCriacao__c = DateTime.ValueOf(response.discount.created_at.replace('T',' '));
+                                                        descontoBO.DataCriacao__c = DateTime.ValueOf(desconto.created_at.replace('T',' '));
 
                     this.mapIdVindiBO.put(discountId, descontoBO);
                 }
@@ -312,5 +332,13 @@ public class PopularObjetosMigracaoReSAP {
         }
 
         return mapItemIdAssinatura;
+    }
+
+    private String obterNomeDoProduto(String productNameVindi) {
+        if (nomeDeProdutoMap.containsKey(productNameVindi)) {
+            return nomeDeProdutoMap.get(productNameVindi);
+        } else {
+            return productNameVindi;
+        }
     }
 }

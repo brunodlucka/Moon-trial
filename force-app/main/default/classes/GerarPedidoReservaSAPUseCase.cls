@@ -42,6 +42,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+        System.debug('Resgate no gerarPedidosDo::: ' + resgate);
         List<Asset> ativos = assetRepo.obterPorResgatesParaPedidos(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
 
@@ -168,6 +169,9 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     private PedidoSAPCallout.Pedido obterPedidoJaCriado(String path, String uMonResgate, String cardCode) {
+        System.debug('Path::: ' + path);
+        System.debug('uMonResgate::: ' + uMonResgate);
+        System.debug('cardCode::: ' + cardCode);
         String filtro = String.format('$filter=U_Mon_Resgate eq \'\'{0}\'\' and CardCode eq \'\'{1}\'\' and Cancelled eq \'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate desc&$top=1', 
                                         new List<String> { uMonResgate, cardCode });
         

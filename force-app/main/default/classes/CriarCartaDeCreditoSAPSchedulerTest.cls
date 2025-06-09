@@ -28,7 +28,7 @@ public class CriarCartaDeCreditoSAPSchedulerTest {
     @isTest
     public static void deveExecutarJobComSucesso() {
         Test.startTest();
-        Id batchJobId = Database.executeBatch(new CriarCartaDeCreditoSAPScheduler());
+        Id batchJobId = Database.executeBatch(new CriarCartaDeCreditoSAPScheduler(true));
         Test.stopTest();
 
         AsyncApexJob job = [SELECT Id FROM AsyncApexJob WHERE Id =: batchJobId];

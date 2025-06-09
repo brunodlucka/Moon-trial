@@ -125,7 +125,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public String JournalMemo;
 
         public String DocType = 'I';
-        public String ControlAccount = formatarControlAccount('215040001');
+        public String ControlAccount = obterControlAccount();
         public Integer BPL_IDAssignedToInvoice = 1;
 
         public List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
@@ -134,21 +134,9 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
             return JSON.serialize(this, true);
         }
 
-        private String formatarControlAccount(String controlAccount){
-
-            String controlAccountFormatada;
-    
-            if (controlAccount != null && controlAccount.length() >= 9) {
-                String parte1 = controlAccount.substring(0, 1);
-                String parte2 = controlAccount.substring(1, 3);
-                String parte3 = controlAccount.substring(3, 5);
-                String parte4 = controlAccount.substring(5, 7);
-                String parte5 = controlAccount.substring(7, 9);
-                
-                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
-            }
-    
-            return controlAccountFormatada;
+        public String obterControlAccount(){
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+            return codeSAP.CartaControlAccount__c;
         }
     }
 
@@ -158,8 +146,10 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public Integer Usage = 18;
         public Integer Quantity = 1;
-        public String ItemCode = '000000';
-        public String CostingCode = '11212300';
+        public String ItemCode = '0000000';
+        public String CostingCode = '41000001';
+        public String AgreementNo;
+        public String CostingCode2;
 
         public String BaseEntry { get; set; }
         public String BaseType { get; set; }

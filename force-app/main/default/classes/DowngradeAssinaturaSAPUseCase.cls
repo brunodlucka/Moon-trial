@@ -30,6 +30,7 @@ public class DowngradeAssinaturaSAPUseCase {
 
     ProductRepository productRepo;
     ItemDeManutencaoRepository itemDeManutRepo;
+    SubscriptionRepository subRepo;
 
     ParcelaSAPCallout.Parcela parcelaoAtual;
 
@@ -79,6 +80,7 @@ public class DowngradeAssinaturaSAPUseCase {
         this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallout(this.log, this.token);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
         this.productRepo = new ProductRepository();
+        this.subRepo = new SubscriptionRepository();
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
 
         if (temItemDeValoresPagos()) {
@@ -92,6 +94,7 @@ public class DowngradeAssinaturaSAPUseCase {
     }
 
     public void executar() {
+        System.debug('Entrei no executar da Downgrade');
         try {
             criarCreditos();
             atualizarContratoGuardaChuva();
@@ -122,6 +125,19 @@ public class DowngradeAssinaturaSAPUseCase {
     }
 
     private void atualizarContratoGuardaChuva(){
+
+        Decimal novaQuantidade = 0;
+        Decimal novoPreco = 0;
+        Decimal novoPrecoSemDesconto = 0;
+
+        List<SBQQ__Subscription__c> assinaturas = this.subRepo.obterDoContratoFilho(this.assinaturaAtual.SBQQ__Contract__c);
+
+        for (SBQQ__Subscription__c sub : assinaturas) {
+            novaQuantidade += sub.SBQQ__Quantity__c == 0 ? 1 : sub.SBQQ__Quantity__c;
+            novoPreco += sub.Valor_Total_Liquido_da_Assinatura__c;
+            novoPrecoSemDesconto += sub.Valor_Total_Bruto_da_Assinatura__c;
+        }
+
         AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(this.assinaturaAtual.SBQQ__Contract__r.Id_Assinatura_SAP__c);
 
         AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
@@ -133,23 +149,16 @@ public class DowngradeAssinaturaSAPUseCase {
         AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
         List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
 
-        AssinaturaSAPCallout.BlanketAgreementsItemsLine itemRecebido = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
-        itemRecebido.ItemNo = '0000000';
-        itemRecebido.PlannedQuantity = 1;
-        itemRecebido.ItemGroup = 104;
-        itemRecebido.UnitPrice = (this.quoteLineDowngrade.SBQQ__Quantity__c * this.quoteLineDowngrade.SBQQ__NetPrice__c) + (this.assinaturaAtual.SBQQ__Quantity__c * this.assinaturaAtual.SBQQ__NetPrice__c);
-        itemRecebido.U_PriceBefDi = (this.quoteLineDowngrade.SBQQ__Quantity__c * this.quoteLineDowngrade.SBQQ__NetPrice__c) + (this.assinaturaAtual.SBQQ__Quantity__c * this.assinaturaAtual.SBQQ__NetPrice__c);
-        itemRecebido.FreeText = 'Gerado pelo Salesforce';
-        listaItemsLine.add(itemRecebido);
+        for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.BlanketAgreements_ItemsLines) {
 
-        itemRecebido = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
-        itemRecebido.ItemNo = '0000002';
-        itemRecebido.PlannedQuantity = this.quoteLineDowngrade.SBQQ__Quantity__c + this.assinaturaAtual.SBQQ__Quantity__c;
-        itemRecebido.ItemGroup = 104;
-        itemRecebido.UnitPrice = this.quoteLineDowngrade.SBQQ__NetPrice__c + this.assinaturaAtual.SBQQ__NetPrice__c;
-        itemRecebido.U_PriceBefDi = this.quoteLineDowngrade.SBQQ__NetPrice__c + this.assinaturaAtual.SBQQ__NetPrice__c;
-        itemRecebido.FreeText = 'Gerado pelo Salesforce';
-        listaItemsLine.add(itemRecebido);  
+            if (item.ItemNo == this.assinaturaAtual.SBQQ__Product__r.IdSAP__c) {
+
+                Decimal valorRateado = (novoPreco / novaQuantidade);
+                Decimal valorRateadoSemDesc = (novoPrecoSemDesconto / novaQuantidade);
+
+                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(novaQuantidade, valorRateado, valorRateadoSemDesc, item));
+            }
+        }  
 
         AssinaturaSAPCallout.BlanketAgreementsItemsLine itemMulta = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
         itemMulta.ItemNo = produtoTaxaAdm.IdSAP__c;
@@ -160,12 +169,16 @@ public class DowngradeAssinaturaSAPUseCase {
             }
         }
 
+        System.debug('Item multa::: ' + itemMulta);
+        System.debug('Item de Manutencao Multa::: ' + itemDeManutencaoMulta);
+
         Decimal valorMultaNovo = itemMulta.UnitPrice != null ? itemMulta.UnitPrice + this.itemDeManutencaoMulta.ValorTotal__c : this.itemDeManutencaoMulta.ValorTotal__c;
         itemMulta.PlannedQuantity = 1;
-        itemMulta.ItemGroup = 104;
+        itemMulta.ItemGroup = 111;
         itemMulta.UnitPrice = valorMultaNovo;
         itemMulta.U_PriceBefDi = valorMultaNovo;
         itemMulta.FreeText = 'Gerado pelo Salesforce';
+        itemMulta.PriceCurrency = 'R$';
         listaItemsLine.add(itemMulta);
 
         subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
@@ -382,6 +395,7 @@ public class DowngradeAssinaturaSAPUseCase {
     private void inserirParcelaoProdutoNovo() {
         ParcelaSAPCallout.Parcela parcelaoAtualResponse = criarNovoParcelao(this.assinaturaDowngrade, this.mapParcelinhasNovasProdNovo);
         if (parcelaoAtualResponse.criada()) {
+            System.debug('Parcelão Atual Response::: ' + parcelaoAtualResponse);
             this.quoteLineDowngrade.DocEntry__c = parcelaoAtualResponse.DocEntry;
             this.quoteLineDowngrade.DocNum__c = parcelaoAtualResponse.DocNum;
             this.quoteLineDowngrade.TransNum__c = parcelaoAtualResponse.TransNum;
@@ -492,8 +506,13 @@ public class DowngradeAssinaturaSAPUseCase {
         Decimal totalDesconto = 0;
 
         for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
+
             Decimal valorDesc = parcelinha.Total - obterValorMensalVindi();
             totalDesconto += valorDesc;
+
+            if (valorDesc == 0) {
+                continue;
+            }
             
             PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
             paymentInvoices.DocEntry = parcela.DocEntry;
