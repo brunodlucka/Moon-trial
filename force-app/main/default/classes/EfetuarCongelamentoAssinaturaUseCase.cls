@@ -1,11 +1,17 @@
 public class EfetuarCongelamentoAssinaturaUseCase {
+
+    public class EfetuarCongelamentoAssinaturaException extends Exception {}
+
     public static final String ATIVO = 'active';
+    public static final String INATIVO = 'inactive';
     SubscriptionRepository subRepo;
     ContractRepository conRepo;
     CaseRepository caseRepo;
     ProdutoAssinaturaVindiCallout produtoCallout;
     DescontoAssinaturaVindiCallout descontoCallout;
+    AssinaturaVindiCallout assinaturaCallout;
     Log log;
+    AssetRepository assetRepo;
 
     public EfetuarCongelamentoAssinaturaUseCase() {
         this.subRepo = new SubscriptionRepository();
@@ -14,6 +20,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         this.log = new Log();
         this.produtoCallout = new ProdutoAssinaturaVindiCallout(log);
         this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
+        this.assinaturaCallout =  new AssinaturaVindiCallout(log);
+        this.assetRepo = new AssetRepository();
     }
 
     public void executar(ParametrosProcesso parametroProcesso) {
@@ -23,45 +31,163 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<Contract> contratos = conRepo.obterPor(idsContrato);
         Map<Id, Contract> mapContrato = obterContratosPorId(contratos);
         List<Contract> listaContratos = new List<Contract>();
+        Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
+        List<String> produtosParaAgendar = new List<String>();
+        Map<Id,Contract> contratoParaAtualizarMap = new Map<Id,Contract>();
 
         for(SBQQ__Subscription__c ass : assinaturas) {
+
+            Date dataFimCongelamento;
+            String vindiId = ass.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+
+            if(String.isNotEmpty(vindiId) && !vindiIdDataVencimentoMap.containsKey(vindiId)){
+
+                AssinaturaVindiCallout.SubscriptionResponse subResponse = assinaturaCallout.obterAssinatura(vindiId);
+                if(subResponse?.subscription?.obterDataVencimentoFormatada() != null){
+                    vindiIdDataVencimentoMap.put(vindiId,subResponse.subscription.obterDataVencimentoFormatada());
+                }
+                
+            }
+
             ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
             ProdutoAssinaturaVindiCallout.ProductItemResponse resposta = produtoCallout.obterPorItemDaAssinatura(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-            productItem.cycles = resposta.product_item.cycles + parametroProcesso.quantidadeDeMesesParaCongelamento;
-            productItem.id = ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
-            productItem.status = resposta.product_item.status;
-            productItem.quantity = resposta.product_item.quantity;
-            ProdutoAssinaturaVindiCallout.ProductItemResponse retorno = produtoCallout.atualizarQuantidadeProduto(productItem);
 
-            DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-            desconto.product_item_id = integer.ValueOf(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-            desconto.discount_type = 'percentage';
-            desconto.percentage = '100';
-            desconto.cycles = parametroProcesso.quantidadeDeMesesParaCongelamento;
-            DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
+            if(resposta.integrouComSucesso() && resposta.product_item.obterQuantidadeDeParcelasRestantes() > 0){
+                productItem.id = ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+                productItem.status = INATIVO;
+                ProdutoAssinaturaVindiCallout.ProductItemResponse retorno = produtoCallout.atualizarQuantidadeProduto(productItem);
 
+                if(retorno.integrouComSucesso()){
+                    produtosParaAgendar.add(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                }else {
+                    throw new EfetuarCongelamentoAssinaturaException('Atenção: Houve falha na integração com a Vindi para inativação do Produto: ' + ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                }
+                
+            }
+            
             Contract contrato = mapContrato.get(ass.SBQQ__Contract__c);
-            contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Data_inicio_congelamento__c = Date.today().toStartOfMonth().addMonths(1);
 
-            Date calculoFimCongelamento = contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
-            Integer numberOfDays = Date.daysInMonth(calculoFimCongelamento.year(), calculoFimCongelamento.month());
-            contrato.Data_fim_congelamento__c = Date.newInstance(calculoFimCongelamento.year(), calculoFimCongelamento.month(), numberOfDays);
+            if(!contratoParaAtualizarMap.containsKey(contrato.Id)){
 
-            if(!listaContratos.Contains(contrato)){
+                contratoParaAtualizarMap.put(contrato.Id, contrato);
+
+                contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
+                contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
+                contrato.Data_inicio_congelamento__c = Date.today();
+
+                dataFimCongelamento = vindiIdDataVencimentoMap.get(vindiId)?.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento) 
+                                    ?? contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+
+                contrato.Data_fim_congelamento__c = dataFimCongelamento;
+
                 listaContratos.add(contrato);
             }
         }
 
         if(!listaContratos.isEmpty()) {
+
+            if(produtosParaAgendar.size() > 0) agendarReativacaoDoProduto(produtosParaAgendar, parametroProcesso.quantidadeDeMesesParaCongelamento);
             caso.Status = CasePickListsValues.FINALIZADO;
             caso.Contrato_filho_congelado__c = listaContratos[0].Id;
             caso.Toggle__c = true;
             caseRepo.atualizar(caso);
             conRepo.atualizar(listaContratos);
+            atualizarAtivos(parametroProcesso.idsAssinatura);
+            EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura, parametroProcesso.quantidadeDeMesesParaCongelamento);
+        }
+    }
+
+    public void atualizarAtivos(List<Id> idAssinaturas){
+        
+        List<Asset> ativos = assetRepo.obterDisponiveisEReservadosPorAssinatura(new Set<Id>(idAssinaturas));
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+
+        for (Asset ativo : ativos) {
+            ativo.Data_Validade_Fim__c = ativo.SBQQ__CurrentSubscription__r.SBQQ__EndDate__c;
+            ativosParaAtualizar.add(ativo);
         }
 
+        if(ativosParaAtualizar.size() > 0 ) assetRepo.atualizar(ativosParaAtualizar);
+
+    }
+
+    private void agendarReativacaoDoProduto(List<String> idsProduto, Integer mesesCongelados){
+        
+        String dataAtual = Datetime.now().format('dd/MM/yyyy');
+        Date dataReativacao = Date.today().addMonths(mesesCongelados);
+        String cronExpression = '0 0 0 ' + dataReativacao.day() + ' ' + dataReativacao.month() + ' ? ' + dataReativacao.year();
+
+        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idsProduto);        
+
+        System.schedule('(Vindi) Reativar Produtos: ' + idsProduto + ' | ' + dataAtual, cronExpression, job);
+    }
+    
+    @future(callout=true)
+    public static void atualizarNoSAP(List<Id> idAssinaturas, Integer quantidadeDeMesesParaCongelamento) {
+
+        System.debug('<<<<< atualizarNoSAP >>>>>>>');
+
+        SubscriptionRepository subRepo = new SubscriptionRepository();
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idAssinaturas);
+
+        try {
+            for(SBQQ__Subscription__c assinatura : assinaturas) {
+
+                String contaId = assinatura.SBQQ__Account__c;
+                String docEntryId = assinatura.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+                if(docEntryId == null) continue;
+
+                ParcelinhaSAPCallout parcelinhaSAPCallout = new ParcelinhaSAPCallout(log,token);
+                ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log,token);
+                ParcelinhaSAPCallout.ParcelinhaResponse response = parcelinhaSAPCallout.obterParcelinhas(docEntryId);
+
+                if(response == null && response.value.isEmpty()) continue;
+
+                Request request = new Request();
+                List<Parcelinha> parcelinhasParaAtualizar = new List<Parcelinha>();
+
+                for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
+
+                    String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
+                    Date dataVencParcelinha = Date.valueOf(dataPadrao);
+                    Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
+
+                    if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
+
+                        Parcelinha parcelinhaParaAtualizar = new Parcelinha();
+                        parcelinhaParaAtualizar.InstallmentId = String.ValueOf(parcelinha.InstlmntID);
+                        parcelinhaParaAtualizar.U_DueDate = dataVencParcelinha.addMonths(quantidadeDeMesesParaCongelamento);
+
+                        parcelinhasParaAtualizar.add(parcelinhaParaAtualizar);
+                    }
+                }
+
+                if (parcelinhasParaAtualizar.size() > 0) {
+                    request.DocumentInstallments = parcelinhasParaAtualizar;
+                }
+                Integer statusCode = parcelaSAPCallout.atualizar(docEntryId, JSON.serialize(request,true));
+
+                log.setContaId(contaId);
+            }
+        }
+        catch (Exception ex) {
+            System.debug('ex.getMessage() ---> ' + ex.getMessage());
+            System.debug('ex.getStackTraceString() ---> ' + ex.getStackTraceString());
+            log.excecaoSemSalvar(ex);
+        }finally {
+            log.salvar();
+        }
+    }
+
+    public class Request{
+        public Parcelinha[] DocumentInstallments { get; set; }
+    }
+
+    public class Parcelinha {
+        public String InstallmentId { get; set; }
+        public Date U_DueDate { get; set; }
     }
 
     public class ParametrosProcesso {

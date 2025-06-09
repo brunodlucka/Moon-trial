@@ -17,6 +17,8 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
 
     Map<Integer, Integer> mapSubsCiclos;
 
+    ItemDeManutencaoRepository itemDeManutencaoRepo;
+
     public CalculadoraCancelamentoUseCase(Log log, List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel, Map<Id, Integer> mapAssinaturasCiclos, Boolean isentarMultaNaoCompensatoria, String assinaturaVindiId) {
         this.log = log;
         this.calculadoraCancelamentoListModel = calculadoraCancelamentoListModel;
@@ -25,6 +27,7 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
         this.assinaturaVindiId = assinaturaVindiId;
         this.faturaCallOut = new FaturaVindiCallout(log);
         this.subscriptionRepo = new SubscriptionRepository();
+        this.itemDeManutencaoRepo = new ItemDeManutencaoRepository();
     }
 
     public void setMapSubsCiclos(Map<Integer, Integer> mapSubsCiclos) {
@@ -55,9 +58,7 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
             this.resultado.multaNaoCompensatoria = 0;
 
             verificarPagamentoDaAssinatura(billResponse);
-            verificarPagamentoDasMultas(billResponse);
-            calcularDebitosPendentes();
-            preencherIdsMultasEmAbertoNaVindi();
+            calcularDebitosPendentes(this.assinatura?.Id);
 
             if (!this.isentarMultaNaoCompensatoria) { calcularMultaNaoCompensatoria(); }
 
@@ -77,11 +78,9 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
         if (this.casoMigracao != null) {
             valorDiariasUtilizadas += this.casoMigracao.Assinatura__r.DiariasUtilizadas__c * this.casoMigracao.Assinatura__r.SBQQ__NetPrice__c;
 
-            List<Asset> ativosUtilizadosSubMigrada = [SELECT Id 
-                                                        FROM Asset 
-                                                        WHERE Status IN ('Reservado' , 'Utilizado' , 'Convertido') 
-                                                        AND Resgate__c != null
-                                                        AND SBQQ__CurrentSubscription__c =: this.assinatura.Id];
+            List<Asset> ativosUtilizadosSubMigrada = [SELECT Id FROM Asset WHERE Status IN ('Reservado' , 'Utilizado' , 'Convertido') 
+                                                                AND Resgate__c != null
+                                                                AND SBQQ__CurrentSubscription__c =: this.assinatura.Id];
             
             valorDiariasUtilizadas += ativosUtilizadosSubMigrada.size() * this.assinatura.SBQQ__NetPrice__c;
         } else {
@@ -93,12 +92,33 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
         return valorDiariasUtilizadas;
     }
 
-    private void calcularDebitosPendentes() {
-        this.resultado.debitosPendentes = this.fatura.valorMultas - this.fatura.multasPagas;
-    }
+    private void calcularDebitosPendentes(Id assinaturaId) {
 
-    private void preencherIdsMultasEmAbertoNaVindi() {
-        this.resultado.idsMultasEmAberto = this.fatura.idsMultasEmAberto;
+        List<Item_de_manutencao__c> multas = this.itemDeManutencaoRepo.obterItensDeManutencaoMultasAssinaturaRestantes(assinaturaId);
+
+        this.resultado.debitosPendentes = 0;
+
+        if(!multas.isEmpty()){
+            for (Item_de_manutencao__c multa : multas) {
+                this.resultado.debitosPendentes += multa.ValorRestante__c;
+            }
+        }
+
+        // calcular debitos pendentes oriundos de assinaturas predecessoras
+        Set<Id> assinaturaIdsAnteriores = new Set<Id>();
+        Case casoManutencaoBaseadoNaAssinaturaAtual = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(assinaturaId);
+
+        while (casoManutencaoBaseadoNaAssinaturaAtual != null) {   
+            if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.Status__c != SubscriptionPickListsValues.ATIVO) {
+                assinaturaIdsAnteriores.add(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+                casoManutencaoBaseadoNaAssinaturaAtual = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+            }
+        }
+
+        List<Item_de_manutencao__c> itensDebitoPendentesAnteriores = this.itemDeManutencaoRepo.obterItensDebitosPendentesParaCancelamento(assinaturaIdsAnteriores);
+        for (Item_de_manutencao__c itemAnterior : itensDebitoPendentesAnteriores) {
+            this.resultado.debitosPendentes += itemAnterior.ValorRestante__c;
+        }
     }
 
     private void calcularSaldoFinal() {
@@ -110,45 +130,7 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
         return this.faturaCallOut.consultarFaturasVindi(consultaUrl);
     }
 
-    private void verificarPagamentoDasMultas(FaturaVindiCallout.BillResponse billResponse) {
-        obterMultasVinculadas(); 
-
-        for(FaturaVindiCallout.Bill bill : billResponse.bills) {
-            for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                for(String idMulta : this.fatura.idsMultasEmAberto) {
-                    if(produtoExistente(billItem, idMulta)) {
-                        this.fatura.multasPagas += Decimal.valueOf(billItem.amount);
-                    }
-                }
-            }
-        }
-    }
-
-    public void obterMultasVinculadas() {
-        if(Test.isRunningTest()) { // Não é possível acessar o campo NewValue no objeto SBQQ__Subscription__History em uma classe de teste
-            preencherMultasEmClasseDeTeste();
-            return;
-        }
-
-        List<SBQQ__Subscription__History> registrosDoHistorico = this.subscriptionRepo.obterHistoricoDa(this.assinatura.Id);
-        if(registrosDoHistorico.IsEmpty() || registrosDoHistorico == null)
-            return;
-
-        for (SBQQ__Subscription__History registro : registrosDoHistorico) {
-            String newValue = String.valueOf(registro.NewValue);
-            if(isIdenficadorValido(newValue)) {
-                this.fatura.valorMultas += Decimal.valueOf(newValue.substringAfter('@').replace('.', '').replace(',', '.'));
-                this.fatura.idsMultasEmAberto.add(newValue.substringBefore('@'));
-            }
-        }
-    }
-
     private Boolean isIdenficadorValido(String newValue) {return String.isNotBlank(newValue) && String.isNotBlank(newValue.substringBefore('@')) && String.isNotBlank(newValue.substringAfter('@'));}
-
-    private void preencherMultasEmClasseDeTeste() {
-        this.fatura.valorMultas = 3000;
-        this.fatura.idsMultasEmAberto = new List<String>{'799523', '799524'};
-    }
 
     private void preencheModeloDaCalculadoraDeCancelamento(CalculadoraCancelamentoModel modelCalculadora, Resultado resultadoCalculadora) {
         modelCalculadora.debitosPendentes = resultadoCalculadora.debitosPendentes;

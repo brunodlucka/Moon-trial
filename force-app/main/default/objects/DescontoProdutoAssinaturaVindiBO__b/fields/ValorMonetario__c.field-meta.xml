@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorMonetario__c</fullName>
+    <description>Deve armazenar o valor do desconto quando o &apos;amount&apos; estiver preenchido do desconto.</description>
+    <externalId>false</externalId>
+    <label>Valor Monetário</label>
+    <precision>17</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

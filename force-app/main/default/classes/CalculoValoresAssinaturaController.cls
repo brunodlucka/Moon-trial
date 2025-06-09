@@ -194,6 +194,15 @@
         @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
         public List<String> idsMultasEmAberto;
 
+        @InvocableVariable (label = 'Total de créditos restantes')
+        public Decimal totalCreditoRestante;
+
+        @InvocableVariable (label = 'Total de débitos restantes')
+        public Decimal totalDebitoRestante;
+
+        @InvocableVariable (label = 'Nova mensalidade bruto')
+        public Decimal novaMensalidadeBruto;
+
         // específico cancelamento 
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
@@ -209,6 +218,10 @@
             this.valorTotalFaturasEmAberto = resultado.valorTotalFaturasEmAberto;
             this.valorTotal = resultado.valorTotal;
             this.valorMensal = resultado.valorMensal;
+
+            this.totalCreditoRestante = resultado.totalCreditoRestante;
+            this.totalDebitoRestante = resultado.totalDebitoRestante;
+            this.novaMensalidadeBruto = resultado.novaMensalidadeBruto;
 
             // específico downgrade e upgrade
             this.novaMensalidadePlanoAtual = resultado.novaMensalidadePlanoAtual;

@@ -8,7 +8,10 @@
             <stringValue>Cotação - Subflow - Criar Cotação Bonificação</stringValue>
         </value>
     </constants>
-    <description>11/07/2024 - Junior Zandrowski
+    <description>19/03/2025 - Junior Zandrowski
+Preenchimento do campo Cotação Bonificação.
+
+11/07/2024 - Junior Zandrowski
 Fluxo criado para atender a US 7577, responsável pela criação de cotação e linha de cotação da oportunidade.</description>
     <environments>Default</environments>
     <interviewLabel>Cotação - Subflow - Criar Cotação Bonificação {!$Flow.CurrentDateTime}</interviewLabel>
@@ -44,6 +47,12 @@ Fluxo criado para atender a US 7577, responsável pela criação de cotação e 
             <isGoTo>true</isGoTo>
             <targetReference>CriarLog</targetReference>
         </faultConnector>
+        <inputAssignments>
+            <field>CotacaoBonificacao__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Cupom__c</field>
             <value>

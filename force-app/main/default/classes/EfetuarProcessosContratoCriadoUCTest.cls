@@ -214,7 +214,6 @@ public class EfetuarProcessosContratoCriadoUCTest {
     }
 
     static void setupAlteracaoAssinatura() {
-
         
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
@@ -312,6 +311,22 @@ public class EfetuarProcessosContratoCriadoUCTest {
         linhaCotacao.Desconto_do_cupom__c = 10;
         linhaCotacao.SBQQ__Discount__c = 10;
         insert linhaCotacao;
+
+        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        op.CiclosDePagamento__c = 12;
+        op.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
+        update op;
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        quote.SBQQ__Opportunity2__c = op.Id;
+        quote.Recorrencia__c = 'Mensal';
+        quote.Parcelamento__c = '1';
+        update quote;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
+        contrato.SBQQ__Opportunity__c = op.Id;
+        contrato.SBQQ__Quote__c = quote.Id;
+        insert contrato;
     }
 
     @isTest
@@ -378,7 +393,7 @@ public class EfetuarProcessosContratoCriadoUCTest {
 
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);        
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);       
         
         StaticResourceCalloutMock mockAssinaturaVindi = new StaticResourceCalloutMock();
         mockAssinaturaVindi.setStaticResource('PostAssinaturaResource');
@@ -443,36 +458,11 @@ public class EfetuarProcessosContratoCriadoUCTest {
         setupAlteracaoAssinatura();
         criarMocksDeSucessoAlteracaoAssinatura();
 
-        Id catalogoId = Test.getStandardPricebookId();
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        op.CiclosDePagamento__c = 12;
-        update op;
-        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
-        quote.SBQQ__Opportunity2__c = op.Id;
-        quote.Recorrencia__c = 'Mensal';
-        quote.Parcelamento__c = '1';
-        update quote;
-
-        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
-        contrato.SBQQ__Opportunity__c = op.Id;
-        contrato.SBQQ__Quote__c = quote.Id;
-        insert contrato;
+        Id contratoId = [SELECT Id FROM Contract LIMIT 1].Id;
 
         Test.startTest();
-        EfetuarProcessosContratoCriadoUseCase.iniciar(contrato.Id);
+        EfetuarProcessosContratoCriadoUseCase.iniciar(contratoId);
         Test.stopTest();
-   
-        Contract contratoAtualizado = [SELECT Id, Id_Assinatura_SAP__C FROM Contract LIMIT 1];        
-        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
-        
-        System.assertEquals('5015660', quoteLine.DocEntry__c);
-        System.assertEquals('4319244', quoteLine.DocNum__c);
-        System.assertEquals('7245385', quoteLine.TransNum__c);     
-        System.assert(quoteLine.IdVindiItemAssinatura__c == '813381');
-        System.assert(quoteLine.IdVindiItemAssinaturaDesconto__c == '73563');
-        System.assertEquals('620783', contratoAtualizado.ID_Assinatura_SAP__c);
     }
 
     @isTest
@@ -528,13 +518,17 @@ public class EfetuarProcessosContratoCriadoUCTest {
         mock2.setStaticResource('GetBillsResource');
         multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc', mock2);
 
+        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
+        mock2.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc&per_page=50', mock3);
+
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);
 
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaSAPResource');

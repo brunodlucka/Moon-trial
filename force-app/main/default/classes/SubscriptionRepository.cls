@@ -44,6 +44,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__r.Id_Vindi__c,
         SBQQ__Account__r.Id_SAP__c,
         SBQQ__Account__r.Id_SAP_txt__c,
+        SBQQ__Account__r.Type,
         SBQQ__ProductSubscriptionType__c,
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
@@ -81,6 +82,11 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
         SBQQ__QuoteLine__r.DocEntry__c,
+        SBQQ__QuoteLine__r.DocNum__c,
+        SBQQ__QuoteLine__r.TransNum__c,
+        SBQQ__QuoteLine__r.Valor_Mensal__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
+        SBQQ__QuoteLine__r.SBQQ__Product__r.IdVindi__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
@@ -89,7 +95,13 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
-        AssinaturaBonificada__c
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
+        AssinaturaBonificada__c,
+        QuoteLineAnterior__r.SBQQ__Quantity__c,
+        QuoteLineAnterior__r.Valor_Mensal__c,
+        QuoteLineAnterior__r.DocEntry__c,
+        QuoteLineAnterior__r.DocNum__c,
+        QuoteLineAnterior__r.TransNum__c
       FROM SBQQ__Subscription__c
       WHERE Id IN :subscriptionIds
       ORDER BY SBQQ__Product__r.Valor_Maximo__c
@@ -161,6 +173,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
         CreatedDate
       FROM SBQQ__Subscription__c
@@ -436,10 +449,16 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__r.Id_Vindi__c,
         SBQQ__Account__r.Id_SAP__c,
         SBQQ__Account__r.Id_SAP_txt__c,
+        SBQQ__Account__r.IDSAPFornecedor__c,
+        SBQQ__Account__r.IDSAPFornecedorTxt__c,
+        SBQQ__Account__r.Numero_do_Documento_2__c,
         SBQQ__ProductSubscriptionType__c,
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
         SBQQ__Contract__r.ID_Assinatura_SAP__c,
+        SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+        SBQQ__Contract__r.StartDate,
+        SBQQ__Contract__r.EndDate,
         SBQQ__SubscriptionType__c,
         SBQQ__RenewalQuantity__c,
         SBQQ__SubscriptionEndDate__c,
@@ -462,11 +481,21 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.CasoManutencao__c,
         SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+        SBQQ__QuoteLine__r.Valor_Mensal__c,
+        SBQQ__QuoteLine__r.DocEntry__c,
+        SBQQ__QuoteLine__r.TransNum__c,
+        QuoteLineAnterior__r.Id,
+        QuoteLineAnterior__r.DocEntry__c,
+        QuoteLineAnterior__r.TransNum__c,
+        QuoteLineAnterior__r.SBQQ__Quantity__c,
+        QuoteLineAnterior__r.Valor_Mensal__c,
         CreatedDate
       FROM SBQQ__Subscription__c
       WHERE
         SBQQ__QuoteLine__r.SBQQ__Quote__c = :quoteId
+        AND SBQQ__QuoteLine__r.SBQQ__Number__c = 1
         AND Status__c = :SubscriptionPickListsValues.ATIVO
     ];
   }
@@ -520,12 +549,55 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        SBQQ__Product__r.Name,
         CreatedDate,
         SBQQ__StartDate__c
       FROM SBQQ__Subscription__c
       WHERE
         SBQQ__QuoteLine__c IN :linhasDeCotacaoIds
         AND Status__c = :SubscriptionPickListsValues.ATIVO
+    ];
+  }
+
+  public List<SBQQ__Subscription__c> obterPorLinhasDeCotacaoMigracaoReSAP(
+    Set<Id> linhasDeCotacaoIds
+  ) {
+    return [
+      SELECT
+        Id,
+        Name,
+        SBQQ__QuoteLine__c,
+        SBQQ__OriginalQuoteLine__c,
+        SBQQ__Account__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        SBQQ__Product__r.Name,
+        CreatedDate,
+        SBQQ__StartDate__c
+      FROM SBQQ__Subscription__c
+      WHERE
+        (SBQQ__QuoteLine__c IN: linhasDeCotacaoIds
+        OR SBQQ__OriginalQuoteLine__c IN: linhasDeCotacaoIds) 
+        AND Status__c = :SubscriptionPickListsValues.ATIVO
+    ];
+  }
+
+  public List<SBQQ__Subscription__c> obterPorLinhasDeCotacaoTodosStatus(
+    Set<Id> linhasDeCotacaoIds
+  ) {
+    return [
+      SELECT
+        Id,
+        Name,
+        SBQQ__Account__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+        CreatedDate,
+        SBQQ__StartDate__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c
+      FROM SBQQ__Subscription__c
+      WHERE
+        SBQQ__QuoteLine__c IN :linhasDeCotacaoIds
     ];
   }
 
@@ -553,8 +625,8 @@ public class SubscriptionRepository extends AbstractRepository {
       WHERE
         SBQQ__OriginalQuoteLine__r.DocEntry__c = NULL
         AND SBQQ__EndDate__c >= 2023-01-15
-        AND SBQQ__ListPrice__c != NULL
-        AND SBQQ__ListPrice__c > 0
+        AND SBQQ__NetPrice__c != NULL
+        AND SBQQ__NetPrice__c > 0
         AND SBQQ__StartDate__c > 2022-02-01
         AND SBQQ__Contract__r.ID_Assinatura_SAP__c != NULL
         AND SBQQ__Product__r.SBQQ__SortOrder__c != null
@@ -596,25 +668,35 @@ public class SubscriptionRepository extends AbstractRepository {
     }
 
     public List<SBQQ__Subscription__c> obterAssinaturasComDiariasVigentes(Set<Id> assinaturaIds) {
-      return [SELECT 
-                  Id,
-                  Name,
-                  SBQQ__ProductName__c,
-                  SBQQ__Quantity__c,
-                  DiariasNaoUtilizadas__c,
-                  SBQQ__ProductSubscriptionType__c,
-                  SBQQ__SubscriptionType__c,
-                  SBQQ__RenewalQuantity__c,
-                  SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
-                  SBQQ__RenewedDate__c,
-                  (
-                      SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
-                      FROM SBQQ__CoveredAssets__r
-                      WHERE Data_Validade_Fim__c >= TODAY
-                  )
-              FROM SBQQ__Subscription__c
-              WHERE Id IN : assinaturaIds];
-  }
+        return [SELECT 
+                    Id,
+                    Name,
+                    SBQQ__Account__c,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    DiariasNaoUtilizadas__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                    SBQQ__RenewedDate__c,
+                    Valor_Total_Liquido_da_Assinatura__c,
+                    DescontoAdicionalProvisao__c,
+                    ValorDeAbatimentoTotal__c,
+                    (
+                        SELECT Id, 
+                                Name, 
+                                Status, 
+                                Data_Validade_Inicio__c, 
+                                Data_Validade_Fim__c, 
+                                ValorBrutoDiaria__c,
+                                ValorLiquidoDiaria__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Data_Validade_Fim__c >= TODAY
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id IN : assinaturaIds];
+    }
 
     public List<SBQQ__Subscription__c> obterAssinaturaComAtivosExpirados(Id assinaturaId) {
         return [SELECT 
@@ -702,5 +784,17 @@ public class SubscriptionRepository extends AbstractRepository {
         if (!subs.isEmpty()) return subs[0];
 
         return null;
-    }  
+    }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasParaCancelamentoSAP(Set<Id> contratosIds) {
+      return [SELECT Id, SBQQ__Product__r.IdSAP__c, SBQQ__Contract__c
+              FROM SBQQ__Subscription__c
+              WHERE Status__c NOT IN (:SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE, :SubscriptionPickListsValues.CANCELADO_POR_UPGRADE, 
+                                      :SubscriptionPickListsValues.ATIVO, :SubscriptionPickListsValues.EXPIRADO) AND 
+              SBQQ__Contract__c IN :contratosIds AND
+              Caso_de_cancelamento__r.Status = :CasePickListsValues.FINALIZADO AND
+              Caso_de_cancelamento__r.Assunto__r.Id_externo__c IN (:IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_PLANO, :IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_INVOLUNTARIO_PLANO) AND
+              Caso_de_cancelamento__r.CreatedDate >= THIS_YEAR
+              ORDER BY SBQQ__Contract__c, Data_de_cancelamento__c];
+  }
 }

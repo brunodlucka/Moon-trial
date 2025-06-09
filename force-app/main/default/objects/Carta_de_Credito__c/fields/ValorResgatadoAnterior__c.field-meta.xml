@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorResgatadoAnterior__c</fullName>
+    <description>Campo utilizado para conter o valor resgatado considerando os resgates de crédito com o RT antigo (Desconto em mensalidade)</description>
+    <label>Valor resgatado anterior</label>
+    <summarizedField>Resgate_de_Credito__c.Valor_resgatado__c</summarizedField>
+    <summaryFilterItems>
+        <field>Resgate_de_Credito__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value></value>
+    </summaryFilterItems>
+    <summaryForeignKey>Resgate_de_Credito__c.Carta_de_credito__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

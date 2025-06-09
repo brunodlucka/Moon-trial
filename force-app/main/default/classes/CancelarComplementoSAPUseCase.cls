@@ -13,6 +13,8 @@ public class CancelarComplementoSAPUseCase {
     }
     
     public class CancelarComplementoSAP {
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+
         Resgate__c resgate;
         Carta_de_Credito__c cartaDeCredito;
         Product2 produtoComplemento;
@@ -82,9 +84,6 @@ public class CancelarComplementoSAPUseCase {
                 if (!resultComplementoDocs.isEmpty() || Test.isRunningTest()) {
                     CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = montarRequestCartaDeCreditoComplementoSAP();
                     request.DocumentLines[0].UnitPrice = this.resgate.ValorComplemento__c - this.cartaDeCredito.Valor_inicial__c;
-                    request.DocumentLines[0].BaseType = '13';
-                    request.DocumentLines[0].BaseEntry = Test.isRunningTest() ? 'fake_id' : resultComplementoDocs[0].DocEntry__c;
-                    request.DocumentLines[0].BaseLine = '0';
                     this.cartaCreditoSAPCallout.criarCreditNotes(request);
                 }
             }
@@ -95,7 +94,7 @@ public class CancelarComplementoSAPUseCase {
             CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
             request.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
-            request.ControlAccount = String.valueOf(this.produtoComplemento.Control_Account__c);
+            request.ControlAccount = formatarControlAccount(String.valueOf(this.produtoComplemento.Control_Account__c));
 
             if (possuiCarta()) {
                 request.DocDate = String.valueOf(this.cartaDeCredito.Data_de_emissao__c);
@@ -107,11 +106,28 @@ public class CancelarComplementoSAPUseCase {
                 item.FreeText = String.format('Cancelamento de reserva com complemento {0}.', new List<String> { this.resgate.Numero_da_reserva__c });
             }
             
-            item.Usage = 52;
+            item.Usage = usagesSAP.PedidoDeCompraComplemento__c.intValue();
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             
             request.DocumentLines.add(item);
             return request;
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
 
         private Boolean possuiCarta() {

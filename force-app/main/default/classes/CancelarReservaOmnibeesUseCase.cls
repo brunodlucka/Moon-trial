@@ -218,6 +218,7 @@ public class CancelarReservaOmnibeesUseCase {
         this.resgate.Status__c = ResgatePickListsValues.CANCELADO;
         this.resgate.CancelamentoComMulta__c = !this.semMulta;
         this.resgate.Multa_cancelamento__c = this.valorMultaDeCancelamento;
+        this.resgate.DataDoCancelamento__c = Date.today();
         this.resgateRepo.atualizar(this.resgate);
     }
 

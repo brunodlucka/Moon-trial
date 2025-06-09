@@ -1031,7 +1031,8 @@ public without sharing class TestUtils {
                 SBQQ__Quote__r.SBQQ__Type__c,
                 CiclosDePagamento__c,
                 SBQQ__Quote__r.Recorrencia__c,
-                Valor_Mensal__c
+                Valor_Mensal__c,
+                SBQQ__Product__r.Name
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1120,7 +1121,8 @@ public without sharing class TestUtils {
                 Forma_de_pagamento__c,
                 IsentarMulta__c,
                 Assinatura__c,
-                DiariasAlteradas__c
+                DiariasAlteradas__c,
+                Motivo_do_cancelamento__c
                 FROM Case 
                 LIMIT 1];
     }
@@ -1235,6 +1237,7 @@ public without sharing class TestUtils {
                 		UnitPrice_SAP__c,
                         Valor_Total_Bruto_da_Assinatura__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
+                        SBQQ__QuoteLine__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
                         SBQQ__Product__r.Control_Account__c,
@@ -1259,16 +1262,20 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
+                        SBQQ__QuoteLine__r.SBQQ__Quantity__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
                         SBQQ__Contract__r.Meses_de_congelamento__c,
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__Contract__r.ContractNumber,
+                        SBQQ__Contract__r.StartDate,
+                        SBQQ__Contract__r.EndDate,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
                         SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
                         SBQQ__ProductSubscriptionType__c,

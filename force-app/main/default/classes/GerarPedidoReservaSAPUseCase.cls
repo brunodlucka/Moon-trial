@@ -24,6 +24,8 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
 
             gerarPedidosDo(resgate);
         } catch (Exception ex) {
+            System.debug('Exception message -> ' + ex.getMessage());
+            System.debug(ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
         } finally {
             this.log.setContaId(resgate.Conta__c);
@@ -40,13 +42,26 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+        System.debug('Resgate no gerarPedidosDo::: ' + resgate);
         List<Asset> ativos = assetRepo.obterPorResgatesParaPedidos(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
 
+        Boolean autorizadoGestor = false;
         Boolean ocorreuFalhaPC = false;
         Boolean ocorreuFalhaPV = false;
+        Boolean deveCriarPV = true;
 
         if (!diariasUtilizadasPorAssinaturaIdMap.isEmpty()) {            
+
+            if(resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL){
+                String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgate.Id);
+
+                if(motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_GESTOR){
+                    deveCriarPV = false;
+                    autorizadoGestor = true;
+                }
+            }
+
             Account conta = contaRepo.obterPorId(resgate.Conta__c);
             String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
@@ -59,7 +74,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                     PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, resgate.Administracao_Hotelaria__r.Name);
                     
                     if (pedidoCompra == null)
-                        pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
+                        pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC, autorizadoGestor));
     
                     if (pedidoCompra.pedidoCriado()) {
                         this.docEntryPC = pedidoCompra.DocEntry;
@@ -75,7 +90,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             }
 
             try {
-                if (!this.mapAtivosPV.isEmpty()) {
+                if (!this.mapAtivosPV.isEmpty() && deveCriarPV) {
                     // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
                     PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
 
@@ -94,6 +109,9 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 this.log.excecaoSemSalvar(ex);
                 ocorreuFalhaPV = true;
             }
+        }else {
+            ocorreuFalhaPV = true;
+            ocorreuFalhaPC = true;
         }
 
         for (Asset ativo : ativos) {
@@ -111,7 +129,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             if (precisaAtualizar) this.ativosAAtualizar.add(ativo);
         }
 
-        if (!ocorreuFalhaPV && !ocorreuFalhaPC) {
+        if ((!ocorreuFalhaPV && !ocorreuFalhaPC)) {
             Resgate__c resgateAAtualizar = new Resgate__c(
                 Id = resgate.Id,
                 CriadoNoSAP__c = true
@@ -151,6 +169,9 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     private PedidoSAPCallout.Pedido obterPedidoJaCriado(String path, String uMonResgate, String cardCode) {
+        System.debug('Path::: ' + path);
+        System.debug('uMonResgate::: ' + uMonResgate);
+        System.debug('cardCode::: ' + cardCode);
         String filtro = String.format('$filter=U_Mon_Resgate eq \'\'{0}\'\' and CardCode eq \'\'{1}\'\' and Cancelled eq \'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate desc&$top=1', 
                                         new List<String> { uMonResgate, cardCode });
         

@@ -12,10 +12,58 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         this.token = new TokenSAP(this.log);
     }
 
+    public ReconciliacaoSAPCallOut(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
+
     private Map<String, String> montarCabecalho() {
         return new Map<String,String> {
             'Cookie' => this.token.obter()
         };
+    }
+
+    public Reconciliation montarCorpoComParcelinhas(ComandoInterface comando, Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar) {
+        Reconciliation reconciliacao = new Reconciliation();
+
+        reconciliacao.ReconDate = String.valueOf(Date.today());
+        reconciliacao.CardOrAccount = 'coaCard';
+        reconciliacao.InternalReconciliationOpenTransRows = new List<InternalReconciliationOpenTransRow>();
+
+        Decimal valorParaAbaterParcelinha = (comando.getReconcileAmount() / parcelinhasParaDescontar.size()).setScale(6, RoundingMode.DOWN);
+        Decimal valorRecalculado = 0;
+
+        for (Integer numParcelinha : parcelinhasParaDescontar.keySet()) {
+            ParcelaSAPCallout.Parcelinha parcelinha = parcelinhasParaDescontar.get(numParcelinha);
+
+            InternalReconciliationOpenTransRow dadosParcelao = new InternalReconciliationOpenTransRow();
+            dadosParcelao.ShortName = comando.getShortName();
+            dadosParcelao.SrcObjTyp = '13';
+            dadosParcelao.Selected = 'tYES';
+            dadosParcelao.TransRowId = numParcelinha - 1; // conceito transRowId a parcela 1 = 0.
+            dadosParcelao.SrcObjAbs = comando.getSrcObjAbsParcelaUnica();
+            dadosParcelao.TransId = comando.getTransIdParcelaUnica();
+            dadosParcelao.CreditOrDebit = 'codCredit';
+
+            if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+            else dadosParcelao.ReconcileAmount = parcelinha.Total;
+
+            valorRecalculado += dadosParcelao.ReconcileAmount;
+            
+            reconciliacao.InternalReconciliationOpenTransRows.add(dadosParcelao);
+        }
+        
+        InternalReconciliationOpenTransRow dadosCartaDeCredito = new InternalReconciliationOpenTransRow();
+        dadosCartaDeCredito.ShortName = comando.getShortName();
+        dadosCartaDeCredito.SrcObjTyp = '14';
+        dadosCartaDeCredito.Selected = 'tYES';
+        dadosCartaDeCredito.SrcObjAbs = comando.getSrcObjAbsCartaCredito();
+        dadosCartaDeCredito.TransId = comando.getTransIdCartaCredito();
+        dadosCartaDeCredito.CreditOrDebit = 'codDebit';
+        dadosCartaDeCredito.ReconcileAmount = valorRecalculado;
+        reconciliacao.InternalReconciliationOpenTransRows.add(dadosCartaDeCredito);
+
+        return reconciliacao;
     }
 
     public Reconciliation montarCorpo(ComandoInterface comando) {
@@ -75,6 +123,51 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         return sucesso();
     }
 
+    public ReconciliationResponse criarComResposta(ComandoInterface comando) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(montarCorpo(comando)))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
+    public ReconciliationResponse criarReconciliacaoPorParcelinha(ComandoInterface comando, Map<Integer,ParcelaSAPCallout.Parcelinha> parcelinhasParaDescontar) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(montarCorpoComParcelinhas(comando, parcelinhasParaDescontar)))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
+    public ReconciliationResponse criarReconciliacaoParaCancelamento(Reconciliation payloadRecon) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(payloadRecon))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+        
+        return ((ReconciliationResponse) JSON.deserialize(response.getBody(), ReconciliationResponse.class));
+    }
+
     public interface ComandoInterface {
         String getShortName();
         Integer getSrcObjAbsParcelaUnica();
@@ -82,6 +175,10 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         Integer getTransIdParcelaUnica();
         Integer getTransIdCartaCredito();
         Decimal getReconcileAmount();
+    }
+
+    public class ReconciliationResponse {
+        public String ReconNum { get; set; }
     }
 
     public class Reconciliation {
@@ -98,5 +195,6 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         public Integer TransId { get; set; }
         public String CreditOrDebit { get; set; }
         public Decimal ReconcileAmount { get; set; }
+        public Integer TransRowId { get; set; }
     }
 }

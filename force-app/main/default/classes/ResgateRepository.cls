@@ -12,6 +12,8 @@ public class ResgateRepository extends AbstractRepository {
                                             IdSAP__c,
                                             CreatedDate,
                                             Numero_da_reserva__c,
+                                            ValorComplementoSemMargem__c,
+                                            ValorOriginalDoComplemento__c,
                                             Caso__c,
                                             Detalhes__c,
                                             Diferenca__c,
@@ -52,7 +54,8 @@ public class ResgateRepository extends AbstractRepository {
                                             CancelamentoComMulta__c,
                                             DataProximoVencimento__c,
                                             Valor_de_reembolso__c,
-                                            ValorDeUtilizacao__c
+                                            ValorDeUtilizacao__c,
+                                            DataDoCancelamento__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -108,8 +111,8 @@ public class ResgateRepository extends AbstractRepository {
                         DataProximoVencimento__c,
                         Valor_de_reembolso__c,
                         ValorDeUtilizacao__c
-            FROM Resgate__c
-            WHERE Id IN: resgatesIds];
+                FROM Resgate__c
+                WHERE Id IN: resgatesIds];
     }
 
     public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
@@ -229,8 +232,51 @@ public class ResgateRepository extends AbstractRepository {
                 AND Administracao_Hotelaria__r.Name != null
                 AND Check_out__c <=: dataMinimaDeValidacao
                 AND Legado__c = false
-                AND (Status__c = 'Utilizado' OR(Status__c = 'Cancelado' AND CancelamentoComMulta__c=true))];
+                AND (Status__c IN (:ResgatePickListsValues.UTILIZADO,
+                                   :ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) OR (Status__c = :ResgatePickListsValues.CANCELADO AND CancelamentoComMulta__c = true))];
 
+    }
+
+    // Query utilizada para gerar os pedidos após fluxo de No-Show
+    public List<Resgate__c> obterResgateDeReservasMontrealPorId(String resgateId) {
+        return [SELECT Id,
+                        Name,
+                        Caso__c,
+                        Conta__c,
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_SAP_txt__c,
+                        CriadoNoSAP__c,
+                        Status__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Numero_da_reserva__c,
+                        Administracao_Hotelaria__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Amenidades__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.PrazoPagamento__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Pool__c,
+                        CancelamentoComMulta__c,
+                        Valor__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId,
+                        IdVindiComplemento__c,
+                        ValorComplemento__c,
+                        ValorComplementoSemMargem__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorDeUtilizacao__c 
+                FROM Resgate__c 
+                WHERE Id = :resgateId
+                AND CriadoNoSAP__c = false
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                AND Administracao_Hotelaria__r.Name != null];
     }
 
     // Query utilizada para gerar os pedidos de venda, baseado numa lista de resgates populado pelo método obterResgatesParaGerarPedidoDeVenda da classe AssetRepository
@@ -379,7 +425,8 @@ public class ResgateRepository extends AbstractRepository {
                         Conta__r.Id_SAP_txt__c,
                         Conta__r.Id_SAP__c,
                         Administracao_Hotelaria__r.PrazoPagamento__c,
-                        Caso__c
+                        Caso__c,
+                        ValorDeUtilizacao__c
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.CONVERSAO
@@ -399,7 +446,8 @@ public class ResgateRepository extends AbstractRepository {
                         IdSAP__c,
                         CriadoNoSAP__c,
                         Status__c,
-                        Valor_de_reembolso__c
+                        Valor_de_reembolso__c,
+                        ValorDeUtilizacao__c
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESSARCIMENTO
@@ -459,5 +507,36 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE RecordType.Name =: ResgatePickListsValues.RESERVA_CLUBE_MONTREAL 
                 AND Conta__c IN: contasIds
                 AND Status__c =: ResgatePickListsValues.CONFIRMADO];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeCartaExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        CartaDeCredito__c, 
+                        Conta__r.Id_SAP__c,
+                        CartaDeCredito__r.Name,
+                        ValorTotalDeCreditoExpirado__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
+    }
+
+    public List<Resgate__c> obterResgateDeAtivosExpiradosPorConta(Set<Id> contasIds){
+        return [SELECT Id, Conta__c
+                FROM Resgate__c
+                WHERE Conta__c IN :contasIds
+                 AND RecordTypeId = :ResgateTipoDeRegistro.REGISTROS_EXPIRADOS
+                 AND CreatedDate = TODAY
+                 AND CartaDeCredito__C = null];
+    }
+
+    public List<Resgate__c> obterDadosParaIntegracaoDeDiariasExpirada(List<Id> resgatesIds){
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        Conta__r.Id_SAP__c,
+                        ValorTotalAtivosExpirados__c
+                FROM Resgate__c
+                WHERE Id IN :resgatesIds];
     }
 }

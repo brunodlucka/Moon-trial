@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Code</label>
+    <protected>false</protected>
+    <values>
+        <field>CartaControlAccount__c</field>
+        <value xsi:type="xsd:string">2.01.01.01.03</value>
+    </values>
+    <values>
+        <field>CompraCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>CompraNoShowCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>DescontoCashAccount__c</field>
+        <value xsi:type="xsd:string">4.01.11.01.02</value>
+    </values>
+    <values>
+        <field>DescontoDistributionRule__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>ItemBonificadoItemCode__c</field>
+        <value xsi:type="xsd:string">0000001</value>
+    </values>
+    <values>
+        <field>ItemExpiradoItemCode__c</field>
+        <value xsi:type="xsd:string">0000010</value>
+    </values>
+    <values>
+        <field>MultaControlAccount__c</field>
+        <value xsi:type="xsd:string">101020103</value>
+    </values>
+    <values>
+        <field>MultaItemCode__c</field>
+        <value xsi:type="xsd:string">0000011</value>
+    </values>
+    <values>
+        <field>MultaNaoCompensatoriaControlAccount__c</field>
+        <value xsi:type="xsd:string">112010024</value>
+    </values>
+    <values>
+        <field>NotaDeEntradaCartaDeCredito__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaItemCode__c</field>
+        <value xsi:type="xsd:string">0000005</value>
+    </values>
+    <values>
+        <field>NotaDeEntradaTaxCode__c</field>
+        <value xsi:type="xsd:string">5933-001</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraComplemento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraHotelPool__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaBonificacaoExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaComplemento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaItemCartaExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoCancelamento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPCConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPCReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPCRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPVConversao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPVReserva__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoPVRessarcimento__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>TaxaProrrogacaoItemCode__c</field>
+        <value xsi:type="xsd:string">0000000</value>
+    </values>
+    <values>
+        <field>UsageMulta__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageTaxaProrrogacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageVendaPadrao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>VendaCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>VendaItemCode__c</field>
+        <value xsi:type="xsd:string">0000000</value>
+    </values>
+</CustomMetadata>

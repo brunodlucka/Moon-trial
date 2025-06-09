@@ -43,6 +43,7 @@ public class  AssinaturaParaRenovacaoUseCase {
         this.multaPermanenciaMinima = 0.0;
         this.credito = oportunidadadeUpgrade.Credito_de_Upgrade__c;
         this.idCaso = oportunidadadeUpgrade.Caso_de_Upgrade__c;
+        this.diariasAlteradas = assinaturaNova.SBQQ__Quantity__c.intValue();
         this.assinaturaRepo = new SubscriptionRepository();
         this.casoRepo = new CaseRepository();
         this.contratoRepo = new ContractRepository();
@@ -53,7 +54,29 @@ public class  AssinaturaParaRenovacaoUseCase {
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contratoRepo.Atualizar(contrato);
 
-        Decimal quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
+        Decimal quantidadeRenovacao = 0;
+
+        Case casoManutencaoBaseadoNaAssinaturaAtual = this.casoRepo.obterCasoRelacionadoPelaAssinaturaGerada(assinaturaAtual.Id);
+        while (casoManutencaoBaseadoNaAssinaturaAtual != null) {
+            if (quantidadeRenovacao == 0) {
+                if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura_Gerada__r.SBQQ__RenewalQuantity__c > 0)
+                    quantidadeRenovacao = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura_Gerada__r.SBQQ__RenewalQuantity__c;
+                else if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.SBQQ__RenewalQuantity__c > 0)
+                    quantidadeRenovacao = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.SBQQ__RenewalQuantity__c;
+            }
+
+            assinaturasAAtualizar.add(new SBQQ__Subscription__c(
+                                            Id = casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c,
+                                            SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME,
+                                            SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME,
+                                            SBQQ__RenewalQuantity__c = 0
+                                        )
+            );
+
+            casoManutencaoBaseadoNaAssinaturaAtual = this.casoRepo.obterCasoRelacionadoPelaAssinaturaGerada(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+        }
+
+        if (quantidadeRenovacao == 0) quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
 
         if(escolheuAssinaturaAtual()) {
             assinaturaAtual.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;

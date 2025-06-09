@@ -12,11 +12,8 @@ public class GerarParcelaComplementoSAPUseCase {
     }
 
     public class GerarParcelaComplementoSAP {
-        private final String UM = '1';
-        private final String DOC_TYPE = 'I';
-        private final String SEQUENCECODE = '-2';
-        private final String USAGE = '52';
-        private final String COSTING_CODE = '11212200';
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+        ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
 
         Resgate__c resgate;
         Log log;
@@ -69,29 +66,43 @@ public class GerarParcelaComplementoSAPUseCase {
             Product2 produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
             
             ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
-            parcela.BPL_IDAssignedToInvoice = UM;
-            parcela.DocType = DOC_TYPE;
-            parcela.SequenceCode = SEQUENCECODE;
             parcela.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
             parcela.DocDate = this.resgate.CreatedDate.format('yyyy-MM-dd');
             parcela.DocDueDate = this.resgate.Check_out__c.format('yyyy-MM-dd');        
             parcela.SequenceSerial = this.resgate.Conta__r.Id_Assinatura_Vindi__c;
             parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
             parcela.NumAtCard = this.resgate.Name;
-            parcela.ControlAccount = String.valueOf(produtoComplemento.Control_Account__c);
+            parcela.ControlAccount = formatarControlAccount(String.valueOf(produtoComplemento.Control_Account__c));
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
-            item.Usage = USAGE;
-            item.U_TypeId = UM;
-            item.CostingCode = COSTING_CODE;
+            item.Usage = produtoDinamico == 'COMPLEMENTO_RESERVA' ? '42' : '45';
+            item.U_TypeId = '1';
+            item.CostingCode = codeSAP.VendaCostingCode__c;
             item.Quantity = 1;
             item.UnitPrice = this.resgate.ValorComplemento__c;
-            item.U_Category = '28';
+            item.CostingCode2 = produtoComplemento.Categoria_SAP__c;
             
             parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
     
             return parcela;
+        }
+
+        private String formatarControlAccount(String controlAccount){
+
+            String controlAccountFormatada;
+    
+            if (controlAccount != null && controlAccount.length() >= 9) {
+                String parte1 = controlAccount.substring(0, 1);
+                String parte2 = controlAccount.substring(1, 3);
+                String parte3 = controlAccount.substring(3, 5);
+                String parte4 = controlAccount.substring(5, 7);
+                String parte5 = controlAccount.substring(7, 9);
+                
+                controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+            }
+    
+            return controlAccountFormatada;
         }
     
         private String montarComentario(String numeroReserva) {

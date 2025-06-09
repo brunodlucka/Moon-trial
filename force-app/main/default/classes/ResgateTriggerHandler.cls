@@ -27,5 +27,7 @@ public class ResgateTriggerHandler {
 
     public void onAfterInsert() {
         new ExcluirCarrinhosDeReservaUseCase(newRecordList).executar();
+        new CartaExpiradaIntegracaoSAPUseCase(newRecordList).executar();
+        new DiariasExpiradasIntegracaoSAPUseCase(newRecordList).executar();
     }
 }

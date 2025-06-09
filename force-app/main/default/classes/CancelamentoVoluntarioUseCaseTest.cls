@@ -33,85 +33,7 @@ public class CancelamentoVoluntarioUseCaseTest {
 
         Entitlement direito = TestUtils.criarDireito(true, acc);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, acc, c, assunto);
-
-        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
-        Request_Parameters__c request = new Request_Parameters__c();
-        request = new Request_Parameters__c();
-        request.name = 'ConsultaPedidosVendaSap';
-        request.Endpoint__c = '/Orders';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        requests.add(request);
-
-        request = new Request_Parameters__c();
-        request.Name = 'LoginSAP';
-        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.UserName_Login_SAP__c = 'SBOMONTREAL';
-        request.Password_Login_SAP__c = 'Jarvis';
-        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
-        requests.add(request);
-
-        request = new Request_Parameters__c();
-        request.name = 'AtualizarAssinaturaSap';
-        request.Endpoint__c = '/BlanketAgreements';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'PATCH';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        requests.add(request);
-        
-        request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaSap';
-        request.Endpoint__c = '/BlanketAgreements';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        requests.add(request);
-        
-        request = new Request_Parameters__c();
-        request.Name = 'CriaFaturaVindi';
-        request.Endpoint__c = '/bills';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'Vindi';
-        requests.add(request);
-        
-        request = new Request_Parameters__c();
-        request.Name = 'DeletaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'DELETE';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'Vindi';
-        requests.add(request);
-        
-        request = new Request_Parameters__c();
-        request.Name = 'InativarProdutoNaAssinaturaVindi';
-        request.Endpoint__c = '/product_items';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'PUT';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'Vindi';
-        requests.add(request);
-        
-        request = new Request_Parameters__c();
-        request.Name = 'CriarParcelaSAP';
-        request.Endpoint__c = '/Invoices';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        request.Content_Type__c = 'application/json';
-        requests.add(request);
-
-        insert requests;        
+        Case caso = TestUtils.criarCaso(true, acc, c, assunto);    
     }
 
     @isTest
@@ -128,39 +50,12 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = 1;
         parametro.debitosPendentes = 0;
-        parametro.idsMultasEmAberto = new List<String>();
+        parametro.cicloAtual = 1;
+        parametro.ciclosTotais = 12;
         parametros.add(parametro);
         
         Case casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
         Log log = new Log();
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLoginSap = new StaticResourceCalloutMock();
-        mockLoginSap.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSap);
-
-        StaticResourceCalloutMock mockConsultaPedidoSap = new StaticResourceCalloutMock();
-        mockConsultaPedidoSap.setStaticResource('GetPedidosVendaSapVazioResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\''+acc.Id_SAP__c+'\'', mockConsultaPedidoSap);
-
-        StaticResourceCalloutMock mockConsultaAssinaturaSap = new StaticResourceCalloutMock();
-        mockConsultaAssinaturaSap.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mockConsultaAssinaturaSap);
-        
-        StaticResourceCalloutMock mockCriaFaturaVindi = new StaticResourceCalloutMock();
-        mockCriaFaturaVindi.setStaticResource('PostBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills', mockCriaFaturaVindi);
-        
-        StaticResourceCalloutMock mockDeletaAssinaturaVindi = new StaticResourceCalloutMock();
-        mockDeletaAssinaturaVindi.setStaticResource('DeleteAssinaturaVindiResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/' + acc.Id_Assinatura_Vindi__c + '?cancel_bills=true', mockDeletaAssinaturaVindi);
-        
-        StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
-        mock7.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         new CancelamentoVoluntarioUseCase(parametros, casoCancelamento, acc.Id, log).iniciar();
@@ -191,39 +86,12 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = -1;
         parametro.debitosPendentes = 0;
-        parametro.idsMultasEmAberto = new List<String>();
+        parametro.cicloAtual = 1;
+        parametro.ciclosTotais = 12;
         parametros.add(parametro);
 
         Case casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
         Log log = new Log();
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLoginSap = new StaticResourceCalloutMock();
-        mockLoginSap.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSap);
-
-        StaticResourceCalloutMock mockConsultaPedidoSap = new StaticResourceCalloutMock();
-        mockConsultaPedidoSap.setStaticResource('GetPedidosVendaSapVazioResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\''+acc.Id_SAP__c+'\'', mockConsultaPedidoSap);
-
-        StaticResourceCalloutMock mockConsultaAssinaturaSap = new StaticResourceCalloutMock();
-        mockConsultaAssinaturaSap.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mockConsultaAssinaturaSap);
-        
-        StaticResourceCalloutMock mockCriaFaturaVindi = new StaticResourceCalloutMock();
-        mockCriaFaturaVindi.setStaticResource('PostBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills', mockCriaFaturaVindi);
-        
-        StaticResourceCalloutMock mockDeletaAssinaturaVindi = new StaticResourceCalloutMock();
-        mockDeletaAssinaturaVindi.setStaticResource('DeleteAssinaturaVindiResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/' + acc.Id_Assinatura_Vindi__c + '?cancel_bills=true', mockDeletaAssinaturaVindi);
-        
-        StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
-        mock7.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         new CancelamentoVoluntarioUseCase(parametros, casoCancelamento, acc.Id, log).iniciar();
@@ -237,7 +105,6 @@ public class CancelamentoVoluntarioUseCaseTest {
         System.assertEquals('Ex-Cliente', contaPosCancelamento.Type, 'O cliente deve ser do tipo ex-cliente');
         System.assertEquals('Cancelado', contratoPaiPosCancelamento.Status__c, 'O contrato pai deve estar cancelado');
         System.assertEquals('Cancelamento voluntário débito', assinaturaPosCancelamento.Status__c, 'A assinatura deve estar cancelada voluntarimente a débito');
-        System.assert(casoPosCancelamento.Id_Fatura_Vindi__c != null, 'Uma fatura avulsa na Vindi deve ter sido gerada');
     }
 
     @isTest
@@ -260,43 +127,12 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = -1;
         parametro.debitosPendentes = 0;
-        parametro.idsMultasEmAberto = new List<String> { '808080' };
+        parametro.cicloAtual = 1;
+        parametro.ciclosTotais = 12;
         parametros.add(parametro);
 
         Case casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
         Log log = new Log();
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLoginSap = new StaticResourceCalloutMock();
-        mockLoginSap.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSap);
-
-        StaticResourceCalloutMock mockConsultaPedidoSap = new StaticResourceCalloutMock();
-        mockConsultaPedidoSap.setStaticResource('GetPedidosVendaSapVazioResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\''+acc.Id_SAP__c+'\'', mockConsultaPedidoSap);
-
-        StaticResourceCalloutMock mockConsultaAssinaturaSap = new StaticResourceCalloutMock();
-        mockConsultaAssinaturaSap.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mockConsultaAssinaturaSap);
-        
-        StaticResourceCalloutMock mockCriaFaturaVindi = new StaticResourceCalloutMock();
-        mockCriaFaturaVindi.setStaticResource('PostBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills', mockCriaFaturaVindi);
-        
-        StaticResourceCalloutMock mockInativarProdutoAssinatura = new StaticResourceCalloutMock();
-        mockInativarProdutoAssinatura.setStaticResource('PutProductItemResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/844033', mockInativarProdutoAssinatura);
-
-        StaticResourceCalloutMock mockInativarProdutoMultaAssinatura = new StaticResourceCalloutMock();
-        mockInativarProdutoMultaAssinatura.setStaticResource('PutProductItemResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/808080', mockInativarProdutoMultaAssinatura);
-        
-        StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
-        mock7.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         new CancelamentoVoluntarioUseCase(parametros, casoCancelamento, acc.Id, log).iniciar();
@@ -308,6 +144,5 @@ public class CancelamentoVoluntarioUseCaseTest {
 
         System.assertEquals('Cliente', contaPosCancelamento.Type, 'O cliente deve ser do tipo Cliente, pois foi realizado um cancelamento parcial');
         System.assertEquals('Cancelamento voluntário débito', assinaturaPosCancelamento.Status__c, 'A assinatura deve estar cancelada voluntarimente a débito');
-        System.assert(casoPosCancelamento.Id_Fatura_Vindi__c != null, 'Uma fatura avulsa na Vindi deve ter sido gerada');
     }
 }

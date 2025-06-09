@@ -12,7 +12,7 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
         this.token = new TokenOrg('ObterTokenOrgComunidade', this.log);
     }
 
-    public String upgrade(UpgradePlanoCommunityParametros parametros) {
+    public String upgrade(UpgradePlanoAbstract.UpgradePlanoParametros parametros) {
         Request_Parameters__c params = Request_Parameters__c.getValues('UpgradePlano');
         String body = JSON.serialize(new Parametros(parametros));
 
@@ -31,18 +31,18 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
 
         response = httpBuilder.send();
 
+        this.log.add(httpBuilder.getHttpRequest(), response, LogTipo.UPGRADE_PLANO_COMUNIDADE);
+
         if(!sucesso()) {
             throw new GenericException(response?.getBody());
         }
-
-        this.log.add(httpBuilder.getHttpRequest(), response, LogTipo.UPGRADE_PLANO_COMUNIDADE);
 
         return response.getBody();
     }
 
     public class Parametros {
-        UpgradePlanoCommunityParametros parametros;
-        public Parametros(UpgradePlanoCommunityParametros parametros) {
+        UpgradePlanoAbstract.UpgradePlanoParametros parametros;
+        public Parametros(UpgradePlanoAbstract.UpgradePlanoParametros parametros) {
             this.parametros = parametros;
         }
     }

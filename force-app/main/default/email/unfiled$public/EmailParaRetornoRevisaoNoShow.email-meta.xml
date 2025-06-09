@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>11/02/2025 - Junior Zandrowski - Modelo de retorno para revisão de No-Show</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email Para Retorno de Revisão de No-Show</name>
+    <style>freeForm</style>
+    <subject>[Montreal Viagens] Sua Revisão de No-Show foi {!IF(Case.PerdaoNoShowAprovado__c = true, &apos;Aprovada&apos;, &apos;Rejeitada&apos;)}</subject>
+    <textOnly>Olá, {!Contact.FirstName}!
+
+A solicitação de Revisão de No-show com justificativa {!Case.MotivoPerdaoNoShow__c} foi {!IF(Case.PerdaoNoShowAprovado__c = true, &apos;Aprovada&apos;, &apos;Reprovada&apos;)}.
+
+Até Logo,
+Montreal Viagen</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

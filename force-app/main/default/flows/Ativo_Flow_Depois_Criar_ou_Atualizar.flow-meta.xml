@@ -4,8 +4,8 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado</label>
-        <locationX>784</locationX>
-        <locationY>496</locationY>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
         <defaultConnector>
             <targetReference>Verifica_Resgate</targetReference>
         </defaultConnector>
@@ -26,8 +26,8 @@
     <decisions>
         <name>Verifica_Resgate</name>
         <label>Verifica Resgate</label>
-        <locationX>1058</locationX>
-        <locationY>495</locationY>
+        <locationX>440</locationX>
+        <locationY>431</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Novo_Resgate</name>
@@ -44,6 +44,13 @@
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Expirado</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -68,7 +75,10 @@
             <label>Resgate Cancelado</label>
         </rules>
     </decisions>
-    <description>Iago Silva - 21/02/2022: Flow para atualizar o campo de valor do resgate quando a diária é utilizada em conversão</description>
+    <description>Junior Zandrowski - 21/02/2025: Adicionado condição para ignorar ativos Expirados.
+
+Iago Silva - 21/02/2022: Flow para atualizar o campo de valor do resgate quando a diária é utilizada em conversão</description>
+    <environments>Default</environments>
     <interviewLabel>Ativo - Flow Depois Criar ou Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Ativo - Flow Depois Criar ou Atualizar</label>
     <processMetadataValues>
@@ -80,7 +90,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -94,8 +104,8 @@
         <description>Atualiza o valor de resgate do Asset quando ocorre um novo relacionamento entre Asset e Resgate</description>
         <name>Novo_valor_de_resgate</name>
         <label>Novo valor de resgate</label>
-        <locationX>1322</locationX>
-        <locationY>493</locationY>
+        <locationX>176</locationX>
+        <locationY>539</locationY>
         <inputAssignments>
             <field>Valor_de_resgate__c</field>
             <value>
@@ -107,8 +117,8 @@
     <recordUpdates>
         <name>Remover_Valor_de_Resgate</name>
         <label>Remover Valor de Resgate</label>
-        <locationX>1066</locationX>
-        <locationY>748</locationY>
+        <locationX>440</locationX>
+        <locationY>539</locationY>
         <inputAssignments>
             <field>Valor_de_resgate__c</field>
             <value>
@@ -118,8 +128,8 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>674</locationX>
-        <locationY>48</locationY>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Criado_ou_Atualizado</targetReference>
         </connector>

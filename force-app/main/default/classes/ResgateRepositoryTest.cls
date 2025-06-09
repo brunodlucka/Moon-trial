@@ -86,11 +86,14 @@ public class ResgateRepositoryTest {
         String numeroDaReserva = 'RES051103-1059';
 
         Resgate__c reserva = criarReservaFactory();
+        
+        System.debug('reserva '+ reserva);
 
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
         Resgate__c resgateResponse = resgateRepository.obterPorNumeroDaReserva(numeroDaReserva);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
 
         System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
@@ -112,7 +115,10 @@ public class ResgateRepositoryTest {
 
         Test.startTest();
         List<Resgate__c> resgateResponse = resgateRepository.obterResgateDeReservasMontreal(dataDeValidacao);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
+
+        //System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
     }
     
     @isTest
@@ -127,6 +133,7 @@ public class ResgateRepositoryTest {
         
         Test.startTest();
         List<Resgate__c> resgateResponse = resgateRepository.obterPorQueryDinamica(campos, queryDinamica);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
         
         System.assertEquals('RES051103-1059', resgateResponse[0].Numero_da_reserva__c);
@@ -220,15 +227,42 @@ public class ResgateRepositoryTest {
     }
 
     @isTest
-    public static void obterResgateClubeMontrealConfirmadaTest() {
-        Account conta = TestUtils.criarConta(true);
+    public static void obterDadosParaIntegracaoDeCartaExpiradaTest() {
+        Resgate__c reserva = criarReservaFactory();
+
         ResgateRepository resgateRepository = new ResgateRepository();
 
+        List<Id> resgatesIds = new List<Id>{reserva.Id};
+
         Test.startTest();
-        List<Resgate__c> resgates = resgateRepository.obterResgateClubeMontrealConfirmada(new Set<Id>{conta.Id});
+            List<Resgate__c> resgateRetornado = resgateRepository.obterDadosParaIntegracaoDeCartaExpirada(resgatesIds);
         Test.stopTest();
 
-        System.assert(resgates.isEmpty());
+        System.assertNotEquals(null, resgateRetornado);
+    }
+
+    @isTest
+    public static void obterPorNomeDoResgateTest() {
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Set<String> nomes = new Set<String>{reserva.Name};
+
+        Test.startTest();
+            List<Resgate__c> resgateRetornado = resgateRepository.obterPorNomeDoResgate(nomes);
+        Test.stopTest();
+
+        System.assertNotEquals(null, resgateRetornado);
+    }
+
+    @isTest 
+    public static void obterResgatesComComplementoParaIntegracaoComSAPTest(){
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+        Test.startTest();
+            List<Resgate__c> listaResgatesComplemento = resgateRepository.obterResgatesComComplementoParaIntegracaoComSAP();
+        Test.stopTest();
     }
 
     public static Resgate__c criarReservaFactory() {

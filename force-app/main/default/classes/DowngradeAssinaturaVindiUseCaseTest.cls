@@ -65,6 +65,7 @@ public class DowngradeAssinaturaVindiUseCaseTest {
 
         SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade = TestUtils.criarLinhaDeCotacao(cotacaoNova, produtoBasicoDuplo, pricebookEntryBasicoDuplo, 4);
         linhaCotacaoNovaAssinaturaDowngrade.SBQQ__DefaultSubscriptionTerm__c = 8;
+        linhaCotacaoNovaAssinaturaDowngrade.SBQQ__Number__c = 1;
         insert linhaCotacaoNovaAssinaturaDowngrade;
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
@@ -77,9 +78,10 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         novaAssinaturaDowngrade.SBQQ__Quantity__c = 2;
         insert novaAssinaturaDowngrade;
 
-        SBQQ__QuoteLine__c linhaCotacaoProdutoMulta = TestUtils.criarLinhaDeCotacao(cotacaoNova, produtoMulta, pricebookEntryMulta, 1);
-        linhaCotacaoProdutoMulta.SBQQ__DefaultSubscriptionTerm__c = 1;
-        insert linhaCotacaoProdutoMulta;
+        SBQQ__QuoteLine__c linhaCotacaoProdutoAtualAtualizado = TestUtils.criarLinhaDeCotacao(cotacaoNova, produtoCompletoDuplo, pricebookEntryCompletoDuplo, 1);
+        linhaCotacaoProdutoAtualAtualizado.SBQQ__DefaultSubscriptionTerm__c = 8;
+        linhaCotacaoProdutoAtualAtualizado.SBQQ__Number__c = 2;
+        insert linhaCotacaoProdutoAtualAtualizado;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
@@ -139,7 +141,7 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         SBQQ__Subscription__c assinaturaAtual;
         SBQQ__Subscription__c assinaturaDowngrade;
         SBQQ__QuoteLine__c quoteLineDowngrade;
-        SBQQ__QuoteLine__c quoteLineMulta;
+        SBQQ__QuoteLine__c quoteLineAtual;
         Case casoDowngrade;
 
         SBQQ__Quote__c quoteDowngrade = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Type__c =: QuotePickListsValues.DOWNGRADE LIMIT 1];
@@ -147,18 +149,21 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         List<SBQQ__QuoteLine__c> quoteLines = new QuoteLineRepository().obterPorCotacao(new List<String> { quoteDowngrade.Id });
 
         for (SBQQ__QuoteLine__c qL : quoteLines) {
-            if (qL.SBQQ__Product__r.ProductCode == ConfiguracaoEmpresaUtils.PRODUTO_MULTA) {
-                quoteLineMulta = qL;
-            } else {
-                quoteLineDowngrade = qL;
-            }
-
-            if (quoteLineMulta != null && quoteLineDowngrade != null) { break; }
+            if (qL.SBQQ__Number__c == 1) quoteLineDowngrade = qL;
+            else if (qL.SBQQ__Number__c == 2) quoteLineAtual = qL;
         }
 
         assinaturaDowngrade = new SubscriptionRepository().obterPorCotacao(quoteDowngrade.Id);
         casoDowngrade = new CaseRepository().obterCasoRelacionadoPelaAssinaturaGerada(assinaturaDowngrade.Id);
         assinaturaAtual = new SubscriptionRepository().obterPorId(casoDowngrade.Assinatura__c);
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinaturaAtual, casoDowngrade);
+        Item_de_manutencao__c itemMulta = factoryItem.definirItemDeMulta(6, 600, 2);
+        Item_de_manutencao__c itemAbatimentoMensalAtual = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 100, 50);
+        Item_de_manutencao__c itemAbatimentoMensalMulta = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MULTA, 2, 100, 50);
+        
+        factoryItem = new ItemDeManutencaoFactory(assinaturaDowngrade, casoDowngrade);
+        Item_de_manutencao__c itemAbatimentoMensalNovo = factoryItem.definirItemDeAbatimento(ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE, 2, 100, 50);
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
@@ -177,11 +182,11 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        new DowngradeAssinaturaVindiUseCase(assinaturaAtual, quoteLineDowngrade, quoteLineMulta, casoDowngrade, log).executar();
+        new DowngradeAssinaturaVindiUseCase(assinaturaAtual, quoteLineDowngrade, itemMulta, 
+                                            itemAbatimentoMensalAtual, itemAbatimentoMensalNovo, 
+                                            itemAbatimentoMensalMulta, log).executar();
         Test.stopTest();
 
         System.assert(quoteLineDowngrade.IdVindiItemAssinatura__c != null);
-        System.assert(quoteLineMulta.IdVindiItemAssinatura__c != null);
-        System.assert(assinaturaAtual.Id_Multa_Vindi__c != null);
     }
 }

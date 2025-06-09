@@ -32,6 +32,8 @@ public class PedidoSAPCallout extends BaseCallOut {
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
+        System.debug('Path::: ' + path);
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setEndpoint('callout:SAP' + path)
@@ -39,8 +41,41 @@ public class PedidoSAPCallout extends BaseCallOut {
             .addPath(filtro.replaceAll(' ', '+'))
             .setHeader(header)
             .send();
+        System.debug('Endpoint::: ' + builder.getHttpRequest().getEndpoint());
 
         PedidoResponse pedidoResponse = (PedidoResponse)JSON.deserialize(response.getBody(), PedidoResponse.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedidoResponse;
+    }
+
+    public Pedido consultarPedidoVendaComDocEntry(String docEntry){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultaPedidosVendaSap')
+            .addPath('(' + docEntry + ')')
+            .setHeader(header)
+            .send();
+
+        Pedido pedidoResponse = (Pedido)JSON.deserialize(response.getBody(), Pedido.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedidoResponse;
+    }
+
+    public Pedido consultarPedidoCompraComDocEntry(String docEntry){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultaPedidoCompraSap')
+            .addPath('(' + docEntry + ')')
+            .setHeader(header)
+            .send();
+
+        Pedido pedidoResponse = (Pedido)JSON.deserialize(response.getBody(), Pedido.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
         return pedidoResponse;
     }
@@ -75,6 +110,36 @@ public class PedidoSAPCallout extends BaseCallOut {
         pedido = (Pedido)JSON.deserialize(response.getBody(), Pedido.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
         return pedido;
+    }
+
+    public Boolean cancelarPedidoVenda(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoVendaSAP')
+            .addPath('(' + docEntry + ')/Cancel')
+            .setHeader(header)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return sucesso();
+    }
+
+    public Boolean cancelarPedidoCompra(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoCompraSAP')
+            .addPath('(' + docEntry + ')/Cancel')
+            .setHeader(header)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return sucesso();
     }
 
     public class PedidoResponse {
@@ -115,6 +180,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String Usage { get; set; }
         public String U_ConvertionId { get; set; }
         public String U_Category { get; set; }
+        public String CostingCode2 { get; set; }
         public String CostingCode { get; set; }
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }

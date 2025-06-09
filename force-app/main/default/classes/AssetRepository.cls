@@ -139,7 +139,10 @@
                                     AccountId,
                                     Data_Validade_Inicio__c,
                                     Data_Validade_Fim__c,
-                                    SBQQ__CurrentSubscription__c 
+                                    SBQQ__CurrentSubscription__c,
+                                    Preco_liquido__c,
+                                    Preco_de_lista__c,
+                                    SBQQ__CurrentSubscription__r.AssinaturaBonificada__c
                                FROM Asset 
                                WHERE Data_Validade_Fim__c < :Date.Today() 
                                AND Status = 'Disponível'];
@@ -180,6 +183,7 @@
                                     SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__Discount__c,
                                     SBQQ__CurrentSubscription__r.AssinaturaBonificada__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status,
                                     Price,
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
@@ -193,10 +197,27 @@
                                     Product2.Control_Account__c,
                                     DocEntry__c,
                                     DocEntry_PC__c,
-                                    Preco_liquido__c
+                                    Preco_liquido__c,
+                                    Preco_de_lista__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
+        return Assets;
+    }
+
+    public List<Asset> obterAtivosVinculadosAoResgate(String resgateId){
+        List<Asset> Assets = [SELECT Id,
+                                     DocEntry__c,
+                                     DocEntry_PC__c,
+                                     Valor_de_resgate__c,
+                                     SBQQ__CurrentSubscription__c,
+                                     SBQQ__CurrentSubscription__r.Name,
+                                     SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__StartDate__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__ProductName__c,
+                                     SBQQ__CurrentSubscription__r.SBQQ__Product__r.Valor_Maximo__c                                     
+                              FROM Asset
+                              WHERE Resgate__c = :resgateId];
         return Assets;
     }
 

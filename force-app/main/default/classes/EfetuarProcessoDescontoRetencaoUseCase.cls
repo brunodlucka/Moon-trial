@@ -6,94 +6,82 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         System.enqueueJob(new GerarDesconto(parametroProcesso));
     }
 
-    public class GerarDesconto implements Queueable, Database.AllowsCallouts {
-        CaseRepository caseRepo;
-        SubscriptionRepository subRepo;
-        DescontoAssinaturaVindiCallout descontoCallout;
+    public class GerarDesconto extends EfetuarDescontoAssinaturaAbstract implements Queueable, Database.AllowsCallouts {
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
         ParametrosProcesso parametroProcesso;
-        Log log;
 
         public GerarDesconto(ParametrosProcesso parametroProcesso) {
-            this.caseRepo = new CaseRepository();
-            this.subRepo = new SubscriptionRepository();
-            this.log = new Log();
-            this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
+            super(parametroProcesso.idAssinatura, parametroProcesso.idCaso, parametroProcesso.ciclosDescontados);
             this.parametroProcesso = parametroProcesso;
+
+            this.valorMensalDesconto = (obterValorMensalVindi() * (this.parametroProcesso.descontoAplicado / 100)).setScale(2);
+            this.valorTotalDesconto = this.valorMensalDesconto * this.ciclosDescontados;
+            
+            this.itemDeManutencao = this.factoryItemManut.definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, this.ciclosDescontados, this.valorTotalDesconto, this.parametroProcesso.descontoAplicado, this.valorTotalDesconto / this.ciclosDescontados);
         }
 
         public void execute(QueueableContext context) {
-            try {
-                iniciar();
-            }
-            catch (Exception e) {
-                System.debug(e);
-                new Log().excecao(e);
-            }
+            executar();
         }
 
-        private void iniciar() {
-            SBQQ__Subscription__c assinatura = subRepo.obterPorId(this.parametroProcesso.idAssinatura);
-            Case caso = caseRepo.obterPorId(this.parametroProcesso.idCaso);
-            realizarOperacoesVindi(assinatura);
-            realizarOperacoesSap(assinatura);
-            realizarOperacoesSalesforce(assinatura, caso);
-
-            this.log.salvar();
+        public Decimal obterValorMensalVindi() {
+            return (this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__QuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.assinatura.SBQQ__Quantity__c;
         }
 
-        private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso) {
-            Savepoint sp = Database.setSavepoint();
-            try {
-                atualizarRegistros(caso, assinatura);
-            } catch (Exception ex) {
-                Database.rollback(sp);
-                throw ex;
-            }
-        }
+        protected override void atualizarCaso() { }
 
-        private void atualizarRegistros(Case caso, SBQQ__Subscription__c assinatura){
-            atualizarAssinatura(assinatura);
-            atualizarCaso(caso, assinatura);
-        }
-
-        private void atualizarAssinatura(SBQQ__Subscription__c assinatura){
-            calcularDesconto(assinatura);
-            subRepo.atualizar(assinatura);
-        }
-
-        private void calcularDesconto(SBQQ__Subscription__c assinatura) {
-            if (assinatura.SBQQ__Discount__c == null) {
-                assinatura.SBQQ__Discount__c = 0;
-            }
-            
-            assinatura.SBQQ__Discount__c = (assinatura.SBQQ__Discount__c + this.parametroProcesso.descontoAplicado * this.parametroProcesso.ciclosDescontados / this.parametroProcesso.cycles).setScale(2);
-            assinatura.SBQQ__NetPrice__c = (assinatura.SBQQ__ListPrice__c - assinatura.SBQQ__ListPrice__c * assinatura.SBQQ__Discount__c / 100).setScale(2);
-        }
-
-        private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura) {
-            if(caso.Desconto_aprovado__c) { return; }
-
-            caso.RecordTypeId = CasoTipoDeRegistro.RETENCAO;
-            caso.Assinatura__c = assinatura.Id;
-            caseRepo.atualizar(caso);
-        }
-
-        private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura) {
+        protected override DescontoAssinaturaVindiCallout.Discount montarPayloadDescontoVindi() {
             DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-            desconto.product_item_id = Integer.valueOf(assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c);
+            desconto.product_item_id = Integer.valueOf(this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
             desconto.discount_type = 'percentage';
             desconto.percentage = String.valueOf(this.parametroProcesso.descontoAplicado);
-            desconto.cycles = Integer.valueOf(this.parametroProcesso.ciclosDescontados);
-
-            DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
-
-            System.debug('realizarOperacoesVindi.descontoResponse' + descontoResponse);
+            desconto.cycles = Integer.valueOf(this.ciclosDescontados);
+            return desconto;
         }
 
-        private void realizarOperacoesSap(SBQQ__Subscription__c assinatura) {
-            System.debug('realizarOperacoesSap');
-            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, this.parametroProcesso);
-            gerarDescontoSAP.iniciar();
+        protected override void realizarOperacoesSAP() {
+            PagamentosRecebidosSAPCallout.Desconto response = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(montarPayloadDescontoSAP());
+            this.itemDeManutencao.DocEntry__c = response.DocEntry;
+            this.itemDeManutencao.DocNum__c = response.DocNum;
+            this.itemDeManutencao.TransNum__c = response.TransNum;
+        }
+
+        private PagamentosRecebidosSAPCallout.Desconto montarPayloadDescontoSAP() {
+            PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+            desconto.PaymentInvoices = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
+    
+            desconto.CardCode = this.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.assinatura.SBQQ__Account__r.Id_SAP__c;
+            desconto.BPLID = 1;
+            desconto.DocType  = 'C';
+            desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+            desconto.CashAccount = codeSAP.DescontoCashAccount__c;
+            desconto.DocDate = String.valueOf(Datetime.now());
+            desconto.DueDate = String.valueOf(Datetime.now());
+            desconto.CashSum = this.valorTotalDesconto;
+            desconto.JournalRemarks = 'Desconto de retenção na assinatura - ' + this.itemDeManutencao.Name + ' - ' + this.assinatura.Name;
+    
+            if (!this.parcelinhasParaDescontar.isEmpty()) {
+                for (Integer numParcelinha : this.parcelinhasParaDescontar.keySet()) {
+                    PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                    paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;
+                    paymentInvoices.InvoiceType = 'it_Invoice';
+                    paymentInvoices.SumApplied = this.valorTotalDesconto / this.ciclosDescontados;
+                    paymentInvoices.InstallmentId = numParcelinha;
+                    paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
+                    desconto.PaymentInvoices.add(paymentInvoices);
+                }
+            } else {
+                PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                paymentInvoices.DocEntry = this.assinatura.SBQQ__QuoteLine__r.DocEntry__c;
+                paymentInvoices.InvoiceType = 'it_Invoice';
+                paymentInvoices.SumApplied = desconto.CashSum;
+                paymentInvoices.InstallmentId = 1;
+                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
+                desconto.PaymentInvoices.add(paymentInvoices);
+            }
+    
+            return desconto;
         }
     }
 
@@ -103,5 +91,6 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         public Decimal ciclosDescontados;
         public Integer cycles;
         public String idCaso;
+        public Decimal valorTotalDesconto;
     }
 }

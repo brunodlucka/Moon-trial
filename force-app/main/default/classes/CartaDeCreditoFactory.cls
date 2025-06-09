@@ -24,7 +24,10 @@ public class CartaDeCreditoFactory {
     }
 
     public Carta_de_Credito__c criarCartaDeCreditoParaCancelamento() {
-        this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.CANCELAMENTO;
+        
+        String origem = this.parametros.caso.Motivo_do_cancelamento__c == CartaDeCreditoPickListsValues.COMUNICADO_OBITO ? CartaDeCreditoPickListsValues.COMUNICADO_OBITO : CartaDeCreditoPickListsValues.CANCELAMENTO;
+
+        this.cartaDeCredito.Origem__c = origem;
         this.cartaDeCredito.Valor_pago__c = this.parametros.valorPago;
         this.cartaDeCredito.Valor_total_multas__c = this.parametros.totalMultas?.setScale(2) ?? 0;
         this.cartaDeCredito.Valor_diarias_utilizadas__c = this.parametros.valorDiariasUtilizadas;
@@ -42,12 +45,6 @@ public class CartaDeCreditoFactory {
         } else {
             this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
         }
-
-        ResgateDeCreditoFactory resgateDeCreditoFactory = new ResgateDeCreditoFactory();
-        this.cartaDeCredito.ReconcileAmount_SAP__c = resgateDeCreditoFactory.calcularValorParaUpgradeDowngrade(this.parametros.precoDeListaProduto, 
-                                                                                                                this.parametros.novaQntdContratada, 
-                                                                                                                this.parametros.credito, 
-                                                                                                                this.parametros.ciclosRestantes);
         
         return this.cartaDeCredito;
     }

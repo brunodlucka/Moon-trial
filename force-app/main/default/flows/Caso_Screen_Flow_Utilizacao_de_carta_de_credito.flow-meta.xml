@@ -20,6 +20,7 @@
                 <elementReference>recordId.Account.Id_Vindi__c</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ControleAdimplenciaVindiController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -69,6 +70,7 @@
                 <elementReference>AssinaturaDTO.valorProximaMensalidade</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>EfetuarDescontoManualAssController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -88,6 +90,7 @@
                 <elementReference>recordId.AccountId</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ObterAssinaturasDescontoManualController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -107,6 +110,7 @@
                 <elementReference>criar_Resgate_de_conversao</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
@@ -216,7 +220,7 @@
     </choices>
     <choices>
         <name>escolha_Desconto_em_assinatura</name>
-        <choiceText>Desconto em assinatura</choiceText>
+        <choiceText>Abatimento em assinatura</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Desconto em assinatura</stringValue>
@@ -372,7 +376,7 @@
         <defaultConnector>
             <targetReference>filtro_Apenas_cartas_nao_oriundas_de_promocoes</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Desconto em assinatura</defaultConnectorLabel>
+        <defaultConnectorLabel>Abatimento em assinatura</defaultConnectorLabel>
         <rules>
             <name>Agencia_de_viagens_decisao_Forma_de_utilizacao_escolhida</name>
             <conditionLogic>and</conditionLogic>
@@ -489,7 +493,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>24/07/2023 - Léo Araujo
+    <description>05/02/2025 - Leonardo Barão
+Ajustando o texto da opção de escolha do picklist de &apos;Desconto em assinatura&apos; para &apos;Abatimento em assinatura&apos;.
+
+24/07/2023 - Léo Araujo
 Responsável por executar os processos de utilização de carta de crédito, sendo em desconto de assinatura ou na agência de viagens. É acionado pela ação &quot;Utilizar carta de crédito&quot;, a qual é disposta em casos de utilização de carta de crédito.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Screen Flow - Utilização de carta de crédito {!$Flow.CurrentDateTime}</interviewLabel>
@@ -1016,6 +1023,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <choiceReferences>escolha_Desconto_em_assinatura</choiceReferences>
                     <dataType>String</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -1082,6 +1090,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>var_Quant_ciclos_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <dataType>Number</dataType>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>

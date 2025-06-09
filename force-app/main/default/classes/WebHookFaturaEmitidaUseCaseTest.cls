@@ -1,22 +1,37 @@
-@isTest
+@isTest 
 public class WebHookFaturaEmitidaUseCaseTest {
+    @TestSetup
+    static void criarDadosTest() {
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
-    @testSetup
-    public static void criarDadosTest() {
-        Account conta = TestUtils.criarConta(true);
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
-        TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
+        Request_Parameters__c request = new Request_Parameters__c ();
+        request.Name = 'ObterTokenOrgSF';
+        request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Client_ID__c = 'id';
+        request.Client_Secret__c = 'secret';
+        request.Username__c = 'username';
+        request.Password__c = 'password';
+        requests.add(request);
+
+        insert requests;
+
+        Account conta = TestUtils.criarConta(false);
+        conta.Id_Assinatura_Vindi__c = '1';
+        insert conta;
+
+        Contact contato = TestUtils.criarContato(conta, true);
+
+        Item_de_manutencao__c itemManutencao = new Item_de_manutencao__c();
+        itemManutencao.Conta__c = conta.Id;
+        itemManutencao.IdVindi__c = '150103';
+        insert itemManutencao;
     }
 
     @isTest
-    public static void recebimentoWebHookFaturaEmitidaComInformacoesDeBillsDeveRegistrarLogVinculadoACotacaoTest() {
-        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        opp.Epoch_Vindi_Fatura__c = '1.637.083.956.628';
-        opp.IdVindiFatura__c = '3821392';
-        opp.Bypass_Validacao__c = true;
-        update opp;
-
-        String payload = '{"event": {"type": "bill_created","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id": 3821392,"code": "1.637.083.956.628","status": "paid","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}';
+    public static void deveDispararWebHookDeFaturaEmitidaComSucessoTest() {
+        String payload = '{"event":{"type":"bill_created","data":{"bill":{"payment_condition":null,"payment_profile":{"payment_company":{"code":"visa","name":"Visa","id":13},"created_at":"2024-04-10T17:22:58.000-03:00","token":"33104d69-7961-46b4-b758-86045ed2735e","card_renewed_at":null,"renewed_card":{"card_expiration":null,"card_number_last_four":null},"card_number_last_four":"4448","card_number_first_six":"444444","allow_as_fallback":null,"card_expiration":"2027-12-31T23:59:59.000-03:00","bank_account":null,"bank_branch":null,"registry_code":null,"holder_name":"TESTE LB WEBHOOK","id":1326244},"metadata":{},"subscription":{"customer":{"code":null,"email":"testelb@webhook.com","name":"Teste LB webhook","id":1},"plan":{"code":null,"name":"Montreal Viagens","id":63984},"code":null,"id":1},"period":{"duration":2591999,"end_at":"2024-05-09T23:59:59.000-03:00","start_at":"2024-04-10T00:00:00.000-03:00","cycle":1,"billing_at":"2024-04-10T00:00:00.000-03:00","id":12868556},"customer":{"code":null,"email":"testelb@webhook.com","name":"Teste LB webhook","id":1890535},"bill_affiliates":[],"charges":[{"payment_method":{"type":"PaymentMethod::CreditCard","code":"credit_card","name":"Cartão de crédito","public_name":"Cartão de crédito","id":6182},"last_transaction":{"payment_profile":{"payment_company":{"code":"visa","name":"Visa","id":13},"created_at":"2024-04-10T17:22:58.000-03:00","token":"33104d69-7961-46b4-b758-86045ed2735e","card_renewed_at":null,"renewed_card":{"card_expiration":null,"card_number_last_four":null},"card_number_last_four":"4448","card_number_first_six":"444444","allow_as_fallback":null,"card_expiration":"2027-12-31T23:59:59.000-03:00","bank_account":null,"bank_branch":null,"registry_code":null,"holder_name":"TESTE LB WEBHOOK","id":1326244},"gateway":{"connector":"fake","id":3130},"created_at":"2024-04-10T17:24:26.000-03:00","fraud_detector_id":null,"fraud_detector_status":null,"fraud_detector_score":null,"gateway_response_fields":{"nsu":"C57E1A187116BF22A628CA0FD45EAE3C"},"gateway_transaction_id":"7f6216d1-0345-4afd-b66f-1ff0fd577e63","gateway_authorization":"EC8D2856BAF77143E0A70D452A37BBAD","gateway_response_code":null,"gateway_message":"Transacao aprovada","installments":1,"amount":"382.69","status":"success","transaction_type":"charge","id":14625299},"updated_at":"2024-04-10T17:24:26.000-03:00","created_at":"2024-04-10T17:24:26.000-03:00","print_url":null,"next_attempt":null,"attempt_count":1,"installments":1,"paid_at":"2024-04-10T17:24:26.000-03:00","due_at":"2024-04-10T23:59:59.000-03:00","status":"paid","amount":"382.69","id":12354255}],"bill_items":[{"discount":{"cycles":12,"quantity":null,"amount":"50.0","percentage":null,"discount_type":"amount","id":150103},"product_item":{"product":{"code":null,"name":"Ideal Duplo","id":172750},"id":1257960},"product":{"code":null,"name":"Ideal Duplo","id":172750},"pricing_schema":{"created_at":"2024-04-10T17:24:26.000-03:00","pricing_ranges":[],"schema_type":"per_unit","minimum_price":null,"price":"54.67","short_format":"R$ 54,67 / unidade","id":897429},"description":null,"pricing_range_id":null,"quantity":7,"amount":"382.69","id":21079456}],"updated_at":"2024-04-10T17:24:26.000-03:00","created_at":"2024-04-10T17:24:26.000-03:00","url":"https://sandbox-app.vindi.com.br/customer/bills/12775830?token=5b07684b-af3d-4b01-ac95-8e874ab7ba46","due_at":null,"billing_at":null,"seen_at":null,"status":"paid","installments":1,"amount":"382.69","code":null,"id":1}}}}';
 
         RestRequest request = new RestRequest();
         RestResponse response = new RestResponse();
@@ -28,61 +43,20 @@ public class WebHookFaturaEmitidaUseCaseTest {
         RestContext.request = request;
         RestContext.response = response;
 
-        WebHookController.handleNotification();
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
-        Log__c log = [SELECT Id, Cotacao__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_FATURA_EMITIDA];
+        StaticResourceCalloutMock token = new StaticResourceCalloutMock();
+        token.setStaticResource('TokenResource');
+        multiStaticMock.addRequestMock('https://test.salesforce.com/services/oauth2/token?grant_type=password&client_id=id&client_secret=secret&username=username&password=password', token);
+        
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Fatura Emitida');
-        System.assert(log.Cotacao__c != null, 'Deveria ter vinculado o log a cotação');
+        Test.startTest();
+            WebHookController.handleNotification();
+        Test.stopTest();
+
+        Item_de_manutencao__c itemManutencao = [SELECT Id, CiclosUtilizados__c FROM Item_de_manutencao__c LIMIT 1];
+
+        Assert.isTrue(itemManutencao.CiclosUtilizados__c == 1);
     }
-
-    @isTest
-    public static void recebimentoWebHookFaturaEmitidaSemInformacoesDeBillsNaoDeveRegistrarLogVinculadoACotacaoTest() {
-        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        opp.Epoch_Vindi_Fatura__c = '1.637.083.956.628';
-        opp.IdVindiFatura__c = '3821392';
-        opp.Bypass_Validacao__c = true;
-        update opp;
-
-        String payload = '{"event": {"type": "bill_created","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id":"" ,"code": "","status": "paid","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}';
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-
-        request.requestUri = '/services/apexrest/montreal/pushwebhook';
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestBody  = Blob.valueOf(payload);
-        RestContext.request = request;
-        RestContext.response = response;
-
-        WebHookController.handleNotification();
-
-        Log__c log = [SELECT Id, Cotacao__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_FATURA_EMITIDA];
-
-        System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Fatura Emitida');
-        System.assert(log.Cotacao__c == null, 'Não deveria ter vinculado o log a cotação');
-    }
-
-    @isTest
-    public static void cobrirCamposGravadosNoLogTest() {
-
-        String payload = '{"bill": {"id":"" ,"code": "","status": "paid","bill_items": [{"amount": "-5.0","quantity": "1","pricing_range_id": "100","description": "desc","pricing_schema": "schema","product": {"id": 57690,"name": "curso 1","code": "100"},"discount": {"amount": 100}}]}}';
-
-        WebHookFaturaEmitidaUseCase.Data data = (WebHookFaturaEmitidaUseCase.Data)Json.deserialize(payload, WebHookFaturaEmitidaUseCase.Data.class);
-
-        System.assert(data.bill != null);
-        System.assert(data.bill.id != null);
-        System.assert(data.bill.code != null);
-        System.assert(data.bill.status != null);
-        System.assert(data.bill.bill_items != null);
-        System.assert(data.bill.bill_items[0].discount.amount != null);
-        System.assert(data.bill.bill_items[0].product.Id != null);
-        System.assert(data.bill.bill_items[0].product.Name != null);
-        System.assert(data.bill.bill_items[0].description != null);
-        System.assert(data.bill.bill_items[0].pricing_range_id != null);
-        System.assert(data.bill.bill_items[0].quantity != null);
-        System.assert(data.bill.bill_items[0].amount != null);
-    }
-
 }

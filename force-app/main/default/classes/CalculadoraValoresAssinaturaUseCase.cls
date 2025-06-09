@@ -66,6 +66,10 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         this.resultado.credito = valorDiaria() * this.diariasAlteradas * this.resultado.cicloAtual / this.resultado.totalCiclos;
     }
 
+    protected Decimal obterValorUnitarioVindi() {
+        return (this.assinatura.SBQQ__NetPrice__c / this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c;
+    }
+
     protected virtual void calcularNovaMensalidadeTotal() {}
 
     protected void calcularValorTotal(){
@@ -180,6 +184,9 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Integer totalCiclos {get; set;}
         public Integer cicloAtual {get; set;}
         public Decimal valorTotalFaturasEmAberto {get; set;}
+        public Decimal totalCreditoRestante { get;set; }
+        public Decimal totalDebitoRestante { get;set; }
+        public Decimal novaMensalidadeBruto { get;set; }
         
         //específico downgrade e upgrade
         public Decimal novaMensalidadePlanoAtual {get;set;}
@@ -202,6 +209,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal debitosPendentes {get; set;}
         public Decimal saldoDevedor {get; set;}
         public List<String> idsMultasEmAberto {get; set;}
+        public Decimal valorDiariasNaoUtilizadas { get; set; }
         // específico cancelamento
 
         public Resultado(Integer totalCiclos, Integer cicloAtual) {

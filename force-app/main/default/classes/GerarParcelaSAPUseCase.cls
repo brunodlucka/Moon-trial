@@ -4,6 +4,9 @@
  * @Data: 10/05/2022
  */
 public class GerarParcelaSAPUseCase {
+    ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+    
     private static final String UM = '1';
     private static final String DOC_TYPE = 'I';
     private static final String SEQUENCECODE = '-2';
@@ -13,6 +16,7 @@ public class GerarParcelaSAPUseCase {
 
     AssetRepository diariaRepo;
     ParcelaSAPCallout parcelaSAPCallout;
+    PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     Log log;
     Account conta;
     Contract contrato;
@@ -22,10 +26,23 @@ public class GerarParcelaSAPUseCase {
     SBQQ__QuoteLine__c linhaMultaDeReducao;
     SBQQ__Subscription__c assinatura;
     String categoriaSap;
+    String comentarioDesconto;
 
     private Boolean checarSeExisteParcelaCriada = false;
 
     Boolean evitarSaveLog = false;
+
+    Decimal valorMensalSAP = 0;
+    Decimal valorMensalVindi = 0;
+
+    // Variáveis globais utilizadas na Migração ReSAP.
+    Boolean parcelaoInadimplente = false;
+    Decimal valorInadimplente = 0;
+    // <<------------------------------->>
+
+    Map<Id, SBQQ__Subscription__c> mapaDeLinhaPorAssinatura; //ReSAP
+
+    Contrato_Pai__c contratoPai;
 
     public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token) {
         this.conta = conta;
@@ -33,6 +50,26 @@ public class GerarParcelaSAPUseCase {
         this.contrato = contrato;
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
+        this.mapaDeLinhaPorAssinatura = montarMapaDeLinhaPorAssinatura();
+        this.contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
+        // this.isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
+    }
+
+    // Construtor utilizado na Migração ReSAP (Inadimplentes).
+    public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token, Boolean parcelaoInadimplente, Decimal valorInadimplente) {
+        this.conta = conta;
+        this.linhas = linhas;
+        this.contrato = contrato;
+        this.log = log;
+        this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
+        this.mapaDeLinhaPorAssinatura = montarMapaDeLinhaPorAssinatura();
+        // this.isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
+        this.contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
+
+        this.parcelaoInadimplente = parcelaoInadimplente;
+        this.valorInadimplente = valorInadimplente;
     }
 
     public GerarParcelaSAPUseCase habilitarConsultaDeParcelaCriada() {
@@ -51,12 +88,30 @@ public class GerarParcelaSAPUseCase {
             for(SBQQ__QuoteLine__c linha : linhas) {
                 ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
 
-                if(!linhaDeRecorrencia(linha)) 
-                    continue;
-                    parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
+                if(!linhaDeRecorrencia(linha)) continue;
+
+                parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
 
                 if(!verificarSeParcelaJaExiste(parcela)) {
-                    parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                    try {
+                        parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                        if(!this.parcelaoInadimplente) lancarDescontoDeArredondamentoParcelao(parcela);
+                    } catch (Exception ex) {
+                        String message = ex.getMessage();
+
+                        if (message.contains('Read timed out')) {
+     
+                            ProcessoRetryParcelaSAP__e event = new ProcessoRetryParcelaSAP__e();
+                            event.QuoteLineId__c = linha.Id;
+                            event.CardCode__c = parcela.CardCode;
+                            event.NumAtCard__c = parcela.NumAtCard;
+                            event.UCategory__c = parcela.DocumentLines[0].CostingCode2;
+                            event.UnitPrice__c = parcela.DocumentLines[0].UnitPrice;
+                            event.Tentativa__c = 1;
+
+                            EventBus.publish(event);
+                        }
+                    }
                 }
 
                 System.debug('Parcela' +  parcela);
@@ -70,7 +125,10 @@ public class GerarParcelaSAPUseCase {
             if (this.evitarSaveLog) {
                 throw ex;
             } else {
-                new Log().excecao(ex);
+                Log logEx = new Log();
+                logEx.excecaoSemSalvar(ex);
+                logEx.setContaId(this.conta.Id);
+                logEx.salvar();
             }
         }
     }
@@ -94,7 +152,7 @@ public class GerarParcelaSAPUseCase {
                     
                     for (ParcelaSAPCallout.ItemParcela documentLine : invoice.DocumentLines) {
                     
-                        if(documentLine.U_Category == currentDocumentLine.U_Category 
+                        if(documentLine.CostingCode2 == currentDocumentLine.CostingCode2 
                         && documentLine.UnitPrice == currentDocumentLine.UnitPrice)
                             {
                                 parcelaEncontrada = invoice;
@@ -118,49 +176,195 @@ public class GerarParcelaSAPUseCase {
         return false;
     }
 
+    private Map<Id, SBQQ__Subscription__c> montarMapaDeLinhaPorAssinatura() {
+
+        System.debug('Linhas::: ' + this.linhas);
+
+        Map<Id, SBQQ__Subscription__c> mapaDeLinhaPorAssinatura = new Map<Id, SBQQ__Subscription__c>();
+        Set<Id> setDeLinhasIds = new Set<Id>();
+
+        for (SBQQ__QuoteLine__c linha : this.linhas) {
+            setDeLinhasIds.add(linha.Id);
+        }
+
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(setDeLinhasIds);
+
+        for (SBQQ__Subscription__c assinatura : assinaturas) {
+            mapaDeLinhaPorAssinatura.put(assinatura.SBQQ__QuoteLine__c, assinatura);
+        }
+
+        return mapaDeLinhaPorAssinatura;
+    }
+
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
+        // Boolean isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
+        String payGroupCode = '';
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
+        parcela.PaymentGroupCode = -1;
 
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
-        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
-        parcela.DocDate = !assinaturas.isEmpty() ? String.valueOf(assinaturas[0].CreatedDate) : null;
+        // List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
+        SBQQ__Subscription__c assinatura = mapaDeLinhaPorAssinatura.get(linha.Id);
+        parcela.DocDate = assinatura != null ? String.valueOf(assinatura.CreatedDate) : null;
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
+        parcela.DocDate = String.valueOf(contrato.StartDate);
         parcela.NumAtCard = contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
-        parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+        // String controlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+
+        // if (controlAccount.length() >= 9) {
+        //     String parte1 = controlAccount.substring(0, 1);
+        //     String parte2 = controlAccount.substring(1, 3);
+        //     String parte3 = controlAccount.substring(3, 5);
+        //     String parte4 = controlAccount.substring(5, 7);
+        //     String parte5 = controlAccount.substring(7, 9);
+            
+        //     parcela.ControlAccount = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        // }
+
+        if (assinatura != null) {
+            parcela.JournalMemo = String.format('Parcelão - {0} - {1}', new String[] { 
+                assinatura.Name,
+                assinatura.SBQQ__Product__r.Name
+            });
+
+            this.comentarioDesconto = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + assinatura.Name;
+        }
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE;
+        taxExtension.MainUsage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         parcela.TaxExtension = taxExtension;        
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-        item.ItemCode = ITEMCODE;
-        item.Quantity = 1;
-        item.UnitPrice = obterUnitPrice(linha);
-        item.Usage = USAGE;
+        item.ItemCode = codeSAP.VendaItemCode__c;
+        item.Quantity = this.parcelaoInadimplente ? 1 : linha.SBQQ__Quantity__c.intValue();
+        item.UnitPrice = this.parcelaoInadimplente ? this.valorInadimplente : linha.SBQQ__NetPrice__c;
+        item.Usage = usagesSAP.UsageVendaPadrao__c.intValue().toString();
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
-        item.AgreementRowNumber = UM;
-        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
-        item.U_TypeId = UM;
-        item.CostingCode = COSTING_CODE;
-        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
+        item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.CostingCode = codeSAP.VendaCostingCode__c;
+
+        if(!this.parcelaoInadimplente && linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
+            parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
+            parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
+
+
+            parcela.PaymentGroupCode = 1;
+
+
+            // Contrato_Pai__c cp = new ContratoPaiRepository().obterPor(conta.Id);
+
+            Date dataVencimento = contrato.Data_do_primeiro_vencimento__c;
+
+            if (this.contratoPai?.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA) {
+                DiasDebitoAdd__c diasDebitoSLA = DiasDebitoAdd__c.getInstance();
+
+                switch on this.contratoPai.Banco__c {
+                    when 'santander' { dataVencimento.addDays(diasDebitoSLA.Santander__c.intValue()); }
+                    when 'caixa' { dataVencimento.addDays(diasDebitoSLA.Caixa__c.intValue()); }
+                    when 'banco_de_brasilia' { dataVencimento.addDays(diasDebitoSLA.BancoDeBrasilia__c.intValue()); }
+                    when 'banco_do_brasil' { dataVencimento.addDays(diasDebitoSLA.BancoDoBrasil__c.intValue()); }
+                    when 'bradesco' { dataVencimento.addDays(diasDebitoSLA.Bradesco__c.intValue()); }
+                    when 'itau' { dataVencimento.addDays(diasDebitoSLA.Itau__c.intValue()); }
+                }
+            }
+
+            Decimal valorUnidade = (linha.SBQQ__NetPrice__c / linha.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
+            this.valorMensalVindi = valorUnidade * linha.SBQQ__Quantity__c;
+
+            Decimal valorTotalCabecalho = linha.SBQQ__NetPrice__c * linha.SBQQ__Quantity__c;
+            Decimal valorTotalParcelinhas = 0;
+
+            for(Integer i = 0; i < linha.CiclosDePagamento__c; i++){
+                ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
+                parcelinha.Total = linha.Valor_Mensal__c;
+                parcelinha.DueDate = dataVencimento.addMonths(i);
+                parcela.DocumentInstallments.add(parcelinha);
+                valorTotalParcelinhas += parcelinha.Total;
+            }            
+
+            // ajusta de arredondamento no valor das parcelinhas
+            Decimal diferencaIncremento = valorTotalParcelinhas - valorTotalCabecalho;
+
+            if (diferencaIncremento > 0) {
+                Integer index = 1;
+                while (diferencaIncremento > 0) {
+                    Decimal difMin = parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total - this.valorMensalVindi;
+    
+                    if (diferencaIncremento > difMin) {    
+                        parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total -= difMin;  
+                        
+                        diferencaIncremento -= difMin;
+                        index++;
+                    } else {
+                        parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - index).Total -= diferencaIncremento;
+                        diferencaIncremento = 0;
+                    }
+                }
+            } else if (diferencaIncremento < 0) {
+                parcela.DocumentInstallments.get(parcela.DocumentInstallments.size() - 1).Total += diferencaIncremento * -1;
+            }
+        }
+
+        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{ item };
 
         return parcela;
+    }
+
+    private void lancarDescontoDeArredondamentoParcelao(ParcelaSAPCallout.Parcela parcela) {
+        PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+        List<PagamentosRecebidosSAPCallout.PaymentInvoices> listParcelinhas = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>();
+
+        Decimal totalDesconto = 0;
+
+        for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
+            Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
+            totalDesconto += valorDesc;
+            
+            if (valorDesc > 0) {                
+                PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+                paymentInvoices.DocEntry = parcela.DocEntry;
+                paymentInvoices.InvoiceType = 'it_Invoice';
+                paymentInvoices.SumApplied = valorDesc;
+                paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
+                paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
+                listParcelinhas.add(paymentInvoices);
+            }
+        }
+
+        if (!listParcelinhas.isEmpty()) {
+            desconto.CardCode = this.conta.Id_SAP_txt__c ?? this.conta.Id_SAP__c;
+            desconto.BPLID = 1;
+            desconto.DocType  = 'C';
+            desconto.DocDate = String.valueOf(this.contrato.StartDate);
+            desconto.DueDate = String.valueOf(this.contrato.EndDate);
+            desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+            desconto.CashAccount = codeSAP.DescontoCashAccount__c;
+            desconto.CashSum = totalDesconto;
+            desconto.JournalRemarks = String.isNotEmpty(this.comentarioDesconto) ? this.comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
+            desconto.PaymentInvoices = listParcelinhas;
+            this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
+        }
     }
 
     private Boolean linhaDeRecorrencia(SBQQ__QuoteLine__c linha) {
         return linha.SBQQ__Product__r?.Control_Account__c != null && linha.SBQQ__Product__r.Categoria_SAP__c != null;
     }
     
-    private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
-        return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
+    private String montarComentario(String numeroContrato, Datetime startDate, Datetime endDate) {
+        return String.format('Contrato filho {0}. Validade de {1} à {2}', new List<String> {
+            numeroContrato,
+            startDate.format('dd/MM/yyyy'),
+            endDate.format('dd/MM/yyyy')
+        });
     }
 
     private Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
@@ -168,7 +372,13 @@ public class GerarParcelaSAPUseCase {
             return linha.SBQQ__ListTotal__c;
         } else {
             switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
-                when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                when 'Adesão','Adição de Diárias' {
+                    if(linha.SBQQ__Quote__r.Recorrencia__c == OpportunityPickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c)){
+                        return linha.Valor_Mensal__c * linha.CiclosDePagamento__c; // Incluso esta linha pois no SAP ocorre divergência com o valor das parcelinhas ao lançar o NetTotal;
+                    }
+                    return linha.SBQQ__NetTotal__c;
+                }
+                when 'Renovação', 'Reativação' {		
                     return linha.SBQQ__NetTotal__c;
                 }
                 when else {		 

@@ -1,45 +1,50 @@
 public class CartaDeCreditoTriggerHandler {
-    public void onAfterInsert (List<Carta_de_Credito__c> cartasDeCredito, Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito) {
-        Log log = new Log();
-        List<Carta_de_Credito__c> cartas = new List<Carta_de_Credito__c>();
-        CaseRepository caseRepo = new CaseRepository();
-        List<Id> ids = new List<Id>();
 
-        for (Carta_de_Credito__c c : cartasDeCredito) {
-            ids.add(c.Caso__c);
+    public List<Carta_de_Credito__c> cartasDeCredito;
+    public Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito; //oldMAP
+
+    public CartaDeCreditoTriggerHandler(List<Carta_de_Credito__c> cartasDeCredito, Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito){
+        this.cartasDeCredito = cartasDeCredito;
+        this.mapaDeCartasDeCredito = mapaDeCartasDeCredito;
+    }
+
+    public void onAfterInsert() {
+
+        List<String> cartasDeCreditoPorObitoIds = new List<String>();
+
+        for (Carta_de_Credito__c carta : cartasDeCredito) {    
+            // geração do PDF da carta de crédito
+            Gerar_PDF_Event__e event = new Gerar_PDF_Event__e();
+            event.Carta_de_credito_ID__c = carta.Id;
+            EventBus.publish(event);
+
+            if(cartaDeCreditoPorObitoCriada(carta)){
+                cartasDeCreditoPorObitoIds.add(carta.Id);
+            }
         }
 
-        Map<Id, Case> casoPorCarta = new Map<Id, Case>(caseRepo.obterPorIds(ids));
+        if(cartasDeCreditoPorObitoIds.size() > 0) new CartaDeCreditoPorObitoUseCase(cartasDeCreditoPorObitoIds, null).criarCartaDeCreditoSAP();
+    }
 
-        List<Gerar_PDF_Event__e> gerarPdfList = new List<Gerar_PDF_Event__e>();
+    public void onAfterUpdate() {
+
+        List<Carta_de_Credito__c> cartasDeCreditoPorObito = new List<Carta_de_Credito__c>();
 
         for (Carta_de_Credito__c carta : cartasDeCredito) {
-            Case caso = casoPorCarta.get(carta.Caso__c);
-            if (caso.RecordTypeId != CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA) {
-                cartas.add(carta);
-
-                Gerar_PDF_Event__e event = new Gerar_PDF_Event__e();
-                event.Carta_de_credito_ID__c = carta.Id;
-                gerarPdfList.add(event);
+            if(cartaDeCreditoTransferidaPorObito(carta)){
+                cartasDeCreditoPorObito.add(carta);
             }
-        }
+        } 
 
-        if (!cartas.isEmpty()) {
-            Eventbus.publish(gerarPdfList);
+        if(cartasDeCreditoPorObito.size() > 0) new CartaDeCreditoPorObitoUseCase(null, cartasDeCreditoPorObito).cancelarCartaDeCreditoSAP();
+    }
 
-            CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoSAPUseCase = new CriarCartaDeCreditoSAPUseCase(
-                new CartaDeCreditoRepository(),
-                new CriarCartaDeCreditoSAPCallout(log),
-                new ReconciliacaoSAPCallOut(log),
-                log
-            );
-
-            List<Carta_de_Credito__c> cartasFilterSAP = new List<Carta_de_Credito__c>();
-            for (Carta_de_Credito__c cc : cartas) {
-                if (cc.Origem__c != CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA) { cartasFilterSAP.add(cc); }
-            }
-
-            if (!cartasFilterSAP.isEmpty()) { criarCartaDeCreditoSAPUseCase.executar(cartasFilterSAP); }
-        }
+    private Boolean cartaDeCreditoPorObitoCriada(Carta_de_Credito__c carta){
+        return carta.CartaDeCreditoOriginal__c != null && carta.Origem__c == CartaDeCreditoPickListsValues.COMUNICADO_OBITO && carta.Valor_inicial__c > 0;
+    }
+    private Boolean cartaDeCreditoTransferidaPorObito(Carta_de_Credito__c carta){
+        return carta.CartaDeCreditoOriginal__c == null && carta.Origem__c == CartaDeCreditoPickListsValues.COMUNICADO_OBITO 
+            && carta.CartaTransferida__c == true && mapaDeCartasDeCredito.get(carta.Id).CartaTransferida__c == false
+            && carta.DocEntry_SAP__c != null && carta.CanceladoNoSAP__c == false;
     }
 }

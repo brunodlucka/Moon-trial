@@ -53,6 +53,10 @@
             <name>cicloAtual</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>ciclosPagos</assignToReference>
+            <name>ciclosPagos</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>credito</assignToReference>
             <name>credito</name>
         </outputParameters>
@@ -73,6 +77,10 @@
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>novaMensalidadeBruto</assignToReference>
+            <name>novaMensalidadeBruto</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>novaMensalidadePlanoAtual</assignToReference>
             <name>novaMensalidadePlanoAtual</name>
         </outputParameters>
@@ -88,13 +96,24 @@
             <assignToReference>totalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
+        <outputParameters>
+            <assignToReference>totalCreditoRestante</assignToReference>
+            <name>totalCreditoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>totalDebitoRestante</assignToReference>
+            <name>totalDebitoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>valorPago</assignToReference>
+            <name>valorPago</name>
+        </outputParameters>
     </actionCalls>
     <actionCalls>
         <name>Executar_DowngradeAssinaturaController</name>
         <label>Executar DowngradeAssinaturaController</label>
         <locationX>182</locationX>
-        <locationY>974</locationY>
+        <locationY>1082</locationY>
         <actionName>DowngradeAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -111,6 +130,18 @@
             <name>assinaturaEscolhida</name>
             <value>
                 <elementReference>Assinatura_escolhida</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>cicloAtual</name>
+            <value>
+                <elementReference>cicloAtual</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ciclosPagos</name>
+            <value>
+                <elementReference>ciclosPagos</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -174,6 +205,12 @@
             </value>
         </inputParameters>
         <inputParameters>
+            <name>totalCiclos</name>
+            <value>
+                <elementReference>totalCiclos</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
             <name>totalCiclosNovoPlano</name>
             <value>
                 <elementReference>totalCiclosNovoPlano</elementReference>
@@ -191,19 +228,24 @@
                 <elementReference>valorLiquidoUnitarioPlanoDowngrade</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>valorPago</name>
+            <value>
+                <elementReference>valorPago</elementReference>
+            </value>
+        </inputParameters>
         <nameSegment>DowngradeAssinaturaController</nameSegment>
         <outputParameters>
             <assignToReference>retornoDowngradeAssinaturaController</assignToReference>
             <name>retorno</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
@@ -219,7 +261,7 @@
         <name>Atribuir_Assinatura_downgrade</name>
         <label>Atribuir &quot;Assinatura downgrade&quot;</label>
         <locationX>314</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
@@ -252,7 +294,7 @@
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
         <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_downgrade</targetReference>
         </defaultConnector>
@@ -277,7 +319,7 @@
         <name>Downgrade_realizado_com_sucesso</name>
         <label>Downgrade realizado com sucesso?</label>
         <locationX>182</locationX>
-        <locationY>1082</locationY>
+        <locationY>1190</locationY>
         <defaultConnector>
             <targetReference>Tela_Erro_Downgrade</targetReference>
         </defaultConnector>
@@ -298,7 +340,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>05/04/2024 - Leonardo Barão
+    <description>21/01/2025 - Leonardo Barão
+Transitando as informações de ciclos pagos e valor pago para a classe do Apex. Mostrando a composição da conta de novo valor total em uma nova tela de resumo.
+
+05/04/2024 - Leonardo Barão
 Refatoração do flow de Downgrade, excluindo os GETs desnecessários e delegando as criações e atualizações dos objetos para a classe DowngradeAssinaturaController.
 
 29/05/2023 - Rafaela Silva
@@ -400,7 +445,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Confirmar_downgrade</name>
         <label>Confirmar downgrade</label>
         <locationX>182</locationX>
-        <locationY>866</locationY>
+        <locationY>974</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -427,11 +472,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Tela_Escolha_da_assinatura_para_renovacao</targetReference>
+            <targetReference>telaComposicaoNovosValores</targetReference>
         </connector>
         <fields>
             <name>Downgrade</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;Downgrade de Plano﻿&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;Detalhes do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -439,6 +484,23 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Tela_Dados_da_nova_contratacao_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>AssinaturaAtual</name>
@@ -454,7 +516,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section1_Column2</name>
+                <name>Tela_Dados_da_nova_contratacao_Section2_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>AssinaturaAlterada</name>
@@ -470,65 +532,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section1_Column3</name>
+                <name>Tela_Dados_da_nova_contratacao_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Nova_Assinatura</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Nova assinatura&lt;/b&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <fields>
-            <name>Tela_Dados_da_nova_contratacao_Section2</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txtAssinaturaAtual</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Nº da assinatura: {!recordAssinatura.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordAssinatura.SBQQ__ProductName__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!recordAssinatura.SBQQ__Quantity__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!diariasDisponiveis}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Valor mensal R$&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; {!recordAssinatura.Valor_Mensal_da_Assinatura__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Valor total: R$&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; {!recordAssinatura.Valor_Total_Liquido_da_Assinatura__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: {!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section2_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txtAjuste</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Nº da assinatura: {!recordAssinatura.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordAssinatura.SBQQ__ProductName__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!diariasRestantesContratadasDoPlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!diariasRestantesNaoUtilizadasDoPlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Parcela: R$ {!novaMensalidadePlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: {!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section2_Column3</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txtNovaAssinatura</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordPriceBookEntry.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!Quantidade_de_diarias_que_sofrerao_downgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!Quantidade_de_diarias_que_sofrerao_downgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Parcela: R$ {!mensalidadePlanoDowngrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: 0/{!totalCiclosNovoPlano}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -549,14 +557,46 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <name>Tela_Dados_da_nova_contratacao_Section3_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Total</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Multa não compensatória:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!multaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <name>txtAssinaturaAtual</name>
+                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Nº da assinatura: {!recordAssinatura.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordAssinatura.SBQQ__ProductName__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!recordAssinatura.SBQQ__Quantity__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!diariasDisponiveis}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Valor mensal R$&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; {!recordAssinatura.Valor_Mensal_da_Assinatura__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Valor total: R$&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; {!recordAssinatura.Valor_Total_Liquido_da_Assinatura__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: {!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>12</stringValue>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Dados_da_nova_contratacao_Section3_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txtAjuste</name>
+                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Nº da assinatura: {!recordAssinatura.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordAssinatura.SBQQ__ProductName__c}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!diariasRestantesContratadasDoPlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!diariasRestantesNaoUtilizadasDoPlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Parcela: R$ {!novaMensalidadePlanoAtual}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: {!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Dados_da_nova_contratacao_Section3_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txtNovaAssinatura</name>
+                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Produto: {!recordPriceBookEntry.Name}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias contratadas: {!Quantidade_de_diarias_que_sofrerao_downgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Qtd de diárias não utilizadas: {!Quantidade_de_diarias_que_sofrerao_downgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Parcela: R$ {!mensalidadePlanoDowngrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Ciclo atual: 0/{!totalCiclosNovoPlano}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -572,7 +612,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Erro_Downgrade</name>
         <label>Tela Erro Downgrade</label>
         <locationX>314</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -588,7 +628,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
         <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -605,6 +645,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fieldText>Assinatura para renovação:</fieldText>
             <fieldType>DropdownBox</fieldType>
             <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Indique qual será a assinatura a ser renovada dentre a assinatura atual e a assinatura do downgrade.&lt;/span&gt;&lt;/p&gt;</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -615,7 +656,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Finalizar</name>
         <label>Tela Finalizar</label>
         <locationX>50</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -641,11 +682,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <targetReference>Buscar_ciclos_e_calcular_valores</targetReference>
         </connector>
         <fields>
-            <name>DowngradeDePlano</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Downgrade de Plano&lt;/b&gt;&lt;b style=&quot;font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;﻿&lt;/b&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
             <name>DiariasDisponiveisParaDowngrade</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;A assinatura atual possui {!diariasDisponiveis} diária(s) disponível(eis) para downgrade. &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
@@ -661,6 +697,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <dataType>Number</dataType>
                     <fieldText>Quantidade de diárias que sofrerão downgrade</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -687,6 +724,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     </defaultValue>
                     <fieldText>Isentar multa não compensatória</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -703,6 +741,65 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>telaComposicaoNovosValores</name>
+        <label>Tela composição novos valores</label>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Tela_Escolha_da_assinatura_para_renovacao</targetReference>
+        </connector>
+        <fields>
+            <name>textoCabecalho</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 18px;&quot;&gt;Resumo do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>telaComposicaoNovosValores_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaComposicaoNovosValores_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>telaComposicaoNovosValores_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaComposicaoNovosValores_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>textoExibicaoComposicaoValores</name>
+                    <fieldText>&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Nova mensalidade:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; {!novaMensalidadeBruto}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Saldo de multa/taxa restante: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;{!totalDebitoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Multa não compensatória:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!multaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valores de desconto/abatimento restantes: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 39, 255);&quot;&gt;{!totalCreditoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 39, 255);&quot;&gt;R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
     </screens>
     <start>
         <locationX>56</locationX>
@@ -733,6 +830,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
+    </variables>
+    <variables>
+        <name>ciclosPagos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>Colecao_de_Ids_de_assinaturas</name>
@@ -881,6 +989,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
+        <name>novaMensalidadeBruto</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
         <description>Nova mensalidade apenas do plano atual após o ajuste</description>
         <name>novaMensalidadePlanoAtual</name>
         <dataType>Number</dataType>
@@ -964,12 +1083,45 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>0</scale>
     </variables>
     <variables>
+        <name>totalCreditoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>totalDebitoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
         <name>Valor_total_liquido_original</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <scale>2</scale>
+    </variables>
+    <variables>
+        <name>valorPago</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>variavelTeste</name>

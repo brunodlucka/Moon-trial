@@ -11,6 +11,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected SubscriptionRepository assinaturaRepo;
     protected ResgateRepository resgateRepo;
     protected ProductRepository productRepo;
+    protected CaseRepository caseRepo;
     protected Log log;
     protected List<Resgate__c> resgatesAAtualizar;
     protected List<Asset> ativosAAtualizar;
@@ -18,14 +19,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected Product2 produtoComplemento;
 
     protected PedidoSAPCallout pedidoSAPCallout;
-    protected final String COSTING_CODE_VENDA = '11212200';
-    protected final String COSTING_CODE_COMPRA = '11212500';
     protected final String CONVERSAO = 'Reserva Omnibees';
     protected final String UM = '1';
     protected final String DOC_TYPE = 'I';
     protected final String NUM_AT_CARD_PV = System.Label.textoParaPVDeReserva;
     protected final String NUM_AT_CARD_PC = System.Label.textoParaPCDeReserva;
 
+    protected ParametrosSAP__mdt codeSAP;
     protected ParametrosSAP__mdt prazosSAP;
     protected ParametrosSAP__mdt usagesSAP; 
 
@@ -37,10 +37,12 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
         this.productRepo = new ProductRepository();
+        this.caseRepo = new CaseRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
 
+        this.codeSAP = ParametrosSAP__mdt.getInstance('Code');
         this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
         this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }
@@ -91,7 +93,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
+        String usageNoShow      = String.valueOf(usagesSAP.PedidoDeVendaPerdaoNoShow__c.intValue());
         String mainUsage        = String.valueOf(usagesSAP.PedidoDeVendaReserva__c.intValue());
+
+        String usageItem = resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL ? usageNoShow : mainUsage;
         
         // utilizando primeira assinatura para informações de cabeçalho do pedido (atender desejo GFA de enviar apenas 1 PV por reserva)
         SBQQ__Subscription__c subPadrao = lstAssinaturas[0];
@@ -108,7 +113,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PV;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
-        pedido.ControlAccount = String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c);
+        pedido.ControlAccount = formatarControlAccount(String.valueOf(subPadrao.SBQQ__Product__r.Control_Account__c));
         pedido.U_Mon_Resgate = resgate.Name;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
@@ -124,10 +129,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.Quantity = 1;
             item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
             item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-            item.CostingCode = COSTING_CODE_VENDA;
+            item.CostingCode = codeSAP.VendaCostingCode__c;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_TypeId = UM;
             item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
@@ -140,13 +145,13 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
             for (Asset ativo : ativosPorAssinatura) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : mainUsage;
+                item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : usageItem;
                 item.Quantity = 1;
                 item.UnitPrice = ativo.Preco_liquido__c;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_VENDA;
+                item.CostingCode = codeSAP.VendaCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_AssetCode = ativo.Id;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
@@ -168,10 +173,28 @@ public abstract class GerarPedidoReservaSAPAbstract {
         return pedido;
     }   
 
-    protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+    private String formatarControlAccount(String controlAccount){
+
+        String controlAccountFormatada;
+
+        if (controlAccount != null && controlAccount.length() >= 9) {
+            String parte1 = controlAccount.substring(0, 1);
+            String parte2 = controlAccount.substring(1, 3);
+            String parte3 = controlAccount.substring(3, 5);
+            String parte4 = controlAccount.substring(5, 7);
+            String parte5 = controlAccount.substring(7, 9);
+            
+            controlAccountFormatada = parte1 + '.' + parte2 + '.' + parte3 + '.' + parte4 + '.' + parte5;
+        }
+
+        return controlAccountFormatada;
+    }
+
+    protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura, Boolean autorizadoGestor) {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
+        String usageNoShow      = String.valueOf(usagesSAP.PedidoDeCompraPerdaoNoShow__c.intValue());
         String usageHotelPool   = String.valueOf(usagesSAP.PedidoDeCompraHotelPool__c.intValue());
         String mainUsage        = String.valueOf(usagesSAP.PedidoDeCompraReserva__c.intValue());
         
@@ -205,14 +228,14 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.Numero_da_reserva__c + ' ' + NUM_AT_CARD_PC;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
-        pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
+        pedido.ControlAccount = formatarControlAccount(String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c));
         pedido.U_Mon_Resgate = resgate.Name;
 
         String usage;
         if (hotelPool(resgate)) {
             usage = usageHotelPool;
         } else {
-            usage = mainUsage;
+            usage = resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL ? usageNoShow : mainUsage;
         }
 
         Decimal valorTotalResgateRateado = 0;
@@ -225,11 +248,11 @@ public abstract class GerarPedidoReservaSAPAbstract {
             item.Quantity = 1;
             item.UnitPrice = resgate.ValorComplementoSemMargem__c;
             item.LineTotal = resgate.ValorComplementoSemMargem__c;
-            item.CostingCode = COSTING_CODE_COMPRA;
+            item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
             item.ItemCode = this.produtoComplemento.IdSAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
-            item.U_Category = this.produtoComplemento.Categoria_SAP__c;
+            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
             item.U_AssetCode = resgate.Id;
             item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
             itens.add(item);
@@ -254,9 +277,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
-                item.CostingCode = COSTING_CODE_COMPRA;
+                item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
                 item.U_TypeId = UM;

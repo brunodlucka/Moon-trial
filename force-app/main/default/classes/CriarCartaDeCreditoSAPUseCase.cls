@@ -1,670 +1,165 @@
+/**
+ * UseCase utilizada para realizar chamada na API /CreditNotes no SAP.
+ * Ela é utilizada para 2 cenários:
+ *  1 - Para criação de carta de crédito SF -> SAP
+ *  2 - Para realizar estorno (RI) das diárias que estão sendo reduzidas ou não utilizadas no cancelamento
+ * Autor: Leonardo Barão
+ * Data: 30/12/2024
+ */
 public class CriarCartaDeCreditoSAPUseCase {
-    private CartaDeCreditoRepository repositorioDeCartaDeCredito;
-    private CriarCartaDeCreditoSAPCallout.CalloutInterface criarCataDeCreditoSAPCallout;
-    private ReconciliacaoSAPCallOut.CalloutInterface reconciliacaoSapCallOut;
+    Carta_de_Credito__c cartaCredito;
+    Item_de_manutencao__c itemDeManutencaoDiarias;
+    Id contaId;
+    List<Item_de_manutencao__c> itensValoresPagos = new List<Item_de_manutencao__c>();
+
+    CartaDeCreditoRepository cartaCreditoRepo;
+    CriarCartaDeCreditoSAPCallout cartaCreditoSAPCallout;
+
     Log log;
+    TokenSAP token;
 
-    public CriarCartaDeCreditoSAPUseCase (
-        CartaDeCreditoRepository repositorioDeCartaDeCredito,
-        CriarCartaDeCreditoSAPCallout.CalloutInterface criarCataDeCreditoSAPCallout,
-        ReconciliacaoSAPCallOut.CalloutInterface reconciliacaoSapCallOut,
-        Log log
-    ) {
-        this.criarCataDeCreditoSAPCallout = criarCataDeCreditoSAPCallout;
-        this.repositorioDeCartaDeCredito = repositorioDeCartaDeCredito;
-        this.reconciliacaoSapCallOut = reconciliacaoSapCallOut;
-        this.log = log;
-    }
+    Boolean persistir = false;
 
-    public static List<Carta_de_Credito__c> filtrarCartasDeCredito (List<Carta_de_Credito__c> cartasDeCredito) {
-        List<String> origens = new List<String> {
-            CartaDeCreditoPickListsValues.REDUCAO_DIARIAS,
-            CartaDeCreditoPickListsValues.DOWNGRADE_PLANO,
-            CartaDeCreditoPickListsValues.UPGRADE_PLANO,
-            CartaDeCreditoPickListsValues.CANCELAMENTO
-        };
-
-        List<Carta_de_Credito__c> cartasDeCreditoFiltradas = new List<Carta_de_Credito__c>();
-
-        for (Carta_de_Credito__c cartaDeCredito : cartasDeCredito) {
-            if (origens.contains(cartaDeCredito.Origem__c)) {
-                cartasDeCreditoFiltradas.add(cartaDeCredito);
-            }
-        }
-
-        return cartasDeCreditoFiltradas;
-    }
-
-    public List<Carta_de_Credito__c> enriquecerCartasDeCredito (List<Carta_de_Credito__c> cartasDeCredito) {
-        List<Id> idsDasCartasDeCredito = new List<Id>();
-
-        for (Carta_de_Credito__c cartaDeCredito : cartasDeCredito) {
-            idsDasCartasDeCredito.add(cartaDeCredito.Id);
-        }
-
-        return repositorioDeCartaDeCredito.obterPorIds(idsDasCartasDeCredito);
-    }
-
-    public void executar (List<Carta_de_Credito__c> cartasDeCredito) {
-        List<Carta_de_Credito__c> cartasDeCreditoFiltradas = filtrarCartasDeCredito(cartasDeCredito);
-
-        List<Carta_de_Credito__c> cartasDeCreditoEnriquecidas = enriquecerCartasDeCredito(cartasDeCreditoFiltradas);
-
-        for (Carta_de_Credito__c cartaDeCreditoEnriquecida : cartasDeCreditoEnriquecidas) {
-            CartaDeCreditoWrapper cartaDeCredito = new CartaDeCreditoWrapper(cartaDeCreditoEnriquecida);
-
-            CriarCartaDeCreditoSAPUseCaseQueueable trabalho = new CriarCartaDeCreditoSAPUseCaseQueueable(
-                cartaDeCredito,
-                repositorioDeCartaDeCredito,
-                criarCataDeCreditoSAPCallout,
-                reconciliacaoSapCallOut,
-                log
-            );
-
-            System.enqueueJob(trabalho);
-        }
-    }
-
-    public class CriarCartaDeCreditoSAPUseCaseQueueable implements Queueable, Database.AllowsCallouts {
-        private Log log;
-        private CartaDeCreditoWrapper cartaDeCredito;
-        private CartaDeCreditoRepository repositorioDeCartaDeCredito;
-        private CriarCartaDeCreditoSAPCallout.CalloutInterface criarCataDeCreditoSAPCallout;
-        private ReconciliacaoSAPCallOut.CalloutInterface reconciliacaoSapCallOut;
-
-        public CriarCartaDeCreditoSAPUseCaseQueueable (
-            CartaDeCreditoWrapper cartaDeCredito,
-            CartaDeCreditoRepository repositorioDeCartaDeCredito,
-            CriarCartaDeCreditoSAPCallout.CalloutInterface criarCataDeCreditoSAPCallout,
-            ReconciliacaoSAPCallOut.CalloutInterface reconciliacaoSapCallOut,
-            Log log
-        ) {
-            this.cartaDeCredito = cartaDeCredito;
-            this.repositorioDeCartaDeCredito = repositorioDeCartaDeCredito;
-            this.criarCataDeCreditoSAPCallout = criarCataDeCreditoSAPCallout;
-            this.reconciliacaoSapCallOut = reconciliacaoSapCallOut;
-            this.log = log;
-        }
-
-        public void execute (QueueableContext context) {
-            try {
-
-                CartaDeCreditoFactory cartaDeCreditoFactory = new CartaDeCreditoFactory(this.cartaDeCredito);
-
-                CriarCartaDeCredito cartaDeCreditoPrincipal = cartaDeCreditoFactory.criarPrincipal();
-                CriarCartaDeCredito cartaDeCreditoSecundaria = cartaDeCreditoFactory.criarSecundaria();
-                
-                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoPrincipal = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoPrincipal);
-                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria, 22);
-
-                Boolean integrouCartaDeCreditoPrincipalComSucesso = respostaDeCartaDeCreditoPrincipal != null;
-                Boolean integrouCartaDeCreditoSecundariaComSucesso = respostaDeCartaDeCreditoSecundaria != null;
-
-                if (integrouCartaDeCreditoPrincipalComSucesso) {
-                    reconciliarCartaPrincipalSAP(
-                        cartaDeCreditoPrincipal,
-                        respostaDeCartaDeCreditoPrincipal.obterDocEntry(), 
-                        respostaDeCartaDeCreditoPrincipal.obterTransNum()
-                    );
-
-                    cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
-                    cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
-                }
-
-                if (integrouCartaDeCreditoSecundariaComSucesso) {
-                    reconciliarCartaSecundariaSAP(
-                        cartaDeCreditoSecundaria,
-                        respostaDeCartaDeCreditoSecundaria.obterDocEntry(), 
-                        respostaDeCartaDeCreditoSecundaria.obterTransNum()
-                    );
-                }
-
-                repositorioDeCartaDeCredito.atualizar(cartaDeCredito.obterCartaDeCredito());
-
-                log.setCasoId(cartaDeCredito.obterIdDoCaso());
-
-                log.salvar();
-            } catch (Exception ex) {
-                log.setCasoId(cartaDeCredito.obterIdDoCaso());
-
-                log.excecao(ex);
-            }
-        }
-
-        private void reconciliarCartaPrincipalSAP(CriarCartaDeCredito cartaDeCreditoPrincipal, Integer docEntry, Integer transNum) {
-            ReconciliarCartaDeCredito reconciliarCartaPrincipal = cartaDeCreditoPrincipal.obterReconciliacao();
-
-            reconciliarCartaPrincipal.setSrcObjAbsCartaCredito(docEntry);
-            reconciliarCartaPrincipal.setTransId(transNum);
-            reconciliarCartaPrincipal.integrar(this.reconciliacaoSapCallOut);
-            //this.reconciliacaoSapCallOut.criar(reconciliarCartaPrincipal);
-        }
-
-        private void reconciliarCartaSecundariaSAP(CriarCartaDeCredito cartaDeCreditoSecundaria, Integer docEntry, Integer transNum) {
-            ReconciliarCartaDeCredito reconciliarCartaSecundaria = cartaDeCreditoSecundaria.obterReconciliacao();
-
-            reconciliarCartaSecundaria.setSrcObjAbsCartaCredito(docEntry);
-            reconciliarCartaSecundaria.setTransId(transNum);
-            reconciliarCartaSecundaria.setReconcileAmount(cartaDeCreditoSecundaria.obterPrecoUnitario());
-
-            //this.reconciliacaoSapCallOut.criar(reconciliarCartaSecundaria);
-            reconciliarCartaSecundaria.integrar(this.reconciliacaoSapCallOut);
-        }
-    }
-
-    private class CartaDeCreditoFactory {
-        private CartaDeCreditoWrapper cartaDeCredito;
-
-        private CartaDeCreditoFactory(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        private Boolean isReducao() {
-            return this.cartaDeCredito.obterOrigem() == CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
-        }
-
-        private Boolean isUpgradeDowngrade() {
-            String origem = this.cartaDeCredito.obterOrigem();
-            return origem == CartaDeCreditoPickListsValues.DOWNGRADE_PLANO || origem == CartaDeCreditoPickListsValues.UPGRADE_PLANO;
-        }
-
-        private Boolean isCancelamento(){
-            return this.cartaDeCredito.obterOrigem() == CartaDeCreditoPickListsValues.CANCELAMENTO;
-        }
-
-        public CriarCartaDeCredito criarPrincipal() {
-            CriarCartaDeCredito criarCartaDeCreditoReturn;
-
-            if(isReducao()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoReducaoDeDiariasPrincipal(this.cartaDeCredito);
-            }
-            else if (isUpgradeDowngrade()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoUpgradeDowngradePrincipal(this.cartaDeCredito);
-            }
-            else if (isCancelamento()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoCancelamentoPrincipal(this.cartaDeCredito);
-            }
-
-            return criarCartaDeCreditoReturn;
-        }
-
-        public CriarCartaDeCredito criarSecundaria() {
-            CriarCartaDeCredito criarCartaDeCreditoReturn;
-
-            if(isReducao()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoReducaoDeDiariasSecundaria(this.cartaDeCredito);
-            }
-            else if (isUpgradeDowngrade()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoUpgradeDowngradeSecundaria(this.cartaDeCredito);
-            }
-            else if (isCancelamento()) {
-                criarCartaDeCreditoReturn = new  CriarCartaDeCreditoCancelamentoSecundaria(this.cartaDeCredito);
-            }
-
-            return criarCartaDeCreditoReturn;
-        }
-    }
-
-    public class CartaDeCreditoWrapper {
-        private Carta_de_Credito__c cartaDeCredito;
-
-        public CartaDeCreditoWrapper (Carta_de_Credito__c cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public void definirDocEntrySAP (Integer docEntrySAP) {
-            cartaDeCredito.DocEntry_SAP__c = String.valueOf(docEntrySAP);
-        }
+    public CriarCartaDeCreditoSAPUseCase(Log log, TokenSAP token) {
+        if (log == null) {
+            this.log = new Log();
+            this.persistir = true;
+        } else { this.log = log; }
         
-        public void definirTransNumSAP (Integer transNum) {
-            cartaDeCredito.TransNum_SAP__c = String.valueOf(transNum);
-        }
+        this.token = token ?? new TokenSAP(this.log);
+        this.cartaCreditoRepo = new CartaDeCreditoRepository();
+        this.cartaCreditoSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
+    }
 
-        public String obterIdDoSAP () {
-            return cartaDeCredito.Conta__r.Id_SAP_txt__c ?? cartaDeCredito.Conta__r.Id_SAP__c;
-        }
+    public CriarCartaDeCreditoSAPUseCase(Id cartaCreditoId, Log log, TokenSAP token) {
+        this(log, token);
+        this.cartaCredito = this.cartaCreditoRepo.obterPorId(cartaCreditoId);
+        this.contaId = this.cartaCredito.Conta__c;
+    }
 
-        public Date obterDataDeEmissao () {
-            return cartaDeCredito.Data_de_emissao__c;
-        }
+    public CriarCartaDeCreditoSAPUseCase(Carta_de_Credito__c cartaDeCredito, Log log, TokenSAP token) {
+        this(log, token);
+        this.cartaCredito = cartaDeCredito;
+        this.contaId = this.cartaCredito.Conta__c;
+        System.debug('Entrei no construtor');
+    }
 
-        public Date obterDataDeValidade () {
-            return cartaDeCredito.Data_de_validade__c;
-        }
+    public CriarCartaDeCreditoSAPUseCase(Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
+        this(log, token);
+        this.itemDeManutencaoDiarias = itemDeManutencaoDiarias;
+        this.contaId = this.itemDeManutencaoDiarias.Conta__c;
+    }
 
-        public Decimal obterValorInicial () {
-            return cartaDeCredito.Valor_inicial__c;
+    public void executar() {
+        System.debug('Entrei no executar da use case');
+        try {
+            System.debug('Entrei no try da use case');
+            criarDevolucaoSaidaNoSAP();
+        } catch (Exception ex) {
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            if (this.persistir) {
+                this.log.setContaId(this.contaId);
+                this.log.salvar();
+            }
         }
+    }
 
-        public Decimal obterValorPago () {
-            return cartaDeCredito.Valor_pago__c;
-        }
+    private void criarDevolucaoSaidaNoSAP() {
+        System.debug('Entrei no criarDevolucaoSaidaNoSAP');
+        ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
-        public Decimal obterPrecoAbatidoDaAssinatura () {
-            return cartaDeCredito.Caso__r.Assinatura__r.UnitPrice_SAP__c;
-        }
+        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+        request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
 
-        public Decimal obterPrecoAbatidoDaAssinaturaCancelada () {
-            return cartaDeCredito.AssinaturaCancelada__r.Valor_Total_Liquido_da_Assinatura__c - cartaDeCredito.Valor_pago__c;
-        }
+        System.debug('Carta::: ' + this.cartaCredito);
 
-        public Decimal obterReconcileAmountSAP () {
-            return cartaDeCredito.ReconcileAmount_SAP__c;
-        }
-
-        public Decimal obterValorParcelaUnicaDasDiariasUtilizadas(){
-            return cartaDeCredito.Valor_diarias_utilizadas__c;
-        }
-
-        public Integer obterDocEntryDaLinhaDeCotacao () {
-            return Integer.valueOf(cartaDeCredito.Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c);
-        }
-
-        public Integer obterDocEntryDaLinhaDeCotacaoDaNovaAssinatura () {
-            return Integer.valueOf(cartaDeCredito.Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c);
-        }
-
-        public Integer obterTransNumDaLinhaDeCotacao () {
-            return Integer.valueOf(cartaDeCredito.Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c);
-        }
-
-        public Integer obterTransNumDaLinhaDeCotacaoDaNovaAssinatura () {
-            return Integer.valueOf(cartaDeCredito.Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.TransNum__c);
-        }
-
-        public Integer obterDocEntryDaParcelaUnicaDasDiariasUtilizadas () {
-            return Integer.valueOf(cartaDeCredito.DocEntry_para_diarias_utilzadas__c);
-        }
-
-        public Integer obterTransNumDaParcelaUnicaDasDiariasUtilizadas () {
-            return Integer.valueOf(cartaDeCredito.TransNum_para_diarias_utilzadas__c);
-        }
-
-        public String obterOrigem () {
-            return cartaDeCredito.Origem__c;
-        }
-
-        public Id obterIdDoCaso () {
-            return cartaDeCredito.Caso__c;
-        }
-
-        public Id obterIdDaCarta () {
-            return cartaDeCredito.Id;
-        }
-
-        public Decimal obterValorDaParcelaUnicaDaMulta () {
-            
-            return cartaDeCredito.Valor_total_multas__c;
-        }
-
-        public Carta_de_Credito__c obterCartaDeCredito () {
-            return cartaDeCredito;
-        }
-
-        public Boolean temDiariasUtilizadas() {
-            return cartaDeCredito.Valor_diarias_utilizadas__c != null && cartaDeCredito.Valor_diarias_utilizadas__c > 0;
-        }
-
-        public Boolean possuiMultas() {
-            return cartaDeCredito.Valor_total_multas__c != null && cartaDeCredito.Valor_total_multas__c > 0;
-        }
+        if (this.cartaCredito != null) {
+            if (this.itensValoresPagos.isEmpty()) {
+                item.UnitPrice = this.cartaCredito.Valor_inicial__c;
+                item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
+                item.AgreementNo = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+                item.CostingCode2 = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
+                request.DocumentLines.add(item);    
+            } else { // utilizado para informar os itens de valores pagos da carta de cancelamento
+                for (Item_de_manutencao__c imValorPago : this.itensValoresPagos) {
+                    if (String.isEmpty(request.Comments)) {
+                        request.Comments = imValorPago.Assinatura__r.Name;
+                    } else {
+                        request.Comments += '\r';
+                        request.Comments += imValorPago.Assinatura__r.Name;
+                    }
         
-        public Boolean possuiCredito (){
-            return (cartaDeCredito.Valor_pago__c - cartaDeCredito.Valor_diarias_utilizadas__c) > 0;
-        }
-
-        public Decimal obterCreditoRestante (){
-            return cartaDeCredito.Valor_pago__c - cartaDeCredito.Valor_diarias_utilizadas__c;
-        }
-
-        public String obterTransNumDaParcelaUnicaDaMulta() {
-            return cartaDeCredito.TransNum_para_multa__c;
-        } 
-
-        public String obterDocEntryDaParcelaUnicaDaMulta() {
-            return cartaDeCredito.DocEntry_para_multa__c;
-        } 
-
-        public string obterDocEntryDaAssinaturaCancelada() {
-            return cartaDeCredito.AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c;
-        } 
-
-        public String obterTransNumDaAssinaturaCancelada(){
-            return cartaDeCredito.AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.TransNum__c;
-        } 
-    }
-
-    public abstract class CriarCartaDeCredito implements CriarCartaDeCreditoSAPCallout.ComandoInterface {
-        protected CartaDeCreditoWrapper cartaDeCredito;
-
-        public String obterCardCode () {
-            return cartaDeCredito.obterIdDoSAP();
-        }
-
-        public Date obterDataDeEmissao () {
-            return cartaDeCredito.obterDataDeEmissao();
-        }
-
-        public Date obterDataDeValidade () {
-            return cartaDeCredito.obterDataDeValidade();
-        }
-
-        public String obterTextoLivre () {
-            String modeloDoTextoLivre = obterModeloDeTextoLivre();
-
-            return String.format(modeloDoTextoLivre, new String[] {
-                cartaDeCredito.obterIdDoSAP()
-            });
-        }
-
-        public abstract Decimal obterPrecoUnitario();
-        protected abstract String obterModeloDeTextoLivre();
-        public abstract ReconciliarCartaDeCredito obterReconciliacao();
-    }
-
-    public class CriarCartaDeCreditoReducaoDeDiariasPrincipal extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoReducaoDeDiariasPrincipal (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Carta de crédito do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterValorInicial();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoReducaoDeDiariasPrincipal(this.cartaDeCredito);
-        }
-    }
-
-    public class CriarCartaDeCreditoUpgradeDowngradePrincipal extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoUpgradeDowngradePrincipal (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Carta de crédito do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterValorInicial();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoUpgradeDowngradePrincipal(this.cartaDeCredito);
-        }
-    }
-
-    public class CriarCartaDeCreditoReducaoDeDiariasSecundaria extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoReducaoDeDiariasSecundaria (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Abatimento por redução de diárias do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterPrecoAbatidoDaAssinatura();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria(this.cartaDeCredito);
-        }
-    }
-
-    public class CriarCartaDeCreditoUpgradeDowngradeSecundaria extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoUpgradeDowngradeSecundaria (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Abatimento por mudança de categoria do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterPrecoAbatidoDaAssinatura();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria(this.cartaDeCredito);
-        }
-    }
-
-    public class CriarCartaDeCreditoCancelamentoPrincipal extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoCancelamentoPrincipal (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Carta de crédito do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterValorPago();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoCancelamentoPrincipal(this.cartaDeCredito, new ReconciliarCartaDeCreditoCancelamentoPrincipalMulta(this.cartaDeCredito));
-        }
-    }
-
-    public class CriarCartaDeCreditoCancelamentoSecundaria extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoCancelamentoSecundaria (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Abatimento por cancelamento de assinatura do cliente {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterPrecoAbatidoDaAssinaturaCancelada();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoCancelamentoSecundaria(this.cartaDeCredito);
-        }
-    }
-
-
-    //Classes de Reconciliação
-
-    public abstract class ReconciliarCartaDeCredito implements ReconciliacaoSAPCallOut.ComandoInterface {
-        protected CartaDeCreditoWrapper cartaDeCredito;
-        protected Integer srcObjAbsCartaDeCredito;
-        protected Integer transId;
-        protected Decimal reconcileAmount;
-
-        public void setSrcObjAbsCartaCredito(Integer srcObjAbsCartaDeCredito) {
-            this.srcObjAbsCartaDeCredito = srcObjAbsCartaDeCredito;
-        }
-
-        public void setTransId(Integer transId) {
-            this.transId = transId;
-        }
-
-        public void setReconcileAmount(Decimal reconcileAmount) {
-            this.reconcileAmount = reconcileAmount;
-        }
-
-        public String getShortName() {
-            return this.cartaDeCredito.obterIdDoSAP();
-        }
-
-        public virtual Integer getSrcObjAbsParcelaUnica() {
-            return this.cartaDeCredito.obterDocEntryDaLinhaDeCotacao();
-        }
-
-        public Integer getSrcObjAbsCartaCredito() {
-            return this.srcObjAbsCartaDeCredito;
-        }
-
-        public virtual Integer getTransIdParcelaUnica() {
-            return this.cartaDeCredito.obterTransNumDaLinhaDeCotacao();
-        }
-
-        public Integer getTransIdCartaCredito() {
-            return this.transId;
-        }
-
-        public virtual Decimal getReconcileAmount() {
-            return this.cartaDeCredito.obterReconcileAmountSAP()?.setScale(2);
-        }
-
-        public abstract void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout);
-    }
-
-    public class ReconciliarCartaDeCreditoReducaoDeDiariasPrincipal extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoReducaoDeDiariasPrincipal(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
-    }
-
-    public class ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Decimal getReconcileAmount() {
-            return this.reconcileAmount;
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
-    }
-
-    public class ReconciliarCartaDeCreditoUpgradeDowngradePrincipal extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoUpgradeDowngradePrincipal(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Integer getSrcObjAbsParcelaUnica() {
-            return this.cartaDeCredito.obterDocEntryDaLinhaDeCotacaoDaNovaAssinatura();
-        }
-
-        public override Integer getTransIdParcelaUnica() {
-            return this.cartaDeCredito.obterTransNumDaLinhaDeCotacaoDaNovaAssinatura();
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
-    }
-
-    public class ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Decimal getReconcileAmount() {
-            return this.reconcileAmount;
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
-    }
-
-    public class ReconciliarCartaDeCreditoCancelamentoPrincipal extends ReconciliarCartaDeCredito {
-        private ReconciliarCartaDeCredito reconciliacaoMulta;
-
-        public ReconciliarCartaDeCreditoCancelamentoPrincipal(CartaDeCreditoWrapper cartaDeCredito, ReconciliarCartaDeCredito reconciliacaoMulta) {
-            this.cartaDeCredito = cartaDeCredito;
-            this.reconciliacaoMulta = reconciliacaoMulta;
-        }
-
-        public override Integer getSrcObjAbsParcelaUnica() {
-            return this.cartaDeCredito.obterDocEntryDaParcelaUnicaDasDiariasUtilizadas();
-        }
-
-        public override Integer getTransIdParcelaUnica() {
-            return this.cartaDeCredito.obterTransNumDaParcelaUnicaDasDiariasUtilizadas();
-        }
-
-        public override Decimal getReconcileAmount() {
-            if(this.cartaDeCredito.obterValorPago() >= this.cartaDeCredito.obterValorParcelaUnicaDasDiariasUtilizadas()){
-                return this.cartaDeCredito.obterValorParcelaUnicaDasDiariasUtilizadas();
+                    item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+                    item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
+                    item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
+                    item.UnitPrice = imValorPago.ValorTotal__c;
+                    item.Quantity = 1;
+                    item.CostingCode = imValorPago.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString();
+                    item.AgreementNo = imValorPago.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+                    item.CostingCode2 = imValorPago.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
+                    request.DocumentLines.add(item);
+                }   
             }
-            return this.cartaDeCredito.obterValorPago();
+
+            request.JournalMemo = String.format('Crédito gerado por manutenção de assinatura [{0}]', new String[] { this.cartaCredito.Caso__r.Assunto_do_Caso__c });
+            request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
+            request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
+            request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
+        } else if (this.itemDeManutencaoDiarias != null) {
+            request.JournalMemo = String.format('Estorno de {0} diária(s) gerado por manutenção de assinatura - {1} [{2}]', 
+                                                new String[] { 
+                                                    this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(),
+                                                    this.itemDeManutencaoDiarias.Assinatura__r.Name,
+                                                    this.itemDeManutencaoDiarias.Assunto__r.Name
+                                                });
+            request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
+            request.DocDate = String.valueOf(Date.today());
+            request.DocDueDate = String.valueOf(Date.today());
+            request.ControlAccount = null;
+
+            // item do estorno das diarias reduzidas proporcional
+            item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+            item.UnitPrice = this.itemDeManutencaoDiarias.ValorProporcional__c / this.itemDeManutencaoDiarias.Quantidade__c;
+            item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
+            item.Usage = usagesSAP.UsageVendaPadrao__c.intValue();
+            item.AgreementNo = this.itemDeManutencaoDiarias.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+            item.CostingCode2 = this.itemDeManutencaoDiarias.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
+            request.DocumentLines.add(item);
         }
 
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            if(cartaDeCredito.temDiariasUtilizadas()) {
-                callout.criar(this);
-            }
-            if(cartaDeCredito.possuiMultas() &&  cartaDeCredito.possuiCredito()) {
-                reconciliacaoMulta.setSrcObjAbsCartaCredito(srcObjAbsCartaDeCredito);
-                reconciliacaoMulta.setTransId(transId);
-                reconciliacaoMulta.integrar(callout);
+        System.debug('Request::: ' + request);
+        
+        executarIntegracaoDeCreditNotes(request);
+    }
+
+    private void executarIntegracaoDeCreditNotes(CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicao) {
+        System.debug('Entrei no executarIntegracaoDeCreditNotes');
+        CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(requisicao);
+        System.debug('Response::: ' + response);
+
+        if (response.obterDocEntry() != null) {
+            if (this.cartaCredito != null) {
+                this.cartaCredito.DocEntry_SAP__c = response.obterDocEntry().toString();
+                this.cartaCredito.TransNum_SAP__c = response.obterTransNum().toString();
+                this.cartaCredito.Criado_No_SAP__c = true;
+
+                if (this.persistir) this.cartaCreditoRepo.atualizar(this.cartaCredito);
+            } else if (this.itemDeManutencaoDiarias != null) {
+                this.itemDeManutencaoDiarias.DocEntry__c = response.obterDocEntry().toString();
+                this.itemDeManutencaoDiarias.DocNum__c = response.obterDocNum().toString();
+                this.itemDeManutencaoDiarias.TransNum__c = response.obterTransNum().toString();
             }
         }
     }
 
-    public class ReconciliarCartaDeCreditoCancelamentoPrincipalMulta extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoCancelamentoPrincipalMulta(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Integer getSrcObjAbsParcelaUnica() {
-            return Integer.valueOf(this.cartaDeCredito.obterDocEntryDaParcelaUnicaDaMulta());
-        }
-
-        public override Integer getTransIdParcelaUnica() {
-            return Integer.valueOf(this.cartaDeCredito.obterTransNumDaParcelaUnicaDaMulta());
-        }
-
-        public override Decimal getReconcileAmount() {
-            if(this.cartaDeCredito.obterCreditoRestante() >= this.cartaDeCredito.obterValorDaParcelaUnicaDaMulta()){
-                return this.cartaDeCredito.obterValorDaParcelaUnicaDaMulta();
-            }
-            return this.cartaDeCredito.obterCreditoRestante();
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
+    public Carta_de_Credito__c obterCartaDeCreditoAtualizada() {
+        return this.cartaCredito;
     }
 
-    public class ReconciliarCartaDeCreditoCancelamentoSecundaria extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoCancelamentoSecundaria(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Integer getSrcObjAbsParcelaUnica() {
-            return Integer.valueOf(this.cartaDeCredito.obterDocEntryDaAssinaturaCancelada());
-        }
-
-        public override Integer getTransIdParcelaUnica() {
-            return Integer.valueOf(this.cartaDeCredito.obterTransNumDaAssinaturaCancelada());
-        }
-
-        public override Decimal getReconcileAmount() {
-           return cartaDeCredito.obterPrecoAbatidoDaAssinaturaCancelada();
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
+    public void definirItensDeValoresPagosParaCartaDeCancelamento(List<Item_de_manutencao__c> itensValoresPagos) {
+        this.itensValoresPagos = itensValoresPagos;
     }
 }

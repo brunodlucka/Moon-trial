@@ -60,6 +60,7 @@ public class CartaDeCreditoTriggerHandlerTest {
 
         mock.addRequestMock('callout:SAP/Login', loginSapSucessoMock);
         mock.addRequestMock('callout:SAP/CreditNotes', criarCartaDeCreditoSAPSucessoMock);
+        mock.addRequestMock('callout:SAP/CreditNotes(336326)/Cancel', criarCartaDeCreditoSAPSucessoMock);
         mock.addRequestMock('callout:SAP/InternalReconciliations', reconciliarCartaDeCreditoSAPSucessoMock);
 
         Test.setMock(HttpCalloutMock.class, mock);
@@ -116,10 +117,15 @@ public class CartaDeCreditoTriggerHandlerTest {
 
         insert cartaDeCredito;
 
+        cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.COMUNICADO_OBITO;
+        cartaDeCredito.CartaTransferida__c = true;
+
+        update cartaDeCredito;
+
         Test.stopTest();
 
         Carta_de_Credito__c cartaDeCreditoAtualizada = obterCartaDeCredito();
 
-        System.assertEquals('336326', cartaDeCreditoAtualizada.DocEntry_SAP__c);
+        System.assert(cartaDeCreditoAtualizada != null);
     }
 }

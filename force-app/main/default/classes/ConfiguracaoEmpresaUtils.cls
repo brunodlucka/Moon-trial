@@ -44,6 +44,9 @@ public class ConfiguracaoEmpresaUtils {
     private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
     private static final String CODIGO_OPTANTE_BRADESCO = 'CodigoOptanteBradesco';
     private static final String DIAS_OPORTUNIDADE_PENDENTE = 'DiasOportunidadePendente';
+    private static final String PRODUTO_MULTA_CANCELAMENTO = 'ProdutoMultaCancelamentoIdVindi';
+    private static final String PRODUTO_DIARIAS_UTILIZADAS = 'ProdutoDiariasUtilizadasIdVindi';
+    private static final String PRODUTO_CREDITO_VALORPAGO = 'ProdutoCreditoValorPagoIdVindi';
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -223,5 +226,20 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterDiasOportunidadePendente() {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_OPORTUNIDADE_PENDENTE)?.Valor__c);
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static String obterProdutoMultaCancelamentoIdVindi(){
+        return Empresa__c.getInstance(PRODUTO_MULTA_CANCELAMENTO)?.Valor__c;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static String obterProdutoDiariasUtilizadasIdVindi(){
+        return Empresa__c.getInstance(PRODUTO_DIARIAS_UTILIZADAS)?.Valor__c;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static String obterProdutoCreditoValorPagoIdVindi(){
+        return Empresa__c.getInstance(PRODUTO_CREDITO_VALORPAGO)?.Valor__c;
     }
 }

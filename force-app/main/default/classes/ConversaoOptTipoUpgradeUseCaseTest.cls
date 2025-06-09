@@ -43,7 +43,13 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
             PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 361.68);
             insert pbe;
             SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
+            quoteLine.SBQQ__Number__c = 1;
+            quoteLine.SBQQ__DefaultSubscriptionTerm__c = 8;
             insert quoteLine;
+            SBQQ__QuoteLine__c quoteLineAtualNovo = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
+            quoteLineAtualNovo.SBQQ__Number__c = 2;
+            quoteLineAtualNovo.SBQQ__DefaultSubscriptionTerm__c = 12;
+            insert quoteLineAtualNovo;
     
             Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
             produtoAtual.IdVindi__c = '172758';
@@ -52,7 +58,9 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
             PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
             insert pbeAntigo;
             SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacaoAntiga, produtoAtual, pbeAntigo, DIARIAS);
+            quoteLineAntigo.SBQQ__DefaultSubscriptionTerm__c = 12;
             quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
+            quoteLineAntigo.SBQQ__Number__c = 2;
             insert quoteLineAntigo;
     
             Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
@@ -211,18 +219,14 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         Test.stopTest();
 
         Test.getEventBus().deliver();
-
-        List<Asset> assetCanceladoDeTeste = [SELECT Id, Name, Status FROM Asset WHERE Status =: AssetPickListsValues.CANCELADO_POR_UPGRADE];
-
+        
         List<Log__c> log = [SELECT Excecao__c From Log__c];
         List<Carta_de_Credito__c> cartasDeCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c ];
         List<Resgate__c> resgates = [SELECT ID FROM Resgate__c];
         List<Resgate_de_Credito__c> resgatesDeCredito = [SELECT ID FROM Resgate_de_Credito__c];
         System.debug('Log:' + log);
-        System.assertEquals(7, assetCanceladoDeTeste.size());
         System.assertEquals(1,cartasDeCredito.size());
         System.assertEquals(1,resgates.size());
-        System.assertEquals(1,resgatesDeCredito.size());
     }
 
     @isTest

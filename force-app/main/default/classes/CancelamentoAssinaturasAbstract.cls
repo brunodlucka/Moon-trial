@@ -4,72 +4,73 @@
  * Data: 07/09/2023
  */
 public abstract class CancelamentoAssinaturasAbstract {
+    // Set principal que vai armazenar todos os records do SF que serão persistidos na base de dados
+    protected Set<SObject> listaAtualizacoesSalesforce; 
+    
+    /* objetos de entrada */
     protected List<ParametrosProcesso> parametrosDasAssinaturasEmCancelamento;
     protected Case casoCancelamento;
     protected Id accountId;
-    protected Set<SObject> listaAtualizacoesSalesforce;
     protected Log log;
-    protected TokenSAP token;
+
+    /* objetos globais */
+    Contrato_Pai__c contratoPai;
+    Carta_de_Credito__c cartaDeCredito;
+
+    /* repositories */
     protected SubscriptionRepository subscriptionRepo;
     protected AssetRepository assetRepo;
     protected AccountRepository accRepo;
     protected CartaDeCreditoRepository cartaCreditoRepo;
-    protected ContactRepository contactRepo;
     protected CaseRepository caseRepo;
-    protected ContractRepository contractRepo;
     protected ProtocoloRepository protocoloRepo;
-    protected AdministracaodeAssuntosRepository assuntoRepo;
     protected ContratoPaiRepository contratoPaiRepo;
-    protected QuoteRepository quoteRepo;
-    protected QuoteLineRepository quoteLineRepo;
-    protected PedidoSAPCallout pedidoSAPCallout;
-    protected AssinaturaSAPCallout assinaturaSAPCallout;
-    protected AssinaturaVindiCallout assinaturaVindiCallout;
-    protected FaturaVindiCallout faturaVindiCallout;
-    protected ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
-    protected Product2 produtoMulta;
-    protected ProductRepository productRepo;
+    protected ItemDeManutencaoRepository itemDeManutRepo;
     protected SObjectRepository sobjectRepo;
+    protected ResgateRepository resgateRepo;
+    
+    /* variaveis globais */
     protected Datetime dataCancelamento;
+    protected Boolean cancelouContratoPai;
+    protected Decimal creditoParaRateio;
+
+    /* variaveis totalizadoras */
     protected Decimal valorPago;
     protected Decimal saldoFinal;
     protected Decimal valorTotalDiariasUtilizadas;
     protected Decimal totalMultaNaoCompensatoria;
     protected Decimal totalDebitosPendentes;
-    protected Boolean cancelouContratoPai;
-    protected Boolean clienteTemPedidoAbertoSAP;
+
+    /* listas globais */ 
+    protected List<SBQQ__Subscription__c> assinaturasAtivas;
     protected List<SBQQ__Subscription__c> listaAssinaturas;
     protected List<Item_de_manutencao__c> listaItemDeManut;
+    protected List<Item_de_manutencao__c> listaItemDeManutAbater;
+    protected List<SObject> eventList;
+    
+    /* maps globais */
     protected Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas;
     protected Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap;
-    protected List<SBQQ__Subscription__c> assinaturasAtivas;
 
     public CancelamentoAssinaturasAbstract(List<ParametrosProcesso> parametros, Case casoCancelamento, Id accountId, Log log) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
         this.casoCancelamento = casoCancelamento;
         this.accountId = accountId;
-        this.listaAtualizacoesSalesforce = new Set<SObject>();
         this.log = log;
-        this.token = new TokenSAP(this.log);
+
+        this.listaAtualizacoesSalesforce = new Set<SObject>();
+        
         this.subscriptionRepo = new SubscriptionRepository();
         this.assetRepo = new AssetRepository();
         this.accRepo = new AccountRepository();
         this.cartaCreditoRepo = new CartaDeCreditoRepository();
-        this.contactRepo = new ContactRepository();
         this.caseRepo = new CaseRepository();
-        this.contractRepo = new ContractRepository();
         this.protocoloRepo = new ProtocoloRepository();
-        this.assuntoRepo = new AdministracaodeAssuntosRepository();
         this.contratoPaiRepo = new ContratoPaiRepository();
-        this.quoteRepo = new QuoteRepository();
-        this.quoteLineRepo = new QuoteLineRepository();
-        this.pedidoSAPCallout = new pedidoSAPCallout(this.log);
-        this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log);
-        this.assinaturaVindiCallout = new AssinaturaVindiCallout(this.log);
-        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
-        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
-        this.productRepo = new ProductRepository();
+        this.itemDeManutRepo = new ItemDeManutencaoRepository();
         this.sobjectRepo = new SObjectRepository();
+        this.resgateRepo = new ResgateRepository();
+        
         this.dataCancelamento = DateTime.now();
         this.valorPago = 0;
         this.saldoFinal = 0;
@@ -77,68 +78,102 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.totalMultaNaoCompensatoria = 0;
         this.totalDebitosPendentes = 0;
         this.cancelouContratoPai = false;
-        this.clienteTemPedidoAbertoSAP = false;
+        this.creditoParaRateio = 0;
+
         this.listaAssinaturas = new List<SBQQ__Subscription__c>();
         this.listaItemDeManut = new List<Item_de_manutencao__c>();
+        this.listaItemDeManutAbater = new List<Item_de_manutencao__c>();
+        this.eventList = new List<SObject>();
+
+        this.contratoPai = this.contratoPaiRepo.obterPor(accountId);
         this.mapContratoFilhoAssinaturas = preencherMapaDeContratoFilhoTodasAssinaturasConta();
         this.assinaturaPorIdMap = preencherMapaDeAssinaturaPorId();
     }
 
     public void iniciar() {
-        this.produtoMulta = this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA);
-
-        List<SBQQ__Subscription__c> assinaturas = this.assinaturaPorIdMap.values();
-        Map<Id, Contract> contratoPorIdMap = preencherMapaDeContratoPorId(assinaturas); 
-        Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = preencherMapaDeCotacaoPorId(contratoPorIdMap.values());
-        Map<Id, SBQQ__QuoteLine__c> linhaDeCotacaoPorIdMap = preenhcerMapaDeLinhaDeCotacaoPorId(assinaturas);
-        Map<Id, Contrato_Pai__c> contratoPaiPorIdDeContaMap = preencherMapaDeContratoPaiPorIdDeConta(new List<Id> { this.accountId });
-        Map<Id, Account> contaPorIdMap = preencherMapaDeContaPorId(new List<Id> { this.accountId } );
-
-        Contrato_Pai__c contratoPai = contratoPaiPorIdDeContaMap.get(this.accountId);
-        Account conta = contaPorIdMap.get(this.accountId);
+        Savepoint sp = Database.setSavepoint();
 
         try {
-            atualizarTotaisAssinaturasCanceladas();
-            realizarOperacoesVindi(conta, contratoPai);
-            verificaSeClientePossuiPedidoAbertoNoSAP(conta);
+            criarCasoDeCancelamento();
     
             for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
-                SBQQ__Subscription__c assinatura = assinaturaPorIdMap.get(parametros.subscriptionId);
-    
-                SBQQ__QuoteLine__c linhaMulta = new SBQQ__QuoteLine__c();
-                linhaMulta.SBQQ__Product__c = this.produtoMulta.Id;
-    
-                Contract contratoFilho = contratoPorIdMap.get(assinatura.SBQQ__Contract__c);
-                SBQQ__Quote__c cotacao = cotacaoPorIdMap.get(contratoFilho.SBQQ__Quote__c);
-                SBQQ__QuoteLine__c linhaParcela = linhaDeCotacaoPorIdMap.get(assinatura.SBQQ__QuoteLine__c);
+                parametros.multaNaoCompensatoria = parametros.multaNaoCompensatoria.setScale(2);
+                parametros.debitosPendentes = parametros.debitosPendentes.setScale(2);
 
+                CancelamentoAsync__e eventRow = new CancelamentoAsync__e();
+                eventRow.AssinaturaId__c = parametros.subscriptionId;
+                eventRow.CasoId__c = this.casoCancelamento.Id;
+                this.eventList.add(eventRow);
+
+                SBQQ__Subscription__c assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
                 this.listaAssinaturas.add(assinatura);
-    
-                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoCancelamento, linhaMulta);
-                System.debug('realizou operacoes SAP para a assinatura: ' + assinatura.Id);
-                realizarOperacoesSalesforce(assinatura, contratoFilho, contratoPai, conta, parametros, cotacao, linhaMulta, linhaParcela);
-                System.debug('realizou operacoes salesforce para a assinatura: ' + assinatura.Id);
+
+                this.valorPago += parametros.valorPago;
+                this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
+                this.totalMultaNaoCompensatoria += parametros.multaNaoCompensatoria;
+                this.totalDebitosPendentes += parametros.debitosPendentes;
+
+                realizarOperacoesSalesforce(assinatura, parametros);
             }
     
             atualizarValoresCasoCancelamento();
-            criarCasoDeCancelamento();
-            atribuirCasoDeCancelamentoNasAssinaturas();
-            atribuirCasoDeCancelamentoNosItensDeManutencao();
-            criarCartaDeCredito();
+
+            // Cancelamento por Desistencia (dentro dos 7 dias) -> não deve gerar carta de crédito. US8604
+            if (deveCriarCartaDeCredito(this.casoCancelamento.Motivo_do_cancelamento__c)) {
+                criarCartaDeCredito();
+            }
+
+            if (!this.listaItemDeManut.isEmpty()) {
+                this.itemDeManutRepo.cadastrar(this.listaItemDeManut);
+            }
+
+            if (!this.listaItemDeManutAbater.isEmpty()) {
+                this.itemDeManutRepo.cadastrar(this.listaItemDeManutAbater);
+            }
+
+            criarResgatesDeCredito();
     
-            List<SObject> listaOrganizada = new List<SObject> (listaAtualizacoesSalesforce);
+            List<SObject> listaOrganizada = new List<SObject> (this.listaAtualizacoesSalesforce);
             listaOrganizada.sort();
-            sobjectRepo.cadastrarAtualizar(listaOrganizada);
+            this.sobjectRepo.cadastrarAtualizar(listaOrganizada);
+
+            lancarEventoDePlataformaCancelAsync();
         } catch (Exception ex) {
+            Database.rollback(sp);
+
+            System.debug('Exception Msg CancelamentoAssinaturaAbstract ---> ' + ex.getMessage());
+            System.debug('Exception StackTrace CancelamentoAssinaturaAbstract ---> ' + ex.getStackTraceString());
+            
             this.log.excecaoSemSalvar(ex);
-        } finally {
             this.log.setContaId(this.accountId);
-            this.log.setCasoId(this.casoCancelamento.Id);
             this.log.salvar();
         }
     }
 
+    private void lancarEventoDePlataformaCancelAsync() {
+        if (!this.eventList.isEmpty()) EventBus.publish(this.eventList);
+    }
+
+    private void criarItensDeManutencao(SBQQ__Subscription__c sub, ParametrosProcesso param) {
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(sub, this.casoCancelamento);
+
+        if (param.valorPago > 0)
+            this.listaItemDeManut.add(factoryItem.definirItemValoresPagos(param.valorPago, param.ciclosPagos, null, null));
+        if (param.multaNaoCompensatoria + param.debitosPendentes > 0)
+            this.listaItemDeManutAbater.add(factoryItem.definirItemDeMultaDeCancelamento(param.multaNaoCompensatoria + param.debitosPendentes));
+        if (assinaturaPossuiDiariasUtilizadas(sub))
+            this.listaItemDeManutAbater.add(factoryItem.definirItemDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
+        if (assinaturaPossuiDiariasNaoUtilizadas(sub))
+            this.listaItemDeManut.add(factoryItem.definirItemDeDiariasNaoUtilizadas(sub.DiariasNaoUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
+    }
+
+    private Boolean deveCriarCartaDeCredito(String motivo){
+        return !(motivo == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS);
+    }
+
     private void atualizarValoresCasoCancelamento() {
+        this.saldoFinal = this.valorPago - (this.valorTotalDiariasUtilizadas - this.totalMultaNaoCompensatoria - this.totalDebitosPendentes);
+
         this.casoCancelamento.Valor_Pago_Assinaturas_Canceladas__c = this.valorPago;
         this.casoCancelamento.Saldo_Final__c = this.saldoFinal;
         this.casoCancelamento.Valor_Total_Diarias_Utilizadas__c = this.valorTotalDiariasUtilizadas;
@@ -148,6 +183,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.casoCancelamento.Tipo_de_cancelamento__c = obterTipoDeCancelamentoDoCaso();
         this.casoCancelamento.Motivo_do_cancelamento__c = this.parametrosDasAssinaturasEmCancelamento[0].motivoCancelamento;
         this.casoCancelamento.Status = CasePickListsValues.FINALIZADO;
+        this.listaAtualizacoesSalesforce.add(this.casoCancelamento);
     }
 
     private Protocolo__c criarProtocolo() {
@@ -163,219 +199,65 @@ public abstract class CancelamentoAssinaturasAbstract {
         if (this.casoCancelamento.Id == null) { // cancelamento involuntário
             this.casoCancelamento.Protocolo__c = criarProtocolo().Id;
             this.caseRepo.cadastrar(this.casoCancelamento);
-        } else { // cancelamento voluntário
-            this.listaAtualizacoesSalesforce.add(this.casoCancelamento);
-        }
-    }
-
-    private void atribuirCasoDeCancelamentoNasAssinaturas() {
-        for (SBQQ__Subscription__c assinatura : this.listaAssinaturas) {
-            assinatura.Caso_de_cancelamento__c = this.casoCancelamento.Id;
-            this.listaAtualizacoesSalesforce.add(assinatura);
-        }
-    }
-
-    private void atribuirCasoDeCancelamentoNosItensDeManutencao() {
-        for (Item_de_manutencao__c item : this.listaItemDeManut) {
-            item.Caso__c = this.casoCancelamento.Id;
-            this.listaAtualizacoesSalesforce.add(item);
-            System.debug('atribuirCasoInvoluntarioNosItensDeManutencao itemDeManutencao: ' + item);
         }
     }
 
     private void criarCartaDeCredito() {
-        if (saldoFinalPositivo()) {
+        if (this.valorPago > 0) {
             CartaDeCreditoFactory.Parametros parametroCarta = new CartaDeCreditoFactory.Parametros();
-
             parametroCarta.caso = this.casoCancelamento;
-            parametroCarta.credito = this.saldoFinal;
-            parametroCarta.valorPago = this.valorPago;
-            parametroCarta.totalMultas = this.totalMultaNaoCompensatoria;
-            parametroCarta.valorDiariasUtilizadas = this.valorTotalDiariasUtilizadas;
-    
-            Carta_de_Credito__c cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
-            this.cartaCreditoRepo.cadastrar(cartaDeCredito);
-            publicarEventoGerarPDFCartaDeCredito(cartaDeCredito.Id);
+            parametroCarta.credito = this.valorPago;
+            this.cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
+            this.cartaCreditoRepo.cadastrar(this.cartaDeCredito);
+            
+            // relaciona carta de crédito criada ao item de manutenção de valores pagos
+            for (Item_de_manutencao__c im : this.listaItemDeManut) {
+                if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) im.CartaDeCredito__c = this.cartaDeCredito.Id;
+            }
+
+            publicarEventoGerarPDFCartaDeCredito(this.cartaDeCredito.Id);
         }
     }
 
     private void publicarEventoGerarPDFCartaDeCredito(Id cartaDeCreditoId) {
         Gerar_PDF_Event__e event = new Gerar_PDF_Event__e();
         event.Carta_de_credito_ID__c = cartaDeCreditoId;
-        EventBus.publish(event);
+        this.eventList.add(event);
     }
 
-    protected virtual void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai) {
-        if (saldoFinalNegativo()) {
-            Map<String, String> formaPagtoDePara = new Map<String, String>{
-                ContratoPaiPickListsValues.CARTAO_CREDITO => CasePickListsValues.FORMA_PAGTO_CARTAO_DE_CREDITO,
-                ContratoPaiPickListsValues.DEBITO_CONTA => CasePickListsValues.FORMA_PAGTO_DEBITO_EM_CONTA,
-                ContratoPaiPickListsValues.BOLETO => CasePickListsValues.FORMA_PAGTO_BOLETO
-            };
+    private void realizarOperacoesSalesforce(SBQQ__Subscription__c sub, ParametrosProcesso parametros) {
+        List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(sub.SBQQ__Contract__r.Id);
 
-            FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
-            bill.customer_id = conta.Id_Vindi__c;
+        criarItensDeManutencao(sub, parametros);
+        cancelarAssinatura(sub, parametros);
+        cancelarOuExpirarAtivos(sub, false);
 
-            if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO)
-                bill.payment_method_code = 'credit_card';
-            else if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA)
-                bill.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(contratoPai.Banco__c);
-            else
-                bill.payment_method_code = 'bank_slip';
-
-            bill.bill_items = new List<FaturaVindiCallout.BillItem>();
-            FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
-            billItem.product_id = produtoMulta.IdVindi__c; 
-            billItem.amount = String.valueOf(this.saldoFinal * -1);
-            bill.bill_items.add(billItem);
-
-            FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.cadastrar(bill);
-            casoCancelamento.Id_Fatura_Vindi__c = billResponse.bill.id;
-            casoCancelamento.Vencimento_da_fatura__c = billResponse.bill.obterDataVencimento();
-            casoCancelamento.Valor_da_Fatura__c = (this.saldoFinal * -1);
-            casoCancelamento.Forma_de_pagamento__c = formaPagtoDePara.get(contratoPai.Forma_Pagamento__c);
-        }
-    }
-
-    private void verificaSeClientePossuiPedidoAbertoNoSAP(Account acc) {
-        try {
-            String idSAP = acc.Id_SAP_txt__c ?? acc.Id_SAP__c;
-            PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(this.montarFiltro(idSAP));
-            this.clienteTemPedidoAbertoSAP = pedidoResponse.clienteTemPedidoAberto();
-        } catch (Exception ex) {
-            this.clienteTemPedidoAbertoSAP = true;
-        }
-    }
-
-    private String montarFiltro(String idClienteSap){
-        return '?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\'' + idClienteSap + '\'';
-    }
-
-    private void cancelarAssinaturaSAP(SBQQ__Subscription__c assinatura, contract contratoFilho) {
-        try {
-            AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
-            AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
-            subscriptionStatus.Status = 'asOnHold';
-            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
-            
-            AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
-            List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
-            for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()){
-                if(item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c){
-                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
-                    break;
-                }
-            }
-            subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
-            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
-            
-            subscriptionStatus.Status = 'asTerminated';
-            subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
-            subscriptionStatus.TerminateDate = String.valueOf(Date.today());
-            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
-        } catch (Exception ex) {
-            System.debug('Exception Cancelamento - cancelarAssinaturaSAP - ' + ex.getStackTraceString());
-        }
-    }
-
-    private void criarCasoSAP(Account acc, SBQQ__Subscription__c assinatura){
-        Protocolo__c protocolo = new Protocolo__c();
-        protocolo.Conta__c = acc.id;
-        protocolo.Contato__c = this.contactRepo.obterContatoPrincipalDa(acc).id;
-        protocolo.Origem__c = CasePickListsValues.AUTOMACAO;
-        this.listaAtualizacoesSalesforce.add(protocolo);
-
-        Case caso = new Case();
-        caso.Protocolo__c = protocolo.id;
-        caso.AccountId = acc.id;
-        caso.Assinatura__c = assinatura.id;
-        caso.Assunto__c = assuntoRepo.obterPorIdExterno('AS-0084').Id;
-        caso.Categoria__c = CasePickListsValues.AUTOMATICO;
-        caso.Status = CasePickListsValues.NOVO;
-        this.listaAtualizacoesSalesforce.add(caso);
-    }
-
-    private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contratoFilho, Contrato_Pai__c contratoPai, Account conta, ParametrosProcesso parametros, SBQQ__Quote__c cotacao, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
-        List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
-        
-        criarItensDeManutencao(assinatura, parametros, linhaMulta, linhaParcela);
-        cancelarAssinatura(assinatura, parametros);
-        cancelarAtivos(assinatura);
-
-        if(assinaturaOriundaDeRenovacao(assinatura)){
-            expirarAssinaturaProrrogada(assinatura);
+        if (assinaturaOriundaDeRenovacao(sub)) {
+            expirarAssinaturaProrrogada(sub);
         }
 
         if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
-            cancelarContratoFilho(contratoFilho);
+            cancelarContratoFilho(sub);
         }
 
         if (!this.cancelouContratoPai && estaOcorrendoUmCancelamentoTotal()) {
             this.cancelouContratoPai = true;
-            cancelarContratoPai(contratoPai);
-            cancelarConta(conta);
+            cancelarContratoPai();
+            cancelarConta(sub);
         }
     }
     
-    private Boolean assinaturaOriundaDeRenovacao(SBQQ__Subscription__c assinatura ){
-        return assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c  != null; 
+    private Boolean assinaturaOriundaDeRenovacao(SBQQ__Subscription__c sub){
+        return sub.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c != null; 
     }
 
-    private void expirarAssinaturaProrrogada (SBQQ__Subscription__c assinatura){
-        SBQQ__Subscription__c assinaturaProrrogada = new SBQQ__Subscription__c(Id = assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c, Status__c = SubscriptionPickListsValues.EXPIRADO);
+    private void expirarAssinaturaProrrogada(SBQQ__Subscription__c assinatura) {
+        SBQQ__Subscription__c assinaturaProrrogada = new SBQQ__Subscription__c(
+            Id = assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c, 
+            Status__c = SubscriptionPickListsValues.EXPIRADO
+        );
         this.listaAtualizacoesSalesforce.add(assinaturaProrrogada);
-        expirarAtivos(assinaturaProrrogada);
-    }
-
-    private void expirarAtivos(SBQQ__Subscription__c assinatura) {
-        String[] assetsStatus = new String[] {AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
-        List<Asset> assets = this.assetRepo.obterPor(new String[]{assinatura.Id}, assetsStatus);
-        for (Asset asset : assets) {
-            asset.Status = AssetPickListsValues.EXPIRADO;
-            this.listaAtualizacoesSalesforce.add(asset);
-        }
-    }
-
-    private void criarItensDeManutencao(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
-        Item_de_manutencao__c itemDefault = new Item_de_manutencao__c();
-        itemDefault.Assinatura__c = assinatura.Id;
-        itemDefault.Conta__c = this.accountId;
-
-        // Item de multa não compensatória
-        if (temValorDeMulta(parametros)) {
-            Item_de_manutencao__c itemMulta = itemDefault.clone(false, true, false, false);
-            itemMulta.RecordTypeId = ItemDeManutencaoTipoDeRegistro.MULTA_NAO_COMPENSATORIA;
-            itemMulta.Valor__c = parametros.multaNaoCompensatoria;
-            itemMulta.DocEntry__c = linhaMulta.DocEntry__c;
-            itemMulta.DocNum__c = linhaMulta.DocNum__c;
-            itemMulta.TransNum__c = linhaMulta.TransNum__c;
-            this.listaItemDeManut.add(itemMulta);
-        }
-
-        // Item de diárias utilizadas
-        if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
-            Item_de_manutencao__c itemDiariasUtilizadas = itemDefault.clone(false, true, false, false);
-            itemDiariasUtilizadas.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS;
-            itemDiariasUtilizadas.Valor__c = valorDiariasUtilizadas(assinatura);
-
-            if (parametros.itemDeManutencaoParcelaDiariasUtilizadas != null) {
-                itemDiariasUtilizadas.DocEntry__c = parametros.itemDeManutencaoParcelaDiariasUtilizadas.DocEntry__c;
-                itemDiariasUtilizadas.DocNum__c   = parametros.itemDeManutencaoParcelaDiariasUtilizadas.DocNum__c;
-                itemDiariasUtilizadas.TransNum__c = parametros.itemDeManutencaoParcelaDiariasUtilizadas.TransNum__c;
-            }
-
-            this.listaItemDeManut.add(itemDiariasUtilizadas);
-        }
-
-        // Item de valores pagos
-        if (temValorPago(parametros)) {
-            Item_de_manutencao__c itemValoresPagos = itemDefault.clone(false, true, false, false);
-            itemValoresPagos.RecordTypeId = ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS;
-            itemValoresPagos.Valor_primario__c = parametros.valorPago;
-            this.listaItemDeManut.add(itemValoresPagos);
-        }
-
-        System.debug('criarItensDeManutencao listaItens: ' + this.listaItemDeManut);
+        cancelarOuExpirarAtivos(assinaturaProrrogada, true);
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
@@ -385,7 +267,9 @@ public abstract class CancelamentoAssinaturasAbstract {
                 assinaturaCancelada.Status__c = statusAssinatura;
                 assinaturaCancelada.Motivo_do_cancelamento__c = parametros.motivoCancelamento;
                 assinaturaCancelada.Data_de_cancelamento__c = DateTime.now();
-                assinaturaCancelada.Multa__c = parametros.multaNaoCompensatoria;
+                assinaturaCancelada.Multa__c = parametros.multaNaoCompensatoria + parametros.debitosPendentes;
+                assinaturaCancelada.Caso_de_cancelamento__c = this.casoCancelamento.Id;
+                this.listaAtualizacoesSalesforce.add(assinaturaCancelada);
                 break;
             }
         }
@@ -395,63 +279,92 @@ public abstract class CancelamentoAssinaturasAbstract {
 
     protected abstract String obterTipoDeCancelamentoDoCaso();
 
-    private void cancelarAtivos(SBQQ__Subscription__c assinatura) {
-        String[] assetsStatus = new String[] {AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL, AssetPickListsValues.EM_CONVERSAO};
-        List<Asset> assets = this.assetRepo.obterPor(new String[]{assinatura.Id}, assetsStatus);
+    private void cancelarOuExpirarAtivos(SBQQ__Subscription__c sub, Boolean expirar) {
+        String[] assetsStatus = new String[] {
+            AssetPickListsValues.DISPONIVEL, 
+            AssetPickListsValues.INDISPONIVEL, 
+            AssetPickListsValues.EM_PROCESSAMENTO, 
+            AssetPickListsValues.EM_CONVERSAO
+        };
+        List<Asset> assets = this.assetRepo.obterPor(new String[] { sub.Id }, assetsStatus);
 
         for (Asset asset : assets) {
-            asset.Status = AssetPickListsValues.CANCELADO;
+            asset.Status = expirar ? AssetPickListsValues.EXPIRADO : AssetPickListsValues.CANCELADO;
             this.listaAtualizacoesSalesforce.add(asset);
         }
     }
 
-    private void cancelarContratoFilho(Contract contratoFilho) {
-        if (contratoFilho.Status != ContratoFilhoPickListsValues.CANCELADO) {
-            contratoFilho.Status = ContratoFilhoPickListsValues.CANCELADO;
-            contratoFilho.Data_de_cancelamento__c = this.dataCancelamento;
+    private void cancelarContratoFilho(SBQQ__Subscription__c sub) {
+        if (sub.SBQQ__Contract__r.Status != ContratoFilhoPickListsValues.CANCELADO) {
+            Contract contratoFilho = new Contract(
+                Id = sub.SBQQ__Contract__c,
+                Status = ContratoFilhoPickListsValues.CANCELADO,
+                Data_de_cancelamento__c = this.dataCancelamento
+            );
             this.listaAtualizacoesSalesforce.add(contratoFilho);
         }
     }
 
-    private void cancelarContratoPai(Contrato_Pai__c contratoPai) {
-        if (contratoPai.Status__c != ContratoPaiPickListsValues.CANCELADO) {
-            contratoPai.Status__c = ContratoPaiPickListsValues.CANCELADO;
-            contratoPai.Data_Encerramento__c = Date.today();
-            this.listaAtualizacoesSalesforce.add(contratoPai);
+    private void cancelarContratoPai() {
+        if (this.contratoPai.Status__c != ContratoPaiPickListsValues.CANCELADO) {
+            this.contratoPai.Status__c = ContratoPaiPickListsValues.CANCELADO;
+            this.contratoPai.Data_Encerramento__c = Date.today();
+            this.listaAtualizacoesSalesforce.add(this.contratoPai);
         }
     }
 
-    private void cancelarConta(Account conta) {
-        Account contaCancelamento = new Account(Id = conta.Id, Type = conta.Type);
+    private void cancelarConta(SBQQ__Subscription__c sub) {
+        Account contaCancelamento = new Account(Id = this.accountId, Type = sub.SBQQ__Account__r.Type);
         if (contaCancelamento.Type != AccountPickListsValues.EX_CLIENTE) {
             contaCancelamento.Type = AccountPickListsValues.EX_CLIENTE;
             this.listaAtualizacoesSalesforce.add(contaCancelamento);
         }
     }
 
-    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
-        try {
-            List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
-        
-            if (temValorDeMulta(parametros)) {
-                gerarParcelaUnicaParaMulta(acc, contratoFilho, assinatura, linhaMulta, parametros);
-            }
-    
-            if (!this.clienteTemPedidoAbertoSAP) {
-                if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
-                    gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
+    private void criarResgatesDeCredito() {
+        if (!this.listaItemDeManutAbater.isEmpty() && this.cartaDeCredito?.Id != null) {
+            // cria o resgate de consumo de credito para vincular aos resgates de credito
+            Resgate__c resgateCancelamento = new Resgate__c();
+            resgateCancelamento = new ResgateFactory().criarResgate(this.cartaDeCredito, ResgateTipoDeRegistro.CONSUMO_CREDITO);
+            this.resgateRepo.cadastrar(resgateCancelamento);
+
+            this.creditoParaRateio = this.valorPago;
+
+            for (Item_de_manutencao__c itemManut : this.listaItemDeManutAbater) {
+                if (this.creditoParaRateio == 0) {
+                    itemManut.ValorLiquido__c = itemManut.ValorTotal__c;
+                    this.listaAtualizacoesSalesforce.add(itemManut);
+                    continue;
                 }
-    
-                if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
-                    cancelarAssinaturaSAP(assinatura, contratoFilho);    
+
+                Decimal valorResgatado = 0;
+                if (this.creditoParaRateio - itemManut.ValorTotal__c >= 0) {
+                    this.creditoParaRateio -= itemManut.ValorTotal__c;
+                    valorResgatado = itemManut.ValorTotal__c;
+                } else {
+                    valorResgatado = this.creditoParaRateio;
+                    this.creditoParaRateio = 0;
                 }
+
+                Id recordTypeIdRc = itemManut.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA ? ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MULTA_CANCELAMENTO : ResgateDeCreditoTipoDeRegistro.ABATIMENTO_DIARIAS_UTILIZADAS;
+                Resgate_de_Credito__c rc = gerarResgateCredito(recordTypeIdRc, this.cartaDeCredito.Id, resgateCancelamento.Id, this.casoCancelamento.AccountId, itemManut.Id, valorResgatado);
+                this.listaAtualizacoesSalesforce.add(rc);
+
+                itemManut.ValorLiquido__c = itemManut.ValorTotal__c - valorResgatado;
+                this.listaAtualizacoesSalesforce.add(itemManut);
             }
-            else {
-                criarCasoSAP(acc, assinatura);
-            }
-        } catch (Exception ex) {
-            System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
         }
+    }
+
+    private Resgate_de_Credito__c gerarResgateCredito(Id tipoDeRegistroId, Id cartaCreditoId, Id resgateId, Id contaId, Id itemDeManutencaoId, Decimal valor) {
+        return new Resgate_de_Credito__c(
+            RecordTypeId = tipoDeRegistroId,
+            Carta_de_credito__c = cartaCreditoId,
+            Resgate__c = resgateId,
+            Conta__c = contaId,
+            ItemDeManutencao__c = itemDeManutencaoId,
+            Valor_resgatado__c = valor
+        );
     }
 
     private Boolean isUltimaAssinaturaDoContratoFilho(List<SBQQ__Subscription__c> assinaturas) {
@@ -470,47 +383,21 @@ public abstract class CancelamentoAssinaturasAbstract {
         return assinatura.DiariasUtilizadas__c > 0 ;
     }
 
+    private Boolean assinaturaPossuiDiariasNaoUtilizadas(SBQQ__Subscription__c assinatura) {
+        return assinatura.DiariasNaoUtilizadas__c > 0;
+    }
+
     private Boolean temValorDeMulta(ParametrosProcesso parametros){
-        return parametros.multaNaoCompensatoria > 0;
+        return (parametros.multaNaoCompensatoria + parametros.debitosPendentes) > 0;
     }
 
     private Boolean temValorPago(ParametrosProcesso parametros) {
         return parametros.valorPago > 0;
     }
 
-    private void gerarParcelaUnicaParaMulta(Account conta, Contract contrato, SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta, ParametrosProcesso parametros) {
-        GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosEntradaParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
-        parametrosEntradaParcelaSAP.conta = conta;
-        parametrosEntradaParcelaSAP.contrato = contrato;
-        parametrosEntradaParcelaSAP.log = this.log;
-        parametrosEntradaParcelaSAP.token = this.token;
-        parametrosEntradaParcelaSAP.totalMultas = parametros.multaNaoCompensatoria.setScale(2);
-        parametrosEntradaParcelaSAP.linha = linhaMulta;
-        parametrosEntradaParcelaSAP.assinatura = assinatura;
-        parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
-
-        new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
-    }
-
-    private void gerarParcelaUnicaParaDiariasUtilizadas (Account acc, SBQQ__Subscription__c assinatura, Contract contratoFilho, List<SBQQ__QuoteLine__c> linhasCotacao, Case casoCancelamento, ParametrosProcesso parametros) {
-        GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada entrada = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
-        entrada.conta = acc;
-        entrada.assinatura = assinatura;
-        entrada.contrato = contratoFilho;
-        entrada.linhas = linhasCotacao;
-        entrada.casoCancelamento = casoCancelamento;
-        entrada.saldoFinal = parametros.saldoFinal;
-        entrada.log = this.log;
-        entrada.token = this.token;
-
-        new GerarParcelaDiariasUtilizadasUseCase(entrada).iniciar();
-
-        parametros.itemDeManutencaoParcelaDiariasUtilizadas = entrada.itemDeManutencao;
-    }
-
     private Map<Id, List<SBQQ__Subscription__c>> preencherMapaDeContratoFilhoTodasAssinaturasConta() {
         Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoTodasAssinaturas = new Map<Id, List<SBQQ__Subscription__c>>();
-        this.assinaturasAtivas = this.subscriptionRepo.obterAssinaturasParaCancelamentoPor(new List<Id> { accountId });
+        this.assinaturasAtivas = this.subscriptionRepo.obterAssinaturasParaCancelamentoPor(new List<Id> { this.accountId });
 
         for (SBQQ__Subscription__c assinatura : this.assinaturasAtivas) {
             if (mapContratoFilhoTodasAssinaturas.get(assinatura.SBQQ__Contract__c) == null) {
@@ -523,14 +410,6 @@ public abstract class CancelamentoAssinaturasAbstract {
         return mapContratoFilhoTodasAssinaturas;
     }
 
-    private Set<Id> obterIdsDeAssinaturas() {
-        Set<Id> assinaturasIds = new Set<Id>();
-        for(ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
-            assinaturasIds.add(parametros.subscriptionId);
-        }
-        return assinaturasIds;
-    }
-
     private Map<Id, SBQQ__Subscription__c> preencherMapaDeAssinaturaPorId() {
         List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(obterIdsDeAssinaturas());
 
@@ -541,119 +420,31 @@ public abstract class CancelamentoAssinaturasAbstract {
         return assinaturaPorIdMap;
     }
 
-    private Map<Id,Contract> preencherMapaDeContratoPorId(List<SBQQ__Subscription__c> assinaturas) {
-        List<Id> contratosIds = obterIdsDeContratos(assinaturas);
-        List<Contract> contratos = this.contractRepo.obterPor(contratosIds);
-
-        Map<Id,Contract> contratoPorIdMap = new Map<Id,Contract>();
-        for(Contract contrato : contratos) {
-            contratoPorIdMap.put(contrato.Id, contrato);
+    private Set<Id> obterIdsDeAssinaturas() {
+        Set<Id> assinaturasIds = new Set<Id>();
+        for(ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
+            assinaturasIds.add(parametros.subscriptionId);
         }
-
-        return contratoPorIdMap;
-    }
-
-    private List<Id> obterIdsDeContratos(List<SBQQ__Subscription__c> assinaturas) {
-        List<Id> contratosIds = new List<Id>();
-        for(SBQQ__Subscription__c assinatura : assinaturas) {
-            contratosIds.add(assinatura.SBQQ__Contract__c);
-        }
-        return contratosIds;
-    }
-
-    private Map<Id, SBQQ__Quote__c> preencherMapaDeCotacaoPorId(List<Contract> contratos) {
-        Set<Id> cotacoesIds = obterCotacoesIds(contratos);
-        List<SBQQ__Quote__c> cotacoes = this.quoteRepo.obterPorIds(cotacoesIds);
-
-        Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = new Map<Id, SBQQ__Quote__c>();
-        for(SBQQ__Quote__c cotacao : cotacoes) {
-            cotacaoPorIdMap.put(cotacao.Id, cotacao);
-        }
-
-        return cotacaoPorIdMap;
-    }
-
-    private Set<Id> obterCotacoesIds(List<Contract> contratos) {
-        Set<Id> cotacoesIds = new Set<Id>();
-        for(Contract contrato : contratos) {
-            cotacoesIds.add(contrato.SBQQ__Quote__c);
-        }
-        return cotacoesIds;
-    }
-
-    private Map<Id,SBQQ__QuoteLine__c> preenhcerMapaDeLinhaDeCotacaoPorId(List<SBQQ__Subscription__c> assinaturas) {
-        Set<Id> linhasDeCotacaoIds = obterIdsDeLinhasDeCotacao(assinaturas);
-        List<SBQQ__QuoteLine__c> linhasDeCotacao = this.quoteLineRepo.obterPorIds(linhasDeCotacaoIds);
-
-        Map<Id, SBQQ__QuoteLine__c> linhaDeCotacaoPorIdMap = new Map<Id, SBQQ__QuoteLine__c>();
-        for(SBQQ__QuoteLine__c linha : linhasDeCotacao) {
-            linhaDeCotacaoPorIdMap.put(linha.Id, linha);
-        }
-
-        return linhaDeCotacaoPorIdMap;
-    }
-
-    private Set<Id> obterIdsDeLinhasDeCotacao(List<SBQQ__Subscription__c> assinaturas) {
-        Set<Id> linhasDeCotacaoIds = new Set<Id>();
-        for(SBQQ__Subscription__c assinatura : assinaturas) {
-            linhasDeCotacaoIds.add(assinatura.SBQQ__QuoteLine__c);
-        }
-        return linhasDeCotacaoIds;
-    }
-
-    private Map<Id, Contrato_Pai__c> preencherMapaDeContratoPaiPorIdDeConta(List<Id> contasIds) {
-        List<Contrato_Pai__c> contratosPai = this.contratoPaiRepo.obterPor(contasIds);
-
-        Map<Id, Contrato_Pai__c> contratoPaiPorIdDeContaMap = new Map<Id, Contrato_Pai__c>();
-        for(Contrato_Pai__c contratoPai : contratosPai) {
-            contratoPaiPorIdDeContaMap.put(contratoPai.Conta__c, contratoPai);
-        }
-
-        return contratoPaiPorIdDeContaMap;
-    }
-
-    private Map<Id, Account> preencherMapaDeContaPorId(List<Id> contasIds) {
-        List<Account> contas = this.accRepo.obterPorIds(contasIds);
-
-        Map<Id, Account> contaPorIdMap = new Map<Id, Account>();
-        for(Account conta : contas) {
-            contaPorIdMap.put(conta.Id, conta);
-        }
-
-        return contaPorIdMap;
+        return assinaturasIds;
     }
 
     protected Boolean estaOcorrendoUmCancelamentoTotal() {
         return this.assinaturaPorIdMap.size() == this.assinaturasAtivas.size();
     }
 
-    private Decimal valorDiariasUtilizadas(SBQQ__Subscription__c assinatura) {return assinatura.DiariasUtilizadas__c * assinatura.SBQQ__NetPrice__c;}
-    protected Boolean saldoFinalPositivo(ParametrosProcesso parametros) {return parametros.saldoFinal > 0;}
-    protected Boolean saldoFinalNegativo(ParametrosProcesso parametros) {return parametros.saldoFinal < 0;}
-
-    private void atualizarTotaisAssinaturasCanceladas() {
-        for (ParametrosProcesso param : this.parametrosDasAssinaturasEmCancelamento) {
-            SBQQ__Subscription__c assinatura = this.assinaturaPorIdMap.get(param.subscriptionId);
-
-            this.valorPago += param.valorPago;
-            this.saldoFinal += param.saldoFinal;
-            this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
-            this.totalMultaNaoCompensatoria += param.multaNaoCompensatoria;
-            this.totalDebitosPendentes += param.debitosPendentes;
-        }
+    private Decimal valorDiariasUtilizadas(SBQQ__Subscription__c assinatura) {
+        return assinatura.DiariasUtilizadas__c * assinatura.SBQQ__NetPrice__c;
     }
-
-    protected Boolean saldoFinalPositivo() { return this.saldoFinal > 0; }
-    protected Boolean saldoFinalNegativo() { return this.saldoFinal < 0; }
 
     public class ParametrosProcesso {
         public String subscriptionId;
         public Decimal multaNaoCompensatoria;
         public Decimal valorPago;
+        public Integer ciclosPagos;
         public String motivoCancelamento;
         public Decimal saldoFinal;
         public Decimal debitosPendentes;
-        public List<String> idsMultasEmAberto;
-        public Item_de_manutencao__c itemDeManutencaoParcelaDiariasUtilizadas;
+        public Integer cicloAtual;
+        public Integer ciclosTotais;
     }
 }

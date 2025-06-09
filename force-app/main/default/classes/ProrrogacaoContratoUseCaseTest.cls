@@ -107,7 +107,8 @@ public class ProrrogacaoContratoUseCaseTest {
         ProrrogacaoContratoUseCase.ParametrosProcesso parametros = new ProrrogacaoContratoUseCase.ParametrosProcesso();
         parametros.assinaturaIdVindi = 123456;
         parametros.mesesProrrogados = CICLOS;
-        parametros.valor = 2000.00;
+        parametros.valorMensal = 2000.00;
+        parametros.valorTotal = 6000.00;
         parametros.idAssinatura = assinaturaAtual.Id;
         parametros.casoId = caso.Id; 
 

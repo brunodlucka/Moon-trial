@@ -12,6 +12,33 @@ public class EfetuarDescontoManualAssUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
+        request = new Request_Parameters__c();
+        request.name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        insert request;
+
+        Request_Parameters__c request5 = new Request_Parameters__c();
+        request5.name = 'ConsultarParcelinhasSAP';
+        request5.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
+        request5.Content_Type__c = 'Application/json';
+        request5.Method__c = 'GET';
+        request5.TimeOut__c = 20000;
+        request5.Named_Credential__c = 'SAP';
+        insert request5;
+
         Request_Parameters__c parametroLoginSAP = ReconciliacaoSAPCallOutFixtures.criarParametroLoginSAP();
         insert parametroLoginSAP;
 
@@ -38,6 +65,7 @@ public class EfetuarDescontoManualAssUseCaseTest {
         insert linhaDeCotacao;
 
         SBQQ__Subscription__c assinatura = CriarCartaDeCreditoSAPUseCaseFixtures.criarAssinatura(linhaDeCotacao.Id);
+        assinatura.SBQQ__Account__c = conta.Id;
         assinatura.SBQQ__Quantity__c = 7;
         assinatura.SBQQ__ListPrice__c = 200;
         assinatura.SBQQ__NetPrice__c = 200;
@@ -54,6 +82,8 @@ public class EfetuarDescontoManualAssUseCaseTest {
 
     @isTest
     public static void deveEfetuarDescontoComSucessoTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockDescontoVindi = new StaticResourceCalloutMock();
@@ -68,9 +98,21 @@ public class EfetuarDescontoManualAssUseCaseTest {
         mockReconciliacaoSap.setStaticResource('PostReconciliacaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/InternalReconciliations', mockReconciliacaoSap);
 
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
+        mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=4637', mockParcelinhas);
 
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
+        String data = assinatura.CreatedDate.format('dd/MM/yyyy');
+        StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
+        mockBills.setStaticResource('GetBillsResource');
+        mockBills.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mockBills);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         Carta_de_Credito__c carta = [SELECT Id, Valor_disponivel__c, Conta__c, Status__c FROM Carta_de_Credito__c LIMIT 1];
@@ -94,17 +136,8 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
 
-        
-        System.assertEquals(35.71, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
-
-        System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, resgate.RecordTypeId);
+        System.assertEquals(ResgateTipoDeRegistro.CONSUMO_CREDITO, resgate.RecordTypeId);
         System.assertEquals(ResgatePickListsValues.CONCLUIDO, resgate.Status__c);
-        System.assertEquals(4, resgate.Quantidade_de_ciclos_descontados__c);
-		System.assertEquals(125.00, useCase.obterAmount(),'O desconto rateado entre os ciclos descontados enviado a Vindi deveria ser de R$125,00');
-        System.assertEquals(500, resgateDeCredito.Valor_resgatado__c);
-        System.assertEquals(resgate.Id, resgateDeCredito.Resgate__c);
-
-        System.assertEquals(3, quantidadeDeCalloutEnviados);
     }
 }

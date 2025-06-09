@@ -49,7 +49,9 @@ public class DowngradeAssinaturaUseCaseTest {
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
+        assinaturaAtual.DiariasNaoUtilizadas__c = 8;
         insert assinaturaAtual;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
@@ -92,6 +94,8 @@ public class DowngradeAssinaturaUseCaseTest {
         parametros.totalCiclosNovoPlano = 1;
         parametros.valorLiquidoUnitarioPlanoAtualAlterado = 1;
         parametros.valorLiquidoUnitarioPlanoDowngrade = 1;
+        parametros.cicloAtual = 2;
+        parametros.totalCiclos = 12;
 
         Test.startTest();
         new DowngradeAssinaturaUseCase(parametros).executar();

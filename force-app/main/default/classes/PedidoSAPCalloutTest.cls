@@ -15,6 +15,15 @@ public class PedidoSAPCalloutTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.name = 'ConsultaPedidoCompraSap';
+        request.Endpoint__c = '/PurchaseOrders';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'LoginSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
         request.Content_Type__c = 'Application/json';
@@ -67,6 +76,50 @@ public class PedidoSAPCalloutTest {
 
         System.assertEquals('SFdev000173', response.Value[0].CardCode);
         System.assertEquals('bost_Open', response.Value[0].DocumentStatus);
+    }
+
+    @isTest 
+    static void consultarPedidoVendaComDocEntryTest() {
+        Log log = new Log();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidoVendaSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders(229922)', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+            PedidoSAPCallout.Pedido response = new PedidoSAPCallout(log).consultarPedidoVendaComDocEntry('229922');
+        Test.stopTest();
+
+        System.assertEquals('229922', response.DocEntry);
+    }
+
+    @isTest 
+    static void consultarPedidoCompraComDocEntryTest() {
+        Log log = new Log();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidoCompraSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders(229922)', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+            PedidoSAPCallout.Pedido response = new PedidoSAPCallout(log).consultarPedidoCompraComDocEntry('229922');
+        Test.stopTest();
+
+        System.assertEquals('229922', response.DocEntry);
     }
 
     @isTest 
@@ -144,7 +197,7 @@ public class PedidoSAPCalloutTest {
         item.UnitPrice = 708.21;
         item.LineTotal = 708.21;
         item.U_ConvertionId = '167';
-        item.U_Category = 'Básico Duplo';
+        item.CostingCode2 = 'Básico Duplo';
         item.U_TypeId = '1';
         item.Usage = '16';
         item.CostingCode = '11212200';
@@ -190,7 +243,7 @@ public class PedidoSAPCalloutTest {
         item.UnitPrice = 708.21;
         item.LineTotal = 708.21;
         item.U_ConvertionId = '167';
-        item.U_Category = 'Básico Duplo';
+        item.CostingCode2 = 'Básico Duplo';
         item.U_TypeId = '1';
         item.Usage = '40';
         item.CostingCode = '11212200';

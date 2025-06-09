@@ -60,6 +60,12 @@ public class WebHookFaturaPagaUseCaseTest {
         Resgate__c resgate = new Resgate__c();
         resgate.IdVindiComplemento__c = '1257960';
         insert resgate;
+
+        Item_de_manutencao__c itemManutencao = new Item_de_manutencao__c();
+        itemManutencao.Conta__c = conta.Id;
+        itemManutencao.Caso__c = caso.Id;
+        itemManutencao.IdVindi__c = '150103';
+        insert itemManutencao;
     }
 
     @isTest

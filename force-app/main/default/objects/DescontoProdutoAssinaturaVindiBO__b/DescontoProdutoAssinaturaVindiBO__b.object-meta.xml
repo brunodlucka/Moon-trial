@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Junior Zandrowski - 16/04/2025
+
+Objeto criado para atender a task 9352 (US 9351), deve auxiliar na migração do ReSAP e armazenar todos os descontos aplicados em produto de assinatura do cliente ativo.</description>
+    <label>Desconto Produto Assinatura Vindi BO</label>
+    <pluralLabel>Desconto Produto Assinaturas Vindi BO</pluralLabel>
+</CustomObject>

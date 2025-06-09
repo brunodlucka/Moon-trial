@@ -31,10 +31,23 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         String opportunityId;
         String idCasoUpgrade;
 
+        Case casoUpgrade;
         Opportunity opportunityUpgrade;
         SBQQ__Subscription__c subscriptionAntiga;
+        SBQQ__Subscription__c novoSubscription;
         SBQQ__Quote__c quoteUpgrade;
         SBQQ__QuoteLine__c quoteLineUpgrade;
+        SBQQ__QuoteLine__c quoteLineAtual;
+
+        ItemDeManutencaoFactory factoryItemDeManutencao;
+        List<Item_de_manutencao__c> itensDeManutencao;
+        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
+        Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
+        Item_de_manutencao__c itemDeManutencaoValoresPagos;
+        Item_de_manutencao__c itemDeManutencaoDiariasReduzidas;
+        
+        Carta_de_Credito__c cartaDeCredito;
+        List<Resgate_de_Credito__c> resgatesDeCredito;
         
         AssetRepository assetRepo;
         CartaDeCreditoRepository cartaRepo;
@@ -45,10 +58,12 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         SubscriptionRepository subscriptionRepo;
         SObjectRepository sobjectRepo;
         UserRepository userRepo;
+        ItemDeManutencaoRepository itemDeManutRepo;
 
         Log log;
         
         private final String ERRO_UPGRADE = 'Não foi possível finalizar o upgrade do seu plano. Tente novamente ou entre em contato com a nossa central de atendimento.';
+        private final String SUCESSO_UPGRADE = 'Seu upgrade de plano foi concluído com sucesso. Você já pode utilizar suas novas diárias a partir de agora.';
 
         public RealizarUpgrade(String opportunityId, String idCasoUpgrade) {
             this.opportunityId = opportunityId;
@@ -64,24 +79,29 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             this.subscriptionRepo = new SubscriptionRepository();
             this.sobjectRepo = new SObjectRepository();
             this.userRepo = new UserRepository();
+            this.itemDeManutRepo = new ItemDeManutencaoRepository();
         }
 
         public void iniciar() {
             try {
                 obterObjetos();
 
-                CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo = calcularValoresAssinatura();
-                
-                realizarOperacoesSAP();
-                realizarOperacoesVindi(outputsCalculo);
-                realizarOperacoesSalesforce(outputsCalculo);
-            } catch (Exception e) {
-                // se for uma oportunidade de upgrade de origem Comunidade, notifica o cliente do erro e realiza rollback no SF do que foi criado parcialmente. 
-                if (oportunidadeOrigemComunidade()) {
-                    notificarUsuarioFalhaUpgrade();
-                    rollbackUpgrade();
-                }
+                CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo = calcularValoresAssinatura();    
 
+                realizarOperacoesSalesforce(outputsCalculo);
+                
+                if (oportunidadeOrigemComunidade()) {
+                    notificarUsuarioFinalizacaoUpgrade(false);
+                }
+            } catch (Exception e) {
+                System.debug('Exception ConversaoOptTipoUpgrade >>> ' + e.getMessage());
+                System.debug(e.getStackTraceString());
+
+                if (oportunidadeOrigemComunidade()) {
+                    notificarUsuarioFinalizacaoUpgrade(true);
+                }
+                rollbackAtivosEmProcessamento();
+                fecharOportunidadePorFalha();
                 this.log.excecaoSemSalvar(e);
             } finally {
                 this.log.setContaId(this.opportunityUpgrade.AccountId);
@@ -92,59 +112,52 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         private void obterObjetos() {
             this.opportunityUpgrade = new OpportunityRepository().obterPorId(this.opportunityId);
             this.quoteUpgrade = new QuoteRepository().obterPorIdOportunidade(this.opportunityUpgrade.Id);
-            this.quoteLineUpgrade = this.quoteLineRepo.obterPorCotacao(new List<String> { this.quoteUpgrade.Id })[0];
             this.subscriptionAntiga = this.subscriptionRepo.obterPorId(this.opportunityUpgrade.Assinatura_para_Upgrade__c);
+            this.casoUpgrade = this.caseRepo.obterPorId(this.idCasoUpgrade);
+
+            List<SBQQ__QuoteLine__c> quoteLines = this.quoteLineRepo.obterPorCotacao(new List<String> { this.quoteUpgrade.Id });
+
+            for (SBQQ__QuoteLine__c qL : quoteLines) {
+                if (qL.SBQQ__Number__c == 1) this.quoteLineUpgrade = qL;
+                if (qL.SBQQ__Number__c == 2) this.quoteLineAtual = qL;
+
+                if (this.quoteLineAtual != null && this.quoteLineUpgrade != null) { break; }
+            }
         }
 
         private void cancelarAssetsAssinaturaAntiga(){
-            List<String> assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL };
+            List<String> assetStatus = new List<String> { AssetPickListsValues.EM_PROCESSAMENTO };
             List<Asset> assetsUpgrade =  this.assetRepo.obterPorManutencaoTemporaria((String) this.subscriptionAntiga.Id, assetStatus, (Integer) this.quoteLineUpgrade.SBQQ__Quantity__c);
             for (Asset assetParaUpgrade : assetsUpgrade) {
                 assetParaUpgrade.Status = AssetPickListsValues.CANCELADO_POR_UPGRADE;
-                
-                if (this.opportunityUpgrade.Assinatura_Para_Renovacao_Escolhida__c == OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL) {
-                    assetParaUpgrade.Manutencao_temporaria__c = true;
-                }
             }
 
             this.assetRepo.atualizar(assetsUpgrade);
         }
 
         private SBQQ__Subscription__c criarNovaAssinatura(CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
-            SBQQ__Subscription__c novoSubscription = new SBQQ__Subscription__c();
-            novoSubscription.DiariasNaoUtilizadas__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
-            novoSubscription.SBQQ__AdditionalDiscountAmount__c = this.quoteLineUpgrade.SBQQ__AdditionalDiscountAmount__c;
-            novoSubscription.SBQQ__Account__c = this.subscriptionAntiga.SBQQ__Account__c;
-            novoSubscription.SBQQ__Contract__c = this.subscriptionAntiga.SBQQ__Contract__c;
-            novoSubscription.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-            novoSubscription.SBQQ__Product__c = this.quoteLineUpgrade.SBQQ__Product__c;
-            novoSubscription.SBQQ__Quantity__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
-            novoSubscription.SBQQ__SubscriptionEndDate__c = this.subscriptionAntiga.SBQQ__EndDate__c;
-            novoSubscription.SBQQ__SubscriptionStartDate__c = Date.today();
-            novoSubscription.SBQQ__QuoteLine__c = this.quoteLineUpgrade.Id;
-            novoSubscription.SBQQ__OriginalQuoteLine__c = this.quoteLineUpgrade.Id;
-            novoSubscription.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-            novoSubscription.Status__c = SubscriptionPickListsValues.ATIVO;
-            novoSubscription.SBQQ__NetPrice__c = this.quoteLineUpgrade.SBQQ__NetPrice__c;
-            novoSubscription.SBQQ__ListPrice__c = this.quoteLineUpgrade.SBQQ__ListPrice__c;
-            return (SBQQ__Subscription__c) this.subscriptionRepo.cadastrar(novoSubscription);
+            this.novoSubscription = new SBQQ__Subscription__c();
+            this.novoSubscription.DiariasNaoUtilizadas__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
+            this.novoSubscription.SBQQ__Account__c = this.subscriptionAntiga.SBQQ__Account__c;
+            this.novoSubscription.SBQQ__Contract__c = this.subscriptionAntiga.SBQQ__Contract__c;
+            this.novoSubscription.SBQQ__Product__c = this.quoteLineUpgrade.SBQQ__Product__c;
+            this.novoSubscription.SBQQ__Quantity__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
+            this.novoSubscription.SBQQ__SubscriptionStartDate__c = Date.today();
+            this.novoSubscription.SBQQ__QuoteLine__c = this.quoteLineUpgrade.Id;
+            this.novoSubscription.SBQQ__OriginalQuoteLine__c = this.quoteLineUpgrade.Id;
+            this.novoSubscription.Status__c = SubscriptionPickListsValues.ATIVO;
+            this.novoSubscription.SBQQ__NetPrice__c = this.quoteLineUpgrade.SBQQ__NetPrice__c;
+            this.novoSubscription.SBQQ__ListPrice__c = this.quoteLineUpgrade.SBQQ__ListPrice__c;
+            return (SBQQ__Subscription__c) this.subscriptionRepo.cadastrar(this.novoSubscription);
         }
 
-        private void atualizarAssinaturaAntiga(Boolean cancelarAssinatura, CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo){
+        private void atualizarAssinaturaAntiga(Boolean cancelarAssinatura, CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
             Decimal diariasRestantesPlanoAtual = this.subscriptionAntiga.SBQQ__Quantity__c - this.quoteLineUpgrade.SBQQ__Quantity__c;
-			Decimal valorTotalLiquidoOriginal = this.subscriptionAntiga.Valor_Total_Liquido_da_Assinatura__c;
-            
-            this.subscriptionAntiga.DiariasNaoUtilizadas__c = diariasRestantesPlanoAtual;
-            this.subscriptionAntiga.SBQQ__Quantity__c = diariasRestantesPlanoAtual;
-            this.subscriptionAntiga.SBQQ__Account__c = this.opportunityUpgrade.AccountId;
-            this.subscriptionAntiga.Status__c = cancelarAssinatura? SubscriptionPickListsValues.CANCELADO_POR_UPGRADE : this.subscriptionAntiga.Status__c;            
-            
-            this.subscriptionAntiga.SBQQ__NetPrice__c = diariasRestantesPlanoAtual == 0 ? 0 :
-                                                     outputsCalculo.novaMensalidadePlanoAtual / diariasRestantesPlanoAtual * outputsCalculo.totalCiclos;
-            
-            this.subscriptionAntiga.UnitPrice_SAP__c = diariasRestantesPlanoAtual == 0 ? outputsCalculo.saldoDevedor : 
-                                                        (valorTotalLiquidoOriginal - (this.subscriptionAntiga.SBQQ__NetPrice__c * diariasRestantesPlanoAtual));
 
+            this.subscriptionAntiga.QuoteLineAnterior__c = this.subscriptionAntiga.SBQQ__QuoteLine__c;
+            this.subscriptionAntiga.SBQQ__QuoteLine__c = this.quoteLineAtual.Id;
+            this.subscriptionAntiga.SBQQ__Quantity__c = diariasRestantesPlanoAtual;
+            this.subscriptionAntiga.Status__c = diariasRestantesPlanoAtual > 0 ? SubscriptionPickListsValues.ATIVO : SubscriptionPickListsValues.CANCELADO_POR_UPGRADE;
             this.subscriptionRepo.atualizar(this.subscriptionAntiga);
         }
 
@@ -177,67 +190,41 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             return resultado;
         }
 
-        private void realizarOperacoesSAP() {
-            Contract contratoFilho = new ContractRepository().obterPor(this.subscriptionAntiga.SBQQ__Contract__c);
-            new UpgradeAssinaturaSAPUseCase(this.subscriptionAntiga, this.quoteLineUpgrade, contratoFilho, this.log).executar();
-        }
-
-        private void realizarOperacoesVindi(CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
-            UpgradeAssinaturaVindiUseCase.ParametrosProcesso parametros = new UpgradeAssinaturaVindiUseCase.ParametrosProcesso();
-
-            parametros.mensalidadePlanoUpgrade = outputsCalculo.mensalidadePlanoUpgrade;
-            parametros.cicloAtual = outputsCalculo.cicloAtual;
-            parametros.totalCiclos = outputsCalculo.totalCiclos;
-            parametros.credito = outputsCalculo.credito;
-
-            new UpgradeAssinaturaVindiUseCase(parametros, this.subscriptionAntiga, this.quoteLineUpgrade, this.log).executar();
-        }
-
         private void realizarOperacoesSalesforce(CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
-            atualizarLinhaCotacaoUpgrade();
-            atualizarAssinaturaAntiga(realizouUpgradeTotal(), outputsCalculo);
-            cancelarAssetsAssinaturaAntiga();		
-            SBQQ__Subscription__c novoSubscription = criarNovaAssinatura(outputsCalculo);
-            atualizarCasoUpgradeComunidade(novoSubscription.Id);
-            lancarEventoDeAtribuicaoDeCredito(outputsCalculo);
-            new AssinaturaParaRenovacaoUseCase(this.subscriptionAntiga, novoSubscription, this.opportunityUpgrade).executar();
-        }
+            Savepoint sp = Database.setSavepoint();
 
-        /* atualiza o QuoteLine de acordo com os códigos retornados das APIs SAP e Vindi */
-        private void atualizarLinhaCotacaoUpgrade() {
-            SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
-            linha.Id = this.quoteLineUpgrade.Id;
-            linha.IdVindiItemAssinatura__c = this.quoteLineUpgrade.IdVindiItemAssinatura__c;
-            linha.DocEntry__c = this.quoteLineUpgrade.DocEntry__c;
-            linha.DocNum__c = this.quoteLineUpgrade.DocNum__c;
-            linha.TransNum__c = this.quoteLineUpgrade.TransNum__c;
-            this.quoteLineRepo.atualizar(linha);
-        }
-
-        private void atualizarCasoUpgradeComunidade(Id assinaturaGeradaId) {
-            if (this.opportunityUpgrade.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE) {
-                Decimal valorDiariasUtilizadas = this.subscriptionAntiga.DiariasUtilizadas__c * this.subscriptionAntiga.SBQQ__NetPrice__c;
+            try {
+                criarNovaAssinatura(outputsCalculo);
+                criarCreditosEDebitos(outputsCalculo);
+                atualizarDescontosRetencao();
+                atualizarAssinaturaAntiga(realizouUpgradeTotal(), outputsCalculo);
+                cancelarAssetsAssinaturaAntiga();		
+                new AssinaturaParaRenovacaoUseCase(this.subscriptionAntiga, this.novoSubscription, this.opportunityUpgrade).executar();
+                lancarEventoDePlataformaUpgradeAsync();
+            } catch (Exception ex) {
+                System.debug('Exception ConversaoOptTipoUpgrade >>> ' + ex.getMessage());
+                System.debug(ex.getStackTraceString());
                 
-                Case c = new Case();
-                c.Id = this.idCasoUpgrade;
-                c.Assinatura_Gerada__c = assinaturaGeradaId;
-                c.Saldo_Final__c = c.Saldo_Final__c != null ? c.Saldo_Final__c + valorDiariasUtilizadas : valorDiariasUtilizadas;               
-                this.caseRepo.atualizar(c);
+                Database.rollback(sp);
+                throw ex;
             }
         }
 
-        private void notificarUsuarioFalhaUpgrade() {
+        private void notificarUsuarioFinalizacaoUpgrade(Boolean erro) {
             try {
                 CustomNotificationType notificationType = [SELECT Id FROM CustomNotificationType WHERE DeveloperName = 'Retorno_upgrade_plano'];
         
+                String notifyBody = erro ? ERRO_UPGRADE : SUCESSO_UPGRADE;
                 Messaging.CustomNotification notification = new Messaging.CustomNotification();
                 notification.setTitle('Upgrade de plano');
-                notification.setBody(ERRO_UPGRADE);
+                notification.setBody(notifyBody);
                 notification.setNotificationTypeId(notificationType.Id);
                 notification.setTargetId('000000000000000AAA'); // fake ID para o cliente não ser redirecionado para uma página inválida.
 
-                User user = this.userRepo.obterUsuarioPeloIdDaConta(this.opportunityUpgrade.AccountId);
-                notification.send(new Set<String> { user.Id });
+                if (!Test.isRunningTest()) {
+                    User user = this.userRepo.obterUsuarioPeloIdDaConta(this.opportunityUpgrade.AccountId);
+                    notification.send(new Set<String> { user.Id });
+                }
             } catch (Exception ex) {
                 this.log.excecaoSemSalvar(ex);
                 this.log.setContaId(this.opportunityUpgrade?.AccountId);
@@ -245,44 +232,21 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             }
         }
 
-        private void rollbackUpgrade() {
-            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(this.opportunityUpgrade?.AccountId);
+        private void fecharOportunidadePorFalha() {
             Set<SObject> listaAtualizacoesSalesforce = new Set<SObject>();
-
-            // retorna sub pra ATIVO
-            SBQQ__Subscription__c subAntiga = new SBQQ__Subscription__c();
-            subAntiga.Id = this.subscriptionAntiga?.Id;
-            subAntiga.Status__c = SubscriptionPickListsValues.ATIVO;
-            listaAtualizacoesSalesforce.add(subAntiga);
-
-            // retorna ativos para DISPONIVEL
-            List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
-            List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria((String) this.subscriptionAntiga.Id, assetStatus, (Integer) this.quoteLineUpgrade.SBQQ__Quantity__c);
-            List<Asset> assetsParaAtualizacao = new List<Asset>();
-            for (Asset assetParaRollback : assetsRetornados) {
-                Asset ativo = new Asset();
-                ativo.Id = assetParaRollback.Id;
-                ativo.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
-                assetsParaAtualizacao.add(ativo);
-            }
-
-            if (!assetsParaAtualizacao.isEmpty()) {
-                listaAtualizacoesSalesforce.addAll((List<SObject>) assetsParaAtualizacao);
-            }
 
             // define a oportunidade criada como FECHADO PERDIDO
             Opportunity opUp = new Opportunity();
             opUp.Id = this.opportunityId;
             opUp.StageName = OpportunityPickListsValues.FECHADOPERDIDO;
             opUp.Motivo_do_Insucesso__c = OpportunityPickListsValues.FALHA_PROCESSO_UPGRADE;
+            opUp.Bypass_Validacao__c = true;
             listaAtualizacoesSalesforce.add(opUp);
 
             // finaliza o caso de upgrade
-            Case casoUp = new Case();
-            casoUp.Id = this.idCasoUpgrade;
-            casoUp.Description = 'Caso finalizado pois o tempo de execução do processo foi excedido.';
-            casoUp.Status = CasePickListsValues.FINALIZADO;
-            listaAtualizacoesSalesforce.add(casoUp);
+            this.casoUpgrade.Description = 'Caso finalizado pois o tempo de execução do processo foi excedido.';
+            this.casoUpgrade.Status = CasePickListsValues.FINALIZADO;
+            listaAtualizacoesSalesforce.add(this.casoUpgrade);
 
             List<SObject> listaOrganizada = new List<SObject> (listaAtualizacoesSalesforce);
             listaOrganizada.sort();
@@ -293,16 +257,108 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             return this.opportunityUpgrade.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE;
         }
 
-        private void lancarEventoDeAtribuicaoDeCredito(CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
-            Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
-            event.CasoId__c = this.idCasoUpgrade;
-            event.Preco_Lista__c = this.quoteLineUpgrade.SBQQ__ListPrice__c;
-            event.Quantidade__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
-            event.Credito__c = outputsCalculo.credito;
-            event.Ciclos_Restantes__c = outputsCalculo.totalCiclos - outputsCalculo.cicloAtual;
-            event.Reducao__c = false;
+        private void criarCreditosEDebitos(CalculadoraValoresAssinaturaUseCase.Resultado outputCalc) {
+            List<Item_de_manutencao__c> itensDeManutencao = new List<Item_de_manutencao__c>();
+    
+            this.factoryItemDeManutencao = new ItemDeManutencaoFactory(this.subscriptionAntiga, this.casoUpgrade);
+    
+            Decimal creditoInicial = outputCalc.credito.setScale(2, RoundingMode.DOWN);
+            Decimal valorPagoTotal = outputCalc.valorPago;
+            Integer ciclosPagos = outputCalc.ciclosPagos.intValue();
             
-            Database.SaveResult sr = EventBus.publish(event);    
+            if (creditoInicial > 0) {
+                // cria a carta de crédito com valor inicial
+                CartaDeCreditoFactory.Parametros parametrosCarta = new CartaDeCreditoFactory.Parametros();
+                parametrosCarta.caso = this.casoUpgrade;
+                parametrosCarta.credito = creditoInicial;
+                Carta_de_Credito__c cartaCreditoUpgrade = new CartaDeCreditoFactory(parametrosCarta).criarCartaDeCreditoParaUpgradeDowngrade();
+                this.cartaRepo.cadastrar(cartaCreditoUpgrade);
+    
+                if (cartaCreditoUpgrade.Id != null) {
+                    Decimal creditoParaAbater = creditoInicial;
+    
+                    CalcularAbatimentoAssinaturaUseCase calculadora = new CalcularAbatimentoAssinaturaUseCase(this.subscriptionAntiga.SBQQ__QuoteLine__r, this.quoteLineUpgrade, this.casoUpgrade, creditoParaAbater, this.quoteLineUpgrade.SBQQ__DefaultSubscriptionTerm__c.intValue(), 0, this.quoteLineAtual.SBQQ__Quantity__c.intValue(), this.quoteLineUpgrade.SBQQ__Quantity__c.intValue());
+                    calculadora.executar();
+    
+                    // cria o resgate de consumo de credito para vincular aos resgates de credito
+                    Resgate__c resgate = new ResgateFactory().criarResgate(cartaCreditoUpgrade, ResgateTipoDeRegistro.CONSUMO_CREDITO);
+                    this.resgateRepo.cadastrar(resgate);
+    
+                    if (resgate.Id != null) {
+                        List<Resgate_de_Credito__c> resgatesDeCredito = new List<Resgate_de_Credito__c>();
+    
+                        if (calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual != null) {
+                            this.itemDeManutencaoAbatimentoMensalProdutoAtual = calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoAtual;
+                            this.itemDeManutencaoAbatimentoMensalProdutoAtual.CartaDeCredito__c = cartaCreditoUpgrade.Id;
+                            itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoAtual);
+                            resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL, cartaCreditoUpgrade.Id, resgate.Id, cartaCreditoUpgrade.Conta__c, this.itemDeManutencaoAbatimentoMensalProdutoAtual.ValorTotal__c));
+                        }
+    
+                        if (calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoNovo != null) {
+                            this.itemDeManutencaoAbatimentoMensalProdutoNovo = calculadora.itemDeManutencaoAbatimentoMensalidadeProdutoNovo;
+                            this.itemDeManutencaoAbatimentoMensalProdutoNovo.CartaDeCredito__c = cartaCreditoUpgrade.Id;
+                            itensDeManutencao.add(this.itemDeManutencaoAbatimentoMensalProdutoNovo);
+                            resgatesDeCredito.add(gerarResgateCredito(ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_NOVO, cartaCreditoUpgrade.Id, resgate.Id, cartaCreditoUpgrade.Conta__c, this.itemDeManutencaoAbatimentoMensalProdutoNovo.ValorTotal__c));
+                        }
+    
+                        if (!resgatesDeCredito.isEmpty()) this.resgateCreditoRepo.cadastrar(resgatesDeCredito);
+                    }
+    
+                    this.itemDeManutencaoValoresPagos = this.factoryItemDeManutencao.definirItemValoresPagos(valorPagoTotal, ciclosPagos, this.subscriptionAntiga.SBQQ__Quantity__c.intValue(), creditoInicial);
+                    this.itemDeManutencaoValoresPagos.CartaDeCredito__c = cartaCreditoUpgrade.Id;
+                    itensDeManutencao.add(this.itemDeManutencaoValoresPagos);
+                }
+            }
+
+            this.itemDeManutencaoDiariasReduzidas = this.factoryItemDeManutencao.definirItemDiariasReduzidas(this.subscriptionAntiga.SBQQ__NetPrice__c, this.quoteLineUpgrade.SBQQ__Quantity__c.intValue(), outputCalc.cicloAtual, outputCalc.totalCiclos);
+            itensDeManutencao.add(this.itemDeManutencaoDiariasReduzidas);
+    
+            if (!itensDeManutencao.isEmpty()) this.itemDeManutRepo.cadastrar(itensDeManutencao);
+        }    
+    
+        private void atualizarDescontosRetencao() {
+            List<Item_de_manutencao__c> descontosRetencao = this.itemDeManutRepo.obterDescontosDeRetencaoDaAssinatura(this.subscriptionAntiga.Id);
+            List<Item_de_manutencao__c> descontosRetencaoParaAtualizar = new List<Item_de_manutencao__c>();
+    
+            if (this.quoteLineAtual.SBQQ__Quantity__c > 0) {
+                for (Item_de_manutencao__c desconto : descontosRetencao) {
+                    Decimal valorUtilizado = desconto.ValorUtilizado__c ?? 0;
+                    Decimal novoValorTotal = this.subscriptionAntiga.SBQQ__NetPrice__c * this.quoteLineAtual.SBQQ__Quantity__c / this.subscriptionAntiga.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c * (desconto.ValorPercentual__c / 100) * desconto.CiclosRestantes__c;
+                    desconto.ValorTotal__c = novoValorTotal + valorUtilizado;
+                    desconto.Valor__c = desconto.ValorTotal__c / desconto.CiclosTotais__c;
+                    descontosRetencaoParaAtualizar.add(desconto);
+                }
+            }
+    
+            if (!descontosRetencaoParaAtualizar.isEmpty()) this.itemDeManutRepo.atualizar(descontosRetencaoParaAtualizar);
+        }
+
+        private Resgate_de_Credito__c gerarResgateCredito(Id tipoDeRegistroId, Id cartaCreditoId, Id resgateId, Id contaId, Decimal valor) {
+            return new Resgate_de_Credito__c(
+                RecordTypeId = tipoDeRegistroId,
+                Carta_de_credito__c = cartaCreditoId,
+                Resgate__c = resgateId,
+                Conta__c = contaId,
+                Valor_resgatado__c = valor
+            );
+        }
+
+        private void lancarEventoDePlataformaUpgradeAsync() {
+            UpgradeAsync__e event = new UpgradeAsync__e();
+            event.AssinaturaAtual__c = this.subscriptionAntiga.Id;
+            event.AssinaturaNova__c = this.novoSubscription.Id;
+            event.Caso__c = this.casoUpgrade.Id;            
+            EventBus.publish(event);
+        }
+
+        private void rollbackAtivosEmProcessamento() {
+            List<String> assetStatus = new List<String> { AssetPickListsValues.EM_PROCESSAMENTO };
+            List<Asset> assetsUpgrade =  this.assetRepo.obterPorManutencaoTemporaria((String) this.subscriptionAntiga.Id, assetStatus, (Integer) this.quoteLineUpgrade.SBQQ__Quantity__c);
+            for (Asset assetParaUpgrade : assetsUpgrade) {
+                assetParaUpgrade.Status = AssetPickListsValues.DISPONIVEL;
+            }
+
+            this.assetRepo.atualizar(assetsUpgrade);
         }
     }
 }

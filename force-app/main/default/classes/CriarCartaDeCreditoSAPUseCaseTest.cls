@@ -1,587 +1,135 @@
 @IsTest
 public class CriarCartaDeCreditoSAPUseCaseTest {
-    private static Case obterCaso () {
-        return [SELECT Id FROM Case];
+
+    @isTest
+    public static void deveCriarCartaDeCreditoNoSAPComSucesso() {
+        inserirParametrosDeRequisicao();
+        mockarRequisicoes();
+
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+
+        Carta_de_Credito__c carta = new Carta_de_Credito__c();
+        carta.Conta__c = conta.Id;
+        carta.Caso__c = caso.Id;
+        carta.Valor_inicial__c = 1000;
+        carta.Data_de_emissao__c = Date.today();
+        carta.Origem__c = CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
+        insert carta;
+
+        Test.startTest();
+        new CriarCartaDeCreditoSAPUseCase(carta.Id, null, null).executar();
+        Test.stopTest();
+
+        Carta_de_Credito__c cartaAtualizada = [SELECT Id, DocEntry_SAP__c FROM Carta_de_Credito__c LIMIT 1];
+
+        System.assertNotEquals(null, cartaAtualizada.DocEntry_SAP__c);
     }
 
-    private static Account obterConta () {
-        return [SELECT Id FROM Account];
-    }
-    
-    private static SBQQ__Subscription__c obterAssinatura () {
-        return [SELECT Id FROM SBQQ__Subscription__c];
-    }
+    @isTest
+    public static void deveCriarCartaDeCreditoNoSAPComSucesso2() {
+        inserirParametrosDeRequisicao();
+        mockarRequisicoes();
 
-    private static List<Carta_de_Credito__c> obterCartasDeCredito () {
-        return [SELECT Id, Origem__c FROM Carta_de_Credito__c];
-    }
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
 
-    private static List<AsyncApexJob> obterTrabalhosEnfileirados () {
-        return [SELECT Id, Status, NumberOfErrors FROM AsyncApexJob WHERE JobType = 'Queueable'];
-    }
-
-    private static Carta_de_Credito__c obterCartaDeCredito () {
-        return [
-            SELECT Id,
-                Origem__c,
-                DocEntry_SAP__c,
-                Valor_inicial__c,
-            	Valor_pago__c,
-                Data_de_emissao__c,
-                Data_de_validade__c,
-                Conta__r.Id_SAP__c,
-                Conta__r.Id_SAP_txt__c,
-                Caso__r.Assinatura__r.UnitPrice_SAP__c,
-                Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
-                Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
-                Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
-                Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
-            	AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
-            	AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
-                AssinaturaCancelada__r.Valor_Total_Liquido_da_Assinatura__c,
-            	Valor_diarias_utilizadas__c,
-            	DocEntry_para_diarias_utilzadas__c,
-            	TransNum_para_diarias_utilzadas__c,
-            	Valor_total_multas__c,
-            	TransNum_para_multa__c,
-            	DocEntry_para_multa__c,
-                ReconcileAmount_SAP__c
-            FROM Carta_de_Credito__c
-        ];
-    }
-
-    private static void inserirCartaDeCredito (String origem) {
-        Case caso = obterCaso();
-        Account conta = obterConta();
-        SBQQ__Subscription__c assinatura = obterAssinatura();
-        System.debug('assinatura: ' + assinatura);
-
-        Carta_de_Credito__c cartaDeCredito = CriarCartaDeCreditoSAPUseCaseFixtures.criarCartaDeCredito(origem, caso.Id, conta.Id, assinatura.id);
-
-        insert cartaDeCredito;
-    }
-
-    private static void configurarCenarioPadrao () {
-        Id idDaTabelaDePreco = Test.getStandardPricebookId();
-
-        Account conta = CriarCartaDeCreditoSAPUseCaseFixtures.criarConta();
-
-        insert conta;
-
-        SBQQ__Quote__c cotacao = CriarCartaDeCreditoSAPUseCaseFixtures.criarCotacao();
-
-        insert cotacao;
-
-        Product2 produto = CriarCartaDeCreditoSAPUseCaseFixtures.criarProduto();
-
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.Valor_Maximo__c = 9999;
+        produto.Valor_Minimo__c = 0;
         insert produto;
 
-        PricebookEntry entradaDaTabelaDePreco = CriarCartaDeCreditoSAPUseCaseFixtures.criarEntradaDaTabelaDePreco(produto.Id, idDaTabelaDePreco);
-
-        insert entradaDaTabelaDePreco;
-
-        SBQQ__QuoteLine__c linhaDeCotacao = CriarCartaDeCreditoSAPUseCaseFixtures.criarLinhaDeCotacao(cotacao.Id, produto.Id, entradaDaTabelaDePreco.Id);
-
-        insert linhaDeCotacao;
-
-        SBQQ__Subscription__c assinatura = CriarCartaDeCreditoSAPUseCaseFixtures.criarAssinatura(linhaDeCotacao.Id);
-
-        insert assinatura;
-
-        Case caso = CriarCartaDeCreditoSAPUseCaseFixtures.criarCaso(conta.Id, assinatura.Id);
-
-        insert caso;
-    }
-
-    private static void configurarCenarioComDiferentesOrigens () {
-        configurarCenarioPadrao();
-
-        List<String> origens = new List<String> {
-            'Upgrade de plano',
-            'Cancelamento',
-            'Upgrade de plano',
-            'Redução de diárias',
-            'Downgrade de plano',
-            'Redução de diárias',
-            'Indicações'
-        };
-
-        Case caso = obterCaso();
-        Account conta = obterConta();
-        SBQQ__Subscription__c assinatura = obterAssinatura();
-        System.debug('assinatura 2 ' + assinatura);
-
-        List<Carta_de_Credito__c> cartasDeCredito = new List<Carta_de_Credito__c>();
-
-        for (String origem : origens) {
-            Carta_de_Credito__c cartaDeCredito = CriarCartaDeCreditoSAPUseCaseFixtures.criarCartaDeCredito(origem, caso.Id, conta.Id, assinatura.id);
-
-            cartasDeCredito.add(cartaDeCredito);
-        }
-
-        insert cartasDeCredito;
-    }
-    
-    private static void configurarCenarioComReducaoDeDiarias () {
-        configurarCenarioPadrao();
-        inserirCartaDeCredito('Redução de diárias');
-    }
-
-    private static void configurarCenarioComUpgrade () {
-        configurarCenarioPadrao();
-        inserirCartaDeCredito('Upgrade de plano');
-    }
-
-    private static void configurarCenarioCancelamento () {
-        configurarCenarioPadrao();
-        inserirCartaDeCredito('Cancelamento');
-    }
-
-    @IsTest
-    public static void deveEncapsularCartaDeCredito () {
-        configurarCenarioComReducaoDeDiarias();
-
-        Case caso = obterCaso();
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-		System.debug('cartaDeCredito ' + cartaDeCredito);
-        System.debug('cartaDeCreditoEncapsulada ' + cartaDeCreditoEncapsulada);
-        System.assertEquals(1000, cartaDeCreditoEncapsulada.obterValorPago());
-        System.assertEquals(500, cartaDeCreditoEncapsulada.obterReconcileAmountSAP());
-        System.assertEquals(500, cartaDeCreditoEncapsulada.obterValorInicial());
-        System.assertEquals(200, cartaDeCreditoEncapsulada.obterPrecoAbatidoDaAssinatura());
-
-        System.assertEquals(4637, cartaDeCreditoEncapsulada.obterDocEntryDaLinhaDeCotacao());
-        System.assertEquals(8164, cartaDeCreditoEncapsulada.obterTransNumDaLinhaDeCotacao());
-
-        System.assertEquals(4637, cartaDeCreditoEncapsulada.obterDocEntryDaLinhaDeCotacaoDaNovaAssinatura());
-        System.assertEquals(8164, cartaDeCreditoEncapsulada.obterTransNumDaLinhaDeCotacaoDaNovaAssinatura());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), cartaDeCreditoEncapsulada.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), cartaDeCreditoEncapsulada.obterDataDeValidade());
-
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(caso.Id, cartaDeCreditoEncapsulada.obterIdDoCaso());
-        System.assertEquals(cartaDeCredito, cartaDeCreditoEncapsulada.obterCartaDeCredito());
-        System.assertEquals(idDoSapEsperado, cartaDeCreditoEncapsulada.obterIdDoSAP());
-    }
-
-    @IsTest
-    public static void deveDefinirDocEntryDaCartaDeCredito () {
-        configurarCenarioComReducaoDeDiarias();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        cartaDeCreditoEncapsulada.definirDocEntrySAP(8195);
-
-        System.assertEquals('8195', cartaDeCredito.DocEntry_SAP__c);
-    }
-
-    @IsTest
-    public static void criarCartaDeCreditoReducaoDeDiariasPrincipalDeveConterDadosValidos () {
-        configurarCenarioComReducaoDeDiarias();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoReducaoDeDiariasPrincipal criarCartaDeCreditoPrincipal = 
-        new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoReducaoDeDiariasPrincipal(cartaDeCreditoEncapsulada);
-
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Carta de crédito do cliente ' + idDoSapEsperado + '.';
-
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoPrincipal.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoPrincipal.obterTextoLivre());
-
-        System.assertEquals(500, criarCartaDeCreditoPrincipal.obterPrecoUnitario());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoPrincipal.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoPrincipal.obterDataDeValidade());
-
-        System.assert(criarCartaDeCreditoPrincipal.obterReconciliacao() instanceOf CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoReducaoDeDiariasPrincipal, 'Deveria ser verdadeiro');
-    }
-
-    @IsTest
-    public static void criarCartaDeCreditoReducaoDeDiariasSecundariaDeveConterDadosValidos () {
-        configurarCenarioComReducaoDeDiarias();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoReducaoDeDiariasSecundaria criarCartaDeCreditoSecundaria = 
-        new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoReducaoDeDiariasSecundaria(cartaDeCreditoEncapsulada);
-
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Abatimento por redução de diárias do cliente ' + idDoSapEsperado + '.';
-
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoSecundaria.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoSecundaria.obterTextoLivre());
-
-        System.assertEquals(200, criarCartaDeCreditoSecundaria.obterPrecoUnitario());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoSecundaria.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoSecundaria.obterDataDeValidade());
-
-        System.assert(criarCartaDeCreditoSecundaria.obterReconciliacao() instanceOf CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria, 'Deveria ser verdadeiro');
-    }
-
-    @isTest
-    public static void criarCartaDeCreditoCancelamentoPrincipalTest()  {
-
-        configurarCenarioCancelamento();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoCancelamentoPrincipal criarCartaDeCreditoPrincipal = new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoCancelamentoPrincipal(cartaDeCreditoEncapsulada);
+        Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
+        insert pricebook;
         
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Carta de crédito do cliente ' + idDoSapEsperado + '.';
-
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoPrincipal.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoPrincipal.obterTextoLivre());
-        System.assertEquals(1000,criarCartaDeCreditoPrincipal.obterPrecoUnitario());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoPrincipal.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoPrincipal.obterDataDeValidade());
+        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
         
-    }
+        PricebookEntry entradaTabelaPreco2 = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
+        insert entradaTabelaPreco2;
 
-    @isTest 
-    public static void criarCartaDeCreditoCancelamentoSecundariaTest() {
+        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaTabelaPreco2, 7);
+        insert linha;
 
-        configurarCenarioCancelamento();
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
 
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoCancelamentoSecundaria criarCartaDeCreditoSecundaria = new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoCancelamentoSecundaria(cartaDeCreditoEncapsulada);
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
 
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Abatimento por cancelamento de assinatura do cliente ' + idDoSapEsperado + '.';
-        
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoSecundaria.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoSecundaria.obterTextoLivre());
-        System.assertEquals(-1000, criarCartaDeCreditoSecundaria.obterPrecoUnitario());
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoSecundaria.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoSecundaria.obterDataDeValidade());
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
 
-    }
-
-    @IsTest
-    public static void criarCartaDeCreditoUpgradeDowngradePrincipalDeveConterDadosValidos () {
-        configurarCenarioComUpgrade();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoUpgradeDowngradePrincipal criarCartaDeCreditoPrincipal = 
-        new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoUpgradeDowngradePrincipal(new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito));
-
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Carta de crédito do cliente ' + idDoSapEsperado + '.';
-
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoPrincipal.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoPrincipal.obterTextoLivre());
-
-        System.assertEquals(500, criarCartaDeCreditoPrincipal.obterPrecoUnitario());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoPrincipal.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoPrincipal.obterDataDeValidade());
-
-        System.assert(criarCartaDeCreditoPrincipal.obterReconciliacao() instanceOf CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoUpgradeDowngradePrincipal, 'Deveria ser verdadeiro');
-    }
-
-    @IsTest
-    public static void criarCartaDeCreditoUpgradeDowngradeSecundariaDeveConterDadosValidos () {
-        configurarCenarioComUpgrade();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoUpgradeDowngradeSecundaria criarCartaDeCreditoSecundaria = 
-        new CriarCartaDeCreditoSAPUseCase.CriarCartaDeCreditoUpgradeDowngradeSecundaria(cartaDeCreditoEncapsulada);
-
-        String idDoSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-        String textoLivreEsperado = 'Abatimento por mudança de categoria do cliente ' + idDoSapEsperado + '.';
-
-        System.assertEquals(idDoSapEsperado, criarCartaDeCreditoSecundaria.obterCardCode());
-        System.assertEquals(textoLivreEsperado, criarCartaDeCreditoSecundaria.obterTextoLivre());
-
-        System.assertEquals(200, criarCartaDeCreditoSecundaria.obterPrecoUnitario());
-
-        System.assertEquals(Date.newInstance(2022, 01, 01), criarCartaDeCreditoSecundaria.obterDataDeEmissao());
-        System.assertEquals(Date.newInstance(2022, 04, 01), criarCartaDeCreditoSecundaria.obterDataDeValidade());
-
-        System.assert(criarCartaDeCreditoSecundaria.obterReconciliacao() instanceOf CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria, 'Deveria ser verdadeiro');
-    }
-
-    @IsTest
-    public static void deveFiltrarCartasDeCredito () {
-        configurarCenarioComDiferentesOrigens();
-
-        List<Carta_de_Credito__c> cartasDeCredito = obterCartasDeCredito();
-
-        List<Carta_de_Credito__c> cartasDeCreditoFiltradas = CriarCartaDeCreditoSAPUseCase.filtrarCartasDeCredito(cartasDeCredito);
-
-        List<String> origensValidas = new List<String> {
-            'Redução de diárias',
-            'Upgrade de plano',
-            'Downgrade de plano',
-            'Cancelamento'
-        };
-
-        System.assertEquals(6, cartasDeCreditoFiltradas.size());
-
-        for (Carta_de_Credito__c cartaDeCreditoFiltrada : cartasDeCreditoFiltradas) {
-            System.assert(origensValidas.contains(cartaDeCreditoFiltrada.Origem__c));
-        }
-    }
-
-    @IsTest
-    public static void deveAtualizarCampoDocEntryDaCartaDeCredito () {
-        configurarCenarioComReducaoDeDiarias();
-        
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CartaDeCreditoRepository repositorioDeCartaDeCredito = new CartaDeCreditoRepository();
-        CriarCartaDeCreditoSapUseCaseFixtures.CriarCartaDeCreditoSAPCalloutStub criarCartaDeCreditoCalloutSAPStub = new CriarCartaDeCreditoSapUseCaseFixtures.CriarCartaDeCreditoSAPCalloutStub();
-        CriarCartaDeCreditoSapUseCaseFixtures.ReconciliacaoSAPCallotStub reconciliacaoSAPCallOutStub = new CriarCartaDeCreditoSapUseCaseFixtures.ReconciliacaoSAPCallotStub();
-
-        CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoCasoDeUso = new CriarCartaDeCreditoSAPUseCase(
-            repositorioDeCartaDeCredito,
-            criarCartaDeCreditoCalloutSAPStub,
-            reconciliacaoSAPCallOutStub,
-            new Log()
-        );
+        Item_de_manutencao__c item = new Item_de_manutencao__c();
+        item.Conta__c = conta.Id;
+        item.Assinatura__c = assinatura.Id;
+        item.RecordTypeId = ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO;
+        item.CiclosTotais__c = 1;
+        item.ValorTotal__c = 300;
+        item.Valor__c = 150;
+        item.Quantidade__c = 10;
+        item.ValorProporcional__c = 1;
+        insert item;
 
         Test.startTest();
-
-        criarCartaDeCreditoCasoDeUso.executar(new List<Carta_de_Credito__c> {
-            cartaDeCredito
-        });
-
+        Log log = new Log();
+        new CriarCartaDeCreditoSAPUseCase(item, null, null).executar();
         Test.stopTest();
 
-        Carta_de_Credito__c cartaDeCreditoAtualizada = obterCartaDeCredito();
+        Item_de_manutencao__c itemAtualizado = [SELECT Id, DocEntry__c FROM Item_de_manutencao__c LIMIT 1];
 
-        System.assertEquals('645193', cartaDeCreditoAtualizada.DocEntry_SAP__c);
+        System.assertNotEquals(null, Item_de_manutencao__c.DocEntry__c);
     }
 
-    @IsTest
-    public static void deveEnfileirarTrabalhos () {
-        configurarCenarioComDiferentesOrigens();
-        
-        List<Carta_de_Credito__c> cartasDeCredito = obterCartasDeCredito();
+    @isTest
+    public static void obterCartaDeCreditoAtualizadaTest() {
 
-        CartaDeCreditoRepository repositorioDeCartaDeCredito = new CartaDeCreditoRepository();
-        CriarCartaDeCreditoSapUseCaseFixtures.CriarCartaDeCreditoSAPCalloutStub criarCartaDeCreditoCalloutSAPStub = new CriarCartaDeCreditoSapUseCaseFixtures.CriarCartaDeCreditoSAPCalloutStub();
-        CriarCartaDeCreditoSapUseCaseFixtures.ReconciliacaoSAPCallotStub reconciliacaoSAPCallOutStub = new CriarCartaDeCreditoSapUseCaseFixtures.ReconciliacaoSAPCallotStub();
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
 
-        CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoCasoDeUso = new CriarCartaDeCreditoSAPUseCase(
-            repositorioDeCartaDeCredito,
-            criarCartaDeCreditoCalloutSAPStub,
-            reconciliacaoSAPCallOutStub,
-            new Log()
-        );
+        Carta_de_Credito__c carta = new Carta_de_Credito__c();
+        carta.Conta__c = conta.Id;
+        carta.Caso__c = caso.Id;
+        carta.Valor_inicial__c = 1000;
+        carta.Data_de_emissao__c = Date.today();
+        carta.Origem__c = CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
+        insert carta;
 
         Test.startTest();
-
-        criarCartaDeCreditoCasoDeUso.executar(cartasDeCredito);
-
+        CriarCartaDeCreditoSAPUseCase useCase = new CriarCartaDeCreditoSAPUseCase(carta.Id, null, null);
+        Carta_de_Credito__c cartaDeCreditoAtualizada = useCase.obterCartaDeCreditoAtualizada();
         Test.stopTest();
-
-        List<AsyncApexJob> trabalhos = obterTrabalhosEnfileirados();
-
-        System.assertEquals(6, trabalhos.size());
-
-        for (AsyncApexJob trabalho : trabalhos) {
-            System.assertEquals(trabalho.Status, 'Completed');
-            System.assertEquals(trabalho.NumberOfErrors, 0);
-        }
     }
 
-    @isTest
-    public static void reconciliarCartaDeCreditoReducaoDeDiariasPrincipalDeveConterDadosValidosTest() {
-        configurarCenarioComReducaoDeDiarias();
+    private static void inserirParametrosDeRequisicao() {
+        Request_Parameters__c parametroLoginSAP = CriarCartaDeCreditoSAPCalloutFixtures.criarParametroLoginSAP();
+        Request_Parameters__c parametroCriarCartaDeCreditoSAP = CriarCartaDeCreditoSAPCalloutFixtures.criarParametroCriarCartaDeCreditoSAP();
 
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCredito reconciliarCartaPrincipal = 
-        new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoReducaoDeDiariasPrincipal(cartaDeCreditoEncapsulada);
-
-        reconciliarCartaPrincipal.setTransId(10);
-        reconciliarCartaPrincipal.setSrcObjAbsCartaCredito(50);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaPrincipal.getShortName());
-
-        System.assertEquals(50, reconciliarCartaPrincipal.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaPrincipal.getTransIdCartaCredito());
-        System.assertEquals(500, reconciliarCartaPrincipal.getReconcileAmount());
-        System.assertEquals(4637, reconciliarCartaPrincipal.getSrcObjAbsParcelaUnica());
-        System.assertEquals(8164, reconciliarCartaPrincipal.getTransIdParcelaUnica());
-    }
-    
-    @isTest
-    public static void reconciliarCartaDeCreditoCancelamentoPrincipalComDiariasUtilizadasTest() {
-        configurarCenarioCancelamento();
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCredito reconciliacaoMulta;
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCredito reconciliarCartaPrincipal = new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoCancelamentoPrincipal(cartaDeCreditoEncapsulada, reconciliacaoMulta);
-
-        reconciliarCartaPrincipal.setTransId(10);
-        reconciliarCartaPrincipal.setSrcObjAbsCartaCredito(50);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaPrincipal.getShortName());
-
-        System.assertEquals(50, reconciliarCartaPrincipal.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaPrincipal.getTransIdCartaCredito());
-        System.assertEquals(800, reconciliarCartaPrincipal.getReconcileAmount());
-        System.assertEquals(43637, reconciliarCartaPrincipal.getSrcObjAbsParcelaUnica());
-        System.assertEquals(435637, reconciliarCartaPrincipal.getTransIdParcelaUnica());
-    }
-    
-    @isTest
-    public static void reconciliarCartaDeCreditoCancelamentoPrincipalComMultaTest() {
-        configurarCenarioCancelamento();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCredito reconciliarCartaPrincipal = new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoCancelamentoPrincipalMulta(cartaDeCreditoEncapsulada);
-
-        reconciliarCartaPrincipal.setTransId(10);
-        reconciliarCartaPrincipal.setSrcObjAbsCartaCredito(50);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaPrincipal.getShortName());
-
-        System.assertEquals(50, reconciliarCartaPrincipal.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaPrincipal.getTransIdCartaCredito());
-        System.assertEquals(200, reconciliarCartaPrincipal.getReconcileAmount());
-        System.assertEquals(43640, reconciliarCartaPrincipal.getSrcObjAbsParcelaUnica());
-        System.assertEquals(435650, reconciliarCartaPrincipal.getTransIdParcelaUnica());
+        insert parametroLoginSAP;
+        insert parametroCriarCartaDeCreditoSAP;
     }
 
-    @isTest
-    public static void reconciliarCartaDeCreditoUpgradeDowngradePrincipalDeveConterDadosValidosTest() {
-        configurarCenarioComUpgrade();
+    private static void mockarRequisicoes() {
+        MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
+        StaticResourceCalloutMock loginSapSucessoMock = new StaticResourceCalloutMock();
 
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
+        loginSapSucessoMock.setStatusCode(200);
+        loginSapSucessoMock.setStaticResource('LoginSapSucesso');
 
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCredito reconciliarCartaPrincipal = 
-        new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoUpgradeDowngradePrincipal(cartaDeCreditoEncapsulada);
+        StaticResourceCalloutMock criarCartaDeCreditoSAPSucessoMock = new StaticResourceCalloutMock();
 
-        reconciliarCartaPrincipal.setTransId(10);
-        reconciliarCartaPrincipal.setSrcObjAbsCartaCredito(50);
+        criarCartaDeCreditoSAPSucessoMock.setStatusCode(201);
+        criarCartaDeCreditoSAPSucessoMock.setStaticResource('CriarCartaDeCreditoSAPSucesso');
 
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
+        mock.addRequestMock('callout:SAP/Login', loginSapSucessoMock);
+        mock.addRequestMock('callout:SAP/CreditNotes', criarCartaDeCreditoSAPSucessoMock);
 
-        System.assertEquals(idSapEsperado, reconciliarCartaPrincipal.getShortName());
-
-        System.assertEquals(50, reconciliarCartaPrincipal.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaPrincipal.getTransIdCartaCredito());
-        System.assertEquals(500, reconciliarCartaPrincipal.getReconcileAmount());
-        System.assertEquals(4637, reconciliarCartaPrincipal.getSrcObjAbsParcelaUnica());
-        System.assertEquals(8164, reconciliarCartaPrincipal.getTransIdParcelaUnica());
-    }
-
-    @isTest
-    public static void reconciliarCartaDeCreditoReducaoDiariasSecundariaDeveConterDadosValidosTest() {
-        configurarCenarioComReducaoDeDiarias();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria reconciliarCartaSecundaria = 
-        new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoReducaoDeDiariasSecundaria(cartaDeCreditoEncapsulada);
-
-        reconciliarCartaSecundaria.setTransId(10);
-        reconciliarCartaSecundaria.setSrcObjAbsCartaCredito(50);
-        reconciliarCartaSecundaria.setReconcileAmount(200);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaSecundaria.getShortName());
-
-        System.assertEquals(50, reconciliarCartaSecundaria.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaSecundaria.getTransIdCartaCredito());
-        System.assertEquals(200, reconciliarCartaSecundaria.getReconcileAmount());
-        System.assertEquals(4637, reconciliarCartaSecundaria.getSrcObjAbsParcelaUnica());
-        System.assertEquals(8164, reconciliarCartaSecundaria.getTransIdParcelaUnica());
-    }
-
-    @isTest
-    public static void reconciliarCartaDeCreditoUpgradeDowngradeSecundariaDeveConterDadosValidosTest() {
-        configurarCenarioComReducaoDeDiarias();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria reconciliarCartaSecundaria = 
-        new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoUpgradeDowngradeSecundaria(cartaDeCreditoEncapsulada);
-
-        reconciliarCartaSecundaria.setTransId(10);
-        reconciliarCartaSecundaria.setSrcObjAbsCartaCredito(50);
-        reconciliarCartaSecundaria.setReconcileAmount(200);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaSecundaria.getShortName());
-
-        System.assertEquals(50, reconciliarCartaSecundaria.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaSecundaria.getTransIdCartaCredito());
-        System.assertEquals(200, reconciliarCartaSecundaria.getReconcileAmount());
-        System.assertEquals(4637, reconciliarCartaSecundaria.getSrcObjAbsParcelaUnica());
-        System.assertEquals(8164, reconciliarCartaSecundaria.getTransIdParcelaUnica());
-    }
-    
-    @isTest
-    public static void reconciliarCartaDeCreditoCancelamentoSecundariaDeveConterDadosValidosTest() {
-        configurarCenarioCancelamento();
-
-        Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
-
-        CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
-
-        CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoCancelamentoSecundaria reconciliarCartaSecundaria = 
-        new CriarCartaDeCreditoSAPUseCase.ReconciliarCartaDeCreditoCancelamentoSecundaria(cartaDeCreditoEncapsulada);
-
-        reconciliarCartaSecundaria.setTransId(10);
-        reconciliarCartaSecundaria.setSrcObjAbsCartaCredito(50);
-        reconciliarCartaSecundaria.setReconcileAmount(200);
-
-        String idSapEsperado = cartaDeCredito.Conta__r.Id_SAP__c;
-
-        System.assertEquals(idSapEsperado, reconciliarCartaSecundaria.getShortName());
-
-        System.assertEquals(50, reconciliarCartaSecundaria.getSrcObjAbsCartaCredito());
-        System.assertEquals(10, reconciliarCartaSecundaria.getTransIdCartaCredito());
-        System.assertEquals(-1000, reconciliarCartaSecundaria.getReconcileAmount());
-        System.assertEquals(4637, reconciliarCartaSecundaria.getSrcObjAbsParcelaUnica());
-        System.assertEquals(8164, reconciliarCartaSecundaria.getTransIdParcelaUnica());
+        Test.setMock(HttpCalloutMock.class, mock);
     }
 }

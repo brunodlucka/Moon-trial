@@ -3,7 +3,7 @@
     <apiVersion>57.0</apiVersion>
     <packageVersions>
         <majorNumber>252</majorNumber>
-        <minorNumber>3</minorNumber>
+        <minorNumber>5</minorNumber>
         <namespace>SBQQ</namespace>
     </packageVersions>
     <status>Active</status>

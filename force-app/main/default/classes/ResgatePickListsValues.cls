@@ -12,6 +12,8 @@ public class ResgatePickListsValues {
     public static final String CANCELADO = 'Cancelado';
     public static final String AGUARDANDO_PAGAMENTO = 'Aguardando pagamento';
     public static final String UTILIZADO = 'Utilizado';
+    public static final String PERDAO_NOSHOW_INTEGRAL = 'Perdão de noshow - Devolvido integral';
+    public static final String PERDAO_NOSHOW_PARCIAL = 'Perdão de noshow - Devolvido parcial';
     // Status__c
 
     // RecordType

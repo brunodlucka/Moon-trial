@@ -63,6 +63,8 @@ public class CriarPedidoReservaSAPSchedulerTest {
         reserva.Status__c = ResgatePickListsValues.UTILIZADO;
         reserva.Valor__c = 1430;
         insert reserva;
+
+        System.debug('Resgate::: ' + reserva);
         
         List<Asset> ativos = criarAtivos(reserva, conta, assBasico);
         insert ativos;
@@ -98,6 +100,15 @@ public class CriarPedidoReservaSAPSchedulerTest {
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
         requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaPedidosVendaSap';
+        request.Endpoint__c = '/Orders';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
         insert requests;
     }
 	
@@ -118,9 +129,17 @@ public class CriarPedidoReservaSAPSchedulerTest {
         mockVenda.setStaticResource('PostPedidoVendaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
 
+        StaticResourceCalloutMock mockPedidoVendaGET = new StaticResourceCalloutMock();
+        mockPedidoVendaGET.setStaticResource('GetPedidoVendaSAPResource2');
+        multiStaticMock.addRequestMock('callout:SAP/Orders?$filter=U_Mon_Resgate+eq+\'' + resgate.Name + '\'+and+CardCode+eq+\'' + resgate.Conta__r.Id_SAP__c + '\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockPedidoVendaGET);
+
         StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
         mockCompra.setStaticResource('PostPedidoCompraSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        StaticResourceCalloutMock mockPedidoCompraGET = new StaticResourceCalloutMock();
+        mockPedidoCompraGET.setStaticResource('GetPedidoCompraSAPResource2');
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders?$filter=U_Mon_Resgate+eq+\'' + resgate.Name + '\'+and+CardCode+eq+\'' + resgate.Administracao_Hotelaria__r.Name + '\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate+desc&$top=1', mockPedidoCompraGET);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         

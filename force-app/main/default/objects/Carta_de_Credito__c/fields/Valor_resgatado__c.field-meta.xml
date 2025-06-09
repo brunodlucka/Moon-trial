@@ -3,10 +3,14 @@
     <fullName>Valor_resgatado__c</fullName>
     <description>09/02/2022 - Léo Araujo
 Campo criado para somar o valor total dos resgates efetuados para essa carta de crédito.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Somatória dos resgates de crédito relacionados à carta de crédito.</inlineHelpText>
     <label>Valor resgatado</label>
     <summarizedField>Resgate_de_Credito__c.Valor_resgatado__c</summarizedField>
+    <summaryFilterItems>
+        <field>Resgate_de_Credito__c.RecordTypeId</field>
+        <operation>notEqual</operation>
+        <value></value>
+    </summaryFilterItems>
     <summaryForeignKey>Resgate_de_Credito__c.Carta_de_credito__c</summaryForeignKey>
     <summaryOperation>sum</summaryOperation>
     <trackTrending>false</trackTrending>

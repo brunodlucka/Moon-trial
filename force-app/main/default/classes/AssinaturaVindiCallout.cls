@@ -338,7 +338,7 @@
 
     public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine, Integer ciclos) {
       Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / ciclos);
-      return calcularPreco.setScale(2);
+      return calcularPreco.setScale(2, RoundingMode.DOWN);
     }
 
     public Decimal calcularDesconto(SBQQ__QuoteLine__c quoteLine) {

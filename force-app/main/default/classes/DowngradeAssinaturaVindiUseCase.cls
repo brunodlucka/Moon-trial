@@ -9,27 +9,35 @@ public class DowngradeAssinaturaVindiUseCase {
     public static final String POR_UNIDADE = 'per_unit';
     public static final String VALOR = 'amount';
 
-    ParametrosProcesso parametros;
     SBQQ__Subscription__c assinaturaAtual;
     SBQQ__QuoteLine__c quoteLineDowngrade;
-    SBQQ__QuoteLine__c quoteLineMulta;
-    Case casoDowngrade;
+    Item_de_manutencao__c itemDeManutencaoMulta;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo;
+    Item_de_manutencao__c itemDeManutencaoAbatimentoMulta;
+
     Log log;
 
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallOut;
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallOut;
 
-    public DowngradeAssinaturaVindiUseCase(SBQQ__Subscription__c assinaturaAtual, SBQQ__QuoteLine__c quoteLineDowngrade, 
-                                            SBQQ__QuoteLine__c quoteLineMulta, Case casoDowngrade, Log log) {
+    public DowngradeAssinaturaVindiUseCase(SBQQ__Subscription__c assinaturaAtual, 
+                                            SBQQ__QuoteLine__c quoteLineDowngrade, 
+                                            Item_de_manutencao__c itemDeManutencaoMulta, 
+                                            Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoAtual, 
+                                            Item_de_manutencao__c itemDeManutencaoAbatimentoMensalProdutoNovo, 
+                                            Item_de_manutencao__c itemDeManutencaoAbatimentoMulta,
+                                            Log log) {
         this.log = log;
         this.produtoAssinaturaVindiCallOut = new ProdutoAssinaturaVindiCallout(this.log);
         this.descontoAssinaturaVindiCallOut = new DescontoAssinaturaVindiCallout(this.log);
-        this.parametros = parametros;
+
         this.assinaturaAtual = assinaturaAtual;
         this.quoteLineDowngrade = quoteLineDowngrade;
-        this.quoteLineMulta = quoteLineMulta;
-        this.casoDowngrade = casoDowngrade;
-        this.parametros = new ParametrosProcesso(this.casoDowngrade, this.quoteLineDowngrade);
+        this.itemDeManutencaoMulta = itemDeManutencaoMulta;
+        this.itemDeManutencaoAbatimentoMensalProdutoAtual = itemDeManutencaoAbatimentoMensalProdutoAtual;
+        this.itemDeManutencaoAbatimentoMensalProdutoNovo = itemDeManutencaoAbatimentoMensalProdutoNovo;
+        this.itemDeManutencaoAbatimentoMulta = itemDeManutencaoAbatimentoMulta;
     }
 
     public void executar() {
@@ -39,13 +47,12 @@ public class DowngradeAssinaturaVindiUseCase {
             String productItemIdDowngrade = inserirProdutoDowngradeCallOut();
             this.quoteLineDowngrade.IdVindiItemAssinatura__c = productItemIdDowngrade;
 
-            if (this.quoteLineMulta != null) {
+            if (this.itemDeManutencaoMulta != null) {
                 String productItemIdMulta = inserirProdutoMultaCallOut();
-                this.quoteLineMulta.IdVindiItemAssinatura__c = productItemIdMulta;
-                this.assinaturaAtual.Id_Multa_Vindi__c = productItemIdMulta;
+                this.itemDeManutencaoMulta.IdVindi__c = productItemIdMulta;
             }
 
-            inserirDescontoDeCreditoCallOut(productItemIdDowngrade);
+            aplicarDescontoNosProdutosVindi();
         } catch (Exception ex) {
             System.debug('Exception DowngradeAssinaturaVindiUseCase: ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
             this.log.excecaoSemSalvar(ex);
@@ -71,12 +78,13 @@ public class DowngradeAssinaturaVindiUseCase {
 
     private String inserirProdutoDowngradeCallOut() {
         ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-        pricingSchema.price = (this.parametros.obterMensalidadePlanoDowngrade() / this.quoteLineDowngrade.SBQQ__Quantity__c);
+        Decimal valorMensal = (this.quoteLineDowngrade.SBQQ__NetPrice__c / this.quoteLineDowngrade.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN);
+        pricingSchema.price = valorMensal;
         pricingSchema.schema_type = POR_UNIDADE;
 
         ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
         productItem.product_id = Integer.valueOf(this.quoteLineDowngrade.SBQQ__Product__r.IdVindi__c);
-        productItem.subscription_id = Integer.valueOf(this.quoteLineDowngrade.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c);
+        productItem.subscription_id = Integer.valueOf(this.assinaturaAtual.SBQQ__Account__r.Id_Assinatura_Vindi__c);
         productItem.cycles = Integer.valueOf(this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c);
         productItem.quantity = Integer.valueOf(this.quoteLineDowngrade.SBQQ__Quantity__c);
         productItem.status = ATIVO;
@@ -86,70 +94,49 @@ public class DowngradeAssinaturaVindiUseCase {
     }
 
     private String inserirProdutoMultaCallOut() {
+        Product2 produtoMulta = new ProductRepository().obterPorProductCode('MULTA');
+
         ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-        pricingSchema.price = this.parametros.parcelaMulta();
+        pricingSchema.price = this.itemDeManutencaoMulta.Valor__c;
         pricingSchema.schema_type = POR_UNIDADE;
 
         ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
         productItem.id = null;
-        productItem.subscription_id = Integer.valueOf(this.quoteLineMulta.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c);
-        productItem.cycles = Integer.valueOf(this.quoteLineMulta.SBQQ__DefaultSubscriptionTerm__c);
+        productItem.subscription_id = Integer.valueOf(this.assinaturaAtual.SBQQ__Account__r.Id_Assinatura_Vindi__c);
+        productItem.cycles = Integer.valueOf(this.itemDeManutencaoMulta.CiclosTotais__c);
         productItem.quantity = 1;
-        productItem.product_id = Integer.valueOf(this.quoteLineMulta.SBQQ__Product__r.IdVindi__c);
+        productItem.product_id = Integer.valueOf(produtoMulta.IdVindi__c);
         productItem.status = ATIVO;
         productItem.pricing_schema = pricingSchema;
 
         return this.produtoAssinaturaVindiCallOut.adicionarProdutoNaAssinatura(productItem).product_item.id;
     }
 
-    private void inserirDescontoDeCreditoCallOut(String productItemIdDowngrade) {
-        DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-        desconto.product_item_id = Integer.valueOf(productItemIdDowngrade);
-        desconto.discount_type = VALOR;
-        desconto.amount = this.parametros.calcularValorDesconto();
-        desconto.cycles = Integer.valueOf(this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c);
-        desconto.quantity = 1;
+    private void aplicarDescontoNosProdutosVindi() {
+        DescontoAssinaturaVindiCallout.DiscountResponse response;
 
-        this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
+        if (this.itemDeManutencaoAbatimentoMensalProdutoAtual != null) {
+            response = aplicarDescontoVindi(this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoAtual.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMensalProdutoAtual.CiclosTotais__c.intValue());
+            this.itemDeManutencaoAbatimentoMensalProdutoAtual.IdVindi__c = response?.discount?.id;
+        }
+
+        if (this.itemDeManutencaoAbatimentoMensalProdutoNovo != null) {
+            response = aplicarDescontoVindi(this.quoteLineDowngrade.IdVindiItemAssinatura__c, this.itemDeManutencaoAbatimentoMensalProdutoNovo.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMensalProdutoNovo.CiclosTotais__c.intValue());
+            this.itemDeManutencaoAbatimentoMensalProdutoNovo.IdVindi__c = response?.discount?.id;
+        }
+
+        if (this.itemDeManutencaoAbatimentoMulta != null) {
+            response = aplicarDescontoVindi(this.itemDeManutencaoMulta.IdVindi__c, this.itemDeManutencaoAbatimentoMulta.Valor__c.setScale(2), this.itemDeManutencaoAbatimentoMulta.CiclosTotais__c.intValue());
+            this.itemDeManutencaoAbatimentoMulta.IdVindi__c = response?.discount?.id;
+        }
     }
 
-    public class ParametrosProcesso {
-        public Case casoDowngrade;
-        public SBQQ__QuoteLine__c quoteLineDowngrade;
-
-        public ParametrosProcesso(Case casoDowngrade, SBQQ__QuoteLine__c quoteLineDowngrade) {
-            this.casoDowngrade = casoDowngrade;
-            this.quoteLineDowngrade = quoteLineDowngrade;
-        }
-
-        private Decimal obterMensalidadePlanoDowngrade() {
-            return this.quoteLineDowngrade.SBQQ__ListPrice__c * this.casoDowngrade.DiariasAlteradas__c / this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c;
-        }
-
-        private Decimal obterCredito() {
-            return this.casoDowngrade.Credito__c;
-        }
-
-        private Decimal totalMulta() {
-            Decimal multaPermanenciaMinima = this.casoDowngrade.Multa_por_permanencia_minima__c ?? 0;
-            Decimal multaNaoCompensatoria = this.casoDowngrade.Multa_nao_compensatoria__c ?? 0;
-            return multaNaoCompensatoria + multaPermanenciaMinima;
-        }
-
-        private Decimal parcelaMulta() {
-            return ((totalMulta()) / ciclosRestantes());
-        }
-
-        private Decimal ciclosRestantes() {
-            return this.quoteLineDowngrade.SBQQ__DefaultSubscriptionTerm__c;
-        }
-
-        private Decimal calcularValorDesconto() {
-            if ((this.quoteLineDowngrade.SBQQ__ListPrice__c / ciclosRestantes()) * (this.quoteLineDowngrade.SBQQ__Quantity__c) > (obterCredito() / ciclosRestantes())) {
-                return obterCredito() / ciclosRestantes();
-            }
-                
-            return (this.quoteLineDowngrade.SBQQ__ListPrice__c * this.quoteLineDowngrade.SBQQ__Quantity__c) / ciclosRestantes();
-        }
+    private DescontoAssinaturaVindiCallout.DiscountResponse aplicarDescontoVindi(String productItemId, Decimal valorDesconto, Integer ciclos) {
+        DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
+        desconto.product_item_id = Integer.valueOf(productItemId);
+        desconto.discount_type = 'amount';
+        desconto.amount = valorDesconto;
+        desconto.cycles = ciclos;
+        return this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
     }
 }

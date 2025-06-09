@@ -6,6 +6,7 @@ public class EfetuarDescontoRetencaoUseCaseTest {
 
     @TestSetup 
     static void setup(){
+        
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -25,6 +26,7 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         				   	linhaBasico.SBQQ__Renewal__c = false;
         				   	linhaBasico.SBQQ__Existing__c = false;
         					linhaBasico.IdVindiItemAssinatura__c ='872082';
+                            linhaBasico.DocEntry__c = '123123';
         insert linhaBasico;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -32,6 +34,7 @@ public class EfetuarDescontoRetencaoUseCaseTest {
 
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
         assBasico.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
+        assBasico.SBQQ__QuoteLine__c = linhaBasico.Id;
         assBasico.SBQQ__Discount__c = 0;
         insert assBasico;
         
@@ -71,6 +74,24 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.name = 'ConsultarParcelinhasSAP';
+        request.Endpoint__c = '/SQLQueries(\'sqlParcelas\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -99,6 +120,17 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         mockParcela.setStaticResource('PostDescontoRetencaoSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockParcela);
 
+        StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
+        mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123', mockParcelinhas);
+
+        
+        String data = assinatura.CreatedDate.format('dd/MM/yyyy');
+        StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
+        mockBills.setStaticResource('GetBillsResource');
+        mockBills.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mockBills);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso Input = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
@@ -113,8 +145,8 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         efetuarDesconto.executar(Input);  
         Test.stopTest();
         
-        Case casoAtualizado = [SELECT Id, Status, Desconto__c, Ciclos_descontados__c, RecordTypeId, Assinatura__c FROM Case];
-        System.assertEquals( 'Novo' , casoAtualizado.Status);
-        System.assertEquals( assinatura.Id , casoAtualizado.Assinatura__c);
+        Item_de_manutencao__c itemDeManutencaoDescRetencao = [SELECT Id, RecordTypeId FROM Item_de_manutencao__c LIMIT 1];
+
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, itemDeManutencaoDescRetencao.RecordTypeId);
     }
 }

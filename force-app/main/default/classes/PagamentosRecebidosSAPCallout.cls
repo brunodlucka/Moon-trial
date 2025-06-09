@@ -6,6 +6,11 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         this.log = log;
         this.token = new TokenSAP(this.log);
     }
+
+    public PagamentosRecebidosSAPCallout(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
     
     public Desconto registrarPagamentoRecebido(Desconto desconto) {
         Map<String,String> header = new Map<String,String>();
@@ -23,9 +28,65 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         return desconto;
     }
 
+    public DescontoListResponse obterDescontoDeArredondamento(String nomeAssinatura) {
+        String filtro = '?$filter=JournalRemarks+eq+\'Desconto%20de%20arredondamento%20para%20equalização%20de%20valor%20mensal%20SAP%20x%20Vindi%20-%20'+nomeAssinatura+'\'+&$orderby=DocNum+desc&$top=1';
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultarPagamentosRecebidosSAP')
+            .addPath(filtro)
+            .setHeader(header)
+            .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        
+        return (DescontoListResponse) JSON.deserialize(response.getBody(), DescontoListResponse.class);
+    }
+
+    public Desconto obterPagamentoRecebido(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultarPagamentosRecebidosSAP')
+            .addPath('(' + docEntry + ')')
+            .setHeader(header)
+            .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        
+        return (Desconto) JSON.deserialize(response.getBody(), Desconto.class);
+    }
+
+    public Integer cancelarPagamentoRecebido(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CancelarPagamentosRecebidosSAP')
+            .setHeader(header)
+            .mergeEndpointField('{id}', docEntry)
+            .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        
+        return response.getStatusCode();
+    }
+
+    public class DescontoListResponse { 
+        public List<Desconto> value {get; set;}
+    }
+
     public class Desconto {
         public String CardCode { get; set; }
         public Integer BPLID {get; set;}
+        public String DocEntry { get; set; }
+        public String DocNum { get; set; }
+        public String TransNum { get; set; }
         public String DocType { get; set; }
         public String DocDate { get; set; }
         public String DueDate { get; set; }

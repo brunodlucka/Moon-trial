@@ -47,7 +47,9 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__r.Recorrencia__c,
                         SBQQ__Quote__r.Parcelamento__c,
                         SBQQ__Quote__r.SBQQ__Type__c,
-                        CiclosDePagamento__c
+                        CiclosDePagamento__c,
+                        SBQQ__Number__c,
+                        SBQQ__Product__r.Name
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }
@@ -84,7 +86,9 @@ public class QuoteLineRepository extends AbstractRepository {
                                                 TransNum__c,
                                                 SBQQ__PricebookEntryId__c,
                                                 SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
-                                                SBQQ__Quote__r.SBQQ__Type__c
+                                                SBQQ__Quote__r.SBQQ__Type__c,
+                                                CiclosDePagamento__c,
+                                                SBQQ__Quote__r.Recorrencia__c
         FROM SBQQ__QuoteLine__c
         WHERE Id =: quoteLineId];
 
@@ -158,5 +162,18 @@ public class QuoteLineRepository extends AbstractRepository {
                     SBQQ__PricebookEntryId__c
             FROM SBQQ__QuoteLine__c
             WHERE Id IN: quoteLineIds];
+    }
+
+    public List<SBQQ__QuoteLine__c> obterPorIdVindiDaConta(String vindiId) {
+        return [SELECT Id,
+                       IdVindiItemAssinatura__c,
+                       DocEntry__c,  
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Numero_do_Documento_1__c,
+                       (SELECT ID, Name FROM SBQQ__Subscriptions__r)
+            FROM SBQQ__QuoteLine__c
+            WHERE IdVindiItemAssinatura__c != null AND DocEntry__c != null AND TransNum__c != null AND SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c = :vindiId];
     }
 }

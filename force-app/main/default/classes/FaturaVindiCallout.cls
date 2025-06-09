@@ -32,10 +32,13 @@ public class FaturaVindiCallout extends BaseCallOut {
     
     public BillResponse consultarPor(String idAssinatura) {
         
+        String quantidadeDeRegistros = '50';
+        
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', 'subscription_id:' + idAssinatura);
         paramsUrl.put('sort_by', 'created_at');
         paramsUrl.put('sort_order', 'desc');
+        paramsUrl.put('per_page', quantidadeDeRegistros);
         
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -49,6 +52,39 @@ public class FaturaVindiCallout extends BaseCallOut {
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
        
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+
+        // incluindo pesquisa paginada na API
+        Decimal totalRegistros = response.getHeader('Total') != null ? Decimal.valueOf(response.getHeader('Total')) : 0;
+        Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Decimal.valueOf(response.getHeader('Per-Page')) : 0;
+
+        if (totalRegistros > totalPorPagina) {
+            Decimal qtdPaginas = Math.ceil(totalRegistros / totalPorPagina);
+
+            // começa na pagina 2, pois a pagina 1 já foi requisitada
+            for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
+
+                paramsUrl.put('page', String.valueOf(pagina));
+                
+                HttpRestBuilder builderUrlAddPage = new HttpRestBuilder();
+                response = builderUrlAddPage
+                .setCustomSettings('ConsultaFaturaVindi')
+                .setParams(paramsUrl)
+                .send();
+
+                if (erroServico()) {
+                    throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+                }
+
+                this.log.add(builderUrlAddPage.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+                BillResponse billResponsePaginado = (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
+
+                if (billResponsePaginado != null && !billResponsePaginado.bills.isEmpty()) {
+                    billResponse.bills.addAll(billResponsePaginado.bills);
+                }
+            }
+        }
+
         return billResponse;
     }
 
@@ -147,6 +183,15 @@ public class FaturaVindiCallout extends BaseCallOut {
         }
 
         return billResponse;
+    }
+
+    public BillResponse consultarFaturasPagas(String customerVindiId) {
+        String url = 'customer_id={0}+AND+status=paid';
+
+        String consultaUrl = String.format(url, new String[] { customerVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
     }
 
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
@@ -279,6 +324,7 @@ public class FaturaVindiCallout extends BaseCallOut {
     public class BillItem {
         public String id { get; set; }
         public String product_id { get; set; }
+        public String description { get; set; }
         public String amount { get; set; }
         public String quantity { get; set; }
         public Product product { get; set; }
@@ -342,7 +388,7 @@ public class FaturaVindiCallout extends BaseCallOut {
     public class Discount {
         public String id { get; set; }
         public String discount_type { get; set; }
-        // public object percentage { get; set; }
+        public Decimal percentage { get; set; }
         public string amount { get; set; }
         public String quantity { get; set; }
         public Integer cycles { get; set; }

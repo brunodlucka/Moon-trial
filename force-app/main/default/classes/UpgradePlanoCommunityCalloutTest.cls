@@ -38,7 +38,7 @@ public class UpgradePlanoCommunityCalloutTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        UpgradePlanoCommunityParametros parametros = new UpgradePlanoCommunityParametros();
+        UpgradePlanoAbstract.UpgradePlanoParametros parametros = new UpgradePlanoAbstract.UpgradePlanoParametros();
         parametros.assinaturaId = '';
         parametros.cicloAtual = 0;
         parametros.contaId = '';

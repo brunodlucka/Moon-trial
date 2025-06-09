@@ -86,16 +86,16 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assinatura);
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDiariasUtilizadas = factoryItem.definirItemDeDiariasUtilizadas(1, 500, 1, 12);
+        insert itemDiariasUtilizadas;
         
         GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada parametros = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
         parametros.assinatura = assinatura;
-        parametros.conta = conta;
-        parametros.contrato = contrato;
-        parametros.linhas = linhas;
         parametros.log = log;
         parametros.token = token;
-        parametros.saldoFinal = 300.00;
-        parametros.casoCancelamento = caso;
+        parametros.itemDiariasUtilizadas = itemDiariasUtilizadas;
         
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
@@ -113,7 +113,44 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
         new GerarParcelaDiariasUtilizadasUseCase(parametros).iniciar();
         Test.stopTest();
         
-        System.assertEquals('7245385', parametros.itemDeManutencao.TransNum__c);
-        System.assertEquals('5015660', parametros.itemDeManutencao.DocEntry__c);
+        System.assertEquals('7245385', parametros.itemDiariasUtilizadas.TransNum__c);
+        System.assertEquals('5015660', parametros.itemDiariasUtilizadas.DocEntry__c);
     }
+
+    @isTest
+    static void deveGerarFalhaParaCriarParcelaSapTest() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+		assinatura.DiariasUtilizadas__c = 1;
+        update assinatura;
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assinatura);
+
+        ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDiariasUtilizadas = factoryItem.definirItemDeDiariasUtilizadas(1, 500, 1, 12);
+        insert itemDiariasUtilizadas;
+        
+        GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada parametros = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
+        parametros.assinatura = assinatura;
+        parametros.log = log;
+        parametros.token = token;
+        parametros.itemDiariasUtilizadas = itemDiariasUtilizadas;
+
+        Test.startTest();
+        new GerarParcelaDiariasUtilizadasUseCase(parametros).iniciar();
+        Test.stopTest();
+
+        System.assert(String.isEmpty(parametros.itemDiariasUtilizadas.DocEntry__c));
+    }    
 }

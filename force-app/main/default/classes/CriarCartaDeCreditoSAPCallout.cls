@@ -7,6 +7,11 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         this.token = new TokenSAP(log);
     }
 
+    public CriarCartaDeCreditoSAPCallout(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
+
     private Map<String, String> montarCabecalhos () {
         String cookie = this.token.obter();
 
@@ -116,15 +121,22 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public String DocDate;
         public String DocDueDate;
+        public String Comments;
+        public String JournalMemo;
 
         public String DocType = 'I';
-        public String ControlAccount = '215040001';
+        public String ControlAccount = obterControlAccount();
         public Integer BPL_IDAssignedToInvoice = 1;
 
         public List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
         
         public String converterParaJSON () {
             return JSON.serialize(this, true);
+        }
+
+        public String obterControlAccount(){
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+            return codeSAP.CartaControlAccount__c;
         }
     }
 
@@ -134,8 +146,10 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public Integer Usage = 18;
         public Integer Quantity = 1;
-        public String ItemCode = '000000';
-        public String CostingCode = '11212200';
+        public String ItemCode = '0000000';
+        public String CostingCode = '41000001';
+        public String AgreementNo;
+        public String CostingCode2;
 
         public String BaseEntry { get; set; }
         public String BaseType { get; set; }

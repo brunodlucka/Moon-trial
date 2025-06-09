@@ -47,6 +47,10 @@
             <name>cicloAtual</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>CiclosPagos</assignToReference>
+            <name>ciclosPagos</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>Credito</assignToReference>
             <name>credito</name>
         </outputParameters>
@@ -67,6 +71,10 @@
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>NovaMensalidadeBruto</assignToReference>
+            <name>novaMensalidadeBruto</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>NovoValorTotal</assignToReference>
             <name>novoValorTotal</name>
         </outputParameters>
@@ -75,8 +83,20 @@
             <name>totalCiclos</name>
         </outputParameters>
         <outputParameters>
+            <assignToReference>TotalCreditoRestante</assignToReference>
+            <name>totalCreditoRestante</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>TotalDebitoRestante</assignToReference>
+            <name>totalDebitoRestante</name>
+        </outputParameters>
+        <outputParameters>
             <assignToReference>ValorMensal</assignToReference>
             <name>valorMensal</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>ValorPago</assignToReference>
+            <name>valorPago</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>ValorTotal</assignToReference>
@@ -86,7 +106,6 @@
             <assignToReference>ValorTotalFaturasEmAberto</assignToReference>
             <name>valorTotalFaturasEmAberto</name>
         </outputParameters>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>EfetuarReducaoDeDiarias</name>
@@ -118,6 +137,12 @@
             <name>cicloAtual</name>
             <value>
                 <elementReference>CicloAtual</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ciclosPagos</name>
+            <value>
+                <elementReference>CiclosPagos</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -174,8 +199,13 @@
                 <elementReference>TotalCiclos</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>valorPago</name>
+            <value>
+                <elementReference>ValorPago</elementReference>
+            </value>
+        </inputParameters>
         <nameSegment>EfetuarReducaoAssinaturaController</nameSegment>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Processo_Isencao_de_Multa_Nao_Compensatoria</name>
@@ -208,7 +238,6 @@
         </inputParameters>
         <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>SalvarDadosReducaoDeDiariaNoCaso</name>
@@ -258,7 +287,6 @@
             </value>
         </inputParameters>
         <nameSegment>SalvarDadosReducaoDiariasController</nameSegment>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
@@ -336,6 +364,27 @@
                 <elementReference>ValorMensal</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.novaMensalidadeBruto</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NovaMensalidadeBruto</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.totalCreditoRestante</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TotalCreditoRestante</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.totalDebitoRestante</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TotalDebitoRestante</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>S_DadosDaNovaContratacao</targetReference>
         </connector>
@@ -388,7 +437,13 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/02/2024 - Flavio Branco
+    <description>09/01/2024 - Leonardo Barão
+Mostrando a nova composição de valores de débito e crédito pendente no resumo da calculadora.
+
+24/12/2024 - Leonardo Barão
+Transitando a informação CiclosPagos e ValorPago para consumo da classe Apex.
+
+14/02/2024 - Flavio Branco
 Ajuste na mensagem sobre debitos pendentes
 
 30/01/2024 - Leonardo Barão
@@ -559,6 +614,7 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
             <dataType>String</dataType>
             <fieldText>Informe uma justificativa para isentar a multa não compensatória:</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -753,6 +809,7 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
             <fieldText>Mensagem Tipo de Redução de Diárias</fieldText>
             <fieldType>DropdownBox</fieldType>
             <helpText>&lt;p&gt;&lt;strong&gt;Redução temporária&lt;/strong&gt;: na renovação, serão geradas diárias na mesma quantidade pré-redução. Para a assinatura selecionada, serão geradas {!ObterAssinatura.SBQQ__RenewalQuantity__c} &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;diárias na renovação.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Redução permanente&lt;/strong&gt;: na renovação, serão geradas diárias na quantidade, pós-redução. Para a assinatura selecionada, serão geradas &lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!DiariasRestantes} diárias na renovação.&lt;/span&gt;&lt;/p&gt;</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -790,6 +847,17 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
+    </variables>
+    <variables>
+        <name>CiclosPagos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>Credito</name>
@@ -864,6 +932,14 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <isOutput>false</isOutput>
     </variables>
     <variables>
+        <name>NovaMensalidadeBruto</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
         <name>NovoValorMensal</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
@@ -918,12 +994,39 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <scale>0</scale>
     </variables>
     <variables>
+        <name>TotalCreditoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>TotalDebitoRestante</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
         <name>ValorMensal</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <scale>2</scale>
+    </variables>
+    <variables>
+        <name>ValorPago</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
     </variables>
     <variables>
         <name>ValorTotal</name>

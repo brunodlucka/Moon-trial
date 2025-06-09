@@ -3,6 +3,58 @@
     <label>Prazo Padrão</label>
     <protected>false</protected>
     <values>
+        <field>CartaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CompraCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CompraNoShowCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DescontoCashAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DescontoDistributionRule__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ItemBonificadoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ItemExpiradoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>MultaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>MultaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>MultaNaoCompensatoriaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaCartaDeCredito__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>NotaDeEntradaTaxCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeCompraBonificacao__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -19,6 +71,10 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>PedidoDeCompraPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeCompraReserva__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -27,7 +83,15 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>PedidoDeVendaBonificacaoExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeVendaBonificacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -39,12 +103,28 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>PedidoDeVendaDiariasExpiradas__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaItemCartaExpirada__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeVendaPerdaoNoShow__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>PedidoDeVendaReserva__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
         <field>PedidoDeVendaRessarcimento__c</field>
         <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PrazoPadraoCancelamento__c</field>
+        <value xsi:type="xsd:double">30.0</value>
     </values>
     <values>
         <field>PrazoPadraoPCConversao__c</field>
@@ -69,5 +149,29 @@
     <values>
         <field>PrazoPadraoPVRessarcimento__c</field>
         <value xsi:type="xsd:double">15.0</value>
+    </values>
+    <values>
+        <field>TaxaProrrogacaoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageMulta__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageTaxaProrrogacao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageVendaPadrao__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>VendaCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>VendaItemCode__c</field>
+        <value xsi:nil="true"/>
     </values>
 </CustomMetadata>

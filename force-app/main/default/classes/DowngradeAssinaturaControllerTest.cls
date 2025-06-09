@@ -49,7 +49,9 @@ public class DowngradeAssinaturaControllerTest {
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoCompletoDuplo, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaCotacaoProdutoAtual.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaCotacaoProdutoAtual.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
+        assinaturaAtual.DiariasNaoUtilizadas__c = 8;
         insert assinaturaAtual;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
@@ -92,6 +94,8 @@ public class DowngradeAssinaturaControllerTest {
         input.totalCiclosNovoPlano = 1;
         input.valorLiquidoUnitarioPlanoAtualAlterado = 1;
         input.valorLiquidoUnitarioPlanoDowngrade = 1;
+        input.cicloAtual = 2;
+        input.totalCiclos = 12;
 
         Test.startTest();
         List<DowngradeAssinaturaController.FlowOutput> flowOutputs = DowngradeAssinaturaController.downgradeFlow(new List<DowngradeAssinaturaController.FlowInput> { input });

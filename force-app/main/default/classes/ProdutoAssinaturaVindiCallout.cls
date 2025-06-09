@@ -24,15 +24,18 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
+        System.debug('response.getBody() --> ' +response.getBody());
+
         return ((ProductItemResponse)JSON.deserialize(response.getBody(), ProductItemResponse.class));
     }
 
     public ProductItemResponse atualizarQuantidadeProduto(ProductItemBase productItem) {
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
           .setCustomSettings('AtualizarProdutoNaAssinaturaVindi')
           .addPath('/' + productItem.id)
-          .setBody((JSON.serialize(productItem)))
+          .setBody((JSON.serialize(productItem,true)))
           .send();
 
           ProductItemResponse produtoResponse = ((ProductItemResponse)JSON.deserialize(response.getBody(), ProductItemResponse.class));
@@ -95,6 +98,22 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
         return produtoResponse;
     }
 
+    public MigracaoResponse obterPorAssinaturaMigracao(String assinaturaVindiId) {
+
+        Map<String, String> paramsUrl = new Map<String, String>();
+                paramsUrl.put('subscriptions', assinaturaVindiId);
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+          .setCustomSettings('MigraçãoRESAP')
+          .setParams(paramsUrl)
+          .send();
+
+        MigracaoResponse produtoResponse = ((MigracaoResponse)JSON.deserialize(response.getBody(), MigracaoResponse.class));
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return produtoResponse;
+    }
+
     public void salvarLogs(Id contaId) {
         if(contaId != null){
             this.log.setContaId(contaId);
@@ -126,6 +145,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
         public Product product { get; set; }
         public List<Discount> discounts { get; set; }   
         public PricingSchema pricing_schema { get; set; }
+        public String created_at { get; set; }
 
         public Integer obterQuantidadeDeParcelasRestantes() {
             return cycles - uses;
@@ -235,6 +255,37 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
 
         public List<ProductItem> obterItensDeProduto() {
             return product_items;
+        }
+    }
+
+    public class MigracaoResponse {
+
+        public List<ItemDeMigracao> results { get; set; }
+
+        public List<ItemDeMigracao> obterItensDeProduto() {
+            return results;
+        }
+    }
+
+    public class ItemDeMigracao {
+
+        public List<DescontoAssinaturaVindiCallout.Discount> discounts { get; set; }
+        public List<FaturaVindiCallout.BillExtension> bills { get; set; }  
+        public List<ProductItem> product_items { get; set; }
+        public String subscription_id { get; set; }
+        
+        public List<ProductItem> obterItensDeProduto() {
+            return product_items;
+        }
+
+        public Map<String, DescontoAssinaturaVindiCallout.Discount> obterMapaDeDescontosPorId() {
+            Map<String, DescontoAssinaturaVindiCallout.Discount> descontosPorIdMap = new Map<String, DescontoAssinaturaVindiCallout.Discount>();
+
+            for (DescontoAssinaturaVindiCallout.Discount desconto : discounts) {
+                descontosPorIdMap.put(desconto.id, desconto);
+            }
+
+            return descontosPorIdMap;
         }
     }
 
