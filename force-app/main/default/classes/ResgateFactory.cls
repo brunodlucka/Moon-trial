@@ -181,7 +181,7 @@ public class ResgateFactory {
         }        
         
         private Date obterDataCancelamentoGratis() {
-            return dataCancelamentoGratis;
+            return dataCancelamentoGratis.addDays(-1);
         }
 
         private Datetime obterDataDeCheckIn() {
