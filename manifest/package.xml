@@ -353,6 +353,9 @@
 		<members>ParametrosSAP__mdt.VendaItemCode__c</members>
 		<members>Product2.Categoria_SAP__c</members>
 		<members>Resgate_de_Credito__c.ItemDeManutencaoAbatimento__c</members>
+		<members>Contract.QuantidadeMigracao__c</members>
+		<members>Contract.UnitPriceSemDescontoMigracao__c</members>
+		<members>Contract.UnitPriceMigracao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
