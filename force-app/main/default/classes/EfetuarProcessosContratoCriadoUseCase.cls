@@ -154,6 +154,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 }
 
                 quoteLineRepo.atualizar(quoteLines);
+                System.debug('CONTRATOS A ATUALIZAR::: ' + this.contratosAAtualizar);
                 this.contractRepository.atualizar(this.contratosAAtualizar);
 
                 if(assinaturaAAtualizar != null) {

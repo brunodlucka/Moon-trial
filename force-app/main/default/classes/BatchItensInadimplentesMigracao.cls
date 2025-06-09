@@ -52,7 +52,9 @@ global class BatchItensInadimplentesMigracao implements Database.Batchable<sObje
                     cotacaoLinhasMap.get(linha.SBQQ__Quote__c).add(linha);
                 }
 
-                List<SBQQ__QuoteLine__c> linhasParaAtualizar = new List<SBQQ__QuoteLine__c>();
+                // List<SBQQ__QuoteLine__c> linhasParaAtualizar = new List<SBQQ__QuoteLine__c>();
+
+                Map<Id, SBQQ__QuoteLine__c> linhasUnicasMap = new Map<Id, SBQQ__QuoteLine__c>();
 
                 for (Item_de_manutencao__c item : itens) {
 
@@ -63,13 +65,21 @@ global class BatchItensInadimplentesMigracao implements Database.Batchable<sObje
                     Account conta = contasMap.get(contaId);
                     Contract contrato = idContratoMap.get(contratoId);
                     List<SBQQ__QuoteLine__c> linhas = cotacaoLinhasMap.get(cotacaoId);
+                    System.debug('Linhas::: ' + linhas);
 
                     new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token, true, item.ValorEmAberto__c).iniciar();
 
-                    linhasParaAtualizar.addAll(linhas);
+                    for (SBQQ__QuoteLine__c linha : linhas) {
+                        if (linha.Id != null) {
+                            linhasUnicasMap.put(linha.Id, linha);
+                        }
+                    }
+
+                    // linhasParaAtualizar.addAll(linhas);
                 }
     
-                quoteLineRepository.atualizar(linhasParaAtualizar);
+                // quoteLineRepository.atualizar(linhasParaAtualizar);
+                quoteLineRepository.atualizar(new List<SBQQ__QuoteLine__c>(linhasUnicasMap.values()));
             }
 
             

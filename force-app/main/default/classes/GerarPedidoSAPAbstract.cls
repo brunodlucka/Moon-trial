@@ -36,7 +36,8 @@ public abstract class GerarPedidoSAPAbstract {
     protected List<Asset> ativosAAtualizar;
     protected Account contaParaAtualizar;
 
-    protected ParametrosSAP__mdt codeSAP;
+    protected ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+
     protected ParametrosSAP__mdt prazosSAP;
     protected ParametrosSAP__mdt usagesSAP; 
 
@@ -52,8 +53,7 @@ public abstract class GerarPedidoSAPAbstract {
         this.resgatesAAtualizar = new List<Resgate__c>();
         this.ativosAAtualizar = new List<Asset>();
         this.resgates = resgates;
-
-        this.codeSAP = ParametrosSAP__mdt.getInstance('Code');
+        
         this.prazosSAP = ParametrosSAP__mdt.getInstance('PrazoPadrao');
         this.usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
     }

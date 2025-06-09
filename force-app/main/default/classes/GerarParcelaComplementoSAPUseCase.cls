@@ -76,7 +76,7 @@ public class GerarParcelaComplementoSAPUseCase {
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
-            item.Usage = usageSAP.PedidoDeCompraComplemento__c.intValue().toString();
+            item.Usage = produtoDinamico == 'COMPLEMENTO_RESERVA' ? '42' : '45';
             item.U_TypeId = '1';
             item.CostingCode = codeSAP.VendaCostingCode__c;
             item.Quantity = 1;

@@ -100,6 +100,10 @@ public class IntegrarResgateCreditoNoSAP {
         comando.srcObjAbsParcelaUnica = Integer.valueOf(docEntryParcela);
         comando.transIdParcelaUnica = Integer.valueOf(transNumParcela);
 
+        System.debug('Comando::: ' + comando);
+        System.debug('mapParcelinhasParaAtualizar::: ' + mapParcelinhasParaAtualizar);
+        System.debug('mapParcelinhasParaAtualizar Size::: ' + mapParcelinhasParaAtualizar.size());
+
         ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, mapParcelinhasParaAtualizar);
         resgateCredito.ReconNum__c = response?.ReconNum;
     }

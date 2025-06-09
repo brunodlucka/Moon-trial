@@ -41,6 +41,7 @@ public class CriarCartaDeCreditoSAPUseCase {
         this(log, token);
         this.cartaCredito = cartaDeCredito;
         this.contaId = this.cartaCredito.Conta__c;
+        System.debug('Entrei no construtor');
     }
 
     public CriarCartaDeCreditoSAPUseCase(Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
@@ -50,7 +51,9 @@ public class CriarCartaDeCreditoSAPUseCase {
     }
 
     public void executar() {
+        System.debug('Entrei no executar da use case');
         try {
+            System.debug('Entrei no try da use case');
             criarDevolucaoSaidaNoSAP();
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);
@@ -63,6 +66,7 @@ public class CriarCartaDeCreditoSAPUseCase {
     }
 
     private void criarDevolucaoSaidaNoSAP() {
+        System.debug('Entrei no criarDevolucaoSaidaNoSAP');
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
         ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
@@ -70,10 +74,14 @@ public class CriarCartaDeCreditoSAPUseCase {
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
 
+        System.debug('Carta::: ' + this.cartaCredito);
+
         if (this.cartaCredito != null) {
             if (this.itensValoresPagos.isEmpty()) {
                 item.UnitPrice = this.cartaCredito.Valor_inicial__c;
                 item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
+                item.AgreementNo = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+                item.CostingCode2 = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
                 request.DocumentLines.add(item);    
             } else { // utilizado para informar os itens de valores pagos da carta de cancelamento
                 for (Item_de_manutencao__c imValorPago : this.itensValoresPagos) {
@@ -90,6 +98,8 @@ public class CriarCartaDeCreditoSAPUseCase {
                     item.UnitPrice = imValorPago.ValorTotal__c;
                     item.Quantity = 1;
                     item.CostingCode = imValorPago.Assinatura__r.SBQQ__Product__r.Control_Account__c.toString();
+                    item.AgreementNo = imValorPago.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+                    item.CostingCode2 = imValorPago.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
                     request.DocumentLines.add(item);
                 }   
             }
@@ -108,20 +118,27 @@ public class CriarCartaDeCreditoSAPUseCase {
             request.CardCode = this.itemDeManutencaoDiarias.Conta__r.Id_SAP_txt__c ?? this.itemDeManutencaoDiarias.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(Date.today());
             request.DocDueDate = String.valueOf(Date.today());
+            request.ControlAccount = null;
 
             // item do estorno das diarias reduzidas proporcional
             item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
             item.UnitPrice = this.itemDeManutencaoDiarias.ValorProporcional__c / this.itemDeManutencaoDiarias.Quantidade__c;
             item.Quantity = this.itemDeManutencaoDiarias.Quantidade__c.intValue();
             item.Usage = usagesSAP.UsageVendaPadrao__c.intValue();
+            item.AgreementNo = this.itemDeManutencaoDiarias.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+            item.CostingCode2 = this.itemDeManutencaoDiarias.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
             request.DocumentLines.add(item);
         }
+
+        System.debug('Request::: ' + request);
         
         executarIntegracaoDeCreditNotes(request);
     }
 
     private void executarIntegracaoDeCreditNotes(CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicao) {
+        System.debug('Entrei no executarIntegracaoDeCreditNotes');
         CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(requisicao);
+        System.debug('Response::: ' + response);
 
         if (response.obterDocEntry() != null) {
             if (this.cartaCredito != null) {

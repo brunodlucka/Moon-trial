@@ -6,6 +6,8 @@ global class BatchResgatesDeCreditoMigracao implements Database.Batchable<SObjec
 
     public void execute(Database.BatchableContext bc, List<Item_de_manutencao__c> scope) {
 
+        System.debug('Scope size::: ' + scope.size());
+
         if (!scope.isEmpty()) {
             new ResgatesDeCreditoMigracaoUseCase(scope).executar();
         }

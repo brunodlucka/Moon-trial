@@ -22,6 +22,8 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 Conta__r.Numero_do_Documento_2__c,
                 Caso__c,
                 Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                Caso__r.Assinatura__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                Caso__r.Assinatura__r.SBQQ__Product__r.Categoria_SAP__c, 
                 Caso__r.Assunto_do_Caso__c,
             	DocEntry_SAP__c,
             	TransNum_SAP__c,
@@ -33,6 +35,7 @@ public class CartaDeCreditoRepository extends AbstractRepository {
 
     public List<Carta_de_Credito__c>  obterCartasSemVinculoSAP() {
         ParametrosMigracaoRESAP__mdt paramsMigracao = ParametrosMigracaoRESAP__mdt.getInstance('Padrao');
+        System.debug('Params Migracao::: ' + paramsMigracao);
 
         return [
             SELECT Id, 
@@ -54,6 +57,9 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 Conta__r.Id_Vindi__c,
                 Conta__r.Numero_do_Documento_2__c,
                 Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                Caso__r.Assinatura__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                Caso__r.Assinatura__r.SBQQ__Product__r.Categoria_SAP__c,
+                Caso__r.Assunto_do_Caso__c, 
             	DocEntry_SAP__c,
             	TransNum_SAP__c,
             	TransNum_para_diarias_utilzadas__c,
@@ -63,6 +69,7 @@ public class CartaDeCreditoRepository extends AbstractRepository {
             WHERE Criado_No_SAP__c = false
             AND Conta__r.Type =: paramsMigracao.TipoClienteCC__c
             AND CreatedDate >=: paramsMigracao.DataCorteCC__c
+            LIMIT 50
         ];
     }
 
@@ -136,6 +143,8 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                                                     Conta__r.Numero_do_Documento_2__c,
                                                     Caso__c,
                                                     Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                                                    Caso__r.Assinatura__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                                                    Caso__r.Assinatura__r.SBQQ__Product__r.Categoria_SAP__c, 
                                                     Caso__r.Assunto_do_Caso__c,
                                                     DocEntry_SAP__c,
                                                     TransNum_SAP__c,

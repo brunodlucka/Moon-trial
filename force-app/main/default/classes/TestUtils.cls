@@ -1031,7 +1031,8 @@ public without sharing class TestUtils {
                 SBQQ__Quote__r.SBQQ__Type__c,
                 CiclosDePagamento__c,
                 SBQQ__Quote__r.Recorrencia__c,
-                Valor_Mensal__c
+                Valor_Mensal__c,
+                SBQQ__Product__r.Name
                 FROM SBQQ__QuoteLine__c 
                 ];
     }

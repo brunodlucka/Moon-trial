@@ -48,7 +48,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -148,7 +147,6 @@
             </value>
         </inputParameters>
         <nameSegment>UpgradePlanoController</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>53.0</apiVersion>

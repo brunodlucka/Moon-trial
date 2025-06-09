@@ -248,6 +248,20 @@ public class ReducaoAssinaturaAsyncUseCase {
         }
 
         private void atualizarContratoGuardaChuva() {
+
+            Decimal novaQuantidade = 0;
+            Decimal novoPreco = 0;
+            Decimal novoPrecoSemDesconto = 0;
+
+            List<SBQQ__Subscription__c> assinaturas = this.subRepo.obterDoContratoFilho(this.assinatura.SBQQ__Contract__c);
+
+            for (SBQQ__Subscription__c sub : assinaturas) {
+                novaQuantidade += sub.SBQQ__Quantity__c == 0 ? 1 : sub.SBQQ__Quantity__c;
+                novoPreco += sub.Valor_Total_Liquido_da_Assinatura__c;
+                novoPrecoSemDesconto += sub.Valor_Total_Bruto_da_Assinatura__c;
+            }
+
+
             String idContratoGuardaChuva = this.assinatura.SBQQ__Contract__r.Id_Assinatura_SAP__c;
             AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(idContratoGuardaChuva);
             AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
@@ -256,13 +270,20 @@ public class ReducaoAssinaturaAsyncUseCase {
 
             AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
             List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+
             for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
                 if (item.ItemNo == this.assinatura.SBQQ__Product__r.IdSAP__c) {
-                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(this.assinatura.SBQQ__Quantity__c, item.UnitPrice, item.U_PriceBefDi, item));
+
+                    Decimal valorRateado = (novoPreco / novaQuantidade);
+                    Decimal valorRateadoSemDesc = (novoPrecoSemDesconto / novaQuantidade);
+
+                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(novaQuantidade, valorRateado, valorRateadoSemDesc, item));
+
                 } else if (this.itemDeManutencaoMulta != null && item.ItemNo == this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO).IdSAP__c) {
                     listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, this.itemDeManutencaoMulta.ValorTotal__c, this.itemDeManutencaoMulta.ValorTotal__c, item));
                 }
             }
+
             subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
             this.assinaturaSAPCallout.atualizar(idContratoGuardaChuva, subscriptionDados);
 

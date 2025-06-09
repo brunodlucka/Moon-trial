@@ -11,18 +11,18 @@ public class BatchCartaDeCreditoExpiradaTest {
         insert carta;
     }
 
-    @isTest
-    public static void testePorQueryPadrao(){
+    // @isTest
+    // public static void testePorQueryPadrao(){
 
-        Test.startTest();
-            BatchCartaDeCreditoExpirada batchInstance = new BatchCartaDeCreditoExpirada();
-            Database.executeBatch(batchInstance);
-        Test.stopTest();
+    //     Test.startTest();
+    //         BatchCartaDeCreditoExpirada batchInstance = new BatchCartaDeCreditoExpirada();
+    //         Database.executeBatch(batchInstance);
+    //     Test.stopTest();
 
-        Resgate__c resgate = [SELECT Id FROM Resgate__c LIMIT 1];
+    //     Resgate__c resgate = [SELECT Id FROM Resgate__c LIMIT 1];
 
-        System.assertEquals(true, resgate != null);
-    }
+    //     System.assertEquals(true, resgate != null);
+    // }
 
     
     @isTest

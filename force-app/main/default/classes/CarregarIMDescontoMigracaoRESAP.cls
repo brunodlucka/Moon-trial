@@ -45,6 +45,10 @@ public class CarregarIMDescontoMigracaoRESAP {
                 DescontoProdutoAssinaturaVindiBO__b descBO = this.mapDesconto.get(discountId);
                 ProdutoAssinaturaVindiBO__b prodBO = this.mapDescontoProduto.get(discountId);
 
+                if (descBO.AssinaturaId__c == null) {
+                    continue;
+                }
+
                 if (descBO.ValorMonetario__c != null && descBO.ValorMonetario__c > 0) {
                     criarIMAbatimento(descBO, prodBO);
                 } else if (descBO.ValorPercentual__c != null && descBO.ValorPercentual__c > 0) {
@@ -75,14 +79,24 @@ public class CarregarIMDescontoMigracaoRESAP {
 
     private void preencherMapDescontoProduto() {
         List<ProdutoAssinaturaVindiBO__b> listaProdutos;
+        List<ProdutoAssinaturaVindiBO__b> produtosFiltrados = new List<ProdutoAssinaturaVindiBO__b>();
+
         if (Test.isRunningTest()) {
-            listaProdutos = new List<ProdutoAssinaturaVindiBO__b> { obterProductItemMock() };
+            produtosFiltrados = new List<ProdutoAssinaturaVindiBO__b> { obterProductItemMock() };
         } else {
             listaProdutos = [SELECT ProcessadoNoSF__c, ProductItemId__c, ItemDeManutencao__c, AssinaturaId__c, ValorUnitario__c, Quantidade__c 
-                                FROM ProdutoAssinaturaVindiBO__b WHERE ProcessadoNoSF__c IN ('FALSE', 'TRUE') AND ProductItemId__c IN: this.mapDescontoProdutoIds.values()];
+                                FROM ProdutoAssinaturaVindiBO__b WHERE ProcessadoNoSF__c = 'DESC'];
+            
+            List<String> productItemIds = mapDescontoProdutoIds.values();
+
+            for (ProdutoAssinaturaVindiBO__b produto : listaProdutos) {
+                if (productItemIds.contains(produto.ProductItemId__c)) {
+                    produtosFiltrados.add(produto);
+                }
+            }
         }
 
-        for (ProdutoAssinaturaVindiBO__b prod : listaProdutos) {
+        for (ProdutoAssinaturaVindiBO__b prod : produtosFiltrados) {
             this.mapProduto.put(prod.ProductItemId__c, prod);
         }
 
@@ -97,11 +111,23 @@ public class CarregarIMDescontoMigracaoRESAP {
 
     private void preencherAtualizacoesBigObject() {
         for (DescontoProdutoAssinaturaVindiBO__b descontoBO : this.mapDesconto.values()) {
-            this.registrosBOExcluir.add(descontoBO);
 
-            DescontoProdutoAssinaturaVindiBO__b descBOAtualizado = descontoBO;
-            descBOAtualizado.ProcessadoNoSF__c = 'TRUE';
-            this.registrosBOInserir.add(descBOAtualizado);
+            DescontoProdutoAssinaturaVindiBO__b descontoParaExcluir = new DescontoProdutoAssinaturaVindiBO__b();
+            descontoParaExcluir.ProcessadoNoSF__c = descontoBO.ProcessadoNoSF__c;
+            descontoParaExcluir.DiscountId__c = descontoBO.DiscountId__c;
+            this.registrosBOExcluir.add(descontoParaExcluir);
+
+            DescontoProdutoAssinaturaVindiBO__b descontoBOAtualizado = new DescontoProdutoAssinaturaVindiBO__b();
+            descontoBOAtualizado.ProcessadoNoSF__c = 'TRUE';
+            descontoBOAtualizado.DiscountId__c = descontoBO.DiscountId__c;
+            descontoBOAtualizado.ProductItemId__c = descontoBO.ProductItemId__c;
+            descontoBOAtualizado.DataCriacao__c = descontoBO.DataCriacao__c;
+            descontoBOAtualizado.ClienteId__c = descontoBO.ClienteId__c;
+            descontoBOAtualizado.AssinaturaId__c = descontoBO.AssinaturaId__c;
+            descontoBOAtualizado.ValorMonetario__c = descontoBO.ValorMonetario__c;
+            descontoBOAtualizado.CiclosUtilizados__c = descontoBO.CiclosUtilizados__c;
+            descontoBOAtualizado.CiclosTotais__c = descontoBO.CiclosTotais__c;
+            this.registrosBOInserir.add(descontoBOAtualizado);
         }
     }
 

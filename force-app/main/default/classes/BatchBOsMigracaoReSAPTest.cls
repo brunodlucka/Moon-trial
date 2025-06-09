@@ -33,6 +33,14 @@ public class BatchBOsMigracaoReSAPTest {
         request2.Named_Credential__c = 'Vindi';
         requests.add(request2);
 
+        Request_Parameters__c request3 = new Request_Parameters__c();
+        request3.name = 'MigraçãoRESAP';
+        request3.Endpoint__c = '/subscriptions/data';
+        request3.Method__c = 'GET';
+        request3.TimeOut__c = 20000;
+        request3.Named_Credential__c = 'Migracao_RESAP';
+        requests.add(request3);
+
         insert requests;
 
         insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
@@ -101,47 +109,21 @@ public class BatchBOsMigracaoReSAPTest {
     }
 
     @isTest
-    public static void obterPorAssinaturaTest(){
+    public static void obterPorAssinaturaTest() {
 
-        MultiHttpCalloutMock multiMock = new MultiHttpCalloutMock();
-        //multiMock.addRequestMock('callout:Vindi/product_items/799524', mockProductItem);
-
-        StaticResourceCalloutMock mockBill = new StaticResourceCalloutMock();
-        mockBill.setStaticResource('GetBillsResource');
-        mockBill.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/bills?query=subscription_id:904089&sort_by=created_at&sort_order=desc&per_page=50', mockBill);
-
-
-        StaticResourceCalloutMock mockDiscount = new StaticResourceCalloutMock();
-        mockDiscount.setStaticResource('PostDiscountResource');
-        mockDiscount.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/discounts/69587', mockDiscount);
-
-        StaticResourceCalloutMock mockDiscount2 = new StaticResourceCalloutMock();
-        mockDiscount2.setStaticResource('PostDiscountResource');
-        mockDiscount2.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/discounts/96676', mockDiscount2);
-
-        StaticResourceCalloutMock mockProduct = new StaticResourceCalloutMock();
-        mockProduct.setStaticResource('GetProductItemsResource');
-        mockProduct.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/product_items/904089/product_items', mockProduct);
-
-
-        Test.setMock(HttpCalloutMock.class, multiMock);
+        Test.setMock(HttpCalloutMock.class, new MockResponseMigracaoRESAP());
         
         Test.startTest();
 
             Database.executeBatch(new BatchBOsMigracaoReSAP(), 1);
         
         Test.stopTest();
-
     }
 
     @isTest
     public static List<ManipulacaoMassivaAuxiliarBO__b> obterManipulacaoMassivaAuxiliarBOTeste(){
 
-        Account conta = [SELECT Id FROM Account LIMIT 1];
+        Account conta = [SELECT Id, Id_Assinatura_Vindi__c FROM Account LIMIT 1];
 
         List<ManipulacaoMassivaAuxiliarBO__b> auxiliarLista = new List<ManipulacaoMassivaAuxiliarBO__b>(); 
 
@@ -150,5 +132,17 @@ public class BatchBOsMigracaoReSAPTest {
         auxiliarLista.add(auxiliar);
 
         return auxiliarLista;
-    } 
+    }
+    
+    public class MockResponseMigracaoRESAP implements HttpCalloutMock {
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setHeader('Content-Type', 'application/json');
+
+            String responseBody = '{"results":[{"discounts":[],"bills":[{"id":6061715,"code":null,"amount":"296.45","installments":1,"status":"pending","seen_at":null,"billing_at":null,"due_at":"2021-11-24T23:59:59.000-03:00","payment_method_code":"bank_debit","url":"https://sandbox-app.vindi.com.br/customer/bills/6061715?token=b9f03b3e-f3a3-4930-91da-a0509c17bb4f","created_at":"2021-11-24T11:34:12.000-03:00","updated_at":"2021-11-24T11:34:12.000-03:00","bill_items":[{"id":12426045,"amount":"296.45","quantity":7,"pricing_schema":{"price":"42.35","schema_type":"per_unit"},"product":{"id":172750,"name":"Ideal Duplo","code":null},"product_item":{"id":904089,"product":{"id":172760,"name":"Black Triplo","code":null}},"discount":{"id":69588,"discount_type":"amount","percentage":null,"amount":"600.0","quantity":null,"cycles":1}}],"charges":[{"id":"6156432","status":"paid","due_at":"2021-11-24T23:59:59.000-03:00","paid_at":"2021-11-25T23:59:59.000-03:00","print_url":null,"payment_method_code":"bank_debit","payment_method":{"id":6556,"public_name":"Dï¿½bito em conta","name":"Dï¿½bito em Conta (Todos os Bancos)","code":"bank_debit","type":"PaymentMethod::BankDebit"}},{"id":"6156433","status":"pending","due_at":"2021-11-24T23:59:59.000-03:00","paid_at":"2021-11-25T23:59:59.000-03:00","print_url":"https://sandbox-app.vindi.com.br/customer/charges/5924665?b=6065734&m=6236&t=5b7fda48-1e7c-44a2-a658-ae9c2d3f6059","payment_method":{"id":6556,"public_name":"Dï¿½bito em conta","name":"Dï¿½bito em Conta (Todos os Bancos)","code":"bank_debit","type":"PaymentMethod::BankDebit"}}],"customer":{"id":1270757,"name":"Teste Cotacao 6","email":"teste@cotacao6.com","code":null},"period":{"id":6025798,"billing_at":"2021-11-24T00:00:00.000-03:00","cycle":1,"start_at":"2021-12-10T00:00:00.000-03:00","end_at":"2022-01-09T23:59:59.000-03:00","duration":2678399},"subscription":{"id":566857,"code":null,"plan":{"id":63984,"name":"Montreal Viagens","code":null},"customer":{"id":1270757,"name":"Teste Cotacao 6","email":"teste@cotacao6.com","code":null}}}],"product_items":[{"id":904089,"status":"active","uses":2,"cycles":12,"quantity":3,"created_at":"2022-05-18T11:17:21.000-03:00","updated_at":"2022-06-20T10:33:44.000-03:00","product":{"id":172760,"name":"Black Triplo","code":null},"pricing_schema":{"id":584194,"short_format":"R$ 136,23 / unidade","price":"136.23","minimum_price":null,"schema_type":"per_unit","pricing_ranges":[],"created_at":"2022-05-18T11:17:21.000-03:00"},"discounts":[{"id":69587,"discount_type":"amount","percentage":null,"amount":"600.0","quantity":null,"cycles":1}]}],"subscription_id":"904089"}]}';
+            res.setBody(responseBody);
+            res.setStatusCode(200);
+            return res;
+        }
+    }
 }

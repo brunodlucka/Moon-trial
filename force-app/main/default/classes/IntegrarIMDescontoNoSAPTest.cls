@@ -88,6 +88,7 @@ public class IntegrarIMDescontoNoSAPTest {
         item.CiclosTotais__c = 1;
         item.ValorTotal__c = 300;
         item.Valor__c = 150;
+        item.ValorPercentual__c = 50;
         insert item;
     }
 

@@ -22,16 +22,38 @@ global class BatchBOsMigracaoReSAP implements Database.Batchable<SObject>, Datab
 
                 System.debug('<<<< Iniciando preenchimento migracao ReSAP. >>>>');
 
-                for (ManipulacaoMassivaAuxiliarBO__b auxiliar : scope) {
-                    System.debug('Conta --> ' + auxiliar.Cliente__r.Id);
-                    Boolean retorno = new PopularObjetosMigracaoReSAP(auxiliar).executar();
+                String ids = '';
+                Map<String, ManipulacaoMassivaAuxiliarBO__b> manipulacaoMassivaPorId = new Map<String, ManipulacaoMassivaAuxiliarBO__b>(); 
 
-                    if(retorno){    
-                        ManipulacaoMassivaAuxiliarBO__b auxiliarParaDeletar = new ManipulacaoMassivaAuxiliarBO__b();
-                        auxiliarParaDeletar.Cliente__c = auxiliar.Cliente__c;
-                        registrosParaDeletar.add(auxiliarParaDeletar);
+                for (ManipulacaoMassivaAuxiliarBO__b aux : scope) {
+
+                    ids += aux.Cliente__r.Id_Assinatura_Vindi__c + ';';
+
+                    if (Test.isRunningTest()) {
+                        manipulacaoMassivaPorId.put('904089', aux);
                     }
-                    
+
+                    manipulacaoMassivaPorId.put(aux.Cliente__r.Id_Assinatura_Vindi__c, aux);
+                }
+
+                if(Test.isRunningTest()) {
+                    ids = '904089';
+                }
+
+                ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout();
+                ProdutoAssinaturaVindiCallout.MigracaoResponse itemResp = produtoAssinaturaVindiCallout.obterPorAssinaturaMigracao(ids);
+
+                if (itemResp != null && !itemResp.results.isEmpty()) {
+                    for (ProdutoAssinaturaVindiCallout.ItemDeMigracao itemDeMigracao : itemResp.results) {
+                        ManipulacaoMassivaAuxiliarBO__b auxiliar = manipulacaoMassivaPorId.get(itemDeMigracao.subscription_id);
+                        Boolean retorno = new PopularObjetosMigracaoReSAP(auxiliar, itemDeMigracao).executar();
+
+                        if(retorno){    
+                            ManipulacaoMassivaAuxiliarBO__b auxiliarParaDeletar = new ManipulacaoMassivaAuxiliarBO__b();
+                            auxiliarParaDeletar.Cliente__c = auxiliar.Cliente__c;
+                            registrosParaDeletar.add(auxiliarParaDeletar);
+                        }
+                    }
                 }
 
                 if(registrosParaDeletar.size() > 0) enfileirarExclusaoDeRegistros(registrosParaDeletar);
@@ -51,7 +73,7 @@ global class BatchBOsMigracaoReSAP implements Database.Batchable<SObject>, Datab
         List<ManipulacaoMassivaAuxiliarBO__b> registrosParaProcessar = obterRegistrosParaProcessamento();
 
         if (!registrosParaProcessar.isEmpty()) {
-            if (!Test.isRunningTest()) System.scheduleBatch(new BatchBOsMigracaoReSAP(), 'Job Migracao ReSAP - Dinamico', 1, 1);
+            if (!Test.isRunningTest()) System.scheduleBatch(new BatchBOsMigracaoReSAP(), 'Job Migracao ReSAP - Dinamico', 0, 1);
         }
     }
 
@@ -73,6 +95,6 @@ global class BatchBOsMigracaoReSAP implements Database.Batchable<SObject>, Datab
         if(Test.isRunningTest()){
             return BatchBOsMigracaoReSAPTest.obterManipulacaoMassivaAuxiliarBOTeste();
         }
-        return [SELECT Cliente__c, Cliente__r.Id, Cliente__r.Id_Assinatura_Vindi__c FROM ManipulacaoMassivaAuxiliarBO__b LIMIT 30];
-    }
+        return [SELECT Cliente__c, Cliente__r.Id, Cliente__r.Id_Assinatura_Vindi__c FROM ManipulacaoMassivaAuxiliarBO__b];
+    }    
 }

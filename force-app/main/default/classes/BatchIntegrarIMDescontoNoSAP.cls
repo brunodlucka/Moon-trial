@@ -34,6 +34,7 @@ global class BatchIntegrarIMDescontoNoSAP implements Schedulable, Database.Batch
                     Assunto__r.Name,
                     Assinatura__r.Name,
                     Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                    Assinatura__r.SBQQ__QuoteLine__r.DocEntry__c,
                     Assinatura__r.SBQQ__Account__r.Id_SAP_txt__c,
                     Assinatura__r.SBQQ__Account__r.Id_SAP__c,
                     Assinatura__r.SBQQ__Contract__r.EndDate,
@@ -47,7 +48,8 @@ global class BatchIntegrarIMDescontoNoSAP implements Schedulable, Database.Batch
                 FROM Item_de_manutencao__c 
                 WHERE RecordTypeId IN: tipos
                 AND DocEntry__c = null
-                AND Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c != null
+                AND Assinatura__r.SBQQ__QuoteLine__r.DocEntry__c != null
+                AND ValorPercentual__c < 100
                 ORDER BY DataCriacaoVindi__c
                 LIMIT 1000];
     }

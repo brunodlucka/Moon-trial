@@ -256,6 +256,15 @@ public class ResgateRepositoryTest {
         System.assertNotEquals(null, resgateRetornado);
     }
 
+    @isTest 
+    public static void obterResgatesComComplementoParaIntegracaoComSAPTest(){
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+        Test.startTest();
+            List<Resgate__c> listaResgatesComplemento = resgateRepository.obterResgatesComComplementoParaIntegracaoComSAP();
+        Test.stopTest();
+    }
+
     public static Resgate__c criarReservaFactory() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);

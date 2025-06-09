@@ -1,0 +1,1 @@
+{"value":[{"DocEntry":"137374","DocNum":103589,"TransNum":null}]}

@@ -48,7 +48,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>upgradeAssinaturaModel.cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -116,7 +115,6 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>Cliente_adimplente</assignToReference>
             <name>isAdimplente</name>
@@ -158,7 +156,6 @@
             </value>
         </inputParameters>
         <nameSegment>UpgradePlanoController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>retornoUpgrade</assignToReference>
             <name>retorno</name>
@@ -183,7 +180,6 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>colecao_Assinaturas</assignToReference>
             <name>output</name>

@@ -218,6 +218,9 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         BillResponse faturaResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
+        System.debug('faturaResponse...');
+        System.debug(faturaResponse);
+
         return faturaResponse;
     }
 

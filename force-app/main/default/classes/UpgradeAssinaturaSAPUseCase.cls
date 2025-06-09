@@ -28,6 +28,7 @@ public class UpgradeAssinaturaSAPUseCase {
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
 
     ItemDeManutencaoRepository itemDeManutRepo;
+    SubscriptionRepository subRepo;
 
     ParcelaSAPCallout.Parcela parcelaoAtual;
 
@@ -73,6 +74,7 @@ public class UpgradeAssinaturaSAPUseCase {
         this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallout(this.log, this.tokenSAP);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.tokenSAP);
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
+        this.subRepo = new SubscriptionRepository();
 
         if (temItemDeValoresPagos()) {
             this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
@@ -114,6 +116,20 @@ public class UpgradeAssinaturaSAPUseCase {
     }
 
     private void atualizarContratoGuardaChuva() {
+
+        Decimal novaQuantidade = 0;
+        Decimal novoPreco = 0;
+        Decimal novoPrecoSemDesconto = 0;
+
+        List<SBQQ__Subscription__c> assinaturas = this.subRepo.obterDoContratoFilho(this.assinaturaAtual.SBQQ__Contract__c);
+
+        for (SBQQ__Subscription__c sub : assinaturas) {
+            novaQuantidade += sub.SBQQ__Quantity__c == 0 ? 1 : sub.SBQQ__Quantity__c;
+            novoPreco += sub.Valor_Total_Liquido_da_Assinatura__c;
+            novoPrecoSemDesconto += sub.Valor_Total_Bruto_da_Assinatura__c;
+        }
+
+
         AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(this.assinaturaAtual.SBQQ__Contract__r.Id_Assinatura_SAP__c);
 
         AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
@@ -122,19 +138,19 @@ public class UpgradeAssinaturaSAPUseCase {
 
         AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
         List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+
         for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.BlanketAgreements_ItemsLines) {
+
             if (item.ItemNo == this.assinaturaAtual.SBQQ__Product__r.IdSAP__c) {
-                Decimal PlannedQuantity = this.assinaturaAtual.SBQQ__Quantity__c == 0 ?
-                                            1 : this.assinaturaAtual.SBQQ__Quantity__c;
-                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(PlannedQuantity, item.UnitPrice, item.U_PriceBefDi, item));
+
+                Decimal valorRateado = (novoPreco / novaQuantidade);
+                Decimal valorRateadoSemDesc = (novoPrecoSemDesconto / novaQuantidade);
+
+                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(novaQuantidade, valorRateado, valorRateadoSemDesc, item));
             }
-            if (item.ItemNo == this.quoteLineUpgrade.SBQQ__Product__r.IdSAP__c) {
-                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(this.quoteLineUpgrade.SBQQ__Quantity__c, 
-                                                                                                this.quoteLineUpgrade.SBQQ__NetPrice__c, 
-                                                                                                this.quoteLineUpgrade.SBQQ__ListPrice__c, 
-                                                                                                item));
-            }
+
         }
+        
         subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
         this.assinaturaSAPCallout.atualizar(this.assinaturaAtual.SBQQ__Contract__r.Id_Assinatura_SAP__c, subscriptionDados);
 
@@ -354,6 +370,10 @@ public class UpgradeAssinaturaSAPUseCase {
         for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
             Decimal valorDesc = parcelinha.Total - obterValorMensalVindi();
             totalDesconto += valorDesc;
+
+            if (valorDesc == 0) {
+                continue;
+            }
             
             PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
             paymentInvoices.DocEntry = parcela.DocEntry;
@@ -500,7 +520,7 @@ public class UpgradeAssinaturaSAPUseCase {
     }
 
     private void reconciliarCreditoNosParceloes() {
-        if (!this.resgatesDeCredito.isEmpty() && String.isNotEmpty(this.cartaDeCredito?.DocEntry_SAP__c)) {
+        if (this.resgatesDeCredito != null && !this.resgatesDeCredito.isEmpty() && this.cartaDeCredito != null && String.isNotEmpty(this.cartaDeCredito?.DocEntry_SAP__c)) {
             for (Resgate_de_Credito__c resCredito : this.resgatesDeCredito) {
                 String docEntryParcela;
                 String transNumParcela;

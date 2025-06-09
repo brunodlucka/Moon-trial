@@ -10,6 +10,9 @@ public class IntegrarIMDescontoNoSAP {
     ParcelinhaSAPCallout parcelinhaSAPCallout;
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
 
+    Decimal valorUtilizado = 0;
+    Integer ciclosUtilizados = 0;
+
     public IntegrarIMDescontoNoSAP(List<Item_de_manutencao__c> itens) {
         this.log = new Log();
         this.token = new TokenSAP(this.log);
@@ -44,7 +47,10 @@ public class IntegrarIMDescontoNoSAP {
     private Boolean consultaParcelinhasParaDesconto(Item_de_manutencao__c item) {
         Date dataCriacao = item.DataCriacaoVindi__c ?? Date.today();
         Decimal ciclosParaUtilizacao = item.CiclosTotais__c;
-        ParcelinhaSAPCallout.ParcelinhaResponse response = this.parcelinhaSAPCallout.obterParcelinhas(item.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c);
+        ParcelinhaSAPCallout.ParcelinhaResponse response = this.parcelinhaSAPCallout.obterParcelinhas(item.Assinatura__r.SBQQ__QuoteLine__r.DocEntry__c);
+
+        Decimal valorUtilizadoContexto = 0;
+        Integer ciclosUtilizadosContexto = 0;
 
         if (response != null && !response.value.isEmpty()) {
             // parcela unica
@@ -64,9 +70,11 @@ public class IntegrarIMDescontoNoSAP {
                 Date dataVencParcelinha = Date.valueOf(dataPadrao);
                 Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                if (saldoParcelinha > 0 && dataVencParcelinha > dataCriacao && item.Valor__c <= saldoParcelinha) {
+                if (saldoParcelinha > 0 && dataVencParcelinha >= dataCriacao && item.Valor__c <= saldoParcelinha) {
                     ciclosParaUtilizacao--;
                     this.parcelinhasParaDescontar.put(parcelinha.InstlmntID, null);
+                    ciclosUtilizadosContexto ++;
+                    valorUtilizadoContexto += item.Valor__c;
                 } else {
                     // se eu ja tiver consumido um ciclo de desconto e por ventura o proximo nao tiver saldo, quebra o processo.
                     if (ciclosParaUtilizacao != item.CiclosTotais__c) {
@@ -80,9 +88,16 @@ public class IntegrarIMDescontoNoSAP {
             }
         }
 
-        if (ciclosParaUtilizacao == 0) { return true; }
-        
-        throw new GenericException('Não foi possível aplicar desconto em todos os ciclos selecionados/descontados');
+        //if (ciclosParaUtilizacao == 0) { return true; }
+        //
+        //throw new GenericException('Não foi possível aplicar desconto em todos os ciclos selecionados/descontados');
+
+        if(ciclosParaUtilizacao > 0){
+            valorUtilizado = valorUtilizadoContexto;
+            ciclosUtilizados = ciclosUtilizadosContexto;
+        }
+
+        return true;
     }
 
     private void criarIncomingPayments(Item_de_manutencao__c item) {
@@ -106,22 +121,27 @@ public class IntegrarIMDescontoNoSAP {
         desconto.CashAccount = codeSAP.DescontoCashAccount__c;
         desconto.DocDate = String.valueOf(dataCriacao);
         desconto.DueDate = String.valueOf(item.Assinatura__r.SBQQ__Contract__r.EndDate);
-        desconto.CashSum = item.ValorTotal__c;
+        desconto.CashSum = valorUtilizado > 0 ? valorUtilizado : item.ValorTotal__c;
         desconto.JournalRemarks = 'Desconto de retenção na assinatura - ' + item.Name + ' - ' + item.Assinatura__r.Name;
 
         if (!this.parcelinhasParaDescontar.isEmpty()) {
             for (Integer numParcelinha : this.parcelinhasParaDescontar.keySet()) {
                 PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-                paymentInvoices.DocEntry = item.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+                paymentInvoices.DocEntry = item.Assinatura__r.SBQQ__QuoteLine__r.DocEntry__c;
                 paymentInvoices.InvoiceType = 'it_Invoice';
-                paymentInvoices.SumApplied = item.ValorTotal__c / item.CiclosTotais__c;
+                if(valorUtilizado > 0){
+                    paymentInvoices.SumApplied = valorUtilizado / ciclosUtilizados;
+                }else {
+                    paymentInvoices.SumApplied = item.ValorTotal__c / item.CiclosTotais__c;
+                }
+                
                 paymentInvoices.InstallmentId = numParcelinha;
                 paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                 desconto.PaymentInvoices.add(paymentInvoices);
             }
         } else {
             PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
-            paymentInvoices.DocEntry = item.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+            paymentInvoices.DocEntry = item.Assinatura__r.SBQQ__QuoteLine__r.DocEntry__c;
             paymentInvoices.InvoiceType = 'it_Invoice';
             paymentInvoices.SumApplied = desconto.CashSum;
             paymentInvoices.InstallmentId = 1;

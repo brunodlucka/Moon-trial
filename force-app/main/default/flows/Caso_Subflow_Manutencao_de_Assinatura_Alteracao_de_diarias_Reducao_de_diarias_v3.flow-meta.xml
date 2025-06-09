@@ -42,7 +42,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>CicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -207,7 +206,6 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarReducaoAssinaturaController</nameSegment>
-        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>Processo_Isencao_de_Multa_Nao_Compensatoria</name>
@@ -239,7 +237,6 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -290,7 +287,6 @@
             </value>
         </inputParameters>
         <nameSegment>SalvarDadosReducaoDiariasController</nameSegment>
-        <offset>0</offset>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>

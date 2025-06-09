@@ -3,6 +3,10 @@
     <label>Usage</label>
     <protected>false</protected>
     <values>
+        <field>CartaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>CompraCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -35,6 +39,10 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>MultaNaoCompensatoriaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>NotaDeEntradaCartaDeCredito__c</field>
         <value xsi:type="xsd:double">18.0</value>
     </values>
@@ -48,59 +56,59 @@
     </values>
     <values>
         <field>PedidoDeCompraBonificacao__c</field>
-        <value xsi:type="xsd:double">53.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraComplemento__c</field>
-        <value xsi:type="xsd:double">52.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraConversao__c</field>
-        <value xsi:type="xsd:double">40.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraHotelPool__c</field>
-        <value xsi:type="xsd:double">37.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraPerdaoNoShow__c</field>
-        <value xsi:type="xsd:double">9.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraReserva__c</field>
-        <value xsi:type="xsd:double">39.0</value>
-    </values>
-    <values>
-        <field>PedidoDeCompraRessarcimento__c</field>
-        <value xsi:type="xsd:double">54.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaBonificacaoExpirada__c</field>
-        <value xsi:type="xsd:double">55.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaBonificacao__c</field>
-        <value xsi:type="xsd:double">19.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaCartaExpirada__c</field>
-        <value xsi:type="xsd:double">57.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaComplemento__c</field>
-        <value xsi:type="xsd:double">15.0</value>
-    </values>
-    <values>
-        <field>PedidoDeVendaConversao__c</field>
         <value xsi:type="xsd:double">16.0</value>
     </values>
     <values>
+        <field>PedidoDeCompraComplemento__c</field>
+        <value xsi:type="xsd:double">21.0</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraConversao__c</field>
+        <value xsi:type="xsd:double">26.0</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraHotelPool__c</field>
+        <value xsi:type="xsd:double">666.0</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraPerdaoNoShow__c</field>
+        <value xsi:type="xsd:double">32.0</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraReserva__c</field>
+        <value xsi:type="xsd:double">37.0</value>
+    </values>
+    <values>
+        <field>PedidoDeCompraRessarcimento__c</field>
+        <value xsi:type="xsd:double">39.0</value>
+    </values>
+    <values>
+        <field>PedidoDeVendaBonificacaoExpirada__c</field>
+        <value xsi:type="xsd:double">28.0</value>
+    </values>
+    <values>
+        <field>PedidoDeVendaBonificacao__c</field>
+        <value xsi:type="xsd:double">15.0</value>
+    </values>
+    <values>
+        <field>PedidoDeVendaCartaExpirada__c</field>
+        <value xsi:type="xsd:double">19.0</value>
+    </values>
+    <values>
+        <field>PedidoDeVendaComplemento__c</field>
+        <value xsi:type="xsd:double">20.0</value>
+    </values>
+    <values>
+        <field>PedidoDeVendaConversao__c</field>
+        <value xsi:type="xsd:double">25.0</value>
+    </values>
+    <values>
         <field>PedidoDeVendaDiariasExpiradas__c</field>
-        <value xsi:type="xsd:double">49.0</value>
+        <value xsi:type="xsd:double">27.0</value>
     </values>
     <values>
         <field>PedidoDeVendaItemCartaExpirada__c</field>
-        <value xsi:type="xsd:double">57.0</value>
+        <value xsi:type="xsd:double">19.0</value>
     </values>
     <values>
         <field>PedidoDeVendaPerdaoNoShow__c</field>
@@ -108,11 +116,11 @@
     </values>
     <values>
         <field>PedidoDeVendaReserva__c</field>
-        <value xsi:type="xsd:double">28.0</value>
+        <value xsi:type="xsd:double">36.0</value>
     </values>
     <values>
         <field>PedidoDeVendaRessarcimento__c</field>
-        <value xsi:type="xsd:double">36.0</value>
+        <value xsi:type="xsd:double">38.0</value>
     </values>
     <values>
         <field>PrazoPadraoCancelamento__c</field>
@@ -148,15 +156,15 @@
     </values>
     <values>
         <field>UsageMulta__c</field>
-        <value xsi:type="xsd:double">33.0</value>
+        <value xsi:type="xsd:double">17.0</value>
     </values>
     <values>
         <field>UsageTaxaProrrogacao__c</field>
-        <value xsi:type="xsd:double">32.0</value>
+        <value xsi:type="xsd:double">42.0</value>
     </values>
     <values>
         <field>UsageVendaPadrao__c</field>
-        <value xsi:type="xsd:double">22.0</value>
+        <value xsi:type="xsd:double">42.0</value>
     </values>
     <values>
         <field>VendaCostingCode__c</field>

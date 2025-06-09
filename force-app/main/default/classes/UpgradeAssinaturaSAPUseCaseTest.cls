@@ -251,7 +251,10 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                                             Assunto__r.Name,
                                             Conta__r.Id_SAP_txt__c,
                                             Conta__r.Id_SAP__c,
-                                            Valor__c 
+                                            Valor__c,
+                                            DocEntry__c,
+                                            TransNum__c,
+                                            ReconNum__c
                                     FROM Item_de_manutencao__c 
                                     WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
         
