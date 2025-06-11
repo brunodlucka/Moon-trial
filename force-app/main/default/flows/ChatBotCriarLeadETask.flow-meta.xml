@@ -1,12 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>AtribuiLeadIdETaskId</name>
+        <label>Atribui LeadId e TaskId</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>LeadId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterLeadDuplicado.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterTask.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>PreencherLeadSessaoMessaging</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <description>Atribuir Lead Id na Sessão do Messaging</description>
         <name>PreencherLeadSessaoMessaging</name>
         <label>Preencher Lead na Sessão do Messaging</label>
-        <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>ObterSessaoMessaging.LeadId</assignToReference>
             <operator>Assign</operator>
@@ -18,8 +42,35 @@
             <targetReference>AtualizarSessaoMessaging</targetReference>
         </connector>
     </assignments>
-    <description>13/06/2024 - Junior
+    <decisions>
+        <name>LeadDuplicado</name>
+        <label>Lead Duplicado?</label>
+        <locationX>182</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>CriarLead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>SimDuplicado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterLeadDuplicado</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterTask</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>06/06/2025 - Otavio Passarelli
+Incluindo verificação de lead duplicado para não tentar criar um lead novo e evitar que a Mel se perca nos diálogos quando o cliente já tem um lead criado na base [US 9548].
 
+13/06/2024 - Junior Zandrowski
 Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging compartilhada pelo Bot (Não clientes).</description>
     <environments>Default</environments>
     <interviewLabel>ChatBot - Criar Lead e Task {!$Flow.CurrentDateTime}</interviewLabel>
@@ -46,8 +97,8 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
     <recordCreates>
         <name>CriarLead</name>
         <label>Criar Lead</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
         <assignRecordIdToReference>LeadId</assignRecordIdToReference>
         <connector>
             <targetReference>CriarTask</targetReference>
@@ -105,8 +156,8 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
     <recordCreates>
         <name>CriarTask</name>
         <label>Criar Task</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
         <assignRecordIdToReference>TaskId</assignRecordIdToReference>
         <connector>
             <targetReference>PreencherLeadSessaoMessaging</targetReference>
@@ -152,7 +203,7 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
     <recordLookups>
         <name>ObterIdFila</name>
         <label>Obter Id da Fila</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -181,11 +232,11 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
     <recordLookups>
         <name>ObterInformacoesCliente</name>
         <label>Obter Informações do Cliente</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>CriarLead</targetReference>
+            <targetReference>ObterLeadDuplicado</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -202,9 +253,30 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>ObterLeadDuplicado</name>
+        <label>Obter Lead Duplicado</label>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LeadDuplicado</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MobilePhone</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ObterSessaoMessaging.Celular__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>ObterSessaoMessaging</name>
         <label>Obter Sessão do Messaging</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -226,15 +298,50 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
         <queriedFields>LeadId</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>ObterTask</name>
+        <label>Obter Task</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AtribuiLeadIdETaskId</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhoId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ObterLeadDuplicado.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Origem__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ChatBot-Mel</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>AtualizarSessaoMessaging</name>
         <label>Atualizar Sessão do Messaging</label>
-        <locationX>176</locationX>
-        <locationY>782</locationY>
+        <locationX>182</locationX>
+        <locationY>1082</locationY>
         <inputReference>ObterSessaoMessaging</inputReference>
     </recordUpdates>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterIdFila</targetReference>
