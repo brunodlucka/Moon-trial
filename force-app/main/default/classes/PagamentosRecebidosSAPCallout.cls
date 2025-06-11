@@ -29,7 +29,14 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
     }
 
     public DescontoListResponse obterDescontoDeArredondamento(String nomeAssinatura) {
-        String filtro = '?$filter=JournalRemarks+eq+\'Desconto%20de%20arredondamento%20para%20equalização%20de%20valor%20mensal%20SAP%20x%20Vindi%20-%20'+nomeAssinatura+'\'+&$orderby=DocNum+desc&$top=1';
+
+        String descricao = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + nomeAssinatura;
+
+        String descricaoEncoded = EncodingUtil.urlEncode(descricao, 'UTF-8');
+        descricaoEncoded = descricaoEncoded.replace('+', '%20');
+
+        String filtro = '?$filter=JournalRemarks+eq+\'' + descricaoEncoded + '\'+&$orderby=DocNum+desc&$top=1';
+
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
@@ -41,6 +48,9 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
             .send();
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
+        System.debug('this.log --> ' + this.log);
+        System.debug('response--> ' + response);  
+        System.debug('header--> ' + header);  
         
         return (DescontoListResponse) JSON.deserialize(response.getBody(), DescontoListResponse.class);
     }
