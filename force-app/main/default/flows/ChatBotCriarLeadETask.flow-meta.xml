@@ -261,19 +261,12 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
         <connector>
             <targetReference>LeadDuplicado</targetReference>
         </connector>
-        <filterLogic>or</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>MobilePhone</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>ObterSessaoMessaging.Celular__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Email</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>ObterSessaoMessaging.Email__c</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
