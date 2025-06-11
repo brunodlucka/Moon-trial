@@ -380,9 +380,14 @@ public class CancelarAssinaturasAsyncUseCaseTest {
         mockNE.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/PurchaseInvoices', mockNE);
 
+        String descricao = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + assinatura.Name;
+        String descricaoEncoded = EncodingUtil.urlEncode(descricao, 'UTF-8');
+        descricaoEncoded = descricaoEncoded.replace('+', '%20');
+        String filtro = '?$filter=JournalRemarks+eq+\'' + descricaoEncoded + '\'+&$orderby=DocNum+desc&$top=1';
+
         StaticResourceCalloutMock mockGetIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockGetIncomingPaymentsSAP.setStaticResource('GetPedidosVendaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments?$filter=JournalRemarks+eq+\'Desconto%20de%20arredondamento%20para%20equalização%20de%20valor%20mensal%20SAP%20x%20Vindi%20-%20'+assinatura.Name+'\'+&$orderby=DocNum+desc&$top=1', mockGetIncomingPaymentsSAP);
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments'+filtro, mockGetIncomingPaymentsSAP);
 
         StaticResourceCalloutMock mockCancelIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
