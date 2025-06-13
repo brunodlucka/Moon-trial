@@ -236,7 +236,7 @@ public class GerarParcelaSAPUseCase {
                 assinatura.SBQQ__Product__r.Name
             });
 
-            this.comentarioDesconto = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + assinatura.Name;
+            this.comentarioDesconto = 'ARDT-{' + assinatura.SBQQ__QuoteLine__r.DocEntry__c + '}';
         }
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
@@ -350,6 +350,7 @@ public class GerarParcelaSAPUseCase {
             desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.CashSum = totalDesconto;
             desconto.JournalRemarks = String.isNotEmpty(this.comentarioDesconto) ? this.comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
+            desconto.U_MON_IdFatura = this.comentarioDesconto;
             desconto.PaymentInvoices = listParcelinhas;
             this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
         }

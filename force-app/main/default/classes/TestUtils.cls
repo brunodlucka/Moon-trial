@@ -1263,6 +1263,7 @@ public without sharing class TestUtils {
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
                         SBQQ__QuoteLine__r.SBQQ__Quantity__c,
+                        SBQQ__QuoteLine__r.DocEntry__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
