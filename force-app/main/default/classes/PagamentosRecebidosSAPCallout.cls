@@ -28,14 +28,14 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         return desconto;
     }
 
-    public DescontoListResponse obterDescontoDeArredondamento(String nomeAssinatura) {
+    public DescontoListResponse obterDescontoDeArredondamento(String docEntry) {
 
-        String descricao = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi - ' + nomeAssinatura;
+        String descricao = 'ARDT-{' + docEntry + '}';
 
         String descricaoEncoded = EncodingUtil.urlEncode(descricao, 'UTF-8');
         descricaoEncoded = descricaoEncoded.replace('+', '%20');
 
-        String filtro = '?$filter=JournalRemarks+eq+\'' + descricaoEncoded + '\'+&$orderby=DocNum+desc&$top=1';
+        String filtro = '?$filter=U_MON_IdFatura+eq+\'' + descricaoEncoded + '\'+&$orderby=DocNum+desc&$top=1';
 
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
@@ -103,7 +103,8 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         public String Remarks { get; set; }
         public String CashAccount { get; set; }
         public Decimal CashSum { get; set; }
-        public String JournalRemarks { get; set; } 
+        public String JournalRemarks { get; set; }
+        public String U_MON_IdFatura { get; set; }
         public PaymentInvoices[] PaymentInvoices { get; set; }
 
         public Boolean pedidoCriado() {return String.isNotBlank(CardCode);}
