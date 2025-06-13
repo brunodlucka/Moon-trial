@@ -599,7 +599,7 @@ public class CancelarAssinaturasAsyncUseCase {
         }
 
         private void cancelarDescontoDeArredondamentoParcelao(SBQQ__Subscription__c sub) {
-            PagamentosRecebidosSAPCallout.DescontoListResponse descArredondamento = this.pagamentosRecebidosSAPCallout.obterDescontoDeArredondamento(sub.Name);
+            PagamentosRecebidosSAPCallout.DescontoListResponse descArredondamento = this.pagamentosRecebidosSAPCallout.obterDescontoDeArredondamento(sub.SBQQ__QuoteLine__r.DocEntry__c);
             if (descArredondamento != null && !descArredondamento.value.isEmpty() && String.isNotEmpty(descArredondamento.value[0].DocEntry)) {
                 this.pagamentosRecebidosSAPCallout.cancelarPagamentoRecebido(descArredondamento.value[0].DocEntry);
             }

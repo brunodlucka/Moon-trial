@@ -547,6 +547,7 @@ public class SubscriptionRepository extends AbstractRepository {
         Id,
         Name,
         SBQQ__Account__c,
+        SBQQ__QuoteLine__r.DocEntry__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
         SBQQ__Product__r.Name,

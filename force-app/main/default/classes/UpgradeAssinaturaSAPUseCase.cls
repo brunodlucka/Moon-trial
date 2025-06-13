@@ -394,6 +394,7 @@ public class UpgradeAssinaturaSAPUseCase {
             desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.CashSum = totalDesconto;
             desconto.JournalRemarks = 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi [Upgrade de plano]';
+            desconto.U_MON_IdFatura = 'ARDT-{' + this.assinaturaUpgrade.SBQQ__QuoteLine__r?.DocEntry__c + '}';
             desconto.PaymentInvoices = listParcelinhas;
             this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
         }
