@@ -17,11 +17,11 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
 
                 diariaVencida.Status = AssetPickListsValues.EXPIRADO;
                 diariaVencida.Valor_de_resgate__c = diariaVencida.Preco_liquido__c;
-                diariasExpiradas.add(diariaVencida);
+                this.diariasExpiradas.add(diariaVencida);
                 
-                if(contaResgate.containsKey(diariaVencida.AccountId)){
+                if(this.contaResgate.containsKey(diariaVencida.AccountId)){
 
-                    Resgate__c resgate = contaResgate.get(diariaVencida.AccountId);
+                    Resgate__c resgate = this.contaResgate.get(diariaVencida.AccountId);
                     resgate.ValorTotalAtivosExpirados__c += diariaVencida.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c ? diariaVencida.Preco_de_lista__c : diariaVencida.Preco_liquido__c;
 
                 }else {
@@ -31,14 +31,14 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
                                resgate.Status__c                      = ResgatePickListsValues.CONCLUIDO;
                                resgate.Conta__c                       = diariaVencida.AccountId;
 
-                    contaResgate.put(diariaVencida.AccountId, resgate);
+                    this.contaResgate.put(diariaVencida.AccountId, resgate);
                 }                
             }
 
-            if(!diariasExpiradas.isEmpty()) this.diariasRepo.atualizar(diariasExpiradas);
-            if(!contaResgate.isEmpty()) this.resgateRepo.cadastrar(contaResgate.values());
+            if(!this.diariasExpiradas.isEmpty()) this.diariasRepo.atualizar(this.diariasExpiradas);
+            if(!this.contaResgate.isEmpty()) this.resgateRepo.cadastrar(this.contaResgate.values());
 
-            List<Resgate__c> resgatesCriados = this.resgateRepo.obterResgateDeAtivosExpiradosPorConta(contaResgate.keySet());
+            List<Resgate__c> resgatesCriados = this.resgateRepo.obterResgateDeAtivosExpiradosPorConta(this.contaResgate.keySet());
 
             if(resgatesCriados.size() > 0){
                 atualizarAtivosPreenchendoResgate(resgatesCriados, scope);
@@ -46,6 +46,8 @@ public class ExpirarDiariasVencidasScheduler implements Database.Batchable<SObje
             
 
         }catch(Exception ex) {
+            System.debug('ex message --> ' + ex.getMessage());
+            System.debug('stack trace--> ' + ex.getStackTraceString());
             new Log().excecao(ex);
         }
     }
