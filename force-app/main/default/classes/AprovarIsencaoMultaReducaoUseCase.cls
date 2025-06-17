@@ -71,7 +71,7 @@ public class AprovarIsencaoMultaReducaoUseCase {
             inputCalculadora.assinaturaId = caso.Assinatura__c;
             inputCalculadora.diasAlterados = (Integer) caso.DiariasAlteradas__c;
             inputCalculadora.isentarMultaNaoCompensatoria = this.aprovouIsencaoMulta;
-            inputCalculadora.isentarMultaPermanenciaMinima = false;
+            inputCalculadora.isentarMultaPermanenciaMinima = true;
             inputCalculadora.tipoOperacao = 'REDUCAO';
             inputCalculadora.processoAprovacao = true;
             inputCalculadoraList.add(inputCalculadora);
