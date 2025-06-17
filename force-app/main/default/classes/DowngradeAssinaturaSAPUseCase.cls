@@ -158,28 +158,30 @@ public class DowngradeAssinaturaSAPUseCase {
 
                 listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(novaQuantidade, valorRateado, valorRateadoSemDesc, item));
             }
-        }  
-
-        AssinaturaSAPCallout.BlanketAgreementsItemsLine itemMulta = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
-        itemMulta.ItemNo = produtoTaxaAdm.IdSAP__c;
-
-        for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
-            if (item.ItemNo == itemMulta.ItemNo) {
-                itemMulta = item; // recebe a info que ja existe de multa
-            }
         }
 
-        System.debug('Item multa::: ' + itemMulta);
-        System.debug('Item de Manutencao Multa::: ' + itemDeManutencaoMulta);
+        if(temItemDeMulta()){
+            AssinaturaSAPCallout.BlanketAgreementsItemsLine itemMulta = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
+            itemMulta.ItemNo = produtoTaxaAdm.IdSAP__c;
 
-        Decimal valorMultaNovo = itemMulta.UnitPrice != null ? itemMulta.UnitPrice + this.itemDeManutencaoMulta.ValorTotal__c : this.itemDeManutencaoMulta.ValorTotal__c;
-        itemMulta.PlannedQuantity = 1;
-        itemMulta.ItemGroup = 111;
-        itemMulta.UnitPrice = valorMultaNovo;
-        itemMulta.U_PriceBefDi = valorMultaNovo;
-        itemMulta.FreeText = 'Gerado pelo Salesforce';
-        itemMulta.PriceCurrency = 'R$';
-        listaItemsLine.add(itemMulta);
+            for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
+                if (item.ItemNo == itemMulta.ItemNo) {
+                    itemMulta = item; // recebe a info que ja existe de multa
+                }
+            }
+
+            System.debug('Item multa::: ' + itemMulta);
+            System.debug('Item de Manutencao Multa::: ' + itemDeManutencaoMulta);
+
+            Decimal valorMultaNovo = itemMulta.UnitPrice != null ? itemMulta.UnitPrice + this.itemDeManutencaoMulta.ValorTotal__c : this.itemDeManutencaoMulta.ValorTotal__c;
+            itemMulta.PlannedQuantity = 1;
+            itemMulta.ItemGroup = 111;
+            itemMulta.UnitPrice = valorMultaNovo;
+            itemMulta.U_PriceBefDi = valorMultaNovo;
+            itemMulta.FreeText = 'Gerado pelo Salesforce';
+            itemMulta.PriceCurrency = 'R$';
+            listaItemsLine.add(itemMulta);
+        }
 
         subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
 
