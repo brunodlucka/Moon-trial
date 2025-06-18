@@ -8,5 +8,9 @@
 		<members>CasoScreenflowReativacaoDePlano</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Case.ReativarPlano</members>
+		<name>QuickAction</name>
+	</types>
 	<version>63.0</version>
 </Package>
