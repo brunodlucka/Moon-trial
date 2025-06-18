@@ -209,7 +209,7 @@ public class DowngradeAssinaturaSAPUseCase {
 
                 // parcela unica
                 if (this.parcelinhaResponse.value.size() == 1 && this.parcelinhaResponse.value[0].DocTotal == this.parcelinhaResponse.value[0].InsTotal) {
-                    if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                    if (saldoParcelinha > 0) {
                         String dataPadraoDoc = parcelinha.DocDate.substring(0, 4) + '-' + parcelinha.DocDate.substring(4, 6) + '-' + parcelinha.DocDate.substring(6);
                         Date dataDoc = Date.valueOf(dataPadraoDoc);
                         Integer difMeses = dataDoc.monthsBetween(Date.today());
@@ -228,7 +228,7 @@ public class DowngradeAssinaturaSAPUseCase {
                     }
                 } else {
                     if (indexParcelinha >= this.ciclosPagos) {
-                        if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                        if (saldoParcelinha > 0) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                             installment.InstallmentId = (indexParcelinha + 1).toString();
                             installment.Total = saldoParcelinha;
