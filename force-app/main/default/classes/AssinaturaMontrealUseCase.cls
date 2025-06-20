@@ -58,8 +58,10 @@ global class AssinaturaMontrealUseCase {
                     return assinaturaResponse;
                 }
 
-                contaExistente = atualizarConta(assinaturaRequest, contaExistente);
-                contatoPrincipalDaContaExistente = atualizarContato(assinaturaRequest, contatoPrincipalDaContaExistente);
+                if(contaExistente.Type != AccountPickListsValues.CLIENTE){
+                    contaExistente = atualizarConta(assinaturaRequest, contaExistente);
+                    contatoPrincipalDaContaExistente = atualizarContato(assinaturaRequest, contatoPrincipalDaContaExistente);
+                }
 
                 criarObjetos(contaExistente, contatoPrincipalDaContaExistente, assinaturaRequest, assinaturaResponse);
                 return assinaturaResponse;
