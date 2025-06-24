@@ -39,7 +39,7 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
      }
 
      public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
-        Date dateVencimento = Date.valueOf(this.parametrosProcesso.dataVencimentoDebitoConta);
+        Date dateVencimento = Date.valueOf(this.parametrosProcesso.dataDoProvavelVencimento);
     
         switch on this.parametrosProcesso.banco {
             when 'santander', 'caixa', 'banco_de_brasilia' {		
@@ -52,7 +52,7 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
                 opportunity.Data_de_Vencimento__c = String.valueOf(Date.valueOf(dateVencimento).addDays(-6));
             }
             when else {		  
-                opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+                opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataDoProvavelVencimento;
             }
         }
         opportunity.Banco__c = this.parametrosProcesso.banco;

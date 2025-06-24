@@ -89,7 +89,7 @@ export default class PaginaAceite extends LightningElement {
     @track isDialogVisible;
     @track dataVencimentoMinima;
     @track dataVencimentoMaxima;
-    @track dataVencimentoDebConta;
+    @track dataDoProvavelVencimento;
     @track mostrarTelaPagamentoCartao = true;
     @track mostrarTelaPagamentoDebito = false;
     @track spinner = { mostrarSpinner: false };
@@ -186,7 +186,6 @@ export default class PaginaAceite extends LightningElement {
                 }
                 this.tipoContaPJ = this.dadosPagina.dadosCadastrais.tipoDocumento == 'CNPJ';
                 this.dadosPagina.quoteId = this.quoteId;
-                this.calcularIntervaloVencimentoDebito();
                 this.inserirMascaras();
                 this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
                 this.carregouDados = true;
@@ -196,6 +195,8 @@ export default class PaginaAceite extends LightningElement {
                 } else{
                     this.montarLayoutPlanoPagamentoEscolhidoPreSelecionado();
                 }
+
+                this.calcularIntervaloVencimentoDebitoCredito();
             })
             .catch(error => {
                 console.error(error);
@@ -206,9 +207,19 @@ export default class PaginaAceite extends LightningElement {
             });
     }
 
-    calcularIntervaloVencimentoDebito() {
-        let dataInicial = this.adicionarDias(new Date(), 10);
-        let dataFinal = this.adicionarDias(new Date(), 40);
+    calcularIntervaloVencimentoDebitoCredito() {
+
+        let dataInicial;
+
+        if(this.mostrarTelaPagamentoDebito) {
+            dataInicial = this.adicionarDias(new Date(), 10);
+        } 
+        
+        if(this.mostrarTelaPagamentoCartao) {
+            dataInicial = this.adicionarDias(new Date(), 0);
+        }
+
+        let dataFinal = this.adicionarDias(new Date(), 20);
 
         this.dataVencimentoMinima = converterParaFormatoAmericano(dataInicial);
         this.dataVencimentoMaxima = converterParaFormatoAmericano(dataFinal);
@@ -303,7 +314,7 @@ export default class PaginaAceite extends LightningElement {
     
     exibirMensagemDePrevisaoDeDebito() {
         let diasASomar = this.diasASomarDebito(this.dadosPagina.dadosPagamento.banco);
-        let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
+        let dataEscolhida = this.dadosPagina.dadosPagamento.dataDoProvavelVencimento;
         let mensagemDaData = msgmDataDeDebitoEmConta;
         let dataEscolhidaFormatada = new Date(dataEscolhida.replace(/-/g, '/'));
         let dataDoDebito = this.adicionarDias(dataEscolhidaFormatada, diasASomar);
@@ -318,19 +329,20 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
-            this.dataVencimentoDebConta = '';
+            this.dataDoProvavelVencimento = this.dataVencimentoMinima;
+            this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = this.dataDoProvavelVencimento;
         } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
-            this.dataVencimentoDebConta = this.dataVencimentoMinima;
-            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
+            this.dataDoProvavelVencimento = this.dataVencimentoMinima;
+            this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = this.dataDoProvavelVencimento;
         } else { // PIX
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
-            this.dataVencimentoDebConta = '';
+            this.dataDoProvavelVencimento = '';
         }
         
         this.atualizarOpcoesTipoPagamento();
@@ -392,9 +404,9 @@ export default class PaginaAceite extends LightningElement {
                     this.definirBandeiraCartao(event.target.value);
                     this.dadosPagina.dadosPagamento[name] = event.target.value;
                     break;
-                case "dataVencimentoDebitoConta":
-                    this.dataVencimentoDebConta = value;
-                    this.dadosPagina.dadosPagamento[name] = this.dataVencimentoDebConta;
+                case "dataDoProvavelVencimento":
+                    this.dataDoProvavelVencimento = value;
+                    this.dadosPagina.dadosPagamento[name] = this.dataDoProvavelVencimento;
                     break;
                 default:
                     this.dadosPagina.dadosPagamento[name] = value;
@@ -632,11 +644,12 @@ export default class PaginaAceite extends LightningElement {
             this.dadosPagina.dadosPagamento.numeroCartao = "";
             this.dadosPagina.dadosPagamento.validadeCartao = ""
             this.dadosPagina.dadosPagamento.codigoSegurancaCartao = "";
+            this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = "";
         } else {
             this.dadosPagina.dadosPagamento.banco = "";
             this.dadosPagina.dadosPagamento.agencia = "";
             this.dadosPagina.dadosPagamento.conta = "";
-            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = "";
+            this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = "";
         }
     }
 

@@ -187,7 +187,7 @@ public class OpportunityRepository extends AbstractRepository {
     }
 
     public List<Opportunity> buscarOportunidadeParaGanhar(String subscriptionVindiId, String customerVindiId) {
-        return [SELECT Id
+        return [SELECT Id, Data_de_Vencimento__c
                 FROM Opportunity 
                 WHERE (Account.Id_Assinatura_Vindi__c =: subscriptionVindiId OR Account.Id_Vindi__c =: customerVindiId)
                 AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
