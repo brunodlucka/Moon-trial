@@ -49,6 +49,9 @@ public with sharing class CalculadoraCancelamentoController {
                 mapSubsCiclos.put(prdItem.id, prdItem.cycles);
             }
 
+            Map<String, Integer> faturasPagasMap = preencherFaturasPagas(assinaturaVindiId, log);
+            
+
             for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
                 SBQQ__Subscription__c assinatura = mapAssinaturas.get(calcModel.assinatura.Id);
                 String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
@@ -60,7 +63,7 @@ public with sharing class CalculadoraCancelamentoController {
                 }
 
                 calcModel.assinatura = assinatura; // enriquece o objeto de assinatura que foi recebido do flow.
-                calcModel.cicloAtual = productItem.uses;
+                calcModel.cicloAtual = faturasPagasMap.containsKey(productItemVindiId) ? faturasPagasMap.get(productItemVindiId) : 0;
                 calcModel.totalCiclos = productItem.cycles;
                 mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
             }
@@ -83,6 +86,29 @@ public with sharing class CalculadoraCancelamentoController {
         }
 
         return listOutput;
+    }
+
+    public static Map<String, Integer> preencherFaturasPagas(String assinaturaVindiId, Log log){
+
+         FaturaVindiCallout faturaCallOut = new FaturaVindiCallout(log);
+
+        Map<String, Integer> faturasPagasMap = new Map<String, Integer>();
+
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        FaturaVindiCallout.BillResponse billResponse = faturaCallOut.consultarFaturasVindi(consultaUrl);
+
+        for(FaturaVindiCallout.Bill bill : billResponse.bills) {
+            for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                    faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                }else{
+                    faturasPagasMap.put(billItem.product_item.Id, 1);
+                }
+            }
+        }
+
+        return faturasPagasMap;
+
     }
 
     private static Id obterIdDaConta(FlowInputs input) {
