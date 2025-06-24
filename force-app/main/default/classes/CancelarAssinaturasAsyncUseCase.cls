@@ -511,7 +511,7 @@ public class CancelarAssinaturasAsyncUseCase {
 
                     // parcela unica
                     if (parcelinhaResponse.value.size() == 1 && parcelinhaResponse.value[0].DocTotal == parcelinhaResponse.value[0].InsTotal) {
-                        if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                        if (saldoParcelinha > 0) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                             installment.InstallmentId = '1';
                             installment.Total = saldoParcelinha;
@@ -520,7 +520,7 @@ public class CancelarAssinaturasAsyncUseCase {
                         }
                     } else {
                         if (indexParcelinha >= cicloAtual) {
-                            if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                            if (saldoParcelinha > 0) {
                                 ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                                 installment.InstallmentId = (indexParcelinha + 1).toString();
                                 installment.Total = saldoParcelinha;
