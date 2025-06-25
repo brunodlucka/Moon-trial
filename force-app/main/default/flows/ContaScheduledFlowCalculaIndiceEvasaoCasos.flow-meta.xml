@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>SomaIndiceCasos</name>
+        <label>Soma índice casos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>IndiceCasos</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>fml_CalculaIndiceCasos</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>PercorreCasos</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>NomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Conta - ScheduledFlow - Calcula índice evasão casos</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description>Verifica se o caso foi abertos no últimos 180 dias E se o assunto é elegível</description>
+        <name>CasoEhElegivel</name>
+        <label>Caso é elegível?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>PercorreCasos</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>SimElegivel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Aberto180Dias</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>fml_AssuntoElegivel</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SomaIndiceCasos</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>IndiceCalculado</name>
+        <label>Índice calculado?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>AtualizaIndiceNaConta</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>NaoCalculado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IndiceCasos</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <description>22/05/2025 - Otavio Passarelli:
+Criação do fluxo para calcular o valor do Índice de evasão de casos uma vez ao dia e atualiza-lo na respectiva Conta [US 8607].</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Aberto180Dias</name>
+        <dataType>Boolean</dataType>
+        <expression>( NOW() - {!PercorreCasos.CreatedDate} ) &lt;= 180</expression>
+    </formulas>
+    <formulas>
+        <description>Verifica se o assunto do caso é igual a algum dos assuntos elegíveis</description>
+        <name>fml_AssuntoElegivel</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+CONTAINS(
+&apos;Ajuste manual de diárias&apos;&amp;&apos;Ajustes de valores&apos;&amp;&apos;Análise da Venda do Plano&apos;&amp;&apos;Análise de Atendimento&apos;&amp;&apos;Análise do reajuste de Mensalidade&apos;&amp;&apos;Avaliar estrutura/atendimento do hotel&apos;&amp;&apos;Cobrança manual&apos;&amp;&apos;Contestação de valores cobrados&apos;&amp;&apos;Demanda Judicial&apos;&amp;&apos;Diária bônus - Retenção&apos;&amp;&apos;Facebook&apos;&amp;&apos;Google Negócios&apos;&amp;&apos;Indisponibilidade de Hotel&apos;&amp;&apos;Indisponibilidade do aplicativo&apos;&amp;&apos;Indisponibilidade do Bot/chat&apos;&amp;&apos;Indisponibilidade do Portal do Cliente&apos;&amp;&apos;Indisponibilidade do site&apos;&amp;&apos;Instagram&apos;&amp;&apos;Notificação Extrajudicial&apos;&amp;&apos;Procon&apos;&amp;&apos;Procon - Ligação&apos;&amp;&apos;Reclamação - Serviços da Agência de Viagens&apos;&amp;&apos;Reclame Aqui&apos;&amp;&apos;Registro de Ouvidoria&apos;&amp;&apos;Registro de Reclamação&apos;&amp;&apos;Remanejamento de hóspede&apos;&amp;&apos;Solicitação de Gravação&apos;&amp;&apos;Revisão de no-show&apos;&amp;&apos;Análise de indicação de amigos&apos;&amp;&apos;Alteração de Reserva - Fora do Prazo&apos;&amp;&apos;Desconto de retenção&apos;,
+{!PercorreCasos.Assunto_do_Caso__c} ),
+AND(
+CONTAINS(&apos;Bonificação de Diárias&apos;, {!PercorreCasos.Assunto_do_Caso__c}),
+{!PercorreCasos.BonificacaoDeDiariasAprovada__c} = true,
+OR(
+ISPICKVAL({!PercorreCasos.MotivoDaBonificacao__c}, &apos;Diárias bonificadas retenção&apos;),
+ISPICKVAL({!PercorreCasos.MotivoDaBonificacao__c}, &apos;Diárias expiradas indevidamente&apos;))))</expression>
+    </formulas>
+    <formulas>
+        <description>A fórmula abaixo foi transcrita à partir do relatório &quot;Relatório Casos - Prevenção Evasão 2&quot;</description>
+        <name>fml_CalculaIndiceCasos</name>
+        <dataType>Number</dataType>
+        <expression>CASE(
+{!PercorreCasos.Status},&apos;Finalizado&apos;,
+
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;0,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=30), 17.5,
+
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;30,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=60), 12.5,
+
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;60,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=90), 7.5,
+
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;90,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=365), 2.5,
+
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Ajuste manual de diárias&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Ajustes de valores&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise da Venda do Plano&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise de Atendimento&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise do reajuste de Mensalidade&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Avaliar estrutura/atendimento do hotel&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Bonificação de Diárias&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Contestação de valores cobrados&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Demanda Judicial&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Diária bônus - Retenção&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade de Hotel&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Notificação Extrajudicial&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Procon&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Procon - Ligação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Reclamação - Serviços da Agência de Viagens&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Reclame Aqui&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Registro de Ouvidoria&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Registro de Reclamação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Remanejamento de hóspede&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Solicitação de Gravação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,0,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise de indicação de amigos&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do aplicativo&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do Bot/chat&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do Portal do Cliente&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do site&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Alteração de Reserva - Fora do Prazo&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Facebook&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Google Negócios&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Instagram&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Revisão de no-show&apos;,25,
+0))))))))))))))))))))))))))))))))))),
+
+&apos;Aberto&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Novo&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Em andamento&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Retorno ao cliente&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),0)</expression>
+        <scale>3</scale>
+    </formulas>
+    <interviewLabel>Conta - ScheduledFlow - Calcula índices evasão {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Conta - ScheduledFlow - Calcula índice evasão casos</label>
+    <loops>
+        <name>PercorreCasos</name>
+        <label>Percorre casos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>ObterCasos</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>CasoEhElegivel</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>IndiceCalculado</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>ObterCasos</name>
+        <label>Obter casos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>PercorreCasos</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>AtualizaIndiceNaConta</name>
+        <label>Atualiza índice na Conta</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>LogErroAoAtualizarConta</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>IndiceEvasaoCasos__c</field>
+            <value>
+                <elementReference>IndiceCasos</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ObterCasos</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Cliente</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ex-Cliente</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2025-05-22</startDate>
+            <startTime>00:45:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>LogErroAoAtualizarConta</name>
+        <label>Log - Erro ao atualizar conta</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>IndiceCasos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>3</scale>
+    </variables>
+</Flow>
