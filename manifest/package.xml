@@ -1,24 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlteracaoPerfilPagamentoController</members>
-		<members>AlteracaoPerfilPagamentoControllerTest</members>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>EnvioDadosBancarioVindiUseCase</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCase</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCase</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>PaginaAceiteController</members>
-		<members>PaginaAceiteControllerTest</members>
+		<members>EfetuarCongelamentoAssinaturaUseCase</members>
+		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
+		<members>EfetuarDescontoAssinaturaAbstract</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>ReducaoAssinaturaAsyncUseCase</members>
+		<members>ReducaoAssinaturaAsyncUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
