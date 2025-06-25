@@ -38,7 +38,7 @@ public without sharing class PaginaAceiteController {
 
     private static EnvioDadosBancarioVindiUseCase useCaseFactory(String formaPagamento, EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros) {
         switch on formaPagamento {
-            when 'Cartão de Crédito' {		
+            when 'Cartão de Crédito' {
                 return new EnvioDadosCartaoCreditoVindiUseCase(parametros);
             }	
             when 'PIX' {		
@@ -147,7 +147,7 @@ public without sharing class PaginaAceiteController {
             parametrosProcesso.agencia = this.dadosPagamento.agencia;
             parametrosProcesso.conta = this.dadosPagamento.contaCorrente;
             parametrosProcesso.banco = this.dadosPagamento.banco;
-            parametrosProcesso.dataVencimentoDebitoConta = this.dadosPagamento.dataVencimentoDebitoConta;
+            parametrosProcesso.dataDoProvavelVencimento = this.dadosPagamento.dataDoProvavelVencimento;
             parametrosProcesso.codigoOperacao = this.dadosPagamento.codigoOperacao;
             parametrosProcesso.incrementaCodigoOptanteBradesco = false;
             parametrosProcesso.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
@@ -270,6 +270,7 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String contaCorrente {get; set;}
         @AuraEnabled public String agencia {get; set;}
         @AuraEnabled public String dataVencimentoDebitoConta {get; set;}
+        @AuraEnabled public String dataDoProvavelVencimento {get; set;}
         @AuraEnabled public String codigoOperacao {get; set;}
         @AuraEnabled public String recorrencia { get; set; }
         @AuraEnabled public String parcelamento { get; set; }

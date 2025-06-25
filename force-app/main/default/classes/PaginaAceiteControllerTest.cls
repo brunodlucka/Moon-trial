@@ -117,7 +117,7 @@ public class PaginaAceiteControllerTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('PostCustomerResource');
@@ -135,7 +135,7 @@ public class PaginaAceiteControllerTest {
 
 
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","numeroDocumento":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"2022-02-10","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
+        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","numeroDocumento":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataDoProvavelVencimento":"2022-02-10","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
         PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
 
         Test.startTest();
@@ -160,7 +160,7 @@ public class PaginaAceiteControllerTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('PostCustomerResource');
@@ -178,7 +178,7 @@ public class PaginaAceiteControllerTest {
 
 
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","numeroDocumento":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"banco_do_brasil","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"2022-02-10"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
+        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","numeroDocumento":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"banco_do_brasil","contaCorrente":"09390668","agencia":"4316","dataDoProvavelVencimento":"2022-02-10"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
         PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
         Test.startTest();
         PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.enviarDadosBancarios(dto);
@@ -202,7 +202,7 @@ public class PaginaAceiteControllerTest {
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
         clienteGetMock.setStatusCode(500);
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

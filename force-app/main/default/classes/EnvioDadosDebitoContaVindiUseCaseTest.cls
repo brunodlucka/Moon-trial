@@ -185,7 +185,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         requisicao.banco = 'itau';
         requisicao.agencia = '4020';
         requisicao.conta = '29238-1';
-        requisicao.dataVencimentoDebitoConta = '2021-12-31';
+        requisicao.dataDoProvavelVencimento = '2021-12-31';
 
         requisicao.quoteId = quote.Id;
         requisicao.nome = 'Zinedine';

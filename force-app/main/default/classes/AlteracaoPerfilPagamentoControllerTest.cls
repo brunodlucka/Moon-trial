@@ -1,6 +1,6 @@
 @isTest public class AlteracaoPerfilPagamentoControllerTest {
     @testSetup static void setup(){
-        User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE  Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
+        User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE  Profile.Name IN ('Administrador do Sistema', 'System Administrator') AND isActive = true LIMIT 1];
         User u;
         List<User> lstUser;
         Account acc;
@@ -191,7 +191,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826&sort_by=created_at&sort_order=desc', clienteGetMock);
         
         StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
@@ -233,7 +233,7 @@
         contratoPai.Forma_Pagamento__c = ContratoPaiPickListsValues.DEBITO_CONTA;
         update contratoPai;
 
-        string payload = '{"chavePublicaVindi":"KZxCfyx3eyy7BcNPOmPDdViwFIxSK-MY8fMBtdl6m44","dadosCadastrais":{"clienteVindiId":"1270306","cpf":"39137050826","nome":"Marcella","sobreNome":"Pessutto Sereasa"},"dadosPagamento":{"nomeTitularCartao":"","numeroCartao":"","validadeCartao":"","codigoSegurancaCartao":"","banco":"itau","agencia":"4545","contaCorrente":"45544-4","dataVencimentoDebitoConta":"2022-01-07","tipoPagamento":"Débito em Conta"},"dataAlteracao":"2022-03-17","dateAltOutput":"17/03/2022","endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","perfilPagamentoAtual":"Débito em Conta"}';
+        string payload = '{"chavePublicaVindi":"KZxCfyx3eyy7BcNPOmPDdViwFIxSK-MY8fMBtdl6m44","dadosCadastrais":{"clienteVindiId":"1270306","cpf":"39137050826","nome":"Marcella","sobreNome":"Pessutto Sereasa"},"dadosPagamento":{"nomeTitularCartao":"","numeroCartao":"","validadeCartao":"","codigoSegurancaCartao":"","banco":"itau","agencia":"4545","contaCorrente":"45544-4","dataVencimentoDebitoConta":"2022-01-07", "tipoPagamento":"Débito em Conta"},"dataAlteracao":"2022-03-17","dateAltOutput":"17/03/2022","endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","perfilPagamentoAtual":"Débito em Conta"}';
         AlteracaoPerfilPagamentoController.DadosAlteracaoDTO dados = (AlteracaoPerfilPagamentoController.DadosAlteracaoDTO)Json.deserialize(payload, AlteracaoPerfilPagamentoController.DadosAlteracaoDTO.class);
         
         System.assert(String.isBlank(dados.dadosPagamento.nomeTitularCartao));
@@ -246,7 +246,7 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826&sort_by=created_at&sort_order=desc', clienteGetMock);
         
         Account acc = TestUtils.obterPrimeiraContaEncontrada();       
         
@@ -307,7 +307,11 @@
         
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:39137050826&sort_by=created_at&sort_order=desc', clienteGetMock);
+
+        StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
+        clientePostMock.setStaticResource('PutCustomerResource');
+        multiStaticMock.addRequestMock('callout:Vindi/customers/1000001', clientePostMock);
         
         StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');

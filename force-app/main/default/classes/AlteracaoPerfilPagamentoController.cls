@@ -103,6 +103,7 @@ public without sharing class AlteracaoPerfilPagamentoController {
         @AuraEnabled public String contaCorrente {get; set;}
         @AuraEnabled public String agencia {get; set;}
         @AuraEnabled public String dataVencimentoDebitoConta {get; set;}
+        @AuraEnabled public String dataDoProvavelVencimento {get; set;}
         @AuraEnabled public String codigoOperacao {get; set;}
 
         public Boolean isTipoCartaoCredito() {return tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO;}

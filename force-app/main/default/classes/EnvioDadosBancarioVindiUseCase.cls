@@ -177,6 +177,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         public String cidade {get; set;}
         public String estado {get; set;}
         public String formaPagamento {get; set;}
+        public String dataDoProvavelVencimento {get; set;}
 
         public void preencherAlteracoesNa(Account acc) {
             acc.Name = nome + ' ' + sobreNome;
