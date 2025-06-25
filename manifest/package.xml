@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CalculadoraCancelamentoController</members>
-		<members>CalculadoraCancelamentoControllerTest</members>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>EfetuarCongelamentoAssinaturaUseCase</members>
+		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
+		<members>EfetuarDescontoAssinaturaAbstract</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>ReducaoAssinaturaAsyncUseCase</members>
+		<members>ReducaoAssinaturaAsyncUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>

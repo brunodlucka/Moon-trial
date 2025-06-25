@@ -114,7 +114,8 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
                     Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                    if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
+                    //if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
+                    if (saldoParcelinha > 0 && this.valorMensalDesconto <= saldoParcelinha) {
                         ciclosParaUtilizacao--;
                         this.parcelinhasParaDescontar.put(parcelinha.InstlmntID, null);
                     } else {
