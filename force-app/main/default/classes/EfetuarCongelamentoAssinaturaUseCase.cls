@@ -154,7 +154,8 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
                     Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                    if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
+                    //if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
+                    if(saldoParcelinha > 0){
 
                         Parcelinha parcelinhaParaAtualizar = new Parcelinha();
                         parcelinhaParaAtualizar.InstallmentId = String.ValueOf(parcelinha.InstlmntID);
