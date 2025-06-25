@@ -4,7 +4,7 @@
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>SomaIndiceCasos</name>
-        <label>Soma Índice Casos</label>
+        <label>Soma índice casos</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -86,74 +86,82 @@ Criação do fluxo para calcular o valor do Índice de evasão de casos uma vez 
     <formulas>
         <name>Aberto180Dias</name>
         <dataType>Boolean</dataType>
-        <expression>( NOW() - {!PercorreCasos.CreatedDate} ) &lt;= 500</expression>
+        <expression>( NOW() - {!PercorreCasos.CreatedDate} ) &lt;= 180</expression>
     </formulas>
     <formulas>
         <description>Verifica se o assunto do caso é igual a algum dos assuntos elegíveis</description>
         <name>fml_AssuntoElegivel</name>
         <dataType>Boolean</dataType>
-        <expression>CONTAINS(
+        <expression>OR(
+CONTAINS(
 &apos;Ajuste manual de diárias&apos;&amp;&apos;Ajustes de valores&apos;&amp;&apos;Análise da Venda do Plano&apos;&amp;&apos;Análise de Atendimento&apos;&amp;&apos;Análise do reajuste de Mensalidade&apos;&amp;&apos;Avaliar estrutura/atendimento do hotel&apos;&amp;&apos;Cobrança manual&apos;&amp;&apos;Contestação de valores cobrados&apos;&amp;&apos;Demanda Judicial&apos;&amp;&apos;Diária bônus - Retenção&apos;&amp;&apos;Facebook&apos;&amp;&apos;Google Negócios&apos;&amp;&apos;Indisponibilidade de Hotel&apos;&amp;&apos;Indisponibilidade do aplicativo&apos;&amp;&apos;Indisponibilidade do Bot/chat&apos;&amp;&apos;Indisponibilidade do Portal do Cliente&apos;&amp;&apos;Indisponibilidade do site&apos;&amp;&apos;Instagram&apos;&amp;&apos;Notificação Extrajudicial&apos;&amp;&apos;Procon&apos;&amp;&apos;Procon - Ligação&apos;&amp;&apos;Reclamação - Serviços da Agência de Viagens&apos;&amp;&apos;Reclame Aqui&apos;&amp;&apos;Registro de Ouvidoria&apos;&amp;&apos;Registro de Reclamação&apos;&amp;&apos;Remanejamento de hóspede&apos;&amp;&apos;Solicitação de Gravação&apos;&amp;&apos;Revisão de no-show&apos;&amp;&apos;Análise de indicação de amigos&apos;&amp;&apos;Alteração de Reserva - Fora do Prazo&apos;&amp;&apos;Desconto de retenção&apos;,
-{!PercorreCasos.Subject} )</expression>
+{!PercorreCasos.Assunto_do_Caso__c} ),
+AND(
+CONTAINS(&apos;Bonificação de Diárias&apos;, {!PercorreCasos.Assunto_do_Caso__c}),
+{!PercorreCasos.BonificacaoDeDiariasAprovada__c} = true,
+OR(
+ISPICKVAL({!PercorreCasos.MotivoDaBonificacao__c}, &apos;Diárias bonificadas retenção&apos;),
+ISPICKVAL({!PercorreCasos.MotivoDaBonificacao__c}, &apos;Diárias expiradas indevidamente&apos;))))</expression>
     </formulas>
     <formulas>
         <description>A fórmula abaixo foi transcrita à partir do relatório &quot;Relatório Casos - Prevenção Evasão 2&quot;</description>
         <name>fml_CalculaIndiceCasos</name>
         <dataType>Number</dataType>
         <expression>CASE(
-{!PercorreCasos.Status},&apos;FINALIZADO&apos;,
+{!PercorreCasos.Status},&apos;Finalizado&apos;,
 
-IF(AND({!PercorreCasos.Subject}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;0,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=30), 17.5,
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;0,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=30), 17.5,
 
-IF(AND({!PercorreCasos.Subject}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;30,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=60), 12.5,
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;30,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=60), 12.5,
 
-IF(AND({!PercorreCasos.Subject}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;60,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=90), 7.5,
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;60,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=90), 7.5,
 
-IF(AND({!PercorreCasos.Subject}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;90,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=365), 2.5,
+IF(AND({!PercorreCasos.Assunto_do_Caso__c}=&apos;Desconto de retenção&apos;,{!PercorreCasos.Assinatura__c}!=&apos;&apos;,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&gt;90,(({!PercorreCasos.ClosedDate}+({!PercorreCasos.Ciclos_descontados__c}*30))-DATETIMEVALUE(TODAY()))&lt;=365), 2.5,
 
-IF({!PercorreCasos.Subject}=&apos;Ajuste manual de diárias&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Ajustes de valores&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Análise da Venda do Plano&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Análise de Atendimento&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Análise do reajuste de Mensalidade&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Avaliar estrutura/atendimento do hotel&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Contestação de valores cobrados&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Demanda Judicial&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Diária bônus - Retenção&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Indisponibilidade de Hotel&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Notificação Extrajudicial&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Procon&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Procon - Ligação&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Reclamação - Serviços da Agência de Viagens&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Reclame Aqui&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Registro de Ouvidoria&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Registro de Reclamação&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Remanejamento de hóspede&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Solicitação de Gravação&apos;,40,
-IF({!PercorreCasos.Subject}=&apos;Cobrança manual&apos;,0,
-IF({!PercorreCasos.Subject}=&apos;Análise de indicação de amigos&apos;,15,
-IF({!PercorreCasos.Subject}=&apos;Indisponibilidade do aplicativo&apos;,15,
-IF({!PercorreCasos.Subject}=&apos;Indisponibilidade do Bot/chat&apos;,15,
-IF({!PercorreCasos.Subject}=&apos;Indisponibilidade do Portal do Cliente&apos;,15,
-IF({!PercorreCasos.Subject}=&apos;Indisponibilidade do site&apos;,15,
-IF({!PercorreCasos.Subject}=&apos;Alteração de Reserva - Fora do Prazo&apos;,25,
-IF({!PercorreCasos.Subject}=&apos;Facebook&apos;,25,
-IF({!PercorreCasos.Subject}=&apos;Google Negócios&apos;,25,
-IF({!PercorreCasos.Subject}=&apos;Instagram&apos;,25,
-IF({!PercorreCasos.Subject}=&apos;Revisão de no-show&apos;,25,
-0)))))))))))))))))))))))))))))))))),
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Ajuste manual de diárias&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Ajustes de valores&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise da Venda do Plano&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise de Atendimento&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise do reajuste de Mensalidade&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Avaliar estrutura/atendimento do hotel&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Bonificação de Diárias&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Contestação de valores cobrados&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Demanda Judicial&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Diária bônus - Retenção&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade de Hotel&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Notificação Extrajudicial&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Procon&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Procon - Ligação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Reclamação - Serviços da Agência de Viagens&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Reclame Aqui&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Registro de Ouvidoria&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Registro de Reclamação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Remanejamento de hóspede&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Solicitação de Gravação&apos;,40,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,0,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Análise de indicação de amigos&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do aplicativo&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do Bot/chat&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do Portal do Cliente&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Indisponibilidade do site&apos;,15,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Alteração de Reserva - Fora do Prazo&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Facebook&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Google Negócios&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Instagram&apos;,25,
+IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Revisão de no-show&apos;,25,
+0))))))))))))))))))))))))))))))))))),
 
-&apos;ABERTO&apos;, IF({!PercorreCasos.Subject}=&apos;Cobrança manual&apos;,40,0),
-&apos;NOVO&apos;, IF({!PercorreCasos.Subject}=&apos;Cobrança manual&apos;,40,0),
-&apos;EM ANDAMENTO&apos;, IF({!PercorreCasos.Subject}=&apos;Cobrança manual&apos;,40,0),
-&apos;RETORNO AO CLIENTE&apos;, IF({!PercorreCasos.Subject}=&apos;Cobrança manual&apos;,40,0),0)</expression>
+&apos;Aberto&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Novo&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Em andamento&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),
+&apos;Retorno ao cliente&apos;, IF({!PercorreCasos.Assunto_do_Caso__c}=&apos;Cobrança manual&apos;,40,0),0)</expression>
         <scale>3</scale>
     </formulas>
     <interviewLabel>Conta - ScheduledFlow - Calcula índices evasão {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Conta - ScheduledFlow - Calcula índice evasão casos</label>
     <loops>
         <name>PercorreCasos</name>
-        <label>Percorre Casos</label>
+        <label>Percorre casos</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <collectionReference>ObterCasos</collectionReference>
@@ -186,7 +194,7 @@ IF({!PercorreCasos.Subject}=&apos;Revisão de no-show&apos;,25,
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>ObterCasos</name>
-        <label>Obter Casos</label>
+        <label>Obter casos</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>

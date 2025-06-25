@@ -4,7 +4,7 @@
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>SomaIndiceAssinaturas</name>
-        <label>Soma Índice Assinaturas</label>
+        <label>Soma índice assinaturas</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -93,7 +93,7 @@ IF(({!PercorreAssinaturas.SBQQ__EndDate__c}+365)&lt;TODAY(),0,
     <label>Conta - ScheduledFlow - Calcula índice evasão de assinaturas</label>
     <loops>
         <name>PercorreAssinaturas</name>
-        <label>Percorre Assinaturas</label>
+        <label>Percorre assinaturas</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <collectionReference>ObterAssinaturas</collectionReference>
@@ -126,7 +126,7 @@ IF(({!PercorreAssinaturas.SBQQ__EndDate__c}+365)&lt;TODAY(),0,
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>ObterAssinaturas</name>
-        <label>Obter Assinaturas</label>
+        <label>Obter assinaturas</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
@@ -161,7 +161,7 @@ IF(({!PercorreAssinaturas.SBQQ__EndDate__c}+365)&lt;TODAY(),0,
     </recordLookups>
     <recordUpdates>
         <name>AtualizaIndiceNaConta</name>
-        <label>Atualiza Índice na Conta</label>
+        <label>Atualiza índice na conta</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <faultConnector>
@@ -181,7 +181,7 @@ IF(({!PercorreAssinaturas.SBQQ__EndDate__c}+365)&lt;TODAY(),0,
         <connector>
             <targetReference>ObterAssinaturas</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>or</filterLogic>
         <filters>
             <field>Type</field>
             <operator>EqualTo</operator>
