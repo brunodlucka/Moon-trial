@@ -158,7 +158,7 @@ Criação do fluxo para calcular os valores dos Índices NPS Geral e NPS Hospeda
     <formulas>
         <name>Criado180Dias</name>
         <dataType>Boolean</dataType>
-        <expression>( NOW() - {!PercorreResponses.CreatedDate} ) &lt;= 500</expression>
+        <expression>( NOW() - {!PercorreResponses.CreatedDate} ) &lt;= 180</expression>
     </formulas>
     <interviewLabel>Conta - ScheduledFlow - Calcula índices de Prevenção de evasão {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Conta - ScheduledFlow - Calcula índices evasão NPS</label>
