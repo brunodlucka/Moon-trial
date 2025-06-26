@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>16/06/2025 - Otavio Passarelli:
+
+Botão para chamar flow &quot;Caso - Screen Flow - Reativação de plano&quot; e criar oportunidade de reativação em ex-clientes.</description>
+    <flowDefinition>CasoScreenflowReativacaoDePlano</flowDefinition>
+    <label>Reativar plano</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
