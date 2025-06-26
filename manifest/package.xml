@@ -1,16 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>CasoScreenflowReativacaoDePlano</members>
+		<members>ContaScheduledFlowCalculaIndicesPrevencaoDeEvasao</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>Case.ReativarPlano</members>
-		<name>QuickAction</name>
 	</types>
 	<version>63.0</version>
 </Package>
