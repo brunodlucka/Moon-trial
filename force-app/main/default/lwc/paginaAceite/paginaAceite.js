@@ -329,12 +329,14 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
+            this.calcularIntervaloVencimentoDebitoCredito();
             this.dataDoProvavelVencimento = this.dataVencimentoMinima;
             this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = this.dataDoProvavelVencimento;
         } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
+            this.calcularIntervaloVencimentoDebitoCredito();
             this.dataDoProvavelVencimento = this.dataVencimentoMinima;
             this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = this.dataDoProvavelVencimento;
         } else { // PIX
