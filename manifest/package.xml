@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaMontrealUseCase</members>
-		<members>AssinaturaMontrealUseCaseTest</members>
+		<members>GanharOportunidadeCallout</members>
+		<members>GanharOportunidadeCalloutTest</members>
+		<members>GanharOportunidadeController</members>
+		<members>GanharOportunidadeControllerTest</members>
+		<members>WebhookFaturaPagaUseCase</members>
+		<members>WebhookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
