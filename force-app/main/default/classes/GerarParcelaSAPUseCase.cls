@@ -137,8 +137,8 @@ public class GerarParcelaSAPUseCase {
 
         if(checarSeExisteParcelaCriada) {
 
-            String filter = 'CardCode eq \'' + parcela.CardCode + '\' and NumAtCard eq \'' + parcela.NumAtCard + '\'';
-            String selectProperties = 'DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+            String filter = 'CardCode eq \'' + parcela.CardCode + '\' and NumAtCard eq \'' + parcela.NumAtCard + '\'+and+Cancelled+eq+\'tNO\'';
+            String selectProperties = 'DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines,Cancelled';
 
             List<ParcelaSAPCallout.Parcela> parcelas = parcelaSAPCallout.recuperarParcelas(filter, selectProperties);
 

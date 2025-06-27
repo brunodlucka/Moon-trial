@@ -27,8 +27,8 @@ public class ProcessoRetryObterParcelaSAPUseCase {
                                    event.UnitPrice__c   = unitPrice;
                                    event.ItemDeManutencaoId__c = itemManutencaoId;
 
-        String filter = 'CardCode eq \'' + event.CardCode__c + '\' and NumAtCard eq \'' + event.NumAtCard__c + '\'';
-        String selectProperties = 'DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+        String filter = 'CardCode eq \'' + event.CardCode__c + '\' and NumAtCard eq \'' + event.NumAtCard__c + '\'+and+Cancelled+eq+\'tNO\'';
+        String selectProperties = 'DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines,Cancelled';
         
         Boolean verificarIdAuxiliar = (event.ItemDeManutencaoId__c != null);
         Item_de_manutencao__c itemManutencaoReferencia;
