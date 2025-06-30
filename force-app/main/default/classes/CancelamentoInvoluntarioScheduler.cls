@@ -101,6 +101,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             mapSubsCiclos.put(prdItem.id, prdItem.cycles);
         }
 
+        Map<String, Integer> faturasPagasMap = preencherFaturasPagas(assinaturaVindiId, this.log);
+
         List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
         for (SBQQ__Subscription__c assinatura : assinaturas) {
             String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
@@ -108,7 +110,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
-            calcModel.cicloAtual = productItem.uses;
+            calcModel.cicloAtual = faturasPagasMap.containsKey(productItemVindiId) ? faturasPagasMap.get(productItemVindiId) : 0;
             calcModel.totalCiclos = productItem.cycles;
             mapAssinaturasCiclos.put(assinatura.Id, productItem != null ? productItem.cycles : 0);
             calculadoraCancelamentoListModel.add(calcModel);
@@ -134,6 +136,29 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         }
 
         return listaCancelamentoValores;
+    }
+
+    public static Map<String, Integer> preencherFaturasPagas(String assinaturaVindiId, Log log){
+
+        FaturaVindiCallout faturaCallOut = new FaturaVindiCallout(log);
+
+        Map<String, Integer> faturasPagasMap = new Map<String, Integer>();
+
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        FaturaVindiCallout.BillResponse billResponse = faturaCallOut.consultarFaturasVindi(consultaUrl);
+
+        for(FaturaVindiCallout.Bill bill : billResponse.bills) {
+            for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                    faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                }else{
+                    faturasPagasMap.put(billItem.product_item.Id, 1);
+                }
+            }
+        }
+
+        return faturasPagasMap;
+
     }
 
     private String obterAssinaturaVindiId(SBQQ__Subscription__c assinatura) {
