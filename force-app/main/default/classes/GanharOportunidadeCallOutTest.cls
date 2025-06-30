@@ -43,13 +43,15 @@ public class GanharOportunidadeCallOutTest {
         StaticResourceCalloutMock mockGanharOp = new StaticResourceCalloutMock();
         mockGanharOp.setStaticResource('GanharOportunidadeResource');
         mockGanharOp.setStatusCode(200);
-        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/ganhar-oportunidade/' + opp.Id, mockGanharOp);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/ganhar-oportunidade/' + opp.Id + '-2024-04-10', mockGanharOp);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
+        String periodo = '{"duration":2591999,"end_at":"2024-05-09T23:59:59.000-03:00","start_at":"2024-04-10T00:00:00.000-03:00","cycle":1,"billing_at":"2024-04-10T00:00:00.000-03:00","id":12868556}';
+
         Test.startTest();
         GanharOportunidadeCallOut callout = new GanharOportunidadeCallOut(new Log());
-        Boolean sucesso = callout.ganharOportunidade(opp.Id);
+        Boolean sucesso = callout.ganharOportunidade(opp.Id, periodo);
         Test.stopTest();
 
         Assert.isTrue(sucesso);

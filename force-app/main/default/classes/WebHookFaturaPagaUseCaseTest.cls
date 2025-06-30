@@ -93,7 +93,7 @@ public class WebHookFaturaPagaUseCaseTest {
         StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
         ganharOportunidade.setStaticResource('GanharOportunidadeResource');
         ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/ganhar-oportunidade/' + opp.Id, ganharOportunidade);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/ganhar-oportunidade/' + opp.Id + '-2024-04-10', ganharOportunidade);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
