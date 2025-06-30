@@ -181,6 +181,10 @@
                             label="Código de Segurança" pattern="[0-9]+" minlength="3" maxlength="4" onchange={alterarDadosHandle}
                             required></lightning-input>
                     </div>
+                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
+                        onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
+                    </lightning-input>
                 </div>
                 <div if:true={mostrarTelaPagamentoDebito}>
                     <lightning-combobox class="banco dados-pagamento-iten-medium" name="banco" label="Banco"
@@ -204,9 +208,9 @@
                         </div>
                         <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
                     </div>
-                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataVencimentoDebitoConta"
-                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
-                        onchange={alterarDadosHandle} value={dataVencimentoDebConta} required>
+                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} placeholder="Selecione uma data"
+                        onchange={alterarDadosHandle} value={dataVencimentoMinima} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                         <lightning-input  type="number" name='codigoOperacao'

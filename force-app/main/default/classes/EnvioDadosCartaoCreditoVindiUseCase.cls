@@ -49,4 +49,9 @@ public class EnvioDadosCartaoCreditoVindiUseCase extends EnvioDadosBancarioVindi
         request.payment_method_code = 'credit_card';
         return request;
     }
+
+    public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
+        opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataDoProvavelVencimento;
+        super.atualizarInformacoesDePagamento(formaPagamento, IdVindiPerfilPagamento);
+    }
 }
