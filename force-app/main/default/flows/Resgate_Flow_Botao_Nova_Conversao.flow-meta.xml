@@ -1,10 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>ConsultaAdimplencia</name>
+        <label>Consulta Adimplência</label>
+        <locationX>611</locationX>
+        <locationY>242</locationY>
+        <actionName>ControleAdimplenciaVindiController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>SituacaoCliente</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>CustomerIdVindi</name>
+            <value>
+                <elementReference>Obter_caso.Account.Id_Vindi__c</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
         <name>Redirecionar_para_o_resgate</name>
         <label>Redirecionar para o resgate</label>
-        <locationX>1590</locationX>
-        <locationY>559</locationY>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -21,8 +42,8 @@
     <actionCalls>
         <name>Redirecionar_para_o_resgate_sem_detalhes</name>
         <label>Redirecionar para o resgate sem detalhes</label>
-        <locationX>1583</locationX>
-        <locationY>815</locationY>
+        <locationX>314</locationX>
+        <locationY>1106</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -39,8 +60,8 @@
     <actionCalls>
         <name>Verificar_Carencia_Contratual</name>
         <label>Verificar Carência Contratual</label>
-        <locationX>732</locationX>
-        <locationY>709</locationY>
+        <locationX>380</locationX>
+        <locationY>674</locationY>
         <actionName>VerificarCarenciaConversaoDiariasUseCase</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -64,8 +85,8 @@
     <decisions>
         <name>Cumpriu_a_carencia_contratual</name>
         <label>Cumpriu a carência contratual?</label>
-        <locationX>852</locationX>
-        <locationY>881</locationY>
+        <locationX>380</locationX>
+        <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Exibir_mensagem</targetReference>
         </defaultConnector>
@@ -87,10 +108,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>SituacaoCliente</name>
+        <label>Situação Cliente</label>
+        <locationX>611</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>ObterContratoPai</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inadimplente</defaultConnectorLabel>
+        <rules>
+            <name>Adimplente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ConsultaAdimplencia.isAdimplente</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_inicial</targetReference>
+            </connector>
+            <label>Adimplente</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Usuario_preencheu_detalhes</name>
         <label>Usuário preencheu detalhes?</label>
-        <locationX>1028</locationX>
-        <locationY>686</locationY>
+        <locationX>182</locationX>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Criar_resgate_sem_detalhes</targetReference>
         </defaultConnector>
@@ -111,12 +157,20 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>16/05/2022 - Gabriel Oliveira
-Fluxo de tela para criação de registro de Resgate, record type &quot;Conversão&quot;, utilizado no Caso com Assunto Conversão de diárias
+    <description>06/05/2025 - Otavio Passarelli
+Adicionando validação para verificar adimplência do cliente e impedir o usuário de realizar conversão caso cliente seja inadimplente [US 9124]. 
 
 13/03/2025 - Pedro Cha
-Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência contratual antes de liberar a conversão de diárias - US 9093</description>
+Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência contratual antes de liberar a conversão de diárias [US 9093]
+
+16/05/2022 - Gabriel Oliveira
+Fluxo de tela para criação de registro de Resgate, record type &quot;Conversão&quot;, utilizado no Caso com Assunto Conversão de diárias</description>
     <environments>Default</environments>
+    <formulas>
+        <name>fml_IdConta</name>
+        <dataType>String</dataType>
+        <expression>{!Obter_caso.Account.Id}</expression>
+    </formulas>
     <formulas>
         <name>isClienteMaisDeUmAno</name>
         <dataType>Boolean</dataType>
@@ -124,6 +178,11 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
 ({!$Flow.CurrentDate} - {!Obter_caso.Account.Data_de_Ativacao__c}) &gt; 365,
 {!$Profile.Name} = &apos;Administrador do sistema&apos;
 )</expression>
+    </formulas>
+    <formulas>
+        <name>URLContratoPai</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.DominioPublico_Salesforce}+{!ObterContratoPai.Id}</expression>
     </formulas>
     <interviewLabel>Resgate - Flow - Botão &quot;Conversão de Diárias&quot; {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Resgate - Flow - Botão &quot;Nova Conversão&quot;</label>
@@ -136,7 +195,7 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -149,8 +208,8 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <recordCreates>
         <name>Criar_resgate</name>
         <label>Criar resgate</label>
-        <locationX>1239</locationX>
-        <locationY>558</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Redirecionar_para_o_resgate</targetReference>
         </connector>
@@ -190,8 +249,8 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <recordCreates>
         <name>Criar_resgate_sem_detalhes</name>
         <label>Criar resgate sem detalhes</label>
-        <locationX>1239</locationX>
-        <locationY>815</locationY>
+        <locationX>314</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Redirecionar_para_o_resgate_sem_detalhes</targetReference>
         </connector>
@@ -225,11 +284,11 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>549</locationX>
-        <locationY>353</locationY>
+        <locationX>611</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_record_type</targetReference>
+            <targetReference>ConsultaAdimplencia</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -246,8 +305,8 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <recordLookups>
         <name>Obter_record_type</name>
         <label>Obter record type</label>
-        <locationX>551</locationX>
-        <locationY>631</locationY>
+        <locationX>380</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Verificar_Carencia_Contratual</targetReference>
@@ -271,11 +330,60 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
         <object>RecordType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>ObterContratoPai</name>
+        <label>Obter Contrato Pai</label>
+        <locationX>842</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>TelaMensagemInadimplencia</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fml_IdConta</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>FechaCaso</name>
+        <label>Fecha Caso</label>
+        <locationX>842</locationX>
+        <locationY>674</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado devido constar valores em aberto junto à Montreal</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <recordUpdates>
         <name>Fechar_Caso</name>
         <label>Fechar Caso</label>
-        <locationX>862</locationX>
-        <locationY>1315</locationY>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -301,8 +409,8 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <screens>
         <name>Exibir_mensagem</name>
         <label>Exibir mensagem em tela</label>
-        <locationX>862</locationX>
-        <locationY>1124</locationY>
+        <locationX>578</locationX>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -311,7 +419,7 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
         </connector>
         <fields>
             <name>Mensagem</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;O cliente ainda está em carência contratual, portanto, não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(255, 0, 0);&quot;&gt;O cliente ainda está em carência contratual, portanto, não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
@@ -321,13 +429,13 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
     <screens>
         <name>Tela_inicial</name>
         <label>Tela inicial</label>
-        <locationX>549</locationX>
-        <locationY>201</locationY>
+        <locationX>380</locationX>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Obter_caso</targetReference>
+            <targetReference>Obter_record_type</targetReference>
         </connector>
         <fields>
             <name>Tela_msg_inicial</name>
@@ -344,11 +452,30 @@ Adicionado novo fluxo onde é checado se o cliente cumpriu ou não a carência c
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
-    <start>
-        <locationX>423</locationX>
-        <locationY>23</locationY>
+    <screens>
+        <name>TelaMensagemInadimplencia</name>
+        <label>Tela Mensagem Inadimplência</label>
+        <locationX>842</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
         <connector>
-            <targetReference>Tela_inicial</targetReference>
+            <targetReference>FechaCaso</targetReference>
+        </connector>
+        <fields>
+            <name>MensagemErroInadimplencia</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 10.5pt; font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; color: rgb(255, 0, 0);&quot;&gt;Atenção! Existem faturas&amp;nbsp;em aberto. Para realizar uma conversão é necessário regularizar as pendências. Para visualizar o extrato de faturas,&amp;nbsp;&lt;/span&gt;&lt;a href=&quot;{!URLContratoPai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); font-size: 10.5pt; font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 10.5pt; font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; color: rgb(255, 0, 0);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>485</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_caso</targetReference>
         </connector>
     </start>
     <status>Active</status>
