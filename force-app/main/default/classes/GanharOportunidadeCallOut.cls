@@ -12,18 +12,27 @@ public class GanharOportunidadeCallOut extends BaseCallOut {
         this.token = new TokenOrg('ObterTokenOrgSF', this.log);
     }
 
-    public Boolean ganharOportunidade(Id oportunidadeId) {
+    public Boolean ganharOportunidade(Id oportunidadeId, String periodoString) {
+
+        System.debug('GanharOportunidadeCallOut | periodoString >>> ' + periodoString);
+
         Request_Parameters__c params = Request_Parameters__c.getValues('GanharOportunidade');
         String token = this.token.obter();
 
         Map<String,String> headers = new Map<String,String>();
         headers.put(AUTHORIZATION, BEARER + token);
 
+        Periodo periodo = (Periodo) JSON.deserialize(periodoString, Periodo.class);
+
+        String startAt = periodo.start_at != null ? periodo.start_at.substringBefore('T') : null;
+
         HttpRestBuilder httpBuilder = new HttpRestBuilder()
-            .setEndpoint(Url.getOrgDomainUrl().toExternalForm() + params.EndPoint__c + oportunidadeId)
+            .setEndpoint(Url.getOrgDomainUrl().toExternalForm() + params.EndPoint__c + oportunidadeId + '-' + startAt)
             .setMethod(params.Method__c)
             .setHeader(headers)
             .setTimeout(20000);
+
+        System.debug('GanharOportunidadeCallOut | httpBuilder >>> ' + periodo);
 
         response = httpBuilder.send();
 
@@ -35,5 +44,10 @@ public class GanharOportunidadeCallOut extends BaseCallOut {
         this.log.logs.add(logEntry);
 
         return sucesso();
+    }
+
+    public class Periodo {
+        public Integer cycle { get; set; }
+        public String start_at { get; set; }
     }
 }

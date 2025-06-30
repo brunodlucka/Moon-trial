@@ -35,7 +35,12 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
             if (data?.bill?.period?.cycle == 1) {
                 List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
                 if (!opAdesaoOuReativacao.isEmpty()) {
-                    Boolean sucessoGanharOp = this.ganharOpCallout.ganharOportunidade(opAdesaoOuReativacao[0].Id);
+
+                    String periodo = JSON.serialize(data.bill.period);
+                    System.debug('WebHookFaturaPagaUseCase | data.bill.period >>> ' + data.bill.period);
+                    System.debug('WebHookFaturaPagaUseCase | periodo >>> ' + periodo);
+
+                    Boolean sucessoGanharOp = this.ganharOpCallout.ganharOportunidade(opAdesaoOuReativacao[0].Id, periodo);
                     if (sucessoGanharOp) {
                         retornoProcessos.add('Oportunidade ganha com sucesso.');
                     } else {
@@ -119,6 +124,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
 
     public class Period {
         public Integer cycle { get; set; }
+        public String start_at { get; set; }
     }
 
     public class Subscription {
