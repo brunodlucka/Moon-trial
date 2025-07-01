@@ -25,9 +25,5 @@
 		<members>Request_Parameters__c.Refresh_Token__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>Request_Parameters__c</members>
-		<name>CustomObject</name>
-	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>
