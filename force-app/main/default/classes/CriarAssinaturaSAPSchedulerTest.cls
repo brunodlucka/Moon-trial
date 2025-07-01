@@ -102,13 +102,9 @@ public class CriarAssinaturaSAPSchedulerTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        StaticResourceCalloutMock mockProductItems1 = new StaticResourceCalloutMock();
-        mockProductItems1.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems1);
-
-        StaticResourceCalloutMock mockProductItems2 = new StaticResourceCalloutMock();
-        mockProductItems2.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems2);
+        StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
+        mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);
 
         // StaticResourceCalloutMock mockClienteSAP = new StaticResourceCalloutMock();
         // mockClienteSAP.setStaticResource('PostCadastroSapResource');

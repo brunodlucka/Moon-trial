@@ -65,6 +65,9 @@ public class GerarParcelaComplementoSAPUseCase {
             String produtoDinamico = this.resgate.QuantidadeParcelasComplemento__c > 0 ? 'COMPLEMENTO_RESERVA' : 'COMPLEMENTO_BONIFICADO';
             Product2 produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
             
+            String usageComplementoBonificado = String.valueOf(usageSAP.UsageComplementoBonificado__c.intValue());
+            String usageComplementoReserva = String.valueOf(usageSAP.UsageComplementoReserva__c.intValue());
+            
             ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
             parcela.CardCode = this.resgate.Conta__r.Id_SAP_txt__c ?? this.resgate.Conta__r.Id_SAP__c;
             parcela.DocDate = this.resgate.CreatedDate.format('yyyy-MM-dd');
@@ -76,7 +79,7 @@ public class GerarParcelaComplementoSAPUseCase {
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
-            item.Usage = produtoDinamico == 'COMPLEMENTO_RESERVA' ? '42' : '45';
+            item.Usage = produtoDinamico == 'COMPLEMENTO_RESERVA' ? usageComplementoReserva : usageComplementoBonificado;
             item.U_TypeId = '1';
             item.CostingCode = codeSAP.VendaCostingCode__c;
             item.Quantity = 1;
