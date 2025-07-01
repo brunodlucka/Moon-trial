@@ -87,7 +87,7 @@
 
             System.debug('Encadeando o batch de criar Parcelas no SAP.');
 
-            // GerarParcelaSAPScheduler.autoExecute(); // DESCOMENTAR APÓS MIGRAÇÃO RESAP
+            GerarParcelaSAPScheduler.autoExecute();
             
         }
     
