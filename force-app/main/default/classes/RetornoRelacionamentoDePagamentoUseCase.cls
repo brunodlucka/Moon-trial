@@ -3,10 +3,13 @@ public class RetornoRelacionamentoDePagamentoUseCase {
 
     public List<SBQQ__QuoteLine__c> linhas;
     public List<Item_de_manutencao__c> itens;
+    public List<Resgate__c> resgates;
 
-    public RetornoRelacionamentoDePagamentoUseCase(List<SBQQ__QuoteLine__c> linhas, List<Item_de_manutencao__c> itens) {
+    public RetornoRelacionamentoDePagamentoUseCase(List<SBQQ__QuoteLine__c> linhas, List<Item_de_manutencao__c> itens, List<Resgate__c> resgates) {
         this.linhas = linhas;
         this.itens = itens;
+        this.resgates = resgates;
+
     }
 
     public String construirResultado(){
@@ -27,6 +30,7 @@ public class RetornoRelacionamentoDePagamentoUseCase {
 
             resultado.linhasCotacao   = new List<LinhaCotacao>();
             resultado.itensManutencao = new List<ItemManutencao>();
+            resultado.complementos    = new List<Complemento>();
 
             for (SBQQ__QuoteLine__c linha : linhas) {
 
@@ -53,6 +57,16 @@ public class RetornoRelacionamentoDePagamentoUseCase {
                 resultado.itensManutencao.add(itemManutencao);
             }
 
+            for (Resgate__c resgate : resgates) {
+                
+                Complemento complemento   = new Complemento();
+                complemento.idVindi       = resgate.IdVindiComplemento__c;
+                complemento.docEntryBaixa = resgate.DocEntryParcelaoComplemento__c;
+                complemento.resgate       = resgate.Name;
+
+                resultado.complementos.add(complemento);
+            }
+
             return JSON.serializePretty(resultado);
 
         } catch (Exception ex) {
@@ -68,6 +82,7 @@ public class RetornoRelacionamentoDePagamentoUseCase {
         String documento {get; set;}
         List<LinhaCotacao> linhasCotacao {get; set;}
         List<ItemManutencao> itensManutencao {get; set;}
+        List<Complemento> complementos {get; set;}
     }
 
     public class LinhaCotacao{
@@ -82,5 +97,11 @@ public class RetornoRelacionamentoDePagamentoUseCase {
         String assinatura {get; set;}
         String idFatura {get; set;}
         Decimal valorLiquido {get; set;}
+    }
+
+    public class Complemento{
+        String idVindi {get; set;}
+        String docEntryBaixa {get; set;}
+        String resgate {get; set;}
     }
 }

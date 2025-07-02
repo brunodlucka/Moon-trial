@@ -5,6 +5,7 @@ global with sharing class WebhookConsultaRelacionamentoDePagamento {
     @HttpGet
     global static void obterRelacionamentosDePagamento() {
 
+        ResgateRepository resgateRepo = new ResgateRepository();
         QuoteLineRepository quoteLineRepo = new QuoteLineRepository();
         ItemDeManutencaoRepository itemDeManutencaoRepo = new ItemDeManutencaoRepository();
 
@@ -30,11 +31,12 @@ global with sharing class WebhookConsultaRelacionamentoDePagamento {
             }
 
             List<SBQQ__QuoteLine__c> linhas = itemComVinculoFatura ? new List<SBQQ__QuoteLine__c>() : quoteLineRepo.obterPorIdVindiDaConta(idVindi);
+            List<Resgate__c> resgates = resgateRepo.obterDadosDeComplemento(idVindi);
             
 
-            if(linhas.size() > 0 || itens.size() > 0){
+            if(linhas.size() > 0 || itens.size() > 0 || resgates.size() > 0){
 
-                RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, itens);
+                RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, itens, resgates);
                 bodyRetorno = useCase.construirResultado();
 
                 if(bodyRetorno.startsWith('ERRO')){
