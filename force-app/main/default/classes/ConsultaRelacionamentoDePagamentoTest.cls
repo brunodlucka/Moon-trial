@@ -105,10 +105,15 @@ public class ConsultaRelacionamentoDePagamentoTest {
                        (SELECT ID, Name FROM SBQQ__Subscriptions__r)
             FROM SBQQ__QuoteLine__c];
 
+        Resgate__c resgate = new Resgate__c();
+        resgate.IdVindiComplemento__c = '12345';
+        resgate.DocEntryParcelaoComplemento__c = '34567';
+        List<Resgate__c> resgates = new List<Resgate__c>{resgate};
+
         Test.startTest();
             WebhookConsultaRelacionamentoDePagamento.obterRelacionamentosDePagamento();
 
-            RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, new List<Item_de_manutencao__c>());
+            RetornoRelacionamentoDePagamentoUseCase useCase = new RetornoRelacionamentoDePagamentoUseCase(linhas, new List<Item_de_manutencao__c>(), resgates);
             String bodyRetorno = useCase.construirResultado();
         Test.stopTest();
 
