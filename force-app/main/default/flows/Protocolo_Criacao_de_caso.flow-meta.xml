@@ -16,7 +16,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -33,11 +32,10 @@
         <inputParameters>
             <name>CustomerIdVindi</name>
             <value>
-                <elementReference>Obter_Conta.Parent.Id_Vindi__c</elementReference>
+                <elementReference>Obter_Conta.Id_Vindi__c</elementReference>
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -59,7 +57,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -77,7 +74,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -96,7 +92,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -117,7 +112,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -141,7 +135,6 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
