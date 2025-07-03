@@ -41,6 +41,7 @@ public class RDStationEnviarDadosDeReservaUseCase {
                     Check_in__c,
                     Check_out__c,
                     Conta__r.Id,
+                    Conta__r.Name,
                     Conta__r.Email__c,
                     Conta__r.Celular__c,
                     Administracao_Hotelaria__r.Hotel_Omnibees__c,
@@ -94,6 +95,7 @@ public class RDStationEnviarDadosDeReservaUseCase {
     public static String montarCorpoDaRequisicao(Resgate__c resgateParaEnvio) {
 
         RDStationEnviarDadosDeReservaUseCase.DadosDeReserva dadosDeReserva =  new RDStationEnviarDadosDeReservaUseCase.DadosDeReserva();
+        dadosDeReserva.cf_nome_da_conta = resgateParaEnvio.Conta__r.Name;
         dadosDeReserva.cf_nome_do_hotel = resgateParaEnvio.Administracao_Hotelaria__r.Hotel_Omnibees__c;
         dadosDeReserva.cf_cidade_do_hotel = resgateParaEnvio.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
         dadosDeReserva.cf_data_de_ida = resgateParaEnvio.Check_in__c.format();
@@ -105,6 +107,7 @@ public class RDStationEnviarDadosDeReservaUseCase {
 
     public class DadosDeReserva {
 
+        public String cf_nome_da_conta { get; set; }
         public String cf_nome_do_hotel { get; set; }
         public String cf_cidade_do_hotel { get; set; }
         public String cf_data_de_ida { get; set; }
