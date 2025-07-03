@@ -63,6 +63,16 @@ public class Log {
         this.logs.add(this.log);
     }
 
+    public void add(String contaId, String resgateId, String tipo, String requestBody, String responseBody){
+        this.log = new Log__c();
+        this.log.Conta__c = contaId;
+        this.log.Resgate__c = resgateId;
+        setBody(requestBody);
+        setTipo(tipo);
+        setResposta(responseBody);
+        this.logs.add(this.log);
+    }
+
     public void salvar() {
         if(this.logs.size() > 0) {
             Database.DMLOptions opt = new Database.DMLOptions();

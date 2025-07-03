@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Tipo__c</fullName>
-    <externalId>false</externalId>
     <label>Tipo</label>
     <required>false</required>
     <trackTrending>false</trackTrending>
@@ -144,6 +143,11 @@
                 <fullName>Integração Parceiro Externo</fullName>
                 <default>false</default>
                 <label>Integração Parceiro Externo</label>
+            </value>
+            <value>
+                <fullName>Enviar Dados de Reserva RD Station</fullName>
+                <default>false</default>
+                <label>Enviar Dados de Reserva RD Station</label>
             </value>
             <value>
                 <fullName>Upgrade plano comunidade</fullName>

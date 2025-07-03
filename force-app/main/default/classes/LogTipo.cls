@@ -25,4 +25,5 @@ public class LogTipo {
     public static final String PONTUACAO_RESERVA_OMNIBEES = 'Pontuação da reserva Omnibees';
     public static final String AGENTE_OMNI_CHANNEL = 'Agente Omni-Channel';
     public static final String GANHAR_OPORTUNIDADE = 'Ganhar Oportunidade';
+    public static final String ENVIAR_DADOS_DE_RESERVA_RD_STATION = 'Enviar Dados de Reserva RD Station';
 }

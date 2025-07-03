@@ -1,0 +1,5 @@
+<apex:page controller="RDStationCallbackController" showHeader="false" sidebar="false">
+    <h2>Integração RD Station</h2>
+    <apex:outputText value="Código recebido: {!code}" rendered="{!NOT(ISNULL(code))}" />
+    <apex:outputText value="Erro: Código não fornecido." rendered="{!ISNULL(code)}" />
+</apex:page>
