@@ -3,7 +3,7 @@
     <actionCalls>
         <name>acao_Consultar_adimplencia</name>
         <label>Consultar adimplência</label>
-        <locationX>908</locationX>
+        <locationX>1403</locationX>
         <locationY>134</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -17,13 +17,15 @@
                 <elementReference>recordId.Account.Id_Vindi__c</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
         <name>acao_Enviar_email</name>
         <label>Enviar email</label>
         <locationX>446</locationX>
-        <locationY>350</locationY>
+        <locationY>674</locationY>
         <actionName>Case.Alerta_de_email_para_casos_de_ressarcimento_de_hotel_fora_da_rede_credenciada</actionName>
         <actionType>emailAlert</actionType>
         <connector>
@@ -39,12 +41,14 @@
                 <elementReference>recordId.Id</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>Case.Alerta_de_email_para_casos_de_ressarcimento_de_hotel_fora_da_rede_credenciada</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>acao_Redirecionar_usuario_para_o_resgate_criado</name>
         <label>Redirecionar usuário para o resgate criado</label>
         <locationX>50</locationX>
-        <locationY>890</locationY>
+        <locationY>1214</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -54,13 +58,64 @@
                 <elementReference>criar_Resgate_de_ressarcimento</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>ConsultarCarenciaContratual</name>
+        <label>Consultar Carência Contratual</label>
+        <locationX>908</locationX>
+        <locationY>458</locationY>
+        <actionName>VerificarCarenciaConversaoDiariasUseCase</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>CumpriuCarenciaContratual</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>casos</name>
+            <value>
+                <elementReference>ObterCaso</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VerificarCarenciaConversaoDiariasUseCase</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>var_cumpriuCarenciaContratual</assignToReference>
+            <name>cumpriuCarenciaContratual</name>
+        </outputParameters>
     </actionCalls>
     <apiVersion>57.0</apiVersion>
     <decisions>
+        <name>CumpriuCarenciaContratual</name>
+        <label>Cumpriu Carência Contratual?</label>
+        <locationX>908</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>TelaMensagemCarnciaContratual</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_CumpriuCarencia</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ConsultarCarenciaContratual</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>acao_Enviar_email</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisao_Cliente_adimplente</name>
         <label>Cliente adimplente?</label>
-        <locationX>908</locationX>
+        <locationX>1403</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>atualizar_Status_do_caso_para_Finalizado</targetReference>
@@ -77,7 +132,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>acao_Enviar_email</targetReference>
+                <targetReference>ObterCaso</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -86,7 +141,7 @@
         <name>decisao_Tipo_de_registro_encontrado</name>
         <label>Tipo de registro encontrado?</label>
         <locationX>446</locationX>
-        <locationY>566</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>criar_Log_3</targetReference>
         </defaultConnector>
@@ -107,7 +162,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>17/05/2023 - Léo Araujo
+    <description>12/05/2025 - Otavio Passarelli
+Incluindo fluxo de verificação de carência contratual antes de prosseguir com o ressarcimento [US9124].
+
+17/05/2023 - Léo Araujo
 Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado. É verificado se o cliente está adimplente. Se sim, um email é enviado a esse cliente, o status do caso é alterado para &quot;Em andamento&quot; e um resgate de ressarcimento é criado. Se não, o status do caso é alterado para &quot;Finalizado&quot;.</description>
     <environments>Default</environments>
     <formulas>
@@ -145,7 +203,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>criar_Resgate_de_ressarcimento</name>
         <label>Criar resgate de ressarcimento</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>998</locationY>
         <connector>
             <targetReference>atualizar_Status_do_caso_para_Em_andamento</targetReference>
         </connector>
@@ -182,11 +240,11 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
     <recordLookups>
         <name>obter_Id_do_contrato_pai</name>
         <label>Obter Id do contrato pai</label>
-        <locationX>1370</locationX>
+        <locationX>1898</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>tela_Cliente_inadimplente</targetReference>
+            <targetReference>tela_MensagemClienteInadimplente</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -211,7 +269,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>obter_Tipo_de_registro_Ressarcimento</name>
         <label>Obter tipo de registro &quot;Ressarcimento&quot;</label>
         <locationX>446</locationX>
-        <locationY>458</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Tipo_de_registro_encontrado</targetReference>
@@ -235,11 +293,33 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <object>RecordType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>ObterCaso</name>
+        <label>Obter Caso</label>
+        <locationX>908</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ConsultarCarenciaContratual</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>atualizar_Status_do_caso_para_Em_andamento</name>
         <label>Atualizar status do caso para &quot;Em andamento&quot;</label>
         <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationY>1106</locationY>
         <connector>
             <targetReference>acao_Redirecionar_usuario_para_o_resgate_criado</targetReference>
         </connector>
@@ -271,7 +351,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
     <recordUpdates>
         <name>atualizar_Status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
-        <locationX>1370</locationX>
+        <locationX>1898</locationX>
         <locationY>350</locationY>
         <connector>
             <targetReference>obter_Id_do_contrato_pai</targetReference>
@@ -290,7 +370,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <inputAssignments>
             <field>Description</field>
             <value>
-                <stringValue>O caso foi finalizado pois o cliente estava inadimplente.</stringValue>
+                <stringValue>O caso foi finalizado devido constar valores em aberto junto à Montreal</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -307,26 +387,77 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>FecharCaso</name>
+        <label>Fechar Caso</label>
+        <locationX>1370</locationX>
+        <locationY>782</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>criar_Log_1</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado devido ao cliente ainda não ter cumprido a carência.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>tela_Cliente_inadimplente</name>
-        <label>Cliente inadimplente</label>
-        <locationX>1370</locationX>
+        <name>tela_MensagemClienteInadimplente</name>
+        <label>Tela Mensagem Cliente Inadimplente</label>
+        <locationX>1898</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>txt_Cliente_inadimplente_tela_Cliente_inadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Não será possível prosseguir com o ressarcimento de hotel não conveniado, pois o cliente está &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;inadimplente&lt;/strong&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;. &lt;/span&gt;&lt;a href=&quot;{!URL_do_contrato_pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Clique aqui&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt; para acessar o extrato de faturas do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0); font-size: 10.5pt;&quot;&gt;Atenção! Existem faturas&amp;nbsp;em aberto. Para realizar um ressarcimento de hotel nâo conveniado é necessário regularizar as pendências. Para visualizar o extrato de faturas,&lt;/span&gt;&lt;strong style=&quot;font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0); font-size: 10.5pt;&quot;&gt;&amp;nbsp;&lt;/strong&gt;&lt;a href=&quot;{!URL_do_contrato_pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0); font-size: 10.5pt;&quot;&gt;&lt;strong&gt;clique aqui&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0); font-size: 10.5pt;&quot;&gt;.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>TelaMensagemCarnciaContratual</name>
+        <label>Tela Mensagem Carência Contratual</label>
+        <locationX>1370</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>FecharCaso</targetReference>
+        </connector>
+        <fields>
+            <name>MsgmErroCarenciaContratual</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(255, 0, 0);&quot;&gt;O cliente ainda está em carência contratual, portanto, não pode realizar a conversão de diárias.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
-        <locationX>782</locationX>
+        <locationX>1277</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>acao_Consultar_adimplencia</targetReference>
@@ -336,7 +467,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
     <subflows>
         <name>criar_Log_1</name>
         <label>Criar log</label>
-        <locationX>1634</locationX>
+        <locationX>2162</locationX>
         <locationY>458</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
@@ -368,7 +499,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>criar_Log_2</name>
         <label>Criar log</label>
         <locationX>1106</locationX>
-        <locationY>458</locationY>
+        <locationY>782</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -399,7 +530,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>criar_Log_3</name>
         <label>Criar log</label>
         <locationX>842</locationX>
-        <locationY>674</locationY>
+        <locationY>998</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -430,7 +561,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>criar_Log_4</name>
         <label>Criar log</label>
         <locationX>578</locationX>
-        <locationY>782</locationY>
+        <locationY>1106</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -461,7 +592,7 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <name>criar_Log_5</name>
         <label>Criar log</label>
         <locationX>314</locationX>
-        <locationY>890</locationY>
+        <locationY>1214</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -505,5 +636,15 @@ Este fluxo somente é exibido em casos de ressarcimento de hotel não conveniado
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>var_cumpriuCarenciaContratual</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
 </Flow>
