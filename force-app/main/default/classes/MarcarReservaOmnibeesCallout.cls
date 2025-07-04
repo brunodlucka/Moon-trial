@@ -486,6 +486,7 @@ public class MarcarReservaOmnibeesCallout {
         public OmnibeesData.HotelReservationsType HotelReservationsType;
         public OmnibeesData.WarningsType WarningsType;
         public OmnibeesData.ErrorsType ErrorsType;
+        public List<OmnibeesData.RoomStay> RoomStays;
 
         public Boolean sucesso () {
             return WarningsType == null && ErrorsType == null;
@@ -506,5 +507,9 @@ public class MarcarReservaOmnibeesCallout {
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
         /***********************************************/
+
+        public List<OmnibeesData.RoomStay> obterRoomStays() {
+            return HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays;
+        }
     }
 }

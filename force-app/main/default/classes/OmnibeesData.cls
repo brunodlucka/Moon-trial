@@ -98,6 +98,10 @@ public class OmnibeesData {
             return this.RoomStays[0].obterValorAposTaxas();
         }
 
+        public String obterIndexNumber() {
+            return this.IndexNumber;
+        }
+
         // Teste Gabriel
         public List<OmnibeesData.RoomStay> obterRoomStays() {
             return this.RoomStays;
@@ -996,6 +1000,8 @@ public class OmnibeesData {
 
             return (ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal() * this.Total.getAmountAfterTax()).setScale(2);
         }
+
+        
  
     }
 
@@ -1088,6 +1094,18 @@ public class OmnibeesData {
 
         public Boolean isBRCurrency() {
             return this.CurrencyCode == CURRENCY_CODE_BRL;
+        }
+
+        public Decimal obterValorConvertido() {
+            Decimal valor = this.AmountAfterTax != null ? this.AmountAfterTax : 0;
+            Integer codigoMoeda = this.CurrencyCode;
+
+            if (codigoMoeda != null) {
+                Decimal fatorConversao = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(codigoMoeda)).Cambio__c;
+                valor = valor * fatorConversao;
+            }
+
+            return valor;
         }
     }
 

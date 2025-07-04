@@ -54,6 +54,7 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     public Resposta executar() {
+
         this.resgate = this.resgateRepo.obterPorId(this.resgateId);
 
         if(this.resgate == null) {
@@ -70,27 +71,27 @@ public class CancelarReservaOmnibeesUseCase {
         }
         else {
             try {
-                System.debug('Cancelamento Geral');
-                IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
-    
-                if(obterReservaResponse.obterDetalhesDaReserva() == null) {
-                    this.obterReservaOmnibeesCallout.salvarLog();
-                    return new ReservaNaoEncontrada();
-                }
-    
-                ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
-                    obterReservaResponse.obterDetalhesDaReserva(), 
-                    resgateEncapsulado.obterNumeroDaReserva()
-                );
-    
-                ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
+            System.debug('Cancelamento Geral');
+            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+
+            if(obterReservaResponse.obterDetalhesDaReserva() == null) {
+                this.obterReservaOmnibeesCallout.salvarLog();
+                return new ReservaNaoEncontrada();
+            }
+
+            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
+                obterReservaResponse.obterDetalhesDaReserva(), 
+                resgateEncapsulado.obterNumeroDaReserva()
+            );
+
+            ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
                 this.valorMultaDeCancelamento = cancelarReservaResponse.obterCustoDoCancelamento();
-    
-                if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
+
+            if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
                     this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
-                    return new ErroNoCancelamento();
-                }
-    
+                return new ErroNoCancelamento();
+            }
+
                 // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
                 if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
                     try {
@@ -103,8 +104,8 @@ public class CancelarReservaOmnibeesUseCase {
                 }
 
                 insereAtivosResgateCancelado();
-                executarProcessosSalesforce();
-                new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
+            executarProcessosSalesforce();
+            new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             } catch (Exception ex) {
                 throw ex;
             } finally {
@@ -114,8 +115,8 @@ public class CancelarReservaOmnibeesUseCase {
             }
         }
 
-        return new Sucesso();
-    }
+            return new Sucesso();
+        }
 
     private void cancelarComplementoNaVindi() {
         ProdutoAssinaturaVindiCallout.ProductItemResponse response = this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(this.resgate.IdVindiComplemento__c);   
@@ -284,7 +285,7 @@ public class CancelarReservaOmnibeesUseCase {
             this.staticResourceRepo = new StaticResourceRepository();
         }
 
-        private void enviar() {
+        public void enviar() {
             try {
                 // buscando o resgate atualizado no repositório
                 this.reserva = new ResgateWrapper(this.resgateRepo.obterPorId(this.resgateId));
@@ -345,7 +346,7 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     public interface ICancelarReservaOmnibeesCallout {
-        ICancelarReservaOmnibeesResponse cancelar(ParametrosCancelamento parametrosCancelamento);
+        ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros parametrosCancelamento);
         void salvarLog(Id resgateId);
     }
 
@@ -354,7 +355,7 @@ public class CancelarReservaOmnibeesUseCase {
         Decimal obterCustoDoCancelamento();
     }
 
-    public class ParametrosCancelamento {
+    public class ParametrosCancelamento implements CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros {
         IDetalhesDaReserva detalhesDaReserva;
         String numeroDaReserva;
 
@@ -377,6 +378,10 @@ public class CancelarReservaOmnibeesUseCase {
 
         public Datetime obterDataDeCheckOut() {
             return this.detalhesDaReserva.obterDataDeCheckOut();
+        }
+
+        public List<String> obterIndexNumbers() {
+            return null;
         }
     }
 

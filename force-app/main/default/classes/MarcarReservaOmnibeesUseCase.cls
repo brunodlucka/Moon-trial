@@ -316,6 +316,8 @@ public class MarcarReservaOmnibeesUseCase
             entradaCriarItemDeResgate.definirRegimeDeAlimentacao(itemDeResgate.obterRegimeDeAlimentacao());
             entradaCriarItemDeResgate.definirExtrasIncluidos(itemDeResgate.obterExtrasIncluidos());
             entradaCriarItemDeResgate.definirValor(itemDeResgate.obterValor());
+            entradaCriarItemDeResgate.definirIndexNumber(itemDeResgate.obterIndexNumber());
+            entradaCriarItemDeResgate.definirValorConvertido(itemDeResgate.obterValorConvertido());
             
             lstItemDeResgate.add(entradaCriarItemDeResgate);            
         }

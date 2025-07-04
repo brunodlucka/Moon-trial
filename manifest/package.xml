@@ -1,12 +1,63 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>WebhookConsultaRelacionamentoDePagamento</members>
+		<members>CancelarQuartoOmnibeesController</members>
+		<members>CancelarQuartoOmnibeesControllerTest</members>
+		<members>CancelarQuartoOmnibeesUseCase</members>
+		<members>CancelarQuartoOmnibeesUseCaseTest</members>
+		<members>CancelarReservaOmnibeesCallout</members>
+		<members>CancelarReservaOmnibeesCalloutTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>ItemDeResgatePickListsValues</members>
+		<members>ItemDeResgatePickListsValuesTest</members>
+		<members>ItemDeResgateRepositoryTest</members>
+		<members>ItemdeResgateRepository</members>
+		<members>MarcarReservaOmnibeesCallout</members>
+		<members>MarcarReservaOmnibeesCalloutTest</members>
+		<members>MarcarReservaOmnibeesFacade</members>
+		<members>MarcarReservaOmnibeesFacadeTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>OmnibeesData</members>
+		<members>OmnibeesDataTest</members>
+		<members>ProtocoloRepository</members>
+		<members>ProtocoloRepositoryTest</members>
+		<members>ResgateFactory</members>
+		<members>ResgateFactoryTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
-		<members>RetornoRelacionamentoDePagamentoUseCase</members>
-		<members>ConsultaRelacionamentoDePagamentoTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>Item_de_resgate__c.IndexNumber__c</members>
+		<members>Item_de_resgate__c.Status__c</members>
+		<members>Resgate__c.Quartos_confirmados__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>labelModalCancelarQuartoBotaoPrincipal</members>
+		<members>labelModalCancelarQuartoCheckBoxSelecionarQuarto</members>
+		<members>labelModalCancelarQuartoModalMontrealBotaoCancelar</members>
+		<members>labelModalCancelarQuartoModalMontrealBotaoOK</members>
+		<members>labelModalCancelarQuartoModalMontrealCabecalho</members>
+		<members>labelModalCancelarQuartoTituloSelecionar</members>
+		<members>msgModalCancelarQuartoAguardarCancelamento</members>
+		<members>msgModalCancelarQuartoConfirmarCancelamento</members>
+		<members>msgModalCancelarQuartoErroDataCancelamento</members>
+		<members>msgModalCancelarQuartoErroNoCancelamento</members>
+		<members>msgModalCancelarQuartoSelecionarPeloMenosUmQuarto</members>
+		<members>msgModalCancelarQuartoSucessoNoCancelamento</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>modalAlterarReserva</members>
+		<members>modalCancelarQuarto</members>
+		<members>modalMontreal</members>
+		<members>telaConsultaDetalhesReserva</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<version>55.0</version>
 </Package>

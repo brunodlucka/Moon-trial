@@ -525,6 +525,14 @@ public class MarcarReservaOmnibeesFacade {
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
         /***********************************************/
 
+        // método para atualizar o IndexNumber e o Valor convertido com base na resposta da marcação da reserva
+        private void atualizarListaItemResgate(List<ItemDeResgateOutput> listaItemResgate, List<OmnibeesData.RoomStay> roomStays) {
+            for (Integer indice = 0; indice < listaItemResgate.size(); indice++) {
+                listaItemResgate[indice].definirIndexNumber(roomStays[indice].obterIndexNumber());
+                listaItemResgate[indice].definirValorConvertido(roomStays[indice].RoomRates[0].Total.obterValorConvertido());
+            }
+        }
+
         private void definirListaItemResgate(List<ItemDeResgateOutput> listaItemResgate) {
             this.listaItemResgate = listaItemResgate;
         }
@@ -613,6 +621,8 @@ public class MarcarReservaOmnibeesFacade {
         private Integer quantidadeQuartos;
         private Integer roomId;
         private Decimal valor;
+        private String indexNumber;
+        private Decimal valorConvertido;
         
         private void definirQuantidadeQuartos(Integer quantidadeQuartos) {
             this.quantidadeQuartos = quantidadeQuartos;
@@ -640,6 +650,14 @@ public class MarcarReservaOmnibeesFacade {
         
         private void definirExtrasIncluidos(String extrasIncluidos) {
             this.extrasIncluidos = extrasIncluidos;
+        }
+
+        private void definirIndexNumber(String indexNumber) {
+            this.indexNumber = indexNumber;
+        }
+
+        private void definirValorConvertido(Decimal valorConvertido) {
+            this.valorConvertido = valorConvertido;
         }
 
         private void definirValor(Decimal valor) {
@@ -673,6 +691,14 @@ public class MarcarReservaOmnibeesFacade {
 
         public String obterExtrasIncluidos() {
             return extrasIncluidos;
+        }
+
+        public String obterIndexNumber() {
+            return indexNumber;
+        }
+
+        public Decimal obterValorConvertido() {
+            return valorConvertido;
         }
 
         public Decimal obterValor() {

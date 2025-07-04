@@ -51,6 +51,8 @@ public class ResgateFactory {
             itemDeResgate.Regime_de_alimentacao__c = itemInput.obterRegimeDeAlimentacao();
             itemDeResgate.Extras_incluidos__c = itemInput.obterExtrasIncluidos();
             itemDeResgate.Valor__c = itemInput.obterValor();
+            itemDeResgate.IndexNumber__c = itemInput.obterIndexNumber();
+            itemDeResgate.Valor__c = itemInput.obterValorConvertido();
 
             lstItemDeResgate.add(itemDeResgate);
         }
@@ -217,7 +219,9 @@ public class ResgateFactory {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
-        private Decimal valor;   
+        private Decimal valor;
+        private String indexNumber;
+        private Decimal valorConvertido;  
 
         public void definirTipoDeRegistroComoHotelReservaClubeMontreal() {
             this.idDoTipoDeRegistro = ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL;
@@ -262,6 +266,14 @@ public class ResgateFactory {
             this.roomId = roomId;
         }
 
+        public void definirIndexNumber(String indexNumber) {
+            this.indexNumber = indexNumber;
+        }
+
+        public void definirValorConvertido(Decimal valorConvertido) {
+            this.valorConvertido = valorConvertido;
+        }
+
         public void definirValor(Decimal valor) {
             this.valor = valor;
         }
@@ -304,6 +316,14 @@ public class ResgateFactory {
 
         private String obterExtrasIncluidos() {
             return extrasIncluidos;
+        }
+
+        private String obterIndexNumber() {
+            return indexNumber;
+        }
+
+        private Decimal obterValorConvertido() {
+            return valorConvertido;
         }
 
         private Decimal obterValor() {
