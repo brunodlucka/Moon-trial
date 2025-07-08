@@ -29,6 +29,10 @@
 		<members>ResgateFactoryTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>VoucherReservaPdfController</members>
+		<members>VoucherReservaPdfControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -59,5 +63,5 @@
 		<members>telaConsultaDetalhesReserva</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>55.0</version>
+	<version>62.0</version>
 </Package>

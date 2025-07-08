@@ -712,5 +712,14 @@
             onmodalcancelarevt={fecharModalDeCancelamento}>
         </c-modal-cancelar-reserva>
     </template>
+    <template if:true={modalCancelarQuartoIsOpen}>
+        <c-modal-cancelar-quarto 
+            onbotaocancelarquartoevent={fechaModais}
+            onbotaofecharcancelarquartoevent={fecharModalDeCancelamento}
+            resgate={resgate} 
+            informacoes-da-reserva={parametrosEntradaAlterarReservas} 
+            quartos-selecionados={quartosSelecionados}>
+        </c-modal-cancelar-quarto>
+    </template>
 
 </template>

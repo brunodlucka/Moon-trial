@@ -168,6 +168,8 @@ public class MarcarReservaOmnibeesFacade {
         saida.definirDataCancelamentoGratis(dataCancelamentoGratis);
         saida.definirDataDeCheckIn(entrada.dataDeCheckIn);
         saida.definirDataDeCheckOut(entrada.dataDeCheckOut);
+        saida.atualizarListaItemResgate(lstItemResgate, respostaDeMarcacaoDeReserva.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays);
+        
 
         Decimal fatorCambio = 1;
         
@@ -527,10 +529,23 @@ public class MarcarReservaOmnibeesFacade {
 
         // método para atualizar o IndexNumber e o Valor convertido com base na resposta da marcação da reserva
         private void atualizarListaItemResgate(List<ItemDeResgateOutput> listaItemResgate, List<OmnibeesData.RoomStay> roomStays) {
-            for (Integer indice = 0; indice < listaItemResgate.size(); indice++) {
+            System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate listaItemResgate --> ' + listaItemResgate);
+            System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate roomStays --> ' + roomStays);
+
+            try {
+                for (Integer indice = 0; indice < listaItemResgate.size(); indice++) {
+
+                System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate FOR --> ' + indice);
+                System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate FOR roomStays[indice] --> ' + roomStays[indice]);
+                System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate FOR roomStays[indice].RoomRates[0] --> ' + roomStays[indice].RoomRates[0]);
+
                 listaItemResgate[indice].definirIndexNumber(roomStays[indice].obterIndexNumber());
                 listaItemResgate[indice].definirValorConvertido(roomStays[indice].RoomRates[0].Total.obterValorConvertido());
             }
+            } catch (Exception ex) {
+                System.debug('MarcarReservaOmnibeesFacade atualizarListaItemResgate Exception --> ' + ex.getMessage());
+            }
+            
         }
 
         private void definirListaItemResgate(List<ItemDeResgateOutput> listaItemResgate) {
@@ -653,7 +668,10 @@ public class MarcarReservaOmnibeesFacade {
         }
 
         private void definirIndexNumber(String indexNumber) {
+            System.debug('MarcarReservaOmnibeesFacade definirIndexNumber indexNumber --> ' + indexNumber);
+            System.debug('MarcarReservaOmnibeesFacade definirIndexNumber THIS.indexNumber --> ' + this.indexNumber);
             this.indexNumber = indexNumber;
+            System.debug('MarcarReservaOmnibeesFacade definirIndexNumber THIS.indexNumber 2 --> ' + this.indexNumber);
         }
 
         private void definirValorConvertido(Decimal valorConvertido) {
@@ -694,6 +712,7 @@ public class MarcarReservaOmnibeesFacade {
         }
 
         public String obterIndexNumber() {
+            System.debug('MarcarReservaOmnibeesFacade obterIndexNumber indexNumber --> ' + indexNumber);
             return indexNumber;
         }
 

@@ -52,7 +52,8 @@ public class ResgateFactory {
             itemDeResgate.Extras_incluidos__c = itemInput.obterExtrasIncluidos();
             itemDeResgate.Valor__c = itemInput.obterValor();
             itemDeResgate.IndexNumber__c = itemInput.obterIndexNumber();
-            itemDeResgate.Valor__c = itemInput.obterValorConvertido();
+
+            System.debug('ResgateFactory criarItemDeResgate FOR itemDeResgate.IndexNumber__c --> ' + itemDeResgate.IndexNumber__c);
 
             lstItemDeResgate.add(itemDeResgate);
         }
@@ -267,7 +268,10 @@ public class ResgateFactory {
         }
 
         public void definirIndexNumber(String indexNumber) {
+            System.debug('ResgateFactory definirIndexNumber indexNumber --> ' + indexNumber);
+            System.debug('ResgateFactory definirIndexNumber this.indexNumber --> ' + this.indexNumber);
             this.indexNumber = indexNumber;
+            System.debug('ResgateFactory definirIndexNumber this.indexNumber 2 --> ' + this.indexNumber);
         }
 
         public void definirValorConvertido(Decimal valorConvertido) {
@@ -319,6 +323,7 @@ public class ResgateFactory {
         }
 
         private String obterIndexNumber() {
+            System.debug('ResgateFactory obterIndexNumber indexNumber --> ' + indexNumber);
             return indexNumber;
         }
 

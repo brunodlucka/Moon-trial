@@ -98,10 +98,6 @@ public class OmnibeesData {
             return this.RoomStays[0].obterValorAposTaxas();
         }
 
-        public String obterIndexNumber() {
-            return this.IndexNumber;
-        }
-
         // Teste Gabriel
         public List<OmnibeesData.RoomStay> obterRoomStays() {
             return this.RoomStays;
@@ -298,6 +294,10 @@ public class OmnibeesData {
 
         public Decimal obterValorAposTaxas() {
             return this.Total.getAmountAfterTax();
+        }
+
+        public String obterIndexNumber() {
+            return this.IndexNumber;
         }
 
         public Integer obterRating() {

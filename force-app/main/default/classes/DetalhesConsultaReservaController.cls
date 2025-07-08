@@ -11,7 +11,7 @@ public without sharing class DetalhesConsultaReservaController {
 
             Resgate__c resgate = obterResgate(resgateId, numeroDaReserva);
             List<Hospede__c> hospedes = new HospedeRepository().obterPor(resgate.Id);
-            List<Item_de_resgate__c> itensDeResgate = new ItemdeResgateRepository().obterQuartosPor(resgate.Id);
+            List<Item_de_resgate__c> itensDeResgate = new ItemdeResgateRepository().obterQuartosVigentesPor(resgate.Id);
             List<Asset> listaDiariasUtilizadas = new AssetRepository().obterPor(resgate, new List<String>{AssetPickListsValues.RESERVADO, AssetPickListsValues.UTILIZADO});
             System.debug('listaDiariasUtilizadas  ' + listaDiariasUtilizadas);
             List<Id> idAssinaturasUtilizadas = obterIdsAssinaturas(listaDiariasUtilizadas);

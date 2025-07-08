@@ -4,7 +4,6 @@
     <description>25/07/2023 - Leonardo Barão
 
 Campo sumarizador dos itens do resgate com status diferente de Cancelado, utilizado para a finalidade de cancelar um resgate caso o retorno seja 0</description>
-    <externalId>false</externalId>
     <label>Quartos confirmados</label>
     <summaryFilterItems>
         <field>Item_de_resgate__c.Status__c</field>

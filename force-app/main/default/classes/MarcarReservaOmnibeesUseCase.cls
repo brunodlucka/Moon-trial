@@ -318,6 +318,8 @@ public class MarcarReservaOmnibeesUseCase
             entradaCriarItemDeResgate.definirValor(itemDeResgate.obterValor());
             entradaCriarItemDeResgate.definirIndexNumber(itemDeResgate.obterIndexNumber());
             entradaCriarItemDeResgate.definirValorConvertido(itemDeResgate.obterValorConvertido());
+
+            System.debug('MarcarReservaOmnibeesUseCase criarItemDeResgate FOR entradaCriarItemDeResgate --> ' + entradaCriarItemDeResgate);
             
             lstItemDeResgate.add(entradaCriarItemDeResgate);            
         }

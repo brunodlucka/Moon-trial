@@ -56,6 +56,27 @@ public class ItemdeResgateRepository extends AbstractRepository{
         return itens;
     }
 
+    public List<Item_de_resgate__c> obterQuartosVigentesPor(String resgateId) {
+        List<Item_de_resgate__c> itens = [SELECT 
+                                                Id,
+                                                Name,
+                                                Resgate__c,
+                                                Nome_do_quarto__c,
+                                                Politica_de_cancelamento__c,
+                                                Regime_de_alimentacao__c,
+                                                Extras_incluidos__c,
+                                                Descricao__c,
+                                                Descricao_do_quarto__c,
+                                                RoomId__c,
+                                                Status__c
+                                                //QuantidadeDeQuartos__c
+                                        FROM Item_de_resgate__c
+                                        WHERE Resgate__c =: resgateId 
+                                        AND RecordTypeId =: ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL
+                                        AND Status__c !=: ItemDeResgatePickListsValues.STATUS_CANCELADO];
+        return itens;
+    }
+
     public List<Item_de_resgate__c> obterItensDeResgatePorIds(List<String> itemDeResgateIds) {
         return [SELECT 
                     Id,
@@ -66,7 +87,6 @@ public class ItemdeResgateRepository extends AbstractRepository{
                     Resgate__r.Check_out__c,
                     Resgate__r.Numero_da_reserva__c,
                     Resgate__r.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
-                    Resgate__r.Itens_de_resgate_vinculados__c,
                     Resgate__r.Status__c,
                     Valor__c, 
                     Tipo_da_Viagem__c,
