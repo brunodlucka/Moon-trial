@@ -86,7 +86,12 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
         if(!listaContratos.isEmpty()) {
 
-            if(produtosParaAgendar.size() > 0) agendarReativacaoDoProduto(produtosParaAgendar, parametroProcesso.quantidadeDeMesesParaCongelamento);
+            if(produtosParaAgendar.size() > 0){
+                Date dataReativacao = Date.today().addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                caso.DataFimCongelamento__c = dataReativacao;
+                caso.ProdutosCongelados__c = String.join(produtosParaAgendar, ', ');
+            }
+
             caso.Status = CasePickListsValues.FINALIZADO;
             caso.Contrato_filho_congelado__c = listaContratos[0].Id;
             caso.Toggle__c = true;
@@ -109,17 +114,6 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
         if(ativosParaAtualizar.size() > 0 ) assetRepo.atualizar(ativosParaAtualizar);
 
-    }
-
-    private void agendarReativacaoDoProduto(List<String> idsProduto, Integer mesesCongelados){
-        
-        String dataAtual = Datetime.now().format('dd/MM/yyyy');
-        Date dataReativacao = Date.today().addMonths(mesesCongelados);
-        String cronExpression = '0 0 0 ' + dataReativacao.day() + ' ' + dataReativacao.month() + ' ? ' + dataReativacao.year();
-
-        ReativarProdutoVindiCongeladoUseCase job = new ReativarProdutoVindiCongeladoUseCase(idsProduto);        
-
-        System.schedule('(Vindi) Reativar Produtos: ' + idsProduto + ' | ' + dataAtual, cronExpression, job);
     }
     
     @future(callout=true)
