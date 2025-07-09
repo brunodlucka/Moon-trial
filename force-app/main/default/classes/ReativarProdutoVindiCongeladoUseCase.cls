@@ -11,7 +11,7 @@ global class ReativarProdutoVindiCongeladoUseCase implements Schedulable, Databa
     global void execute(SchedulableContext sc) {
         try {
 
-            if(idsProduto.size() > 0) ReativarProdutoVindiCongeladoUseCase.atualizarNaVindi(idsProduto);
+            if(idsProduto.size() > 0) ReativarProdutoVindiCongeladoUseCase.atualizarNaVindiAsync(idsProduto);
 
         } catch (Exception ex) {
             log.excecaoSemSalvar(ex);
@@ -21,8 +21,11 @@ global class ReativarProdutoVindiCongeladoUseCase implements Schedulable, Databa
     }
 
     @future(callout=true)
-    public static void atualizarNaVindi(List<String> idsProduto){
+    public static void atualizarNaVindiAsync(List<String> idsProduto){
+        atualizarNaVindi(idsProduto);        
+    }
 
+    public static void atualizarNaVindi(List<String> idsProduto){
         for (String idDoProduto : idsProduto) {
             String ATIVO = 'active';
             Log log = new Log();
