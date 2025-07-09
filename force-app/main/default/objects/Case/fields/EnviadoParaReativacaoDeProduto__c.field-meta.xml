@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EnviadoParaReativacaoDeProduto__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Junior Zandrowski - 09/07/2025
+Campo utilizado no processo de Congelamento, para controlar quem já foi enviado para reativação do Produto na Vindi. (BatchReativarProdutoCongelado)</description>
+    <label>Enviado para Reativação de Produto</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

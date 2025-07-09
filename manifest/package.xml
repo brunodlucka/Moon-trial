@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Caso_Screen_Flow_Ressarcimento_de_hotel_nao_conveniado</members>
-		<members>Protocolo_Criacao_de_caso</members>
-		<members>Resgate_Flow_Botao_Nova_Conversao</members>
-		<name>Flow</name>
+		<members>EfetuarCongelamentoAssinaturaUseCase</members>
+		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>BatchReativarProdutoCongelado</members>
+		<members>BatchReativarProdutoCongeladoTest</members>
+		<members>ReativarProdutoVindiCongeladoUseCase</members>
+		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Case.DataFimCongelamento__c</members>
+		<members>Case.ProdutosCongelados__c</members>
+		<members>Case.EnviadoParaReativacaoDeProduto__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>
