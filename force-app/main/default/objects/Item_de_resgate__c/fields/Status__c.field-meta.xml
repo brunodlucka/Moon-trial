@@ -4,7 +4,6 @@
     <description>24/07/2023 - Leonardo Barão
 
 Campo de Status criado para ser utilizado pelo processo de cancelamento de quarto (CancelarQuartoOmnibeesUseCase)</description>
-    <externalId>false</externalId>
     <label>Status</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

@@ -11,7 +11,7 @@ public without sharing class DetalhesConsultaReservaController {
 
             Resgate__c resgate = obterResgate(resgateId, numeroDaReserva);
             List<Hospede__c> hospedes = new HospedeRepository().obterPor(resgate.Id);
-            List<Item_de_resgate__c> itensDeResgate = new ItemdeResgateRepository().obterQuartosPor(resgate.Id);
+            List<Item_de_resgate__c> itensDeResgate = new ItemdeResgateRepository().obterQuartosVigentesPor(resgate.Id);
             List<Asset> listaDiariasUtilizadas = new AssetRepository().obterPor(resgate, new List<String>{AssetPickListsValues.RESERVADO, AssetPickListsValues.UTILIZADO});
             System.debug('listaDiariasUtilizadas  ' + listaDiariasUtilizadas);
             List<Id> idAssinaturasUtilizadas = obterIdsAssinaturas(listaDiariasUtilizadas);
@@ -98,6 +98,7 @@ public without sharing class DetalhesConsultaReservaController {
                     quarto.IdQuarto = item.RoomId__c;
                     quarto.nomeDoQuarto = item.Nome_do_quarto__c;
                     quarto.descricaoDoQuarto = item.Descricao_do_quarto__c;
+                    quarto.statusDoQuarto = item.Status__c;
                     List<Tarifa> tarifas = new List<Tarifa>();
                     Tarifa tarifa = new Tarifa();
                     tarifa.politicaDeCancelamento = item.Politica_de_cancelamento__c;
@@ -284,6 +285,8 @@ public without sharing class DetalhesConsultaReservaController {
         public String nomeDoQuarto {get; set;}
         @AuraEnabled
         public String descricaoDoQuarto {get; set;}
+        @AuraEnabled
+        public String statusDoQuarto { get;set; }
         @AuraEnabled
         public List<Hospede__c> hospedes {get; set;}
         @AuraEnabled

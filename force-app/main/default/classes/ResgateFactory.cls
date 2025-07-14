@@ -51,6 +51,9 @@ public class ResgateFactory {
             itemDeResgate.Regime_de_alimentacao__c = itemInput.obterRegimeDeAlimentacao();
             itemDeResgate.Extras_incluidos__c = itemInput.obterExtrasIncluidos();
             itemDeResgate.Valor__c = itemInput.obterValor();
+            itemDeResgate.IndexNumber__c = itemInput.obterIndexNumber();
+
+            System.debug('ResgateFactory criarItemDeResgate FOR itemDeResgate.IndexNumber__c --> ' + itemDeResgate.IndexNumber__c);
 
             lstItemDeResgate.add(itemDeResgate);
         }
@@ -217,7 +220,9 @@ public class ResgateFactory {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
-        private Decimal valor;   
+        private Decimal valor;
+        private String indexNumber;
+        private Decimal valorConvertido;  
 
         public void definirTipoDeRegistroComoHotelReservaClubeMontreal() {
             this.idDoTipoDeRegistro = ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL;
@@ -262,6 +267,17 @@ public class ResgateFactory {
             this.roomId = roomId;
         }
 
+        public void definirIndexNumber(String indexNumber) {
+            System.debug('ResgateFactory definirIndexNumber indexNumber --> ' + indexNumber);
+            System.debug('ResgateFactory definirIndexNumber this.indexNumber --> ' + this.indexNumber);
+            this.indexNumber = indexNumber;
+            System.debug('ResgateFactory definirIndexNumber this.indexNumber 2 --> ' + this.indexNumber);
+        }
+
+        public void definirValorConvertido(Decimal valorConvertido) {
+            this.valorConvertido = valorConvertido;
+        }
+
         public void definirValor(Decimal valor) {
             this.valor = valor;
         }
@@ -304,6 +320,15 @@ public class ResgateFactory {
 
         private String obterExtrasIncluidos() {
             return extrasIncluidos;
+        }
+
+        private String obterIndexNumber() {
+            System.debug('ResgateFactory obterIndexNumber indexNumber --> ' + indexNumber);
+            return indexNumber;
+        }
+
+        private Decimal obterValorConvertido() {
+            return valorConvertido;
         }
 
         private Decimal obterValor() {
