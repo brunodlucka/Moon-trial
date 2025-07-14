@@ -46,186 +46,106 @@
                 <template if:false={mostrarDetalhesDoHotelOmnibees}>
                     <lightning-layout-item size="12">
                         <ul>
-                            <template for:each={quartosDisponiveis} for:item="quarto">
+                            <template for:each={quartosEnriquecidos} for:item="quarto">
                                 <template if:true={quarto.possuiTarifa}>
-                                <li key={quarto} class="divisao-quartos">
-                                    <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
-                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="3"
-                                            class="slds-p-horizontal_small slds-p-top_small alinharEsquerda colunaEsquerda">
+                                    <li key={quarto} class="divisao-quartos">
+                                        <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
+                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="4"
+                                                class="slds-p-around_small alinharEsquerda">
 
-                                            <lightning-layout multiple-rows="">
-                                                <lightning-layout-item size="12">
-                                                    <span class="descriptiveText">{quarto.RoomName}</span>
-                                                </lightning-layout-item>
+                                                <lightning-layout multiple-rows="">
+                                                    <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                        <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
+                                                    </lightning-layout-item>
 
-                                                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
-                                                    <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
-                                                </lightning-layout-item>
+                                                    <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                        <p class="descriptionRoom">{quarto.Description}</p>
+                                                    </lightning-layout-item>
 
-                                                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
-                                                    <p class="descriptionRoom">{quarto.Description}</p>
-                                                </lightning-layout-item>
+                                                    <br>
+                                                    <lightning-layout-item>
+                                                        <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
+                                                            <li key={comodidadeInicial}>
+                                                                <span class="roomAmenities">● {comodidadeInicial}</span>
+                                                                <br>
+                                                            </li>
+                                                        </template>
+                                                        <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais}
+                                                            for:item="comodidadesVerMais">
+                                                            <li key={comodidadesVerMais}>
+                                                                <span class="roomAmenities">● {comodidadesVerMais}</span>
+                                                            </li>
+                                                        </template>
+                                                        <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.RoomID}
+                                                            onclick={verTodasComodidadesTelaListagemHoteis} variant="base" class="slds-button botaoVerTodos"
+                                                            label={quarto.labelVerMais}>
+                                                        </lightning-button>
+                                                    </lightning-layout-item>
+                                                </lightning-layout>
 
-                                                <br>
-                                                <lightning-layout-item>
-                                                    <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
-                                                        <li key={comodidadeInicial}>
-                                                            <span class="roomAmenities">● {comodidadeInicial}</span>
-                                                            <br>
-                                                        </li>
-                                                    </template>
-                                                    <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais}
-                                                        for:item="comodidadesVerMais">
-                                                        <li key={comodidadesVerMais}>
-                                                            <span class="roomAmenities">● {comodidadesVerMais}</span>
-                                                        </li>
-                                                    </template>
-                                                    <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.RoomID}
-                                                        onclick={verTodasComodidadesTelaListagemHoteis} variant="base" class="slds-button botaoVerTodos"
-                                                        label={quarto.labelVerMais}>
-                                                    </lightning-button>
-                                                </lightning-layout-item>
-                                            </lightning-layout>
+                                            </lightning-layout-item>
 
-                                        </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
+                                                <div class="descriptiveText slds-p-around_small">
+                                                    <span><b>{quarto.RoomName}</b></span>
+                                                </div>
 
-                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="9"
-                                            class="colunaDireita">
-                                            <ul class="ultimo-elemento">
-                                                <template for:each={quarto.roomRates} for:item="tarifa" for:index="index">
-                                                    <li key={tarifa} class="elemento">
-                                                        <div class="slds-grid slds-wrap divTarifas list-first ">
-                                                            <div class="slds-col slds-size_12-of-12 classificacaoQuarto slds-p-horizontal_medium">
-                                                                <span><b>{tarifa.classificacao}</b></span>
-                                                            </div>
-                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="12" large-device-size="4">
-                                                                <div if:false={tarifa.temCrianca} class="slds-grid slds-wrap">
-                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
-                                                                        <div class="slds-col iconeHospedes">
-                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                                <lightning-icon key={pessoa}
-                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                    icon-name="utility:user" size="x-small">
-                                                                                </lightning-icon>
-                                                                            </template>
-                                                                        </div>
-                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                            <span class="espacamento-icones">Acomoda {tarifa.Adults} adulto(s)</span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="slds-col iconeHospedes">
-                                                                        <lightning-icon
-                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                            icon-name="utility:price_book_entries" size="x-small">
-                                                                        </lightning-icon>
-                                                                    </div>
-                                                                    <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-icones">Quarto {tarifa.NumeroQuarto}</span>
-                                                                    </div>
-                                                                </div>
-                                                                <div if:true={tarifa.temCrianca} class="slds-grid slds-wrap">
-                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
-                                                                        <div class="slds-col iconeHospedes">
-                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                                <lightning-icon key={pessoa}
-                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                    icon-name="utility:user" size="x-small">
-                                                                                </lightning-icon>
-                                                                            </template>
-                                                                        </div>
-                                                                        <div class="slds-col slds-align-bottom iconeAdd">
-                                                                            <lightning-icon
-                                                                                class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:add" size="xx-small">
-                                                                            </lightning-icon>
-                                                                        </div>
-                                                                        <div class="slds-col slds-align-bottom iconeHospedesCrianca">
-                                                                            <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
-                                                                                <lightning-icon key={pessoa}
-                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                    icon-name="utility:user" size="x-small">
-                                                                                </lightning-icon>
-                                                                            </template>
-                                                                        </div>
-                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                            <span class="espacamento-iconesFamilia">Acomoda {tarifa.Adults} adulto(s) e {tarifa.Childs} crianças(s)</span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="slds-col iconeHospedes">
-                                                                        <lightning-icon
-                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                            icon-name="utility:price_book_entries" size="x-small">
-                                                                        </lightning-icon>
-                                                                    </div>
-                                                                    <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-icones">Quarto {tarifa.NumeroQuarto}</span>
-                                                                    </div>
+                                                <div class="slds-p-around_small containerAcomodacao" style="border-bottom: 1px solid darkcyan">
+                                                    <div class="itemContainerAcomodacao">
+                                                        <span class="slds-icon_container null slds-icon__svg--default icone-group">
+                                                            <svg class="slds-icon slds-icon_small slds-icon-text-default test-class" aria-hidden="true">
+                                                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#groups"></use>
+                                                            </svg>
+                                                        </span>
+                                                        <span class="quantidadeAcomoda slds-p-left_x-small">Acomoda {quarto.MaxOccupancy} adultos</span>
+                                                    </div>
+                                                    <div class="itemContainerAcomodacao">
+                                                        <img src={quarto.iconeCama} />
+                                                        <span class="quantidade-quartos slds-p-left_x-small" style={quarto.styleTextoQuartos}>{quarto.textoQuartos}</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <lightning-layout multiple-rows="">
+                                                    <template for:each={quarto.roomRates} for:item="tarifa" for:index="index">
+                                                        <div key={tarifa} style="border-bottom: 1px solid darkcyan; display: flex;">
+                                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6">
+                                                                <div class="slds-p-around_small">
+                                                                    <table>
+                                                                        <tr>
+                                                                            <td class="slds-p-bottom_x-small">
+                                                                                <img src={iconeAlimentacao} />
+                                                                            </td>
+                                                                            <td class="slds-p-bottom_x-small slds-p-left_x-small">
+                                                                                <span class="textoRegimeAlimentacao">{tarifa.ratePlan.regimeAlimentacao}</span>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class="slds-p-bottom_x-small">
+                                                                                <span class={tarifa.styleIconePolitica}>
+                                                                                    <svg class="slds-icon slds-icon_small slds-icon-text-default test-class" aria-hidden="true">
+                                                                                        <use xlink:href={tarifa.iconePolitica}></use>
+                                                                                    </svg>
+                                                                                </span>
+                                                                            </td>
+                                                                            <td class="slds-p-bottom_x-small slds-p-left_x-small">
+                                                                                <span class="quantidade-quartos" style={tarifa.styleTextoPolitica}>{tarifa.descricaoPolitica}</span>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
                                                                 </div>
                                                             </lightning-layout-item>
-                                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="4"
-                                                                class="slds-p-horizontal_medium alinharEsquerda">
-                                                                <template for:each={tarifa.ratePlan.CancelPenalties} for:item="politica">
-                                                                    <template if:true={politica.naoReembolsavel}>
-                                                                        <div key={politica} class="divisao-quartos mensagemNaoReembolsavel">
-                                                                            <span>● {politica.descricao}</span>
-                                                                        </div>
-                                                                    </template>
-                                                                    <template if:false={politica.naoReembolsavel}>
-                                                                        <div key={politica} class="divisao-quartos mensagemReembolsavel">
-                                                                            <span>● {politica.descricao}</span>
-                                                                        </div>
-                                                                    </template>
-                                                                </template>
-                                                                <template if:true={informativos}>
-                                                                    <template for:each={informativos} for:item="informativo">
-                                                                        <li key={informativo}>                                                                            
-                                                                            <span>● {informativo} </span>
-                                                                            <br>
-                                                                            <br>
-                                                                        </li>                                    
-                                                                    </template>
-                                                                </template>
-                                                                <span>● {tarifa.ratePlan.regimeAlimentacao}</span>
-                                                                <template if:true={tarifa.ratePlan.extrasIncluidos}>
-                                                                    <br>
-                                                                    <br>
-                                                                    <span>● {tarifa.ratePlan.extrasIncluidos}</span>
-                                                                </template>                                                                                                                                
-                                                            </lightning-layout-item>
-                                                            <template if:false={paginaAbertaPeloSite}>
-                                                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                    class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
-                                                                    <div class="slds-grid slds-gutters">
-                                                                        <div class="slds-col alinharEsquerdaMobile">
-                                                                            <br>
-                                                                            <span class="alinharDireita">Selecione o quarto: </span>
-                                                                        </div>
-                                                                        <div class="slds-col">
-                                                                            <span>
-                                                                                <lightning-input class="selecionar-numero-quartos" name="progress" type="checkbox"
-                                                                                    placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
-                                                                                    dropdown-alignment="auto" data-record-amountincludingmarkup={tarifa.amountIncludingMarkup}
-                                                                                    data-record-amountispackage={tarifa.amountIsPackage} data-record-childs={tarifa.Childs}
-                                                                                    data-record-adults={tarifa.Adults} 
-                                                                                    data-record-rph={tarifa.RoomStayCandidateRPH}
-                                                                                    data-record-rateplanid={tarifa.RatePlanID} value="1"
-                                                                                    data-record-pontuacao={tarifa.pontuacao} data-record-alimentacao={tarifa.ratePlan.regimeAlimentacao}
-                                                                                    data-record-politica={tarifa.ratePlan.CancelPenalties}
-                                                                                    onchange={quartoSelecionadoHandler}>
-                                                                                </lightning-input>
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                </lightning-layout-item>
-                                                            </template>
-                                                        </div>
-                                                    </li>
-                                                </template>
-                                            </ul>
-                                        </lightning-layout-item>
-                                    </lightning-layout>
-                                </li>
-                            </template>
+                                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="6">
+                                                                <div class="classificacaoQuarto slds-p-around_small">
+                                                                    <span><b>{tarifa.classificacao}</b></span>
+                                                                </div>
+                                                            </lightning-layout-item>  
+                                                        </div>                                                  
+                                                    </template>
+                                                </lightning-layout>
+                                            </lightning-layout-item>                                        
+                                        </lightning-layout>
+                                    </li>
+                                </template>
                             </template>
                         </ul>
                     </lightning-layout-item>

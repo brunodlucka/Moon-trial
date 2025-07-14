@@ -3,8 +3,45 @@
     position: relative;
     z-index: 1;
 }
+
+.containerAcomodacao {
+    display: flex;
+}
+
+.itemContainerAcomodacao {
+	flex: 1;
+}
+
+.quantidade-quartos {
+    font-size: 12px;
+    font-family: "PoppinsBold";
+}
+
+.textoRegimeAlimentacao {
+    font-size: 12px;
+}
+
+.icone-like {
+    --slds-c-icon-color-foreground-default: #007048;
+    --slds-c-input-color-border: #007048;
+    fill: var(--slds-c-icon-color-foreground, #007048);
+}
+
+.icone-dislike {
+    --slds-c-icon-color-foreground-default: #DB0202;
+    --slds-c-input-color-border: #DB0202;
+    fill: var(--slds-c-icon-color-foreground, #DB0202);
+}
+
+.icone-group {
+    --slds-c-icon-color-foreground-default: black;
+    --slds-c-input-color-border: black;
+    fill: var(--slds-c-icon-color-foreground, black);
+}
+
 .divListagemQuartos {
-    border: 1px solid #BF0000;
+    background-color: whitesmoke;
+    border-radius: 15px;
     margin-left: 0px;
     margin-right: 0px;
     text-align: justify;
@@ -36,24 +73,25 @@
 }
 
 .descriptiveText {
-    font-size: 24px;
+    font-family: 'PoppinsBold';
+    font-size: 20px;
     text-align: left;
 }
 .descriptionRoom {
-    font-size: 13px;
+    font-size: 10px;
     text-align: justify;
 }
 .descriptionRoom p {
     margin: 5px;
 }
 .roomAmenities {
-    font-size: 13px;
+    font-size: 10px;
     color: #BF0000;
 }
 .classificacaoQuarto {
+    font-family: 'PoppinsBold';
     text-align: end;
-    font-size: 16px;
-    margin-bottom: 10px;
+    font-size: 18px;
     color: #4D869E;
 }
 .divTarifas {
