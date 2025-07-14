@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarCongelamentoAssinaturaUseCase</members>
-		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>BatchReativarProdutoCongelado</members>
-		<members>BatchReativarProdutoCongeladoTest</members>
-		<members>ReativarProdutoVindiCongeladoUseCase</members>
-		<members>ReativarProdutoVindiCongeladoUseCaseTest</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>LogTipo</members>
+		<members>LogTipoTest</members>
+		<members>RDStationCacheTokenManager</members>
+		<members>RDStationCallbackController</members>
+		<members>RDStationCallbackControllerTest</members>
+		<members>RDStationEnviarDadosDeReservaUseCase</members>
+		<members>RDStationEnviarDadosDeReservaUseCaseTest</members>
+		<members>ResgateTriggerHandler</members>
+		<members>ResgateTriggerHandlerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.DataFimCongelamento__c</members>
-		<members>Case.ProdutosCongelados__c</members>
-		<members>Case.EnviadoParaReativacaoDeProduto__c</members>
+		<members>RDStationCallback</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
+		<members>Account.Dados_Enviados_ao_RD_Station__c</members>
+		<members>Log__c.Tipo__c</members>
+		<members>Request_Parameters__c.Refresh_Token__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>62.0</version>

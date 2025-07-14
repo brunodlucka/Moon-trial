@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dados_Enviados_ao_RD_Station__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo utilizado para marcar se os dados de reserva do cliente já foram enviados pelo menos uma vez ao RD Station, vide US 9109</description>
+    <label>Dados Enviados ao RD Station</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
