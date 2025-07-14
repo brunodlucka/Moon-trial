@@ -198,7 +198,8 @@
                                     DocEntry__c,
                                     DocEntry_PC__c,
                                     Preco_liquido__c,
-                                    Preco_de_lista__c
+                                    Preco_de_lista__c,
+                                    Product2.Valor_Maximo__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];

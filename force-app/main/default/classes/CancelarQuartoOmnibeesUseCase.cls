@@ -15,6 +15,10 @@ public class CancelarQuartoOmnibeesUseCase {
     AdministracaodeAssuntosRepository admAssuntoRepo;
     ResgateRepository resgateRepo;
     AssetRepository assetRepo;
+    CartaDeCreditoRepository cartaRepo;
+
+    Decimal valorCartaDeCredito;
+    Case casoCriado;
 
     CancelarReservaOmnibeesCallout cancelarReservaCallout;
 
@@ -28,9 +32,12 @@ public class CancelarQuartoOmnibeesUseCase {
         this.admAssuntoRepo = new AdministracaodeAssuntosRepository();
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
+        this.cartaRepo = new CartaDeCreditoRepository();
 
         this.itensDeResgate = this.itemDeResgateRepo.obterItensDeResgatePorIds(itemDeResgateIds);
         this.cancelouResgate = false;
+        this.valorCartaDeCredito = 0;
+        this.casoCriado = new Case();
     }
 
     public Boolean executar() {
@@ -119,6 +126,8 @@ public class CancelarQuartoOmnibeesUseCase {
         casoCancelamento.Status = CasePickListsValues.FINALIZADO;
 
         this.casoRepo.cadastrar(casoCancelamento);
+
+        this.casoCriado = casoCancelamento;
     }
 
     private void atualizarItensDeResgate() {
@@ -139,26 +148,86 @@ public class CancelarQuartoOmnibeesUseCase {
             resgate.Valor__c -= item.Valor__c != null ? item.Valor__c : 0;
         }        
 
-        // se não tiver nenhum quarto confirmado depois de cancelar os itens de resgate, cancela o Resgate e disponibiliza os ativos
+        // se não tiver nenhum quarto confirmado depois de cancelar os itens de resgate, cancela o Resgate.
         if (resgate.Quartos_confirmados__c == 0) {
             this.cancelouResgate = true;
             resgate.Status__c = ResgatePickListsValues.CANCELADO;
-            atualizarAtivos();
         }
+
+        atualizarAtivos(resgate);
+
+        if(this.valorCartaDeCredito > 0) gerarCartaDeCreditoComplementoExcedente(this.casoCriado, resgate);
 
         this.resgateRepo.atualizar(resgate);
     }
 
-    private void atualizarAtivos() {
+    private void atualizarAtivos(Resgate__c resgate) {
+
+        Decimal valorResgateAtualizado = resgate.Valor__c;
+
         List<Asset> ativos = this.assetRepo.obterPorResgates(new List<String> { obterIdDoResgate() }, new List<String> { AssetPickListsValues.RESERVADO });
 
-        for (Asset ativo : ativos) {
-            ativo.Status = AssetPickListsValues.DISPONIVEL;
-            ativo.Data_de_Utilizacao__c = null;
-            ativo.Resgate__c = null;
+        if(this.cancelouResgate){
+            for (Asset ativo : ativos) {
+                ativo.Status = AssetPickListsValues.DISPONIVEL;
+                ativo.Data_de_Utilizacao__c = null;
+                ativo.Resgate__c = null;
+            }
+        }else {
+            Decimal valorParaCobrirResgate = 0;
+            for (Asset ativo : ativos) {
+
+                if(valorParaCobrirResgate < valorResgateAtualizado){
+
+                    valorParaCobrirResgate += ativo.Product2.Valor_Maximo__c;
+
+                }else {
+                    ativo.Status = AssetPickListsValues.DISPONIVEL;
+                    ativo.Data_de_Utilizacao__c = null;
+                    ativo.Resgate__c = null;
+                }
+            }
+
+            if(resgate.ValorComplemento__c != null && resgate.ValorComplemento__c > 0){
+                if(valorParaCobrirResgate < valorResgateAtualizado){
+                    Decimal margemPercentual = ((resgate.ValorComplemento__c - resgate.ValorComplementoSemMargem__c) / resgate.ValorComplemento__c);
+
+                    Decimal valorFaltante = valorResgateAtualizado - valorParaCobrirResgate;
+
+                    Decimal valorOriginalComplemento = resgate.ValorComplemento__c;
+
+                    if(resgate.ValorComplementoSemMargem__c > valorFaltante){
+                        valorParaCobrirResgate += valorFaltante;
+                        resgate.ValorComplementoSemMargem__c = valorFaltante;
+                        resgate.ValorComplemento__c = resgate.ValorComplementoSemMargem__c * (1 + margemPercentual);
+
+                        if(resgate.QuantidadeParcelasComplemento__c != null && resgate.QuantidadeParcelasComplemento__c > 0){
+                            this.valorCartaDeCredito = valorOriginalComplemento - resgate.ValorComplemento__c;
+                        }                        
+                    }
+                }else {
+                    if(resgate.QuantidadeParcelasComplemento__c != null && resgate.QuantidadeParcelasComplemento__c > 0) this.valorCartaDeCredito = resgate.ValorComplemento__c;
+                    resgate.ValorComplementoSemMargem__c = 0;
+                    resgate.ValorComplemento__c = 0;
+                    resgate.QuantidadeParcelasComplemento__c = 0;
+                }
+            }
         }
 
+
         this.assetRepo.atualizar(ativos);
+    }
+
+    private void gerarCartaDeCreditoComplementoExcedente(Case casoCriado, Resgate__c resgate) {
+        CartaDeCreditoFactory.Parametros paramCarta = new CartaDeCreditoFactory.Parametros();
+        paramCarta.caso = casoCriado;
+        paramCarta.credito = this.valorCartaDeCredito;
+
+        CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
+        Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
+        this.cartaRepo.cadastrar(cartaGerada);
+        
+        resgate.CartaDeCredito__c = cartaGerada.Id;
     }
 
     private void enviarEmailDeCancelamento() {

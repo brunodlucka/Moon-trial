@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
 		<members>CancelarQuartoOmnibeesController</members>
 		<members>CancelarQuartoOmnibeesControllerTest</members>
 		<members>CancelarQuartoOmnibeesUseCase</members>
@@ -10,6 +12,8 @@
 		<members>CancelarReservaOmnibeesUseCase</members>
 		<members>CancelarReservaOmnibeesUseCaseTest</members>
 		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
 		<members>DetalhesConsultaReservaControllerTest</members>
 		<members>ItemDeResgatePickListsValues</members>
 		<members>ItemDeResgatePickListsValuesTest</members>
@@ -29,8 +33,6 @@
 		<members>ResgateFactoryTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
-		<members>DetalhesConsultaReservaController</members>
-		<members>DetalhesConsultaReservaControllerTest</members>
 		<members>VoucherReservaPdfController</members>
 		<members>VoucherReservaPdfControllerTest</members>
 		<name>ApexClass</name>
@@ -57,11 +59,16 @@
 		<name>CustomLabel</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Admin</members>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
 		<members>modalAlterarReserva</members>
 		<members>modalCancelarQuarto</members>
 		<members>modalMontreal</members>
 		<members>telaConsultaDetalhesReserva</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>62.0</version>
+	<version>64.0</version>
 </Package>
