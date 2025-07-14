@@ -79,10 +79,7 @@ body {
 }
 
 .galeria-menor {
-  padding: 5px;
-  max-width: 300px;
-  margin: 0 auto;
-  background: #f2f2f2;
+  background: whitesmoke;
   display: grid;
   grid-gap: 5px;
   grid-template-columns: 1fr 1fr; 

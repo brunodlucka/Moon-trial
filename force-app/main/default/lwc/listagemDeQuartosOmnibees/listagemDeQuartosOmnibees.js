@@ -8,7 +8,13 @@ import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpi
 const MESSAGE_CARENCIA = 'Cliente em período de carência. Para liberar a marcação será necessário antecipar parcelas futuras';
 const MESSAGE_ERRO = 'Erro, entre em contato com o Administrador do Sistema.';
 
+import iconeCamaVerde from '@salesforce/resourceUrl/IconeCamaVerde';
+import iconeCamaLaranja from '@salesforce/resourceUrl/IconeCamaLaranja';
+import iconeRegimeAlimentacao from '@salesforce/resourceUrl/IconeRegimeAlimentacao';
+
 export default class ListagemDeQuartosOmnibees extends LightningElement {
+
+    iconeAlimentacao = iconeRegimeAlimentacao;
 
     @api camposParaPreenchimentoAutomaticoPesquisa;
 
@@ -28,7 +34,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     @api imagemquartos = [];
     @track quartosDisponiveis = [];
     @track quartosEscolhidos = [];
-    @track informativos = [];
     label = {
         msgAguardeCarregarSpinner
     };
@@ -76,6 +81,72 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             });
         }
         return opcoes;
+    }
+
+    get quartosEnriquecidos() {
+        let arrayQuartos = this.quartosDisponiveis.map((quarto) => {
+            let roomRates = [];
+            let iconeCama;
+            let textoQuartos;
+            let styleTextoQuartos;
+
+            if (quarto.NumberOfUnits == 1) {
+                iconeCama = iconeCamaLaranja;
+                textoQuartos = 'Último quarto disponível';
+                styleTextoQuartos = 'color: #D97616';
+            } else if (quarto.NumberOfUnits > 1 && quarto.NumberOfUnits <= 5) {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = `Últimos ${quarto.NumberOfUnits} quartos disponíveis`;
+                styleTextoQuartos = 'color: #007048';
+            } else if (quarto.NumberOfUnits >= 6 && quarto.NumberOfUnits <= 30) {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = `${quarto.NumberOfUnits} quartos disponíveis`;
+                styleTextoQuartos = 'color: #007048';
+            } else  {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = 'Muitos quartos disponíveis';
+                styleTextoQuartos = 'color: #007048';
+            }
+
+            roomRates = quarto.roomRates.map((tarifa) => {
+                let iconePolitica;
+                let styleIconePolitica;
+                let styleTextoPolitica;
+                let descricaoPolitica;
+
+                const politica = tarifa.ratePlan.CancelPenalties[0];
+
+                if (politica.naoReembolsavel) {
+                    iconePolitica = '/_slds/icons/utility-sprite/svg/symbols.svg#dislike';
+                    styleIconePolitica = 'slds-icon_container null slds-icon__svg--default icone-dislike';
+                    styleTextoPolitica = 'color: #DB0202';
+                } else {
+                    iconePolitica = '/_slds/icons/utility-sprite/svg/symbols.svg#like';
+                    styleIconePolitica = 'slds-icon_container null slds-icon__svg--default icone-like';
+                    styleTextoPolitica = 'color: #007048';
+                }
+
+                descricaoPolitica = politica.descricao;
+
+                return {
+                    ...tarifa,
+                    descricaoPolitica,
+                    iconePolitica,
+                    styleIconePolitica,
+                    styleTextoPolitica
+                }
+            })
+
+            return {
+                ...quarto,
+                roomRates,
+                iconeCama,
+                textoQuartos,
+                styleTextoQuartos
+            }
+        });
+
+        return arrayQuartos;
     }
 
     connectedCallback() {

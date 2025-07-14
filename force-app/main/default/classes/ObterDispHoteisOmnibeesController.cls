@@ -361,6 +361,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 RoomTypeDTO tipoQuarto = new RoomTypeDTO();
                 tipoQuarto.roomRates = new List<RoomRateDTO>();
                 tipoQuarto.MaxOccupancy = roomType.MaxOccupancy;
+                tipoQuarto.NumberOfUnits = roomType.NumberOfUnits;
                 tipoQuarto.RoomName = roomType.RoomName;
                 tipoQuarto.RoomID = roomType.RoomID;
                 tipoQuarto.Description = roomType.Description;
