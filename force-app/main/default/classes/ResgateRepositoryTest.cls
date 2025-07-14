@@ -15,10 +15,12 @@ public class ResgateRepositoryTest {
         Test.startTest();
 
         Resgate__c resgateObtido = resgateRepository.obterPorId(resgate.Id);
+        List<Resgate__c> resgates = resgateRepository.obterResgateDeReservasMontrealPorId(resgate.Id);
 
         Test.stopTest();
 
         System.assertNotEquals(null, resgate, 'Deveria existir um resgate');
+        System.assertNotEquals(null, resgates, 'Deveria existir um resgate');
     }
 
     @isTest
@@ -75,10 +77,12 @@ public class ResgateRepositoryTest {
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
-        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ResgateTipoDeRegistro.RESERVA);
+            List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ResgateTipoDeRegistro.RESERVA);
+            List<Resgate__c> resgateAccountIdSet = resgateRepository.obterResgateClubeMontrealConfirmada(new Set<Id>{conta.Id});
         Test.stopTest();
 
         System.assertEquals(1, resgateAccountId.size());
+        System.assertEquals(1, resgateAccountIdSet.size());
     }
     
     @isTest
