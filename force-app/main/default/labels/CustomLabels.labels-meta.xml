@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>labelModalAlterarReservaFechar</fullName>
+        <categories>Cancelar Quarto</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do botão de fechar o modal custom da Montreal</shortDescription>
+        <value>Fechar</value>
+    </labels>
+    <labels>
         <fullName>labelModalCancelarQuartoBotaoPrincipal</fullName>
         <categories>Cancelar Quarto</categories>
         <language>en_US</language>
@@ -22,7 +30,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Rótulo do botão de fechar o modal custom da Montreal</shortDescription>
-        <value>Fechar</value>
+        <value>Não</value>
     </labels>
     <labels>
         <fullName>labelModalCancelarQuartoModalMontrealBotaoOK</fullName>
@@ -30,7 +38,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Rótulo do botão de confirmar do modal custom da Montreal</shortDescription>
-        <value>Cancelar</value>
+        <value>Sim</value>
     </labels>
     <labels>
         <fullName>labelModalCancelarQuartoModalMontrealCabecalho</fullName>

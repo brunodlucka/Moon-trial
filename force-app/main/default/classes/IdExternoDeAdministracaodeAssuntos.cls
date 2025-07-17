@@ -18,4 +18,5 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String MIGRACAO_RESAP = 'AS-0105';
     public static final String BONIFICACAO_DIARIAS = 'AS-0100';
     public static final String CONGELAMENTO = 'AS-0090';
+    public static final String CANCELAMENTO_QUARTO = 'AS-0107';
 }
