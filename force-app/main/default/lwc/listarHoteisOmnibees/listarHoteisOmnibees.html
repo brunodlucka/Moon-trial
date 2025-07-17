@@ -25,83 +25,80 @@
 
         <ul>
             <template for:each={hoteis} for:item="hotel" for:index="indiceDoHotel">
-                <li key={hotel} class="slds-box slds-box_xx-small">
+                <li key={hotel} class="slds-box slds-box_xx-small" style="border-color: #E62638; border-radius: 15px;">
                     <lightning-layout multiple-rows>
 
-                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="5"
-                            large-device-size="3" class="slds-p-bottom_small">
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                            large-device-size="3" class="slds-p-around_small">
                             <div class="galeria">
                                 <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel" 
                                 onclick={handleClick} data-indice-do-hotel={indiceDoHotel} style={resizeImagemHotel}>
                             </div>
                         </lightning-layout-item>
 
-                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="7"
-                            large-device-size="7" class="slds-p-around_small">
-
-                            <lightning-layout multiple-rows>
-
-                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
-                                    large-device-size="12" class="nome-hotel slds-p-bottom_medium">
-                                    {hotel.nomeDoHotel} {filtroCategoriaHotel}
-                                </lightning-layout-item>
-
-                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
-                                    large-device-size="12" class="local-hotel slds-p-bottom_medium">
-                                    <lightning-icon class="icone-destino" icon-name="utility:checkin" size="small">
-                                    </lightning-icon>
-                                    &nbsp;
-                                    <span>{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
-                                </lightning-layout-item>
-
-                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
-                                    large-device-size="12"
-                                    class="descricao-hotel slds-p-right_small slds-p-bottom_small justificar slds-show_large">
-                                    <p class="descriptionHotel" data-id={hotel.hotelCode}>{hotel.descricaoDoHotel}</p>
-                                </lightning-layout-item>
-
-                                <!-- exclusivo mobile -->
-
-                                <lightning-layout-item size="12" 
-                                    class="apartir-plano-devices slds-p-top_small slds-hide_medium ">
-                                    Quartos a partir do plano
-                                </lightning-layout-item>
-
-                                <lightning-layout-item size="12"
-                                    class="tipo-plano centralizar slds-p-top_small slds-hide_medium">
-                                    {hotel.classificacaoMinima}
-                                </lightning-layout-item>
-                                <!-- exclusivo mobile -->
-
-                            </lightning-layout>
-
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                            large-device-size="6" class="slds-p-around_small">
+                                <div class="containerCentro colunaCentro">
+                                    <div class="itemContainerCentro nome-hotel">
+                                        {hotel.nomeDoHotel}
+                                    </div>
+                                    <div class="itemContainerCentro">
+                                        <lightning-icon class="icone-destino" icon-name="utility:checkin" size="small">
+                                        </lightning-icon>
+                                        &nbsp;
+                                        <span class="local-hotel">{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
+                                    </div>
+                                    <div class="itemContainerCentro">
+                                        <img src={hotel.iconeCama} />
+                                        &nbsp;
+                                        <span class="quantidade-quartos" style={hotel.styleTextoQuartos}>{hotel.textoQuartos}</span>
+                                    </div>
+                                </div>
                         </lightning-layout-item>
 
-                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
-                            large-device-size="2" class="slds-p-around_small">
-
-                            <lightning-layout multiple-rows>
-
-                                <lightning-layout-item size="12" 
-                                    class="apartir-plano alinhar-direita slds-p-bottom_large slds-show_medium">
-                                    Quartos a partir do plano
-                                </lightning-layout-item>
-                                
-                                <lightning-layout-item size="12"
-                                    class="tipo-plano alinhar-direita slds-p-bottom_large slds-show_medium">
-                                    {hotel.classificacaoMinima}
-                                </lightning-layout-item>
-
-                                <lightning-layout-item size="12" class="">
-                                    <button variant="destructive" name="verQuartos" title="VER QUARTOS"
-                                        onclick={handleClick} data-indice-do-hotel={indiceDoHotel}
-                                        class="botao-ver-quartos slds-button slds-button_destructive">
-                                        VER QUARTOS
-                                    </button>
-                                </lightning-layout-item>
-
-                            </lightning-layout>
-                        </lightning-layout-item>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                            large-device-size="3" class="slds-p-top_medium">
+                            <div class="slds-p-right_small" style="text-align: end;">
+                                <span class={hotel.star1}>
+                                    <svg class="slds-icon slds-icon_x-small slds-icon-text-default test-class" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#favorite"></use>
+                                    </svg>
+                               </span>
+                                <span class={hotel.star2}>
+                                    <svg class="slds-icon slds-icon_x-small slds-icon-text-default test-class" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#favorite"></use>
+                                    </svg>
+                               </span>
+                                <span class={hotel.star3}>
+                                    <svg class="slds-icon slds-icon_x-small slds-icon-text-default test-class" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#favorite"></use>
+                                    </svg>
+                               </span>
+                                <span class={hotel.star4}>
+                                    <svg class="slds-icon slds-icon_x-small slds-icon-text-default test-class" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#favorite"></use>
+                                    </svg>
+                               </span>
+                                <span class={hotel.star5}>
+                                    <svg class="slds-icon slds-icon_x-small slds-icon-text-default test-class" aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#favorite"></use>
+                                    </svg>
+                               </span>                                                                                                                            
+                            </div>
+                            <div class="textoFixoQuartos slds-p-top_xx-small slds-p-right_small">
+                                <span>Quartos a partir do plano</span>
+                            </div>
+                            <div class="textoCategoria slds-p-right_small">
+                                <span>{hotel.classificacaoMinima}</span>
+                            </div>
+                            <br>
+                            <div class="slds-m-top_large slds-p-around_small">
+                                <button name="verQuartos" onclick={handleClick} data-indice-do-hotel={indiceDoHotel}
+                                    class="botao-ver-quartos">
+                                    Ver quartos
+                                </button>                                
+                            </div>
+                        </lightning-layout-item>                        
                     </lightning-layout>
                 </li>
             </template>

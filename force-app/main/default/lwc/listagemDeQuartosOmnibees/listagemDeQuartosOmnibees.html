@@ -58,6 +58,15 @@
                                                     <span class="descriptiveText">{quarto.RoomName}</span>
                                                 </lightning-layout-item>
 
+                                                <br>
+                                                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                        <div class="itemContainerAcomodacao">
+                                                            <img src={quarto.iconeCama} />
+                                                            <span class="quantidade-quartos slds-p-left_x-small" style={quarto.styleTextoQuartos}>{quarto.textoQuartos}</span>
+                                                        </div>
+                                                </lightning-layout-item>
+                                                <br>
+
                                                 <lightning-layout-item size="12" class="slds-p-bottom_x-small">
                                                     <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
                                                 </lightning-layout-item>
@@ -240,10 +249,18 @@
                                             class="slds-p-horizontal_small colunaEsquerda" >
                                             <span class="descriptiveText">{quarto.RoomName}</span>
                                             <br>
+                                            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                    <div class="itemContainerAcomodacao">
+                                                        <img src={quarto.iconeCama} />
+                                                        <span class="quantidade-quartos slds-p-left_x-small" style={quarto.styleTextoQuartos}>{quarto.textoQuartos}</span>
+                                                    </div>
+                                            </lightning-layout-item>
+                                            <br>
                                             <c-mosaico-imagens imagensquarto={quarto.imagens} modo={modo}></c-mosaico-imagens>
                                             <br>
                                             <span class="descriptionRoom">{quarto.Description}</span>
                                             <br>
+                                            
                                             <br>
                                             <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
                                                 <li key={comodidadeInicial}>

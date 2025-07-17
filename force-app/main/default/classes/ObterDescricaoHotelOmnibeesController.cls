@@ -17,6 +17,9 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
         }
     }
 
+    @AuraEnabled
+    public static Boolean isCommunity() { return Site.getSiteId() != null; }
+
     public class Requisicao implements ObterDescricaoHoteisOmnibeesUseCase.IRequisicao {
 
         @AuraEnabled

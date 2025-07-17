@@ -1,6 +1,7 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
+import isCommunity from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.isCommunity';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
 import { publish, MessageContext, subscribe, unsubscribe } from 'lightning/messageService';
@@ -10,13 +11,20 @@ import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChan
 import msgAguardeCarregarQuartos from '@salesforce/label/c.msgAguardeCarregarQuartos';
 import msgAguardeAplicarFiltros from '@salesforce/label/c.msgAguardeAplicarFiltros';
 
+import iconeCamaVerde from '@salesforce/resourceUrl/IconeCamaVerde';
+import iconeCamaLaranja from '@salesforce/resourceUrl/IconeCamaLaranja';
+
 import { CurrentPageReference } from 'lightning/navigation';
 
+import { loadStyle } from 'lightning/platformResourceLoader';
+import FontFacePoppins from '@salesforce/resourceUrl/FontFacePoppins';
 
 const SCROLL = 'scroll';
 
 export default class ListarHoteisOmnibees extends LightningElement {
     hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
+
+    acessoComunidade;
 
     @api acao;
     @api grupoDeFiltrosSelecionados;
@@ -57,7 +65,15 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.informacoesPagina = value;
     }
 
-    connectedCallback(){
+    async connectedCallback(){
+        this.acessoComunidade = await isCommunity();
+
+        if (!this.acessoComunidade) {
+            Promise.all([
+                loadStyle(this, FontFacePoppins)
+            ])
+        }
+
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
@@ -80,8 +96,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     renderedCallback() {
-        this.truncarTextoDescricaoHotel();
-
         let quantidade;
         if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
             // quantidade = 0
@@ -92,15 +106,54 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.redefinirQuantidadeDeHoteis(quantidade);
     }
 
-    truncarTextoDescricaoHotel() {
-        for (let h of this.hoteisAExibir) {
-            this.showMoreText(h.hotelCode, h.descricaoDoHotel, 200);
-        }
-    }
-
     @api
     get hoteis() {
-        return this.hoteisAExibir;
+        let arrayHoteis = this.hoteisAExibir.map((hotel) => {
+            let iconeCama;
+            let textoQuartos;
+            let styleTextoQuartos;
+
+            if (hotel.totalQuartosDisponiveis == 1) {
+                iconeCama = iconeCamaLaranja;
+                textoQuartos = 'Último quarto disponível';
+                styleTextoQuartos = 'color: #D97616';
+            } else if (hotel.totalQuartosDisponiveis > 1 && hotel.totalQuartosDisponiveis <= 5) {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                styleTextoQuartos = 'color: #007048';
+            } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                styleTextoQuartos = 'color: #007048';
+            } else  {
+                iconeCama = iconeCamaVerde;
+                textoQuartos = 'Muitos quartos disponíveis';
+                styleTextoQuartos = 'color: #007048';
+            }
+
+
+            // rating
+            let star1 = 1 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
+            let star2 = 2 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
+            let star3 = 3 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
+            let star4 = 4 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
+            let star5 = 5 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
+            
+
+            return {
+                ...hotel,
+                iconeCama,
+                textoQuartos,
+                styleTextoQuartos,
+                star1,
+                star2,
+                star3,
+                star4,
+                star5
+            }
+        });
+
+        return arrayHoteis;
     }
 
     set hoteis(value) {
@@ -208,7 +261,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     /* resize da imagem do hotel quando for desktop/tablet */
     get resizeImagemHotel() {
-        return FORM_FACTOR != 'Small' ? 'width: 267px; height: 181px;' : '';
+        return FORM_FACTOR != 'Small' ? 'border-radius: 15px; width: 267px; height: 181px;' : 'border-radius: 15px;';
     }
 
     rolarTela() {
@@ -384,85 +437,5 @@ export default class ListarHoteisOmnibees extends LightningElement {
     desinscreverNoCanalDeMensagemDeFiltros() {
         unsubscribe(this.inscricaoFiltrosHoteis);
         this.inscricaoFiltrosHoteis = null;
-    }
-
-    showMoreText(hotelCode, descHotel, stop) {
-        const p = this.template.querySelector(`.descriptionHotel[data-id="${hotelCode}"]`);
-
-        p.innerText = descHotel;
-
-        new ShowMore(p, stop);    
-    }
-}
-
-class ShowMore {
-    constructor(p, stop) {
-        this.p = p;
-        this.anchorMais;
-        this.anchorMenos;
-        this.stop = stop;
-        this.originalTxt = this.p.innerText;
-
-        this.criarElementoLinkVerMenos = () => {
-            let link = document.createElement("a");
-            link.href = '';
-            link.textContent = 'VER MENOS';
-            link.style.display = 'inline';
-
-            this.anchorMenos = link;
-
-            this.anchorMenos.addEventListener('click', (e) => {
-                this.hide_text();
-                e.preventDefault();
-                e.stopPropagation();
-            });
-        };
-
-        this.criarElementoLinkVerMais = () => {
-            let link = document.createElement("a");
-            link.href = '';
-            link.textContent = 'VER MAIS';
-            link.style.display = 'inline';
-
-            this.anchorMais = link;
-
-            this.anchorMais.addEventListener('click', (e) => {
-                this.expand_text();
-                e.preventDefault();
-                e.stopPropagation();
-            });
-        }
-
-        this.get_length = () => {
-            return this.originalTxt.length;
-        };
-
-        this.hide_text = () => {
-            this.p.innerText = this.originalTxt.substr(0, this.stop) + '\u2026';
-            this.p.appendChild(this.anchorMais);
-
-            if (this.p.contains(this.anchorMenos)) {
-                this.p.removeChild(this.anchorMenos);
-            }
-        }
-
-        this.expand_text = () => {
-            this.p.innerText = this.originalTxt;
-            this.anchorMenos.style.display = (this.get_length() > this.stop) ? 'inline' : 'none';
-            this.p.appendChild(this.anchorMenos);
-
-            if (this.p.contains(this.anchorMais)) {
-                this.p.removeChild(this.anchorMais);
-            }
-        }
-      
-        this.show = () => {
-            this.criarElementoLinkVerMenos();
-            this.criarElementoLinkVerMais();
-
-            return (this.get_length() > this.stop) ? this.hide_text() : this.expand_text();
-        };
-      
-        this.show();
     }
 }
