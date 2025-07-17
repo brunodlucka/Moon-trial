@@ -236,6 +236,28 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             quarto.comodidadesVerMais = quarto.roomAmenities.slice(3, quarto.roomAmenities.length - 1);
             quarto.verMais = false;
             quarto.labelVerMais = 'MOSTRAR MAIS';
+
+            let iconeCama;
+            let textoQuartos;
+            let styleTextoQuartos;
+
+            if (quarto.NumberOfUnits == 1) {
+                quarto.iconeCama = iconeCamaLaranja;
+                quarto.textoQuartos = 'Último quarto disponível';
+                quarto.styleTextoQuartos = 'color: #D97616';
+            } else if (quarto.NumberOfUnits > 1 && quarto.NumberOfUnits <= 5) {
+                quarto.iconeCama = iconeCamaVerde;
+                quarto.textoQuartos = `Últimos ${quarto.NumberOfUnits} quartos disponíveis`;
+                quarto.styleTextoQuartos = 'color: #007048';
+            } else if (quarto.NumberOfUnits >= 6 && quarto.NumberOfUnits <= 30) {
+                quarto.iconeCama = iconeCamaVerde;
+                quarto.textoQuartos = `${quarto.NumberOfUnits} quartos disponíveis`;
+                quarto.styleTextoQuartos = 'color: #007048';
+            } else  {
+                quarto.iconeCama = iconeCamaVerde;
+                quarto.textoQuartos = 'Muitos quartos disponíveis';
+                quarto.styleTextoQuartos = 'color: #007048';
+            }
         });
     }
     convertDateIsoToOnlyDate(dataIso) {
