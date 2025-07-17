@@ -10,6 +10,7 @@ import ModalMontreal from "c/modalMontreal";
 
 import labelModalCancelarQuartoModalMontrealCabecalho from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealCabecalho';
 import labelModalCancelarQuartoModalMontrealBotaoCancelar from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealBotaoCancelar';
+import labelModalAlterarReservaFechar from'@salesforce/label/c.labelModalAlterarReservaFechar';
 import labelModalCancelarQuartoModalMontrealBotaoOK from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealBotaoOK';
 import labelModalCancelarQuartoBotaoPrincipal from'@salesforce/label/c.labelModalCancelarQuartoBotaoPrincipal';
 import labelModalCancelarQuartoTituloSelecionar from'@salesforce/label/c.labelModalCancelarQuartoTituloSelecionar';
@@ -44,6 +45,7 @@ export default class ModalCancelarQuarto extends LightningElement {
     labels = {
         labelModalCancelarQuartoModalMontrealCabecalho,
         labelModalCancelarQuartoModalMontrealBotaoCancelar,
+        labelModalAlterarReservaFechar,
         labelModalCancelarQuartoModalMontrealBotaoOK,
         labelModalCancelarQuartoBotaoPrincipal,
         labelModalCancelarQuartoTituloSelecionar,
@@ -150,7 +152,7 @@ export default class ModalCancelarQuarto extends LightningElement {
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoSelecionarPeloMenosUmQuarto,
-            cancelLabel: this.labels.labelModalCancelarQuartoModalMontrealBotaoCancelar,
+            cancelLabel: this.labels.labelModalAlterarReservaFechar,
             variant: 'info',
             size: 'small'
         });
@@ -161,7 +163,7 @@ export default class ModalCancelarQuarto extends LightningElement {
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoErroNoCancelamento,
-            okLabel: this.labels.labelModalCancelarQuartoModalMontrealBotaoCancelar,
+            okLabel: this.labels.labelModalAlterarReservaFechar,
             variant: 'error',
             size: 'small'
         }).then(() => {
@@ -174,7 +176,7 @@ export default class ModalCancelarQuarto extends LightningElement {
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoSucessoNoCancelamento.replace('{0}', this.resgate.Numero_da_reserva__c),
-            okLabel: this.labels.labelModalCancelarQuartoModalMontrealBotaoCancelar,
+            okLabel: this.labels.labelModalAlterarReservaFechar,
             variant: 'success',
             size: 'small'
         }).then(() => {

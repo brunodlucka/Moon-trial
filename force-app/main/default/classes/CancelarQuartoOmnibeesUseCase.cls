@@ -114,7 +114,7 @@ public class CancelarQuartoOmnibeesUseCase {
     }
 
     private void criarCaso(Protocolo__c protocolo) {
-        Administracao_de_Assuntos__c assunto = this.admAssuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
+        Administracao_de_Assuntos__c assunto = this.admAssuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_QUARTO);
 
         Case casoCancelamento = new Case();
         casoCancelamento.Assunto__c = assunto?.Id;
@@ -124,6 +124,7 @@ public class CancelarQuartoOmnibeesUseCase {
         casoCancelamento.ContactId = protocolo.Contato__c;
         casoCancelamento.Origin = CasePickListsValues.PORTAL_CLIENTE;
         casoCancelamento.Status = CasePickListsValues.FINALIZADO;
+        casoCancelamento.Resgate__c = obterIdDoResgate();
 
         this.casoRepo.cadastrar(casoCancelamento);
 

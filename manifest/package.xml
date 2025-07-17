@@ -3,6 +3,8 @@
 	<types>
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>CancelarQuartoOmnibeesController</members>
 		<members>CancelarQuartoOmnibeesControllerTest</members>
 		<members>CancelarQuartoOmnibeesUseCase</members>
@@ -56,6 +58,7 @@
 		<members>msgModalCancelarQuartoErroNoCancelamento</members>
 		<members>msgModalCancelarQuartoSelecionarPeloMenosUmQuarto</members>
 		<members>msgModalCancelarQuartoSucessoNoCancelamento</members>
+		<members>labelModalAlterarReservaFechar</members>
 		<name>CustomLabel</name>
 	</types>
 	<types>
@@ -70,5 +73,5 @@
 		<members>telaConsultaDetalhesReserva</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>64.0</version>
+	<version>62.0</version>
 </Package>

@@ -3,7 +3,7 @@ import { LightningElement, api } from 'lwc';
 import ModalMontreal from "c/modalMontreal";
 
 import labelModalCancelarQuartoModalMontrealCabecalho from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealCabecalho';
-import labelModalCancelarQuartoModalMontrealBotaoCancelar from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealBotaoCancelar';
+import labelModalAlterarReservaFechar from'@salesforce/label/c.labelModalAlterarReservaFechar';
 import msgModalCancelarQuartoErroDataCancelamento from'@salesforce/label/c.msgModalCancelarQuartoErroDataCancelamento';
 
 export default class ModalAlterarReserva extends LightningElement {
@@ -29,7 +29,7 @@ export default class ModalAlterarReserva extends LightningElement {
 
     labels = {
         labelModalCancelarQuartoModalMontrealCabecalho,
-        labelModalCancelarQuartoModalMontrealBotaoCancelar
+        labelModalAlterarReservaFechar
     }
 
     mensagens = {
@@ -81,7 +81,7 @@ export default class ModalAlterarReserva extends LightningElement {
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoErroDataCancelamento,
-            cancelLabel: this.labels.labelModalCancelarQuartoModalMontrealBotaoCancelar,
+            cancelLabel: this.labels.labelModalAlterarReservaFechar,
             variant: 'error',
             size: 'small'
         });
