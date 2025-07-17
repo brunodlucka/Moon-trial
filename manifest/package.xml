@@ -1,30 +1,77 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
-		<members>Log</members>
-		<members>LogTest</members>
-		<members>LogTipo</members>
-		<members>LogTipoTest</members>
-		<members>RDStationCacheTokenManager</members>
-		<members>RDStationCallbackController</members>
-		<members>RDStationCallbackControllerTest</members>
-		<members>RDStationEnviarDadosDeReservaUseCase</members>
-		<members>RDStationEnviarDadosDeReservaUseCaseTest</members>
-		<members>ResgateTriggerHandler</members>
-		<members>ResgateTriggerHandlerTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>CancelarQuartoOmnibeesController</members>
+		<members>CancelarQuartoOmnibeesControllerTest</members>
+		<members>CancelarQuartoOmnibeesUseCase</members>
+		<members>CancelarQuartoOmnibeesUseCaseTest</members>
+		<members>CancelarReservaOmnibeesCallout</members>
+		<members>CancelarReservaOmnibeesCalloutTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>ItemDeResgatePickListsValues</members>
+		<members>ItemDeResgatePickListsValuesTest</members>
+		<members>ItemDeResgateRepositoryTest</members>
+		<members>ItemdeResgateRepository</members>
+		<members>MarcarReservaOmnibeesCallout</members>
+		<members>MarcarReservaOmnibeesCalloutTest</members>
+		<members>MarcarReservaOmnibeesFacade</members>
+		<members>MarcarReservaOmnibeesFacadeTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>OmnibeesData</members>
+		<members>OmnibeesDataTest</members>
+		<members>ProtocoloRepository</members>
+		<members>ProtocoloRepositoryTest</members>
+		<members>ResgateFactory</members>
+		<members>ResgateFactoryTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>VoucherReservaPdfController</members>
+		<members>VoucherReservaPdfControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>RDStationCallback</members>
-		<name>ApexPage</name>
+		<members>Item_de_resgate__c.IndexNumber__c</members>
+		<members>Item_de_resgate__c.Status__c</members>
+		<members>Resgate__c.Quartos_confirmados__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Account.Dados_Enviados_ao_RD_Station__c</members>
-		<members>Log__c.Tipo__c</members>
-		<members>Request_Parameters__c.Refresh_Token__c</members>
-		<name>CustomField</name>
+		<members>labelModalCancelarQuartoBotaoPrincipal</members>
+		<members>labelModalCancelarQuartoCheckBoxSelecionarQuarto</members>
+		<members>labelModalCancelarQuartoModalMontrealBotaoCancelar</members>
+		<members>labelModalCancelarQuartoModalMontrealBotaoOK</members>
+		<members>labelModalCancelarQuartoModalMontrealCabecalho</members>
+		<members>labelModalCancelarQuartoTituloSelecionar</members>
+		<members>msgModalCancelarQuartoAguardarCancelamento</members>
+		<members>msgModalCancelarQuartoConfirmarCancelamento</members>
+		<members>msgModalCancelarQuartoErroDataCancelamento</members>
+		<members>msgModalCancelarQuartoErroNoCancelamento</members>
+		<members>msgModalCancelarQuartoSelecionarPeloMenosUmQuarto</members>
+		<members>msgModalCancelarQuartoSucessoNoCancelamento</members>
+		<members>labelModalAlterarReservaFechar</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Admin</members>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>modalAlterarReserva</members>
+		<members>modalCancelarQuarto</members>
+		<members>modalMontreal</members>
+		<members>telaConsultaDetalhesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>62.0</version>
 </Package>

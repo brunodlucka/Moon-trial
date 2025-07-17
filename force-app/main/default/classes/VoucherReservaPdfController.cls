@@ -73,7 +73,7 @@ public without sharing class VoucherReservaPdfController {
 
     private List<QuartoDTO> estruturarQuartos(Id resgateId) {
         List<QuartoDTO> quartos = new List<QuartoDTO>();
-        List<Item_de_resgate__c> itens = this.itemDeResgateRepo.obterQuartosPor(resgateId);
+        List<Item_de_resgate__c> itens = this.itemDeResgateRepo.obterQuartosVigentesPor(resgateId);
 
         List<Hospede__c> hospedes = obterDosQuartos(obterItensIds(itens));
 
@@ -85,6 +85,7 @@ public without sharing class VoucherReservaPdfController {
             quarto.descricao = item.Descricao_do_quarto__c;
             quarto.politicaDeCancelamento = item.Politica_de_cancelamento__c;
             quarto.regimeDeAlimentacao = item.Regime_de_alimentacao__c;
+            quarto.extrasInclusos = item.Extras_incluidos__c;
 
             List<Hospede__c> hospedesDoQuarto = hospedesPorItemMap.get(item);
             quarto.hospedes = estruturarHospedes(hospedesDoQuarto);
@@ -165,6 +166,7 @@ public without sharing class VoucherReservaPdfController {
         public String politicaDeCancelamento {get; set;}
         public String regimeDeAlimentacao {get; set;}
         public List<HospedeDTO> hospedes {get; set;}
+        public String extrasInclusos {get; set;}
     }
 
     @TestVisible

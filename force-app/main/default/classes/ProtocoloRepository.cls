@@ -25,7 +25,8 @@ public class ProtocoloRepository extends AbstractRepository {
     public Protocolo__c obterUltimoProtocoloCriadoDa(Account conta) {
         List<Protocolo__c> protocolos = [SELECT Id,
                                                 Name,
-                                                Conta__c
+                                                Conta__c,
+                                                Contato__c
                                             FROM Protocolo__c
                                             WHERE Conta__c =: conta.Id
                                             ORDER BY CreatedDate
