@@ -68,11 +68,13 @@ export default class ListarHoteisOmnibees extends LightningElement {
     async connectedCallback(){
         this.acessoComunidade = await isCommunity();
 
-        if (!this.acessoComunidade) {
-            Promise.all([
-                loadStyle(this, FontFacePoppins)
-            ])
-        }
+         loadStyle(this, FontFacePoppins + '/fonts.css')
+            .then(() => {
+                console.log('Fontes carregadas com sucesso');
+            })
+            .catch(error => {
+                console.error('Erro ao carregar fontes:', error);
+            });
 
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
