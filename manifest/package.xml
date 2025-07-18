@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ObterDescHotelOmnibeesControllerTest</members>
-		<members>ObterDescricaoHotelOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesController</members>
-		<members>ObterDispHoteisOmnibeesControllerTest</members>
-		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
-		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
-		<members>OmnibeesData</members>
-		<members>OmnibeesDataTest</members>
+		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
+		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>listarHoteisOmnibees</members>
-		<members>selecionarQuartosOmnibees</members>
-		<members>listagemDeQuartosOmnibees</members>
-		<members>mosaicoImagens</members>
-		<name>LightningComponentBundle</name>
+		<members>Case.ProcessoDeAprovacaoDeBonificacaoV2</members>
+		<name>ApprovalProcess</name>
 	</types>
 	<types>
-		<members>ASSETTS</members>
-		<members>FontFacePoppins</members>
-		<members>IconeCamaLaranja</members>
-		<members>IconeCamaVerde</members>
-		<members>IconeRegimeAlimentacao</members>
-		<name>StaticResource</name>
+		<members>Case.Centro_de_Custo__c</members>
+		<members>Case.Cliente_Indicado__c</members>
+		<members>Case.MotivoDaBonificacao__c</members>
+		<members>ParametrosSAP__mdt.AquisicaoDeClienteCostingCode__c</members>
+		<members>ParametrosSAP__mdt.RetencaoCostingCode__c</members>
+		<members>ParametrosSAP__mdt.VendaInternaCostingCode__c</members>
+		<name>CustomField</name>
 	</types>
-	<version>60.0</version>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoFlowBonificacaoDeDiarias</members>
+		<members>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</members>
+		<name>Flow</name>
+	</types>
+	<version>62.0</version>
 </Package>
