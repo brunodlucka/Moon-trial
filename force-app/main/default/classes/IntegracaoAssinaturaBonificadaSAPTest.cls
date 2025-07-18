@@ -10,6 +10,8 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
         insert opp;
 
         Product2 basico = TestUtils.criarProdutoBasicoDuplo();
+        basico.Name = 'Tranquilidade Duplo';
+        basico.ProductCode = 'TRANQUILIDADEDUPLO';
         insert basico;
 
         PricebookEntry entrada = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), basico, 200.0);
@@ -20,6 +22,7 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
 
         Cupom__c cupom = new Cupom__c();
         cupom.Qntde_desconto__c = 100;
+        cupom.ProdutosPermitidos__c = 'Tranquilidade Duplo;Taxa de Adesão';
         insert cupom;
 
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, QuotePickListsValues.ADICAO_DE_DIARIAS, false);

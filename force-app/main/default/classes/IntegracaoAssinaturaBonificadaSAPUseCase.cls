@@ -6,11 +6,11 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
     Map<Id, Case> casosAntigosMap;
     public final String BONIFICACAO = 'Bonificação de Diárias';
 
-    private Set<Id> assinaturasIds;
+    private Map<Id, String> centroDeCustoPorAssinaturaMap;
     private List<SBQQ__QuoteLine__c> linhasParaAtualizar;
-    
-    public IntegracaoAssinaturaBonificadaSAPUseCase(Set<Id> assinaturasIds) {
-        this.assinaturasIds = assinaturasIds;
+
+    public IntegracaoAssinaturaBonificadaSAPUseCase(Map<Id, String> centroDeCustoPorAssinaturaMap) {
+        this.centroDeCustoPorAssinaturaMap = centroDeCustoPorAssinaturaMap;
     }
     
     public IntegracaoAssinaturaBonificadaSAPUseCase(List<Case> casos, Map<Id, Case> casosAntigosMap) {
@@ -20,24 +20,25 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
 
     public void executar() {
 
-        Set<Id> assinaturasIds = new Set<Id>();
+        Map<Id, String> centroDeCustoPorAssinaturaMap = new Map<Id, String>();
 
         for (Case caso : casos) {
             if(assinaturaBonificadaCriada(caso)){
-                assinaturasIds.add(caso.Assinatura_Gerada__c);
+                centroDeCustoPorAssinaturaMap.put(caso.Assinatura_Gerada__c, caso.Centro_de_Custo__c);
             }
         }
-
-        if(assinaturasIds.size() > 0) System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(assinaturasIds));
+        
+        if(centroDeCustoPorAssinaturaMap.size() > 0) System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(centroDeCustoPorAssinaturaMap));
     }
 
     public void execute(QueueableContext context) {
-        criarParcelaoSAP(this.assinaturasIds);
+        criarParcelaoSAP(this.centroDeCustoPorAssinaturaMap);
         System.attachFinalizer(this);
     }
 
-    public void criarParcelaoSAP(Set<Id> assinaturasIds){
+    public void criarParcelaoSAP(Map<Id, String> centroDeCustoPorAssinaturaMap){
 
+        Set<Id> assinaturasIds = centroDeCustoPorAssinaturaMap.keySet();
         linhasParaAtualizar = new List<SBQQ__QuoteLine__c>();
 
         Log log = new Log();
@@ -50,9 +51,9 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         List<SBQQ__Subscription__c> assinaturas = subscriptionRepo.obterPorId(assinaturasIds);
 
         if (!contratosGuardaChuvaCriados(assinaturas)) {
-            System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(assinaturasIds));
+            System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(centroDeCustoPorAssinaturaMap));
         } else {
-
+            
             List<Asset> ativos = ativosRepo.obterPor(new List<Id>(assinaturasIds));
     
             Map<Id, List<Asset>> assinaturaAtivosMap = new Map<Id, List<Asset>>();
@@ -113,7 +114,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         item.CostingCode2       = sub.SBQQ__Product__r.Categoria_SAP__c;
         item.AgreementNo        = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
         item.U_TypeId           = '1';
-        item.CostingCode        = codeSAP.VendaCostingCode__c;
+        item.CostingCode        = popularCostingCode(sub.Id);
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
 
         return parcela;
@@ -163,6 +164,29 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         }
 
         return true;
+    }
+
+    private String popularCostingCode(Id assinaturaId) {
+
+        String centroDeCusto = this.centroDeCustoPorAssinaturaMap.get(assinaturaId);
+        String costingCode;
+
+        switch on centroDeCusto {
+            when 'GMK' {
+                costingCode = codeSAP.AquisicaoDeClienteCostingCode__c;
+            }
+            when 'GRC' {
+                costingCode = codeSAP.RetencaoCostingCode__c;
+            }
+            when 'GVE' {
+                costingCode = codeSAP.VendaInternaCostingCode__c;
+            }
+            when else {
+                costingCode = codeSAP.VendaCostingCode__c;
+            }
+        }
+
+        return costingCode;
     }
 
     public void execute(System.FinalizerContext context){

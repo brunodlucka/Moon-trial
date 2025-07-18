@@ -21,6 +21,7 @@
         <field>MotivoDaBonificacao__c</field>
         <field>VigenciaBonificacao__c</field>
         <field>QuantidadeDeDiariasBonificadas__c</field>
+        <field>Centro_de_Custo__c</field>
         <field>Product</field>
         <field>Description</field>
     </approvalPageFields>
