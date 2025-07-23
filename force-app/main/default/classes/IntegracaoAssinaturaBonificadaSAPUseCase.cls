@@ -6,10 +6,10 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
     Map<Id, Case> casosAntigosMap;
     public final String BONIFICACAO = 'Bonificação de Diárias';
 
-    private Map<Id, String> centroDeCustoPorAssinaturaMap;
+    private Map<Id, Case> centroDeCustoPorAssinaturaMap;
     private List<SBQQ__QuoteLine__c> linhasParaAtualizar;
 
-    public IntegracaoAssinaturaBonificadaSAPUseCase(Map<Id, String> centroDeCustoPorAssinaturaMap) {
+    public IntegracaoAssinaturaBonificadaSAPUseCase(Map<Id, Case> centroDeCustoPorAssinaturaMap) {
         this.centroDeCustoPorAssinaturaMap = centroDeCustoPorAssinaturaMap;
     }
     
@@ -20,11 +20,11 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
 
     public void executar() {
 
-        Map<Id, String> centroDeCustoPorAssinaturaMap = new Map<Id, String>();
+        Map<Id, Case> centroDeCustoPorAssinaturaMap = new Map<Id, Case>();
 
         for (Case caso : casos) {
             if(assinaturaBonificadaCriada(caso)){
-                centroDeCustoPorAssinaturaMap.put(caso.Assinatura_Gerada__c, caso.Centro_de_Custo__c);
+                centroDeCustoPorAssinaturaMap.put(caso.Assinatura_Gerada__c, caso);
             }
         }
         
@@ -36,7 +36,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         System.attachFinalizer(this);
     }
 
-    public void criarParcelaoSAP(Map<Id, String> centroDeCustoPorAssinaturaMap){
+    public void criarParcelaoSAP(Map<Id, Case> centroDeCustoPorAssinaturaMap){
 
         Set<Id> assinaturasIds = centroDeCustoPorAssinaturaMap.keySet();
         linhasParaAtualizar = new List<SBQQ__QuoteLine__c>();
@@ -168,22 +168,18 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
 
     private String popularCostingCode(Id assinaturaId) {
 
-        String centroDeCusto = this.centroDeCustoPorAssinaturaMap.get(assinaturaId);
+        String centroDeCusto = this.centroDeCustoPorAssinaturaMap.get(assinaturaId).Centro_de_Custo__c;
+        String motivoDaBonificacao = this.centroDeCustoPorAssinaturaMap.get(assinaturaId).MotivoDaBonificacao__c;
         String costingCode;
 
-        switch on centroDeCusto {
-            when 'GMK' {
-                costingCode = codeSAP.AquisicaoDeClienteCostingCode__c;
-            }
-            when 'GRC' {
-                costingCode = codeSAP.RetencaoCostingCode__c;
-            }
-            when 'GVE' {
-                costingCode = codeSAP.VendaInternaCostingCode__c;
-            }
-            when else {
-                costingCode = codeSAP.VendaCostingCode__c;
-            }
+        if (motivoDaBonificacao == CasePickListsValues.BONIFICADAS_PROMOCAO || centroDeCusto == 'GVE') {
+            costingCode = codeSAP.VendaInternaCostingCode__c;
+        } else if (motivoDaBonificacao == CasePickListsValues.BONIFICADAS_RETENCAO || centroDeCusto == 'GRC') {
+            costingCode = codeSAP.RetencaoCostingCode__c;
+        } else if (centroDeCusto == 'GMK') {
+            costingCode = codeSAP.AquisicaoDeClienteCostingCode__c;
+        } else {
+            costingCode = codeSAP.VendaCostingCode__c;
         }
 
         return costingCode;

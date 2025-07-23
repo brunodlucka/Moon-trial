@@ -83,5 +83,10 @@ public class CasePickListsValues {
     public static final String FORMA_PAGTO_BOLETO = 'Boleto';
     public static final String FORMA_PAGTO_CARTAO_DE_CREDITO = 'Cartão de crédito';
     public static final String FORMA_PAGTO_DEBITO_EM_CONTA = 'Débito em conta';
-    // Forma_de_pagamento__c    
+    // Forma_de_pagamento__c
+    
+    // MotivoDaBonificacao__c
+    public static final String BONIFICADAS_PROMOCAO = 'Diárias bonificadas Promoção';
+    public static final String BONIFICADAS_RETENCAO = 'Diárias bonificadas retenção';
+    // MotivoDaBonificacao__c
 }
