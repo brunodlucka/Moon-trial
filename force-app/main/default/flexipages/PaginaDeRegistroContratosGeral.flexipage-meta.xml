@@ -952,8 +952,6 @@
                     <name>tabs</name>
                     <value>Facet-0889dc2d-95a2-4207-8cec-d8463b1def37</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:tabset</componentName>
-                <identifier>flexipage_tabset</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
