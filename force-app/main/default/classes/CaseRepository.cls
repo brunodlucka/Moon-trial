@@ -297,7 +297,8 @@
                                 Assunto__r.Name,
                                 Assinatura_Gerada__r.SBQQ__RenewalQuantity__c
                             FROM Case 
-                            WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
+                            WHERE Assinatura_Gerada__c =: assinaturaGeradaId
+                            AND Assunto__r.Id_externo__c != 'AS-0100'
                             LIMIT 1];
 
         if (!casos.isEmpty()) return casos[0];

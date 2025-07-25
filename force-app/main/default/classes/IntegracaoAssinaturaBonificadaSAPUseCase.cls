@@ -172,7 +172,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         String motivoDaBonificacao = this.centroDeCustoPorAssinaturaMap.get(assinaturaId).MotivoDaBonificacao__c;
         String costingCode;
 
-        if (motivoDaBonificacao == CasePickListsValues.BONIFICADAS_PROMOCAO || centroDeCusto == 'GVE') {
+        if (motivoDaBonificacao == CasePickListsValues.BONIFICADAS_PROMOCAO || motivoDaBonificacao == CasePickListsValues.BONIFICADAS_INDICACAO || centroDeCusto == 'GVE') {
             costingCode = codeSAP.VendaInternaCostingCode__c;
         } else if (motivoDaBonificacao == CasePickListsValues.BONIFICADAS_RETENCAO || centroDeCusto == 'GRC') {
             costingCode = codeSAP.RetencaoCostingCode__c;

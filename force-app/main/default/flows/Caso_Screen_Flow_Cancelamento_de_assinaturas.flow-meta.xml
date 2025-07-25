@@ -24,7 +24,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculadoraCancelamentoController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -58,7 +57,7 @@
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
         <locationX>710</locationX>
-        <locationY>1946</locationY>
+        <locationY>2054</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -84,7 +83,6 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -108,7 +106,6 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -509,7 +506,7 @@
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
         <locationX>710</locationX>
-        <locationY>2054</locationY>
+        <locationY>2162</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -554,7 +551,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
+                <targetReference>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</targetReference>
             </connector>
             <label>Efetuar Cancelamento</label>
         </rules>
@@ -1086,7 +1083,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
         <locationX>842</locationX>
-        <locationY>2162</locationY>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1103,7 +1100,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
         <locationX>578</locationX>
-        <locationY>2162</locationY>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1302,6 +1299,28 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>caso</name>
             <value>
                 <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</name>
+        <label>Efetuar cancelamento de assinaturas e ativos bonificados</label>
+        <locationX>710</locationX>
+        <locationY>1946</locationY>
+        <connector>
+            <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
+        </connector>
+        <flowName>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</flowName>
+        <inputAssignments>
+            <name>casoDeCancelamento</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>quantidadeAssinaturasAtivas</name>
+            <value>
+                <elementReference>varCountAssinaturasAtivas</elementReference>
             </value>
         </inputAssignments>
     </subflows>

@@ -3,6 +3,12 @@
 	<types>
 		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
 		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>CalculadoraCancelamentoUseCase</members>
+		<members>CalculadoraCancelamentoUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -25,6 +31,7 @@
 	<types>
 		<members>CasoFlowBonificacaoDeDiarias</members>
 		<members>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</members>
+		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
 		<name>Flow</name>
 	</types>
 	<version>62.0</version>

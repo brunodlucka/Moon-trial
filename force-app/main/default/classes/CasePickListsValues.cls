@@ -88,5 +88,6 @@ public class CasePickListsValues {
     // MotivoDaBonificacao__c
     public static final String BONIFICADAS_PROMOCAO = 'Diárias bonificadas Promoção';
     public static final String BONIFICADAS_RETENCAO = 'Diárias bonificadas retenção';
+    public static final String BONIFICADAS_INDICACAO = 'Diárias indicação amigos';
     // MotivoDaBonificacao__c
 }
