@@ -244,6 +244,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Inventario__c</fieldItem>
+                <identifier>RecordInventario_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.PrazoDePagamento__c</fieldItem>
                 <identifier>RecordPrazoDePagamento_cField</identifier>
             </fieldInstance>

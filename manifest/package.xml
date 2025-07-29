@@ -1,38 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
-		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
-		<members>CalculadoraCancelamentoUseCase</members>
-		<members>CalculadoraCancelamentoUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.ProcessoDeAprovacaoDeBonificacaoV2</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>Case.Centro_de_Custo__c</members>
-		<members>Case.Cliente_Indicado__c</members>
-		<members>Case.MotivoDaBonificacao__c</members>
-		<members>ParametrosSAP__mdt.AquisicaoDeClienteCostingCode__c</members>
-		<members>ParametrosSAP__mdt.RetencaoCostingCode__c</members>
-		<members>ParametrosSAP__mdt.VendaInternaCostingCode__c</members>
+		<members>ItensHotelaria__c.Inventario__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<members>PaginaDeRegistroContratosGeral</members>
 		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>CasoFlowBonificacaoDeDiarias</members>
-		<members>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</members>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<name>Flow</name>
 	</types>
 	<version>62.0</version>
 </Package>
