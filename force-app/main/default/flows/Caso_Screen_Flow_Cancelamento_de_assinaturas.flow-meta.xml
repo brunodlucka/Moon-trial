@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
         <name>Calculadora_de_cancelamento_de_assinaturas</name>
         <label>Calculadora de cancelamento de assinaturas</label>
@@ -24,6 +24,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculadoraCancelamentoController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -57,7 +58,7 @@
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
         <locationX>710</locationX>
-        <locationY>2054</locationY>
+        <locationY>1946</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -83,6 +84,7 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -106,6 +108,7 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -262,251 +265,11 @@
             <targetReference>Loop_nas_assinaturas_selecionadas</targetReference>
         </connector>
     </assignments>
-    <choices>
-        <name>optionAcaoRecuperacaoInadimplencia</name>
-        <choiceText>Ação de Recuperação Inadimplência</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Ação de Recuperação Inadimplência</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionAjusteMigracao</name>
-        <choiceText>Ajuste migração</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Ajuste migração</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionCadastroSemAutorizacaoDoCliente</name>
-        <choiceText>Cadastro sem autorização do cliente</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Cadastro sem autorização do cliente</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionCancelamentoJaSolicitadoENaoRealizado</name>
-        <choiceText>Cancelamento já solicitado e não realizado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Cancelamento já solicitado e não realizado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionComunicadoDeObito</name>
-        <choiceText>Comunicado de óbito</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Comunicado de óbito</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionContencaoDeGastos</name>
-        <choiceText>Contenção de gastos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Contenção de gastos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDecisaoJudicial</name>
-        <choiceText>Decisão judicial</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Decisão judicial</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesconheceAquisicao</name>
-        <choiceText>Desconhece a aquisição</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desconhece a aquisição</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesempregado</name>
-        <choiceText>Desempregado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desempregado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesistenciaDentro7Dias</name>
-        <choiceText>Desistência dentro 7 dias</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desistência dentro 7 dias</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDiariaAvulsa</name>
-        <choiceText>&lt;span style=&quot;background-color: rgb(255, 255, 255); font-family: Arial; color: rgb(0, 0, 0);&quot;&gt;Desistência diária avulsa&lt;/span&gt;</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desistência diária avulsa</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDificuldadeDeContatoComACentral</name>
-        <choiceText>Dificuldade de contato com a central</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Dificuldade de contato com a central</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDificuldadesFinanceiras</name>
-        <choiceText>Dificuldades financeiras</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Dificuldades financeiras</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDuplicidadeDivergenciaDeValores</name>
-        <choiceText>Duplicidade / Divergência de valores</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Duplicidade / Divergência de valores</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionErroNoCadastramentoDaProposta</name>
-        <choiceText>Erro no cadastramento da proposta</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Erro no cadastramento da proposta</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionInadimplenciaIndevida</name>
-        <choiceText>Inadimplência indevida</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Inadimplência indevida</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionIndisponibilidadeDeHoteis</name>
-        <choiceText>Indisponibilidade de hotéis</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Indisponibilidade de hotéis</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionInformacoesIncorretasNaVenda</name>
-        <choiceText>Informações incorretas na venda</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Informações incorretas na venda</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoConcordaComAMudancaParaOsNovosPlanos</name>
-        <choiceText>Não concorda com a mudança para os novos planos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não concorda com a mudança para os novos planos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoPretendeViajarNosProximosMeses</name>
-        <choiceText>Não pretende viajar nos próximos meses</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não pretende viajar nos próximos meses</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoRecebeBoletoOuDebitoNaoEfetuado</name>
-        <choiceText>Não recebe boleto ou débito não efetuado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não recebe boleto ou débito não efetuado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionPlanoAcionista</name>
-        <choiceText>Plano acionista</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Plano acionista</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionPlanoFuncional</name>
-        <choiceText>Plano funcional</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Plano funcional</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionProblemaNoAtendimentoDaMontreal</name>
-        <choiceText>Problema no atendimento da Montreal</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Problema no atendimento da Montreal</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionProblemasDeSaude</name>
-        <choiceText>Problemas de saúde</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Problemas de saúde</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionQualidadeDosHoteis</name>
-        <choiceText>Qualidade dos hotéis</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Qualidade dos hotéis</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionQuartosInferioresParaClientesMontreal</name>
-        <choiceText>Quartos inferiores para clientes montreal</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Quartos inferiores para clientes montreal</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionRenovacaoComValoresAltos</name>
-        <choiceText>Renovação com valores altos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Renovação com valores altos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionSuspeitaDeFraude</name>
-        <choiceText>Suspeita de fraude</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Suspeita de fraude</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionTarifaBalcaoMaisVantajosa</name>
-        <choiceText>Tarifa balcão mais vantajosa</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Tarifa balcão mais vantajosa</stringValue>
-        </value>
-    </choices>
     <decisions>
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
         <locationX>710</locationX>
-        <locationY>2162</locationY>
+        <locationY>2054</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -551,7 +314,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</targetReference>
+                <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
             </connector>
             <label>Efetuar Cancelamento</label>
         </rules>
@@ -683,7 +446,10 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>18/03/2025 - Pedro Cha
+    <description>29/07/25 - Otavio Passarelli
+Substituição dos elementos individuais de Choice por um único elemento Picklist Choice Set pegando os valores do campo &quot;Motivo do cancelamento&quot; direto do objeto Case, evitando que seja necessário fazer manutenção no Flow quando os valores do campo mudarem.
+
+18/03/2025 - Pedro Cha
 
 Adição de novo subflow (Reversão de Cancelamento de Assinatura), vide US9069.
 
@@ -702,6 +468,14 @@ Limpando ListModel da calculadora antes do loop e alterando a forma da chamada d
 13/09/2023 - Leonardo Barão
 
 Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas de uma conta. Utilizado pela ação &quot;Cancelar_Assinaturas&quot; do objeto Caso.</description>
+    <dynamicChoiceSets>
+        <name>optionsMotivoCancelamento</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Motivo_do_cancelamento__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
         <description>Formula utilizada para armazenar o texto do tipo de cancelamento (cancelamento parcial ou cancelamento total).</description>
@@ -1083,7 +857,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
         <locationX>842</locationX>
-        <locationY>2270</locationY>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1100,7 +874,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
         <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1148,36 +922,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Motivo_do_cancelamento_custom</name>
-                    <choiceReferences>optionAcaoRecuperacaoInadimplencia</choiceReferences>
-                    <choiceReferences>optionAjusteMigracao</choiceReferences>
-                    <choiceReferences>optionCadastroSemAutorizacaoDoCliente</choiceReferences>
-                    <choiceReferences>optionCancelamentoJaSolicitadoENaoRealizado</choiceReferences>
-                    <choiceReferences>optionComunicadoDeObito</choiceReferences>
-                    <choiceReferences>optionContencaoDeGastos</choiceReferences>
-                    <choiceReferences>optionDecisaoJudicial</choiceReferences>
-                    <choiceReferences>optionDesconheceAquisicao</choiceReferences>
-                    <choiceReferences>optionDesempregado</choiceReferences>
-                    <choiceReferences>optionDesistenciaDentro7Dias</choiceReferences>
-                    <choiceReferences>optionDiariaAvulsa</choiceReferences>
-                    <choiceReferences>optionDificuldadeDeContatoComACentral</choiceReferences>
-                    <choiceReferences>optionDificuldadesFinanceiras</choiceReferences>
-                    <choiceReferences>optionDuplicidadeDivergenciaDeValores</choiceReferences>
-                    <choiceReferences>optionErroNoCadastramentoDaProposta</choiceReferences>
-                    <choiceReferences>optionInadimplenciaIndevida</choiceReferences>
-                    <choiceReferences>optionIndisponibilidadeDeHoteis</choiceReferences>
-                    <choiceReferences>optionInformacoesIncorretasNaVenda</choiceReferences>
-                    <choiceReferences>optionNaoConcordaComAMudancaParaOsNovosPlanos</choiceReferences>
-                    <choiceReferences>optionNaoPretendeViajarNosProximosMeses</choiceReferences>
-                    <choiceReferences>optionNaoRecebeBoletoOuDebitoNaoEfetuado</choiceReferences>
-                    <choiceReferences>optionPlanoAcionista</choiceReferences>
-                    <choiceReferences>optionPlanoFuncional</choiceReferences>
-                    <choiceReferences>optionProblemaNoAtendimentoDaMontreal</choiceReferences>
-                    <choiceReferences>optionProblemasDeSaude</choiceReferences>
-                    <choiceReferences>optionQualidadeDosHoteis</choiceReferences>
-                    <choiceReferences>optionQuartosInferioresParaClientesMontreal</choiceReferences>
-                    <choiceReferences>optionRenovacaoComValoresAltos</choiceReferences>
-                    <choiceReferences>optionSuspeitaDeFraude</choiceReferences>
-                    <choiceReferences>optionTarifaBalcaoMaisVantajosa</choiceReferences>
+                    <choiceReferences>optionsMotivoCancelamento</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Motivo do cancelamento</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1299,28 +1044,6 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>caso</name>
             <value>
                 <elementReference>recordId</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</name>
-        <label>Efetuar cancelamento de assinaturas e ativos bonificados</label>
-        <locationX>710</locationX>
-        <locationY>1946</locationY>
-        <connector>
-            <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
-        </connector>
-        <flowName>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</flowName>
-        <inputAssignments>
-            <name>casoDeCancelamento</name>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>quantidadeAssinaturasAtivas</name>
-            <value>
-                <elementReference>varCountAssinaturasAtivas</elementReference>
             </value>
         </inputAssignments>
     </subflows>
