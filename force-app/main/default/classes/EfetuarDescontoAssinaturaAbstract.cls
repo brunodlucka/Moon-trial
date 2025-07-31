@@ -78,12 +78,15 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         String consultaUrl = String.format('status=paid+AND+subscription_id={0}+AND+created_at%3E={1}', new String[] { assinaturaVindiId, dataEmissao });
         FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.consultarFaturasVindi(consultaUrl);
 
+        System.debug('[preencheCiclosPagosVindi] billResponse --> ' + billResponse);
+
         for (FaturaVindiCallout.Bill bill : billResponse.bills) {
             for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
                 if (produtoExistente(billItem, this.assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c) ||
                     (String.isNotEmpty(idVindiItemAssinaturaMigrada) && produtoExistente(billItem, idVindiItemAssinaturaMigrada))) {
 
                     if (billItem.discount == null) {
+                        System.debug('[preencheCiclosPagosVindi] FOR INCREMENTOU CICLO billItem --> ' + billItem);
                         this.ciclosPagos++;
                     }
                 }
@@ -92,10 +95,19 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     }
 
     private Boolean verificaPossibilidadeDeDesconto() {
+
+        System.debug('<<<<<<<<< verificaPossibilidadeDeDesconto >>>>>>>>');
+        
         Decimal ciclosParaUtilizacao = this.ciclosDescontados;
         ParcelinhaSAPCallout.ParcelinhaResponse response = this.parcelinhaSAPCallout.obterParcelinhas(this.assinatura.SBQQ__QuoteLine__r.DocEntry__c);
 
+        System.debug('ciclosParaUtilizacao --> ' + ciclosParaUtilizacao);
+        System.debug('response --> ' + response);
+
         if (response != null && !response.value.isEmpty()) {
+
+            System.debug('<<<<< [verificaPossibilidadeDeDesconto] PRIMEIRO IF >>>>');
+
             // parcela unica
             if (response.value.size() == 1 && response.value[0].DocTotal == response.value[0].InsTotal) {
                 if (response.value[0].DocTotal - response.value[0].PaidToDate >= this.valorTotalDesconto) {
@@ -107,15 +119,24 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
             
             Integer indexParcelinha = 0;
 
+            System.debug('[verificaPossibilidadeDeDesconto] this.ciclosPagos --> ' + this.ciclosPagos);
+
             // checagem de parcelinhas
             for (ParcelinhaSAPCallout.Parcelinha parcelinha : response.value) {
+
+                System.debug('[verificaPossibilidadeDeDesconto] FOR parcelinha --> ' + parcelinha);
+                System.debug('[verificaPossibilidadeDeDesconto] FOR indexParcelinha --> ' + indexParcelinha);
+                
+
                 if (indexParcelinha >= this.ciclosPagos) {
                     String dataPadrao = parcelinha.DueDate.substring(0, 4) + '-' + parcelinha.DueDate.substring(4, 6) + '-' + parcelinha.DueDate.substring(6);
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
                     Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                    //if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
-                    if (saldoParcelinha > 0 && this.valorMensalDesconto <= saldoParcelinha) {
+                    System.debug('[verificaPossibilidadeDeDesconto] FOR saldoParcelinha --> ' + saldoParcelinha);
+                    System.debug('[verificaPossibilidadeDeDesconto] FOR this.valorMensalDesconto --> ' + this.valorMensalDesconto);
+
+                    if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() && this.valorMensalDesconto <= saldoParcelinha) {
                         ciclosParaUtilizacao--;
                         this.parcelinhasParaDescontar.put(parcelinha.InstlmntID, null);
                     } else {
@@ -126,11 +147,15 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
                     }
                 }
 
+                System.debug('[verificaPossibilidadeDeDesconto] FOR ciclosParaUtilizacao --> ' + ciclosParaUtilizacao);
+
                 indexParcelinha++;
 
                 if (ciclosParaUtilizacao == 0) { break; }
             }
         }
+
+        System.debug('[verificaPossibilidadeDeDesconto] APÓS FOR ciclosParaUtilizacao --> ' + ciclosParaUtilizacao);
 
         if (ciclosParaUtilizacao == 0) { return true; }
         
