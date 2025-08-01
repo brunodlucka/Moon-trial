@@ -303,8 +303,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Id_SAP__c</fieldItem>
-                <identifier>RecordId_SAP_cField</identifier>
+                <fieldItem>Record.PartnerCode__c</fieldItem>
+                <identifier>RecordPartnerCode_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-51c4ebea-6e6a-4c9b-a924-a9f8646a8fa1</name>
