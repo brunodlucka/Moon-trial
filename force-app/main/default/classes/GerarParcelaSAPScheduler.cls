@@ -51,7 +51,7 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
       );
 
       SBQQ__QuoteLine__c linhaCotacao = this.quoteLineRepo.obterPorId(
-        assinatura.SBQQ__OriginalQuoteLine__c
+        assinatura.SBQQ__QuoteLine__c
       );
 
       List<SBQQ__QuoteLine__c> linhasCotacao = new List<SBQQ__QuoteLine__c>{
@@ -65,6 +65,7 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
           this.log,
           this.token
         )
+        .habilitarConsultaDeParcelaCriada() // resolvi incluir essa alteração em vez de fazer um caso de uso diferente
         .iniciar();
 
       this.log.setCotacao(contrato.SBQQ__Quote__c);

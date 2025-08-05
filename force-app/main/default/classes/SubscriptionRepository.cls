@@ -619,12 +619,13 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__Quote__c,
         SBQQ__OriginalQuoteLine__c,
+        SBQQ__QuoteLine__c,
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Contract__c
       FROM SBQQ__Subscription__c
       WHERE
-        SBQQ__OriginalQuoteLine__r.DocEntry__c = NULL
+        SBQQ__QuoteLine__r.DocEntry__c = NULL
         AND SBQQ__EndDate__c >= 2023-01-15
         AND SBQQ__NetPrice__c != NULL
         AND SBQQ__NetPrice__c > 0

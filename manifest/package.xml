@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account.PartnerCode__c</members>
-		<name>CustomField</name>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>GerarParcelaSAPScheduler</members>
+		<members>GerarParcelaSAPSchedulerTest</members>
+		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>Pagina_de_registro_Conta_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<version>64.0</version>
+	<version>62.0</version>
 </Package>
