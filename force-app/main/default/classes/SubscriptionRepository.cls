@@ -625,13 +625,14 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__c
       FROM SBQQ__Subscription__c
       WHERE
-        SBQQ__QuoteLine__r.DocEntry__c = NULL
-        AND SBQQ__EndDate__c >= 2023-01-15
+        SBQQ__QuoteLine__c != NULL
+        AND SBQQ__QuoteLine__r.DocEntry__c = NULL
         AND SBQQ__NetPrice__c != NULL
         AND SBQQ__NetPrice__c > 0
-        AND SBQQ__StartDate__c > 2022-02-01
+        AND SBQQ__StartDate__c > 2024-01-01
         AND SBQQ__Contract__r.ID_Assinatura_SAP__c != NULL
         AND SBQQ__Product__r.SBQQ__SortOrder__c != null
+        AND Status__c = :SubscriptionPickListsValues.ATIVO
       ORDER BY SBQQ__StartDate__c
     ];
   }
