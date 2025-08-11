@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>VigenciaBonificacao__c</fullName>
-    <externalId>false</externalId>
     <label>Vigência Bonificação</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -9,6 +8,7 @@
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
+        <controllingField>MotivoDaBonificacao__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
@@ -27,6 +27,33 @@
                 <default>false</default>
                 <label>90</label>
             </value>
+            <value>
+                <fullName>365</fullName>
+                <default>false</default>
+                <label>12 meses</label>
+            </value>
         </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Diárias expiradas indevidamente</controllingFieldValue>
+            <controllingFieldValue>Diárias bonificadas retenção</controllingFieldValue>
+            <controllingFieldValue>Diárias indicação amigos</controllingFieldValue>
+            <valueName>30</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Diárias expiradas indevidamente</controllingFieldValue>
+            <controllingFieldValue>Diárias bonificadas retenção</controllingFieldValue>
+            <controllingFieldValue>Diárias indicação amigos</controllingFieldValue>
+            <valueName>60</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Diárias expiradas indevidamente</controllingFieldValue>
+            <controllingFieldValue>Diárias bonificadas retenção</controllingFieldValue>
+            <controllingFieldValue>Diárias indicação amigos</controllingFieldValue>
+            <valueName>90</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Diárias bonificadas Fideliza</controllingFieldValue>
+            <valueName>365</valueName>
+        </valueSettings>
     </valueSet>
 </CustomField>

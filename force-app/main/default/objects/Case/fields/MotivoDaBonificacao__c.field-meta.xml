@@ -34,14 +34,16 @@ Criado para a demanda 7577, campo para armazenas o motivo da bonificação de di
                 <label>Diárias bonificadas Fideliza</label>
             </value>
             <value>
-                <fullName>Diárias bonificadas Promoção</fullName>
-                <default>false</default>
-                <label>Diárias bonificadas Promoção</label>
-            </value>
-            <value>
                 <fullName>Diárias Bonificadas - Erro Operacional</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Diárias Bonificadas - Erro Operacional</label>
+            </value>
+            <value>
+                <fullName>Diárias bonificadas Promoção</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Diárias bonificadas Promoção</label>
             </value>
         </valueSetDefinition>
     </valueSet>
