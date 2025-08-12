@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Case.MotivoDaBonificacao__c</members>
-		<members>Case.VigenciaBonificacao__c</members>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>BuscaHoteisAtivosController</members>
+		<members>BuscaHoteisAtivosControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c.Novo_Hotel_Data_de_Fim__c</members>
+		<members>Administracao_Hotelaria__c.Novo_Hotel_Data_de_Inicio__c</members>
+		<members>Administracao_Hotelaria__c.Novo_Hotel__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>CasoFlowBonificacaoDeDiarias</members>
-		<name>Flow</name>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
 	</types>
 	<version>62.0</version>
 </Package>

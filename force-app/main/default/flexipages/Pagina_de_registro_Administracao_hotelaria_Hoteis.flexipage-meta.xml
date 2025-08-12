@@ -121,6 +121,24 @@
                 <identifier>RecordCidade_de_Alta_Demanda__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Novo_Hotel_Data_de_Inicio__c</fieldItem>
+                <identifier>RecordNovo_Hotel_Data_de_Inicio__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Novo_Hotel_Data_de_Fim__c</fieldItem>
+                <identifier>RecordNovo_Hotel_Data_de_Fim__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Novo_Hotel__c</fieldItem>
+                <identifier>RecordNovo_Hotel__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-d4f97128-873d-4d3b-8067-55e6c793be0f</name>
         <type>Facet</type>
     </flexiPageRegions>
