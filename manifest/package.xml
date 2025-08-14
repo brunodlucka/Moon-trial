@@ -1,42 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>EnvioDadosBoletoVindiUseCase</members>
-		<members>EnvioDadosBoletoVindiUseCaseTest</members>
-		<members>PaginaAceiteController</members>
-		<members>PaginaAceiteControllerTest</members>
-		<members>TestUtils</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Opportunity.OportunidadeAdesaoBoleto</members>
-		<members>Opportunity.Oportunidade_Reativacao_Boleto</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>SBQQ__Quote__c.Forma_de_Pagamento__c</members>
+		<members>Administracao_Hotelaria__c.LocalizacaoCidadeApoio__c</members>
+		<members>Administracao_Hotelaria__c.LocalizacaoCidade__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>txtAjudaBoleto</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>CasoScreenflowReativacaoDePlano</members>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<members>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</members>
-		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Opportunity</members>
-		<name>Workflow</name>
-	</types>
-	<version>62.0</version>
+	<version>64.0</version>
 </Package>
