@@ -26,7 +26,7 @@
             <assignToReference>assinaturaBonificadaId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Obter_Caso_de_Bonificacao_de_Diarias.Assinatura_Gerada__r.Id</elementReference>
+                <stringValue>{!Obter_Caso_de_Bonificacao_de_Diarias.Assinatura_Gerada__r.Id}</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -82,28 +82,83 @@
         </connector>
     </assignments>
     <decisions>
-        <name>Cliente_ainda_tera_assinaturas_ativas_apos_cancelamento</name>
-        <label>Cliente ainda terá assinaturas ativas após cancelamento?</label>
+        <description>Bypass temporário para resolver o TIMEOUT que está ocorrendo ao cancelar uma assinatura.</description>
+        <name>Bypass_temporario</name>
+        <label>Bypass temporário</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CancelamentoTotalSendoEfetuado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Bypass</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>bypass</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CancelamentoTotalSendoEfetuado</name>
+        <label>Cancelamento Total Sendo Efetuado?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
-            <name>PossuiApenasUmaAssinaturaAtiva</name>
+            <name>CancelamentoTotalSendoEfetuadoSim</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>quantidadeAssinaturasAtivas</leftValueReference>
+                <leftValueReference>cancelamentoTotal</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <numberValue>1.0</numberValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Atribuir_Id_da_Conta</targetReference>
             </connector>
-            <label>Não</label>
+            <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>ExisteCasoDeBonificaoDeDiarias</name>
+        <label>Existe Caso de Bonificação de Diárias?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ExisteCasoDeBonificaoDeDiariasSim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Caso_de_Bonificacao_de_Diarias</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atribuir_Id_da_assinatura_bonificada_para_cancelamento</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>Bypass temporário para resolver o TIMEOUT que está ocorrendo ao cancelar uma assinatura.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>cancelamentoTotal</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+({!quantidadeAssinaturasAtivas} - {!quantidadeDeAssinaturasSelecionadas}) = 0, 
+true, 
+false
+)</expression>
+    </formulas>
     <interviewLabel>Caso - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Subflow - Cancelamento de Assinaturas e Ativos Bonificados</label>
     <loops>
@@ -188,7 +243,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Atribuir_Id_da_assinatura_bonificada_para_cancelamento</targetReference>
+            <targetReference>ExisteCasoDeBonificaoDeDiarias</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -230,7 +285,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Cliente_ainda_tera_assinaturas_ativas_apos_cancelamento</targetReference>
+            <targetReference>Bypass_temporario</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -248,6 +303,13 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Asset</objectType>
+    </variables>
+    <variables>
+        <name>Bypass</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>casoDeCancelamento</name>
@@ -274,5 +336,13 @@
         <value>
             <numberValue>0.0</numberValue>
         </value>
+    </variables>
+    <variables>
+        <name>quantidadeDeAssinaturasSelecionadas</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>1</scale>
     </variables>
 </Flow>

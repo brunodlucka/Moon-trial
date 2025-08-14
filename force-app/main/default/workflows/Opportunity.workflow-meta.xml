@@ -21,10 +21,40 @@
         <reevaluateOnChange>false</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
-        <fullName>Atualizar_Fase_para_Fechado_Ganho</fullName>
+        <fullName>AtualizarCarenciaBoleto</fullName>
+        <field>Carencia__c</field>
+        <literalValue>6 parcelas</literalValue>
+        <name>Atualizar Carência - Boleto</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarCarenciaReativacaoBoleto</fullName>
+        <field>Carencia__c</field>
+        <literalValue>6 parcelas</literalValue>
+        <name>Atualizar Carência - Reativação Boleto</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarFaseFechadoGanho</fullName>
         <field>StageName</field>
         <literalValue>Fechado Ganho</literalValue>
         <name>Atualizar Fase para Fechado Ganho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarFaseValidacaoBancaria</fullName>
+        <field>StageName</field>
+        <literalValue>Validação de Dados Bancários</literalValue>
+        <name>Atualizar Fase para Validação Bancária</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>
@@ -41,10 +71,10 @@
         <reevaluateOnChange>true</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
-        <fullName>Atualizar_Fase_para_Validacao_de_Dados_B</fullName>
+        <fullName>Atualizar_Fase_para_Validacao_bancaria</fullName>
         <field>StageName</field>
         <literalValue>Validação de Dados Bancários</literalValue>
-        <name>Atualizar Fase para Validação de Dados B</name>
+        <name>Atualizar Fase para Validação bancária</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>
@@ -109,56 +139,6 @@
         <operation>Literal</operation>
         <protected>false</protected>
         <reevaluateOnChange>false</reevaluateOnChange>
-    </fieldUpdates>
-    <fieldUpdates>
-        <fullName>Desmarcar_Em_Analise_de_Credito</fullName>
-        <field>Em_Analise_de_Credito__c</field>
-        <literalValue>0</literalValue>
-        <name>Desmarcar Em Analise de Credito</name>
-        <notifyAssignee>false</notifyAssignee>
-        <operation>Literal</operation>
-        <protected>false</protected>
-        <reevaluateOnChange>false</reevaluateOnChange>
-    </fieldUpdates>
-    <fieldUpdates>
-        <fullName>Desmarcar_Em_Analise_de_Credito_Rejeicao</fullName>
-        <field>Em_Analise_de_Credito__c</field>
-        <literalValue>0</literalValue>
-        <name>Desmarcar Em Analise de Credito</name>
-        <notifyAssignee>false</notifyAssignee>
-        <operation>Literal</operation>
-        <protected>false</protected>
-        <reevaluateOnChange>false</reevaluateOnChange>
-    </fieldUpdates>
-    <fieldUpdates>
-        <fullName>Desmarcar_Em_Analise_de_Credito_cred</fullName>
-        <field>Em_Analise_de_Credito__c</field>
-        <literalValue>0</literalValue>
-        <name>Desmarcar Em Analise de Credito</name>
-        <notifyAssignee>false</notifyAssignee>
-        <operation>Literal</operation>
-        <protected>false</protected>
-        <reevaluateOnChange>true</reevaluateOnChange>
-    </fieldUpdates>
-    <fieldUpdates>
-        <fullName>Desmarcar_Em_Analise_de_Credito_credito</fullName>
-        <field>Em_Analise_de_Credito__c</field>
-        <literalValue>0</literalValue>
-        <name>Desmarcar Em Analise de Credito</name>
-        <notifyAssignee>false</notifyAssignee>
-        <operation>Literal</operation>
-        <protected>false</protected>
-        <reevaluateOnChange>true</reevaluateOnChange>
-    </fieldUpdates>
-    <fieldUpdates>
-        <fullName>Desmarcar_checkbox_Em_Analise_de_Credito</fullName>
-        <field>Em_Analise_de_Credito__c</field>
-        <literalValue>0</literalValue>
-        <name>Desmarcar checkbox Em Análise de Crédito</name>
-        <notifyAssignee>false</notifyAssignee>
-        <operation>Literal</operation>
-        <protected>false</protected>
-        <reevaluateOnChange>true</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
         <fullName>Fechado_Ganho</fullName>

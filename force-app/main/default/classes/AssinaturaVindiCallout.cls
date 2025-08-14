@@ -270,11 +270,11 @@
       this.payment_profile = payment_profile;
       this.plan_id = ConfiguracaoEmpresaUtils.obterPlanIdVindi();
 
+      Date dataDeVencimento = Date.valueOf(quote.SBQQ__Opportunity2__r.Data_de_Vencimento__c);
+
       if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO) {
         if (quote.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO) { this.payment_method_code = VindiUtils.CASH_CODE; }
         else { this.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE; }
-
-        Date dataDeVencimento = Date.valueOf(quote.SBQQ__Opportunity2__r.Data_de_Vencimento__c);
 
         if (dataDeVencimento == System.today()) {
           this.start_at = '';
@@ -291,6 +291,12 @@
         this.payment_method_code = VindiUtils.CASH_CODE;
       } else {
         this.payment_method_code = VindiUtils.BOLETO_CODE;
+        
+        if (dataDeVencimento == System.today()) {
+          this.start_at = '';
+        } else {
+          this.start_at = obterDataVencimento(quote);
+        }
       }
 
       this.customer_id = conta.id_Vindi__c;

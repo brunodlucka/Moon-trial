@@ -30,8 +30,8 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acao_EnviarParaAprovacaoSincrono</name>
@@ -63,8 +63,8 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>60.0</apiVersion>
     <constants>
@@ -118,7 +118,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>09/05/2024 - Leonardo Araujo
+    <description>30/07/2025 - Pedro Cha
+Feito incremento na fórmula de processo de aprovação para comportar a forma de pagamento &apos;Boleto&apos;.
+
+09/05/2024 - Leonardo Araujo
 Removidas as referências ao campo &quot;Em análise de crédito&quot;.
 
 12/12/2023 - Leonardo Barão
@@ -155,7 +158,9 @@ Apenas foi adicionado o processo de Upgrade.</description>
 			&quot;PIX&quot;, 
 			&quot;OportunidadeAdesaoPIX&quot;,
 			&quot;BB Realiza&quot;,
-			&quot;OportunidadeAdesaoBBRealiza&quot;,			
+			&quot;OportunidadeAdesaoBBRealiza&quot;,
+                         &quot;Boleto&quot;,
+			&quot;OportunidadeAdesaoBoleto&quot;,			
 			&quot;&quot; 
 			), 
 	&quot;Adição de Diárias&quot;, 
@@ -193,7 +198,9 @@ Apenas foi adicionado o processo de Upgrade.</description>
 			&quot;PIX&quot;, 
 			&quot;OportunidadeReativacaoPIX&quot;, 
 			&quot;BB Realiza&quot;, 
-			&quot;OportunidadeReativacaoBBRealiza&quot;, 			
+			&quot;OportunidadeReativacaoBBRealiza&quot;, 
+                        &quot;Boleto&quot;,
+			&quot;Oportunidade_Reativacao_Boleto&quot;,			
 			&quot;&quot; 
 			), 
 	&quot;Oportunidade_Antecipacao_de_Renovacao&quot;

@@ -47,6 +47,9 @@ public without sharing class PaginaAceiteController {
             when 'BB Realiza' {
                 return new EnvioDadosBBRealizaVindiUseCase(parametros);
             }
+            when 'Boleto' {
+                return new EnvioDadosBoletoVindiUseCase(parametros);
+            }
             when else {		  
                 return new EnvioDadosDebitoContaVindiUseCase(parametros);
             }

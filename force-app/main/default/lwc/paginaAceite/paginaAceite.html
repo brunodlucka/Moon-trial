@@ -218,6 +218,15 @@
                         </lightning-input>
                     </div>
                 </div>
+                <div if:true={mostrarTelaPagamentoBoleto}>
+                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
+                        onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
+                    </lightning-input>
+                    <div class="slds-m-left_xx-small">
+                        <lightning-formatted-text value="O boleto será enviado na data escolhida." ></lightning-formatted-text>
+                    </div>
+                </div>
             </lightning-accordion-section>
         </lightning-accordion>
         <hr>
