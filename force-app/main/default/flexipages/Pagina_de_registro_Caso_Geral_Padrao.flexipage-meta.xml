@@ -851,6 +851,13 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Centro_de_Custo__c</fieldItem>
                 <identifier>RecordCentro_de_Custo_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.MotivoDaBonificacao__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Diárias Bonificadas - Erro Operacional</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-c9b2c900-5b71-43af-95a8-1d639b87b9ba</name>
