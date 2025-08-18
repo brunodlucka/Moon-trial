@@ -66,6 +66,33 @@ public class GerarParcelaSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c ();
+        request.Name = 'ConsultarPeriodosVindi';
+        request.Endpoint__c = '/periods';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarPagamentosRecebidosSAP';
+        request.Endpoint__c = '/IncomingPayments';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ObterAssinaturaCriadaNoSAP';
+        request.Endpoint__c = '/SQLQueries(\'obterAssinaturaCriadaNoSAP\')/List?';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
 
         DiasDebitoAdd__c slaProcessamentoBancario = new DiasDebitoAdd__c();
@@ -110,6 +137,13 @@ public class GerarParcelaSAPUseCaseTest {
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
@@ -147,6 +181,13 @@ public class GerarParcelaSAPUseCaseTest {
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
@@ -181,15 +222,23 @@ public class GerarParcelaSAPUseCaseTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
-        //consulta sem resultado;
-        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines,Cancelled');
-        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
-
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
 
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
+        String subName = [SELECT Name FROM SBQQ__Subscription__c LIMIT 1].Name;
+
+        StaticResourceCalloutMock mockObterAssinaturaCriadaNoSAP = new StaticResourceCalloutMock();
+        mockObterAssinaturaCriadaNoSAP.setStaticResource('GetAssinaturaCriadaNoSAP');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'obterAssinaturaCriadaNoSAP\')/List?subscriptionName=%27' + subName + '%27&agrNo=621703&quantity=7', mockObterAssinaturaCriadaNoSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -205,8 +254,6 @@ public class GerarParcelaSAPUseCaseTest {
         System.assertEquals('5015660', linhaComParcela[0].DocEntry__c);
         System.assertEquals('4319244', linhaComParcela[0].DocNum__c);
         System.assertEquals('7245385', linhaComParcela[0].TransNum__c);
-
-        System.assertEquals(1, getInvoicesHttpCalloutMock.RequestCount);
     }
 
     @isTest
@@ -247,6 +294,13 @@ public class GerarParcelaSAPUseCaseTest {
 
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -311,6 +365,13 @@ public class GerarParcelaSAPUseCaseTest {
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
@@ -346,16 +407,17 @@ public class GerarParcelaSAPUseCaseTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
-        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock()
-        .changeStatusCodeResponse(500);
-        //consulta sem resultado;
-        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'+and+Cancelled+eq+\'tNO\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines,Cancelled');
-        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
-
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
 
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
+
+        StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
+        mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockIncomingPaymentsSAP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -371,8 +433,6 @@ public class GerarParcelaSAPUseCaseTest {
         Assert.isNull(linhaComParcela[0].DocEntry__c);
         Assert.isNull(linhaComParcela[0].DocNum__c);
         Assert.isNull(linhaComParcela[0].TransNum__c);
-
-        Assert.isTrue(getInvoicesHttpCalloutMock.RequestCount > 0);
     }
 
     private static final String UM = '1';

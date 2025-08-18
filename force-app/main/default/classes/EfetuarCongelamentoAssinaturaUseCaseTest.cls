@@ -62,6 +62,15 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         request5.Named_Credential__c = 'SAP';
         insert request5;
 
+        Request_Parameters__c request6 = new Request_Parameters__c ();
+        request6.Name = 'ConsultarPeriodosVindi';
+        request6.Endpoint__c = '/periods';
+        request6.Content_Type__c = 'Application/json';
+        request6.Method__c = 'GET';
+        request6.TimeOut__c = 20000;
+        request6.Named_Credential__c = 'Vindi';
+        insert request6;
+
         Account conta = TestUtils.criarConta(true);
 
         Contact contato = TestUtils.criarContato(conta, true);
@@ -141,6 +150,9 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         StaticResourceCalloutMock mockParcelinhas = new StaticResourceCalloutMock();
         mockParcelinhas.setStaticResource('GetParcelinhasSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sqlParcelas\')/List?docEntry=123123{2}', mockParcelinhas);
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + idVindi + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
         
 		Test.setMock(HttpCalloutMock.class, multiStaticMock);
         

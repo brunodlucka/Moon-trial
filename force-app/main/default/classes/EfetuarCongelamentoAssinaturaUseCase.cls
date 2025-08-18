@@ -34,6 +34,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
         List<String> produtosParaAgendar = new List<String>();
         Map<Id,Contract> contratoParaAtualizarMap = new Map<Id,Contract>();
+        Date dataFimCongelamentoCaso;
 
         for(SBQQ__Subscription__c ass : assinaturas) {
 
@@ -78,6 +79,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                 dataFimCongelamento = vindiIdDataVencimentoMap.get(vindiId)?.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento) 
                                     ?? contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
 
+                dataFimCongelamentoCaso = dataFimCongelamento;
                 contrato.Data_fim_congelamento__c = dataFimCongelamento;
 
                 listaContratos.add(contrato);
@@ -87,7 +89,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         if(!listaContratos.isEmpty()) {
 
             if(produtosParaAgendar.size() > 0){
-                Date dataReativacao = Date.today().addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                Date dataReativacao = dataFimCongelamentoCaso != null ? dataFimCongelamentoCaso : Date.today().addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
                 caso.DataFimCongelamento__c = dataReativacao;
                 caso.ProdutosCongelados__c = String.join(produtosParaAgendar, ', ');
             }
@@ -127,6 +129,20 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idAssinaturas);
 
         try {
+
+            Set<Id> contaIds = new Set<Id>();
+
+            for(SBQQ__Subscription__c assinatura : assinaturas){
+                contaIds.add(assinatura.SBQQ__Account__c);
+            }
+
+            List<Contract> contratosAtivos = new ContractRepository().obterContratosAtivosNaoCongeladosPorContas(contaIds);
+            Map<String, Contract> contaContrato = new Map<String, Contract>();
+
+            for (Contract contrato : contratosAtivos) {
+                contaContrato.put(contrato.AccountId, contrato);
+            }
+
             for(SBQQ__Subscription__c assinatura : assinaturas) {
 
                 String contaId = assinatura.SBQQ__Account__c;
@@ -148,12 +164,17 @@ public class EfetuarCongelamentoAssinaturaUseCase {
                     Date dataVencParcelinha = Date.valueOf(dataPadrao);
                     Decimal saldoParcelinha = parcelinha.InsTotal - parcelinha.PaidToDate;
 
-                    //if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
-                    if(saldoParcelinha > 0){
+                    if(dataVencParcelinha > Date.today() && saldoParcelinha > 0){
 
                         Parcelinha parcelinhaParaAtualizar = new Parcelinha();
                         parcelinhaParaAtualizar.InstallmentId = String.ValueOf(parcelinha.InstlmntID);
                         parcelinhaParaAtualizar.U_DueDate = dataVencParcelinha.addMonths(quantidadeDeMesesParaCongelamento);
+
+                        //Verifica se há contrato ativo na Conta, pois em caso de Congelamento Total não há necessidade de ajustar o Ciclo de Cobrança.
+                        if(parcelinha.U_MON_CicloCobranca != null && contaContrato.containsKey(contaId)){
+                            parcelinhaParaAtualizar.U_MON_CicloCobranca = parcelinha.U_MON_CicloCobranca + quantidadeDeMesesParaCongelamento;
+                        }
+                        
 
                         parcelinhasParaAtualizar.add(parcelinhaParaAtualizar);
                     }
@@ -183,6 +204,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
     public class Parcelinha {
         public String InstallmentId { get; set; }
         public Date U_DueDate { get; set; }
+        public Integer U_MON_CicloCobranca { get; set; }
     }
 
     public class ParametrosProcesso {

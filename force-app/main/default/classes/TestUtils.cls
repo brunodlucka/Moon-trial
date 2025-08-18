@@ -1052,7 +1052,8 @@ public without sharing class TestUtils {
                	 Data_inicio_congelamento__c,
                	 ContractTerm,
                	 EndDate,
-                 Data_do_primeiro_vencimento__c
+                 Data_do_primeiro_vencimento__c,
+                 TipoDeContrato__c
                  FROM Contract
                  LIMIT 1];
     }

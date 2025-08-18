@@ -63,6 +63,7 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.DocType = 'I';
         parcela.SequenceCode = '-2';
         parcela.PaymentGroupCode = -1;
+        parcela.U_MON_AssinaturaSF = this.parametros.assinatura.Name;
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usagesSAP.UsageMulta__c.intValue().toString();
