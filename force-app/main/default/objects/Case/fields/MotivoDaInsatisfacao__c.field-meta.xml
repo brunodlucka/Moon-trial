@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MotivoDaInsatisfacao__c</fullName>
+    <label>Motivo da insatisfação</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Insatisfação com hotel</fullName>
+                <default>false</default>
+                <label>Insatisfação com hotel</label>
+            </value>
+            <value>
+                <fullName>Insatisfação geral com a Montreal</fullName>
+                <default>false</default>
+                <label>Insatisfação geral com a Montreal</label>
+            </value>
+            <value>
+                <fullName>Problemas de cobrança</fullName>
+                <default>false</default>
+                <label>Problemas de cobrança</label>
+            </value>
+            <value>
+                <fullName>Problemas de atendimento</fullName>
+                <default>false</default>
+                <label>Problemas de atendimento</label>
+            </value>
+            <value>
+                <fullName>Indisponibilidade de hotéis</fullName>
+                <default>false</default>
+                <label>Indisponibilidade de hotéis</label>
+            </value>
+            <value>
+                <fullName>Informações incorretas no momento da venda</fullName>
+                <default>false</default>
+                <label>Informações incorretas no momento da venda</label>
+            </value>
+            <value>
+                <fullName>Informações incorretas no momento da reserva</fullName>
+                <default>false</default>
+                <label>Informações incorretas no momento da reserva</label>
+            </value>
+            <value>
+                <fullName>Problemas no site/aplicativo/comunidade</fullName>
+                <default>false</default>
+                <label>Problemas no site/aplicativo/comunidade</label>
+            </value>
+            <value>
+                <fullName>Planos caros</fullName>
+                <default>false</default>
+                <label>Planos caros</label>
+            </value>
+            <value>
+                <fullName>Não vê valor no produto</fullName>
+                <default>false</default>
+                <label>Não vê valor no produto</label>
+            </value>
+            <value>
+                <fullName>Insatisfação com a rede hoteleira conveniada</fullName>
+                <default>false</default>
+                <label>Insatisfação com a rede hoteleira conveniada</label>
+            </value>
+            <value>
+                <fullName>Outros</fullName>
+                <default>false</default>
+                <label>Outros</label>
+            </value>
+            <value>
+                <fullName>Problemas Sistêmicos</fullName>
+                <default>false</default>
+                <label>Problemas Sistêmicos</label>
+            </value>
+            <value>
+                <fullName>Não aplicável</fullName>
+                <default>false</default>
+                <label>Não aplicável</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

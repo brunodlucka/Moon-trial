@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account.DataDaUltimaAcaoDeFidelizacao__c</members>
-		<members>Account.DataDaUltimaAcaoDePrevencao__c</members>
-		<members>Account.FidelizaAtuacaoFidelizacao__c</members>
-		<members>Account.FidelizaAtuacaoPrevencao__c</members>
+		<members>Case.AcaoFideliza__c</members>
+		<members>Case.ClassificacaoDaNota__c</members>
+		<members>Case.FaixaEtaria__c</members>
+		<members>Case.Gravidade__c</members>
+		<members>Case.HotelDaHospedagem__c</members>
+		<members>Case.MotivoDaInsatisfacao__c</members>
+		<members>Case.Procedencia__c</members>
+		<members>Case.Reincidencia__c</members>
+		<members>Case.ReversaoDeImagem__c</members>
+		<members>Case.TempoDeMontreal__c</members>
+		<members>Case.TickeDoCliente__c</members>
+		<members>Case.TratativaFideliza__c</members>
+		<members>Case.ValorDaBonificacao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Conta_Padrao</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Case.VR02_CASE_BloqueiaCamposFideliza</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>62.0</version>
 </Package>
