@@ -6,6 +6,7 @@ Indica em qual hotel foi realizado a visita técnica. É preenchido com o númer
     <label>Hotel</label>
     <lookupFilter>
         <active>true</active>
+        <errorMessage>O Hotel não existe ou não possui o mesmo nome digitado, verifique e tente novamente.</errorMessage>
         <filterItems>
             <field>Administracao_Hotelaria__c.RecordType.DeveloperName</field>
             <operation>equals</operation>
@@ -14,6 +15,7 @@ Indica em qual hotel foi realizado a visita técnica. É preenchido com o númer
         <isOptional>false</isOptional>
     </lookupFilter>
     <referenceTo>Administracao_Hotelaria__c</referenceTo>
+    <relationshipLabel>Itens Hotelaria</relationshipLabel>
     <relationshipName>Visitas_tecnicas</relationshipName>
     <relationshipOrder>0</relationshipOrder>
     <reparentableMasterDetail>false</reparentableMasterDetail>
