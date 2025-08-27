@@ -1,4 +1,4 @@
-import { api, LightningElement, track} from "lwc";
+import { api, LightningElement, track, wire} from "lwc";
 import {toastErro } from 'c/showToast';
 import { obterDataAtual, converterParaFormatoAmericano, addDays} from 'c/utils';
 import { loadStyle } from 'lightning/platformResourceLoader';
@@ -6,6 +6,9 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import limiteMaximoCheckIn from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckIn';
 import limiteMaximoCheckOut from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut';
+
+import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
+import BUSCA_ALTERNATIVA_CHANNEL from '@salesforce/messageChannel/buscaAlternativaChannel__c';
 
 export default class CalendarioOmnibess extends LightningElement {
 
@@ -24,6 +27,9 @@ export default class CalendarioOmnibess extends LightningElement {
     @track limiteCheckOut;
     limiteCheckIn;
     labelInputData;
+
+    @wire(MessageContext)
+    messageContext;
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
@@ -64,9 +70,40 @@ export default class CalendarioOmnibess extends LightningElement {
             else{
                 this.datasNaVertical = false;
             }
+
+            if (!this.subscription) {
+                this.subscription = subscribe(
+                    this.messageContext,
+                    BUSCA_ALTERNATIVA_CHANNEL,
+                    (message) => this.handleBuscaAlternativa(message)
+                );
+            }
+
             this.verificarTipoDeTela();
         }catch (erro) {
             toastErro("Erro innesperado no componente calendarioOmnibees",this, erro);
+        }
+    }
+
+    handleBuscaAlternativa(message){
+
+        if(message?.to != 'FormularioDePesquisa') return;
+
+        if(message && message.buscaAlternativa && message.buscaAlternativa.checkIn && message.buscaAlternativa.checkOut){
+
+            this.dataEntrada = converterParaFormatoAmericano(message.buscaAlternativa.checkIn);
+            this.dataSaida = converterParaFormatoAmericano(message.buscaAlternativa.checkOut);
+
+            let detail = {
+                inputEntrada : this.dataEntrada, 
+                inputSaida : this.dataSaida,
+                minchekin : this.minchekin,
+                maxcheckin : this.maxcheckin,
+                mincheckout : this.mincheckout,
+                maxcheckout : this.maxcheckout
+            }
+            this.dispararEventoParaContainer('inputcalendario', detail);
+
         }
     }
 
