@@ -1,46 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-    <types>
-        <members>ConfiguracaoEmpresaUtils</members>
-        <members>ConfiguracaoEmpresaUtilsTest</members>
-        <members>DatasAlternativasHelper</members>
-        <members>DatasAlternativasHelperTest</members>
-		<members>BuscaHotelariaController</members>
-		<members>BuscaHotelariaControllerTest</members>
-		<members>StringUtils</members>
-		<members>StringUtilsTest</members>
-        <name>ApexClass</name>
-    </types>
-    <types>
-        <members>calendarioOmnibees</members>
-        <members>containerTelaDePesquisaOmnibees</members>
-        <members>formularioDePesquisaOmnibees</members>
-        <members>listarHoteisOmnibees</members>
-        <members>telaDeListagemDeHoteisOmnibees</members>
-        <name>LightningComponentBundle</name>
-    </types>
-    <types>
-        <members>buscaAlternativaChannel</members>
-        <name>LightningMessageChannel</name>
-    </types>
-    <types>
-        <members>IconeCamaVermelho</members>
-        <name>StaticResource</name>
-    </types>
 	<types>
-		<members>Administracao_de_Assuntos__c.TemaFideliza__c</members>
-		<members>Administracao_de_Assuntos__c.TemasParaFideliza_FMP__c</members>
-		<members>Case.TemaFideliza__c</members>
-		<members>Administracao_Hotelaria__c.Nome_Normalizado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>TemaFideliza</members>
-		<name>GlobalValueSet</name>
-	</types>
-	<types>
-		<members>Case.Geral</members>
-		<name>RecordType</name>
+		<members>Protocolo_Criacao_de_caso</members>
+		<name>Flow</name>
 	</types>
 	<version>62.0</version>
 </Package>

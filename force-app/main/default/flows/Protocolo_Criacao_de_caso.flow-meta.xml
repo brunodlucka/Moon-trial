@@ -16,6 +16,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -36,6 +37,7 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -57,6 +59,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -74,6 +77,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -92,6 +96,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -112,6 +117,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -135,6 +141,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
@@ -765,7 +772,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>assuntosDisponiveis_SemProrrogacao</name>
         <dataType>String</dataType>
         <displayField>Name</displayField>
-        <filterLogic>and</filterLogic>
+        <filterLogic>6 AND ((1 AND 2 AND 3 AND NOT(5)) OR (2 AND 3 AND 4 AND 5))</filterLogic>
         <filters>
             <field>Tema__c</field>
             <operator>EqualTo</operator>
@@ -783,6 +790,20 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <filters>
             <field>Ativo__c</field>
             <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TemaFideliza__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>temaFidelizaEscolhido</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Tema__c</field>
+            <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
             </value>
