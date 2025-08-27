@@ -1,24 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ItensHotelaria__c.LayoutCompactoReunioesGeral</members>
-		<members>ItensHotelaria__c.LayoutCompactoVisitaTecnicaGeral</members>
-		<name>CompactLayout</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.DataDaReuniao__c</members>
-		<members>ItensHotelaria__c.Hotel__c</members>
-		<members>ItensHotelaria__c.Observacoes__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>PaginaDeRegistroReunioesGeral</members>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.Reunioes</members>
-		<name>RecordType</name>
+		<members>CalculadoraCancelamentoController</members>
+		<members>CalculadoraCancelamentoControllerTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
 </Package>
