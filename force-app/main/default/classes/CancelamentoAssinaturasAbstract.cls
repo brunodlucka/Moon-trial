@@ -163,6 +163,7 @@ public abstract class CancelamentoAssinaturasAbstract {
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeMultaDeCancelamento(param.multaNaoCompensatoria + param.debitosPendentes));
         if (assinaturaPossuiDiariasUtilizadas(sub))
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
+            this.listaItemDeManut.add(factoryItem.definirItemDeEstornoDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
         if (assinaturaPossuiDiariasNaoUtilizadas(sub))
             this.listaItemDeManut.add(factoryItem.definirItemDeDiariasNaoUtilizadas(sub.DiariasNaoUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
     }

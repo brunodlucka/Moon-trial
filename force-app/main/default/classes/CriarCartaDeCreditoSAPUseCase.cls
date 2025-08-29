@@ -41,7 +41,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         this(log, token);
         this.cartaCredito = cartaDeCredito;
         this.contaId = this.cartaCredito.Conta__c;
-        System.debug('Entrei no construtor');
     }
 
     public CriarCartaDeCreditoSAPUseCase(Item_de_manutencao__c itemDeManutencaoDiarias, Log log, TokenSAP token) {
@@ -73,8 +72,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao item = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         request.DocumentLines = new List<CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao>();
-
-        System.debug('Carta::: ' + this.cartaCredito);
 
         if (this.cartaCredito != null) {
             if (this.itensValoresPagos.isEmpty()) {
@@ -109,7 +106,16 @@ public class CriarCartaDeCreditoSAPUseCase {
             request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
             request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);
         } else if (this.itemDeManutencaoDiarias != null) {
-            request.JournalMemo = String.format('Estorno de {0} diária(s) gerado por manutenção de assinatura - {1} [{2}]', 
+
+            String tipoDeItemDeManutencao = '';
+
+            if (this.itemDeManutencaoDiarias.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_NAO_UTILIZADAS) {
+                tipoDeItemDeManutencao = 'não utilizada(s)';
+            } else if (this.itemDeManutencaoDiarias.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ESTORNO_DIARIAS_UTILIZADAS) {
+                tipoDeItemDeManutencao = 'utilizada(s)';
+            }
+
+            request.JournalMemo = String.format('Estorno de {0} diária(s) ' + tipoDeItemDeManutencao + ' gerado por manutenção de assinatura - {1} [{2}]', 
                                                 new String[] { 
                                                     this.itemDeManutencaoDiarias.Quantidade__c.intValue().toString(),
                                                     this.itemDeManutencaoDiarias.Assinatura__r.Name,
@@ -129,16 +135,12 @@ public class CriarCartaDeCreditoSAPUseCase {
             item.CostingCode2 = this.itemDeManutencaoDiarias.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
             request.DocumentLines.add(item);
         }
-
-        System.debug('Request::: ' + request);
         
         executarIntegracaoDeCreditNotes(request);
     }
 
     private void executarIntegracaoDeCreditNotes(CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requisicao) {
-        System.debug('Entrei no executarIntegracaoDeCreditNotes');
         CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(requisicao);
-        System.debug('Response::: ' + response);
 
         if (response.obterDocEntry() != null) {
             if (this.cartaCredito != null) {

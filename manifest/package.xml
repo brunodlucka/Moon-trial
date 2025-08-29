@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Protocolo_Criacao_de_caso</members>
-		<name>Flow</name>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CancelarAssinaturasAsyncUseCase</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CriarCartaDeCreditoSAPUseCase</members>
+		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>ItemDeManutencaoFactory</members>
+		<members>ItemDeManutencaoFactoryTest</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c.Estorno_de_Diarias_Utilizadas</members>
+		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>
