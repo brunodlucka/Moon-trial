@@ -5,17 +5,7 @@
 		<members>CancelamentoVoluntarioUseCaseTest</members>
 		<members>CancelarAssinaturasAsyncUseCase</members>
 		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<members>CriarCartaDeCreditoSAPUseCase</members>
-		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
-		<members>ItemDeManutencaoFactory</members>
-		<members>ItemDeManutencaoFactoryTest</members>
-		<members>ItemDeManutencaoTipoDeRegistro</members>
-		<members>ItemDeManutencaoTipoDeRegistroTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Item_de_manutencao__c.Estorno_de_Diarias_Utilizadas</members>
-		<name>RecordType</name>
 	</types>
 	<version>62.0</version>
 </Package>
