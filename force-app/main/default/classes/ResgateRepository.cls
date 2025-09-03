@@ -231,7 +231,7 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Administracao_Hotelaria__r.Name != null
-                AND Check_out__c <=: dataMinimaDeValidacao
+                AND Check_out__c <: dataMinimaDeValidacao
                 AND Legado__c = false
                 AND (Status__c IN (:ResgatePickListsValues.UTILIZADO,
                                    :ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) OR (Status__c = :ResgatePickListsValues.CANCELADO AND CancelamentoComMulta__c = true))];

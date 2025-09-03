@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>PartnerCode__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(Id_SAP_txt__c &lt;&gt; null,  Id_SAP_txt__c,  Id_SAP__c)</formula>
+    <formula>IF(ProspectAgenciaDeViagens__c = true, &apos; &apos;, IF(Id_SAP_txt__c &lt;&gt; null,  Id_SAP_txt__c,  Id_SAP__c))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Representa o Id SAP do cliente.</inlineHelpText>
     <label>Código do Parceiro de Negócio</label>

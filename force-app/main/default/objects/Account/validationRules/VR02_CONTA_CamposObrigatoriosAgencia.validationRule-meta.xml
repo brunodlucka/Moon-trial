@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_CONTA_CamposObrigatoriosAgencia</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISNEW(),
+				ProspectAgenciaDeViagens__c = true,
+				OR(
+				   Name = null,
+							Data_de_Nascimento__c = null,
+							Numero_do_Documento_1__c = null,
+							Celular__c = null,
+							Email__c = null
+				)
+)</errorConditionFormula>
+    <errorMessage>Para criar um Prospect Agência de Viagens, é obrigatório preencher os campos: Nome, Data de nascimento, CPF, Celular e Email [VR02_CONTA].</errorMessage>
+</ValidationRule>

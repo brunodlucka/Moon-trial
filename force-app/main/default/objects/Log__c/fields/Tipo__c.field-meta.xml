@@ -150,6 +150,16 @@
                 <label>Enviar Dados de Reserva RD Station</label>
             </value>
             <value>
+                <fullName>BackUp</fullName>
+                <default>false</default>
+                <label>BackUp</label>
+            </value>
+            <value>
+                <fullName>Enviar Eventos RD Station</fullName>
+                <default>false</default>
+                <label>Enviar Eventos RD Station</label>
+            </value>
+            <value>
                 <fullName>Upgrade plano comunidade</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

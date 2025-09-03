@@ -404,6 +404,8 @@ export default class PaginaAceite extends LightningElement {
     alterarDadosHandle(event) {
         let name = event.target.name;
         let value = event.target.value;
+        console.log("Value --> ", value);
+        console.log("Name --> ", name);
 
         if(name in this.dadosPagina.dadosCadastrais){
             switch (name) {
@@ -427,8 +429,10 @@ export default class PaginaAceite extends LightningElement {
                     this.dadosPagina.dadosPagamento[name] = event.target.value;
                     break;
                 case "dataDoProvavelVencimento":
+                    console.log("Data provavel vencimento 1 --> ", this.dataDoProvavelVencimento);
                     this.dataDoProvavelVencimento = value;
                     this.dadosPagina.dadosPagamento[name] = this.dataDoProvavelVencimento;
+                    console.log("Data provavel vencimento 2 --> ", this.dataDoProvavelVencimento);
                     break;
                 default:
                     this.dadosPagina.dadosPagamento[name] = value;

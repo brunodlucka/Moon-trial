@@ -7,5 +7,6 @@
     <fields>Email__c</fields>
     <fields>Cliente_migrado__c</fields>
     <fields>Reprocessamento_Vindi__c</fields>
+    <fields>ProspectAgenciaDeViagens__c</fields>
     <label>Layout Compacto Conta - Padrão</label>
 </CompactLayout>

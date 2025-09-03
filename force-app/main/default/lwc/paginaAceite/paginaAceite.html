@@ -210,7 +210,7 @@
                     </div>
                     <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
                         label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} placeholder="Selecione uma data"
-                        onchange={alterarDadosHandle} value={dataVencimentoMinima} required>
+                        onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                         <lightning-input  type="number" name='codigoOperacao'

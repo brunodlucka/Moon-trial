@@ -53,10 +53,6 @@ Processo de aprovação da isenção da multa não compensatória utilizado em c
     </entryCriteria>
     <finalApprovalActions>
         <action>
-            <name>Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</name>
-            <type>Alert</type>
-        </action>
-        <action>
             <name>Finalizar_o_caso_aprovado</name>
             <type>FieldUpdate</type>
         </action>
@@ -67,10 +63,6 @@ Processo de aprovação da isenção da multa não compensatória utilizado em c
     </finalApprovalActions>
     <finalApprovalRecordLock>false</finalApprovalRecordLock>
     <finalRejectionActions>
-        <action>
-            <name>Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</name>
-            <type>Alert</type>
-        </action>
         <action>
             <name>Finalizar_o_caso</name>
             <type>FieldUpdate</type>

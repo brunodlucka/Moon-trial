@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataDoUltimoBackup__c</fullName>
+    <description>Este campo deve ser atualizado via API pelo serviço de backup, armazena data do último backup feito.</description>
+    <label>Data do Último Backup</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>
