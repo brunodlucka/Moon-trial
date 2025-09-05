@@ -1,99 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchEmptyRecycleBinLog</members>
-		<members>BatchEmptyRecycleBinLogTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CancelamentoInvoluntarioTest</members>
 		<members>ExcluirLogsScheduler</members>
 		<members>ExcluirLogsSchedulerTest</members>
-		<members>LogRepository</members>
-		<members>LogRepositoryTest</members>
-		<members>LogTriggerHandler</members>
-		<members>LogTriggerHandlerTest</members>
-		<members>OrquestradorRotinaDeLogsScheduler</members>
-		<members>OrquestradorRotinaDeLogsSchedulerTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>LogTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Case.Processo_de_aprovacao_isencao_multa</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>Account.Layout_Compacto_Conta_Padrao</members>
-		<name>CompactLayout</name>
-	</types>
-	<types>
-		<members>Account.FaixaDeRenda__c</members>
-		<members>Account.PartnerCode__c</members>
-		<members>Account.ProspectAgenciaDeViagens__c</members>
-		<members>Log__c.DataDaUltimaExclusao__c</members>
-		<members>Log__c.DataDeValidade__c</members>
-		<members>Log__c.DataDoEsvaziamentoDaLixeira__c</members>
-		<members>Log__c.DataDoUltimoBackup__c</members>
-		<members>Log__c.DeveRealizarBackup__c</members>
-		<members>Log__c.Tipo__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>LimiteArmazenamentoLog.ConsultaClearSale</members>
-		<members>LimiteArmazenamentoLog.EnviarDadosDeReservaRDStation</members>
-		<members>LimiteArmazenamentoLog.Excecao</members>
-		<members>LimiteArmazenamentoLog.ExcecaoDeFluxo</members>
-		<members>LimiteArmazenamentoLog.GanharOportunidade</members>
-		<members>LimiteArmazenamentoLog.IntegracaoLoginSAP</members>
-		<members>LimiteArmazenamentoLog.IntegracaoOmnibees</members>
-		<members>LimiteArmazenamentoLog.IntegracaoParceiroExterno</members>
-		<members>LimiteArmazenamentoLog.IntegracaoParcelaSAP</members>
-		<members>LimiteArmazenamentoLog.IntegracaoSAP</members>
-		<members>LimiteArmazenamentoLog.IntegracaoVindi</members>
-		<members>LimiteArmazenamentoLog.MarcacaoDeReserva</members>
-		<members>LimiteArmazenamentoLog.ObterTokenAutenticacao</members>
-		<members>LimiteArmazenamentoLog.Padrao</members>
-		<members>LimiteArmazenamentoLog.PontuacaoDaReservaOmnibees</members>
-		<members>LimiteArmazenamentoLog.TarefasAgendadas</members>
-		<members>LimiteArmazenamentoLog.WebhookCobrancaCancelada</members>
-		<members>LimiteArmazenamentoLog.WebhookCobrancaRejeitada</members>
-		<members>LimiteArmazenamentoLog.WebhookFaturaCancelada</members>
-		<members>LimiteArmazenamentoLog.WebhookFaturaPaga</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>LimiteArmazenamentoLog__mdt</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Conta_Padrao</members>
-		<members>Pagina_de_registro_Log_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Log__c-Layout de página - Log - Gestão de Backup</members>
-		<members>Log__c-Layout de página - Log - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>listagemDeQuartosOmnibees</members>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>ContasAgencia</members>
-		<name>PermissionSet</name>
-	</types>
-	<types>
-		<members>Log__c.Geral</members>
-		<members>Log__c.GestaoDeBackup</members>
-		<name>RecordType</name>
-	</types>
-	<types>
-		<members>Account.VR02_CONTA_CamposObrigatoriosAgencia</members>
-		<members>Account.VR03_CONTA_AgenciaSomenteProspect</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>62.0</version>
 </Package>

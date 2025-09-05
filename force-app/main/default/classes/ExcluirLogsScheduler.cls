@@ -11,7 +11,7 @@ global class ExcluirLogsScheduler implements Schedulable, Database.Batchable<SOb
     public Database.QueryLocator start(Database.BatchableContext bc) {
 
         if (query == null){
-            query = 'SELECT Id FROM Log__c WHERE DataDeValidade__c <= YESTERDAY';
+            query = 'SELECT Id FROM Log__c WHERE DataDeValidade__c <= YESTERDAY LIMIT 200000';
         }
 
         return Database.getQueryLocator(query);
