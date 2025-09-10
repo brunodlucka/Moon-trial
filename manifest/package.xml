@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<name>ApexClass</name>
+    <types>
+        <members>LogTipo</members>
+        <members>LogTipoTest</members>
+        <members>OpportunityPickListsValues</members>
+        <members>OpportunityPickListsValuesTest</members>
+        <members>OpportunityTriggerHandler</members>
+        <members>RDStationEnviarEventosUseCase</members>
+        <members>RDStationEnviarEventosUseCaseTest</members>
+        <members>ClienteSAPCallout</members>
+        <members>ClienteSAPCalloutTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Log__c.Tipo__c</members>
+        <name>CustomField</name>
+    </types>
+		<types>
+		<members>BotMel.v3</members>
+		<name>BotVersion</name>
 	</types>
-	<version>62.0</version>
+    <version>62.0</version>
 </Package>
