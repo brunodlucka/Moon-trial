@@ -126,6 +126,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.bloquearVerQuartos = false;
             this.exibirDataAlternativaUm = false;
             this.exibirDataAlternativaDois = false;
+            return;
         }
 
         if (value.buscaAlternativa && JSON.stringify(this._buscaAlternativa) !== JSON.stringify(value.buscaAlternativa)){

@@ -412,6 +412,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     botaoPesquisarFoiClicado() {
+
+        console.log('<<<<< botaoPesquisarFoiClicado >>>>>');
+
         if(this.validarFormulario()) {
             this.definirHoteis(null);
             this.definirInformacoesDePaginacao(null);
@@ -481,7 +484,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 return;
             }
             
-            if(result.hoteis.length === 0 && codigoDoHotel && !this.tokenSite){
+            if(result.hoteis.length === 0 && this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite){
 
                 this.mensagemDeCarregamento = 'Buscando datas alternativas...'
                 
@@ -561,6 +564,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                     publish(this.messageContext, BUSCA_ALTERNATIVA_CHANNEL, payload);
 
                 }
+            }else{
+                const payload = { limparBuscaAlternativa: true, source: 'formularioDePesquisaOmnibees', to: 'listarHoteisOmnibees' };
+                publish(this.messageContext, BUSCA_ALTERNATIVA_CHANNEL, payload);
             }
 
             this.definirHoteis(result.hoteis);
