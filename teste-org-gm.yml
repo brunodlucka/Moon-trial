@@ -96,13 +96,13 @@ stages:
         displayName: Verificar se os arquivos estão idênticos à org
       - bash: |
           sf project deploy start \
-          --manifest ./manifest/package.xml \
-          --target-org $(SF_USERNAME) \
-          --check-only \
-          --test-level RunSpecifiedTests \
-          --tests "$(testes)" \
-          --wait 15 \
-          --verbose
+            --manifest manifest/package.xml \
+            --target-org $(SF_USERNAME) \
+            --dry-run \
+            --test-level RunSpecifiedTests \
+            --tests "$(testes)" \
+            --wait 20 \
+            --verbose
         displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
 
         
