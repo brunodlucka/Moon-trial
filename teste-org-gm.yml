@@ -16,9 +16,11 @@ stages:
         inputs:
           versionSpec: '16.x'
           checkLatest: true
-      - bash: 
-          npm install sfdx-cli --global
-        displayName: Install Salesforce CLI
+      - bash: |
+          echo "Installing latest Salesforce CLI..."
+          npm install sfdx-cli@latest --global
+          sfdx --version
+        displayName: Install/Update Salesforce CLI
       - bash:
             sfdx config:set restDeploy=false --global
         displayName: Use SOAP API for Deployment
