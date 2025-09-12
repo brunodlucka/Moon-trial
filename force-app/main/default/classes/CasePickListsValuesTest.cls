@@ -2,7 +2,6 @@
 public class CasePickListsValuesTest {
     @isTest
     public static void deveConterConstantesValidas () {
-        
         System.assertEquals(CasePickListsValues.ATIVO, 'Ativo');
         System.assertEquals(CasePickListsValues.RECEPTIVO, 'Receptivo');
         System.assertEquals(CasePickListsValues.PRIMEIRO_NIVEL, '1º Nível');
@@ -39,5 +38,6 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_BOLETO, 'Boleto');
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_CARTAO_DE_CREDITO, 'Cartão de crédito');
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_DEBITO_EM_CONTA, 'Débito em conta');
+        
     }
 }
