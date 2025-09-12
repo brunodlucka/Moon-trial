@@ -83,26 +83,26 @@ stages:
       - bash: echo "Valor da variável testes $(testes)"
         displayName: Exibir valor da variável testes
       - bash: |
-            status_output=$(sfdx force:source:status -x manifest/package.xml -u nelson.junior@viagensmontreal.com.hm --json)
-            diff_output=$(echo $status_output | jq -r '.result | .diff | .[].location')
+          status_output=$(sf project deploy preview --manifest ./manifest/package.xml --target-org $(SF_USERNAME) --json)
+          diff_output=$(echo $status_output | jq -r '.result.differences[]?.location')
 
-            if [[ -n "$diff_output" ]]; then
-              echo "Os seguintes arquivos estão desatualizados:"
-              echo "$diff_output"
-              exit 1
-            else
-              echo "Os arquivos listados no package.xml estão idênticos à org de destino. Procedendo com o deploy..."
-            fi
+          if [[ -n "$diff_output" ]]; then
+            echo "Os seguintes arquivos estão desatualizados:"
+            echo "$diff_output"
+            exit 1
+          else
+            echo "Os arquivos listados no package.xml estão idênticos à org de destino. Procedendo com o deploy..."
+          fi
         displayName: Verificar se os arquivos estão idênticos à org
       - bash: |
-          sfdx force:source:deploy \
-            -x manifest/package.xml \
-            -u $(SF_USERNAME) \
-            --checkonly \
-            -l RunSpecifiedTests \
-            -r "$(testes)" \
-            -w 15 \
-            --verbose
+          sf project deploy start \
+          --manifest ./manifest/package.xml \
+          --target-org $(SF_USERNAME) \
+          --check-only \
+          --test-level RunSpecifiedTests \
+          --tests "$(testes)" \
+          --wait 15 \
+          --verbose
         displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
 
         
