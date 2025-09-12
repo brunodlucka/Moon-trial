@@ -93,27 +93,15 @@ stages:
             fi
         displayName: Verificar se os arquivos estão idênticos à org
       - bash: |
-
-            set -e
-
-            # Rodar deploy checkonly com testes
-            DEPLOY_RESULT=$(sfdx force:source:deploy \
-              -x manifest/package.xml \
-              -u nelson.junior@viagensmontreal.com.hm \
-              --checkonly \
-              -l RunSpecifiedTests \
-              -r "$(testes)" \
-              --wait 15 \
-              --json)
-
-            # Opcional: salvar o jobId para debug
-            DEPLOY_ID=$(echo "$DEPLOY_RESULT" | jq -r '.result.id')
-            echo "Deployment ID: $DEPLOY_ID"
-
-            # Exibir relatório final
-            sfdx force:source:deploy:report -i "$DEPLOY_ID" -u nelson.junior@viagensmontreal.com.hm --json
-            
-        displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests.
+          sfdx force:source:deploy \
+            -x manifest/package.xml \
+            -u $(SF_USERNAME) \
+            --checkonly \
+            -l RunSpecifiedTests \
+            -r "$(testes)" \
+            -w 15 \
+            --verbose
+        displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
 
         
       
