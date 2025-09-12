@@ -2,6 +2,7 @@
 public class CasePickListsValuesTest {
     @isTest
     public static void deveConterConstantesValidas () {
+        
         System.assertEquals(CasePickListsValues.ATIVO, 'Ativo');
         System.assertEquals(CasePickListsValues.RECEPTIVO, 'Receptivo');
         System.assertEquals(CasePickListsValues.PRIMEIRO_NIVEL, '1º Nível');
