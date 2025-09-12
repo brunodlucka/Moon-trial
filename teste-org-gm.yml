@@ -14,8 +14,8 @@ stages:
     steps:
       - task: NodeTool@0
         inputs:
-          versionSpec: '16.x'
-          checkLatest: true
+          versionSpec: '18.x'
+        displayName: 'Install Node.js 18'
       - bash: |
           echo "Installing latest Salesforce CLI..."
           npm install @salesforce/cli --global
