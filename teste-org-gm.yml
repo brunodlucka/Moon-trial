@@ -100,7 +100,7 @@ stages:
             --target-org $(SF_USERNAME) \
             --dry-run \
             --test-level RunSpecifiedTests \
-            --tests "$(testes)" \
+            --tests $(testes) \
             --wait 20 \
             --verbose
         displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
