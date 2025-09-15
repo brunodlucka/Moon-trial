@@ -71,7 +71,7 @@ stages:
 
 
             # Monta a string separada por vírgulas
-            string_testes = ",".join(testes)
+            string_testes = " ".join(testes)
 
             # Imprime o valor da variável testes
             print("Valor da variável testes:", string_testes)
