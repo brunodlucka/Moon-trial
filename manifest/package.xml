@@ -61,6 +61,7 @@
 		<members>ItemDeManutencaoTipoDeRegistro</members>
 		<members>ItemDeManutencaoTipoDeRegistroTest</members>
 		<members>BuscaHotelariaController</members>
+		<members>BuscaHotelariaControllerTest</members>
 		<members>StringUtils</members>
 		<members>StringUtilsTest</members>
 		<members>LogTipo</members>
