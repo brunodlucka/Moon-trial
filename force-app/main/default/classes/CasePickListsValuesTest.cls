@@ -38,5 +38,6 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_BOLETO, 'Boleto');
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_CARTAO_DE_CREDITO, 'Cartão de crédito');
         System.assertEquals(CasePickListsValues.FORMA_PAGTO_DEBITO_EM_CONTA, 'Débito em conta');
+        
     }
 }
