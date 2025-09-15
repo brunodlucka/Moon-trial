@@ -760,6 +760,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                     <targetName>escolhaMenuCliente</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -1297,6 +1298,7 @@ Que alegria ter você aqui conosco.</message>
                     <targetName>escolhaMenuFinanceiro</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -1464,6 +1466,7 @@ Que alegria ter você aqui conosco.</message>
                     <targetName>assinaturaEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -1726,6 +1729,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     <targetName>assinaturaEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -1841,6 +1845,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     <targetName>escolhaMenuCliente</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -2176,6 +2181,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     <targetName>faturaEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -2360,7 +2366,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>077bbd06-0add-48d6-bc68-24cbec560a83</variableOperationIdentifier>
+                <variableOperationIdentifier>d2d3ecd9-682d-4206-96ed-6d7f1e427d75</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>0db1a9d1-cc79-4ecc-85e2-44a354c4e643</stepIdentifier>
             <type>VariableOperation</type>
@@ -2387,7 +2393,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>e3cb766b-55e4-49a1-86dd-93887680c0e8</stepIdentifier>
+                <stepIdentifier>dbc1a0e7-11de-453e-a4be-772067b888da</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -2422,7 +2428,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>b688708c-bbb0-4983-8e02-7a32e1dd4b86</stepIdentifier>
+                <stepIdentifier>c563a495-3fde-4a53-812b-94cc5e4f0198</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -2554,9 +2560,9 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <invocationActionName>ChatBot_Criar_Caso</invocationActionName>
                 <invocationActionType>flow</invocationActionType>
                 <invocationMappings>
-                    <parameterName>contaId</parameterName>
+                    <parameterName>contatoId</parameterName>
                     <type>Input</type>
-                    <variableName>Id_Conta</variableName>
+                    <variableName>IdContato</variableName>
                     <variableType>ConversationVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
@@ -2568,12 +2574,12 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <invocationMappings>
                     <parameterName>idExternoBot</parameterName>
                     <type>Input</type>
-                    <value>AS-0028</value>
+                    <value>AS-0052</value>
                 </invocationMappings>
                 <invocationMappings>
-                    <parameterName>contatoId</parameterName>
+                    <parameterName>contaId</parameterName>
                     <type>Input</type>
-                    <variableName>IdContato</variableName>
+                    <variableName>Id_Conta</variableName>
                     <variableType>ConversationVariable</variableType>
                 </invocationMappings>
             </botInvocation>
@@ -2853,6 +2859,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                     <targetName>oportunidadeEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -3117,6 +3124,7 @@ Mas podemos tentar novamente em 30 dias. É só entrar em contato por aqui mesmo
                     <targetName>escolhaMenuCliente</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -3362,6 +3370,7 @@ Deseja ver mais informações ?</message>
                     <targetName>consultaOcorrencias</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -3442,6 +3451,7 @@ Escolha a opção correspondente para ver a resposta</message>
                     <targetName>casoEscolhido</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -3510,6 +3520,7 @@ Data prevista de solução: {!casoEscolhido.dataFechamento}</message>
                     <targetName>novaConsulta</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -3654,6 +3665,7 @@ Até logo!</message>
                     <targetName>enviarContrato</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -4018,6 +4030,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                     <targetName>escolhaGerarBoleto</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Buttons</quickReplyWidgetType>
@@ -4110,6 +4123,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                     <targetName>assinaturaEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -4402,6 +4416,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                     <targetName>escolhaConsultaInadimplencia</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -4526,6 +4541,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     <targetName>tipoDoExtrato</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -4857,6 +4873,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     <targetName>respostaMenuPrincipal</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -5127,6 +5144,7 @@ Escolha o número correspondente a opção:</message>
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -5617,6 +5635,7 @@ Escolha o número correspondente a opção:</message>
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -6112,6 +6131,7 @@ Escolha o número correspondente a opção:</message>
                     <targetName>respostaMenuPrincipal</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -6441,6 +6461,7 @@ Escolha o número correspondente a opção:</message>
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -6894,6 +6915,7 @@ Escolha o número correspondente a opção:</message>
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -7450,6 +7472,7 @@ https://viagensmontreal.force.com/comunidade/s/</message>
                     <targetName>reservaEscolhida</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <invalidInputBotNavigation>
                     <botNavigationLinks>
                         <targetBotDialog>Confused</targetBotDialog>
@@ -7563,7 +7586,7 @@ https://viagensmontreal.force.com/comunidade/s/</message>
             <botMessages>
                 <message>Neste link você consegue visualizar e alterar as suas reservas:
 
-👉https://viagensmontreal.force.com/comunidade/s/minhas-reservas</message>
+👉https://montrealviagens.my.site.com/comunidade/s/reservas/minhas-reservas</message>
                 <messageIdentifier>c7c753d7-5190-4560-b565-e18b48d1a18b</messageIdentifier>
             </botMessages>
             <stepIdentifier>9faa8906-fb8a-49c4-9a6a-bafa2213b4be</stepIdentifier>
@@ -7699,6 +7722,7 @@ https://viagensmontreal.force.com/comunidade/s/minhas-reservas</message>
                     <targetName>Horario</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -8504,6 +8528,7 @@ Ah! Mas se você está fora do país, liga no 55 61 3323 3311.</message>
                     <targetName>Horario</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -8596,6 +8621,7 @@ Ah! Mas se você está fora do país, liga no 55 61 3323 3311.</message>
                     <targetName>Horario</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -8738,6 +8764,7 @@ https://montrealviagens.my.site.com/comunidade/s/consulta-diarias</message>
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -8984,6 +9011,7 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
                     <targetName>respostaSubmenu</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -9569,6 +9597,7 @@ Quer ver se o seu pedido deu certo?</message>
                     <targetName>respostaPreAtendimento</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -9798,6 +9827,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     <targetName>respostaPreAtendimento</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -9965,6 +9995,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     <targetName>Deseja_alterar_celular</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -10395,6 +10426,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     <targetName>Nota_do_atendimento</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Buttons</quickReplyWidgetType>
@@ -10458,6 +10490,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     <targetName>Nota_de_indicacao</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Buttons</quickReplyWidgetType>
@@ -10963,6 +10996,7 @@ Até logo !!</message>
                     <targetName>IdentificarCliente</targetName>
                     <targetType>ConversationVariable</targetType>
                 </botVariableOperands>
+                <ignoreIntentRecognition>false</ignoreIntentRecognition>
                 <optionalCollect>false</optionalCollect>
                 <quickReplyType>Static</quickReplyType>
                 <quickReplyWidgetType>Menu</quickReplyWidgetType>
@@ -11580,6 +11614,7 @@ Até logo!</message>
     <entryDialog>Welcome</entryDialog>
     <intentDisambiguationEnabled>false</intentDisambiguationEnabled>
     <intentV3Enabled>true</intentV3Enabled>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
     <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
     <mainMenuDialog>Menu_do_Cliente</mainMenuDialog>
     <nlpProviders>

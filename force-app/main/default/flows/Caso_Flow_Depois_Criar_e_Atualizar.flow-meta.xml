@@ -21,10 +21,11 @@
         <offset>0</offset>
     </actionCalls>
     <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>CasoDeBonificacaoNoShowAprovado</name>
         <label>Caso de Bonificação ou No-Show Aprovado?</label>
-        <locationX>842</locationX>
+        <locationX>974</locationX>
         <locationY>755</locationY>
         <defaultConnector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
@@ -102,11 +103,47 @@
             </connector>
             <label>No-show</label>
         </rules>
+        <rules>
+            <name>BonificacaoFideliza</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fideliza - Carta de Crédito</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TemaFideliza__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Bonificação Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BonificacaoFidelizaAprovada__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.BonificacaoFidelizaAprovada__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CriarCartaDeCreditoFideliza</targetReference>
+            </connector>
+            <label>Bonificação Fideliza</label>
+        </rules>
     </decisions>
     <decisions>
         <name>decisao_Caso_foi_aceito_de_uma_fila</name>
         <label>Caso foi aceito de uma fila?</label>
-        <locationX>1062</locationX>
+        <locationX>1260</locationX>
         <locationY>1139</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -142,7 +179,7 @@
     <decisions>
         <name>decisao_Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>622</locationX>
+        <locationX>721</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_caso_igual_Finalizado</targetReference>
@@ -167,7 +204,7 @@
     <decisions>
         <name>decisao_Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>1040</locationX>
+        <locationX>1221</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -215,7 +252,7 @@
         <description>Verifica se o caso foi finalizado para chamada do subflow de envio de nps.</description>
         <name>decisao_Status_do_caso_igual_Finalizado</name>
         <label>Status do caso igual à &quot;Finalizado&quot;?</label>
-        <locationX>1062</locationX>
+        <locationX>1260</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
@@ -238,7 +275,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>13/02/2025 - Junior Zandrowski:
+    <description>02/09/2025 - Otavio Passarelli:
+Incluída decisão para criar Carta de Crédito de bonificação Fideliza [US 8612].
+
+13/02/2025 - Junior Zandrowski:
 Incluído a decisão para encaminhar para Revisão de No-Show.
 
 27/06/2024 - Junior Zandrowski:
@@ -266,7 +306,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>914</locationX>
+        <locationX>1095</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_Flow_habilitado</targetReference>
@@ -280,7 +320,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <description>Subfluxo para envio do e-mail de atendimento quando caso de 2º nível é finalizado.</description>
         <name>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</name>
         <label>Caso - Subflow -  Email Caso de 2 nível finalizado</label>
-        <locationX>842</locationX>
+        <locationX>974</locationX>
         <locationY>647</locationY>
         <connector>
             <targetReference>CasoDeBonificacaoNoShowAprovado</targetReference>
@@ -340,7 +380,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     <subflows>
         <name>Caso_Subflow_Ressarcimento</name>
         <label>Caso - Subflow - Ressarcimento</label>
-        <locationX>930</locationX>
+        <locationX>1128</locationX>
         <locationY>1247</locationY>
         <flowName>Caso_Subflow_Ressarcimento</flowName>
         <inputAssignments>
@@ -378,6 +418,22 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
             <name>SuppliedEmail</name>
             <value>
                 <elementReference>$Record.SuppliedEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>CriarCartaDeCreditoFideliza</name>
+        <label>Criar carta de crédito Fideliza</label>
+        <locationX>1106</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </connector>
+        <flowName>CartaDeCreditoSubflowCriarCartaDeCredito</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>

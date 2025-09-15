@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_CASE_BloqueiaCamposFideliza</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+     $Permission.AdministracaoAssuntosTemaFideliza = FALSE,
+				OR(
+				    ISCHANGED(ClassificacaoDaNota__c),
+								ISCHANGED(FaixaEtaria__c),
+								ISCHANGED(AcaoFideliza__c),
+								ISCHANGED(TickeDoCliente__c),
+								ISCHANGED(Procedencia__c),
+								ISCHANGED(Gravidade__c),
+								ISCHANGED(MotivoDaInsatisfacao__c),
+								ISCHANGED(HotelDaHospedagem__c),
+								ISCHANGED(Reincidencia__c),
+								ISCHANGED(TempoDeMontreal__c),
+								ISCHANGED(TratativaFideliza__c),
+								ISCHANGED(ValorDaBonificacao__c),
+								ISCHANGED(ReversaoDeImagem__c)
+				)
+)</errorConditionFormula>
+    <errorMessage>Opa, parece que você não tem permissão para editar esses campos. Somente colaboradores da célula Fideliza podem editar esses campos. [VR02_CASE].</errorMessage>
+</ValidationRule>

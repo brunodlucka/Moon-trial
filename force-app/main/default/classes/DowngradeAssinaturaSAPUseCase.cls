@@ -27,6 +27,7 @@ public class DowngradeAssinaturaSAPUseCase {
     CriarCartaDeCreditoSAPCallout creditNotesSAPCallout;
     ReconciliacaoSAPCallout reconciliacaoSAPCallout;
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
+    PeriodoVindiCallout periodoVindiCallout;
 
     ProductRepository productRepo;
     ItemDeManutencaoRepository itemDeManutRepo;
@@ -72,6 +73,7 @@ public class DowngradeAssinaturaSAPUseCase {
         this.cartaDeCredito = cartaDeCredito;
         this.resgatesDeCredito = resgatesDeCredito == null ? new List<Resgate_de_Credito__c>() : resgatesDeCredito;
         this.log = log;
+
         this.token =  new TokenSAP(this.log);
         this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log, this.token);
         this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.token);
@@ -79,6 +81,8 @@ public class DowngradeAssinaturaSAPUseCase {
         this.creditNotesSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.token);
         this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallout(this.log, this.token);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
+        this.periodoVindiCallout = new PeriodoVindiCallout(this.log);
+
         this.productRepo = new ProductRepository();
         this.subRepo = new SubscriptionRepository();
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
@@ -407,6 +411,10 @@ public class DowngradeAssinaturaSAPUseCase {
     }
 
     private ParcelaSAPCallout.Parcela criarNovoParcelao(SBQQ__Subscription__c assinatura, Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhas) {
+
+        Integer ultimoCiclo = this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c);
+        if(ultimoCiclo == null) ultimoCiclo = 0;
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.DocDate = String.valueOf(Date.today());
@@ -420,6 +428,7 @@ public class DowngradeAssinaturaSAPUseCase {
             assinatura.Name,
             assinatura.SBQQ__Product__r.Name
         });
+        parcela.U_MON_AssinaturaSF = assinatura.Name;
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usageSAP.UsageVendaPadrao__c.intValue().toString();
@@ -441,12 +450,17 @@ public class DowngradeAssinaturaSAPUseCase {
 
         if (mapParcelinhas.size() > 0) {
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
-    
+            
+            Integer cicloDeCobranca = (ultimoCiclo + 1);
+
             for (ParcelaSAPCallout.ParcelinhaCustom pAtual : mapParcelinhas.values()) {
                 ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
                 parcelinha.DueDate = pAtual.DueDate;
                 parcelinha.Total = pAtual.Total;
+                parcelinha.U_MON_CicloCobranca = cicloDeCobranca;
                 parcelinhas.add(parcelinha);
+
+                cicloDeCobranca ++;
 
                 valorTotalParcelinhas += pAtual.Total;
             }

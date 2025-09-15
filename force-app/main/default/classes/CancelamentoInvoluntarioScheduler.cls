@@ -149,10 +149,12 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                if(faturasPagasMap.containsKey( billItem.product_item.Id)){
-                    faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
-                }else{
-                    faturasPagasMap.put(billItem.product_item.Id, 1);
+                if(billItem.amount != null && Decimal.ValueOf(billItem.amount) > 0){
+                    if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                        faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                    }else{
+                        faturasPagasMap.put(billItem.product_item.Id, 1);
+                    }
                 }
             }
         }

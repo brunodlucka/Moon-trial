@@ -101,6 +101,20 @@ public class ItemDeManutencaoFactory {
         return itemDeManutencao;
     }
 
+    public Item_de_manutencao__c definirItemDeEstornoDeDiariasUtilizadas(Integer quantidade, Decimal valor, Integer cicloAtual, Integer ciclosTotais) {
+        Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
+
+        itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.ESTORNO_DIARIAS_UTILIZADAS;
+        itemDeManutencao.Quantidade__c = quantidade;
+        itemDeManutencao.Valor__c = valor;
+        itemDeManutencao.ValorTotal__c = valor * quantidade;
+        itemDeManutencao.CiclosUtilizados__c = cicloAtual;
+        itemDeManutencao.CiclosTotais__c = ciclosTotais;
+        itemDeManutencao.ValorProporcional__c = (valor / ciclosTotais).setScale(2, RoundingMode.DOWN) * quantidade * (ciclosTotais - cicloAtual);
+
+        return itemDeManutencao;
+    }
+
     public Item_de_manutencao__c definirItemDeDiariasNaoUtilizadas(Integer quantidade, Decimal valor, Integer cicloAtual, Integer ciclosTotais) {
         Item_de_manutencao__c itemDeManutencao = this.itemDeManutencaoDefault.clone(false, true, false, false);
 

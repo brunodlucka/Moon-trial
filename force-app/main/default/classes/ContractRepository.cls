@@ -27,7 +27,8 @@ public class ContractRepository extends AbstractRepository {
         EndDate,
         Status,
         Data_de_cancelamento__c,
-        SBQQ__Quote__r.CotacaoBonificacao__c
+        SBQQ__Quote__r.CotacaoBonificacao__c,
+        TipoDeContrato__c
       FROM Contract
       WHERE Id = :contractId
     ];
@@ -224,4 +225,12 @@ public class ContractRepository extends AbstractRepository {
             FROM Contract
             WHERE ImpossibilidadeDeCancelamentoSAP__c = true AND Status = :ContratoFilhoPickListsValues.CANCELADO AND Data_de_cancelamento__c >= :prazo];
   }
+
+  public List<Contract> obterContratosAtivosNaoCongeladosPorContas(Set<Id> contaIds) {
+    return [SELECT Id, 
+                  AccountId 
+                  FROM Contract WHERE (Data_fim_congelamento__c = null OR Data_fim_congelamento__c < TODAY) 
+                  AND Status = :ContratoFilhoPickListsValues.ATIVO AND AccountId IN :contaIds];
+  }
+
 }

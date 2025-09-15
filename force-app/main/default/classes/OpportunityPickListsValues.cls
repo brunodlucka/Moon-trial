@@ -32,6 +32,7 @@ public class OpportunityPickListsValues {
     public static final String RD_STATION = 'RD Station';
     public static final String CENTRAL_ATENDIMENTO_RECEPTIVO = 'Central_de_Atendimento_Receptivo';
     public static final String COMUNIDADE = 'Comunidade';
+    public static final String ABANDONO_DE_CARRINHO = 'Abandono de Carrinho';
     //Origem//
 
     //Tipo da Oportunidade//

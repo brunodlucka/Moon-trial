@@ -7,11 +7,17 @@ public with sharing class StringUtils {
             
                 Map<String, String> parametroReplaceMap = new Map<String, String>{
                     'A' => '[ÁÀÂÃ]',
+                    'a' => '[áàâã]',
                     'E' => '[ÉÈÊ]',
+                    'e' => '[éèê]',
                     'I' => '[ÍÌÎ]',
+                    'i' => '[íìî]',
                     'O' => '[ÓÒÔÕ]',
+                    'o' => '[óòôõ]',
                     'U' => '[ÚÙ]',
+                    'u' => '[úù]',
                     'C' => '[Ç]',
+                    'c' => '[ç]',
                     ''  => '[^a-zA-Z\\s]'
                 };
                 

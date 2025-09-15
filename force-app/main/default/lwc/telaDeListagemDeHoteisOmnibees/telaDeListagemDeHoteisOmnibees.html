@@ -44,6 +44,8 @@
                             informacoes-de-paginacao={informacoesDePaginacao}
                             ondetalhesdohotel={verQuartosDoHotelHandler}
                             grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                            buscaalternativa={buscaAlternativa}
+                            onperiodoalternativoselecionado={periodoAlternativoSelecionadoListener}
                             > 
                         </c-listar-hoteis-omnibees>
                     </lightning-layout-item>
@@ -121,7 +123,9 @@
                                 hoteis={hoteis} 
                                 informacoes-de-paginacao={informacoesDePaginacao}
                                 grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
-                                ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                                ondetalhesdohotel={verQuartosDoHotelHandler}
+                                buscaalternativa={buscaAlternativa}
+                                onperiodoalternativoselecionado={periodoAlternativoSelecionadoListener}>
                             </c-listar-hoteis-omnibees>
                         </lightning-layout-item>
                     </div>

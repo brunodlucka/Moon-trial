@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DeveRealizarBackup__c</fullName>
+    <formula>AND(DataDaUltimaExclusao__c &gt; DataDoEsvaziamentoDaLixeira__c, DataDaUltimaExclusao__c &gt; DataDoUltimoBackup__c, DataDaUltimaExclusao__c &lt; TODAY())</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Deve Realizar Backup</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -53,6 +53,11 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <label>Comunicado de óbito</label>
             </value>
             <value>
+                <fullName>Bonificação Fideliza</fullName>
+                <default>false</default>
+                <label>Bonificação Fideliza</label>
+            </value>
+            <value>
                 <fullName>Legado</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

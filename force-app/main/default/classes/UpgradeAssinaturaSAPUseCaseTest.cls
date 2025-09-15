@@ -114,10 +114,11 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         insert resgate;    
         
         Carta_de_Credito__c carta1 = TestUtils.criarCartaDeCredito(caso, 200);
+        carta1.DocEntry_SAP__c = '123123';
         insert carta1;
         
         Resgate_de_Credito__c resgateCred = TestUtils.criarResgateDeCredito(resgate, carta1, conta, 200, false);
-        resgateCred.RecordTypeId = ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE;
+        resgateCred.RecordTypeId = ResgateDeCreditoTipoDeRegistro.ABATIMENTO_MENSALIDADE_ATUAL;
         insert resgateCred;
 
         Item_de_manutencao__c itemValorPago = new ItemDeManutencaoFactory(assinaturaAtual, caso).definirItemValoresPagos(800, 1, 7, 200);
@@ -125,6 +126,8 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         insert itemValorPago;
 
         Item_de_manutencao__c itemDiariasReduzidas = new ItemDeManutencaoFactory(assinaturaAtual, caso).definirItemDiariasReduzidas(200, 4, 2, 12);
+        itemDiariasReduzidas.DocEntry__c = '123123';
+        itemDiariasReduzidas.TransNum__c = '321321';
         insert itemDiariasReduzidas;
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
@@ -230,6 +233,15 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c ();
+        request.Name = 'ConsultarPeriodosVindi';
+        request.Endpoint__c = '/periods';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -257,9 +269,12 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                                             ReconNum__c
                                     FROM Item_de_manutencao__c 
                                     WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
+        System.debug('IM Diaria Reduzida::: ' + imDr);
         
         Carta_de_Credito__c carta = new CartaDeCreditoRepository().obterPorId(imVp.CartaDeCredito__c);
+        System.debug('Carta::: ' + carta);
         List<Resgate_de_Credito__c> resgatesCredito = new ResgateDeCreditoRepository().obterResgatesDeCreditoParaReconciliacao(carta.Id);
+        System.debug('Resgates::: ' + resgatesCredito);
         Log log = new Log();
 
         Item_de_manutencao__c descRetencao = new ItemDeManutencaoFactory(assinaturaAtual, casoUpgrade).definirItemDeDesconto(ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO, 5, 200, 6, 40);
@@ -341,6 +356,11 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         mockCancelIncomingPaymentsSAP.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
+
+        String idVindi = [SELECT Id_Assinatura_Vindi__c FROM Account LIMIT 1].Id_Assinatura_Vindi__c;
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + idVindi + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

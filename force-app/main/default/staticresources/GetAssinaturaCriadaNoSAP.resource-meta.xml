@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>text/plain</contentType>
+    <description>Static Resource para mock da resposta obtida pela consulta &apos;ObterAssinaturaCriadaNoSAP&apos;, vide US 9701.</description>
+</StaticResource>

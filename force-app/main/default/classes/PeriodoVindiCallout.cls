@@ -5,31 +5,70 @@ public class PeriodoVindiCallout extends BaseCallOut {
     public PeriodoVindiCallout(Log log) {
         this.log = log;
     }
+
+    public Integer obterUltimoCicloPeloIdAssinatura(String idAssinatura){
+
+        try {
+
+            Map<String, String> mapParams = new Map<String, String> {
+                'query' => 'subscription_id=' + idAssinatura,
+                'sort_by' => 'cycle',
+                'sort_order' => 'desc',
+                'per_page' => '1'
+            };
+            
+            HttpRestBuilder builder = new HttpRestBuilder();
+            response = builder
+            .setCustomSettings('ConsultarPeriodosVindi')
+            .setParams(mapParams)
+            .send();
+            
+            this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+            if(sucesso()){
+                
+                VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
+
+                if(periodResponse?.periods != null && periodResponse?.periods.size() > 0){
+                    return periodResponse.periods[0].cycle;
+                }else {
+                    return 0;
+                }
+                
+            }else {
+                return null;
+            }
+
+        } catch (Exception ex) {
+            this.log.excecao(ex);
+            return null;
+        }
+    }
     
     public List<Period> listarPeriodosPeloIdAssinatura(String idAssinatura) {
 
         try {
                     
-        Map<String, String> mapParams = new Map<String, String> {
-            'query' => 'subscription_id=' + idAssinatura,
-            'sort_by' => 'cycle',
-            'sort_order' => 'desc'
-        };
-        
-        HttpRestBuilder builder = new HttpRestBuilder();
-        response = builder
-        .setCustomSettings('ConsultarPeriodosVindi')
-        .setParams(mapParams)
-        .send();
-        
-        if(erroServico())
-        throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
-        
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-        
-        VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
-        
-        return periodResponse?.periods;
+            Map<String, String> mapParams = new Map<String, String> {
+                'query' => 'subscription_id=' + idAssinatura,
+                'sort_by' => 'cycle',
+                'sort_order' => 'desc'
+            };
+            
+            HttpRestBuilder builder = new HttpRestBuilder();
+            response = builder
+            .setCustomSettings('ConsultarPeriodosVindi')
+            .setParams(mapParams)
+            .send();
+            
+            if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+            
+            this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+            
+            VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
+            
+            return periodResponse?.periods;
         } catch (CallOutVindiException ex) {
 
             this.log.excecao(ex);

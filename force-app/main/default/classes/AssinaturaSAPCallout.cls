@@ -72,6 +72,31 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         return response.getStatusCode();
     }
 
+    public List<AssinaturaCriada> obterAssinaturaCriadaNoSAP(String filter) {
+
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ObterAssinaturaCriadaNoSAP')
+            .setMethod('GET')
+            .addPath(filter)
+            .setHeader(header)
+            .send();
+
+        if(!sucesso()) 
+        {
+            throw new CallOutSAPException('Houve um erro ao tentar consultar as parcelas --> ' + response.getBody());
+
+        }
+
+        AssinaturaCriadaResponse getResult = (AssinaturaCriadaResponse)JSON.deserialize(response.getBody().replace('T00:00:00Z', ''), AssinaturaCriadaResponse.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
+       
+        return getResult?.value;
+    }
+
     public class SubscriptionResponse {
         public Integer AgreementNo { get; set; }
         public String BPCode { get; set; }
@@ -200,5 +225,16 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.BlanketAgreements_ItemsLines = listaItemsLine;
             return this;
         }
+    }
+
+    public class AssinaturaCriada {
+        public String DocEntry { get; set; }
+        public String DocNum { get; set; }
+        public String TransNum { get; set; }
+    }
+
+    public class AssinaturaCriadaResponse {
+      
+        public List<AssinaturaCriada> value {get; set;}
     }
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ClassificacaoDaNota__c</fullName>
+    <label>Classificação da nota</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Detrator</fullName>
+                <default>false</default>
+                <label>Detrator</label>
+            </value>
+            <value>
+                <fullName>Neutro</fullName>
+                <default>false</default>
+                <label>Neutro</label>
+            </value>
+            <value>
+                <fullName>Promotor</fullName>
+                <default>false</default>
+                <label>Promotor</label>
+            </value>
+            <value>
+                <fullName>Não aplicável</fullName>
+                <default>false</default>
+                <label>Não aplicável</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

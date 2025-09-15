@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BonificacaoFidelizaAprovada__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Utilizado como campo de controle para o processo de aprovação &quot;ProcessoAprovacaoBonificacaoFideliza&quot; [US 8612].</description>
+    <label>Bonificação Fideliza aprovada?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

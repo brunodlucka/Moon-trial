@@ -47,6 +47,25 @@ public class ConfiguracaoEmpresaUtils {
     private static final String PRODUTO_MULTA_CANCELAMENTO = 'ProdutoMultaCancelamentoIdVindi';
     private static final String PRODUTO_DIARIAS_UTILIZADAS = 'ProdutoDiariasUtilizadasIdVindi';
     private static final String PRODUTO_CREDITO_VALORPAGO = 'ProdutoCreditoValorPagoIdVindi';
+    private static final String LIMITE_CHECKIN_ALTERNATIVO = 'LimiteCheckInAlternativo';
+    private static final String LIMITE_CHECKOUT_ALTERNATIVO = 'LimiteCheckOutAlternativo';
+
+
+    public static Integer obterLimiteAlternativoCheckIn(){
+
+        String limiteCheckIn = Empresa__c.getInstance(LIMITE_CHECKIN_ALTERNATIVO)?.Valor__c;
+
+        if(limiteCheckIn != null) return Integer.valueOf(limiteCheckIn);
+        return null;
+    }
+
+    public static Integer obterLimiteAlternativoCheckOut(){
+
+        String limiteCheckOut = Empresa__c.getInstance(LIMITE_CHECKOUT_ALTERNATIVO)?.Valor__c;
+
+        if(limiteCheckOut != null) return Integer.valueOf(limiteCheckOut);
+        return null;
+    }
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;

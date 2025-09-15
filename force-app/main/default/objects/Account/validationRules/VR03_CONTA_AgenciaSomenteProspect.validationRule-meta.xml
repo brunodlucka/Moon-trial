@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_CONTA_AgenciaSomenteProspect</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+				ProspectAgenciaDeViagens__c = true,
+				NOT(ISPICKVAL(Type, &apos;Prospect&apos;))
+)</errorConditionFormula>
+    <errorDisplayField>Type</errorDisplayField>
+    <errorMessage>Uma conta Prospect Agência de Viagens só pode ser do tipo Prospect, por favor, ajuste o valor e tente novamente [VR03_CONTA].</errorMessage>
+</ValidationRule>

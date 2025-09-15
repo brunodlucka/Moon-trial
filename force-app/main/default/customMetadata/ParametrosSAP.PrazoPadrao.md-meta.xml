@@ -3,7 +3,23 @@
     <label>Prazo Padrão</label>
     <protected>false</protected>
     <values>
+        <field>AquisicaoDeClienteCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>CartaControlAccount__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CartaExpiradaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CartaFidelizaCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CartaFidelizaItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -20,6 +36,10 @@
     </values>
     <values>
         <field>DescontoDistributionRule__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DiariaExpiradaItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -151,7 +171,19 @@
         <value xsi:type="xsd:double">15.0</value>
     </values>
     <values>
+        <field>RetencaoCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>TaxaProrrogacaoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageComplementoBonificado__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageComplementoReserva__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
@@ -168,6 +200,10 @@
     </values>
     <values>
         <field>VendaCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>VendaInternaCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>

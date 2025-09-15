@@ -210,12 +210,21 @@
                     </div>
                     <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
                         label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} placeholder="Selecione uma data"
-                        onchange={alterarDadosHandle} value={dataVencimentoMinima} required>
+                        onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                         <lightning-input  type="number" name='codigoOperacao'
                             label="Código de Operação" onchange={alterarDadosHandle} minlength=3 maxlength=4 required>
                         </lightning-input>
+                    </div>
+                </div>
+                <div if:true={mostrarTelaPagamentoBoleto}>
+                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
+                        onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
+                    </lightning-input>
+                    <div class="slds-m-left_xx-small">
+                        <lightning-formatted-text value="O boleto será enviado na data escolhida." ></lightning-formatted-text>
                     </div>
                 </div>
             </lightning-accordion-section>

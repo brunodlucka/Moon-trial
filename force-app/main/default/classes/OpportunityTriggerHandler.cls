@@ -22,6 +22,7 @@ public class OpportunityTriggerHandler {
         new LimiteDeCreditoPosValorUseCase(oldRecordMap,newRecordList).executar();
         new AprovarOportunidadeAutomacaoUseCase(oldRecordMap,newRecordList).executar();
         new AtualizarLeadAposFechamentoDeOppUseCase(oldRecordMap, newRecordList).executar();
+        new RDStationEnviarEventosUseCase(oldRecordMap, newRecordList).executar();
     }
 
     public void onBeforeUpdate(){

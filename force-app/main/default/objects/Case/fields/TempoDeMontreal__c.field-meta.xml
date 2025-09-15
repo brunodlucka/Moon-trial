@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TempoDeMontreal__c</fullName>
+    <label>Tempo de Montreal</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Até 1 ano</fullName>
+                <default>false</default>
+                <label>Até 1 ano</label>
+            </value>
+            <value>
+                <fullName>Entre 1 e 3 anos</fullName>
+                <default>false</default>
+                <label>Entre 1 e 3 anos</label>
+            </value>
+            <value>
+                <fullName>Entre 3 e 5 anos</fullName>
+                <default>false</default>
+                <label>Entre 3 e 5 anos</label>
+            </value>
+            <value>
+                <fullName>Entre 5 e 10 anos</fullName>
+                <default>false</default>
+                <label>Entre 5 e 10 anos</label>
+            </value>
+            <value>
+                <fullName>Entre 10 e 15 anos</fullName>
+                <default>false</default>
+                <label>Entre 10 e 15 anos</label>
+            </value>
+            <value>
+                <fullName>Entre 15 e 20 anos</fullName>
+                <default>false</default>
+                <label>Entre 15 e 20 anos</label>
+            </value>
+            <value>
+                <fullName>Mais de 20 anos</fullName>
+                <default>false</default>
+                <label>Mais de 20 anos</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

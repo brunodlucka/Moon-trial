@@ -215,6 +215,15 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c ();
+        request.Name = 'ConsultarPeriodosVindi';
+        request.Endpoint__c = '/periods';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -302,6 +311,9 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         mockCancelIncomingPaymentsSAP.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '585009' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

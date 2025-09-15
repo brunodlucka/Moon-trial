@@ -261,7 +261,7 @@
                         <valueListItems>
                             <value>Case.TransferirCartaDeCredito</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
+                                <booleanFilter>1 AND 2 AND (3 OR 4 OR 5 OR 6)</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
@@ -282,6 +282,16 @@
                                     <operator>EQUAL</operator>
                                     <rightValue>System Administrator</rightValue>
                                 </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Financeiro</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Analista de Crédito</rightValue>
+                                </criteria>
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
@@ -297,6 +307,26 @@
                                     <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>AS-0011</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.GerarLinkDePesquisa</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Categoria__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Fideliza</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.SolicitarAprovacao</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.TemaFideliza__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Bonificação Fideliza</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -918,8 +948,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.BonificacaoFideliza__c</fieldItem>
-                <identifier>RecordBonificacaoFideliza_cField</identifier>
+                <fieldItem>Record.DescricaoDaReclamacao__c</fieldItem>
+                <identifier>RecordDescricaoDaReclamacao_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -928,8 +958,58 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.DescricaoDaReclamacao__c</fieldItem>
-                <identifier>RecordDescricaoDaReclamacao_cField</identifier>
+                <fieldItem>Record.ValorDaBonificacao__c</fieldItem>
+                <identifier>RecordValorDaBonificacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TempoDeMontreal__c</fieldItem>
+                <identifier>RecordTempoDeMontreal_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ClassificacaoDaNota__c</fieldItem>
+                <identifier>RecordClassificacao_da_nota_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.FaixaEtaria__c</fieldItem>
+                <identifier>RecordFaixa_etaria_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MotivoDaInsatisfacao__c</fieldItem>
+                <identifier>RecordMotivo_da_insatisfacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TratativaFideliza__c</fieldItem>
+                <identifier>RecordTratativaFideliza_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-ec6acb46-e933-4dbd-8f19-8c622c786adc</name>
@@ -944,6 +1024,66 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.ReversaoDeImagem__c</fieldItem>
                 <identifier>RecordReversaoDeImagem_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Reincidencia__c</fieldItem>
+                <identifier>RecordReincidencia__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Gravidade__c</fieldItem>
+                <identifier>RecordGravidade__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Procedencia__c</fieldItem>
+                <identifier>RecordProcedencia__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TickeDoCliente__c</fieldItem>
+                <identifier>RecordTicket_do_cliente__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.AcaoFideliza__c</fieldItem>
+                <identifier>RecordAcao_fideliza_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.HotelDaHospedagem__c</fieldItem>
+                <identifier>RecordHotel_da_Hospedagem__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-70d7c26e-6b4d-4edf-913c-677d5a84c05a</name>

@@ -1,9 +1,20 @@
 global class ExcluirLogsScheduler implements Schedulable, Database.Batchable<SObject> {
 
-    public List<Log__c> start(Database.BatchableContext bc) {
-        Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasArmazenamentoLog();
-        Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
-        return [Select CreatedById From Log__c where CreatedDate <= :dataDeValidacao LIMIT 50000];
+    private String query;
+
+    public ExcluirLogsScheduler(String query) {
+        this.query = query;
+    }
+
+    public ExcluirLogsScheduler() {}
+
+    public Database.QueryLocator start(Database.BatchableContext bc) {
+
+        if (query == null){
+            query = 'SELECT Id FROM Log__c WHERE DataDeValidade__c <= YESTERDAY LIMIT 200000';
+        }
+
+        return Database.getQueryLocator(query);
     }
 
     public void execute(Database.BatchableContext bc, List<Log__c> logs) {
@@ -22,9 +33,28 @@ global class ExcluirLogsScheduler implements Schedulable, Database.Batchable<SOb
 
     public void finish(Database.BatchableContext bc){
         System.debug('Finalizou batch de exclusão de logs.');
+
+        LogRepository logRepo = new LogRepository();
+        Log__c log = logRepo.obterLogDeControle();
+
+        System.debug('[ExcluirLogsScheduler] [FINISH] -> log de controle -> ' + log);
+
+        Boolean logsForamExcluidos = logRepo.existemLogsNaLixeira();
+
+        System.debug('[ExcluirLogsScheduler] [FINISH] -> logsForamExcluidos -> ' + logsForamExcluidos);
+
+        if(log != null && logsForamExcluidos){
+
+            System.debug('[ExcluirLogsScheduler] [FINISH] -> Entrou no IF.');
+
+            log.DataDaUltimaExclusao__c = Date.today();
+            logRepo.atualizar(log);
+
+            System.debug('[ExcluirLogsScheduler] [FINISH] -> log -> ' + log);
+        }
     }
 
     global void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 2500);
+        Database.executeBatch(this, 2000);
     }
 }

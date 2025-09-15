@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TratativaFideliza__c</fullName>
+    <description>28/11/2024 - Otavio Passarelli
+
+Campo para utilização da célula Fideliza, apenas para quando a Categoria do Caso for Fideliza.</description>
+    <label>Tratativa Fideliza</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Brinde Fideliza</fullName>
+                <default>false</default>
+                <label>Brinde Fideliza</label>
+            </value>
+            <value>
+                <fullName>Diária bonificada Fideliza</fullName>
+                <default>false</default>
+                <label>Diária bonificada Fideliza</label>
+            </value>
+            <value>
+                <fullName>Voucher Fideliza</fullName>
+                <default>false</default>
+                <label>Voucher Fideliza</label>
+            </value>
+            <value>
+                <fullName>Kit café da manhã</fullName>
+                <default>false</default>
+                <label>Kit café da manhã</label>
+            </value>
+            <value>
+                <fullName>Kit viagem simples</fullName>
+                <default>false</default>
+                <label>Kit viagem simples</label>
+            </value>
+            <value>
+                <fullName>Kit viagem Premium</fullName>
+                <default>false</default>
+                <label>Kit viagem Premium</label>
+            </value>
+            <value>
+                <fullName>Mala</fullName>
+                <default>false</default>
+                <label>Mala</label>
+            </value>
+            <value>
+                <fullName>Jantar hotel parceiro</fullName>
+                <default>false</default>
+                <label>Jantar hotel parceiro</label>
+            </value>
+            <value>
+                <fullName>E-mail reserva datas especiais</fullName>
+                <default>false</default>
+                <label>E-mail reserva datas especiais</label>
+            </value>
+            <value>
+                <fullName>Ação hotel reserva datas especiais</fullName>
+                <default>false</default>
+                <label>Ação hotel reserva datas especiais</label>
+            </value>
+            <value>
+                <fullName>Contato ativo com cliente (Atendimento consultivo)</fullName>
+                <default>false</default>
+                <label>Contato ativo com cliente (Atendimento consultivo)</label>
+            </value>
+            <value>
+                <fullName>Não aplicável</fullName>
+                <default>false</default>
+                <label>Não aplicável</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

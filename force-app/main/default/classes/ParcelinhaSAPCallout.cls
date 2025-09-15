@@ -46,5 +46,6 @@ public class ParcelinhaSAPCallout extends BaseCallOut {
         public Decimal InsTotal { get; set; }
         public Integer InstlmntID { get; set; }
         public Decimal PaidToDate { get; set; }
+        public Integer U_MON_CicloCobranca { get; set; }
     }
 }
