@@ -1,6 +1,9 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 
+import { publish, subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
+import BUSCA_ALTERNATIVA_CHANNEL from '@salesforce/messageChannel/buscaAlternativaChannel__c';
+
 const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
 const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
@@ -43,15 +46,36 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     amenidadesDosHoteis;
     amenidadesDosQuartos;
 
+    @wire(MessageContext)
+    messageContext;
+
     informacoesResgateDiarias = {};
 
     @api
     recordId;
 
+    buscaAlternativa;
+
     connectedCallback() {
         this.definirTela(TELA_INICIAL);
+        if (!this.subscription) {
+            this.subscription = subscribe(
+                this.messageContext,
+                BUSCA_ALTERNATIVA_CHANNEL,
+                (message) => this.handleBuscaAlternativa(message)
+            );
+        }
+
         this.camposParaPreenchimentoAutomaticoPesquisa = new CamposParaPreenchimentoAutomaticoPesquisa(null);
         this.grupoDeFiltrosSelecionados.hoteis = [];
+    }
+
+    handleBuscaAlternativa(value){
+        if(value?.to != 'ContainerTela') return;
+        
+        const payload = { buscaAlternativa: this.buscaAlternativa, source: 'ContainerTela', to: 'listarHoteisOmnibees' };
+
+        publish(this.messageContext, BUSCA_ALTERNATIVA_CHANNEL, payload);
     }
 
     handleBotaoVoltar(event){
@@ -149,9 +173,17 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
             this.definirRegimesDeAlimentacaoSelecionados(detalhesDoEvento.regimesDeAlimentacaoSelecionados);
 
             this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
+
+            this.definirBuscaAlternativa(detalhesDoEvento.buscaAlternativa);
         }catch(error){
             console.error(error);
         }
+    }
+
+    definirBuscaAlternativa(buscaAlternativa) {
+
+        this.buscaAlternativa = buscaAlternativa;
+
     }
 
     botaoVerQuartosFoiClicado(event) {

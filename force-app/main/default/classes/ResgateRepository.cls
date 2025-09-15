@@ -517,7 +517,8 @@ public class ResgateRepository extends AbstractRepository {
                         CartaDeCredito__c, 
                         Conta__r.Id_SAP__c,
                         CartaDeCredito__r.Name,
-                        ValorTotalDeCreditoExpirado__c
+                        ValorTotalDeCreditoExpirado__c,
+                        CartaDeCredito__r.Data_de_validade__c
                 FROM Resgate__c
                 WHERE Id IN :resgatesIds];
     }

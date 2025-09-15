@@ -3,8 +3,148 @@
     <fullName>Geral</fullName>
     <active>true</active>
     <businessProcess>Geral</businessProcess>
+    <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <description>Utilizado para casos gerais da Montreal</description>
     <label>Geral</label>
+    <picklistValues>
+        <picklist>AcaoFideliza__c</picklist>
+        <values>
+            <fullName>Análise sem necessidade de atuação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de comunicação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de fidelização</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de prevenção de evasão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ClassificacaoDaNota__c</picklist>
+        <values>
+            <fullName>Detrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Neutro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FaixaEtaria__c</picklist>
+        <values>
+            <fullName>Até 24 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 25 e 30 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 31 a 40 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 41 a 50 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 51 e 64 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mais de 64 anos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Gravidade__c</picklist>
+        <values>
+            <fullName>Grave</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não grave</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MotivoDaInsatisfacao__c</picklist>
+        <values>
+            <fullName>Indisponibilidade de hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas no momento da reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas no momento da venda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação com a rede hoteleira conveniada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação com hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação geral com a Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não vê valor no produto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planos caros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas Sistêmicos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de cobrança</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas no site%2Faplicativo%2Fcomunidade</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>Origin</picklist>
         <values>
@@ -57,6 +197,21 @@
         <values>
             <fullName>Média</fullName>
             <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Procedencia__c</picklist>
+        <values>
+            <fullName>Improcedente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Procedente</fullName>
+            <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
@@ -143,6 +298,184 @@
         </values>
         <values>
             <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reincidencia__c</picklist>
+        <values>
+            <fullName>Não</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ReversaoDeImagem__c</picklist>
+        <values>
+            <fullName>Não</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem êxito no contato com o cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TemaFideliza__c</picklist>
+        <values>
+            <fullName>Aniversário Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Assinaturas prorrogadas sem uso</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bonificação Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Casos de reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente sem reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clientes novos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPS Geral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPS Pós-hospedagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reservas datas especiais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sob demanda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Índice de evasão alto</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TempoDeMontreal__c</picklist>
+        <values>
+            <fullName>Até 1 ano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 1 e 3 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 10 e 15 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 15 e 20 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 3 e 5 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 5 e 10 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mais de 20 anos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TickeDoCliente__c</picklist>
+        <values>
+            <fullName>A partir de R%24 8 mil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Abaixo de R%24 8 mil</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TratativaFideliza__c</picklist>
+        <values>
+            <fullName>Ação hotel reserva datas especiais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brinde Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contato ativo com cliente %28Atendimento consultivo%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diária bonificada Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E-mail reserva datas especiais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jantar hotel parceiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit café da manhã</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit viagem Premium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit viagem simples</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voucher Fideliza</fullName>
             <default>false</default>
         </values>
     </picklistValues>

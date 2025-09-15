@@ -1,7 +1,8 @@
-import { api, LightningElement,  } from 'lwc';
+import { api, LightningElement, wire, track } from 'lwc';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import { converterParaFormatoBrasileiro } from 'c/utils';
 
+import { publish, subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
 
 export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
 
@@ -21,12 +22,27 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     informacoesAdicionaisDoHotel = {};
     exibirListagem = true;
 
+    @wire(MessageContext)
+    messageContext;
+
     _hoteis;
     _camposParaPreenchimentoAutomaticoPesquisa;
+
+    @track _buscaAlternativa;
 
     @api
     camposParaPreenchimentoAutomaticoPesquisa;
 
+    connectedCallback() {}
+
+    @api 
+    get buscaAlternativa(){
+        return this._buscaAlternativa;
+    }
+    set buscaAlternativa(value){
+        this._buscaAlternativa = value;
+    }
+ 
     @api
     get hoteis() {
         return this._hoteis;
@@ -64,10 +80,19 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     }
 
     hoteisencontrados(event) {
+
         this.hoteis = event.detail.hoteis;
         this.acao = event.detail.acao;
 
+        if(event.detail.buscaAlternativa){
+           this.buscaAlternativa = JSON.parse(JSON.stringify(event.detail.buscaAlternativa));
+        }
+
         this.template.querySelector('c-listar-hoteis-omnibees').redefinirAcao(this.acao);
+    }
+
+    definirBuscaAlternativa(buscaAlternativa){
+        this.buscaAlternativa = buscaAlternativa;
     }
 
     eventoDeUltimaPaginaHandler(event) {

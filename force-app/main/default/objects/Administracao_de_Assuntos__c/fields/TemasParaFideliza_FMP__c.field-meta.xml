@@ -13,29 +13,68 @@ Criação do campo para controle dos Temas exibidos na categoria Fideliza na tel
         <valueSetDefinition>
             <sorted>true</sorted>
             <value>
+                <fullName>Aniversário Montreal</fullName>
+                <default>false</default>
+                <label>Aniversário Montreal</label>
+            </value>
+            <value>
                 <fullName>Assinaturas prorrogadas sem uso</fullName>
                 <default>false</default>
                 <label>Assinaturas prorrogadas sem uso</label>
             </value>
             <value>
+                <fullName>Bonificação Fideliza</fullName>
+                <default>false</default>
+                <label>Bonificação Fideliza</label>
+            </value>
+            <value>
                 <fullName>Casos de reclamação</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Casos de reclamação</label>
             </value>
             <value>
                 <fullName>Cliente sem reserva</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Cliente sem reserva</label>
+            </value>
+            <value>
+                <fullName>Clientes novos</fullName>
+                <default>false</default>
+                <label>Clientes novos</label>
+            </value>
+            <value>
+                <fullName>Índice de evasão alto</fullName>
+                <default>false</default>
+                <label>Índice de evasão alto</label>
+            </value>
+            <value>
+                <fullName>NPS</fullName>
+                <default>false</default>
+                <label>NPS</label>
             </value>
             <value>
                 <fullName>NPS Geral</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>NPS Geral</label>
             </value>
             <value>
                 <fullName>NPS Pós-hospedagem</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>NPS Pós-hospedagem</label>
+            </value>
+            <value>
+                <fullName>Reservas datas especiais</fullName>
+                <default>false</default>
+                <label>Reservas datas especiais</label>
+            </value>
+            <value>
+                <fullName>Sob demanda</fullName>
+                <default>false</default>
+                <label>Sob demanda</label>
             </value>
         </valueSetDefinition>
     </valueSet>

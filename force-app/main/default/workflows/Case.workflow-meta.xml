@@ -147,7 +147,7 @@
         <description>Alerta de email para aprovar desconto</description>
         <protected>false</protected>
         <recipients>
-            <recipient>analistaprod@viagensmontreal.com</recipient>
+            <recipient>gti@viagensmontreal.com</recipient>
             <type>user</type>
         </recipients>
         <senderAddress>sistemas@viagensmontreal.com</senderAddress>
@@ -166,6 +166,46 @@
         <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/Email_para_casos_de_ressarcimento_de_hotal_fora_da_rede_credenciada</template>
     </alerts>
+    <fieldUpdates>
+        <fullName>AtualizaDescricaoCasoAprovado</fullName>
+        <field>Description</field>
+        <formula>&apos;Carta de Crédito (Bonificação Fideliza) aprovada pela gerência GEX.&apos;</formula>
+        <name>Atualiza Descrição Caso Aprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizaDescricaoCasoRejeitado</fullName>
+        <field>Description</field>
+        <formula>&apos;Carta de Crédito (Bonificação Fideliza) rejeitada pela gerência GEX.&apos;</formula>
+        <name>Atualiza Descrição Caso Rejeitado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizaStatusEmAprovacao</fullName>
+        <field>Status</field>
+        <literalValue>Aguardando aprovação</literalValue>
+        <name>Atualiza Status Em Aprovação</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizaStatusNovo</fullName>
+        <field>Status</field>
+        <literalValue>Novo</literalValue>
+        <name>Atualiza Status Novo</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
     <fieldUpdates>
         <fullName>Atualizar_desconto_aprovado</fullName>
         <field>Desconto_aprovado__c</field>
@@ -211,6 +251,16 @@
         <field>BonificacaoDeDiariasAprovada__c</field>
         <literalValue>1</literalValue>
         <name>Bonificacao De Diarias Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BonificacaoFidelizaAprovada</fullName>
+        <field>BonificacaoFidelizaAprovada__c</field>
+        <literalValue>1</literalValue>
+        <name>Bonificação Fideliza aprovada</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>

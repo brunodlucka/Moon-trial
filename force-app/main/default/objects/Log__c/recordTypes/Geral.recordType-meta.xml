@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Geral</fullName>
+    <active>true</active>
+    <description>Utilizado para os Logs com exceção do &apos;Gestão de Backup&apos;</description>
+    <label>Geral</label>
+    <picklistValues>
+        <picklist>Tipo__c</picklist>
+        <values>
+            <fullName>Adicão diária comunidade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agente Omni-Channel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulta Clear Sale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulta Serasa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enviar Dados de Reserva RD Station</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Erro ao Enviar E-mail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exceção</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exceção de fluxo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ganhar Oportunidade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Atualização Oportunidade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Cep</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Cliente Adimplente SAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Login SAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Omnibees</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Parceiro Externo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Parcela SAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração SAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Serasa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Site Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integração Vindi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Obter Token Autenticação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pontuação da reserva Omnibees</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tarefas Agendadas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WebHook Cobrança Cancelada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WebHook Cobrança Rejeitada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WebHook Fatura Cancelada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WebHook Fatura Emitida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WebHook Fatura Paga</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

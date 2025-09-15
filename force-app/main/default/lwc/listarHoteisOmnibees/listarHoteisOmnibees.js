@@ -7,12 +7,14 @@ import FORM_FACTOR from '@salesforce/client/formFactor';
 import { publish, MessageContext, subscribe, unsubscribe } from 'lightning/messageService';
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
+import BUSCA_ALTERNATIVA_CHANNEL from '@salesforce/messageChannel/buscaAlternativaChannel__c';
 
 import msgAguardeCarregarQuartos from '@salesforce/label/c.msgAguardeCarregarQuartos';
 import msgAguardeAplicarFiltros from '@salesforce/label/c.msgAguardeAplicarFiltros';
 
 import iconeCamaVerde from '@salesforce/resourceUrl/IconeCamaVerde';
 import iconeCamaLaranja from '@salesforce/resourceUrl/IconeCamaLaranja';
+import iconeCamaVermelho from '@salesforce/resourceUrl/IconeCamaVermelho';
 
 import { CurrentPageReference } from 'lightning/navigation';
 
@@ -51,6 +53,15 @@ export default class ListarHoteisOmnibees extends LightningElement {
     identificadorCarrinho = null;
     urlParams = {};
 
+    @track _buscaAlternativa;
+    bloquearVerQuartos = false;
+    datasAlternativasUm;
+    datasAlternativasDois;
+    exibirDataAlternativaUm = false;
+    exibirDataAlternativaDois = false;
+
+    publicadoMensagemBuscaAlternativa;
+
     @wire(CurrentPageReference)
     setCurrentPageReference(pageRef) {
         this.currentPageReference = pageRef;
@@ -66,7 +77,16 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     async connectedCallback(){
+
         this.acessoComunidade = await isCommunity();
+
+        if (!this.subscription) {
+            this.subscription = subscribe(
+                this.messageContext,
+                BUSCA_ALTERNATIVA_CHANNEL,
+                (message) => this.handleBuscaAlternativa(message)
+            );
+        }
 
          loadStyle(this, FontFacePoppins + '/fonts.css')
             .then(() => {
@@ -91,6 +111,41 @@ export default class ListarHoteisOmnibees extends LightningElement {
                 this.verquartos();
             }
         }
+        
+        const payload = { buscaAlternativa: true, source: 'listarHoteisOmnibees', to: 'ContainerTela' };
+
+        publish(this.messageContext, BUSCA_ALTERNATIVA_CHANNEL, payload);
+    }
+
+    handleBuscaAlternativa(value){
+
+        if(value.to != 'listarHoteisOmnibees') return;
+
+        if(value.limparBuscaAlternativa){
+            this._buscaAlternativa = null;
+            this.bloquearVerQuartos = false;
+            this.exibirDataAlternativaUm = false;
+            this.exibirDataAlternativaDois = false;
+            return;
+        }
+
+        if (value.buscaAlternativa && JSON.stringify(this._buscaAlternativa) !== JSON.stringify(value.buscaAlternativa)){
+
+            this._buscaAlternativa = value.buscaAlternativa;
+
+            if (this._buscaAlternativa && (this._buscaAlternativa?.dataDeCheckOutAlternativoUm || this._buscaAlternativa?.dataDeCheckOutAlternativoDois)){
+                this.bloquearVerQuartos = true;
+
+                if(this._buscaAlternativa?.dataDeCheckOutAlternativoUm){
+                this.datasAlternativasUm = this.formatarPeriodo(this._buscaAlternativa.dataDeCheckInAlternativoUm,this._buscaAlternativa.dataDeCheckOutAlternativoUm);
+                this.exibirDataAlternativaUm = true;
+                }
+                if(this._buscaAlternativa?.dataDeCheckOutAlternativoDois){
+                this.datasAlternativasDois = this.formatarPeriodo(this._buscaAlternativa.dataDeCheckInAlternativoDois,this._buscaAlternativa.dataDeCheckOutAlternativoDois);
+                this.exibirDataAlternativaDois = true;
+                }
+            }
+        }
     }
 
     disconnectedCallback() {
@@ -98,6 +153,17 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     renderedCallback() {
+
+        this.publicadoMensagemBuscaAlternativa = false;
+
+        if (!this.subscription) {
+            this.subscription = subscribe(
+                this.messageContext,
+                BUSCA_ALTERNATIVA_CHANNEL,
+                (message) => this.handleBuscaAlternativa(message)
+            );
+        }
+
         let quantidade;
         if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
             // quantidade = 0
@@ -115,24 +181,31 @@ export default class ListarHoteisOmnibees extends LightningElement {
             let textoQuartos;
             let styleTextoQuartos;
 
-            if (hotel.totalQuartosDisponiveis == 1) {
-                iconeCama = iconeCamaLaranja;
-                textoQuartos = 'Último quarto disponível';
-                styleTextoQuartos = 'color: #D97616';
-            } else if (hotel.totalQuartosDisponiveis > 1 && hotel.totalQuartosDisponiveis <= 5) {
-                iconeCama = iconeCamaVerde;
-                textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
-                styleTextoQuartos = 'color: #007048';
-            } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
-                iconeCama = iconeCamaVerde;
-                textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
-                styleTextoQuartos = 'color: #007048';
-            } else  {
-                iconeCama = iconeCamaVerde;
-                textoQuartos = 'Muitos quartos disponíveis';
-                styleTextoQuartos = 'color: #007048';
-            }
+            if(this._buscaAlternativa && (this._buscaAlternativa?.dataDeCheckOutAlternativoUm || this._buscaAlternativa?.dataDeCheckOutAlternativoDois)){
 
+                iconeCama = iconeCamaVermelho;
+                textoQuartos = 'Poxa, não temos quartos disponíveis nesse período, mas se preferir, poderá reservar em uma das datas sugeridas abaixo:';
+                styleTextoQuartos = 'color: #E62638; font-weight: normal';
+
+            }else{
+                if (hotel.totalQuartosDisponiveis == 1) {
+                    iconeCama = iconeCamaLaranja;
+                    textoQuartos = 'Último quarto disponível';
+                    styleTextoQuartos = 'color: #D97616';
+                } else if (hotel.totalQuartosDisponiveis > 1 && hotel.totalQuartosDisponiveis <= 5) {
+                    iconeCama = iconeCamaVerde;
+                    textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                    styleTextoQuartos = 'color: #007048';
+                } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
+                    iconeCama = iconeCamaVerde;
+                    textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                    styleTextoQuartos = 'color: #007048';
+                } else  {
+                    iconeCama = iconeCamaVerde;
+                    textoQuartos = 'Muitos quartos disponíveis';
+                    styleTextoQuartos = 'color: #007048';
+                }
+            }
 
             // rating
             let star1 = 1 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
@@ -195,6 +268,22 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.redefinirQuantidadeDeHoteis(0);
             this.exibirQuantidadeTotalDeHoteis = true;
         }
+    }
+
+    formatarPeriodo(checkIn, checkOut) {
+
+        const dataCheckIn = new Date(checkIn);
+        const dataCheckOut = new Date(checkOut);
+    
+        const opcoesDia = { day: 'numeric' };
+        const opcoesMesAno = { month: 'long', year: 'numeric' };
+
+        const diaInicio = dataCheckIn.toLocaleDateString('pt-BR', opcoesDia);
+        const diaFim = dataCheckOut.toLocaleDateString('pt-BR', opcoesDia);
+
+        const mesAno = dataCheckOut.toLocaleDateString('pt-BR', opcoesMesAno);
+
+        return `${diaInicio} a ${diaFim} de ${mesAno}`;
     }
 
     executarOperacoesDaPrimeiraPagina(hoteisFiltrados) {
@@ -303,9 +392,14 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.quantidadeDeHoteisEncontrados = totalHoteisEncontrados + ' hotel encontrado.';
         }
         else{
+
+       
             this.quantidadeDeHoteisEncontrados = 'Ops... por enquanto não temos nenhum hotel nestas datas. Que tal tentar uma nova busca para uma data diferente?';
+         
+            
         }
     }
+
 
     handleClick(event) {
         this.definirMensagemDoSpinner(msgAguardeCarregarQuartos);
@@ -313,6 +407,32 @@ export default class ListarHoteisOmnibees extends LightningElement {
         let hotelIndex = event.target.dataset.indiceDoHotel;
         let hotel = this.hoteis[hotelIndex];
         this.obterDescricaoDeHoteis(hotel);
+    }
+
+    handleClickDataAlternativaUm() {
+        this.lancarEventoPeriodoAlternativoSelecionado('um');
+    }
+
+    handleClickDataAlternativaDois() {
+        this.lancarEventoPeriodoAlternativoSelecionado('dois');
+    }
+
+    lancarEventoPeriodoAlternativoSelecionado(periodo){
+
+        let checkIn;
+        let checkOut;
+
+        if(periodo == 'um'){
+            checkIn = this._buscaAlternativa?.dataDeCheckInAlternativoUm;
+            checkOut = this._buscaAlternativa?.dataDeCheckOutAlternativoUm;
+        }else{
+            checkIn = this._buscaAlternativa?.dataDeCheckInAlternativoDois;
+            checkOut = this._buscaAlternativa?.dataDeCheckOutAlternativoDois;
+        }
+
+        const payload = { buscaAlternativa: {checkIn: checkIn, checkOut: checkOut}, source: 'listarHoteisOmnibees', to: 'FormularioDePesquisa' };
+        publish(this.messageContext, BUSCA_ALTERNATIVA_CHANNEL, payload);
+
     }
 
     async obterDescricaoDeHoteis(hotel) {

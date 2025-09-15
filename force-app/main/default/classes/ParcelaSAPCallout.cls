@@ -27,8 +27,6 @@ public class ParcelaSAPCallout extends BaseCallOut{
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
-        System.debug('Payload parcela: ' + JSON.serializePretty(parcela, true));
-
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriarParcelaSAP')
@@ -71,7 +69,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
 
         if(!sucesso()) 
         {
-            throw new CallOutSAPException('Houve um erro ao tentar consultar as parcelas');
+            throw new CallOutSAPException('Houve um erro ao tentar consultar as parcelas --> ' + response.getBody());
 
         }
 
@@ -145,6 +143,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public ItemParcela[] DocumentLines { get; set; }
         public Parcelinha[] DocumentInstallments { get; set; }
         public Tax TaxExtension  { get; set; }
+        public String U_MON_AssinaturaSF { get; set; }
 
         public Boolean criada() {return String.isNotEmpty(DocEntry);}
     }
@@ -167,6 +166,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String InstallmentId { get; set; }
         public Date DueDate { get; set; }
         public Decimal Total { get; set; }
+        public Integer U_MON_CicloCobranca { get; set; }
     }
 
     public class ParcelinhaCustom extends Parcelinha {

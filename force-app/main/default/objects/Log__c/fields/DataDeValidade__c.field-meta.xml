@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataDeValidade__c</fullName>
+    <description>Deve armazenar a data de validade do Log, após esta data o registro será excluído.</description>
+    <label>Data de Validade</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -301,14 +301,11 @@ public class ParcelaSAPCalloutTest {
         } 
         catch (CallOutSAPException ex) {
             Assert.isTrue(ex != null);
-            Assert.areEqual('Houve um erro ao tentar consultar as parcelas', ex.getMessage());
+            Assert.isTrue(ex.getMessage().contains('Houve um erro ao tentar consultar as parcelas'));
         }
         catch (Exception ex) {
             Assert.fail('Não deveria disparar nenhum outro tipo de exceção');
         }
-
-        
-        
     }
 
     private class Data{

@@ -25,6 +25,41 @@
         <default>false</default>
         <label>NPS Pós-hospedagem</label>
     </customValue>
+    <customValue>
+        <fullName>NPS</fullName>
+        <default>false</default>
+        <label>NPS</label>
+    </customValue>
+    <customValue>
+        <fullName>Clientes novos</fullName>
+        <default>false</default>
+        <label>Clientes novos</label>
+    </customValue>
+    <customValue>
+        <fullName>Sob demanda</fullName>
+        <default>false</default>
+        <label>Sob demanda</label>
+    </customValue>
+    <customValue>
+        <fullName>Índice de evasão alto</fullName>
+        <default>false</default>
+        <label>Índice de evasão alto</label>
+    </customValue>
+    <customValue>
+        <fullName>Reservas datas especiais</fullName>
+        <default>false</default>
+        <label>Reservas datas especiais</label>
+    </customValue>
+    <customValue>
+        <fullName>Aniversário Montreal</fullName>
+        <default>false</default>
+        <label>Aniversário Montreal</label>
+    </customValue>
+    <customValue>
+        <fullName>Bonificação Fideliza</fullName>
+        <default>false</default>
+        <label>Bonificação Fideliza</label>
+    </customValue>
     <description>20/12/2024 - Otavio Passarelli
 
 Criação do Value Set para que todos os campos de Tema do Fideliza utilizem os mesmos valores.</description>

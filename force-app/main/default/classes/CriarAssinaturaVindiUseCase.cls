@@ -24,10 +24,11 @@ public class CriarAssinaturaVindiUseCase {
     
     public void vincularItemAssinaturaVindiALinhaCotacao() {    
         List<SBQQ__QuoteLine__c> linhasCotacaoUpdate = new List<SBQQ__QuoteLine__c>();
+        Set<Id> linhasCotacaoJaProcessadas = new Set<Id>();
                     
         for (AssinaturaVindiCallout.ProductItem item : this.subscriptionResponse.subscription.product_items) {
             for (SBQQ__QuoteLine__c linha : linhas) {
-                if (linha.SBQQ__Product__r.IdVindi__c == item.product.id) {
+                if (linha.SBQQ__Product__r.IdVindi__c == item.product.id && !linhasCotacaoJaProcessadas.contains(linha.Id)) {
                     SBQQ__QuoteLine__c quoteLine = new SBQQ__QuoteLine__c(Id = linha.Id);
                     if (item.discounts.size() > 0) {
                         quoteLine.IdVindiItemAssinaturaDesconto__c = String.valueof(item.discounts[0].id);
@@ -35,10 +36,11 @@ public class CriarAssinaturaVindiUseCase {
 
                     quoteLine.IdVindiItemAssinatura__c = String.valueOf(item.id);
                     linhasCotacaoUpdate.add(quoteLine);
+                    linhasCotacaoJaProcessadas.add(quoteLine.Id);
                 }
             }
         }
-
+        
         if (!linhasCotacaoUpdate.isEmpty()) { update linhasCotacaoUpdate; }
     }
 

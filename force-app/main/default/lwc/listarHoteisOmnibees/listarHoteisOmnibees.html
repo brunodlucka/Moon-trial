@@ -53,6 +53,22 @@
                                         &nbsp;
                                         <span class="quantidade-quartos" style={hotel.styleTextoQuartos}>{hotel.textoQuartos}</span>
                                     </div>
+
+                                    <br>
+
+                                    <div class="datas-container">
+                                        <template if:true={exibirDataAlternativaUm}>
+                                            <button class="data-badge" onclick={handleClickDataAlternativaUm}>
+                                                {datasAlternativasUm}
+                                            </button>
+                                        </template>
+                                        <template if:true={exibirDataAlternativaDois}>
+                                            <button class="data-badge" onclick={handleClickDataAlternativaDois}>
+                                                {datasAlternativasDois}
+                                            </button>
+                                        </template>
+                                    </div>
+                                    
                                 </div>
                         </lightning-layout-item>
 
@@ -93,10 +109,12 @@
                             </div>
                             <br>
                             <div class="slds-m-top_large slds-p-around_small">
-                                <button name="verQuartos" onclick={handleClick} data-indice-do-hotel={indiceDoHotel}
-                                    class="botao-ver-quartos">
-                                    Ver quartos
-                                </button>                                
+                                <template if:false={bloquearVerQuartos}>
+                                    <button name="verQuartos" onclick={handleClick} data-indice-do-hotel={indiceDoHotel}
+                                        class="botao-ver-quartos">
+                                        Ver quartos
+                                    </button>   
+                                </template>       
                             </div>
                         </lightning-layout-item>                        
                     </lightning-layout>

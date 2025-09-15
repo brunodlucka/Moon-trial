@@ -75,7 +75,8 @@ public with sharing class CalculadoraCancelamentoController {
             FlowOutputs flowOutputs = preencheTotaisDaCalculadoraDeCancelamento(input.calculadoraCancelamentoListModel);
             listOutput.add(flowOutputs);
         } catch (Exception ex) {
-            System.debug(ex.getStackTraceString());
+            System.debug('Erro -> ' + ex.getMessage());
+            System.debug('StackTrace -> ' + ex.getStackTraceString());
             FlowOutputs flowOutputs = new FlowOutputs();
             flowOutputs.mensagemDeErro = ex.getMessage();
             listOutput.add(flowOutputs);
@@ -99,10 +100,13 @@ public with sharing class CalculadoraCancelamentoController {
 
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                if(faturasPagasMap.containsKey( billItem.product_item.Id)){
-                    faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
-                }else{
-                    faturasPagasMap.put(billItem.product_item.Id, 1);
+
+                if(billItem.amount != null && Decimal.ValueOf(billItem.amount) > 0){
+                    if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                        faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                    }else{
+                        faturasPagasMap.put(billItem.product_item.Id, 1);
+                    }
                 }
             }
         }

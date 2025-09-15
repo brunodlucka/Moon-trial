@@ -26,6 +26,7 @@ public class UpgradeAssinaturaSAPUseCase {
     CriarCartaDeCreditoSAPCallout creditNotesSAPCallout;
     ReconciliacaoSAPCallout reconciliacaoSAPCallout;
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
+    PeriodoVindiCallout periodoVindiCallout;
 
     ItemDeManutencaoRepository itemDeManutRepo;
     SubscriptionRepository subRepo;
@@ -66,6 +67,7 @@ public class UpgradeAssinaturaSAPUseCase {
         this.cartaDeCredito = cartaDeCredito;
         this.resgatesDeCredito = resgatesDeCredito;
         this.log = log;
+
         this.tokenSAP = new TokenSAP(this.log);
         this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log, this.tokenSAP);
         this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.tokenSAP);
@@ -73,6 +75,8 @@ public class UpgradeAssinaturaSAPUseCase {
         this.creditNotesSAPCallout = new CriarCartaDeCreditoSAPCallout(this.log, this.tokenSAP);
         this.reconciliacaoSAPCallout = new ReconciliacaoSAPCallout(this.log, this.tokenSAP);
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.tokenSAP);
+        this.periodoVindiCallout = new PeriodoVindiCallout(this.log);
+
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
         this.subRepo = new SubscriptionRepository();
 
@@ -264,6 +268,10 @@ public class UpgradeAssinaturaSAPUseCase {
     }
 
     private ParcelaSAPCallout.Parcela criarNovoParcelao(SBQQ__Subscription__c assinatura, Map<Integer, ParcelaSAPCallout.ParcelinhaCustom> mapParcelinhas) {
+
+        Integer ultimoCiclo = this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c);
+        if(ultimoCiclo == null) ultimoCiclo = 0;
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = '1';
@@ -280,6 +288,7 @@ public class UpgradeAssinaturaSAPUseCase {
             assinatura.Name,
             assinatura.SBQQ__Product__r.Name
         });
+        parcela.U_MON_AssinaturaSF = assinatura.Name;
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usageSAP.UsageVendaPadrao__c.intValue().toString();
@@ -301,12 +310,17 @@ public class UpgradeAssinaturaSAPUseCase {
 
         if (mapParcelinhas.size() > 0) {
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
-    
+            
+            Integer cicloDeCobranca = (ultimoCiclo + 1);
+
             for (ParcelaSAPCallout.ParcelinhaCustom pAtual : mapParcelinhas.values()) {
                 ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
                 parcelinha.DueDate = pAtual.DueDate;
                 parcelinha.Total = pAtual.Total;
+                parcelinha.U_MON_CicloCobranca = cicloDeCobranca;
                 parcelinhas.add(parcelinha);
+
+                cicloDeCobranca ++;
 
                 valorTotalParcelinhas += pAtual.Total;
             }            

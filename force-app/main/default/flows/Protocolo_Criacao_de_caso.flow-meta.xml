@@ -16,6 +16,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -36,6 +37,7 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -57,6 +59,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -74,6 +77,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -92,6 +96,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -112,6 +117,7 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -135,9 +141,11 @@
             </value>
         </inputParameters>
         <nameSegment>c:mensagemToastParaFlow</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuiDescricao</name>
         <label>Atribui Descrição</label>
@@ -765,7 +773,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>assuntosDisponiveis_SemProrrogacao</name>
         <dataType>String</dataType>
         <displayField>Name</displayField>
-        <filterLogic>and</filterLogic>
+        <filterLogic>6 AND ((1 AND 2 AND 3 AND NOT(5)) OR (2 AND 3 AND 4 AND 5))</filterLogic>
         <filters>
             <field>Tema__c</field>
             <operator>EqualTo</operator>
@@ -783,6 +791,20 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <filters>
             <field>Ativo__c</field>
             <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TemaFideliza__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>temaFidelizaEscolhido</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Tema__c</field>
+            <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
             </value>
@@ -1084,6 +1106,14 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
             <name>Reprocessamento_Vindi_Caso</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(215, 15, 15);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(215, 15, 15);&quot;&gt;Não é possível prosseguir com a solicitação. Este cliente encontra-se em reprocessamento financeiro na Vindi. Entre em contato com Administrador.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -1106,6 +1136,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <name>labelAssunto</name>
             <fieldText>&lt;p&gt;Selecione um assunto&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaAssunto</name>
@@ -1115,6 +1153,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Sigiloso</name>
@@ -1141,6 +1187,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>or</conditionLogic>
                 <conditions>
@@ -1168,6 +1222,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <fieldType>LargeTextArea</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -1201,6 +1263,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <name>labelAssunto_SemProrrogacao</name>
             <fieldText>&lt;p&gt;Selecione um assunto&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaAssunto_SemProrrogacao</name>
@@ -1210,6 +1280,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Sigiloso_SemProrrogacao</name>
@@ -1236,6 +1314,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>or</conditionLogic>
                 <conditions>
@@ -1263,6 +1349,14 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <fieldType>LargeTextArea</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
@@ -1296,6 +1390,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <name>labelCategoria</name>
             <fieldText>&lt;p&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Selecione uma categoria:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaCategoria</name>
@@ -1340,6 +1442,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <helpText>&lt;p&gt;Escolha a categoria do caso, podendo variar entre um solicitação, elogio, reclamação, sugestão ou uma simples informação.&lt;/p&gt;</helpText>
         <showFooter>false</showFooter>
@@ -1361,6 +1471,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <name>labelTelaTemaFideliza</name>
             <fieldText>&lt;p&gt;Selecione um tema:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaTemaFideliza</name>
@@ -1405,6 +1523,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -1425,6 +1551,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <name>labelTelaTemaInformacao</name>
             <fieldText>&lt;p&gt;Selecione um Tema:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaTemaInformacao</name>
@@ -1469,6 +1603,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Próximo</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1486,6 +1628,14 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
             <name>MensagemErroInadimplencia</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; font-size: 10.5pt; background-color: rgb(255, 255, 255);&quot;&gt;Atenção! Existem faturas&amp;nbsp;em aberto. Para realizar uma marcação de reserva é necessário regularizar as pendências. Para visualizar o extrato de faturas,&amp;nbsp;&lt;/span&gt;&lt;a href=&quot;{!URLContratoPai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0); font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; font-size: 10.5pt; background-color: rgb(255, 255, 255);&quot;&gt;&lt;strong&gt;&lt;u&gt;clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: &amp;quot;Segoe UI&amp;quot;, sans-serif; font-size: 10.5pt; background-color: rgb(255, 255, 255);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -1507,6 +1657,14 @@ Tela para seleção do tema durante abertura do caso através do Flow Magic Pick
             <name>labelTema</name>
             <fieldText>&lt;p&gt;﻿Selecione um Tema:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaTema</name>
@@ -1557,6 +1715,14 @@ Tela para seleção do tema durante abertura do caso através do Flow Magic Pick
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <helpText>&lt;p&gt;Escolha o tema&lt;/p&gt;</helpText>
         <nextOrFinishButtonLabel>Próximo</nextOrFinishButtonLabel>

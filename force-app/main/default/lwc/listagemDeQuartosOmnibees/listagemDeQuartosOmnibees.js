@@ -34,6 +34,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     @api imagemquartos = [];
     @track quartosDisponiveis = [];
     @track quartosEscolhidos = [];
+    @track informativos = [];
     label = {
         msgAguardeCarregarSpinner
     };

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Junior Zandrowski - 01/09/2025
+Deve armazenar o tempo em que cada tipo de Log deve ser armazenado.</description>
+    <label>Limite de Armazenamento de Log</label>
+    <pluralLabel>Limites de Armazenamento de Logs</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>
