@@ -13,6 +13,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap = new Map<Id, List<SBQQ__Subscription__c>>();
     Map<Id, List<Case>> casosPorContaMap = new Map<Id, List<Case>>();
     Map<Id, Contrato_Pai__c> contratoPaiPorContaMap = new Map<Id, Contrato_Pai__c>();
+    List<SBQQ__Subscription__c> assinaturasBonificadas = new List<SBQQ__Subscription__c>();
 
     public CancelamentoInvoluntarioScheduler() {
         this.log = new Log();
@@ -61,6 +62,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
                 new Log().excecao(ex, conta);
             }            
         }
+        if(assinaturasBonificadas.size() > 0)
+            this.assinaturaRepo.atualizar(assinaturasBonificadas);
     }
 
     private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
@@ -107,7 +110,13 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         for (SBQQ__Subscription__c assinatura : assinaturas) {
             String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
             AssinaturaVindiCallout.ProductItem productItem = String.isNotEmpty(productItemVindiId) ? response.obterProductItem(productItemVindiId) : null;
-
+            if(assinatura.AssinaturaBonificada__c){
+                SBQQ__Subscription__c assinaturaParaAtualizar = new SBQQ__Subscription__c();
+                assinaturaParaAtualizar.Id = assinatura.Id;
+                assinaturaParaAtualizar.Status__c = SubscriptionPickListsValues.EXPIRADO;
+                assinaturasBonificadas.add(assinaturaParaAtualizar);
+                continue;
+            }
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
             calcModel.cicloAtual = faturasPagasMap.containsKey(productItemVindiId) ? faturasPagasMap.get(productItemVindiId) : 0;
