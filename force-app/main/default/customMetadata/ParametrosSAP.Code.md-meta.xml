@@ -11,6 +11,18 @@
         <value xsi:type="xsd:string">2.01.01.01.03</value>
     </values>
     <values>
+        <field>CartaExpiradaItemCode__c</field>
+        <value xsi:type="xsd:string">0000010</value>
+    </values>
+    <values>
+        <field>CartaFidelizaCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>CartaFidelizaItemCode__c</field>
+        <value xsi:type="xsd:string">0000158</value>
+    </values>
+    <values>
         <field>CompraCostingCode__c</field>
         <value xsi:type="xsd:string">41000001</value>
     </values>
@@ -25,6 +37,10 @@
     <values>
         <field>DescontoDistributionRule__c</field>
         <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>DiariaExpiradaItemCode__c</field>
+        <value xsi:type="xsd:string">0000008</value>
     </values>
     <values>
         <field>DesistenciaCostingCode__c</field>

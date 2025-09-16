@@ -211,7 +211,15 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>ItemExpiradoItemCode__c</field>
+                <field>CartaExpiradaItemCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DiariaExpiradaItemCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CartaFidelizaItemCode__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -246,6 +254,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>VendaCostingCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CartaFidelizaCostingCode__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>

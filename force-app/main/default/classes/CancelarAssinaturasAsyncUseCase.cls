@@ -43,6 +43,9 @@ public class CancelarAssinaturasAsyncUseCase {
         Map<String, Item_de_manutencao__c> mapAssinaturaItemMultaCancelamento = new Map<String, Item_de_manutencao__c>();
         Map<String, Item_de_manutencao__c> mapAssinaturaItemDiariasUtilizadas = new Map<String, Item_de_manutencao__c>();
         Map<String, Item_de_manutencao__c> mapAssinaturaItemDiariasNaoUtilizadas = new Map<String, Item_de_manutencao__c>();
+        Map<String, Item_de_manutencao__c> mapAssinaturaItemEstornoDeDiariasUtilizadas = new Map<String, Item_de_manutencao__c>();
+        
+        List<Item_de_manutencao__c> itensParaAtualizar = new List<Item_de_manutencao__c>();
     
         // repos
         CaseRepository caseRepo;
@@ -116,6 +119,8 @@ public class CancelarAssinaturasAsyncUseCase {
                 } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) {
                     this.valorPago += im.ValorTotal__c;
                     this.mapAssinaturaItemValorPago.put(im.Assinatura__r.Name, im);
+                } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.ESTORNO_DIARIAS_UTILIZADAS) {
+                    this.mapAssinaturaItemEstornoDeDiariasUtilizadas.put(im.Assinatura__r.Name, im);
                 }
             }
 
@@ -165,8 +170,8 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.listaAtualizacoesSalesforce.add(imDiariasUtilizadas);
             }
 
-            for (Item_de_manutencao__c imDiariasNaoUtilizadas : this.mapAssinaturaItemDiariasNaoUtilizadas.values()) {
-                this.listaAtualizacoesSalesforce.add(imDiariasNaoUtilizadas);
+            for (Item_de_manutencao__c imParaAtualizar : this.itensParaAtualizar) {
+                this.listaAtualizacoesSalesforce.add(imParaAtualizar);
             }
 
             List<SObject> listaOrganizada = new List<SObject> (this.listaAtualizacoesSalesforce);
@@ -354,7 +359,8 @@ public class CancelarAssinaturasAsyncUseCase {
                         estornarParcelao(sub);
                     } else { // criação dos itens brutos no SAP
                         if (assinaturaPossuiDiariasNaoUtilizadas(sub)) {
-                            estornarDiariasNaoUtilizadas(sub);
+                            Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
+                            estornarDiarias(sub, itemDiariasNaoUtilizadas);
                         }
         
                         if (this.totalMulta > 0) {
@@ -362,6 +368,8 @@ public class CancelarAssinaturasAsyncUseCase {
                         }
         
                         if (assinaturaPossuiDiariasUtilizadas(sub)) {
+                            Item_de_manutencao__c itemEstornoDeDiariasUtilizadas = this.mapAssinaturaItemEstornoDeDiariasUtilizadas.get(sub.Name);
+                            estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);
                             gerarParcelaUnicaParaDiariasUtilizadas(sub);
                         }
                     }
@@ -470,29 +478,29 @@ public class CancelarAssinaturasAsyncUseCase {
             }
         }
     
-        private void estornarDiariasNaoUtilizadas(SBQQ__Subscription__c sub) {
-            Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
-            Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = preencheMapaDeParcelinhasParaAtualizar(sub, itemDiariasNaoUtilizadas.CiclosUtilizados__c.intValue());
+        private void estornarDiarias(SBQQ__Subscription__c sub, Item_de_manutencao__c itemDeManutencao) {
+
+            Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = preencheMapaDeParcelinhasParaAtualizar(sub, itemDeManutencao.CiclosUtilizados__c.intValue());
 
             // criar credit notes com o valor liq
-            CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(itemDiariasNaoUtilizadas, this.log, this.token);
+            CriarCartaDeCreditoSAPUseCase useCaseCarta = new CriarCartaDeCreditoSAPUseCase(itemDeManutencao, this.log, this.token);
             useCaseCarta.executar();
 
             // reconcilacao no parcelao
-            if (itemDiariasNaoUtilizadas != null && String.isNotEmpty(itemDiariasNaoUtilizadas.DocEntry__c)) {
+            if (itemDeManutencao != null && String.isNotEmpty(itemDeManutencao.DocEntry__c)) {
                 ComandoReconciliacao comando = new ComandoReconciliacao();
-                comando.shortName = itemDiariasNaoUtilizadas.Conta__r.Id_SAP_txt__c ?? itemDiariasNaoUtilizadas.Conta__r.Id_SAP__c;
-                comando.reconcileAmount = itemDiariasNaoUtilizadas.ValorProporcional__c;
+                comando.shortName = itemDeManutencao.Conta__r.Id_SAP_txt__c ?? itemDeManutencao.Conta__r.Id_SAP__c;
+                comando.reconcileAmount = itemDeManutencao.ValorProporcional__c;
     
-                comando.srcObjAbsCartaDeCredito = Integer.valueOf(itemDiariasNaoUtilizadas.DocEntry__c);
-                comando.transIdCartaDeCredito = Integer.valueOf(itemDiariasNaoUtilizadas.TransNum__c);
+                comando.srcObjAbsCartaDeCredito = Integer.valueOf(itemDeManutencao.DocEntry__c);
+                comando.transIdCartaDeCredito = Integer.valueOf(itemDeManutencao.TransNum__c);
                 
                 comando.srcObjAbsParcelaUnica = Integer.valueOf(sub.SBQQ__QuoteLine__r.DocEntry__c);
                 comando.transIdParcelaUnica = Integer.valueOf(sub.SBQQ__QuoteLine__r.TransNum__c);
 
                 ReconciliacaoSAPCallOut.ReconciliationResponse response = this.reconciliacaoSAPCallOut.criarReconciliacaoPorParcelinha(comando, mapParcelinhasParaAtualizar);
-                itemDiariasNaoUtilizadas.ReconNum__c = response?.ReconNum;
-                this.mapAssinaturaItemDiariasNaoUtilizadas.put(sub.Name, itemDiariasNaoUtilizadas);
+                itemDeManutencao.ReconNum__c = response?.ReconNum;
+                this.itensParaAtualizar.add(itemDeManutencao);
             }
         }
 
@@ -607,6 +615,7 @@ public class CancelarAssinaturasAsyncUseCase {
     
         private void estornarParcelao(SBQQ__Subscription__c sub) {
     Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
+            // obtem o parcelão atual para capturar o saldo devedor para estornar
     ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
 
     Boolean isDesistencia7dias = this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
@@ -614,6 +623,7 @@ public class CancelarAssinaturasAsyncUseCase {
     if (parcelaoAtual != null) {
         Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
 
+                // lança um creditNotes para zerar o parcelão atual
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
@@ -627,15 +637,16 @@ public class CancelarAssinaturasAsyncUseCase {
         itemSaldoNaoPago.BaseType = '13';
         itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
         itemSaldoNaoPago.BaseLine = '0';
-        itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';
-        
-ParametrosSAP__mdt parametros = [
-    SELECT DesistenciaUsage__c, DesistenciaItemCode__c, DesistenciaCostingCode__c FROM ParametrosSAP__mdt];
+        itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';        
 
         if (isDesistencia7dias) {
-            itemSaldoNaoPago.Usage = Integer.valueOf(parametros.DesistenciaUsage__c);
-            itemSaldoNaoPago.ItemCode = parametros.DesistenciaItemCode__c;
-            itemSaldoNaoPago.CostingCode = parametros.DesistenciaCostingCode__c;
+
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+            ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
+
+            itemSaldoNaoPago.Usage = Integer.valueOf(usageSAP.DesistenciaUsage__c);
+            itemSaldoNaoPago.ItemCode = codeSAP.DesistenciaItemCode__c;
+            itemSaldoNaoPago.CostingCode = codeSAP.DesistenciaCostingCode__c;
         }
 
         requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
@@ -643,6 +654,7 @@ ParametrosSAP__mdt parametros = [
     }
 
     if (imValorPago != null) {
+                // lança um creditNotes do valor Pago pelo Cliente.
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
 
