@@ -11,18 +11,6 @@
         <value xsi:nil="true"/>
     </values>
     <values>
-        <field>CartaExpiradaItemCode__c</field>
-        <value xsi:nil="true"/>
-    </values>
-    <values>
-        <field>CartaFidelizaCostingCode__c</field>
-        <value xsi:nil="true"/>
-    </values>
-    <values>
-        <field>CartaFidelizaItemCode__c</field>
-        <value xsi:nil="true"/>
-    </values>
-    <values>
         <field>CompraCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -39,8 +27,16 @@
         <value xsi:nil="true"/>
     </values>
     <values>
-        <field>DiariaExpiradaItemCode__c</field>
+        <field>DesistenciaCostingCode__c</field>
         <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DesistenciaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>DesistenciaUsage__c</field>
+        <value xsi:type="xsd:string">18</value>
     </values>
     <values>
         <field>ItemBonificadoItemCode__c</field>
