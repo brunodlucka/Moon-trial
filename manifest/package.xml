@@ -5,6 +5,8 @@
 		<members>CancelarAssinaturasAsyncUseCaseTest</members>
 		<members>ItemDeManutencaoRepository</members>
 		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
