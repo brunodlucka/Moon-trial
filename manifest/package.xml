@@ -3,22 +3,21 @@
 	<types>
 		<members>CancelarAssinaturasAsyncUseCase</members>
 		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ParametrosSAP__mdt.DesistenciaCostingCode__c</members>
-		<members>ParametrosSAP__mdt.DesistenciaItemCode__c</members>
-		<members>ParametrosSAP__mdt.DesistenciaUsage__c</members>
+		<members>Item_de_manutencao__c.PagamentoQuitado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ParametrosSAP.Code</members>
-		<members>ParametrosSAP.Usage</members>
-		<name>CustomMetadata</name>
+		<members>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Diárias estornadas</members>
 		<name>Layout</name>
 	</types>
-	<version>63.0</version>
+	<version>62.0</version>
 </Package>

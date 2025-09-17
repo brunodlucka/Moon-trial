@@ -289,7 +289,8 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                         CartaDeCredito__r.Caso__r.Assunto_do_Caso__c,
                         DocEntry__c,
                         DocNum__c,
-                        TransNum__c
+                        TransNum__c,
+                        PagamentoQuitado__c
                     FROM Item_de_manutencao__c
                     WHERE Caso__c =: casoId];
     }  

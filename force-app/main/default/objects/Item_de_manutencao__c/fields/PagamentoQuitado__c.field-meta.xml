@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PagamentoQuitado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo criado para demarcar que o Item de Manutenção não necessita ser enviado ao SAP para integração, vide US 9748.</description>
+    <inlineHelpText>Esse campo demarca que a assinatura foi paga integralmente, não havendo necessidade de integrar os Itens de Manutenção que compõem o fluxo de estorno.</inlineHelpText>
+    <label>Pagamento quitado</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
