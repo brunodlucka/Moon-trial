@@ -354,13 +354,21 @@ public class CancelarAssinaturasAsyncUseCase {
                     } 
 
                     cancelarDescontoDeArredondamentoParcelao(sub);
+                    Boolean pagamentoQuitado = verificaSePagamentoFoiQuitado(sub);
                     
                     if (this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS) {
                         estornarParcelao(sub);
                     } else { // criação dos itens brutos no SAP
                         if (assinaturaPossuiDiariasNaoUtilizadas(sub)) {
+
                             Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
-                            estornarDiarias(sub, itemDiariasNaoUtilizadas);
+
+                            if (pagamentoQuitado) {
+                                itemDiariasNaoUtilizadas.PagamentoQuitado__c = true;
+                                this.itensParaAtualizar.add(itemDiariasNaoUtilizadas);
+                            } else {
+                                estornarDiarias(sub, itemDiariasNaoUtilizadas);
+                            }
                         }
         
                         if (this.totalMulta > 0) {
@@ -368,8 +376,16 @@ public class CancelarAssinaturasAsyncUseCase {
                         }
         
                         if (assinaturaPossuiDiariasUtilizadas(sub)) {
+
                             Item_de_manutencao__c itemEstornoDeDiariasUtilizadas = this.mapAssinaturaItemEstornoDeDiariasUtilizadas.get(sub.Name);
-                            estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);
+
+                            if (pagamentoQuitado) {
+                                itemEstornoDeDiariasUtilizadas.PagamentoQuitado__c = true;
+                                this.itensParaAtualizar.add(itemEstornoDeDiariasUtilizadas);
+                            } else {
+                                estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);                                
+                            }
+
                             gerarParcelaUnicaParaDiariasUtilizadas(sub);
                         }
                     }
@@ -407,6 +423,16 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.clienteTemPedidoAbertoSAP = true;
                 this.log.excecaoSemSalvar(ex);
             }
+        }
+
+        private Boolean verificaSePagamentoFoiQuitado(SBQQ__Subscription__c sub) {
+
+            Decimal margem = 0.50; // margem de tolerância (50 centavos).
+            Decimal valorLiquido = sub.Valor_Total_Liquido_da_Assinatura__c;
+
+            Decimal diferenca = (this.valorPago - valorLiquido).abs();
+
+            return diferenca <= margem;
         }
     
         private String montarFiltro(String idClienteSap){
@@ -506,7 +532,6 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
-            System.debug('lb >>> ' + sub.SBQQ__QuoteLine__r.DocEntry__c);
             ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
 
             if (parcelinhaResponse != null && !parcelinhaResponse.value.isEmpty()) {
@@ -614,63 +639,64 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void estornarParcelao(SBQQ__Subscription__c sub) {
-    Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
+            Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
             // obtem o parcelão atual para capturar o saldo devedor para estornar
-    ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
+            ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
 
-    Boolean isDesistencia7dias = this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
-
-    if (parcelaoAtual != null) {
-        Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
-
+            Boolean isDesistencia7dias = this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
+    
+            if (parcelaoAtual != null) {
+                Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
+    
                 // lança um creditNotes para zerar o parcelão atual
-        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
-        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoNaoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+    
+                requestSaldoNaoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
+                requestSaldoNaoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
+                requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
+                requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
+                requestSaldoNaoPago.JournalMemo = 'Estorno do parcelão atual após desistência dentro dos 7 dias - ' + sub.Name;
+    
+                itemSaldoNaoPago.UnitPrice = saldo;
+                itemSaldoNaoPago.BaseType = '13';
+                itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
+                itemSaldoNaoPago.BaseLine = '0';
+                itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';
 
-        requestSaldoNaoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
-        requestSaldoNaoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
-        requestSaldoNaoPago.DocDate = String.valueOf(Date.today());
-        requestSaldoNaoPago.DocDueDate = String.valueOf(Date.today());
-        requestSaldoNaoPago.JournalMemo = 'Estorno do parcelão atual após desistência dentro dos 7 dias - ' + sub.Name;
+                if (isDesistencia7dias) {
 
-        itemSaldoNaoPago.UnitPrice = saldo;
-        itemSaldoNaoPago.BaseType = '13';
-        itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
-        itemSaldoNaoPago.BaseLine = '0';
-        itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';        
+                    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+                    ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
 
-        if (isDesistencia7dias) {
-
-            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
-            ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
-
-            itemSaldoNaoPago.Usage = Integer.valueOf(usageSAP.DesistenciaUsage__c);
-            itemSaldoNaoPago.ItemCode = codeSAP.DesistenciaItemCode__c;
-            itemSaldoNaoPago.CostingCode = codeSAP.DesistenciaCostingCode__c;
-        }
-
-        requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
-        this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
-    }
-
-    if (imValorPago != null) {
+                    itemSaldoNaoPago.Usage = Integer.valueOf(usageSAP.DesistenciaUsage__c);
+                    itemSaldoNaoPago.ItemCode = codeSAP.DesistenciaItemCode__c;
+                    itemSaldoNaoPago.CostingCode = codeSAP.DesistenciaCostingCode__c;
+                }
+                
+                requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
+    
+                this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
+            }
+    
+            if (imValorPago != null) {
                 // lança um creditNotes do valor Pago pelo Cliente.
-        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
-        CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
-
-        requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
-        requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
-        requestSaldoPago.DocDate = String.valueOf(Date.today());
-        requestSaldoPago.DocDueDate = String.valueOf(Date.today());
-        requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
-
-        itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
-        itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
-        requestSaldoPago.DocumentLines.add(itemSaldoPago);
-        this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
-    }
-}
-
+                CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+                CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+    
+                requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
+                requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
+                requestSaldoPago.DocDate = String.valueOf(Date.today());
+                requestSaldoPago.DocDueDate = String.valueOf(Date.today());
+                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
+    
+                itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
+                itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+                requestSaldoPago.DocumentLines.add(itemSaldoPago);
+    
+                this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
+            }
+        }
     
         private void gerarParcelaUnicaParaMulta(SBQQ__Subscription__c sub) {
             GerarParcelaMultaSAPUseCase.ParametrosEntrada params = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
