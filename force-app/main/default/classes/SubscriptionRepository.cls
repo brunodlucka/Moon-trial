@@ -215,6 +215,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__r.Id_Assinatura_Vindi__c,
         SBQQ__Account__r.Id_Vindi__c,
         SBQQ__Account__r.Id_SAP__c,
+        AssinaturaBonificada__c,
         SBQQ__Account__r.Id_SAP_txt__c,
         SBQQ__ProductSubscriptionType__c,
         SBQQ__Contract__r.Id,
