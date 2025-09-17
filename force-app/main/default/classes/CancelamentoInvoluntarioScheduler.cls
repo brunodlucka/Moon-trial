@@ -59,6 +59,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
                 cancelar(conta, contratoPai, casoCancelamento);
             } catch (Exception ex) {
+                System.debug(ex.getMessage());
+                System.debug(ex.getStackTraceString());
                 new Log().excecao(ex, conta);
             }            
         }
