@@ -186,6 +186,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String FreeText { get; set; }
         public String U_BookingId { get; set; }
         public String U_Mon_Reserva { get; set; }
+        public String U_Mon_Resgate { get; set; }
         public String U_AssetCode { get; set; }
     }
 

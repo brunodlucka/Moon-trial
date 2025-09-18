@@ -100,6 +100,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         item.UnitPrice = resgate.ValorTotalDeCreditoExpirado__c;
         item.LineTotal = item.UnitPrice;
         item.ItemCode = codeSAP.CartaExpiradaItemCode__c;
+        item.U_Mon_Resgate = resgate.Name;
         item.CostingCode2 = '';
         item.AgreementNo = '';
         item.U_AssetCode = resgate.CartaDeCredito__c;
