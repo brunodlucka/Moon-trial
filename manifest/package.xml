@@ -9,6 +9,8 @@
 		<members>GerarPedidoReservaSAPUseCase</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
 		<members>PedidoSAPCallout</members>
 		<members>PedidoSAPCalloutTest</members>
 		<name>ApexClass</name>
