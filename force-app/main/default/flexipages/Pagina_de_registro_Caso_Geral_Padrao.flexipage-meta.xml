@@ -320,6 +320,16 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.SolicitarAprovacao</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.TemaFideliza__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Bonificação Fideliza</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -939,7 +949,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.DescricaoDaReclamacao__c</fieldItem>
-                <identifier>RecordDescricaoDaReclamacao_cField</identifier>
+                <identifier>RecordDescricaoDaReclamacao_cField2</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -949,7 +959,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorDaBonificacao__c</fieldItem>
-                <identifier>RecordValor_da_bonificacao__cField</identifier>
+                <identifier>RecordValorDaBonificacao_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -959,7 +969,7 @@
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.TempoDeMontreal__c</fieldItem>
-                <identifier>RecordTempo_de_Montreal__cField</identifier>
+                <identifier>RecordTempoDeMontreal_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

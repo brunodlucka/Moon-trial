@@ -105,10 +105,10 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
         pedido.BPL_IDAssignedToInvoice = '1';
         pedido.CardCode = resgate.Conta__r.Id_SAP__c;
         pedido.DocDueDate = String.ValueOf(Date.Today());
-        pedido.DocDate = String.ValueOf(Date.Today());
         pedido.NumAtCard = resgate.Name + ' - ' + 'Diárias Expiradas.';
         pedido.U_Mon_Resgate = resgate.Name;
 
+        Date biggestDate = null;
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = usage;
         pedido.TaxExtension = taxExtension;
@@ -124,12 +124,19 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
             item.Quantity = 1;
             item.UnitPrice = ativo.Preco_liquido__c;
             item.LineTotal = item.UnitPrice;
-            item.ItemCode = codeSAP.ItemExpiradoItemCode__c;
+            item.ItemCode = codeSAP.DiariaExpiradaItemCode__c;
             item.CostingCode2 = ativo.Product2.Categoria_SAP__c;
             item.AgreementNo = '';
             item.U_AssetCode = ativo.Id;
             pedido.DocumentLines.add(item);
+            if(
+                ativo.Data_Validade_Fim__c != null && 
+                (biggestDate == null || ativo.Data_Validade_Fim__c > biggestDate)
+            ){
+                biggestDate = ativo.Data_Validade_Fim__c;
+            }
         }
+        pedido.DocDate = String.ValueOf(biggestDate);
 
         return pedidoSAPCallout.criarPedidoVenda(pedido);
     }

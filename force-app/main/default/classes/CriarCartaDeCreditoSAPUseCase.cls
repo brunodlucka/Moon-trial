@@ -65,7 +65,6 @@ public class CriarCartaDeCreditoSAPUseCase {
     }
 
     private void criarDevolucaoSaidaNoSAP() {
-        System.debug('Entrei no criarDevolucaoSaidaNoSAP');
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
         ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
@@ -77,8 +76,17 @@ public class CriarCartaDeCreditoSAPUseCase {
             if (this.itensValoresPagos.isEmpty()) {
                 item.UnitPrice = this.cartaCredito.Valor_inicial__c;
                 item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
-                item.AgreementNo = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
-                item.CostingCode2 = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
+
+                if(this.cartaCredito.Origem__c == CartaDeCreditoPickListsValues.BONIFICACAO_FIDELIZA){
+                    item.ItemCode = codeSAP.CartaFidelizaItemCode__c;
+                    item.CostingCode = codeSAP.CartaFidelizaCostingCode__c;
+                    item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
+                    request.ControlAccount = codeSAP.CartaControlAccount__c;
+                }else {
+                    item.AgreementNo = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+                    item.CostingCode2 = this.cartaCredito.Caso__r?.Assinatura__r?.SBQQ__Product__r?.Categoria_SAP__c;
+                }
+                
                 request.DocumentLines.add(item);    
             } else { // utilizado para informar os itens de valores pagos da carta de cancelamento
                 for (Item_de_manutencao__c imValorPago : this.itensValoresPagos) {
@@ -102,6 +110,12 @@ public class CriarCartaDeCreditoSAPUseCase {
             }
 
             request.JournalMemo = String.format('Crédito gerado por manutenção de assinatura [{0}]', new String[] { this.cartaCredito.Caso__r.Assunto_do_Caso__c });
+
+            if(this.cartaCredito.Origem__c == CartaDeCreditoPickListsValues.BONIFICACAO_FIDELIZA){
+                request.JournalMemo = 'Crédito gerado por Bonificação Fideliza';
+                request.Comments = 'Crédito gerado por Bonificação Fideliza';
+            }
+
             request.CardCode = this.cartaCredito.Conta__r.Id_SAP_txt__c ?? this.cartaCredito.Conta__r.Id_SAP__c;
             request.DocDate = String.valueOf(this.cartaCredito.Data_de_emissao__c);
             request.DocDueDate = String.valueOf(this.cartaCredito.Data_de_validade__c);

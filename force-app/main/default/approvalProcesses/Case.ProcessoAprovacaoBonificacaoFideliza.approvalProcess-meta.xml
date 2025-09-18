@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CaseNumber</field>
+        <field>Account</field>
+        <field>Owner</field>
+        <field>Assunto_do_Caso__c</field>
+        <field>TemaFideliza__c</field>
+        <field>CreatedDate</field>
+        <field>ValorCartaDeCreditoFideliza__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>alcides.junior@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>otavio.passarelli@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>1. Gestão GEX</label>
+        <name>X1GestaoGEX</name>
+    </approvalStep>
+    <description>28/08/2025 - Otavio Passarelli:
+Criação do processo de aprovação para criação de Cartas de Crédito Fideliza.</description>
+    <emailTemplate>unfiled$public/EmailParaAprovarBonificacaoFideliza</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Case.TemaFideliza__c</field>
+            <operation>equals</operation>
+            <value>Bonificação Fideliza</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>AtualizaDescricaoCasoAprovado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>BonificacaoFidelizaAprovada</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>FinalizarCaso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>AtualizaDescricaoCasoRejeitado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>FinalizarCaso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>AtualizaStatusEmAprovacao</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Processo Aprovação Bonificação Fideliza</label>
+    <processOrder>5</processOrder>
+    <recallActions>
+        <action>
+            <name>AtualizaStatusNovo</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>false</showApprovalHistory>
+</ApprovalProcess>

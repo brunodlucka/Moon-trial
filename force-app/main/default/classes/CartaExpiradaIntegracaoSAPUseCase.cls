@@ -82,7 +82,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         pedido.BPL_IDAssignedToInvoice = '1';
         pedido.CardCode = resgate.Conta__r.Id_SAP__c;
         pedido.DocDueDate = String.ValueOf(Date.Today());
-        pedido.DocDate = String.ValueOf(Date.Today());
+        pedido.DocDate = String.ValueOf(resgate.CartaDeCredito__r.Data_de_validade__c);
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.CartaDeCredito__r.Name + ' - ' + 'Carta de Crédito Expirada.';
         pedido.U_Mon_Resgate = resgate.Name;
 
@@ -99,7 +99,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         item.Quantity = 1;
         item.UnitPrice = resgate.ValorTotalDeCreditoExpirado__c;
         item.LineTotal = item.UnitPrice;
-        item.ItemCode = codeSAP.ItemExpiradoItemCode__c;
+        item.ItemCode = codeSAP.CartaExpiradaItemCode__c;
         item.CostingCode2 = '';
         item.AgreementNo = '';
         item.U_AssetCode = resgate.CartaDeCredito__c;

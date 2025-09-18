@@ -23,6 +23,11 @@ Criação do campo para controle dos Temas exibidos na categoria Fideliza na tel
                 <label>Assinaturas prorrogadas sem uso</label>
             </value>
             <value>
+                <fullName>Bonificação Fideliza</fullName>
+                <default>false</default>
+                <label>Bonificação Fideliza</label>
+            </value>
+            <value>
                 <fullName>Casos de reclamação</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

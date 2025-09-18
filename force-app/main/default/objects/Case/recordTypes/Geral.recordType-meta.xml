@@ -148,53 +148,6 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>TemaFideliza__c</picklist>
-        <values>
-            <fullName>Aniversário Montreal</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Assinaturas prorrogadas sem uso</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Casos de reclamação</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Cliente sem reserva</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Clientes novos</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>NPS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>NPS Geral</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>NPS Pós-hospedagem</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Reservas datas especiais</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sob demanda</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Índice de evasão alto</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Feature Request</fullName>

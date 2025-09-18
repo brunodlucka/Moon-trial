@@ -55,6 +55,11 @@
         <default>false</default>
         <label>Aniversário Montreal</label>
     </customValue>
+    <customValue>
+        <fullName>Bonificação Fideliza</fullName>
+        <default>false</default>
+        <label>Bonificação Fideliza</label>
+    </customValue>
     <description>20/12/2024 - Otavio Passarelli
 
 Criação do Value Set para que todos os campos de Tema do Fideliza utilizem os mesmos valores.</description>

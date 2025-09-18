@@ -3,8 +3,24 @@
     <label>Code</label>
     <protected>false</protected>
     <values>
+        <field>AquisicaoDeClienteCostingCode__c</field>
+        <value xsi:type="xsd:string">21000003</value>
+    </values>
+    <values>
         <field>CartaControlAccount__c</field>
         <value xsi:type="xsd:string">2.01.01.01.03</value>
+    </values>
+    <values>
+        <field>CartaExpiradaItemCode__c</field>
+        <value xsi:type="xsd:string">0000010</value>
+    </values>
+    <values>
+        <field>CartaFidelizaCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>CartaFidelizaItemCode__c</field>
+        <value xsi:type="xsd:string">0000158</value>
     </values>
     <values>
         <field>CompraCostingCode__c</field>
@@ -21,6 +37,10 @@
     <values>
         <field>DescontoDistributionRule__c</field>
         <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>DiariaExpiradaItemCode__c</field>
+        <value xsi:type="xsd:string">0000008</value>
     </values>
     <values>
         <field>ItemBonificadoItemCode__c</field>
@@ -151,8 +171,20 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>RetencaoCostingCode__c</field>
+        <value xsi:type="xsd:string">31000001</value>
+    </values>
+    <values>
         <field>TaxaProrrogacaoItemCode__c</field>
         <value xsi:type="xsd:string">0000000</value>
+    </values>
+    <values>
+        <field>UsageComplementoBonificado__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>UsageComplementoReserva__c</field>
+        <value xsi:nil="true"/>
     </values>
     <values>
         <field>UsageMulta__c</field>
@@ -169,6 +201,10 @@
     <values>
         <field>VendaCostingCode__c</field>
         <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>VendaInternaCostingCode__c</field>
+        <value xsi:type="xsd:string">22000001</value>
     </values>
     <values>
         <field>VendaItemCode__c</field>
