@@ -368,7 +368,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             this.CardCode = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
             this.CardName = conta.Name;
             this.CardType = CARD_TYPE;
-            this.GroupCode = 110;
+            this.GroupCode = 100;
             this.EmailAddress = conta.Email__c;
             this.Cellular = conta.Celular__c;
             this.Phone1 = conta.Phone;

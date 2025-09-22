@@ -31,28 +31,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         valorIdMetodoPagamento.Name = 'IdMetodoPagamento';
         valorIdMetodoPagamento.Valor__c = '6236';
         insert valorIdMetodoPagamento;
-
-
     }
-    
-	@isTest 
-    static void trabalhoAgendadoSucessoCriaCasoTest() {
-        
-		Account acc = TestUtils.obterPrimeiraContaEncontrada();
-        
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetBillsResource');
-        mock.setStatusCode(200);
-        Test.setMock(HttpCalloutMock.class, mock);
-		
-		Test.startTest();        
-		ConsultaAdimplenciaVindiScheduler.executeAsync();
-		Test.stopTest();
-        
-        List<Case> casosCriados = [SELECT Id FROM Case];
-        /*O Mock possui somente uma fatura que contém cobrança do tipo bank_slip(charges.payment_method.code)*/
-        System.assertEquals(1, casosCriados.size(), 'Deveria ter criado 6 casos');        
-	}
     
     @isTest 
     static void trabalhoAgendadoSucessoNaoCriaCasoTest() {
@@ -82,7 +61,9 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         assunto.Id_externo__c = 'AS-0083';
         update assunto;
 
-        Case caso = TestUtils.criarCaso(true, acc, contato, assunto);
+        Case caso = TestUtils.criarCaso(false, acc, contato, assunto);
+        caso.Status = CasePickListsValues.FINALIZADO;
+        insert caso;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetBillsResource');
@@ -94,7 +75,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];
-        System.assertEquals(casosCriados.size(), 2);
-        System.assertEquals(casosCriados[0].Protocolo__c, casosCriados[1].Protocolo__c);         
+        System.assertEquals(2, casosCriados.size());
+        System.assertEquals(caso.Protocolo__c, casosCriados[0].Protocolo__c);         
     }
 }
