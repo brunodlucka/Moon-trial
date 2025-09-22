@@ -1,4 +1,4 @@
-global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
+global without sharing class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
     global void execute(SchedulableContext sc) {
         executeAsync();
@@ -12,6 +12,10 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
             Integer quantidadeDiasDataFinalConsultaBoleto = ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto();
             Date dataCompensacaoBoleto = Date.today().addDays(-quantidadeDiasCompensacaoBoleto);
             Date dataFinalConsultaBoleto = Date.today().addDays(-quantidadeDiasDataFinalConsultaBoleto);
+
+            System.debug('dataCompensacaoBoleto -> ' + dataCompensacaoBoleto);
+            System.debug('dataFinalConsultaBoleto -> ' + dataFinalConsultaBoleto);
+
             String URL_API_CONSULTA_INADIMPLENCIA_VINDI = 'due_at%3C={0}+AND+due_at%3E{1}+AND+payment_method_id={2}+AND+status=pending';
             String idMetodoPagamento = String.valueOf(ConfiguracaoEmpresaUtils.obterIdMetodoPagamento());
             String consultaUrl = String.format(URL_API_CONSULTA_INADIMPLENCIA_VINDI, new String[]{dataCompensacaoBoleto.format(),dataFinalConsultaBoleto.format(), idMetodoPagamento});
@@ -23,8 +27,8 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
             
             List<String> idClienteVindiList = obterIdsClienteVindi(resposta.bills);
             List<String> idFaturaVindiList = obterIdsFaturaVindi(resposta.bills);
-            List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList WITH SECURITY_ENFORCED];
-            List<Case> casoList = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :idFaturaVindiList WITH SECURITY_ENFORCED];
+            List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList];
+            List<Case> casoList = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :idFaturaVindiList];
             Map<String, Account> contaPorCustomerIdVindiMap = obterContaPorCustomerIdVindi(contaList);
             AdministracaodeAssuntosRepository AdministracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
             Administracao_de_Assuntos__c administracaoDeAssuntos = AdministracaodeAssuntosRepository.obterPorIdExterno('AS-0083');
@@ -143,6 +147,8 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
             for(FaturaVindiCallout.Charge charge : fatura.charges) {
 
+                if(charge.status == 'canceled') continue;
+
                 Account conta = contaPorCustomerIdVindiMap.get(String.valueOf(fatura.customer.id));
 
                 if(charge.isCobrancaBoleto() && conta != null) {
@@ -159,7 +165,8 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
                         if(agregador.faturaJaAgregada) {
                             continue;
                         } else {
-                            agregador.agregarInformacoesDeCobranca();
+                            agregador.agregarInformacoesDeCobranca(false);
+                            casoList.add(agregador.casoAbertoDeCobranca);
                         }
                     } else {
                         
@@ -197,6 +204,6 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
         
         insert protocoloList;
         preencherIdProtocoloNoCaso(protocoloList, casoList);
-        insert casoList;
+        upsert casoList;
     }
 }

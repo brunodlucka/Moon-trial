@@ -45,7 +45,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
         }        
     }
 
-    public void agregarInformacoesDeCobranca() {
+    public void agregarInformacoesDeCobranca(Boolean persistir) {
 
         Date vencimentoDaFatura = data.charge.due_at.date();
 
@@ -56,7 +56,7 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
         criarPostagemNoChatter('Cobrança');
 
-        update casoAbertoDeCobranca;
+        if(persistir) update casoAbertoDeCobranca;        
     }
 
     public void deduzirInformacoesDeCobranca() {

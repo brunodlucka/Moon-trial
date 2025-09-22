@@ -79,7 +79,7 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             CobrancaRejeitadaVindiUseCase cobrancaRejeitadaVindiUseCase = new CobrancaRejeitadaVindiUseCase();
 
             if (agregadorDeCobrancas.possuiCasoDeCobrancaAberto && !agregadorDeCobrancas.faturaJaAgregada) {
-                agregadorDeCobrancas.agregarInformacoesDeCobranca();
+                agregadorDeCobrancas.agregarInformacoesDeCobranca(true);
 
                 this.retornoProcessos.add('Dados da cobrança foram agregados ao caso existente.');
                 this.log.setCasoId(agregadorDeCobrancas.casoAbertoDeCobranca.Id);
