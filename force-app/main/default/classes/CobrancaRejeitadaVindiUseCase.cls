@@ -46,7 +46,7 @@ public class CobrancaRejeitadaVindiUseCase implements Queueable {
                 if (agregador.faturaJaAgregada) {
                     continue;
                 } else {
-                    agregador.agregarInformacoesDeCobranca();
+                    agregador.agregarInformacoesDeCobranca(true);
                     adicionarRegistroParaExclusao(registrosParaExcluir, cobranca.IdVindiFatura__c);
                 }
             } else {
