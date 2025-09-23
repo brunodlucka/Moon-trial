@@ -42,7 +42,7 @@ public class TokenSAP extends BaseCallOut {
             .setBody((JSON.serialize(requisicao)))
             .send();
         
-        if(response.getStatusCode() != 200){
+        if(!sucesso()){
         	this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_LOGIN_SAP);
 		}
 
