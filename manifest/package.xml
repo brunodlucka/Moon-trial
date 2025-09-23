@@ -9,5 +9,9 @@
 		<members>popUpGeral</members>
 		<name>LightningComponentBundle</name>
 	</types>
+	<types>
+		<members>ModalInformativo2</members>
+		<name>StaticResource</name>
+	</types>
 	<version>65.0</version>
 </Package>
