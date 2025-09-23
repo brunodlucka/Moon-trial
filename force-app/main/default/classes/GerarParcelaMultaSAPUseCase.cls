@@ -3,6 +3,7 @@ public class GerarParcelaMultaSAPUseCase {
     ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
     ParcelaSAPCallout parcelaSAPCallout;
+    PeriodoVindiCallout periodoVindiCallout;
     ParametrosEntrada parametros;
 
     Date dataCriacao;
@@ -10,6 +11,7 @@ public class GerarParcelaMultaSAPUseCase {
     public GerarParcelaMultaSAPUseCase(ParametrosEntrada parametros){
         this.parametros = parametros;
         this.parcelaSAPCallout = new ParcelaSAPCallout(parametros.log, parametros.token);
+        this.periodoVindiCallout = new PeriodoVindiCallout(parametros.log);
     }
 
     public void iniciar() {
@@ -51,6 +53,9 @@ public class GerarParcelaMultaSAPUseCase {
     private ParcelaSAPCallout.Parcela montarParcelaParaMultas() {
         Date dataDoc = this.dataCriacao ?? Date.today();
 
+        Integer ultimoCiclo = this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c);
+        if(ultimoCiclo == null) ultimoCiclo = 0;
+
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
         parcela.CardCode = this.parametros.assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? this.parametros.assinatura.SBQQ__Account__r.Id_SAP__c;
         parcela.DocDate = String.valueOf(dataDoc);
@@ -84,12 +89,16 @@ public class GerarParcelaMultaSAPUseCase {
             parcela.PaymentGroupCode = 1;
             parcela.NumberOfInstallments = this.parametros.itemMulta.CiclosTotais__c.intValue();
             List<ParcelaSAPCallout.Parcelinha> parcelinhas = new List<ParcelaSAPCallout.Parcelinha>();
+            Integer cicloDeCobranca = (ultimoCiclo + 1);
             
             for (Integer i = 0; i < this.parametros.itemMulta.CiclosTotais__c; i++) {
                 ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
                 parcelinha.Total = this.parametros.itemMulta.Valor__c;
                 parcelinha.DueDate = dataDoc.addMonths(i);
+                parcelinha.U_MON_CicloCobranca = cicloDeCobranca;
                 parcelinhas.add(parcelinha);
+
+                cicloDeCobranca ++;
             }
 
             parcela.DocumentInstallments = parcelinhas;
