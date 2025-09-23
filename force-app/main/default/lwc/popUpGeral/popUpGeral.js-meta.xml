@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="startDate" 
+                      type="String" 
+                      label="Data de Início (AAAA-MM-DD)" 
+                      description="Informe a data no formato YYYY-MM-DD"/>
+
+            <property name="expirationDate" 
+                      type="String" 
+                      label="Data de Expiração (AAAA-MM-DD)" 
+                      description="Informe a data no formato YYYY-MM-DD"/>
+
+            <property name="redirectUrl" 
+                      type="String" 
+                      label="URL de Redirecionamento" 
+                      description="Informe o link para onde o usuário será direcionado ao clicar na imagem"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
