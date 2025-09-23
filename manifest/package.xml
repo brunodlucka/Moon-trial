@@ -1,16 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AgregarInformacoesDeCobrancaUseCase</members>
-		<members>AgregarInformacoesDeCobrancaUseCaseTest</members>
-		<members>BatchCobrancaRejeitadaVindiTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
-		<members>CobrancaRejeitadaVindiUseCase</members>
-		<members>ConsultaAdimplenciaVindiScheduler</members>
-		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
-		<members>WebHookCobrancaRejeitadaUseCase</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>TokenSAP</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
