@@ -10,6 +10,7 @@
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
+		<members>ModalInformativo1</members>
 		<members>ModalInformativo2</members>
 		<name>StaticResource</name>
 	</types>
