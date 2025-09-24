@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarParcelaMultaSAPUseCase</members>
-		<members>GerarParcelaMultaSAPUseCaseTest</members>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<members>ItemDeManutencaoRepository</members>
-		<members>ItemDeManutencaoRepositoryTest</members>
-		<members>TokenSAP</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Item_de_manutencao__c.PagamentoQuitado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Diárias estornadas</members>
-		<name>Layout</name>
 	</types>
 	<version>62.0</version>
 </Package>
