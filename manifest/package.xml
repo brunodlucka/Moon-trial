@@ -3,7 +3,23 @@
 	<types>
 		<members>GerarParcelaMultaSAPUseCase</members>
 		<members>GerarParcelaMultaSAPUseCaseTest</members>
+		<members>CancelarAssinaturasAsyncUseCase</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c.PagamentoQuitado__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Diárias estornadas</members>
+		<name>Layout</name>
 	</types>
 	<version>62.0</version>
 </Package>
