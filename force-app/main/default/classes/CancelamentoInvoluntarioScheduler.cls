@@ -117,7 +117,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
                 assinaturaParaAtualizar.Id = assinatura.Id;
                 assinaturaParaAtualizar.Status__c = SubscriptionPickListsValues.EXPIRADO;
                 assinaturasBonificadas.add(assinaturaParaAtualizar);
-                continue;
             }
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
@@ -142,6 +141,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             param.debitosPendentes = calcModelCalculado.debitosPendentes.setScale(2);
             param.cicloAtual = calcModelCalculado.cicloAtual;
             param.ciclosTotais = calcModelCalculado.totalCiclos;
+            param.isBonificada = calcModelCalculado.assinatura.AssinaturaBonificada__c;
 
             listaCancelamentoValores.add(param);
         }
