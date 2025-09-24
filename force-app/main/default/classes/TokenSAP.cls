@@ -41,8 +41,10 @@ public class TokenSAP extends BaseCallOut {
             .setCustomSettings('LoginSAP')
             .setBody((JSON.serialize(requisicao)))
             .send();
-
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_LOGIN_SAP);
+        
+        if(!sucesso()){
+        	this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_LOGIN_SAP);
+		}
 
         return response.getBody();
     }

@@ -354,13 +354,21 @@ public class CancelarAssinaturasAsyncUseCase {
                     } 
 
                     cancelarDescontoDeArredondamentoParcelao(sub);
+                    Boolean pagamentoQuitado = verificaSePagamentoFoiQuitado(sub);
                     
                     if (this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS) {
                         estornarParcelao(sub);
                     } else { // criação dos itens brutos no SAP
                         if (assinaturaPossuiDiariasNaoUtilizadas(sub)) {
+
                             Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
-                            estornarDiarias(sub, itemDiariasNaoUtilizadas);
+
+                            if (pagamentoQuitado) {
+                                itemDiariasNaoUtilizadas.PagamentoQuitado__c = true;
+                                this.itensParaAtualizar.add(itemDiariasNaoUtilizadas);
+                            } else {
+                                estornarDiarias(sub, itemDiariasNaoUtilizadas);
+                            }
                         }
         
                         if (this.totalMulta > 0) {
@@ -368,8 +376,16 @@ public class CancelarAssinaturasAsyncUseCase {
                         }
         
                         if (assinaturaPossuiDiariasUtilizadas(sub)) {
+
                             Item_de_manutencao__c itemEstornoDeDiariasUtilizadas = this.mapAssinaturaItemEstornoDeDiariasUtilizadas.get(sub.Name);
-                            estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);
+
+                            if (pagamentoQuitado) {
+                                itemEstornoDeDiariasUtilizadas.PagamentoQuitado__c = true;
+                                this.itensParaAtualizar.add(itemEstornoDeDiariasUtilizadas);
+                            } else {
+                                estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);                                
+                            }
+
                             gerarParcelaUnicaParaDiariasUtilizadas(sub);
                         }
                     }
@@ -407,6 +423,16 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.clienteTemPedidoAbertoSAP = true;
                 this.log.excecaoSemSalvar(ex);
             }
+        }
+
+        private Boolean verificaSePagamentoFoiQuitado(SBQQ__Subscription__c sub) {
+
+            Decimal margem = 0.50; // margem de tolerância (50 centavos).
+            Decimal valorLiquido = sub.Valor_Total_Liquido_da_Assinatura__c;
+
+            Decimal diferenca = (this.valorPago - valorLiquido).abs();
+
+            return diferenca <= margem;
         }
     
         private String montarFiltro(String idClienteSap){
@@ -506,7 +532,6 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
-            System.debug('lb >>> ' + sub.SBQQ__QuoteLine__r.DocEntry__c);
             ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
 
             if (parcelinhaResponse != null && !parcelinhaResponse.value.isEmpty()) {
