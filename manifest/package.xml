@@ -7,6 +7,7 @@
 		<members>CancelarAssinaturasAsyncUseCaseTest</members>
 		<members>ItemDeManutencaoRepository</members>
 		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>TokenSAP</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
