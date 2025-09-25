@@ -684,15 +684,19 @@ public class CancelarAssinaturasAsyncUseCase {
                 // lança um creditNotes do valor Pago pelo Cliente.
                 CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+                ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
     
                 requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
                 requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
+                requestSaldoPago.ControlAccount = codeSAP.CartaControlAccount__c;
                 requestSaldoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
-                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
+                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;               
     
                 itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
                 itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+                itemSaldoPago.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
                 requestSaldoPago.DocumentLines.add(itemSaldoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
