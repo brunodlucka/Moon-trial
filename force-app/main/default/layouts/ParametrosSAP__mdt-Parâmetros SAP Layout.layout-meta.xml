@@ -80,6 +80,10 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>DesistenciaUsage__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>PedidoDeVendaReserva__c</field>
             </layoutItems>
             <layoutItems>
@@ -183,6 +187,10 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>DesistenciaItemCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>NotaDeEntradaItemCode__c</field>
             </layoutItems>
             <layoutItems>
@@ -238,6 +246,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>RetencaoCostingCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DesistenciaCostingCode__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
