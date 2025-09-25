@@ -146,7 +146,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public Integer Usage = 18;
         public Integer Quantity = 1;
-        public String ItemCode = '0000000';
+        public String ItemCode = '0000005';
         public String CostingCode = '41000001';
         public String AgreementNo;
         public String CostingCode2;

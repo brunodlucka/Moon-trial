@@ -503,7 +503,7 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.log.excecaoSemSalvar(ex);
             }
         }
-
+    
         private void estornarDiarias(SBQQ__Subscription__c sub, Item_de_manutencao__c itemDeManutencao) {
 
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = preencheMapaDeParcelinhasParaAtualizar(sub, itemDeManutencao.CiclosUtilizados__c.intValue());
@@ -642,6 +642,8 @@ public class CancelarAssinaturasAsyncUseCase {
             Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
             // obtem o parcelão atual para capturar o saldo devedor para estornar
             ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
+
+            Boolean isDesistencia7dias = this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
     
             if (parcelaoAtual != null) {
                 Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
@@ -661,6 +663,18 @@ public class CancelarAssinaturasAsyncUseCase {
                 itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
                 itemSaldoNaoPago.BaseLine = '0';
                 itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';
+
+                if (isDesistencia7dias) {
+
+                    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+                    ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
+
+                    itemSaldoNaoPago.Usage = Integer.valueOf(usageSAP.DesistenciaUsage__c);
+                    itemSaldoNaoPago.ItemCode = codeSAP.DesistenciaItemCode__c;
+                    itemSaldoNaoPago.CostingCode = codeSAP.DesistenciaCostingCode__c;
+                    itemSaldoNaoPago.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c; 
+                }
+                
                 requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
@@ -670,15 +684,19 @@ public class CancelarAssinaturasAsyncUseCase {
                 // lança um creditNotes do valor Pago pelo Cliente.
                 CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+                ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
     
                 requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
                 requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
+                requestSaldoPago.ControlAccount = codeSAP.CartaControlAccount__c;
                 requestSaldoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
-                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
+                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;               
     
                 itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
                 itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+                itemSaldoPago.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
                 requestSaldoPago.DocumentLines.add(itemSaldoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
