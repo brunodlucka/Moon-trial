@@ -28,6 +28,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
     public List<Contrato_Pai__c> start(Database.BatchableContext bc) {        
         System.debug('iniciando batch...');
+        System.debug('limiteInadimplencia>'+ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         List<Contrato_Pai__c> contratosInadimplentes = this.contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.debug('contratos: ' + contratosInadimplentes);
         return contratosInadimplentes;
@@ -132,6 +133,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         for (CalculadoraCancelamentoModel calcModelCalculado : calculadoraCancelamentoListModel) {
             CancelamentoAssinaturasAbstract.ParametrosProcesso param = new CancelamentoAssinaturasAbstract.ParametrosProcesso();
+            System.debug('calculo>>>>'+calcModelCalculado);
 
             param.subscriptionId = calcModelCalculado.assinatura.Id;
             param.multaNaoCompensatoria = calcModelCalculado.multaNaoCompensatoria.setScale(2);
@@ -203,6 +205,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         this.contaPorIdMap = new Map<Id, Account>(this.accRepo.obterPorIds(contasId));
         List<Case> casosInadimplentes = this.caseRepo.obterCasosInadimplentesAbertoPor(contasId);
         this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
+        
         List<SBQQ__Subscription__c> assinaturas = this.assinaturaRepo.obterAssinaturasParaCancelamentoPor(contasId);
         this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
     }
