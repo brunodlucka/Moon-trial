@@ -74,6 +74,11 @@ Campo para utilização da célula Fideliza, apenas para quando a Categoria do C
                 <default>false</default>
                 <label>Não aplicável</label>
             </value>
+            <value>
+                <fullName>Envio de e-mail informativo</fullName>
+                <default>false</default>
+                <label>Envio de e-mail informativo</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
