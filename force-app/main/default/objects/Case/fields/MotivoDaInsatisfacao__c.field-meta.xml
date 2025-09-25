@@ -81,6 +81,21 @@
                 <default>false</default>
                 <label>Não aplicável</label>
             </value>
+            <value>
+                <fullName>Contato encerrado por falta de interação do cliente</fullName>
+                <default>false</default>
+                <label>Contato encerrado por falta de interação do cliente</label>
+            </value>
+            <value>
+                <fullName>Utilização de mais diárias na reserva</fullName>
+                <default>false</default>
+                <label>Utilização de mais diárias na reserva</label>
+            </value>
+            <value>
+                <fullName>Utilização de complemento na reserva</fullName>
+                <default>false</default>
+                <label>Utilização de complemento na reserva</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
