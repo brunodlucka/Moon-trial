@@ -4,7 +4,7 @@
         <name>AprovacaoDoDesconto</name>
         <label>Aprovação do Desconto</label>
         <locationX>1106</locationX>
-        <locationY>1430</locationY>
+        <locationY>1754</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -30,14 +30,14 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>EfetuarDescontoDeRetencao</name>
         <label>Efetuar Desconto de Retenção</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1538</locationY>
         <actionName>EfetuarDescontoDeRetencaoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -78,13 +78,13 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarDescontoDeRetencaoController</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>EmailParaDescontoDeRetencao</name>
         <label>Email Para Desconto de Retenção</label>
         <locationX>314</locationX>
-        <locationY>1538</locationY>
+        <locationY>1862</locationY>
         <actionName>Case.Alerta_de_Email_para_desconto_de_retencao</actionName>
         <actionType>emailAlert</actionType>
         <connector>
@@ -98,7 +98,7 @@
             </value>
         </inputParameters>
         <nameSegment>Case.Alerta_de_Email_para_desconto_de_retencao</nameSegment>
-        <versionSegment>1</versionSegment>
+        <offset>0</offset>
     </actionCalls>
     <actionCalls>
         <name>ObterAssinaturaVindi</name>
@@ -108,7 +108,7 @@
         <actionName>ObterAssinaturaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>InformacoesDaAssinatura</targetReference>
+            <targetReference>ObterAtivosDisponiveis</targetReference>
         </connector>
         <faultConnector>
             <targetReference>ErroAoObterAssinaturas</targetReference>
@@ -121,15 +121,16 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirCamposDoCasoNaoNecessitaAprovacao</name>
         <label>Atribuir Campos do Caso Não Necessita Aprovação</label>
         <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationY>1646</locationY>
         <assignmentItems>
             <assignToReference>ObterCaso.Desconto__c</assignToReference>
             <operator>Assign</operator>
@@ -187,7 +188,7 @@
         <name>AtribuirCamposDoCasoNecessidaAprovacao</name>
         <label>Atribuir Campos do Caso Necessita Aprovação</label>
         <locationX>1106</locationX>
-        <locationY>1214</locationY>
+        <locationY>1538</locationY>
         <assignmentItems>
             <assignToReference>ObterCaso.RecordTypeId</assignToReference>
             <operator>Assign</operator>
@@ -255,6 +256,22 @@
             <targetReference>AtualizarCasoNessecitaAprovacao</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>AtribuirQtdAtivos</name>
+        <label>Atribuir Quantidade de Ativos</label>
+        <locationX>710</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>QuantidadeAtivos</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>ObterAtivosDisponiveis</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>InformacoesDaAssinatura</targetReference>
+        </connector>
+    </assignments>
     <constants>
         <description>Numero de ciclos em um contrato de 12 meses.</description>
         <name>TotalDeCiclosPadrao</name>
@@ -292,7 +309,7 @@
         <name>DescontoNecessitaDeAprovacao</name>
         <label>Desconto Necessita de Aprovação?</label>
         <locationX>710</locationX>
-        <locationY>998</locationY>
+        <locationY>1322</locationY>
         <defaultConnector>
             <targetReference>AprovacaoDoGestor</targetReference>
         </defaultConnector>
@@ -313,7 +330,9 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>21/11/2023 - Flávio Branco - Ajuste do Flow para se adequar a assinatura congeladas
+    <description>26/09/2025 - Matheus Galvão - US 9806 - Ajustes no módulo de desconto retenção
+
+21/11/2023 - Flávio Branco - Ajuste do Flow para se adequar a assinatura congeladas
 
 18/05/2023 - Leonardo Barão - Remoção das condições de desconto para obter as assinaturas</description>
     <environments>Default</environments>
@@ -327,6 +346,30 @@
         <dataType>Number</dataType>
         <expression>{!ObterAssinaturaVindi.cycles}-{!ObterAssinaturaVindi.uses}</expression>
         <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>ValorDescontoMensalFormula</name>
+        <dataType>Currency</dataType>
+        <expression>{!ValorMensalidadeArredondadoFormula}*({!IA_DescontoASerAplicado}/100)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>ValorMensalidadeArredondadoFormula</name>
+        <dataType>Currency</dataType>
+        <expression>FLOOR({!ValorMensalidadeFormula} * 100) / 100</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>ValorMensalidadeFormula</name>
+        <dataType>Currency</dataType>
+        <expression>({!EA_TabelaListaAssinaturas.firstSelectedRow.SBQQ__NetPrice__c} / {!EA_TabelaListaAssinaturas.firstSelectedRow.SBQQ__QuoteLine__r.CiclosDePagamento__c}) * {!EA_TabelaListaAssinaturas.firstSelectedRow.SBQQ__Quantity__c}</expression>
+        <scale>4</scale>
+    </formulas>
+    <formulas>
+        <name>ValorMensalPosDescontoFormula</name>
+        <dataType>Currency</dataType>
+        <expression>{!ValorMensalidadeArredondadoFormula} - {!ValorDescontoMensalFormula}</expression>
+        <scale>2</scale>
     </formulas>
     <formulas>
         <name>ValorTotalDoDesconto</name>
@@ -391,6 +434,35 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>ObterAtivosDisponiveis</name>
+        <label>Obter Ativos Disponiveis</label>
+        <locationX>710</locationX>
+        <locationY>782</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AtribuirQtdAtivos</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Disponível</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__CurrentSubscription__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>EA_TabelaListaAssinaturas.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>ObterCaso</name>
         <label>Obter Caso</label>
         <locationX>380</locationX>
@@ -415,7 +487,7 @@
         <name>ObterLimiteDeDescontoDeRetencao</name>
         <label>Obter Limite de Desconto de Retenção</label>
         <locationX>710</locationX>
-        <locationY>890</locationY>
+        <locationY>1214</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>DescontoNecessitaDeAprovacao</targetReference>
@@ -464,7 +536,7 @@
         <name>AtualizarCasoNaoNessecitaAprovacao</name>
         <label>Atualizar Caso Não Nessecita Aprovação</label>
         <locationX>314</locationX>
-        <locationY>1430</locationY>
+        <locationY>1754</locationY>
         <connector>
             <targetReference>EmailParaDescontoDeRetencao</targetReference>
         </connector>
@@ -477,7 +549,7 @@
         <name>AtualizarCasoNessecitaAprovacao</name>
         <label>Atualizar Caso Nessecita Aprovação</label>
         <locationX>1106</locationX>
-        <locationY>1322</locationY>
+        <locationY>1646</locationY>
         <connector>
             <targetReference>AprovacaoDoDesconto</targetReference>
         </connector>
@@ -492,7 +564,7 @@
         <name>AprovacaoDoGestor</name>
         <label>Aprovação do Gestor</label>
         <locationX>1106</locationX>
-        <locationY>1106</locationY>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -513,7 +585,7 @@
         <name>ConcluirAplicacaoDoDesconto</name>
         <label>Concluir Aplicação do Desconto</label>
         <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -551,7 +623,7 @@
         <name>ErroAplicacaoDoDesconto</name>
         <label>Erro Aplicação do Desconto</label>
         <locationX>842</locationX>
-        <locationY>1322</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -636,13 +708,13 @@
         <name>InformacoesDaAssinatura</name>
         <label>Informações da Assinatura</label>
         <locationX>710</locationX>
-        <locationY>782</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>ObterLimiteDeDescontoDeRetencao</targetReference>
+            <targetReference>ResumoInformacoes</targetReference>
         </connector>
         <fields>
             <name>InformacoesDaAssinatura_Section1</name>
@@ -658,7 +730,7 @@
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>2</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -703,10 +775,15 @@
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(32, 33, 36);&quot;&gt;Ciclo:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!ObterAssinaturaVindi.ciclo}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
+                <fields>
+                    <name>AtivosDisponiveisValue</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(32, 33, 36); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Ativos disponíveis:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;{!QuantidadeAtivos}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -737,6 +814,7 @@
                     <fieldText>Desconto a ser aplicado (%)</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;Indique a porcentagem de desconto a ser aplicado na assinatura selecionada. Deve ser um valor entre 0 e 100.&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>2</scale>
                     <validationRule>
@@ -761,6 +839,7 @@
                     <fieldText>Ciclos a serem descontados</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;Indique a quantidade de ciclos impactados pelo desconto a ser aplicado. Deve ser um valor entre 1 e &lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!ParcelasRestantes}.&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -812,10 +891,307 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>ResumoInformacoes</name>
+        <label>Resumo das informações</label>
+        <locationX>710</locationX>
+        <locationY>1106</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ObterLimiteDeDescontoDeRetencao</targetReference>
+        </connector>
+        <fields>
+            <name>ResumoInformacoes_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ResumoInformacoes_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>2</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>TextoInformativo</name>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>8</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>2</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ResumoInformacoes_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ResumoInformacoes_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorAtualMensalidade</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor atual da mensalidade:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorAtualMensalidadeValue</name>
+                    <fieldText>&lt;p&gt;{!ValorMensalidadeArredondadoFormula}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section2_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ResumoInformacoes_Section3</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ResumoInformacoes_Section3_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section3_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>PercentualDescontoAplicado</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Percentual de desconto aplicado:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section3_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>PercentualDescontoAplicadoValue</name>
+                    <fieldText>&lt;p&gt;{!IA_DescontoASerAplicado}%&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section3_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ResumoInformacoes_Section4</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ResumoInformacoes_Section4_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section4_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorFinalMensalAposDesconto</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor final da mensalidade após o desconto:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section4_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorFinalMensalAposDescontoValue</name>
+                    <fieldText>&lt;p&gt;{!ValorMensalPosDescontoFormula}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section4_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ResumoInformacoes_Section5</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ResumoInformacoes_Section5_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section5_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>QuantidadeCiclos</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quantidade de ciclos:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section5_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>QuantidadeCiclosValue</name>
+                    <fieldText>&lt;p&gt;{!IA_CiclosASeremDescontados}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ResumoInformacoes_Section5_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>SolicitacaoEnviada</name>
         <label>Solicitação Enviada</label>
         <locationX>1106</locationX>
-        <locationY>1538</locationY>
+        <locationY>1862</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -832,7 +1208,7 @@
         <name>SucessoAplicarDesconto</name>
         <label>Sucesso Aplicar Desconto</label>
         <locationX>314</locationX>
-        <locationY>1646</locationY>
+        <locationY>1970</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -857,7 +1233,7 @@
         <name>CriarLog</name>
         <label>Criar Log</label>
         <locationX>578</locationX>
-        <locationY>1538</locationY>
+        <locationY>1862</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -884,6 +1260,17 @@
             </value>
         </inputAssignments>
     </subflows>
+    <variables>
+        <name>QuantidadeAtivos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
