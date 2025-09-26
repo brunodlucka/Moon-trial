@@ -8,6 +8,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+    	<members>Cupom__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
 		<members>Página de Listagem de Hotéis Perfil</members>
 		<name>Profile</name>
 	</types>
