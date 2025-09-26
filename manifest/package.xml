@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<members>TokenSAP</members>
+		<members>CupomRepository</members>
+		<members>CupomRepositoryTest</members>
+		<members>ValidaCupomAtivoController</members>
+		<members>ValidaCupomAtivoControllerTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>Página de Listagem de Hotéis Perfil</members>
+		<name>Profile</name>
+	</types>
+	<version>65.0</version>
 </Package>
