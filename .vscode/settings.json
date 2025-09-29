@@ -5,7 +5,7 @@
     "**/.sfdx": true
   },
 "salesforcedx-vscode-core.show-cli-success-msg": false,
-"salesforce.einsteinForDevelopers.enable": false,
+"salesforce.einsteinForDevelopers.enable": true,
 "salesforce.einsteinForDevelopers.enableAutocompletions": false,
 "salesforce.einsteinForDevelopers.enableAutocompletionsByFileType": {
     "apex": false,
