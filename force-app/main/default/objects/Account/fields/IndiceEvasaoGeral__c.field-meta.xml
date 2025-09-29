@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>IndiceEvasaoGeral__c</fullName>
     <externalId>false</externalId>
-    <formula>(IndiceEvasaoNPSGeral__c*1.3)+(IndiceEvasaoNPSHospedagem__c*1.1)+(IndiceEvasaoCasos__c*1.3)+(IndiceEvasaoAssinaturas__c*1.3)</formula>
+    <formula>(IndiceEvasaoNPSGeral__c*1.5)+(IndiceEvasaoNPSHospedagem__c*1.3)+(IndiceEvasaoCasos__c*1.4)+(IndiceEvasaoAssinaturas__c*1.1)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Somatória de todos os índices multiplicados por seus respectivos pesos.</inlineHelpText>
     <label>Índice evasão Geral</label>
