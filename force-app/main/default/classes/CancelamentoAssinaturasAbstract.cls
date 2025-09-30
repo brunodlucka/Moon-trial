@@ -107,7 +107,6 @@ public abstract class CancelamentoAssinaturasAbstract {
                     this.eventList.add(eventRow);
 
                     assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
-                    System.debug('assinaturas do parmetro>>>>'+assinatura.Id);
                     this.listaAssinaturas.add(assinatura);
 
                     this.valorPago += parametros.valorPago;
@@ -116,7 +115,6 @@ public abstract class CancelamentoAssinaturasAbstract {
                     this.totalDebitosPendentes += parametros.debitosPendentes;
                 }else{
                     assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
-                    System.debug('assinaturas do parmetro>>>>'+assinatura.Id);
                 }
                 realizarOperacoesSalesforce(assinatura, parametros);
             }
@@ -140,10 +138,6 @@ public abstract class CancelamentoAssinaturasAbstract {
     
             List<SObject> listaOrganizada = new List<SObject> (this.listaAtualizacoesSalesforce);
             listaOrganizada.sort();
-            System.debug('listaOrganizada>>>'+listaOrganizada);
-            for(Integer i =0; i < listaOrganizada.size(); i++){
-                System.debug('lista organizada ['+(i+1)+']'+listaOrganizada.get(i));
-            }
             this.sobjectRepo.cadastrarAtualizar(listaOrganizada);
 
             lancarEventoDePlataformaCancelAsync();
@@ -209,8 +203,6 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarCasoDeCancelamento() {
-        System.debug('>>>'+this.casoCancelamento.Id);
-
         if (this.casoCancelamento.Id == null) { // cancelamento involuntário
             this.casoCancelamento.Protocolo__c = criarProtocolo().Id;
             this.caseRepo.cadastrar(this.casoCancelamento);
@@ -263,8 +255,6 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
     
     private Boolean assinaturaOriundaDeRenovacao(SBQQ__Subscription__c sub){
-        System.debug('assinaturaOriundaDeRenovacao');
-        System.debug('>>>'+sub.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c);
         return sub.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c != null; 
     }
 
@@ -273,18 +263,14 @@ public abstract class CancelamentoAssinaturasAbstract {
             Id = assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c, 
             Status__c = SubscriptionPickListsValues.EXPIRADO
         );
-        System.debug('ASSINATURA PRORROGADA!!!');
-        System.debug('-=-=-=-=-'+assinaturaProrrogada);
         this.listaAtualizacoesSalesforce.add(assinaturaProrrogada);
         cancelarOuExpirarAtivos(assinaturaProrrogada, true);
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
-        System.debug('CANCELAR ASSINATURA!!!');
         
         for (SBQQ__Subscription__c assinaturaCancelada : this.listaAssinaturas) {
             if (assinaturaCancelada.Id == assinatura.Id) {
-                System.debug('=========='+assinaturaCancelada);
                 String statusAssinatura = obterStatusAssinaturaCancelada(parametros);
                 assinaturaCancelada.Status__c = statusAssinatura;
                 assinaturaCancelada.Motivo_do_cancelamento__c = parametros.motivoCancelamento;

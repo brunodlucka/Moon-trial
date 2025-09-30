@@ -28,7 +28,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
     public List<Contrato_Pai__c> start(Database.BatchableContext bc) {        
         System.debug('iniciando batch...');
-        System.debug('limiteInadimplencia>'+ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         List<Contrato_Pai__c> contratosInadimplentes = this.contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.debug('contratos: ' + contratosInadimplentes);
         return contratosInadimplentes;
@@ -54,14 +53,11 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             
             try {
                 Case casoCancelamento = criarCasoInvoluntario(conta);
-                System.debug('execute casoCancelamento: ' + casoCancelamento);
 
                 Contrato_Pai__c contratoPai = this.contratoPaiPorContaMap.get(conta.Id);
 
                 cancelar(conta, contratoPai, casoCancelamento);
             } catch (Exception ex) {
-                System.debug(ex.getMessage());
-                System.debug(ex.getStackTraceString());
                 new Log().excecao(ex, conta);
             }            
         }
@@ -133,7 +129,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         for (CalculadoraCancelamentoModel calcModelCalculado : calculadoraCancelamentoListModel) {
             CancelamentoAssinaturasAbstract.ParametrosProcesso param = new CancelamentoAssinaturasAbstract.ParametrosProcesso();
-            System.debug('calculo>>>>'+calcModelCalculado);
 
             param.subscriptionId = calcModelCalculado.assinatura.Id;
             param.multaNaoCompensatoria = calcModelCalculado.multaNaoCompensatoria.setScale(2);
