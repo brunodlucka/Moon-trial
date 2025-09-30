@@ -245,13 +245,15 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     }
 
     private void fecharCasos(List<Case> casosParaFinalizar) {
-        List<Case> casosFinalizados = new List<Case>();
-        for (Case caso : casosParaFinalizar) {
-            caso.Status = CasePickListsValues.FINALIZADO;
-            caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
-            casosFinalizados.add(caso);
-        }
+        if(casosParaFinalizar != null && casosParaFinalizar.size() > 0){
+            List<Case> casosFinalizados = new List<Case>();
+            for (Case caso : casosParaFinalizar) {
+                caso.Status = CasePickListsValues.FINALIZADO;
+                caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
+                casosFinalizados.add(caso);
+            }
 
-        this.caseRepo.atualizar(casosFinalizados);
+            this.caseRepo.atualizar(casosFinalizados);
+        }
     }
 }

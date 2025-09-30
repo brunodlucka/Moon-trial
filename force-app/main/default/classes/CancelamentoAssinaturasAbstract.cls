@@ -114,6 +114,9 @@ public abstract class CancelamentoAssinaturasAbstract {
                     this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
                     this.totalMultaNaoCompensatoria += parametros.multaNaoCompensatoria;
                     this.totalDebitosPendentes += parametros.debitosPendentes;
+                }else{
+                    assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
+                    System.debug('assinaturas do parmetro>>>>'+assinatura.Id);
                 }
                 realizarOperacoesSalesforce(assinatura, parametros);
             }
@@ -161,8 +164,8 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarItensDeManutencao(SBQQ__Subscription__c sub, ParametrosProcesso param) {
+        if (sub.AssinaturaBonificada__c) return;
         ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(sub, this.casoCancelamento);
-
         if (param.valorPago > 0)
             this.listaItemDeManut.add(factoryItem.definirItemValoresPagos(param.valorPago, param.ciclosPagos, null, null));
         if (param.multaNaoCompensatoria + param.debitosPendentes > 0)
