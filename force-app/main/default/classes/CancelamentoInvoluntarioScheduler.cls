@@ -13,6 +13,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap = new Map<Id, List<SBQQ__Subscription__c>>();
     Map<Id, List<Case>> casosPorContaMap = new Map<Id, List<Case>>();
     Map<Id, Contrato_Pai__c> contratoPaiPorContaMap = new Map<Id, Contrato_Pai__c>();
+    List<SBQQ__Subscription__c> assinaturasBonificadas = new List<SBQQ__Subscription__c>();
 
     public CancelamentoInvoluntarioScheduler() {
         this.log = new Log();
@@ -52,7 +53,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             
             try {
                 Case casoCancelamento = criarCasoInvoluntario(conta);
-                System.debug('execute casoCancelamento: ' + casoCancelamento);
 
                 Contrato_Pai__c contratoPai = this.contratoPaiPorContaMap.get(conta.Id);
 
@@ -61,6 +61,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
                 new Log().excecao(ex, conta);
             }            
         }
+        if(assinaturasBonificadas.size() > 0)
+            this.assinaturaRepo.atualizar(assinaturasBonificadas);
     }
 
     private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
@@ -107,7 +109,12 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         for (SBQQ__Subscription__c assinatura : assinaturas) {
             String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
             AssinaturaVindiCallout.ProductItem productItem = String.isNotEmpty(productItemVindiId) ? response.obterProductItem(productItemVindiId) : null;
-
+            if(assinatura.AssinaturaBonificada__c){
+                SBQQ__Subscription__c assinaturaParaAtualizar = new SBQQ__Subscription__c();
+                assinaturaParaAtualizar.Id = assinatura.Id;
+                assinaturaParaAtualizar.Status__c = SubscriptionPickListsValues.EXPIRADO;
+                assinaturasBonificadas.add(assinaturaParaAtualizar);
+            }
             CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
             calcModel.assinatura = assinatura;
             calcModel.cicloAtual = faturasPagasMap.containsKey(productItemVindiId) ? faturasPagasMap.get(productItemVindiId) : 0;
@@ -131,6 +138,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             param.debitosPendentes = calcModelCalculado.debitosPendentes.setScale(2);
             param.cicloAtual = calcModelCalculado.cicloAtual;
             param.ciclosTotais = calcModelCalculado.totalCiclos;
+            param.isBonificada = calcModelCalculado.assinatura.AssinaturaBonificada__c;
 
             listaCancelamentoValores.add(param);
         }
@@ -150,10 +158,10 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
                 if(billItem.amount != null && Decimal.ValueOf(billItem.amount) > 0){
-                    if(faturasPagasMap.containsKey( billItem.product_item.Id)){
-                        faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
-                    }else{
-                        faturasPagasMap.put(billItem.product_item.Id, 1);
+                if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                    faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                }else{
+                    faturasPagasMap.put(billItem.product_item.Id, 1);
                     }
                 }
             }
@@ -194,6 +202,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         this.contaPorIdMap = new Map<Id, Account>(this.accRepo.obterPorIds(contasId));
         List<Case> casosInadimplentes = this.caseRepo.obterCasosInadimplentesAbertoPor(contasId);
         this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
+        
         List<SBQQ__Subscription__c> assinaturas = this.assinaturaRepo.obterAssinaturasParaCancelamentoPor(contasId);
         this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
     }
@@ -233,13 +242,15 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     }
 
     private void fecharCasos(List<Case> casosParaFinalizar) {
-        List<Case> casosFinalizados = new List<Case>();
-        for (Case caso : casosParaFinalizar) {
-            caso.Status = CasePickListsValues.FINALIZADO;
-            caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
-            casosFinalizados.add(caso);
-        }
+        if(casosParaFinalizar != null && casosParaFinalizar.size() > 0){
+            List<Case> casosFinalizados = new List<Case>();
+            for (Case caso : casosParaFinalizar) {
+                caso.Status = CasePickListsValues.FINALIZADO;
+                caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
+                casosFinalizados.add(caso);
+            }
 
-        this.caseRepo.atualizar(casosFinalizados);
+            this.caseRepo.atualizar(casosFinalizados);
+        }
     }
 }

@@ -95,24 +95,27 @@ public abstract class CancelamentoAssinaturasAbstract {
 
         try {
             criarCasoDeCancelamento();
-    
+            SBQQ__Subscription__c assinatura;
             for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
-                parametros.multaNaoCompensatoria = parametros.multaNaoCompensatoria.setScale(2);
-                parametros.debitosPendentes = parametros.debitosPendentes.setScale(2);
+                if(!parametros.isBonificada){
+                    parametros.multaNaoCompensatoria = parametros.multaNaoCompensatoria.setScale(2);
+                    parametros.debitosPendentes = parametros.debitosPendentes.setScale(2);
 
-                CancelamentoAsync__e eventRow = new CancelamentoAsync__e();
-                eventRow.AssinaturaId__c = parametros.subscriptionId;
-                eventRow.CasoId__c = this.casoCancelamento.Id;
-                this.eventList.add(eventRow);
+                    CancelamentoAsync__e eventRow = new CancelamentoAsync__e();
+                    eventRow.AssinaturaId__c = parametros.subscriptionId;
+                    eventRow.CasoId__c = this.casoCancelamento.Id;
+                    this.eventList.add(eventRow);
 
-                SBQQ__Subscription__c assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
-                this.listaAssinaturas.add(assinatura);
+                    assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
+                    this.listaAssinaturas.add(assinatura);
 
-                this.valorPago += parametros.valorPago;
-                this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
-                this.totalMultaNaoCompensatoria += parametros.multaNaoCompensatoria;
-                this.totalDebitosPendentes += parametros.debitosPendentes;
-
+                    this.valorPago += parametros.valorPago;
+                    this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
+                    this.totalMultaNaoCompensatoria += parametros.multaNaoCompensatoria;
+                    this.totalDebitosPendentes += parametros.debitosPendentes;
+                }else{
+                    assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
+                }
                 realizarOperacoesSalesforce(assinatura, parametros);
             }
     
@@ -155,15 +158,17 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarItensDeManutencao(SBQQ__Subscription__c sub, ParametrosProcesso param) {
+        if (sub.AssinaturaBonificada__c) return;
         ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(sub, this.casoCancelamento);
-
         if (param.valorPago > 0)
             this.listaItemDeManut.add(factoryItem.definirItemValoresPagos(param.valorPago, param.ciclosPagos, null, null));
         if (param.multaNaoCompensatoria + param.debitosPendentes > 0)
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeMultaDeCancelamento(param.multaNaoCompensatoria + param.debitosPendentes));
-        if (assinaturaPossuiDiariasUtilizadas(sub)) {
+        if (assinaturaPossuiDiariasUtilizadas(sub)){
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
-            this.listaItemDeManut.add(factoryItem.definirItemDeEstornoDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
+            Item_de_manutencao__c itemDeEstornoDiariasUtilizadas = factoryItem.definirItemDeEstornoDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais);
+            if(itemDeEstornoDiariasUtilizadas.ValorTotal__c > 0)
+                this.listaItemDeManut.add(itemDeEstornoDiariasUtilizadas);
         }
         if (assinaturaPossuiDiariasNaoUtilizadas(sub))
             this.listaItemDeManut.add(factoryItem.definirItemDeDiariasNaoUtilizadas(sub.DiariasNaoUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
@@ -232,7 +237,7 @@ public abstract class CancelamentoAssinaturasAbstract {
 
         criarItensDeManutencao(sub, parametros);
         cancelarAssinatura(sub, parametros);
-        cancelarOuExpirarAtivos(sub, false);
+        cancelarOuExpirarAtivos(sub, sub.AssinaturaBonificada__c);
 
         if (assinaturaOriundaDeRenovacao(sub)) {
             expirarAssinaturaProrrogada(sub);
@@ -263,6 +268,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+        
         for (SBQQ__Subscription__c assinaturaCancelada : this.listaAssinaturas) {
             if (assinaturaCancelada.Id == assinatura.Id) {
                 String statusAssinatura = obterStatusAssinaturaCancelada(parametros);
@@ -448,5 +454,6 @@ public abstract class CancelamentoAssinaturasAbstract {
         public Decimal debitosPendentes;
         public Integer cicloAtual;
         public Integer ciclosTotais;
+        public Boolean isBonificada = false;
     }
 }
