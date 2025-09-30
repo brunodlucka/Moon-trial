@@ -53,14 +53,11 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             
             try {
                 Case casoCancelamento = criarCasoInvoluntario(conta);
-                System.debug('execute casoCancelamento: ' + casoCancelamento);
 
                 Contrato_Pai__c contratoPai = this.contratoPaiPorContaMap.get(conta.Id);
 
                 cancelar(conta, contratoPai, casoCancelamento);
             } catch (Exception ex) {
-                System.debug(ex.getMessage());
-                System.debug(ex.getStackTraceString());
                 new Log().excecao(ex, conta);
             }            
         }
@@ -205,6 +202,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         this.contaPorIdMap = new Map<Id, Account>(this.accRepo.obterPorIds(contasId));
         List<Case> casosInadimplentes = this.caseRepo.obterCasosInadimplentesAbertoPor(contasId);
         this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
+        
         List<SBQQ__Subscription__c> assinaturas = this.assinaturaRepo.obterAssinaturasParaCancelamentoPor(contasId);
         this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
     }
@@ -244,13 +242,15 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     }
 
     private void fecharCasos(List<Case> casosParaFinalizar) {
-        List<Case> casosFinalizados = new List<Case>();
-        for (Case caso : casosParaFinalizar) {
-            caso.Status = CasePickListsValues.FINALIZADO;
-            caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
-            casosFinalizados.add(caso);
-        }
+        if(casosParaFinalizar != null && casosParaFinalizar.size() > 0){
+            List<Case> casosFinalizados = new List<Case>();
+            for (Case caso : casosParaFinalizar) {
+                caso.Status = CasePickListsValues.FINALIZADO;
+                caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
+                casosFinalizados.add(caso);
+            }
 
-        this.caseRepo.atualizar(casosFinalizados);
+            this.caseRepo.atualizar(casosFinalizados);
+        }
     }
 }

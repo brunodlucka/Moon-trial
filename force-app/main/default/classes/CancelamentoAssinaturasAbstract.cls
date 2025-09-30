@@ -113,6 +113,8 @@ public abstract class CancelamentoAssinaturasAbstract {
                     this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura);
                     this.totalMultaNaoCompensatoria += parametros.multaNaoCompensatoria;
                     this.totalDebitosPendentes += parametros.debitosPendentes;
+                }else{
+                    assinatura = this.assinaturaPorIdMap.get(parametros.subscriptionId);
                 }
                 realizarOperacoesSalesforce(assinatura, parametros);
             }
@@ -156,8 +158,8 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarItensDeManutencao(SBQQ__Subscription__c sub, ParametrosProcesso param) {
+        if (sub.AssinaturaBonificada__c) return;
         ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(sub, this.casoCancelamento);
-
         if (param.valorPago > 0)
             this.listaItemDeManut.add(factoryItem.definirItemValoresPagos(param.valorPago, param.ciclosPagos, null, null));
         if (param.multaNaoCompensatoria + param.debitosPendentes > 0)
@@ -266,6 +268,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+        
         for (SBQQ__Subscription__c assinaturaCancelada : this.listaAssinaturas) {
             if (assinaturaCancelada.Id == assinatura.Id) {
                 String statusAssinatura = obterStatusAssinaturaCancelada(parametros);
