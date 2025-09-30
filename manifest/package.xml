@@ -5,6 +5,7 @@
 		<members>CancelamentoInvoluntarioScheduler</members>
 		<members>CancelamentoInvoluntarioTest</members>
 		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>ItemDeManutencaoFactory</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
