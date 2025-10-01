@@ -445,6 +445,16 @@
                 <identifier>RecordPrazoPagamento_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Inventario__c</fieldItem>
+                <identifier>RecordInventario_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-f8be1f63-5e3e-44f6-82e9-af76137e4a92</name>
         <type>Facet</type>
     </flexiPageRegions>
