@@ -97,6 +97,9 @@ public class LimiteDeCreditoPosValorUseCase {
                 for (PerfilPagamentoVindiCallOut.PaymentProfilesResponse perfil : listaPerfisDePagamento.payment_profiles) {
 
                     if(vindiId == perfil.customer.id) continue;
+                    System.debug('perfil.card_expiration:'+perfil.card_expiration);
+                    System.debug('resposta.payment_profile.card_expiration:'+resposta.payment_profile.card_expiration);
+                    if(perfil.card_expiration != resposta.payment_profile.card_expiration) continue;
     
                     ControleAdimplenciaVindiUseCase controleAdimplenciaVindiUseCase = new ControleAdimplenciaVindiUseCase();
            

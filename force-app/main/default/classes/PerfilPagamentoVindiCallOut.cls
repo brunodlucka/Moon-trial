@@ -120,6 +120,7 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
 
     public class PaymentProfilesResponse{
         public String id { get; set; }
+        public Datetime card_expiration { get; set; }
         public Customer customer { get; set; }
     }
 
@@ -165,6 +166,7 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         public String id { get; set; }
         public String card_number_first_six { get; set; }
         public String card_number_last_four { get; set; }
+        public Datetime card_expiration { get; set; }
     }
 
     public class PaymentProfileVerify {
