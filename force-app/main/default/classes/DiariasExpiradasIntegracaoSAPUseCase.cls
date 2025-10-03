@@ -126,6 +126,7 @@ public class DiariasExpiradasIntegracaoSAPUseCase implements Queueable, Database
             item.LineTotal = item.UnitPrice;
             item.ItemCode = codeSAP.DiariaExpiradaItemCode__c;
             item.CostingCode2 = ativo.Product2.Categoria_SAP__c;
+            item.U_Mon_Resgate = resgate.Name;
             item.AgreementNo = '';
             item.U_AssetCode = ativo.Id;
             pedido.DocumentLines.add(item);

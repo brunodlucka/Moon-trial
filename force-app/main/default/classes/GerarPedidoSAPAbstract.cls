@@ -144,6 +144,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
                 item.U_ConvertionId = resgate.IdSAP__c;
                 item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
+                item.U_Mon_Resgate = resgate.Name;
                 item.U_TypeId = UM;
 
                 if (ativoSub.SBQQ__CurrentSubscription__r.SBQQ__Contract__r.Status == ContratoFilhoPickListsValues.ATIVO) {
@@ -206,6 +207,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.CostingCode = codeSAP?.CompraCostingCode__c;
                 item.U_AssetCode = ativoSub.Id;
                 item.ItemCode = ativoSub.Product2.IdSAP__c;
+                item.U_Mon_Resgate = resgate.Name;
                 item.U_ConvertionId = resgate.IdSAP__c;
                 item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.U_TypeId = UM;
@@ -276,6 +278,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.CostingCode = codeSAP?.VendaCostingCode__c;
+                item.U_Mon_Resgate = resgate.Name;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
 
@@ -341,6 +344,7 @@ public abstract class GerarPedidoSAPAbstract {
                 item.CostingCode2 = ativoSub.Product2.Categoria_SAP__c;
                 item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
+                item.U_Mon_Resgate = resgate.Name;
                 item.CostingCode = codeSAP?.VendaCostingCode__c;
                 item.U_TypeId = UM;
                 item.U_AssetCode = ativoSub.Id;
