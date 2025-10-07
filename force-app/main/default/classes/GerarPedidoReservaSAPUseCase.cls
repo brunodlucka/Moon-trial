@@ -6,10 +6,40 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     String docEntryPV;
     String docEntryPC;
 
+    Boolean ocorreuFalhaPC = false;
+    Boolean ocorreuFalhaPV = false;
+
+    // Variáveis para o fluxo de No-Show
+    Boolean noShow = false;
+    Boolean autorizadoGestor = false;
+    Boolean deveCriarPV = true;
+    Decimal valorDeComplementoRetido;
+    Decimal valorInicialDaMulta;
+    Decimal valorFinalRetidoDeMulta;
+    List<String> assinaturaIdsParaPerdaoIntegral; //Necessário para preencher Control Account no PC
+
     public GerarPedidoReservaSAPUseCase(List<Resgate__c> resgates) {
         super(resgates);
         this.mapAtivosPV = new Map<Id, List<Asset>>();
         this.mapAtivosPC = new Map<Id, List<Asset>>();
+    }
+
+    public GerarPedidoReservaSAPUseCase(
+        List<Resgate__c> resgates,
+        Boolean noShow, 
+        Decimal valorDeComplementoRetido, 
+        Decimal valorInicialDaMulta, 
+        Decimal valorFinalRetidoDeMulta, 
+        List<String> assinaturaIdsParaPerdaoIntegral
+    ) {
+        super(resgates);
+        this.mapAtivosPV = new Map<Id, List<Asset>>();
+        this.mapAtivosPC = new Map<Id, List<Asset>>();
+        this.noShow = noShow;
+        this.valorDeComplementoRetido = valorDeComplementoRetido;
+        this.valorInicialDaMulta = valorInicialDaMulta;
+        this.valorFinalRetidoDeMulta = valorFinalRetidoDeMulta;
+        this.assinaturaIdsParaPerdaoIntegral = assinaturaIdsParaPerdaoIntegral;
     }
 
     public override void executar() {
@@ -21,7 +51,6 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 String produtoDinamico = resgate.QuantidadeParcelasComplemento__c > 0 ? 'COMPLEMENTO_RESERVA' : 'COMPLEMENTO_BONIFICADO';
                 this.produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
             }
-
             gerarPedidosDo(resgate);
         } catch (Exception ex) {
             System.debug('Exception message -> ' + ex.getMessage());
@@ -42,74 +71,47 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
-        System.debug('Resgate no gerarPedidosDo::: ' + resgate);
+        
         List<Asset> ativos = assetRepo.obterPorResgatesParaPedidos(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
 
-        Boolean autorizadoGestor = false;
-        Boolean ocorreuFalhaPC = false;
-        Boolean ocorreuFalhaPV = false;
-        Boolean deveCriarPV = true;
+        String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgate.Id);
 
-        if (!diariasUtilizadasPorAssinaturaIdMap.isEmpty()) {            
+        if(motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_GESTOR) {
+            autorizadoGestor = true;
+        }
 
-            if(resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL){
-                String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgate.Id);
+        if(resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL && motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_GESTOR) {
+            deveCriarPV = false;
+        }
 
-                if(motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_GESTOR){
-                    deveCriarPV = false;
-                    autorizadoGestor = true;
-                }
-            }
+        Account conta = contaRepo.obterPorId(resgate.Conta__c);
+        String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
+        Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
+        List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
 
-            Account conta = contaRepo.obterPorId(resgate.Conta__c);
-            String cardCodeConta = conta.Id_SAP_txt__c ?? conta.Id_SAP__c;
-            Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
-            List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
+        if (this.noShow) {
+            setarDadosDeNoShow(
+                this.noShow,
+                this.autorizadoGestor,
+                this.valorDeComplementoRetido,
+                this.valorInicialDaMulta,
+                this.valorFinalRetidoDeMulta
+            );
+        }
+
+        if (!diariasUtilizadasPorAssinaturaIdMap.isEmpty()) {
+
             preencherMapsDeAtivos(diariasUtilizadasPorAssinaturaIdMap);
-
-            try {
-                if (!this.mapAtivosPC.isEmpty()) {
-                    // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                    PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, resgate.Administracao_Hotelaria__r.Name);
-                    
-                    if (pedidoCompra == null)
-                        pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC, autorizadoGestor));
-    
-                    if (pedidoCompra.pedidoCriado()) {
-                        this.docEntryPC = pedidoCompra.DocEntry;
-    
-                        if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
-                    } else {
-                        ocorreuFalhaPC = true;
-                    }
-                }
-            } catch (Exception ex) {
-                this.log.excecaoSemSalvar(ex);
-                ocorreuFalhaPC = true;
-            }
-
-            try {
-                if (!this.mapAtivosPV.isEmpty() && deveCriarPV) {
-                    // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
-                    PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
-
-                    if (pedidoVenda == null)
-                        pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
-    
-                    if (pedidoVenda.pedidoCriado()) {
-                        this.docEntryPV = pedidoVenda.DocEntry;
-    
-                        if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
-                    } else {
-                        ocorreuFalhaPV = true;
-                    }
-                }
-            } catch (Exception ex) { 
-                this.log.excecaoSemSalvar(ex);
-                ocorreuFalhaPV = true;
-            }
-        }else {
+            if (!this.mapAtivosPC.isEmpty()) criarPedidoDeCompra(resgate, assinaturas);
+            if (!this.mapAtivosPV.isEmpty() && deveCriarPV) criarPedidoDeVenda(resgate, assinaturas, conta, cardCodeConta);
+        
+        } else if (noShowPerdaoTotal(resgate)) {
+            
+            assinaturas = assinaturaRepo.obterPorId(assinaturaIdsParaPerdaoIntegral);
+            criarPedidoDeCompra(resgate, assinaturas);
+            
+        } else {
             ocorreuFalhaPV = true;
             ocorreuFalhaPC = true;
         }
@@ -169,9 +171,6 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     private PedidoSAPCallout.Pedido obterPedidoJaCriado(String path, String uMonResgate, String cardCode) {
-        System.debug('Path::: ' + path);
-        System.debug('uMonResgate::: ' + uMonResgate);
-        System.debug('cardCode::: ' + cardCode);
         String filtro = String.format('$filter=U_Mon_Resgate eq \'\'{0}\'\' and CardCode eq \'\'{1}\'\' and Cancelled eq \'tNO\'&$select=DocEntry,DocNum,TransNum&$orderby=CreationDate desc&$top=1', 
                                         new List<String> { uMonResgate, cardCode });
         
@@ -181,5 +180,50 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             return pedidoResponse.value[0];
 
         return null;
+    }
+
+    private void criarPedidoDeCompra(Resgate__c resgate, List<SBQQ__Subscription__c> assinaturas) {
+
+        try {            
+            // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+            PedidoSAPCallout.Pedido pedidoCompra = obterPedidoJaCriado('/PurchaseOrders?', resgate.Name, resgate.Administracao_Hotelaria__r.Name);
+            
+            if (pedidoCompra == null) {
+                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, mapAtivosPC));
+            }
+
+            if (pedidoCompra.pedidoCriado()) {
+                this.docEntryPC = pedidoCompra.DocEntry;
+
+                if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
+            } else {
+                ocorreuFalhaPC = true;
+            }
+        } catch (Exception ex) {
+            this.log.excecaoSemSalvar(ex);
+            ocorreuFalhaPC = true;
+        }
+    }
+
+    private void criarPedidoDeVenda(Resgate__c resgate, List<SBQQ__Subscription__c> assinaturas, Account conta, String cardCodeConta) {
+
+        try {
+            // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+            PedidoSAPCallout.Pedido pedidoVenda = obterPedidoJaCriado('/Orders?', resgate.Name, cardCodeConta);
+
+            if (pedidoVenda == null)
+                pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, mapAtivosPV));
+
+            if (pedidoVenda.pedidoCriado()) {
+                this.docEntryPV = pedidoVenda.DocEntry;
+
+                if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
+            } else {
+                ocorreuFalhaPV = true;
+            }
+        } catch (Exception ex) { 
+            this.log.excecaoSemSalvar(ex);
+            ocorreuFalhaPV = true;
+        }
     }
 }

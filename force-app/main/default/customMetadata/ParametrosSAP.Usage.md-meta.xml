@@ -103,6 +103,10 @@
         <value xsi:type="xsd:double">666.0</value>
     </values>
     <values>
+        <field>PedidoDeCompraNoShowDespesa__c</field>
+        <value xsi:type="xsd:double">31.0</value>
+    </values>
+    <values>
         <field>PedidoDeCompraPerdaoNoShow__c</field>
         <value xsi:type="xsd:double">32.0</value>
     </values>

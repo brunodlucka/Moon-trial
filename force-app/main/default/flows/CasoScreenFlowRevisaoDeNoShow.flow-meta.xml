@@ -3,8 +3,8 @@
     <actionCalls>
         <name>ProcessoDeAprovacaoRevisaoNoShow</name>
         <label>Processo de Aprovação Revisão de No-Show</label>
-        <locationX>468</locationX>
-        <locationY>2078</locationY>
+        <locationX>182</locationX>
+        <locationY>1838</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -36,7 +36,7 @@
     <assignments>
         <name>AtribuirApresentarMensagem</name>
         <label>Atribuir Apresentar Mensagem</label>
-        <locationX>1194</locationX>
+        <locationX>754</locationX>
         <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>apresentarMensagem</assignToReference>
@@ -53,7 +53,7 @@
     <assignments>
         <name>AtribuirQuantidadeDeDiarias</name>
         <label>Atribuir Quantidade de Diárias</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>quantidadeDeDiarias</assignToReference>
@@ -69,7 +69,7 @@
     <assignments>
         <name>AtribuirValorSaida</name>
         <label>Atribuir Valor de Saida</label>
-        <locationX>468</locationX>
+        <locationX>182</locationX>
         <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>jsonParaComentarios</assignToReference>
@@ -88,37 +88,12 @@
         <dataType>String</dataType>
     </choices>
     <decisions>
-        <name>ComplementoUtilizado</name>
-        <label>Complemento Utilizado?</label>
-        <locationX>468</locationX>
-        <locationY>1322</locationY>
-        <defaultConnector>
-            <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>valorComplementoAUtilizarFormula</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <numberValue>0.0</numberValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>ObterMargem</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>ExisteSaldoDeComplemento</name>
         <label>Existe Saldo de Complemento?</label>
         <locationX>182</locationX>
-        <locationY>1538</locationY>
+        <locationY>1430</locationY>
         <defaultConnector>
-            <targetReference>AtualizarReserva</targetReference>
+            <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -126,6 +101,13 @@
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>saldoComplementoFormula</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Reservas.firstSelectedRow.QuantidadeParcelasComplemento__c</leftValueReference>
                 <operator>GreaterThan</operator>
                 <rightValue>
                     <numberValue>0.0</numberValue>
@@ -140,7 +122,7 @@
     <decisions>
         <name>ValidaOutput</name>
         <label>Valida Output</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>890</locationY>
         <defaultConnector>
             <targetReference>AtribuirApresentarMensagem</targetReference>
@@ -159,7 +141,10 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>15/04/2025 - Junior Zandrowski
+    <description>07/10/2025 - Pedro Cha
+Alterações e ajustes no fluxo de No-Show, vide US 9740.
+
+15/04/2025 - Junior Zandrowski
 Adicionado Motivo de Perdão de No-Show no campo da Reserva|Resgate.
 
 11/04/2025 - Junior Zandrowski
@@ -199,6 +184,20 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <expression>TEXT(DAY({!Reservas.firstSelectedRow.Data_Cancelamento_Gratis__c})) &amp; &quot;/&quot; &amp; TEXT(MONTH({!Reservas.firstSelectedRow.Data_Cancelamento_Gratis__c})) &amp; &quot;/&quot; &amp; TEXT(YEAR({!Reservas.firstSelectedRow.Data_Cancelamento_Gratis__c}))</expression>
     </formulas>
     <formulas>
+        <name>motivoPerdaoFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHotel})), 
+&quot;Autorizado pelo hotel&quot;, 
+&quot;Autorizado pelo gestor&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>QuantidadeDeNoitesFormula</name>
+        <dataType>String</dataType>
+        <expression>TEXT(  ROUND( {!Reservas.firstSelectedRow.Check_out__c} - {!Reservas.firstSelectedRow.Check_in__c}, 0) )</expression>
+    </formulas>
+    <formulas>
         <name>saldoComplementoFormula</name>
         <dataType>Currency</dataType>
         <expression>{!Reservas.firstSelectedRow.ValorComplemento__c} - VALUE({!atribuirDiarias.outputValorComplementoAUtilizar})</expression>
@@ -214,6 +213,12 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <name>valorComplementoEmStringFormula</name>
         <dataType>String</dataType>
         <expression>TEXT({!Reservas.firstSelectedRow.ValorComplemento__c})</expression>
+    </formulas>
+    <formulas>
+        <name>valorTotalRetidoFormula</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!atribuirDiarias.outputValorTotalMulta})</expression>
+        <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Screen Flow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Screen Flow - Revisão de NoShow</label>
@@ -239,15 +244,11 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordCreates>
         <name>AtualizarReserva</name>
         <label>Atualizar Reserva</label>
-        <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationX>50</locationX>
+        <locationY>1646</locationY>
         <connector>
             <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
         </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>TelaErro</targetReference>
-        </faultConnector>
         <inputAssignments>
             <field>CartaDeCredito__c</field>
             <value>
@@ -257,7 +258,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <inputAssignments>
             <field>MotivoPerdaoNoShow__c</field>
             <value>
-                <elementReference>Justificativa</elementReference>
+                <elementReference>motivoPerdaoFormula</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -285,7 +286,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <name>CriarCartaDeCredito</name>
         <label>Criar Carta de Crédito</label>
         <locationX>50</locationX>
-        <locationY>1646</locationY>
+        <locationY>1538</locationY>
         <assignRecordIdToReference>cartaDeCreditoId</assignRecordIdToReference>
         <connector>
             <targetReference>AtualizarReserva</targetReference>
@@ -325,7 +326,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterAtivos</name>
         <label>Obter Ativos</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -347,7 +348,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterIdDoTipoDeRegistro</name>
         <label>Obter Id do Tipo de Registro</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -377,7 +378,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <name>ObterMargem</name>
         <label>Obter Margem</label>
         <locationX>182</locationX>
-        <locationY>1430</locationY>
+        <locationY>1322</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ExisteSaldoDeComplemento</targetReference>
@@ -397,7 +398,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordLookups>
         <name>ObterResgatesElegiveis</name>
         <label>Obter Resgates Elegíveis</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -425,10 +426,10 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <recordUpdates>
         <name>AtualizarCaso</name>
         <label>Atualizar Caso</label>
-        <locationX>468</locationX>
+        <locationX>182</locationX>
         <locationY>1214</locationY>
         <connector>
-            <targetReference>ComplementoUtilizado</targetReference>
+            <targetReference>ObterMargem</targetReference>
         </connector>
         <faultConnector>
             <targetReference>TelaErro</targetReference>
@@ -456,7 +457,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
         <inputAssignments>
             <field>MotivoPerdaoNoShow__c</field>
             <value>
-                <elementReference>Justificativa</elementReference>
+                <elementReference>motivoPerdaoFormula</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -501,13 +502,19 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <elementReference>Reservas.firstSelectedRow.Valor__c</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>ValorTotalRetido__c</field>
+            <value>
+                <elementReference>valorTotalRetidoFormula</elementReference>
+            </value>
+        </inputAssignments>
         <object>Case</object>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>EscolhaDoResgate</name>
         <label>Escolha do Resgate</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -574,7 +581,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaDeConfirmacao</name>
         <label>Tela de Confirmação</label>
-        <locationX>468</locationX>
+        <locationX>182</locationX>
         <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -754,7 +761,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>saldoComplemento</name>
-                    <fieldText>&lt;p&gt;Saldo de Complemento*:&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Saldo Restante de Complemento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -770,7 +777,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>saldoComplementoValor</name>
-                    <fieldText>&lt;p&gt;R$ {!saldoComplementoFormula}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!saldoComplementoFormula}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -816,6 +823,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>dataCancelamentoConfirmacao</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento do RGT:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.DataDoCancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -832,6 +846,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>dataCancelamentoConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.DataDoCancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -876,6 +897,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>dataCancelamentoGratisConfirmacao</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento Grátis:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.Data_Cancelamento_Gratis__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -892,6 +920,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>dataCancelamentoGratisConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoGratisFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.Data_Cancelamento_Gratis__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -950,7 +985,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>justificativaConfirmacaoValor</name>
-                    <fieldText>&lt;p&gt;{!Justificativa}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!motivoPerdaoFormula}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1010,7 +1045,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>valorMultaHotelConfirmacaoValor</name>
-                    <fieldText>&lt;p&gt;R$ {!ValorMultaHotel}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;{!ValorMultaHotel}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1052,32 +1087,53 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <fields>
                 <name>TelaDeConfirmacao_Section10_Column1</name>
                 <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>12</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <fields>
-            <name>TelaDeConfirmacao_Section11</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>TelaDeConfirmacao_Section11_Column1</name>
-                <fieldType>Region</fieldType>
                 <fields>
-                    <name>informativoSaldoDeComplemento</name>
-                    <fieldText>&lt;p&gt;&lt;em style=&quot;font-size: 11px;&quot;&gt;*&lt;/em&gt;&lt;em style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 11px;&quot;&gt;Saldo de Complemento: &lt;/em&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 11px;&quot;&gt;&lt;em&gt;Valor de complemento da Reserva&lt;/em&gt;&lt;/strong&gt;&lt;em style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 11px;&quot;&gt; subtraindo o valor de &lt;/em&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 11px;&quot;&gt;&lt;em&gt;complemento a Utilizar&lt;/em&gt;&lt;/strong&gt;&lt;em style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 11px;&quot;&gt;!&lt;/em&gt;&lt;/p&gt;</fieldText>
+                    <name>valorTotalRetidoConfirmacao</name>
+                    <fieldText>&lt;p&gt;Valor Total Retido:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>12</stringValue>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaDeConfirmacao_Section10_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>valorTotalRetidoConfirmacaoValor</name>
+                    <fieldText>&lt;p&gt;R$ {!atribuirDiarias.outputValorTotalMulta}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaDeConfirmacao_Section10_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaDeConfirmacao_Section10_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -1091,7 +1147,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaDeJustificativa</name>
         <label>Tela de Justificativa</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1128,26 +1184,6 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <name>TelaDeJustificativa_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Justificativa</name>
-                    <choiceReferences>JustificativaOpcoes</choiceReferences>
-                    <dataType>String</dataType>
-                    <fieldText>Justificativa:</fieldText>
-                    <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>3</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>TelaDeJustificativa_Section2_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
                     <name>QuantidadeDiariasEscolha</name>
                     <dataType>Number</dataType>
                     <defaultValue>
@@ -1166,13 +1202,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>TelaDeJustificativa_Section2_Column3</name>
+                <name>TelaDeJustificativa_Section2_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorMultaHotel</name>
@@ -1186,18 +1222,18 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>TelaDeJustificativa_Section2_Column4</name>
+                <name>TelaDeJustificativa_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -1225,6 +1261,12 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                         <name>inputValorComplemento</name>
                         <value>
                             <elementReference>valorComplementoEmStringFormula</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>inputCaseId</name>
+                        <value>
+                            <elementReference>recordId.Id</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1323,7 +1365,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaErro</name>
         <label>Tela de Erro</label>
-        <locationX>930</locationX>
+        <locationX>490</locationX>
         <locationY>1322</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1344,8 +1386,8 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaFinalizacao</name>
         <label>Tela de Finalização</label>
-        <locationX>468</locationX>
-        <locationY>2186</locationY>
+        <locationX>182</locationX>
+        <locationY>1946</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1382,7 +1424,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
     <screens>
         <name>TelaRevisaoMultaAplicada</name>
         <label>Tela de Revisão de Multa Aplicada</label>
-        <locationX>831</locationX>
+        <locationX>468</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1425,7 +1467,7 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>NumeroDaReserva</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Número da Reserva: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Reservas.firstSelectedRow.Numero_da_reserva__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Número da Reserva: &lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!Reservas.firstSelectedRow.Numero_da_reserva__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1462,8 +1504,15 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorDeComplementoUsadoNoRGT</name>
-                    <fieldText>&lt;p&gt;Valor de Complemento usado no Resgate:&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Valor de Complemento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.ValorComplemento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1480,6 +1529,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>ValorDeComplementoUsadoNoRGTValor</name>
                     <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.ValorComplemento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.ValorComplemento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1584,6 +1640,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>DataDoCancelamento</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.DataDoCancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1600,6 +1663,13 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                     <name>DataCancelamentoResgate</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.DataDoCancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1641,8 +1711,8 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <name>TelaRevisaoMultaAplicada_Section6_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>MultaCancelamento</name>
-                    <fieldText>&lt;p&gt;Multa Cancelamento:&lt;/p&gt;</fieldText>
+                    <name>DataDoCheckInLabel</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Data do Check In:&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1657,8 +1727,8 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
                 <name>TelaRevisaoMultaAplicada_Section6_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>MultaCancelamentoReserva</name>
-                    <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Multa_cancelamento__c}&lt;/p&gt;</fieldText>
+                    <name>DataDoCheckInValue</name>
+                    <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.Check_in__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1694,11 +1764,265 @@ Fluxo criado para atender a US 8899 (Fluxo de No-Show).</description>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+        <fields>
+            <name>TelaRevisaoMultaAplicada_Section7</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section7_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>DataDoCheckOutLabel</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Data do Check Out:&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section7_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>DataDoCheckoutValue</name>
+                    <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.Check_out__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section7_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section7_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>TelaRevisaoMultaAplicada_Section8</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section8_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>QuantidadeDeNoitesLabel</name>
+                    <fieldText>&lt;p&gt;Quantidade de Noites:&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section8_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>QuantidadeDeNoitesValue</name>
+                    <fieldText>&lt;p&gt;{!QuantidadeDeNoitesFormula}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section8_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section8_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>TelaRevisaoMultaAplicada_Section9</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section9_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorTotalDaReservaLabel</name>
+                    <fieldText>&lt;p&gt;Valor Total da Reserva:&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section9_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ValorTotalDaReservaValue</name>
+                    <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Valor__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section9_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section9_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>TelaRevisaoMultaAplicada_Section10</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section10_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>MultaCancelamento</name>
+                    <fieldText>&lt;p&gt;Multa Cancelamento:&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.Multa_cancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section10_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>MultaCancelamentoReserva</name>
+                    <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Multa_cancelamento__c}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>Reservas.firstSelectedRow.Multa_cancelamento__c</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section10_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaRevisaoMultaAplicada_Section10_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>705</locationX>
+        <locationX>342</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterIdDoTipoDeRegistro</targetReference>

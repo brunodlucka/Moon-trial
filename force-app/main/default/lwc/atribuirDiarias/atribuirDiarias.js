@@ -12,6 +12,7 @@ export default class AtribuirDiarias extends LightningElement {
 
     @api inputValor; // Recebe um valor do Flow
     @api inputValorComplemento; // Recebe um valor do Flow
+    @api inputCaseId;
     @api outputValor; // Retorna um valor ao Flow
     @api outputValorTotalMulta;
     @api outputValorComplementoAUtilizar;
@@ -123,8 +124,6 @@ export default class AtribuirDiarias extends LightningElement {
 
     
     construirResultado() {
-        console.log('<<<<< construirResultado >>>>>');
-        console.log('<<<<< this.outputValor >>>>>' + this.outputValor);
 
         this.valorTotalMultaHotel = this.complementoAUtilizar + this.detalhesAssinaturaDTO.valorCreditoTotal || 0;
         this.detalhesAssinaturaDTO.valorTotalMulta = this.valorTotalMultaHotel;
@@ -132,10 +131,11 @@ export default class AtribuirDiarias extends LightningElement {
         this.outputValorTotalMulta = this.detalhesAssinaturaDTO.valorTotalMulta;
         this.outputValorComplementoAUtilizar = this.complementoAUtilizar;
 
+        this.detalhesAssinaturaDTO.caseId = this.inputCaseId;
+
         this.loadSpinner = true;
         this.outputValor = JSON.stringify(this.detalhesAssinaturaDTO);
         this.loadSpinner = false;
-        console.log('<<<<< this.outputValor 2 >>>>>' + this.outputValor);
     }
 
     closeModalClick(event) {

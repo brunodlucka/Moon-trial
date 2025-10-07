@@ -37,12 +37,15 @@ public class RevisaoDeNoShowUseCaseTest {
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Administracao_Hotelaria__c hotel = TestUtils.criarAdministracaoDeHotelaria(true);
 
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.UTILIZADO;
         resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        resgate.Administracao_Hotelaria__c = hotel.Id;
+        resgate.ValorComplemento__c = 50;
         insert resgate;
 
         Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(false, resgate);
@@ -55,6 +58,9 @@ public class RevisaoDeNoShowUseCaseTest {
             ativosParaAtualizar.add(ativo);
         }
         update ativosParaAtualizar;
+
+        Carta_de_Credito__c carta = TestUtils.criarCartaDeCredito(caso, 40);
+        insert carta;
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         
@@ -98,9 +104,15 @@ public class RevisaoDeNoShowUseCaseTest {
 
         String resgateId = [SELECT Id FROM Resgate__c LIMIT 1].Id;
         String subName = [SELECT Name FROM SBQQ__Subscription__c LIMIT 1].Name;
+        String caseId = [SELECT Id FROM Case LIMIT 1].Id;
 
         RevisaoDeNoShowController.FlowInputs input = new RevisaoDeNoShowController.FlowInputs();
-        input.jsonNoShow = '{"assinaturasDTO":[{"dataFinal":"23/06/2025","dataInicial":"24/06/2024","diariasAUtilizar":1,"diariasUtilizadas":2,"nomeAssinatura":"'+ subName +'","nomeProduto":"Conforto Família","valorCredito":483.5,"valorCreditoEmString":"R$ 483,50","valorUnitario":483.5,"valorUnitarioEmString":"R$ 483,5"}],"resgateId":"'+ resgateId +'"}';
+        input.jsonNoShow = '{"assinaturasDTO":[{"dataFinal":"23/06/2025","dataInicial":"24/06/2024","diariasAUtilizar":1,"diariasUtilizadas":2,"nomeAssinatura":"'+ subName +'","nomeProduto":"Conforto Família","valorCredito":483.5,"valorCreditoEmString":"R$ 483,50","valorUnitario":483.5,"valorUnitarioEmString":"R$ 483,5"}],"resgateId":"'+ resgateId +'","valorTotalMulta":"0","caseId":"'+ caseId + '"}';
+
+        StaticResourceCalloutMock criarCartaDeCreditoSAPSucessoMock = new StaticResourceCalloutMock();
+        criarCartaDeCreditoSAPSucessoMock.setStatusCode(201);
+        criarCartaDeCreditoSAPSucessoMock.setStaticResource('CriarCartaDeCreditoSAPSucesso');
+        Test.setMock(HttpCalloutMock.class, criarCartaDeCreditoSAPSucessoMock);
 
         test.startTest();
             RevisaoDeNoShowController.iniciar(new List<RevisaoDeNoShowController.FlowInputs> { input });
@@ -141,11 +153,6 @@ public class RevisaoDeNoShowUseCaseTest {
         mockPV.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/Orders(229922)/Cancel', mockPV);
 
-        StaticResourceCalloutMock criarCartaDeCreditoSAPSucessoMock = new StaticResourceCalloutMock();
-        criarCartaDeCreditoSAPSucessoMock.setStatusCode(201);
-        criarCartaDeCreditoSAPSucessoMock.setStaticResource('CriarCartaDeCreditoSAPSucesso');
-        multiStaticMock.addRequestMock('callout:SAP/CreditNotes', criarCartaDeCreditoSAPSucessoMock);
-
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         String subId = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1].Id;
@@ -154,7 +161,7 @@ public class RevisaoDeNoShowUseCaseTest {
         List<String> assinaturaIds = new List<String>{subId};
 
         Test.startTest();
-            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds, true, 200, null);
+            RevisaoDeNoShowUseCase.realizarProcessosSAP('229922', '229922', resgateId, assinaturaIds, true, null, null, null, null, null);
         Test.stopTest();
     }
 }

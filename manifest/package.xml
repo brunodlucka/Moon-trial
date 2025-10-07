@@ -1,16 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>AtribuirDiariasUseCase</members>
+		<members>AtribuirDiariasUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>RevisaoDeNoShowUseCase</members>
+		<members>RevisaoDeNoShowUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
+		<members>Case.ProcessoDeAprovacaoPerdaoNoShow</members>
+		<name>ApprovalProcess</name>
+	</types>
+	<types>
+		<members>Case.ValorTotalRetido__c</members>
+		<members>ParametrosSAP__mdt.PedidoDeCompraNoShowDespesa__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Oportunidade_Botao_Fechado_Perdido</members>
+		<members>ParametrosSAP.Usage</members>
+		<name>CustomMetadata</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoScreenFlowRevisaoDeNoShow</members>
 		<name>Flow</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>atribuirDiarias</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<version>62.0</version>
 </Package>

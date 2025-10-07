@@ -58,7 +58,9 @@
                 Assinatura__r.SBQQ__Quantity__c,
                 DiariasAlteradas__c,
                 TipoDeManutencao__c,
-                Cancelamento_Parcial_ou_Total__c 
+                Cancelamento_Parcial_ou_Total__c,
+                MotivoPerdaoNoShow__c,
+                ValorDeMultaCobrado__c 
             FROM Case 
             WHERE Id = :idDoCaso
         ];

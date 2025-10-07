@@ -19,10 +19,15 @@
         <field>Account</field>
         <field>ValorDeMultaCobrado__c</field>
         <field>MotivoPerdaoNoShow__c</field>
+        <field>ValorTotalRetido__c</field>
     </approvalPageFields>
     <approvalStep>
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
+            <approver>
+                <name>allan.debastiani@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
             <approver>
                 <name>amanda.lacerda@viagensmontreal.com</name>
                 <type>user</type>
@@ -32,7 +37,19 @@
                 <type>user</type>
             </approver>
             <approver>
+                <name>daniela.camargo@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>heitor.bresola@viagensmontreal.com.prod</name>
+                <type>user</type>
+            </approver>
+            <approver>
                 <name>nelson.junior@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>pedro.henrique@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
