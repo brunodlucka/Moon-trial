@@ -31,7 +31,6 @@ export default class AtribuirDiarias extends LightningElement {
         this.valorTotalMultaHotel = 0;
         this.inputValorComplemento = parseFloat(this.inputValorComplemento) || 0;
         this.consultarAssinaturas();
-        console.log('Record Id::: ' + this.inputCaseId);
     }
 
     consultarAssinaturas() {
@@ -125,8 +124,6 @@ export default class AtribuirDiarias extends LightningElement {
 
     
     construirResultado() {
-        console.log('<<<<< construirResultado >>>>>');
-        console.log('<<<<< this.outputValor >>>>>' + this.outputValor);
 
         this.valorTotalMultaHotel = this.complementoAUtilizar + this.detalhesAssinaturaDTO.valorCreditoTotal || 0;
         this.detalhesAssinaturaDTO.valorTotalMulta = this.valorTotalMultaHotel;
@@ -135,12 +132,10 @@ export default class AtribuirDiarias extends LightningElement {
         this.outputValorComplementoAUtilizar = this.complementoAUtilizar;
 
         this.detalhesAssinaturaDTO.caseId = this.inputCaseId;
-        console.log('caseId::: ' + this.detalhesAssinaturaDTO.caseId);
 
         this.loadSpinner = true;
         this.outputValor = JSON.stringify(this.detalhesAssinaturaDTO);
         this.loadSpinner = false;
-        console.log('<<<<< this.outputValor 2 >>>>>' + this.outputValor);
     }
 
     closeModalClick(event) {
