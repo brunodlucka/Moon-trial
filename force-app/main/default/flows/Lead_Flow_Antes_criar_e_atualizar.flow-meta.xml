@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>atribuirContaIndicante</name>
         <label>Atribuir conta indicante</label>
@@ -13,6 +14,9 @@
                 <elementReference>obterContaIndicante.Id</elementReference>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>CampoLeadHerdadoPreenchido</targetReference>
+        </connector>
     </assignments>
     <assignments>
         <description>Visando permitir que o lead seja criado sem que o campo Empresa esteja disposto no layout, antes que o registro seja salvo no banco de dados, o campo é preenchido com um valor temporário (conforme abaixo). Após o registro ser salvo no banco, o campo é atualizado com o nome completo do lead.</description>
@@ -30,6 +34,103 @@
         <connector>
             <targetReference>Obter_leads_com_mesmo_email_1</targetReference>
         </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuirInfosLeadOriginal</name>
+        <label>Atribuir Informações Lead Original</label>
+        <locationX>182</locationX>
+        <locationY>1559</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.LeadSource</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.LeadSource</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.DetalhamentoOrigem__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.DetalhamentoOrigem__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.LeadScoring__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.LeadScoring__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Rating</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.Rating</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.EventoConversao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.EventoConversao__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Tag__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.Tag__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.UTMSource__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.UTMSource__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.UTMMedium__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.UTMMedium__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.UTMTerm__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.UTMTerm__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.UTMContent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.UTMContent__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.UTMCampaign__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.UTMCampaign__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.URLReferencia__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.URLReferencia__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterInformacoesLead.Description</elementReference>
+            </value>
+        </assignmentItems>
     </assignments>
     <assignments>
         <name>Bloquear_criacao_do_lead_1</name>
@@ -89,6 +190,28 @@
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
+    <decisions>
+        <name>CampoLeadHerdadoPreenchido</name>
+        <label>Campo Lead Herdado Preenchido?</label>
+        <locationX>314</locationX>
+        <locationY>1343</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LeadHerdado__r.Id</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterInformacoesLead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>CPF_e_Email_informados</name>
         <label>CPF e Email informados?</label>
@@ -284,7 +407,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>26/11/2024 - Otavio Passarelli
+    <description>07/10/2025 - Matheus Galvão
+US 9770 - Replicando informações de um Lead Original para um Lead Herdado.
+
+26/11/2024 - Otavio Passarelli
 Adicionando lógica para também bloquear a criação de leads com telefones duplicados.
 
 28/06/2024 - Leonardo Barão
@@ -510,6 +636,27 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         <object>Account</object>
         <sortField>CreatedDate</sortField>
         <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>ObterInformacoesLead</name>
+        <label>Obter Informações do Lead</label>
+        <locationX>182</locationX>
+        <locationY>1451</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AtribuirInfosLeadOriginal</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.LeadHerdado__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
