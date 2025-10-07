@@ -1,32 +1,39 @@
 public class RevisaoDeNoShowUseCase {
 
     String jsonNoShow;
+
     ResgateRepository resgateRepo;
     AssetRepository assetRepo;
+    CaseRepository caseRepo;
+    CartaDeCreditoRepository cartaRepo;
 
     public RevisaoDeNoShowUseCase(String jsonNoShow) {
         this.jsonNoShow = jsonNoShow;
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
-        System.debug('construtor >> jsonNoShow >> ' + jsonNoShow);        
+        this.caseRepo = new CaseRepository();
+        this.cartaRepo = new CartaDeCreditoRepository();        
     }
 
     public void iniciar() {
 
-        System.debug('iniciar >> jsonNoShow >> ' + jsonNoShow);
         DetalhesAssinaturaDTO detalhes = (DetalhesAssinaturaDTO) JSON.deserialize(jsonNoShow, DetalhesAssinaturaDTO.class);
 
         String resgateId = detalhes.resgateId;
+        String caseId = detalhes.caseId;
 
         if(String.isEmpty(resgateId)) return;
 
-        Resgate__c resgate = resgateRepo.obterPorId(resgateId);
+        Resgate__c resgateDaReserva = resgateRepo.obterPorId(resgateId);
+        Carta_de_Credito__c cartaDeCredito = cartaRepo.obterCartaDeCreditoPorIdDeCaso(caseId);
 
-        atualizarAtivosEResgate(detalhes, resgate);
+        Decimal valorInicialDaMulta = caseRepo.obterPorId(caseId).ValorDeMultaCobrado__c;
+        Decimal valorFinalRetidoDeMulta = Decimal.valueOf(detalhes.valorTotalMulta);
 
+        atualizarAtivosEResgate(detalhes, resgateDaReserva, cartaDeCredito, valorInicialDaMulta, valorFinalRetidoDeMulta);
     }
 
-    public void atualizarAtivosEResgate(DetalhesAssinaturaDTO detalhes, Resgate__c resgate){
+    public void atualizarAtivosEResgate(DetalhesAssinaturaDTO detalhes, Resgate__c resgate, Carta_de_Credito__c cartaDeCredito, Decimal valorInicialDaMulta, Decimal valorFinalRetidoDeMulta){
 
         Integer totalAtivos = 0;
         Map<String, Integer> assinaturaQuantidadeDeAtivos = new Map<String, Integer>();
@@ -78,19 +85,34 @@ public class RevisaoDeNoShowUseCase {
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
-        Decimal valorComplemento = resgate.ValorComplemento__c ?? 0;
-        Decimal valorParaCalculo = resgate.ValorOriginalDoComplemento__c ?? 0;
-        Decimal saldoComplemento = valorParaCalculo - valorComplemento; 
+        String cartaId;
+        Decimal valorDeComplementoRetido;
+        Decimal valorDeComplementoRestante;
 
-        if(aposCheckout || saldoComplemento > 0){
-            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, saldoComplemento, resgate.CartaDeCredito__c);
+        if (cartaDeCredito != null) {
+            cartaId = cartaDeCredito.Id;
+            valorDeComplementoRetido = resgate.ValorComplemento__c - cartaDeCredito.Valor_inicial__c;
+            valorDeComplementoRestante = cartaDeCredito.Valor_inicial__c;
         }
 
-
+        if(aposCheckout || valorDeComplementoRetido > 0){
+            realizarProcessosSAP(docEntryPC, docEntryPV, resgate.Id, assinaturaIds, aposCheckout, valorDeComplementoRetido, valorDeComplementoRestante, cartaId, valorInicialDaMulta, valorFinalRetidoDeMulta);
+        }
     }
 
     @future(callout=true)
-    public static void realizarProcessosSAP(String docEntryPC, String docEntryPV, String resgateId, List<String> assinaturaIds, Boolean aposCheckout, Decimal saldoComplemento, String cartaId){
+    public static void realizarProcessosSAP(
+        String docEntryPC,
+        String docEntryPV,
+        String resgateId,
+        List<String> assinaturaIds,
+        Boolean aposCheckout,
+        Decimal valorDeComplementoRetido,
+        Decimal valorDeComplementoRestante,
+        String cartaId,
+        Decimal valorInicialDaMulta,
+        Decimal valorFinalRetidoDeMulta
+    ) {
 
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
@@ -109,24 +131,35 @@ public class RevisaoDeNoShowUseCase {
 
             CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface retornoCarta;
 
-            if(saldoComplemento > 0){
-                retornoCarta = criarCartaDeCredito(subPadrao, saldoComplemento, creditNotesSAPCAllout);
+            if(valorDeComplementoRestante > 0){
+                retornoCarta = criarCartaDeCredito(subPadrao, valorDeComplementoRestante, creditNotesSAPCAllout);
             }
 
             if(aposCheckout){
                 
-                String motivoPerdaoNoShow = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgateId);
                 List<Resgate__c> resgates = resgateRepo.obterResgateDeReservasMontrealPorId(resgateId);
 
-                if(resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL || 
-                  (resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL && motivoPerdaoNoShow == CasePickListsValues.AUTORIZADO_HOTEL)){
-                    Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
-                }
+                String motivoDoPerdao = caseRepo.obterMotivoPerdaoNoShowPorResgateId(resgates[0].Id);
 
-                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);
-                
+                Boolean cancelouPC = pedidoCallout.cancelarPedidoCompra(docEntryPC);
+                Boolean cancelouPV = pedidoCallout.cancelarPedidoVenda(docEntryPV);                
     
-                if (resgates.size() > 0 && resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) new GerarPedidoReservaSAPUseCase(resgates).executar();
+                if (
+                    resgates.size() > 0 && 
+                    !(
+                        resgates[0].Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL &&
+                        motivoDoPerdao == CasePickListsValues.AUTORIZADO_HOTEL
+                    )
+                ) {
+                    new GerarPedidoReservaSAPUseCase(
+                        resgates,
+                        true, 
+                        valorDeComplementoRetido, 
+                        valorInicialDaMulta,
+                        valorFinalRetidoDeMulta,
+                        assinaturaIds
+                    ).executar();
+                }
             }
 
             if(cartaId != null && retornoCarta != null){
@@ -190,7 +223,9 @@ public class RevisaoDeNoShowUseCase {
     }
 
     public class DetalhesAssinaturaDTO {
-        public List<AtribuirDiariasUseCase.AssinaturaDTO> assinaturasDTO {get; set;}
-        public String resgateId {get; set;}
+        public List<AtribuirDiariasUseCase.AssinaturaDTO> assinaturasDTO { get; set; }
+        public String resgateId { get; set; }
+        public String caseId { get; set; }
+        public String valorTotalMulta { get; set; }
     }
 }
