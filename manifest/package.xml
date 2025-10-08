@@ -10,10 +10,12 @@
 	</types>
 	<types>
 		<members>Lead.LeadHerdado__c</members>
+		<members>Opportunity.Motivo_do_Insucesso__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Lead_Flow_Antes_criar_e_atualizar</members>
+		<members>Oportunidade_Botao_Fechado_Perdido</members>
 		<name>Flow</name>
 	</types>
 	<types>

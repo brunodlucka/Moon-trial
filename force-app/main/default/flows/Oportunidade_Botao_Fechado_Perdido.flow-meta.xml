@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>53.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirNovaOportunidade</name>
         <label>Atribuir Nova Oportunidade</label>
@@ -342,7 +341,7 @@ Removendo desmarque do ByPass na Oportunidade. (7902)</description>
             <targetReference>Aviso</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <subflows>
         <name>LogErroAoPerderOportunidade</name>
         <label>Log - Erro ao perder oportunidade</label>
