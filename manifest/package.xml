@@ -2,6 +2,10 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>PerfilPagamentoVindiCallOut</members>
+		<members>LimiteDeCreditoPosValorUseCase</members>
+		<members>LimiteDeCreditoPosValorUseCaseTest</members>
+		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
