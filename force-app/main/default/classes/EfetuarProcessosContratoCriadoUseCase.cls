@@ -134,7 +134,9 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 Account conta = accountRepo.obterPorId(cotacao.SBQQ__Account__c);
                 List<SBQQ__QuoteLine__c> quoteLines = quoteLineRepo.obterPorCotacao(new List<String>{cotacao.Id});
 
-                atualizarProdutosNaVindi(quoteLines, conta);
+                if(assinaturaNaoBonificada(contrato)) {
+                    atualizarProdutosNaVindi(quoteLines, conta);
+                }
 
                 criarAssinaturaSAP(log, contrato, conta, cotacao, quoteLines);
 
