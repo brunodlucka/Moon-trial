@@ -98,6 +98,11 @@ Campo criado para registrar o motivo do insucesso na perda de uma Oportunidade.<
                 <label>Antecipação de renovação</label>
             </value>
             <value>
+                <fullName>Quebra do fluxo de Oportunidade</fullName>
+                <default>false</default>
+                <label>Quebra do fluxo de Oportunidade</label>
+            </value>
+            <value>
                 <fullName>Segurança</fullName>
                 <default>false</default>
                 <isActive>false</isActive>
