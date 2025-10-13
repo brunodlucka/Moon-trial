@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PesquisaNPS__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>09/10/2025 - Heitor Bresola 
+Campo criado para receber a pesquisa respondida pelo cliente promotor.</description>
+    <label>Pesquisa NPS</label>
+    <referenceTo>SurveyTaker__c</referenceTo>
+    <relationshipLabel>Casos</relationshipLabel>
+    <relationshipName>Casos</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
