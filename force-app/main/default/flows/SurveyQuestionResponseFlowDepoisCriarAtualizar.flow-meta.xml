@@ -74,7 +74,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>20/05/2024 - Heitor Bresola
+    <description>13/10/2025 - Heitor Bresola 
+Adicionado novo subflow para criar casos a partir de clientes promotores. 
+
+20/05/2024 - Heitor Bresola
 Fluxo criado para ser executado após todas respostas do survey response serem salvas no survey Taker referente.</description>
     <environments>Default</environments>
     <interviewLabel>Survey question response - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -118,10 +121,26 @@ Fluxo criado para ser executado após todas respostas do survey response serem s
     </start>
     <status>Active</status>
     <subflows>
+        <name>Survey_Question_Response_Subflow_Criar_caso_cliente_promoto</name>
+        <label>Survey Question Response - Subflow - Criar caso cliente promoto</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <flowName>SurveyQuestionResponseSubflowCriarCasoClientePromotor</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</name>
         <label>Survey Question Response - Subflow - Gerar lead a partir da pesquisa NPS</label>
         <locationX>50</locationX>
         <locationY>647</locationY>
+        <connector>
+            <targetReference>Survey_Question_Response_Subflow_Criar_caso_cliente_promoto</targetReference>
+        </connector>
         <flowName>SurveyQuestionResponseSubflowGerarLeadAPartirDaPesquisaNPS</flowName>
         <inputAssignments>
             <name>Record</name>
