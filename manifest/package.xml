@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>AssinaturaSAPCallout</members>
+		<members>AssinaturaSAPCalloutTest</members>
+		<members>ContractRepository</members>
+		<members>ContractRepositoryTest</members>
+		<members>CriarAssinaturaSAPSchedulerTest</members>
+		<members>CriarAssinaturaSAPUseCase</members>
 		<name>ApexClass</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>ConsultaAssinaturaSap</members>
+		<members>EmptyConsultaAssinaturaSap</members>
+		<name>StaticResource</name>
+	</types>
+	<version>65.0</version>
 </Package>

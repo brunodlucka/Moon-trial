@@ -37,8 +37,12 @@ public class CriarAssinaturaSAPUseCase {
         try{
             if(quoteLines == null) {
                 quoteLines = this.quoteLineRepository.obterPorCotacao(new List<String>{quote.Id});
+            }            
+            AssinaturaSAPCallout.AssinatuaEncontradaResponse assinatura = assinaturaSapCallout.consultaPorIdSap(contrato);
+            if(assinatura != null  && assinatura.value.size() > 0) {
+                contrato.ID_Assinatura_SAP__c = String.valueOf(assinatura.value[0].AgreementNo);
+                return;
             }
-
             ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse = itensSAPCallout.consultarTodosProductItemsDoSAP();
             if(productItemsResponse.value != null) {
                 AssinaturaSAPCallout.Subscription subscription = new AssinaturaSAPCallout.Subscription().converterItensRecebidosPeloGetDa(quoteLines, conta, productItemsResponse, contrato);

@@ -34,6 +34,15 @@ public class CriarAssinaturaSAPSchedulerTest {
         requests.add(request);
 
         request = new Request_Parameters__c ();
+        request.Name = 'ConsultaAssinaturaSap';
+        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        requests.add(request);
+
+
+        request = new Request_Parameters__c ();
         request.Name = 'ConsultaItensAssinaturaSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/items';
         request.Content_Type__c = 'Application/json';
@@ -74,7 +83,6 @@ public class CriarAssinaturaSAPSchedulerTest {
         Opportunity opt = TestUtils.criarOportunidade(conta, contato, FORMA_DE_PAGAMENTO, true);
 
         SBQQ__Quote__c cotacao = TestUtils.criarCotacao(opt, FORMA_DE_PAGAMENTO, true);
-
         Id catalogoId = Test.getStandardPricebookId();
 
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
@@ -90,7 +98,6 @@ public class CriarAssinaturaSAPSchedulerTest {
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
 
         Contract contrato = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoId, cotacao.Id, opt.Id);
-
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contrato, linhaCotacao);
     }
 
@@ -101,11 +108,11 @@ public class CriarAssinaturaSAPSchedulerTest {
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
+        
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);
-
+        
         // StaticResourceCalloutMock mockClienteSAP = new StaticResourceCalloutMock();
         // mockClienteSAP.setStaticResource('PostCadastroSapResource');
         // multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BusinessPartners', mockClienteSAP);
@@ -113,6 +120,62 @@ public class CriarAssinaturaSAPSchedulerTest {
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaSAPResource');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
+
+        StaticResourceCalloutMock mockGetAssinatura = new StaticResourceCalloutMock();
+        mockGetAssinatura.setStaticResource('EmptyConsultaAssinaturaSap');
+
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%272024-10-13%27+and+EndDate+eq+%272028-10-12%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+
+
+        // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        // mockParcela.setStaticResource('PostParcelaSAPResource');
+        // multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+         StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Contract contrato = obterContrato();
+
+        Assert.isNull(contrato.Id_Assinatura_SAP__c);
+
+        Test.startTest();
+        new CriarAssinaturaSAPScheduler().execute(null);
+        Test.stopTest();
+
+        contrato = obterContrato();
+
+        Assert.isNotNull(contrato.Id_Assinatura_SAP__c);
+     
+    }
+
+    @isTest
+    public static void deveCriarAtualizarRegistroSFTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+        
+        StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
+        mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=ItemCode+eq+\'0000002\'', mockProductItems);
+        
+        // StaticResourceCalloutMock mockClienteSAP = new StaticResourceCalloutMock();
+        // mockClienteSAP.setStaticResource('PostCadastroSapResource');
+        // multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BusinessPartners', mockClienteSAP);
+
+        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
+        mockAssinatura.setStaticResource('PostAssinaturaSAPResource');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
+
+        StaticResourceCalloutMock mockGetAssinatura = new StaticResourceCalloutMock();
+        mockGetAssinatura.setStaticResource('ConsultaAssinaturaSap');
+
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%272024-10-13%27+and+EndDate+eq+%272028-10-12%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+
 
         // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
         // mockParcela.setStaticResource('PostParcelaSAPResource');

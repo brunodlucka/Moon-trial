@@ -10,6 +10,7 @@ public class ContractRepository extends AbstractRepository {
       SELECT
         Id,
         AccountId,
+        Account.Id_SAP__c,
         ContractTerm,
         Data_do_primeiro_vencimento__c,
         Data_do_ultimo_vencimento__c,
@@ -193,6 +194,7 @@ public class ContractRepository extends AbstractRepository {
       SELECT
         Id,
         AccountId,
+        Account.Id_SAP__c,
         ContractTerm,
         Data_do_primeiro_vencimento__c,
         Data_do_ultimo_vencimento__c,
