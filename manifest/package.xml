@@ -1,32 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CalculadoraCancelamentoController</members>
+		<members>FaturaVindiCallout</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CalculadoraCancelamentoControllerTest</members>
+		<members>FaturaVindiCalloutTest</members>
+
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.Lead__c</members>
-		<members>Case.PesquisaNPS__c</members>
-		<members>Lead.Caso__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>FlowCriarLead</members>
-		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
-		<members>SurveyQuestionResponseSubflowCriarCasoClientePromotor</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Case-Layout de página - Caso - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Case.IncluirIndicacao</members>
-		<name>QuickAction</name>
 	</types>
 	<version>62.0</version>
 </Package>
