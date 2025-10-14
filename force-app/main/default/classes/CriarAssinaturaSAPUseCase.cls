@@ -38,7 +38,7 @@ public class CriarAssinaturaSAPUseCase {
             if(quoteLines == null) {
                 quoteLines = this.quoteLineRepository.obterPorCotacao(new List<String>{quote.Id});
             }            
-            AssinaturaSAPCallout.AssinatuaEncontradaResponse assinatura = assinaturaSapCallout.consultaPorIdSap(contrato);
+            AssinaturaSAPCallout.AssinaturaEncontradaResponse assinatura = assinaturaSapCallout.consultaPorIdSap(contrato);
             if(assinatura != null  && assinatura.value.size() > 0) {
                 contrato.ID_Assinatura_SAP__c = String.valueOf(assinatura.value[0].AgreementNo);
                 return;

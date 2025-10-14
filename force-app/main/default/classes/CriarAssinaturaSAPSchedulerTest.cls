@@ -123,8 +123,12 @@ public class CriarAssinaturaSAPSchedulerTest {
 
         StaticResourceCalloutMock mockGetAssinatura = new StaticResourceCalloutMock();
         mockGetAssinatura.setStaticResource('EmptyConsultaAssinaturaSap');
-
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%272024-10-13%27+and+EndDate+eq+%272028-10-12%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+        Contract contrato = obterContrato();
+        String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
+        String dataFim = String.valueOf(contrato.EndDate.addYears(2));
+        System.debug(dataInicio+' lmao '+ dataFim);
+        System.debug('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
 
 
         // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -137,7 +141,7 @@ public class CriarAssinaturaSAPSchedulerTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Contract contrato = obterContrato();
+        contrato = obterContrato();
 
         Assert.isNull(contrato.Id_Assinatura_SAP__c);
 
@@ -152,7 +156,7 @@ public class CriarAssinaturaSAPSchedulerTest {
     }
 
     @isTest
-    public static void deveCriarAtualizarRegistroSFTest() {
+    public static void deveAtualizarRegistroSFTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -173,8 +177,12 @@ public class CriarAssinaturaSAPSchedulerTest {
 
         StaticResourceCalloutMock mockGetAssinatura = new StaticResourceCalloutMock();
         mockGetAssinatura.setStaticResource('ConsultaAssinaturaSap');
-
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%272024-10-13%27+and+EndDate+eq+%272028-10-12%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+        Contract contrato = obterContrato();
+        String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
+        String dataFim = String.valueOf(contrato.EndDate.addYears(2));
+        System.debug(dataInicio+' lmao '+ dataFim);
+        System.debug('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27SFDA144052%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
 
 
         // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -187,7 +195,6 @@ public class CriarAssinaturaSAPSchedulerTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Contract contrato = obterContrato();
 
         Assert.isNull(contrato.Id_Assinatura_SAP__c);
 
@@ -272,7 +279,7 @@ public class CriarAssinaturaSAPSchedulerTest {
     }
 
     private static Contract obterContrato() {
-        return [SELECT Id, SBQQ__Quote__c, Id_Assinatura_SAP__c FROM Contract LIMIT 1];
+        return [SELECT Id, SBQQ__Quote__c, Id_Assinatura_SAP__c,StartDate,EndDate FROM Contract LIMIT 1];
     }
 
     private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {

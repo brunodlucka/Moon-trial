@@ -72,7 +72,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         return response.getStatusCode();
     }
 
-    public AssinatuaEncontradaResponse consultaPorIdSap(Contract contrato){
+    public AssinaturaEncontradaResponse consultaPorIdSap(Contract contrato){
         String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
         String dataFim = String.valueOf(contrato.EndDate.addYears(2));
         String descricao = 'CP'+Integer.valueOf(contrato.Contrato_Pai__r.Name.substring(2)) + ' - ' + 'CF'+Integer.valueOf(contrato.ContractNumber);
@@ -92,10 +92,10 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             .setParams(params)
             .setHeader(header)
             .send();
-        AssinatuaEncontradaResponse result;
+        AssinaturaEncontradaResponse result;
         try{
             System.debug(response.getBody());
-            result = (AssinatuaEncontradaResponse)JSON.deserialize(response.getBody(), AssinatuaEncontradaResponse.class);
+            result = (AssinaturaEncontradaResponse)JSON.deserialize(response.getBody(), AssinaturaEncontradaResponse.class);
 
         }catch(Exception e){
 
@@ -266,7 +266,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         public String TransNum { get; set; }
     }
 
-    public class AssinatuaEncontradaResponse{
+    public class AssinaturaEncontradaResponse{
         public List<AssinaturaEncontrada> value {get; set;}
     }
     public class AssinaturaEncontrada{
