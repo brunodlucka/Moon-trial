@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
-		<members>PerfilPagamentoVindiCallOut</members>
-		<members>LimiteDeCreditoPosValorUseCase</members>
-		<members>LimiteDeCreditoPosValorUseCaseTest</members>
-		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Lead.LeadHerdado__c</members>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Lead_Flow_Antes_criar_e_atualizar</members>
-		<members>Oportunidade_Botao_Fechado_Perdido</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Lead-Layout de página - Lead - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<version>63.0</version>
+    <types>
+        <members>AccountPickListsValuesTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Lead.LeadHerdado__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Lead_Flow_Antes_criar_e_atualizar</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Lead-Layout de página - Lead - Padrão</members>
+        <name>Layout</name>
+    </types>
+    <version>63.0</version>
 </Package>
