@@ -88,6 +88,30 @@ public class FaturaVindiCallout extends BaseCallOut {
         return billResponse;
     }
 
+    public static Map<String, Integer> preencherFaturasPagas(String assinaturaVindiId, Log log){
+        FaturaVindiCallout faturaCallOut = new FaturaVindiCallout(log);
+
+        Map<String, Integer> faturasPagasMap = new Map<String, Integer>();
+
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        FaturaVindiCallout.BillResponse billResponse = faturaCallOut.consultarFaturasVindi(consultaUrl);
+
+        for(FaturaVindiCallout.Bill bill : billResponse.bills) {
+            for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+
+                if(billItem.amount != null && Decimal.ValueOf(billItem.amount) > 0){
+                    if(faturasPagasMap.containsKey( billItem.product_item.Id)){
+                        faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
+                    }else{
+                        faturasPagasMap.put(billItem.product_item.Id, 1);
+                    }
+                }
+            }
+        }
+        return faturasPagasMap;
+    }
+
+
     public BillResponse consultarPorCliente(String customerId) {
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', 'customer_id:' + customerId);

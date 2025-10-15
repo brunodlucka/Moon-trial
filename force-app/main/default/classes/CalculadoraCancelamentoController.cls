@@ -49,7 +49,7 @@ public with sharing class CalculadoraCancelamentoController {
                 mapSubsCiclos.put(prdItem.id, prdItem.cycles);
             }
 
-            Map<String, Integer> faturasPagasMap = preencherFaturasPagas(assinaturaVindiId, log);
+            Map<String, Integer> faturasPagasMap = FaturaVindiCallout.preencherFaturasPagas(assinaturaVindiId, log);
             
 
             for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
@@ -87,32 +87,6 @@ public with sharing class CalculadoraCancelamentoController {
         }
 
         return listOutput;
-    }
-
-    public static Map<String, Integer> preencherFaturasPagas(String assinaturaVindiId, Log log){
-
-         FaturaVindiCallout faturaCallOut = new FaturaVindiCallout(log);
-
-        Map<String, Integer> faturasPagasMap = new Map<String, Integer>();
-
-        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
-        FaturaVindiCallout.BillResponse billResponse = faturaCallOut.consultarFaturasVindi(consultaUrl);
-
-        for(FaturaVindiCallout.Bill bill : billResponse.bills) {
-            for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-
-                if(billItem.amount != null && Decimal.ValueOf(billItem.amount) > 0){
-                    if(faturasPagasMap.containsKey( billItem.product_item.Id)){
-                        faturasPagasMap.put(billItem.product_item.Id, faturasPagasMap.get(billItem.product_item.Id) + 1);
-                    }else{
-                        faturasPagasMap.put(billItem.product_item.Id, 1);
-                    }
-                }
-            }
-        }
-
-        return faturasPagasMap;
-
     }
 
     private static Id obterIdDaConta(FlowInputs input) {
