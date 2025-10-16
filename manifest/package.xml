@@ -8,7 +8,6 @@
 		<members>CriarAssinaturaSAPSchedulerTest</members>
 		<members>CriarAssinaturaSAPScheduler</members>
 		<members>CriarAssinaturaSAPUseCase</members>
-		<members>MultiHttpCalloutMock</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

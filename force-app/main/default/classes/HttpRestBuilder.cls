@@ -85,6 +85,7 @@ public class HttpRestBuilder {
             endpoint += buildStringParameter(mapParams);
             setEndpoint(endpoint);
         }
+        System.debug('endpoint>>>'+this.httpRequest.getEndpoint());
         return this;
     }
 
