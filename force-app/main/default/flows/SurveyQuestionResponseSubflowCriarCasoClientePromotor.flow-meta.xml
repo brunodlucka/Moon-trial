@@ -2,8 +2,8 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
     <assignments>
-        <name>Atribui_o_2</name>
-        <label>Atribuição 2</label>
+        <name>atribuicao_ValorMedioNotas</name>
+        <label>Atribuição valor médio notas</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -126,7 +126,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
             <targetReference>Soma_notas_respondidas</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Atribui_o_2</targetReference>
+            <targetReference>atribuicao_ValorMedioNotas</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>

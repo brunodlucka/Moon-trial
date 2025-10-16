@@ -192,9 +192,9 @@ Fluxo criado inicialmente para atender a US 9759, para criar um lead a partir de
         </inputAssignments>
         <inputAssignments>
             <field>Cliente_indicante__c</field>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Company</field>
+            <value>
+                <elementReference>obter_Caso.Account.Id</elementReference>
+            </value>
         </inputAssignments>
         <inputAssignments>
             <field>DetalhamentoOrigem__c</field>
@@ -311,7 +311,7 @@ Fluxo criado inicialmente para atender a US 9759, para criar um lead a partir de
         <inputAssignments>
             <field>Lead__c</field>
             <value>
-                <elementReference>criar_Lead.Id</elementReference>
+                <elementReference>criar_Lead</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
