@@ -72,6 +72,39 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         return response.getStatusCode();
     }
 
+    public AssinaturaEncontradaResponse consultaPorIdSap(Contract contrato){
+        String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
+        String dataFim = String.valueOf(contrato.EndDate.addYears(2));
+        String descricao = 'CP'+Integer.valueOf(contrato.Contrato_Pai__r.Name.substring(2)) + ' - ' + 'CF'+Integer.valueOf(contrato.ContractNumber);
+        String idSAP = contrato.Account.Id_SAP__c;
+
+        Map<String, String> params = new Map<String, String>{
+            '$filter' => EncodingUtil.urlEncode('BPCode eq \'' + idSAP + '\' and StartDate eq \'' + dataInicio + '\' and EndDate eq \'' + dataFim + '\'', 'UTF-8'),
+            '$select' => EncodingUtil.urlEncode('AgreementNo,StartDate,EndDate,Description,Status', 'UTF-8'),
+            '$orderby' => EncodingUtil.urlEncode('AgreementNo desc', 'UTF-8')
+        };
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        HttpResponse response = builder
+            .setCustomSettings('ConsultaAssinaturaSap')
+            .setParams(params)
+            .setHeader(header)
+            .send();
+        AssinaturaEncontradaResponse result;
+        try{
+            System.debug(response.getBody());
+            result = (AssinaturaEncontradaResponse)JSON.deserialize(response.getBody(), AssinaturaEncontradaResponse.class);
+
+        }catch(Exception e){
+
+            System.debug(e.getMessage());
+            return null;
+        }
+        return result;
+    }
+
     public List<AssinaturaCriada> obterAssinaturaCriadaNoSAP(String filter) {
 
         Map<String,String> header = new Map<String,String>();
@@ -231,6 +264,17 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         public String DocEntry { get; set; }
         public String DocNum { get; set; }
         public String TransNum { get; set; }
+    }
+
+    public class AssinaturaEncontradaResponse{
+        public List<AssinaturaEncontrada> value {get; set;}
+    }
+    public class AssinaturaEncontrada{
+        public String StartDate {get; set;}
+        public String EndDate {get; set;}
+        public String Description {get; set;}
+        public String Status {get; set;}
+        public Integer AgreementNo {get; set;}
     }
 
     public class AssinaturaCriadaResponse {
