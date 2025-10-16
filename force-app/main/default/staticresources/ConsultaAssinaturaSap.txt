@@ -1,0 +1,12 @@
+{
+    "odata.metadata": "https://sistemaerp.clubemontreal.com.br:50000/b1s/v1/$metadata#BlanketAgreements",
+    "value":[
+        {
+            "AgreementNo" : 53170,
+            "StartDate": "2024-09-30T00:00:00Z",
+            "EndDate": "2028-09-29T00:00:00Z",
+            "Status": "asApproved",
+            "Description" : "CP33521 - CF167447"
+        }
+    ]
+}

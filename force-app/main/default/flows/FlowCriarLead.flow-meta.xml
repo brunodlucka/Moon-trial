@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <decisions>
+        <name>decisao_CPFValido</name>
+        <label>CPF válido?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>telaCPFInvalido</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inválido</defaultConnectorLabel>
+        <rules>
+            <name>sim_CPFValido</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formValidarCPF</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>obter_ContasCPFInformado</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>tela_InformacoesLead</targetReference>
+            </connector>
+            <label>Válido</label>
+        </rules>
+        <rules>
+            <name>CPFExisteNaBase</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obter_ContasCPFInformado</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_CPFInformadoJaExiste</targetReference>
+            </connector>
+            <label>CPF já existe na base</label>
+        </rules>
+    </decisions>
+    <description>13/10/2025 - Heitor Bresola. 
+Fluxo criado inicialmente para atender a US 9759, para criar um lead a partir de um caso de cliente promotor.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formValidarCPF</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+  OR(
+    ISBLANK({!CPF}),
+    LEN({!CPF}) &lt;&gt; 11,
+    NOT(ISNUMBER({!CPF})),
+    OR(
+      {!CPF} = &apos;00000000000&apos;,
+      {!CPF} = &apos;11111111111&apos;,
+      {!CPF} = &apos;22222222222&apos;,
+      {!CPF} = &apos;33333333333&apos;,
+      {!CPF} = &apos;44444444444&apos;,
+      {!CPF} = &apos;55555555555&apos;,
+      {!CPF} = &apos;66666666666&apos;,
+      {!CPF} = &apos;77777777777&apos;,
+      {!CPF} = &apos;88888888888&apos;,
+      {!CPF} = &apos;99999999999&apos;
+    )
+  ),
+  FALSE,
+  /* Se passou pelas checagens básicas, valida os dígitos verificadores */
+  AND(
+    /* Primeiro dígito verificador */
+    VALUE(MID({!CPF},10,1)) =
+      IF(
+        MOD(
+          (
+            VALUE(MID({!CPF},1,1))*10 +
+            VALUE(MID({!CPF},2,1))*9 +
+            VALUE(MID({!CPF},3,1))*8 +
+            VALUE(MID({!CPF},4,1))*7 +
+            VALUE(MID({!CPF},5,1))*6 +
+            VALUE(MID({!CPF},6,1))*5 +
+            VALUE(MID({!CPF},7,1))*4 +
+            VALUE(MID({!CPF},8,1))*3 +
+            VALUE(MID({!CPF},9,1))*2
+          ),
+        11
+        ) &lt; 2,
+        0,
+        11 - MOD(
+          (
+            VALUE(MID({!CPF},1,1))*10 +
+            VALUE(MID({!CPF},2,1))*9 +
+            VALUE(MID({!CPF},3,1))*8 +
+            VALUE(MID({!CPF},4,1))*7 +
+            VALUE(MID({!CPF},5,1))*6 +
+            VALUE(MID({!CPF},6,1))*5 +
+            VALUE(MID({!CPF},7,1))*4 +
+            VALUE(MID({!CPF},8,1))*3 +
+            VALUE(MID({!CPF},9,1))*2
+          ),
+        11
+        )
+      ),
+    /* Segundo dígito verificador */
+    VALUE(MID({!CPF},11,1)) =
+      IF(
+        MOD(
+          (
+            VALUE(MID({!CPF},1,1))*11 +
+            VALUE(MID({!CPF},2,1))*10 +
+            VALUE(MID({!CPF},3,1))*9 +
+            VALUE(MID({!CPF},4,1))*8 +
+            VALUE(MID({!CPF},5,1))*7 +
+            VALUE(MID({!CPF},6,1))*6 +
+            VALUE(MID({!CPF},7,1))*5 +
+            VALUE(MID({!CPF},8,1))*4 +
+            VALUE(MID({!CPF},9,1))*3 +
+            VALUE(MID({!CPF},10,1))*2
+          ),
+        11
+        ) &lt; 2,
+        0,
+        11 - MOD(
+          (
+            VALUE(MID({!CPF},1,1))*11 +
+            VALUE(MID({!CPF},2,1))*10 +
+            VALUE(MID({!CPF},3,1))*9 +
+            VALUE(MID({!CPF},4,1))*8 +
+            VALUE(MID({!CPF},5,1))*7 +
+            VALUE(MID({!CPF},6,1))*6 +
+            VALUE(MID({!CPF},7,1))*5 +
+            VALUE(MID({!CPF},8,1))*4 +
+            VALUE(MID({!CPF},9,1))*3 +
+            VALUE(MID({!CPF},10,1))*2
+          ),
+        11
+        )
+      )
+  )
+)</expression>
+    </formulas>
+    <interviewLabel>Lead - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Criar lead</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>criar_Lead</name>
+        <label>Criar lead</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>tela_LeadCriado</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Erro_ao_criar_lead</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>CPFIndicante__c</field>
+            <value>
+                <elementReference>obter_Caso.Account.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>CPF</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Cliente_indicante__c</field>
+            <value>
+                <elementReference>obter_Caso.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DetalhamentoOrigem__c</field>
+            <value>
+                <stringValue>Indicação cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email</field>
+            <value>
+                <elementReference>Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EmailIndicante__c</field>
+            <value>
+                <elementReference>obter_Caso.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FirstName</field>
+            <value>
+                <elementReference>Primeiro_Nome</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>Sobrenome</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LeadSource</field>
+            <value>
+                <stringValue>Manual</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MobilePhone</field>
+            <value>
+                <elementReference>Celular</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NomeIndicante__c</field>
+            <value>
+                <elementReference>obter_Caso.Account.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Aberto</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>obter_Caso</name>
+        <label>Obter caso</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>criar_Lead</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>obter_ContasCPFInformado</name>
+        <label>Obter Contas CPF informado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>decisao_CPFValido</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Numero_do_Documento_1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CPF</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Atualizar_caso</name>
+        <label>Atualizar caso</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>criar_Lead</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <screens>
+        <name>Tela_CPFInformadoJaExiste</name>
+        <label>Tela CPF informado já existe</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Tela_CPFInformadoJaExiste_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_CPFInformadoJaExiste_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>erro_CPFJaExiste</name>
+            <fieldText>&lt;p&gt;Já existe um registro com o CPF informado. Verifique os dados e tente novamente.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Tela_CPFInformadoJaExiste_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_CPFInformadoJaExiste_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>tela_InformacoesLead</name>
+        <label>Tela Informações lead</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>obter_Caso</targetReference>
+        </connector>
+        <fields>
+            <name>tela_InformacoesLead_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_InformacoesLead_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Primeiro_Nome</name>
+                    <dataType>String</dataType>
+                    <fieldText>Primeiro Nome</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <fields>
+                    <name>Sobrenome</name>
+                    <dataType>String</dataType>
+                    <fieldText>Sobrenome</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>tela_InformacoesLead_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_InformacoesLead_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Email</name>
+                    <dataType>String</dataType>
+                    <fieldText>Email</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <fields>
+                    <name>Celular</name>
+                    <dataType>String</dataType>
+                    <fieldText>Celular</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>tela_LeadCriado</name>
+        <label>Tela lead criado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Atualizar_caso</targetReference>
+        </connector>
+        <fields>
+            <name>tela_LeadCriado_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_LeadCriado_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>tela_LeadCriado_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_LeadCriado_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>LeadCriado</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Lead criado com sucesso! &lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>tela_LeadCriado_Section3</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_LeadCriado_Section3_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>telaCPFInvalido</name>
+        <label>CPF Inválido</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>telaCPFInvalido_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaCPFInvalido_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>MenssagemErroCPF</name>
+            <fieldText>&lt;p&gt;Não foi possível validar o CPF informado. Por favor, insira um CPF válido.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>telaCPFInvalido_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaCPFInvalido_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>telaInformeCPF</name>
+        <label>Informe o CPF:</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>obter_ContasCPFInformado</targetReference>
+        </connector>
+        <fields>
+            <name>telaInformeCPF_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaInformeCPF_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>CPF</name>
+            <dataType>String</dataType>
+            <fieldText>Insira abaixo o CPF:</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>telaInformeCPF</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Erro_ao_criar_lead</name>
+        <label>Erro ao criar lead</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

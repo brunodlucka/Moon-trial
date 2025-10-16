@@ -1,20 +1,49 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>AccountPickListsValuesTest</members>
+        <members>CancelamentoInvoluntarioScheduler</members>
+        <members>CalculadoraCancelamentoController</members>
+        <members>FaturaVindiCallout</members>
+        <members>CancelamentoInvoluntarioTest</members>
+        <members>CalculadoraCancelamentoControllerTest</members>
+        <members>FaturaVindiCalloutTest</members>
+        <members>AssinaturaSAPCallout</members>
+        <members>AssinaturaSAPCalloutTest</members>
+        <members>ContractRepository</members>
+        <members>ContractRepositoryTest</members>
+        <members>CriarAssinaturaSAPSchedulerTest</members>
+        <members>CriarAssinaturaSAPScheduler</members>
+        <members>CriarAssinaturaSAPUseCase</members>
         <name>ApexClass</name>
     </types>
     <types>
-        <members>Lead.LeadHerdado__c</members>
+        <members>Case.Lead__c</members>
+        <members>Case.PesquisaNPS__c</members>
+        <members>Lead.Caso__c</members>
         <name>CustomField</name>
     </types>
     <types>
-        <members>Lead_Flow_Antes_criar_e_atualizar</members>
+        <members>Pagina_de_registro_Caso_Geral_Padrao</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>FlowCriarLead</members>
+        <members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
+        <members>SurveyQuestionResponseSubflowCriarCasoClientePromotor</members>
         <name>Flow</name>
     </types>
     <types>
-        <members>Lead-Layout de página - Lead - Padrão</members>
+        <members>Case-Layout de página - Caso - Padrão</members>
         <name>Layout</name>
     </types>
-    <version>63.0</version>
+    <types>
+        <members>ConsultaAssinaturaSap</members>
+        <members>EmptyConsultaAssinaturaSap</members>
+        <name>StaticResource</name>
+    </types>
+	<types>
+		<members>Case.IncluirIndicacao</members>
+		<name>QuickAction</name>
+	</types>
+    <version>62.0</version>
 </Package>
