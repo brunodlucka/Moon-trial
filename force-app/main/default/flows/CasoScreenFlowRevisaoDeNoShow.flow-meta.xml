@@ -1290,6 +1290,11 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <fields>
                 <name>TelaDeJustificativa_Section4_Column1</name>
                 <fieldType>Region</fieldType>
+                <fields>
+                    <name>valorMaximoDeComplementoAUtilizarInfo</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção&lt;/span&gt;: O valor máximo de complemento para utilização permitido é de: &lt;strong&gt;{!valorMaximoDeComplementoAUtilizar}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -2068,5 +2073,16 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>valorMaximoDeComplementoAUtilizar</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <elementReference>Reservas.firstSelectedRow.ValorComplementoSemMargem__c</elementReference>
+        </value>
     </variables>
 </Flow>

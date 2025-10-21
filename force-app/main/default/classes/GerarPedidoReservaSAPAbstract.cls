@@ -136,7 +136,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         // se tiver complemento, insere o primeiro item no PV
         if (resgate.ValorComplemento__c != null) {
-                String tipo = this.noShow == true ? 'NoShow' : 'Venda';
+                String tipo = this.noShow == true ? 'NoShow Venda' : 'Venda';
                 itens.add(montarItemDeComplemento(resgate, tipo, usageComplemento, usageBonificado));
             }
 
@@ -255,7 +255,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         // Item de Complemento
         if (resgate.ValorComplemento__c != null || this.valorDeComplementoRetido > 0) {
-            String tipo = this.noShow == true ? 'NoShow' : 'Compra';
+            String tipo = this.noShow == true ? 'NoShow Compra' : 'Compra';
             itens.add(montarItemDeComplemento(resgate, tipo, usageComplemento, usageBonificado));
         }
 
@@ -366,9 +366,16 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.LineTotal = resgate.ValorComplementoSemMargem__c;
                 item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
             }
-            when 'NoShow' {
+            when 'NoShow Venda' {
                 item.UnitPrice = this.valorDeComplementoRetido;
                 item.LineTotal = this.valorDeComplementoRetido;
+                item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
+            }
+            when 'NoShow Compra' {
+                Decimal valorDeMargem = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
+                Decimal valorDeComplementoRetidoSemMargem = this.valorDeComplementoRetido / (1 + valorDeMargem/100); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
+                item.UnitPrice = valorDeComplementoRetidoSemMargem;
+                item.LineTotal = valorDeComplementoRetidoSemMargem;
                 item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
             }
         }
