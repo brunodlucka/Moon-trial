@@ -1,5 +1,6 @@
 import { api, LightningElement, track, wire } from 'lwc';
 import consultarAssinaturas from '@salesforce/apex/AtribuirDiariasController.consultarAssinaturas';
+import obterMargem from '@salesforce/apex/AtribuirDiariasController.obterMargem';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import { CurrentPageReference } from 'lightning/navigation';
 import { toastErro, toastAviso } from 'c/showToast';
@@ -19,7 +20,8 @@ export default class AtribuirDiarias extends LightningElement {
 
     @api outputValorTotal; //REMOVER
 
-    @track valorTotalMultaHotel; 
+    @track valorTotalMultaHotel;
+    @track valorComplementoRetidoComMargem; 
     @track detalhesAssinaturaDTO;
     @track carregouDados = false;
     @track loadSpinner = false;
@@ -27,10 +29,13 @@ export default class AtribuirDiarias extends LightningElement {
 
     @track complementoAUtilizar = 0;
 
+    valorMargem = 0;
+
     connectedCallback() {
         this.valorTotalMultaHotel = 0;
         this.inputValorComplemento = parseFloat(this.inputValorComplemento) || 0;
         this.consultarAssinaturas();
+        this.obterMargem();
     }
 
     consultarAssinaturas() {
@@ -50,6 +55,15 @@ export default class AtribuirDiarias extends LightningElement {
         }).finally(() => {
             this.loadSpinner = false;
         });
+    }
+
+    obterMargem() {
+        obterMargem ()
+        .then(result => {
+            this.valorMargem = result;
+        }).catch(error => {
+            toastErro(ERRO_INESPERADO_MSG, this, error);
+        })
     }
 
     handleDecrement(event) {
@@ -126,10 +140,11 @@ export default class AtribuirDiarias extends LightningElement {
     construirResultado() {
 
         this.valorTotalMultaHotel = this.complementoAUtilizar + this.detalhesAssinaturaDTO.valorCreditoTotal || 0;
+        this.valorComplementoRetidoComMargem = this.complementoAUtilizar * (1 + this.valorMargem/100);
         this.detalhesAssinaturaDTO.valorTotalMulta = this.valorTotalMultaHotel;
 
         this.outputValorTotalMulta = this.detalhesAssinaturaDTO.valorTotalMulta;
-        this.outputValorComplementoAUtilizar = this.complementoAUtilizar;
+        this.outputValorComplementoAUtilizar = this.valorComplementoRetidoComMargem;
 
         this.detalhesAssinaturaDTO.caseId = this.inputCaseId;
 
