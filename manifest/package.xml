@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaSAPCallout</members>
-		<members>AssinaturaSAPCalloutTest</members>
-		<members>ContractRepository</members>
-		<members>ContractRepositoryTest</members>
-		<members>CriarAssinaturaSAPSchedulerTest</members>
-		<members>CriarAssinaturaSAPScheduler</members>
-		<members>CriarAssinaturaSAPUseCase</members>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ConsultaAssinaturaSap</members>
-		<members>EmptyConsultaAssinaturaSap</members>
-		<name>StaticResource</name>
+		<members>Contact.Comissionamento__c</members>
+		<members>Contact.ExecutivoResponsavel__c</members>
+		<members>Contact.Incentivos__c</members>
+		<members>Contact.ProdutosComercializados__c</members>
+		<members>Contact.Status__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Contact-Layout de página - Contato - Fornecedor - Agência</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Contact.FornecedorAgencia</members>
+		<name>RecordType</name>
 	</types>
 	<version>65.0</version>
 </Package>
