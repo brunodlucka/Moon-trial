@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credito_de_Remarcacao__c</fullName>
+    <description>Valor utilizado pelo cliente através de Crédito de Remarcação. Deve refletir exatamente o montante efetivamente usado nesta forma de pagamento.</description>
+    <inlineHelpText>Informe o valor que o cliente pagou via Crédito de Remarcação.</inlineHelpText>
+    <label>Crédito de Remarcação</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

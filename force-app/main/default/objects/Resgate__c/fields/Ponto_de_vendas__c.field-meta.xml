@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ponto_de_vendas__c</fullName>
+    <description>Campo utilizado para identificar o canal em que a venda foi realizada.</description>
+    <inlineHelpText>Selecione no campo Ponto de Vendas a origem da venda de acordo com o canal</inlineHelpText>
+    <label>Ponto de vendas</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Central de Reservas</fullName>
+                <default>false</default>
+                <label>Central de Reservas</label>
+            </value>
+            <value>
+                <fullName>Chat</fullName>
+                <default>false</default>
+                <label>Chat</label>
+            </value>
+            <value>
+                <fullName>Corporativo</fullName>
+                <default>false</default>
+                <label>Corporativo</label>
+            </value>
+            <value>
+                <fullName>GVE - Externo</fullName>
+                <default>false</default>
+                <label>GVE - Externo</label>
+            </value>
+            <value>
+                <fullName>GVE - Interno</fullName>
+                <default>false</default>
+                <label>GVE - Interno</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
