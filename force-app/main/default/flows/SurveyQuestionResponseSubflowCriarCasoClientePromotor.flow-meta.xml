@@ -2,8 +2,8 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
     <assignments>
-        <name>atribuicao_ValorMedioNotas</name>
-        <label>Atribuição valor médio notas</label>
+        <name>atribuicao_Media</name>
+        <label>Atribuição média</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -55,6 +55,28 @@
         </value>
     </constants>
     <decisions>
+        <name>decisao_CasoCriado</name>
+        <label>Caso já criado?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>nao_CasoNaoCriado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obter_Caso</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_RespostasDeNPS</targetReference>
+            </connector>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisao_ClientePromotor</name>
         <label>Cliente promotor?</label>
         <locationX>0</locationX>
@@ -71,7 +93,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_SurveyTaker</targetReference>
+                <targetReference>obter_AssuntoDoCaso</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -93,7 +115,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_RespostasDeNPS</targetReference>
+                <targetReference>obter_SurveyTaker</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -126,7 +148,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
             <targetReference>Soma_notas_respondidas</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>atribuicao_ValorMedioNotas</targetReference>
+            <targetReference>atribuicao_Media</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -238,6 +260,27 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>obter_Caso</name>
+        <label>Obter Caso</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>decisao_CasoCriado</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PesquisaNPS__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obter_SurveyTaker.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obter_RespostasDeNPS</name>
         <label>Obter respostas de NPS</label>
         <locationX>0</locationX>
@@ -279,7 +322,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>obter_AssuntoDoCaso</targetReference>
+            <targetReference>obter_Caso</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
