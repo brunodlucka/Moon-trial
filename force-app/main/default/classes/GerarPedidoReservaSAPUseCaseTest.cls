@@ -143,6 +143,24 @@ public class GerarPedidoReservaSAPUseCaseTest {
         resgate = TestUtils.obterPrimeiraReservaEncontrada();
         System.assertEquals(true, resgate.CriadoNoSAP__c);
     }
+
+    @isTest
+    public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaCorretamenteNoSapNoShowTest() {
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        resgate.ValorComplemento__c = 100;
+        resgate.ValorComplementoSemMargem__c = 100;
+        resgate.QuantidadeParcelasComplemento__c = 1;
+        update resgate;
+
+        montarMocksDeSucesso(false, resgate);
+
+        Test.startTest();
+        new GerarPedidoReservaSAPUseCase(new List<Resgate__c> { resgate }, true, 50, 150, 100, null).executar();
+        Test.stopTest();
+
+        resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        System.assertEquals(true, resgate.CriadoNoSAP__c);
+    }
     
     public static List<Asset> criarAtivos(Resgate__c resgate, Account conta, SBQQ__Subscription__c assinatura) {
         List<Asset> ativos = new List<Asset>();

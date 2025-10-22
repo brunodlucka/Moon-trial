@@ -190,6 +190,7 @@ public class RevisaoDeNoShowUseCase {
     public static CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface criarCartaDeCredito(SBQQ__Subscription__c assinatura, Decimal saldo, CriarCartaDeCreditoSAPCallout creditNotesSAPCAllout){
         CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestCartaSaldoComplemento = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
         CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoComplemento = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
         requestCartaSaldoComplemento.CardCode = assinatura.SBQQ__Account__r.Id_SAP_txt__c ?? assinatura.SBQQ__Account__r.Id_SAP__c;
         requestCartaSaldoComplemento.ControlAccount = formatarControlAccount(String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c));
@@ -198,6 +199,7 @@ public class RevisaoDeNoShowUseCase {
         requestCartaSaldoComplemento.JournalMemo = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
 
         itemSaldoComplemento.UnitPrice = saldo;
+        itemSaldoComplemento.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
         itemSaldoComplemento.FreeText = 'Saldo restante de Complemento após Revisão de multa de No-Show.';
         requestCartaSaldoComplemento.DocumentLines.add(itemSaldoComplemento);
 

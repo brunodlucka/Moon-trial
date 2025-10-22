@@ -373,7 +373,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
             }
             when 'NoShow Compra' {
                 Decimal valorDeMargem = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
-                Decimal valorDeComplementoRetidoSemMargem = this.valorDeComplementoRetido / (1 + valorDeMargem/100); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
+                Decimal valorDeComplementoRetidoSemMargem = (this.valorDeComplementoRetido / (1 + valorDeMargem/100)).setScale(2, RoundingMode.HALF_DOWN); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
                 item.UnitPrice = valorDeComplementoRetidoSemMargem;
                 item.LineTotal = valorDeComplementoRetidoSemMargem;
                 item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
