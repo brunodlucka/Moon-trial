@@ -5,20 +5,8 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Contact.Comissionamento__c</members>
-		<members>Contact.ExecutivoResponsavel__c</members>
-		<members>Contact.Incentivos__c</members>
-		<members>Contact.ProdutosComercializados__c</members>
-		<members>Contact.Status__c</members>
-		<name>CustomField</name>
+		<members>SurveyQuestionResponseSubflowCriarCasoClientePromotor</members>
+		<name>Flow</name>
 	</types>
-	<types>
-		<members>Contact-Layout de página - Contato - Fornecedor - Agência</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Contact.FornecedorAgencia</members>
-		<name>RecordType</name>
-	</types>
-	<version>65.0</version>
+	<version>62.0</version>
 </Package>
