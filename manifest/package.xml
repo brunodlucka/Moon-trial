@@ -22,6 +22,8 @@
 		<members>Resgate__c.Status_da_venda__c</members>
 		<members>Resgate__c.Forma_de_pagamento_complementar__c</members>
         <members>Resgate__c.Transferencia_Bancaria__c</members>
+		<members>Resgate__c.Perda_sobre_vendas__c</members>
+		<members>Resgate__c.Forma_de_pagamento_complementar__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
