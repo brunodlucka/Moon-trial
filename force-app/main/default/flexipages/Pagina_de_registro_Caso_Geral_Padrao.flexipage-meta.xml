@@ -346,6 +346,32 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.Utilizar_carta_de_credito</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Utilização de carta de crédito</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Case.Venda_de_servicos</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Venda de serviços - Agência de viagens</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
