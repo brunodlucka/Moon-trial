@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transferencia_Bancaria__c</fullName>
+    <description>Valor pago pelo cliente através de Transferência Bancária. Deve refletir exatamente o montante efetivamente pago nesta forma de pagamento.</description>
+    <inlineHelpText>Informe o valor que o cliente pagou via Transferência Bancária.</inlineHelpText>
+    <label>Transferência Bancária</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
