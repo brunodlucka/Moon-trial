@@ -30,6 +30,7 @@ public class GerarParcelaSAPUseCase {
     SBQQ__Subscription__c assinatura;
     String categoriaSap;
     String comentarioDesconto;
+    AssinaturaVindiCallout assinaturaVindiCallout;
 
     private Boolean checarSeExisteParcelaCriada = false;
 
@@ -59,6 +60,7 @@ public class GerarParcelaSAPUseCase {
 
         this.mapaDeLinhaPorAssinatura = montarMapaDeLinhaPorAssinatura();
         this.contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout(log);
         // this.isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
     }
 
@@ -151,7 +153,6 @@ public class GerarParcelaSAPUseCase {
         if(checarSeExisteParcelaCriada) {
 
             String filter = 'subscriptionName=%27' + assinatura.Name + '%27&agrNo=' + assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c + '&quantity=' + Integer.valueOf(assinatura.SBQQ__Quantity__c);
-
             List<AssinaturaSAPCallout.AssinaturaCriada> assinaturaCriada = assinaturaSAPCallout.obterAssinaturaCriadaNoSAP(filter);
 
             if(assinaturaCriada.size() == 0) return false; // garante que nenhuma foi encontrada.
@@ -186,8 +187,7 @@ public class GerarParcelaSAPUseCase {
 
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
 
-        Integer ultimoCiclo = this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(conta.Id_Assinatura_Vindi__c);
-        if(ultimoCiclo == null) ultimoCiclo = 1;
+        Integer primeiroCiclo = this.periodoVindiCallout.obterPrimeiroCicloPeloIdAssinatura(conta.Id_Assinatura_Vindi__c) ?? 1;
 
         // Boolean isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
         String payGroupCode = '';
@@ -275,7 +275,7 @@ public class GerarParcelaSAPUseCase {
 
             Decimal valorTotalCabecalho = linha.SBQQ__NetPrice__c * linha.SBQQ__Quantity__c;
             Decimal valorTotalParcelinhas = 0;
-            Integer cicloDeCobranca = obterPrimeiroCiclo(contrato, ultimoCiclo);
+            Integer cicloDeCobranca = obterPrimeiroCiclo(contrato, primeiroCiclo);
 
             for(Integer i = 0; i < linha.CiclosDePagamento__c; i++){
                 ParcelaSAPCallout.Parcelinha parcelinha = new ParcelaSAPCallout.Parcelinha();
@@ -315,11 +315,11 @@ public class GerarParcelaSAPUseCase {
         return parcela;
     }
 
-    private Integer obterPrimeiroCiclo(Contract contrato, Integer ultimoCiclo){
+    private Integer obterPrimeiroCiclo(Contract contrato, Integer primeiroCiclo){
         if(contrato.TipoDeContrato__c == OpportunityPickListsValues.ADESAO){
-            return ultimoCiclo;
+            return primeiroCiclo;
         }else {
-            return (ultimoCiclo + 1);
+            return (primeiroCiclo + 1);
         }
     }
 
