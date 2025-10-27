@@ -1,15 +1,51 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>PeriodoVindiCalloutTest</members>
-		<members>PeriodoVindiCallout</members>
+	<types>	
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>GetAssinaturaCriadaNoSAPFailed</members>
-		<name>StaticResource</name>
+		<members>Vendas</members>
+		<members>standard__LightningService</members>
+		<name>CustomApplication</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>Item_de_resgate__c.CidadeDeDestino__c</members>
+		<members>Item_de_resgate__c.Comissionamento__c</members>
+		<members>Item_de_resgate__c.Contact__c</members>
+		<members>Item_de_resgate__c.DataDeEmbarque__c</members>
+		<members>Item_de_resgate__c.DataDeUtilizacao__c</members>
+		<members>Item_de_resgate__c.DuracaoDoCruzeiro__c</members>
+		<members>Item_de_resgate__c.HotelPossuiConvenioClube__c</members>
+		<members>Item_de_resgate__c.Item__c</members>
+		<members>Item_de_resgate__c.NomeDaAtracao__c</members>
+		<members>Item_de_resgate__c.NomeDoHotel__c</members>
+		<members>Item_de_resgate__c.NumeroDaApolice__c</members>
+		<members>Item_de_resgate__c.NumeroDeReserva__c</members>
+		<members>Item_de_resgate__c.Roteiro__c</members>
+		<members>Item_de_resgate__c.TipoDeTransfer__c</members>
+		<members>Item_de_resgate__c.Trechos__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>ItemDeResgateScreenFlowCriaItemDeResgate</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Item_de_resgate__c.Hotel</members>
+		<members>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</members>
+		<members>Item_de_resgate__c.Outros</members>
+		<members>Item_de_resgate__c.Passagem_aerea</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>Item_de_resgate__c.CriarItemDeResgate</members>
+		<name>WebLink</name>
+	</types>
+	<version>63.0</version>
 </Package>

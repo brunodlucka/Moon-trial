@@ -445,7 +445,7 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
-                            <value>New</value>
+                            <value>CustomButton.Item_de_resgate__c.CriarItemDeResgate</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -724,6 +724,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-6e98a914-f664-4b33-bbb3-cdc213f5e6bd</value>
