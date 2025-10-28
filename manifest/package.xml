@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>PeriodoVindiCallout</members>
-		<members>PeriodoVindiCalloutTest</members>
-		<name>ApexClass</name>
+		<members>GoogleFonts</members>
+		<name>CspTrustedSite</name>
 	</types>
 	<types>
-		<members>GetAssinaturaCriadaNoSAPFailed</members>
+		<members>P_gina_de_Aceite_Contratual</members>
+		<name>CustomSite</name>
+	</types>
+	<types>
+		<members>paginaAceite</members>
+		<members>confirmationDialog</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Checkbox</members>
+		<members>Banner_carrinho_Prancheta</members>
+		<members>IconeCalendario</members>
 		<name>StaticResource</name>
 	</types>
 	<version>65.0</version>
