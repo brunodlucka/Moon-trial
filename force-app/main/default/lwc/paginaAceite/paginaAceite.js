@@ -831,4 +831,14 @@ export default class PaginaAceite extends LightningElement {
     }
 
     ocorreuExcecao(status) { return status == "EXCECAO"; }
+    
+    abrirCalendario(event) {
+        console.log(event.target)
+        const wrapper = event.target.closest('.slds-form-element__control');
+        const input = wrapper?.querySelector('input[type="month"]');
+        
+        console.log('Input encontrado:', input);
+        input.showPicker?.();
+        // input?.focus();
+    }
 }
