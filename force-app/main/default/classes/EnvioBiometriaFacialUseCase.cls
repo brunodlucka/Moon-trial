@@ -11,7 +11,7 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
     public void execute(QueueableContext context) {
 
         try {
-            String token = ClearSaleBiometriaCacheTokenManager.getValidToken();
+            String token = ClearSaleBiometriaCacheTokenManager.getValidToken(this.log);
 
             String transactionId = criarTransaction(token);
 
@@ -65,13 +65,14 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
             Map<String,Object> biometriaMap = (Map<String,Object>) JSON.deserializeUntyped(resposta.getBody());
             String urlBiometria = (String) biometriaMap.get('url');
 
+            this.log.add(montador.getHttpRequest(), resposta, LogTipo.BIOMETRIA_CLEAR_SALE);
+
             return urlBiometria;
 
         }else {
             Account conta = new Account();
             conta.Id = oportunidade.AccountId;
             this.log.add(conta,'Exceção', corpoRequisicao, resposta.getBody());
-            this.log.salvar();
             return null;
         }
 
@@ -99,13 +100,14 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
             Map<String,Object> transactionMap = (Map<String,Object>) JSON.deserializeUntyped(resposta.getBody());
             String transactionId = (String) transactionMap.get('id');
 
+            this.log.add(montador.getHttpRequest(), resposta, LogTipo.BIOMETRIA_CLEAR_SALE);
+            
             return transactionId;
 
         }else {
             Account conta = new Account();
             conta.Id = oportunidade.AccountId;
             this.log.add(conta,'Exceção', corpoRequisicao, resposta.getBody());
-            this.log.salvar();
             return null;
         }
         

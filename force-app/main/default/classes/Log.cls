@@ -259,4 +259,12 @@ public class Log {
 
         this.logs.add(this.log);
     }
+
+    public void logBiometria(String dados) {
+        this.log = new Log__c();
+        this.log.Tipo__c = LogTipo.BIOMETRIA_CLEAR_SALE;
+        this.log.Dados_Requisicao__c = dados;
+
+        this.logs.add(this.log);
+    }
 }
