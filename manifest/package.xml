@@ -4,14 +4,20 @@
 		<members>AnaliseCreditoClearSaleUseCase</members>
 		<members>AnaliseCreditoClearSaleUseCaseTest</members>
 		<members>BatchConsultaBiometriaFacial</members>
+		<members>BatchConsultaBiometriaFacialTest</members>
 		<members>ClearSaleAPICallout</members>
+		<members>ClearSaleAPICalloutTest</members>
 		<members>ClearSaleBiometriaCacheTokenManager</members>
 		<members>ConsultarBiometriaFacialController</members>
+		<members>ConsultarBiometriaFacialControllerTest</members>
 		<members>EnvioBiometriaFacialUseCase</members>
+		<members>EnvioBiometriaFacialUseCaseTest</members>
 		<members>IntegradorOportunidadeClearSale</members>
 		<members>IntegradorOportunidadeClearSaleTest</members>
 		<members>Log</members>
+		<members>LogTest</members>
 		<members>LogTipo</members>
+		<members>LogTipoTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
