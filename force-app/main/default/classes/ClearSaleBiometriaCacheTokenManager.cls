@@ -1,20 +1,29 @@
 public class ClearSaleBiometriaCacheTokenManager {
     public static final String CACHE_KEY = 'apiTokenBio';
 
-    public static String getValidToken() {
+    public static String getValidToken(Log log) {
+
+        try {
         
-        String token = CacheTokenController.obterDoCache(CACHE_KEY);
+            String token = CacheTokenController.obterDoCache(CACHE_KEY);
 
-        if (token != null) {
-            return token;
-        }else {
-            Resposta dadosToken = obterToken();
+            if (token != null) {
+                if (log != null) log.logBiometria('Token recuperado com sucesso: ' + token);
+                return token;
+            } else {
+                Resposta dadosToken = obterToken();
 
-            Datetime dataLimite = Datetime.now().addSeconds(dadosToken.expiresInSeconds - 1000); // - 1000 para não correr o risco do token expirar durante o processamento do batch!
+                Datetime dataLimite = Datetime.now().addSeconds(dadosToken.expiresInSeconds - 1000); // - 1000 para não correr o risco do token expirar durante o processamento do batch!
 
-            CacheTokenController.armazenarToken(dadosToken.token, dataLimite);
+                CacheTokenController.armazenarToken(dadosToken.token, dataLimite);
 
-            return dadosToken.token;
+                if (log != null) log.logBiometria('Token requisitado: ' + dadosToken);
+
+                return dadosToken.token;
+            }
+        } catch (Exception e) {
+            if (log != null) log.excecaoSemSalvar(e);
+            return null;
         }
     }
 

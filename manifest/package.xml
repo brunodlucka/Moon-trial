@@ -1,38 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>HospedePickListsValuesTest</members>
+		<members>AnaliseCreditoClearSaleUseCase</members>
+		<members>AnaliseCreditoClearSaleUseCaseTest</members>
+		<members>BatchConsultaBiometriaFacial</members>
+		<members>BatchConsultaBiometriaFacialTest</members>
+		<members>ClearSaleAPICallout</members>
+		<members>ClearSaleAPICalloutTest</members>
+		<members>ClearSaleBiometriaCacheTokenManager</members>
+		<members>ConsultarBiometriaFacialController</members>
+		<members>ConsultarBiometriaFacialControllerTest</members>
+		<members>EnvioBiometriaFacialUseCase</members>
+		<members>EnvioBiometriaFacialUseCaseTest</members>
+		<members>IntegradorOportunidadeClearSale</members>
+		<members>IntegradorOportunidadeClearSaleTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>LogTipo</members>
+		<members>LogTipoTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>GoogleFonts</members>
-		<name>CspTrustedSite</name>
-	</types>
-	<types>
-		<members>labelPaginaAceiteDataProvavelVencimento</members>
-		<members>txtArrependimento</members>
-		<members>txtTermosAceitesInfoAssinatura</members>
-		<members>txtTermosAceitesIsencaoAssinatura</members>
-		<members>txtTermosAceitesRenovacaoAssinatura</members>
-		<members>txtTermosAceitesUtilizacaoAssinatura</members>
-		<members>txtTermosAceitesValidadeAssinatura</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>P_gina_de_Aceite_Contratual</members>
-		<name>CustomSite</name>
-	</types>
-	<types>
-		<members>confirmationDialog</members>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Banner_carrinho_Prancheta</members>
-		<members>Checkbox</members>
-		<members>IconeCalendario</members>
-		<members>LogoMontrealRebranding</members>
-		<name>StaticResource</name>
-	</types>
-	<version>65.0</version>
+	<version>62.0</version>
 </Package>
