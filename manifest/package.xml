@@ -5,6 +5,10 @@
 		<name>CspTrustedSite</name>
 	</types>
 	<types>
+		<members>HospedePickListsValuesTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
 		<members>P_gina_de_Aceite_Contratual</members>
 		<name>CustomSite</name>
 	</types>
@@ -16,6 +20,7 @@
 	<types>
 		<members>Checkbox</members>
 		<members>Banner_carrinho_Prancheta</members>
+		<members>LogoMontrealRebranding</members>
 		<members>IconeCalendario</members>
 		<name>StaticResource</name>
 	</types>
