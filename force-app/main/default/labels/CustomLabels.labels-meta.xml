@@ -41,6 +41,14 @@
         <value>A assinatura será renovada automaticamente a cada ano. Caso não haja interesse da renovação, o(a) Cliente deve entrar em contato conosco antes da sua ocorrência.</value>
     </labels>
     <labels>
+        <fullName>txtTermosAceitesUtilizacaoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>As diárias poderão ser utilizadas após o pagamento das parcelas, de acordo com a carência definida na adesão do plano.</value>
+    </labels>
+    <labels>
         <fullName>txtTermosAceitesValidadeAssinatura</fullName>
         <categories>Página de Aceite</categories>
         <language>pt_BR</language>
