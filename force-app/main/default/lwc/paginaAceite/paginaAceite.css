@@ -1,3 +1,56 @@
+hr{
+    height: 1px;
+    background-color: #E62638;
+}
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      background-color: white;
+      border-radius: .25rem;
+      padding: 10px 20px !important;
+      text-align: center;
+    }
+.footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logo,
+.site-seguro {
+    max-width: 100%;
+    height: auto;
+}
+
+.logo {
+    justify-self: center;
+}
+
+.site-seguro {
+    justify-self: end;
+}
+    /* Responsivo */
+    @media (max-width: 600px) {
+      .header-grid {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+
+      .logo,
+      .site-seguro {
+        justify-self: center;
+      }
+    }
+    
+input[type="month"]::-webkit-calendar-picker-indicator {
+  opacity: 0; /* esconde o ícone nativo */
+  cursor: pointer;
+}
+.concluir-assinatura{
+    margin: auto;
+}
+
 .dados-pessoais {
     display: flex;
     align-items: flex-start;
@@ -61,6 +114,9 @@
 .dados-pagamento-iten-small-validade{
     width: 170px;
     margin-right: 10px;
+    background: url("/sfsites/c/resource/IconeCalendario") no-repeat right 10px center;
+    background-size: 14px;
+    padding-right: 35px; /* espaço para o novo ícone */
 }
 
 .dados-cartao {
@@ -118,7 +174,7 @@
 
 .totalGeral {
     color: rgb(20,20,45,.9);
-    font-size: 1rem;
+    font-size: 1.5rem;
 }
 
 .termos-paragrafo p {
@@ -153,10 +209,10 @@
 
 
 
-.custom-radio-group .radio-option lightning-helptext {
+/* .custom-radio-group .radio-option lightning-helptext {
     position: relative;
     top: -3px;
-}
+} */
 
 @media screen and (max-width: 768px) {
     lightning-helptext, .radio-label{

@@ -10,6 +10,9 @@ export default class ConfirmationDialog extends LightningElement {
     @api showCancelButton; //cancel button label
     @api originalMessage; //any event/message/detail to be published back to the parent component
     @api textAlign;
+    @api imageUrl;
+    @api checkboxUrl;
+    @api styledMessage;
 
     renderedCallback() {
         this.preencherAlinhamento();

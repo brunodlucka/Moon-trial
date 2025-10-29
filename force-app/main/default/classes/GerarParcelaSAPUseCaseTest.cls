@@ -206,6 +206,7 @@ public class GerarParcelaSAPUseCaseTest {
 
         Test.startTest();
         new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token)
+        .habilitarConsultaDeParcelaCriada()
         .iniciar();
         update linhas;
         Test.stopTest();

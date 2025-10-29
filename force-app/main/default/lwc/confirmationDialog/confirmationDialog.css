@@ -1,0 +1,15 @@
+.image-container {
+    text-align: center;
+}
+
+.dialog-image {
+    max-width: 200px;
+    max-height: 120px;
+}
+
+.alinhamento-estilizado{
+    text-align: center;
+    font-weight: 600;
+    font-size: large;
+    color: #730001;
+}
