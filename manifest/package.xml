@@ -1,28 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GoogleFonts</members>
-		<name>CspTrustedSite</name>
-	</types>
-	<types>
-		<members>HospedePickListsValuesTest</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>P_gina_de_Aceite_Contratual</members>
-		<name>CustomSite</name>
+		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
+		<members>SurveyQuestionResponseSubflowCriarCasoClientePromotor</members>
+		<members>Survey_Taker_Flow_Depois_criar_e_atualizar</members>
+		<name>Flow</name>
 	</types>
-	<types>
-		<members>paginaAceite</members>
-		<members>confirmationDialog</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Checkbox</members>
-		<members>Banner_carrinho_Prancheta</members>
-		<members>LogoMontrealRebranding</members>
-		<members>IconeCalendario</members>
-		<name>StaticResource</name>
-	</types>
-	<version>65.0</version>
+	<version>62.0</version>
 </Package>

@@ -18,7 +18,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Subflow_Atualiza_proprietario_do_atendimento</targetReference>
+                <targetReference>Survey_Question_Response_Subflow_Criar_caso_cliente_promotor</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -84,10 +84,26 @@ Flow de registro acionado após criação e atualização de Survey Taker.</desc
         <name>Subflow_Atualiza_proprietario_do_atendimento</name>
         <label>Subflow - Atualiza proprietário do atendimento</label>
         <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <flowName>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</flowName>
         <inputAssignments>
             <name>registro_SurveyTaker</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Survey_Question_Response_Subflow_Criar_caso_cliente_promotor</name>
+        <label>Survey Question Response - Subflow - Criar caso cliente promotor</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Subflow_Atualiza_proprietario_do_atendimento</targetReference>
+        </connector>
+        <flowName>SurveyQuestionResponseSubflowCriarCasoClientePromotor</flowName>
+        <inputAssignments>
+            <name>Record2</name>
             <value>
                 <elementReference>$Record</elementReference>
             </value>
