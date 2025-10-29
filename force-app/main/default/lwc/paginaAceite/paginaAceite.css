@@ -46,6 +46,11 @@ hr{
 input[type="month"]::-webkit-calendar-picker-indicator {
   opacity: 0; /* esconde o ícone nativo */
   cursor: pointer;
+  position:absolute;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+  z-index: 9000;
 }
 .concluir-assinatura{
     margin: auto;

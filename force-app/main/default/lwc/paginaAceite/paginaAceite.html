@@ -175,10 +175,10 @@
                             <div class="slds-form-element divValidadeCartao">
                                 <label class="slds-form-element__label" for="validadeCartao">
                                     <abbr class="slds-required" title="required">* </abbr>Validade</label>
-                                <div class="slds-form-element__control">
+                                <div class="slds-form-element__control" onclick={abrirCalendario}>
                                     <input type="month" id="validadeCartao" name="validadeCartao" aria-invalid="true" required="" 
                                             aria-describedby="formErrorValidadeCartao" min={validadeCartaoMin} onchange={alterarDadosHandle} 
-                                            class="slds-input dados-pagamento-iten-small-validade" onblur={validarValidadeCartao} />
+                                            class="slds-input dados-pagamento-iten-small-validade" onblur={validarValidadeCartao} onclick={abrirCalendario} />
                                 </div>
                                 <div class="slds-form-element__help erroValidadeCartao" id="formErrorValidadeCartao"></div>
                             </div>
