@@ -36,6 +36,10 @@ import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
 import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
 import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
 
+import bannerCarrinhoURL from '@salesforce/resourceUrl/Banner_carrinho_Prancheta';
+import montrealLogoURL from '@salesforce/resourceUrl/LogoMontrealRebranding';
+import checkboxURL from '@salesforce/resourceUrl/Checkbox';
+
 const PIX = 'PIX';
 const BB_REALIZA = 'BB Realiza';
 const BOLETO = 'Boleto';
@@ -108,6 +112,9 @@ export default class PaginaAceite extends LightningElement {
     parcelamentoEscolhido = '';
     planoPagamentoEscolhido = CARTAO_CREDITO_RECORRENTE;
     quantidadeDigitosPorBancoMap = new Map();
+    bannerCarrinhoURL = bannerCarrinhoURL;
+    montrealLogoURL = montrealLogoURL;
+    checkboxURL = checkboxURL
     
     bancos = [
         { label: ITAU, value: ITAU_VALUE },
@@ -824,4 +831,14 @@ export default class PaginaAceite extends LightningElement {
     }
 
     ocorreuExcecao(status) { return status == "EXCECAO"; }
+    
+    abrirCalendario(event) {
+        console.log(event.target)
+        const wrapper = event.target.closest('.slds-form-element__control');
+        const input = wrapper?.querySelector('input[type="month"]');
+        
+        console.log('Input encontrado:', input);
+        input.showPicker?.();
+        // input?.focus();
+    }
 }

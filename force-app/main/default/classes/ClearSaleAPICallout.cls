@@ -86,6 +86,7 @@ public class ClearSaleAPICallout {
         this.log.setContaId(contaId);
         
         System.debug('ClearSaleAPICallout: response: statusCode = ' + resposta.getStatusCode());
+        System.debug('ClearSaleAPICallout response::: ' + resposta);
         if (resposta.getStatusCode() != StatusCode.OK) {
             return null;
         }

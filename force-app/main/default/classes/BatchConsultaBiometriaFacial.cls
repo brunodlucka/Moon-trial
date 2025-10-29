@@ -5,7 +5,7 @@ public without sharing class BatchConsultaBiometriaFacial implements Database.Ba
     String token;
 
     public BatchConsultaBiometriaFacial(){
-        this.token = ClearSaleBiometriaCacheTokenManager.getValidToken();
+        this.token = ClearSaleBiometriaCacheTokenManager.getValidToken(null);
     }
 
     public void execute(SchedulableContext sc) {

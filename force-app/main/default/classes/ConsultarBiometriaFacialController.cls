@@ -8,7 +8,7 @@ global without sharing class ConsultarBiometriaFacialController {
         try {
             FlowInput input = inputs.get(0);
 
-            String token = ClearSaleBiometriaCacheTokenManager.getValidToken();
+            String token = ClearSaleBiometriaCacheTokenManager.getValidToken(null);
             Opportunity oportunidade = input.oportunidade;
 
             ConsultaBiometriaFacialUseCase.ResultadoBiometria resultado = consultaBiometria.consultar(oportunidade.ClearSaleTransactionId__c, token);

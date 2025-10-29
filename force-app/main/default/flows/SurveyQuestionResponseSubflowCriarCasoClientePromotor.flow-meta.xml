@@ -61,7 +61,7 @@
         <locationY>0</locationY>
         <defaultConnectorLabel>Sim</defaultConnectorLabel>
         <rules>
-            <name>nao_CasoNaoCriado</name>
+            <name>nao_CasoCriado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>obter_Caso</leftValueReference>
@@ -71,7 +71,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_RespostasDeNPS</targetReference>
+                <targetReference>Loop_Varrer_respostas</targetReference>
             </connector>
             <label>Não</label>
         </rules>
@@ -108,14 +108,14 @@
             <name>sim_NPSPosHospedagem</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Record.Survey__c</leftValueReference>
+                <leftValueReference>Record2.Survey__r.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <elementReference>consNomePesquisa</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_SurveyTaker</targetReference>
+                <targetReference>obter_RespostasDeNPS</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -126,8 +126,8 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
     <formulas>
         <name>form_PreencherDatasReserva</name>
         <dataType>String</dataType>
-        <expression>&quot;Check-in: &quot; &amp; TEXT({!obter_SurveyTaker.Resgate__r.Check_in__c}) &amp;  &quot; | &quot; &amp; 
-&quot;Check-out: &quot; &amp; TEXT({!obter_SurveyTaker.Resgate__r.Check_out__c})</expression>
+        <expression>&quot;Check-in: &quot; &amp; TEXT({!Record2.Resgate__r.Check_in__c}) &amp;  &quot; | &quot; &amp; 
+&quot;Check-out: &quot; &amp; TEXT({!Record2.Resgate__r.Check_out__c})</expression>
     </formulas>
     <formulas>
         <name>formNotaMedia</name>
@@ -175,10 +175,13 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <label>Criar caso cliente promotor</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Log_Subflow_Excecao_de_flows</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>obter_SurveyTaker.Contact__r.AccountId</elementReference>
+                <elementReference>Record2.Contact__r.AccountId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -190,7 +193,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <inputAssignments>
             <field>ContactId</field>
             <value>
-                <elementReference>obter_SurveyTaker.Contact__c</elementReference>
+                <elementReference>Record2.Contact__r.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -202,25 +205,25 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <inputAssignments>
             <field>HotelDaHospedagem__c</field>
             <value>
-                <elementReference>obter_SurveyTaker.Resgate__r.Administracao_Hotelaria__r.Hotel_Omnibees__c</elementReference>
+                <elementReference>Record2.Resgate__r.Administracao_Hotelaria__r.Hotel_Omnibees__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>PesquisaNPS__c</field>
             <value>
-                <elementReference>obter_SurveyTaker.Id</elementReference>
+                <elementReference>Record2.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Protocolo__c</field>
             <value>
-                <elementReference>obter_SurveyTaker.Resgate__r.Caso__r.Protocolo__c</elementReference>
+                <elementReference>Record2.Resgate__r.Caso__r.Protocolo__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Resgate__c</field>
             <value>
-                <elementReference>obter_SurveyTaker.Resgate__c</elementReference>
+                <elementReference>Record2.Resgate__r.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -232,7 +235,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <inputAssignments>
             <field>SuppliedEmail</field>
             <value>
-                <elementReference>obter_SurveyTaker.Contact__r.Email</elementReference>
+                <elementReference>Record2.Contact__r.Email</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
@@ -261,7 +264,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
     </recordLookups>
     <recordLookups>
         <name>obter_Caso</name>
-        <label>Obter Caso</label>
+        <label>Obter caso</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
@@ -273,7 +276,7 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
             <field>PesquisaNPS__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>obter_SurveyTaker.Id</elementReference>
+                <elementReference>Record2.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -287,14 +290,14 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_Varrer_respostas</targetReference>
+            <targetReference>obter_Caso</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>SurveyTaker__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Record.SurveyTaker__r.Id</elementReference>
+                <elementReference>Record2.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -315,27 +318,6 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <object>SurveyQuestionResponse__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>obter_SurveyTaker</name>
-        <label>Obter Survey taker</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>obter_Caso</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Record.SurveyTaker__r.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SurveyTaker__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -344,6 +326,25 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Log_Subflow_Excecao_de_flows</name>
+        <label>Log - Subflow - Exceção de flows</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record2.Contact__r.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>Record</name>
         <dataType>SObject</dataType>
@@ -351,6 +352,14 @@ Este fluxo tem como objetivo automatizar a criação de casos na conta de client
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>SurveyQuestionResponse__c</objectType>
+    </variables>
+    <variables>
+        <name>Record2</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SurveyTaker__c</objectType>
     </variables>
     <variables>
         <name>varContador</name>

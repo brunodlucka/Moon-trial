@@ -22,6 +22,7 @@ public class AtribuirDiariasUseCase {
         @AuraEnabled public Decimal valorCreditoTotal {get; set;}
         @AuraEnabled public String valorCreditoTotalEmString {get; set;}
         @AuraEnabled public String resgateId {get; set;}
+        @AuraEnabled public String caseId { get; set; }
 
         public DetalhesAssinaturaDTO(String resgateId) {
             this.assinaturasDTO = new List<AssinaturaDTO>();

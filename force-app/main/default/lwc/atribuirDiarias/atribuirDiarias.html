@@ -113,13 +113,17 @@
                 type="number" 
                 formatter="currency" 
                 step=".01" 
-                label="Valor de Complemento a Utilizar: " 
+                label="Valor de Complemento Retido: " 
                 onchange={handleComplementoAUtilizarChange}
                 max={inputValorComplemento}></lightning-input>
             </div>
 
             <div class="slds-col slds-size_1-of-4 slds-p-around_x-small">
-                <lightning-input type="number" formatter="currency" step=".01" label="Valor Total de Multa Hotel: " value={valorTotalMultaHotel} read-only="true"></lightning-input>
+                <lightning-input type="number" formatter="currency" step=".01" label="Valor de Complemento Retido com Margem: " value={valorComplementoRetidoComMargem} read-only="true"></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-4 slds-p-around_x-small">
+                <lightning-input type="number" formatter="currency" step=".01" label="Valor Total Retido: " value={valorTotalMultaHotel} read-only="true"></lightning-input>
             </div>
 
         </div>

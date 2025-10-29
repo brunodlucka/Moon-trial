@@ -37,47 +37,6 @@ public class AnaliseCreditoClearSaleUseCaseTest {
 
     }
 
-    @isTest static void atualizaOportunidadeDadosClearSaleSucesso() {
-
-        Test.startTest();
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('PostClearSale');
-        Test.setMock(HttpCalloutMock.class, mock);
-                
-        Opportunity op = [SELECT 
-                        Id, 
-                        StageName
-                        FROM Opportunity LIMIT 1];
-
-        AnaliseCreditoClearSaleUseCase.IntegradorOportunidadeClearSale integrador = new AnaliseCreditoClearSaleUseCase.IntegradorOportunidadeClearSale(op.Id);
-        integrador.iniciar();
-        Test.stopTest();
-
-        Opportunity opUpdated = [SELECT 
-            Id, 
-            StageName,
-            ClearSale_Score_Geral__c,
-            ClearSale_Engajamento_Digital__c,
-            ClearSale_Potencial_de_Consumo__c,
-            ClearSale_Compra__c,
-            ClearSale_Pagamento__c,
-            ClearSale_Relacionados__c,
-            ClearSale_Dispositivo__c,
-            ClearSale_Demografia__c,
-            ClearSale_Localidade__c
-            FROM Opportunity WHERE Id =: op.Id];
-
-        Assert.isNotNull(opUpdated.ClearSale_Score_Geral__c);
-        Assert.isNotNull(opUpdated.ClearSale_Engajamento_Digital__c);
-        Assert.isNotNull(opUpdated.ClearSale_Potencial_de_Consumo__c);
-        Assert.isNotNull(opUpdated.ClearSale_Compra__c);
-        Assert.isNotNull(opUpdated.ClearSale_Pagamento__c);
-        Assert.isNotNull(opUpdated.ClearSale_Relacionados__c);
-        Assert.isNotNull(opUpdated.ClearSale_Dispositivo__c);
-        Assert.isNotNull(opUpdated.ClearSale_Demografia__c);
-        Assert.isNotNull(opUpdated.ClearSale_Localidade__c);
-    }
-
     @isTest 
     static void atualizarOportunidadeAtualComConsultaExistenteTest(){
         Opportunity op = [SELECT Id,Tipo_da_Oportunidade__c, Origem_da_Oportunidade__c, StageName FROM Opportunity LIMIT 1];

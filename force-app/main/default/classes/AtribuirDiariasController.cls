@@ -12,4 +12,9 @@ public class AtribuirDiariasController {
             return new AtribuirDiariasUseCase.DetalhesAssinaturaDTO(resgateId);
         }
     }
+
+    @AuraEnabled
+    public static Decimal obterMargem() {
+        return ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
+    }
 }

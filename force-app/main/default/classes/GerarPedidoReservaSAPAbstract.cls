@@ -27,7 +27,14 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
     protected ParametrosSAP__mdt codeSAP;
     protected ParametrosSAP__mdt prazosSAP;
-    protected ParametrosSAP__mdt usagesSAP; 
+    protected ParametrosSAP__mdt usagesSAP;
+    
+    // Variáveis para o fluxo de No-Show
+    Boolean noShow = false;
+    Boolean autorizadoGestor = false;
+    Decimal valorDeComplementoRetido;
+    Decimal valorInicialDaMulta;
+    Decimal valorFinalRetidoDeMulta;
 
     public GerarPedidoReservaSAPAbstract(List<Resgate__c> resgates) {
         this.resgates = resgates;
@@ -89,7 +96,12 @@ public abstract class GerarPedidoReservaSAPAbstract {
         return 0;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
+    protected PedidoSAPCallout.Pedido montarPedidoDeVenda(
+        Account conta, 
+        List<SBQQ__Subscription__c> lstAssinaturas, 
+        Resgate__c resgate, 
+        Map<Id, List<Asset>> diariasUtilizadasPorAssinatura
+    ) {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeVendaComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeVendaBonificacao__c.intValue());
@@ -124,21 +136,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         // se tiver complemento, insere o primeiro item no PV
         if (resgate.ValorComplemento__c != null) {
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
-            item.Quantity = 1;
-            item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-            item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-            item.CostingCode = codeSAP.VendaCostingCode__c;
-            item.ItemCode = this.produtoComplemento.IdSAP__c;
-            item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
-            item.U_AssetCode = resgate.Id;
-            item.U_TypeId = UM;
-            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
-            item.U_Mon_Resgate = resgate.Name;
-            itens.add(item);
-        }
+                String tipo = this.noShow == true ? 'NoShow Venda' : 'Venda';
+                itens.add(montarItemDeComplemento(resgate, tipo, usageComplemento, usageBonificado));
+            }
 
         for (SBQQ__Subscription__c assinatura : lstAssinaturas) {
             List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id) ?? new List<Asset>();
@@ -173,7 +173,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.DocumentLines = itens;
 
         return pedido;
-    }   
+    }
 
     private String formatarControlAccount(String controlAccount){
 
@@ -192,7 +192,11 @@ public abstract class GerarPedidoReservaSAPAbstract {
         return controlAccountFormatada;
     }
 
-    protected PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura, Boolean autorizadoGestor) {
+    protected PedidoSAPCallout.Pedido montarPedidoCompra(
+        List<SBQQ__Subscription__c> lstAssinaturas,
+        Resgate__c resgate,
+        Map<Id, List<Asset>> diariasUtilizadasPorAssinatura
+    ) {
 
         String usageComplemento = String.valueOf(usagesSAP.PedidoDeCompraComplemento__c.intValue());
         String usageBonificado  = String.valueOf(usagesSAP.PedidoDeCompraBonificacao__c.intValue());
@@ -241,57 +245,61 @@ public abstract class GerarPedidoReservaSAPAbstract {
         }
 
         Decimal valorTotalResgateRateado = 0;
+        Decimal valorBonificacaoDoGestor = 0;
 
-        // se tiver complemento, insere o primeiro item no PC
-        if (resgate.ValorComplemento__c != null) {
-            
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
-            item.Quantity = 1;
-            item.UnitPrice = resgate.ValorComplementoSemMargem__c;
-            item.LineTotal = resgate.ValorComplementoSemMargem__c;
-            item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
-            item.ItemCode = this.produtoComplemento.IdSAP__c;
-            item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_TypeId = UM;
-            item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
-            item.U_AssetCode = resgate.Id;
-            item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
-            item.U_Mon_Resgate = resgate.Name;
-            itens.add(item);
+        if (this.valorInicialDaMulta != null && this.valorFinalRetidoDeMulta != null) {
+            valorBonificacaoDoGestor = valorInicialDaMulta - valorFinalRetidoDeMulta;
         }
 
-        for (SBQQ__Subscription__c assinatura : lstAssinaturas) {
-            List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id);
+        Boolean noShowPerdaoTotal = noShowPerdaoTotal(resgate);
 
-            for (Asset ativo : ativosPorAssinatura) {
+        // Item de Complemento
+        if (resgate.ValorComplemento__c != null || this.valorDeComplementoRetido > 0) {
+            String tipo = this.noShow == true ? 'NoShow Compra' : 'Compra';
+            itens.add(montarItemDeComplemento(resgate, tipo, usageComplemento, usageBonificado));
+        }
 
-                Decimal valorUnitarioDiaria;
-                if (hotelPool(resgate)) {
-                    valorUnitarioDiaria = 1.00;
-                } else {
-                    valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
-                    valorTotalResgateRateado += valorUnitarioDiaria;
+        // Itens dos Ativos
+        if (!lstAssinaturas.isEmpty() && !noShowPerdaoTotal) {
+            
+            for (SBQQ__Subscription__c assinatura : lstAssinaturas) {
+    
+                List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id);
+    
+                for (Asset ativo : ativosPorAssinatura) {
+    
+                    Decimal valorUnitarioDiaria;
+                    if (hotelPool(resgate)) {
+                        valorUnitarioDiaria = 1.00;
+                    } else {
+                        valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
+                        valorTotalResgateRateado += valorUnitarioDiaria;
+                    }
+    
+                    PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+                    item.Quantity = 1;
+                    item.FreeText = CONVERSAO;
+                    item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
+                    item.UnitPrice = valorUnitarioDiaria;
+                    item.LineTotal = item.UnitPrice;
+                    item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
+                    item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
+                    item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                    item.U_BookingId = resgate.Name.substringAfter('RGT-');
+                    item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
+                    item.U_Mon_Resgate = resgate.Name;
+                    item.U_TypeId = UM;
+                    item.U_AssetCode = ativo.Id;
+                    itens.add(item);
                 }
-
-                PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.Quantity = 1;
-                item.FreeText = CONVERSAO;
-                item.Usage = assinatura.AssinaturaBonificada__c || assinatura.SBQQ__Discount__c == 100 ? usageBonificado : usage;
-                item.UnitPrice = valorUnitarioDiaria;
-                item.LineTotal = item.UnitPrice;
-                item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
-                item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.CostingCode2 = assinatura.SBQQ__Product__r.Categoria_SAP__c;
-                item.U_BookingId = resgate.Name.substringAfter('RGT-');
-                item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
-                item.U_Mon_Resgate = resgate.Name;
-                item.U_TypeId = UM;
-                item.U_AssetCode = ativo.Id;
-                itens.add(item);
             }
         }
 
+        // Item da Aprovação por Gestor
+        if (autorizadoGestor) {
+            itens.add(montarItemDeBonificacaoDoGestor(resgate, valorBonificacaoDoGestor));
+        }
+        
         //apenas inclui no ultimo item a diferença
         // se no exemplo a reserva der 1000,00 e o valor somando der 1000,01, o valor vai ser somado negativo 0,01
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
@@ -308,5 +316,90 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.DocumentLines = itens;
 
         return pedido;
+    }
+
+    protected void setarDadosDeNoShow(
+        Boolean noShow,
+        Boolean autorizadoGestor,
+        Decimal valorDeComplementoRetido,
+        Decimal valorInicialDaMulta,
+        Decimal valorFinalRetidoDeMulta
+    ) {
+        this.noShow = noShow;
+        this.autorizadoGestor = autorizadoGestor;
+        this.valorDeComplementoRetido = valorDeComplementoRetido;
+        this.valorInicialDaMulta = valorInicialDaMulta;
+        this.valorFinalRetidoDeMulta = valorFinalRetidoDeMulta;
+    }
+
+    protected Boolean noShowPerdaoTotal(Resgate__c resgate) {
+        return autorizadoGestor && resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL;
+    }
+
+    private PedidoSAPCallout.ItemPedido montarItemDeComplemento(
+        Resgate__c resgate, 
+        String tipo, 
+        String usageComplemento, 
+        String usageBonificado
+    ) {
+
+        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+        item.Usage = resgate.QuantidadeParcelasComplemento__c > 0 ? usageComplemento : usageBonificado;
+        item.Quantity = 1;
+        item.ItemCode = this.produtoComplemento.IdSAP__c;
+        item.U_BookingId = resgate.Name.substringAfter('RGT-');
+        item.U_TypeId = UM;
+        item.CostingCode2 = this.produtoComplemento.Categoria_SAP__c;
+        item.U_AssetCode = resgate.Id;
+        item.U_Mon_Reserva = resgate.Numero_da_reserva__c;
+        item.U_Mon_Resgate = resgate.Name;
+
+        switch on tipo {
+
+            when 'Venda' {
+                item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+                item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+                item.CostingCode = codeSAP.VendaCostingCode__c;                
+            }
+            when 'Compra' {
+                item.UnitPrice = resgate.ValorComplementoSemMargem__c;
+                item.LineTotal = resgate.ValorComplementoSemMargem__c;
+                item.CostingCode = autorizadoGestor ? codeSAP.CompraNoShowCostingCode__c : codeSAP.CompraCostingCode__c;
+            }
+            when 'NoShow Venda' {
+                item.UnitPrice = this.valorDeComplementoRetido;
+                item.LineTotal = this.valorDeComplementoRetido;
+                item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
+            }
+            when 'NoShow Compra' {
+                Decimal valorDeMargem = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
+                Decimal valorDeComplementoRetidoSemMargem = (this.valorDeComplementoRetido / (1 + valorDeMargem/100)).setScale(2, RoundingMode.HALF_DOWN); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
+                item.UnitPrice = valorDeComplementoRetidoSemMargem;
+                item.LineTotal = valorDeComplementoRetidoSemMargem;
+                item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
+            }
+        }
+
+        return item;
+    }
+
+    private PedidoSAPCallout.ItemPedido montarItemDeBonificacaoDoGestor(Resgate__c resgate, Decimal valorBonificacaoDoGestor) {
+
+        String usageNoShowDespesa = String.valueOf(usagesSAP.PedidoDeCompraNoShowDespesa__c.intValue());
+
+        PedidoSAPCallout.ItemPedido itemBonificacaoGestor = new PedidoSAPCallout.ItemPedido();
+        itemBonificacaoGestor.Usage = usageNoShowDespesa;
+        itemBonificacaoGestor.Quantity = 1;
+        itemBonificacaoGestor.UnitPrice = valorBonificacaoDoGestor;
+        itemBonificacaoGestor.LineTotal = valorBonificacaoDoGestor;
+        itemBonificacaoGestor.CostingCode = '31000003';
+        itemBonificacaoGestor.ItemCode = '0000115';
+        itemBonificacaoGestor.U_BookingId = resgate.Name.substringAfter('RGT-');
+        itemBonificacaoGestor.U_TypeId = UM;
+        itemBonificacaoGestor.CostingCode2 = '0011';
+        itemBonificacaoGestor.U_AssetCode = resgate.Id;
+        itemBonificacaoGestor.U_Mon_Reserva = resgate.Numero_da_reserva__c;
+
+        return itemBonificacaoGestor;
     }
 }

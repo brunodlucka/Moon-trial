@@ -596,6 +596,16 @@
                 <identifier>RecordValorDeComplementoUtilizado_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorTotalRetido__c</fieldItem>
+                <identifier>RecordValorTotalRetido__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-e615119c-5dba-432b-95b8-963f6ca08109</name>
         <type>Facet</type>
     </flexiPageRegions>

@@ -1,11 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtAjudaBoleto</fullName>
+        <fullName>labelPaginaAceiteDataProvavelVencimento</fullName>
         <categories>Página de Aceite</categories>
-        <language>en_US</language>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Emitiremos um boleto mensal para pagamento da parcela. Nesta modalidade de pagamento, você terá uma carência de 6 parcelas para se hospedar. Caso precise utilizar o seu clube antes disso, basta antecipar o pagamento das parcelas.</value>
+        <shortDescription>Rótulo da Data provável do vencimento</shortDescription>
+        <value>Data do provável vencimento</value>
+    </labels>
+    <labels>
+        <fullName>txtArrependimento</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Arrependimento</shortDescription>
+        <value>Em caso de desistência no prazo legal previsto na Lei n. 8.078/90, por favor, entre em contato com a Central de Atendimento ao Cliente.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesInfoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrêcnia mensal.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesIsencaoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>Em contrapartida à isenção da Taxa de Adesão concedida, o cliente ficará sujeito ao cumprimento do prazo de permanência mínima de 12 (doze) meses, período no qual não poderá cancelar o plano contratado, sob pena de multa de até o valor da Taxa de Adesão.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesRenovacaoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>A assinatura será renovada automaticamente a cada ano. Caso não haja interesse da renovação, o(a) Cliente deve entrar em contato conosco antes da sua ocorrência.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesUtilizacaoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>As diárias poderão ser utilizadas após o pagamento das parcelas, de acordo com a carência definida na adesão do plano.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesValidadeAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>As diárias terão validade de 12 (doze) meses para utilização a contar da data de início do contrato, expirando após esse período. Entretanto, caso a assinatura seja renovada automaticamente, as diárias serão prorrogadas apenas uma vez e por mais 12 (doze) meses, totalizando 24 (vinte e quatro) meses de validade.</value>
     </labels>
 </CustomLabels>
