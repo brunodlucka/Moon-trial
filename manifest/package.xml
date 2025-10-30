@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>	
+	<types>
 		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
@@ -29,12 +29,16 @@
 	</types>
 	<types>
 		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
-		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<members>Pagina_de_registro_Resgate_Conversao_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
 		<members>ItemDeResgateScreenFlowCriaItemDeResgate</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>Resgate__c-Layout de página - Resgate - Conversão - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<types>
 		<members>Item_de_resgate__c.Hotel</members>

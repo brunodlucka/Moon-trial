@@ -50,6 +50,13 @@
             <targetReference>ObterTipoDeRegistro</targetReference>
         </connector>
     </assignments>
+    <constants>
+        <name>flowName</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Item de Resgate - Screen Flow - Cria Item de Resgate</stringValue>
+        </value>
+    </constants>
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
@@ -96,8 +103,10 @@
             <label>Passagem aérea</label>
         </rules>
     </decisions>
-    <description>14/10/2025 - Matheus Galvão:
+    <description>29/10/2025 - Matheus Galvão:
+Adição de Log (fault message).
 
+14/10/2025 - Matheus Galvão:
 Criação do fluxo para criar registros de Item de Resgate [US 9728].</description>
     <dynamicChoiceSets>
         <name>HotelPossuiConvenioClubePicklist</name>
@@ -166,6 +175,13 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
         <label>Cria Item de Resgate</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <assignRecordIdToReference>itemDeResgateId</assignRecordIdToReference>
+        <connector>
+            <targetReference>RedirecionaParaORegistro</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Log_Subflow_Excecao_de_flows</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>CidadeDeDestino__c</field>
             <value>
@@ -263,7 +279,6 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             </value>
         </inputAssignments>
         <object>Item_de_resgate__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
         <name>ObterFornecedor</name>
@@ -329,6 +344,22 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
         <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <screens>
+        <name>RedirecionaParaORegistro</name>
+        <label>Redireciona para o Registro</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>RedirecionaRegistro</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;/{!itemDeResgateId}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;&lt;strong&gt;Clique aqui para acessar o registro criado.&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>SelecioneItem</name>
         <label>Selecione um item:</label>
@@ -700,6 +731,23 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
+    <screens>
+        <name>TelaErroFlow</name>
+        <label>Tela de Erro do Flow</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemErroAoCriarItemDeResgate</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção: &lt;/strong&gt;Houve um erro durante a criação do Item de Resgate.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Forneça ao administrador do sistema as seguintes informações:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;{!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -708,6 +756,41 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Log_Subflow_Excecao_de_flows</name>
+        <label>Log_Subflow_Excecao_de_flows</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>TelaErroFlow</targetReference>
+        </connector>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>ObterRegistroDoResgate.Conta__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>flowName</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>itemDeResgateId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
