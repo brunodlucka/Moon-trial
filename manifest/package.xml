@@ -55,5 +55,10 @@
 		<members>Item_de_resgate__c.CriarItemDeResgate</members>
 		<name>WebLink</name>
 	</types>
+	<types>
+		<members>Grupo_54</members>
+		<members>Logo</members>
+		<name>ContentAsset</name>
+	</types>
 	<version>63.0</version>
 </Package>
