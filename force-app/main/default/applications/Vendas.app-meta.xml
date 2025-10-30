@@ -10,6 +10,7 @@
     </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
+        <logo>Logo</logo>
         <logoVersion>1</logoVersion>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
@@ -19,7 +20,6 @@
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>true</isNavTabPersistenceDisabled>
-    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Vendas</label>
     <navType>Console</navType>
     <profileActionOverrides>
@@ -7340,12 +7340,175 @@
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
     <tabs>standard-home</tabs>
     <tabs>standard-Feed</tabs>
     <tabs>standard-Lead</tabs>
     <tabs>standard-Opportunity</tabs>
     <tabs>standard-Account</tabs>
     <tabs>standard-Contact</tabs>
+    <tabs>standard-Case</tabs>
     <tabs>Knowledge__kav</tabs>
     <tabs>standard-Task</tabs>
     <tabs>standard-Event</tabs>
@@ -7379,6 +7542,9 @@
         </mappings>
         <mappings>
             <tab>standard-Account</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-Case</tab>
         </mappings>
         <mappings>
             <fieldName>AccountId</fieldName>

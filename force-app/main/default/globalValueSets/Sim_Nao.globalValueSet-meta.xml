@@ -10,6 +10,18 @@
         <default>false</default>
         <label>Não</label>
     </customValue>
+    <customValue>
+        <fullName>Sem êxito no contato com o cliente</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Sem êxito no contato com o cliente</label>
+    </customValue>
+    <customValue>
+        <fullName>Não aplicável</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Não aplicável</label>
+    </customValue>
     <description>05/12/2024 - Otavio Passarelli
 
 Criação do Value Set durante projeto Fideliza, porém pode ser utilizado em todas as Picklists de Sim/Não.</description>

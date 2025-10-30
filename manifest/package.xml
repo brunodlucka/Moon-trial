@@ -37,6 +37,10 @@
 		<name>Flow</name>
 	</types>
 	<types>
+		<members>Sim_Nao</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
 		<members>Resgate__c-Layout de página - Resgate - Conversão - Padrão</members>
 		<name>Layout</name>
 	</types>
