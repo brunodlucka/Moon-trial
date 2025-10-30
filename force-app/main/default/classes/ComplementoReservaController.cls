@@ -59,11 +59,14 @@ public without sharing class ComplementoReservaController {
 
         if (qtdParcelas < 1) qtdParcelas = 1;
 
-        if (payload.valorTotalComplemento >= payload.valorTargetRecebimento) {
-            Integer parcelasMax = (payload.valorTotalComplemento / payload.valorTargetParcela).intValue();
-            parcelasMax = parcelasMax == 0 ? 1 : parcelasMax;
-            payload.quantidadeMaximaParcelas = parcelasMax < qtdParcelas ? parcelasMax : qtdParcelas;
+        if (payload.valorTotalComplemento < payload.valorTargetRecebimento) {
+            payload.quantidadeMaximaParcelas = 0;
+            return;
         }
+
+        Integer parcelasMax = (payload.valorTotalComplemento / payload.valorTargetParcela).intValue();
+        parcelasMax = parcelasMax == 0 ? 1 : parcelasMax;
+        payload.quantidadeMaximaParcelas = parcelasMax < qtdParcelas ? parcelasMax : qtdParcelas;
     }
 
     public class Payload {
