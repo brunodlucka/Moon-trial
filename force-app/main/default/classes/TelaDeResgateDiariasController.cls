@@ -40,7 +40,7 @@ public without sharing class TelaDeResgateDiariasController {
             AssinaturaVindiCallout.SubscriptionResponse subResponse = new AssinaturaVindiCallout().obterAssinatura(conta.Id_Assinatura_Vindi__c);
             Date dtProximoVencimento = subResponse?.subscription?.obterDataVencimentoFormatada() ?? null;
             
-            return dtProximoVencimento != null && dtProximoVencimento > Date.today() && dtProximoVencimento < checkin ? dtProximoVencimento : null;
+            return dtProximoVencimento != null && dtProximoVencimento > Date.today() ? dtProximoVencimento : null;
         }
 
         return null;
