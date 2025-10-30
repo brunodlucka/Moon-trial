@@ -5,11 +5,6 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Vendas</members>
-		<members>standard__LightningService</members>
-		<name>CustomApplication</name>
-	</types>
-	<types>
 		<members>Item_de_resgate__c.CidadeDeDestino__c</members>
 		<members>Item_de_resgate__c.Comissionamento__c</members>
 		<members>Item_de_resgate__c.Contact__c</members>
