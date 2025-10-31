@@ -47,10 +47,7 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
             .setHeader(header)
             .send();
         
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);            
-        System.debug('this.log --> ' + this.log);
-        System.debug('response--> ' + response);  
-        System.debug('header--> ' + header);  
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);  
         
         return (DescontoListResponse) JSON.deserialize(response.getBody(), DescontoListResponse.class);
     }
