@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
-        <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
-        <content>Pagina_de_registro_Amenidades_Geral</content>
-        <formFactor>Large</formFactor>
-        <skipRecordTypeSelect>false</skipRecordTypeSelect>
-        <type>Flexipage</type>
-        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
-    </actionOverrides>
-    <actionOverrides>
-        <actionName>View</actionName>
-        <comment>Action override created by Lightning App Builder during activation.</comment>
-        <content>Pagina_de_registro_Amenidades_Geral</content>
-        <formFactor>Small</formFactor>
-        <skipRecordTypeSelect>false</skipRecordTypeSelect>
-        <type>Flexipage</type>
-        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
-    </actionOverrides>
-    <actionOverrides>
         <actionName>Tab</actionName>
         <content>Home_page_padr_o2</content>
         <formFactor>Large</formFactor>
@@ -28,7 +10,7 @@
     </actionOverrides>
     <brand>
         <headerColor>#0070D2</headerColor>
-        <logo>download</logo>
+        <logo>Grupo_54</logo>
         <logoVersion>1</logoVersion>
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
@@ -43,42 +25,6 @@
     <navType>Console</navType>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
         <content>Pagina_de_registro_Administracao_hotelaria_Estados</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
@@ -130,30 +76,6 @@
         <recordType>Administracao_Hotelaria__c.Paises</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -1660,6 +1582,24 @@
         <pageOrSobjectType>Resgate__c</pageOrSobjectType>
         <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
         <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
         <profile>Marketing</profile>
     </profileActionOverrides>
     <profileActionOverrides>
@@ -1688,6 +1628,24 @@
         <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
         <type>Flexipage</type>
         <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -3207,7 +3165,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
         <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
@@ -3216,7 +3174,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
         <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
@@ -3606,239 +3564,6 @@
         <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
         <recordType>Item_de_resgate__c.Hotel</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
@@ -4031,321 +3756,6 @@
         <recordType>Item_de_resgate__c.Hotel</recordType>
         <type>Flexipage</type>
         <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Outros</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
-        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -4830,6 +4240,24 @@
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Financeiro</recordType>
         <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Financeiro_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Financeiro</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Financeiro_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Financeiro</recordType>
+        <type>Flexipage</type>
         <profile>Hotelaria</profile>
     </profileActionOverrides>
     <profileActionOverrides>
@@ -4915,237 +4343,219 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Atendente</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Atendente</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Backoffice Atendimento</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Backoffice Atendimento</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Dependente Comunidade</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Dependente Comunidade</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Gestão Atendimento</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Gestão Atendimento</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Gestão de Vendas</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Gestão de Vendas</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
         <type>Flexipage</type>
-        <profile>Titular</profile>
+        <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
         <type>Flexipage</type>
-        <profile>Titular</profile>
+        <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
         <type>Flexipage</type>
-        <profile>Vendedor</profile>
+        <profile>Atendente</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Administracao_hotelaria_Bairros</content>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
-        <recordType>Administracao_Hotelaria__c.Bairros</recordType>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
         <type>Flexipage</type>
-        <profile>Vendedor</profile>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -5455,6 +4865,94 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Reserva_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reservas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Reserva_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reservas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Manutencao_de_assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Manutencao_de_Assinatura</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Manutencao_de_assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Manutencao_de_Assinatura</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Manutencao_de_assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reducao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Manutencao_de_assinatura</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reducao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
         <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
@@ -5473,39 +4971,21 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
-        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <recordType>Case.Cobranca</recordType>
         <type>Flexipage</type>
-        <profile>Diretoria</profile>
+        <profile>Atendente Chat</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
-        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <recordType>Case.Cobranca</recordType>
         <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Case</pageOrSobjectType>
-        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Case</pageOrSobjectType>
-        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
+        <profile>Atendente Chat</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -5514,7 +4994,7 @@
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Geral</recordType>
         <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
+        <profile>Atendente Chat</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -5522,6 +5002,412 @@
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
         <recordType>Case.Geral</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Ouvidoria</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Ouvidoria</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Retencao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Retencao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Financeiro_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Financeiro</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Financeiro_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Financeiro</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Paises</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Paises</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Paises</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Paises</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Hoteis</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Hoteis</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Hoteis</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Hoteis</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Estados</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Estados</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Estados</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Estados</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Cidades</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Cidades</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Administracao_hotelaria_Cidades</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Administracao_Hotelaria__c</pageOrSobjectType>
+        <recordType>Administracao_Hotelaria__c.Cidades</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_resgistro_Resgate_Ressarcimento_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Ressarcimento</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_resgistro_Resgate_Ressarcimento_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Ressarcimento</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Conversao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Conversao</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Contrato_pai_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Contrato_Pai__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Contrato_pai_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Contrato_Pai__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Social Media</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Social Media</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Reserva_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reservas</recordType>
+        <type>Flexipage</type>
+        <profile>Social Media</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Reserva_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Reservas</recordType>
+        <type>Flexipage</type>
+        <profile>Social Media</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Hotel</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Quarto</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Quarto</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Quarto</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Amenidades_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Amenidade__c</pageOrSobjectType>
+        <recordType>Amenidade__c.Quarto</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Geral_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
         <type>Flexipage</type>
         <profile>Gestão Financeiro</profile>
     </profileActionOverrides>
@@ -5548,6 +5434,7 @@
         <content>Pagina_de_registro_Caso_Geral_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Geral</recordType>
         <type>Flexipage</type>
         <profile>Gestão Financeiro</profile>
     </profileActionOverrides>
@@ -5556,6 +5443,7 @@
         <content>Pagina_de_registro_Caso_Geral_Padrao</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Geral</recordType>
         <type>Flexipage</type>
         <profile>Gestão Financeiro</profile>
     </profileActionOverrides>
@@ -5597,349 +5485,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Usuário Integração</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.Desconto_em_Mensalidade</recordType>
-        <type>Flexipage</type>
-        <profile>Usuário Integração</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Usuário Integração</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
-        <recordType>Resgate__c.RegistrosExpirados</recordType>
-        <type>Flexipage</type>
-        <profile>Usuário Integração</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <content>PaginaDeRegistroContratosGeral</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
         <recordType>ItensHotelaria__c.Contrato</recordType>
@@ -5948,7 +5494,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <content>PaginaDeRegistroContratosGeral</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
         <recordType>ItensHotelaria__c.Contrato</recordType>
@@ -5957,7 +5503,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <content>PaginaDeRegistroContratosGeral</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
         <recordType>ItensHotelaria__c.Contrato</recordType>
@@ -5966,7 +5512,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <content>PaginaDeRegistroContratosGeral</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
         <recordType>ItensHotelaria__c.Contrato</recordType>
@@ -5998,6 +5544,24 @@
         <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
         <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
         <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Visita_tecnica_Geral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.VisitaTecnica</recordType>
+        <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
@@ -6011,813 +5575,75 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <content>Pagina_de_registro_Informativos_Geral</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Informativo</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <content>Pagina_de_registro_Informativos_Geral</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Informativo</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <content>Pagina_de_registro_Informativos_Geral</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Informativo</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <content>Pagina_de_registro_Informativos_Geral</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Informativo</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <content>PaginaDeRegistroContatoComercialGeral</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.ContatoComercial</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <content>PaginaDeRegistroContatoComercialGeral</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.ContatoComercial</recordType>
         <type>Flexipage</type>
         <profile>Hotelaria</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <content>PaginaDeRegistroContatoComercialGeral</content>
         <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.ContatoComercial</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <content>PaginaDeRegistroContatoComercialGeral</content>
         <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.ContatoComercial</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Analista de Crédito</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Atendente Chat</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Backoffice de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Diretoria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Atendimento</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão de Vendas</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Gestão Financeiro</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Hotelaria</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Marketing</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Planejamento - GPP</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Small</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
-    </profileActionOverrides>
-    <profileActionOverrides>
-        <actionName>View</actionName>
-        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
-        <formFactor>Large</formFactor>
-        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
-        <recordType>Item_de_manutencao__c.Multa</recordType>
-        <type>Flexipage</type>
-        <profile>Vendedor</profile>
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
@@ -7628,6 +6454,996 @@
         <recordType>Item_de_manutencao__c.Desconto_retencao</recordType>
         <type>Flexipage</type>
         <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Multa</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoItensDeCancelamento</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Diarias_utilizadas</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Diretoria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroItemDeManutencaoValoresPagos</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.Valores_pagos</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Item_de_manuten_o_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.MigracaoItemDeProdutoVindi</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Item_de_manuten_o_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_manutencao__c</pageOrSobjectType>
+        <recordType>Item_de_manutencao__c.MigracaoItemDeProdutoVindi</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Usuário Integração</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PaginaDeRegistroReunioesGeral</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>ItensHotelaria__c</pageOrSobjectType>
+        <recordType>ItensHotelaria__c.Reunioes</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.Cancelamento_de_Assinaturas</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Resgate_P_gina_de_registro</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Resgate__c</pageOrSobjectType>
+        <recordType>Resgate__c.RegistrosExpirados</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Financeiro</profile>
     </profileActionOverrides>
     <setupExperience>all</setupExperience>
     <tabs>standard-home</tabs>
@@ -7646,13 +7462,9 @@
     <tabs>Desempenho__c</tabs>
     <tabs>ItensHotelaria__c</tabs>
     <tabs>SBQQ__ErrorCondition__c</tabs>
-    <tabs>Amenidade__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>LightningService_UtilityBar</utilityBar>
     <workspaceConfig>
-        <mappings>
-            <tab>Amenidade__c</tab>
-        </mappings>
         <mappings>
             <tab>Contrato_Pai__c</tab>
         </mappings>
