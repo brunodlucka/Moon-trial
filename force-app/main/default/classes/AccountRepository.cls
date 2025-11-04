@@ -213,4 +213,12 @@ public class AccountRepository extends AbstractRepository {
             return contas[0];
         return null;
     }
+
+    public List<Account> obterContasParaReprocessamentoDeCancelamentoInvoluntario() {
+        return [
+            SELECT Id
+            FROM Account
+            WHERE Cancelamento_Involuntario_Retry__c = true
+        ];
+    }
 }

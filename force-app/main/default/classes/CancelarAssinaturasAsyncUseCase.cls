@@ -442,8 +442,10 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private Boolean verificaSePagamentoFoiQuitado(SBQQ__Subscription__c sub) {
 
+            Item_de_manutencao__c itemValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
+
             Decimal margem = 0.50; // margem de tolerância (50 centavos).
-            Decimal valorPago = this.mapAssinaturaItemValorPago.get(sub.Name).ValorTotal__c;
+            Decimal valorPago = itemValorPago != null ? itemValorPago.Valor__c : 0;
             System.debug('Valor Pago::: ' + valorPago);
             Decimal valorLiquido = sub.Valor_Total_Liquido_da_Assinatura__c;
             System.debug('Valor Líquido::: ' + valorLiquido);
