@@ -352,5 +352,17 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     AND RecordTypeId IN: tiposDeRegistroIds
                     AND Assinatura__c IN: assinaturaIds
                     AND ItemInativadoPorCancelamento__c = false];
-    }  
+    }
+    
+    public List<Item_de_manutencao__c> obterItensParaReprocessamento(Set<Id> contaIds) {
+        return [
+            SELECT 
+                Id,
+                Assinatura__c,
+                Caso__c
+            FROM Item_de_manutencao__c
+            WHERE Conta__c IN: contaIds
+            AND Cancelamento_Involuntario_Retry__c = true
+        ];
+    }
 }
