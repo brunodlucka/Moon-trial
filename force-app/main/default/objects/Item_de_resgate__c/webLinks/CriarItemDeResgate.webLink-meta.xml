@@ -11,5 +11,5 @@
     <openType>sidebar</openType>
     <protected>false</protected>
     <requireRowSelection>true</requireRowSelection>
-    <url>/flow/ItemDeResgateScreenFlowCriaItemDeResgate?recordId={!Resgate__c.Id}&amp;retURL=apex/FlowRedirect</url>
+    <url>/flow/ItemDeResgateScreenFlowCriaItemDeResgate?recordId={!Resgate__c.Id}&amp;retURL={!Resgate__c.Id}</url>
 </WebLink>
