@@ -73,6 +73,8 @@ public class CancelarAssinaturasAsyncUseCase {
         private final String IDVINDI_CREDITO_VALORPAGO = ConfiguracaoEmpresaUtils.obterProdutoCreditoValorPagoIdVindi();
 
         public CancelarAssinaturasAsync(Set<Id> assinaturaIds, Id casoId) {
+            System.debug('AssinaturasIds::: ' + assinaturaIds);
+            System.debug('CasoId::: ' + casoId);
             this.listaAtualizacoesSalesforce = new Set<SObject>();
 
             this.caseRepo = new CaseRepository();
@@ -106,8 +108,11 @@ public class CancelarAssinaturasAsyncUseCase {
             this.contratoPai = this.contratoPaiRepo.obterPor(this.casoCancelamento.AccountId);
     
             preencherMapaDeAssinaturaEContratoFilhoPorId(assinaturaIds);
+
+            System.debug('Itens de Manutenção obtidos do Caso::: ' + this.itensDeManutencao);
     
             for (Item_de_manutencao__c im : this.itensDeManutencao) {
+                System.debug('IM sendo percorrido::: ' + im);
                 if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA) {
                     this.totalMulta += im.ValorTotal__c;
                     this.mapAssinaturaItemMultaCancelamento.put(im.Assinatura__r.Name, im);
@@ -345,10 +350,14 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void criacaoEAtualizacaoDosItensNoSAP() {
+            System.debug('Criação e Atualização dos Itens no SAP');
+
+            System.debug('Assinaturas que serão percorridas::: ' + this.assinaturaPorIdMap.values());
             try {
                 verificaSeClientePossuiPedidoAbertoNoSAP();
     
                 for (SBQQ__Subscription__c sub : this.assinaturaPorIdMap.values()) {
+                    System.debug('Sub sendo percorrida::: ' + sub);
                     if (!this.mapContratosFilho.containsKey(sub.SBQQ__Contract__c)) {
                             this.mapContratosFilho.put(sub.SBQQ__Contract__c, sub.SBQQ__Contract__r);
                     } 
@@ -361,7 +370,11 @@ public class CancelarAssinaturasAsyncUseCase {
                     } else { // criação dos itens brutos no SAP
                         if (assinaturaPossuiDiariasNaoUtilizadas(sub)) {
 
+                            System.debug('Possuí diárias não utilizadas');
+
                             Item_de_manutencao__c itemDiariasNaoUtilizadas = this.mapAssinaturaItemDiariasNaoUtilizadas.get(sub.Name);
+
+                            System.debug('IM de Diárias Não Utilizadas::: ' + itemDiariasNaoUtilizadas);
 
                             if (pagamentoQuitado) {
                                 itemDiariasNaoUtilizadas.PagamentoQuitado__c = true;
@@ -372,7 +385,9 @@ public class CancelarAssinaturasAsyncUseCase {
                         }
         
                         if (this.totalMulta > 0) {
-                            gerarParcelaUnicaParaMulta(sub);
+                            Item_de_manutencao__c itemMulta = this.mapAssinaturaItemMultaCancelamento.get(sub.Name);
+                            System.debug('Item Multa::: ' + itemMulta);
+                            if (itemMulta != null) gerarParcelaUnicaParaMulta(sub, itemMulta);                            
                         }
         
                         if (assinaturaPossuiDiariasUtilizadas(sub)) {
@@ -427,10 +442,16 @@ public class CancelarAssinaturasAsyncUseCase {
 
         private Boolean verificaSePagamentoFoiQuitado(SBQQ__Subscription__c sub) {
 
-            Decimal margem = 0.50; // margem de tolerância (50 centavos).
-            Decimal valorLiquido = sub.Valor_Total_Liquido_da_Assinatura__c;
+            Item_de_manutencao__c itemValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
 
-            Decimal diferenca = (this.valorPago - valorLiquido).abs();
+            Decimal margem = 0.50; // margem de tolerância (50 centavos).
+            Decimal valorPago = itemValorPago != null ? itemValorPago.Valor__c : 0;
+            System.debug('Valor Pago::: ' + valorPago);
+            Decimal valorLiquido = sub.Valor_Total_Liquido_da_Assinatura__c;
+            System.debug('Valor Líquido::: ' + valorLiquido);
+
+            Decimal diferenca = (valorPago - valorLiquido).abs();
+            System.debug('Diferença::: ' + diferenca);
 
             return diferenca <= margem;
         }
@@ -503,8 +524,13 @@ public class CancelarAssinaturasAsyncUseCase {
                 this.log.excecaoSemSalvar(ex);
             }
         }
-
+    
         private void estornarDiarias(SBQQ__Subscription__c sub, Item_de_manutencao__c itemDeManutencao) {
+
+            System.debug('Executando método estornarDiarias');
+
+            System.debug('Param sub::: ' + sub);
+            System.debug('Param itemDeManutencao::: ' + itemDeManutencao);
 
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = preencheMapaDeParcelinhasParaAtualizar(sub, itemDeManutencao.CiclosUtilizados__c.intValue());
 
@@ -531,6 +557,7 @@ public class CancelarAssinaturasAsyncUseCase {
         }
 
         private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
+            System.debug('Executando método preencheMapaDeParcelinhasParaAtualizar');
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
             ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
 
@@ -642,6 +669,8 @@ public class CancelarAssinaturasAsyncUseCase {
             Item_de_manutencao__c imValorPago = this.mapAssinaturaItemValorPago.get(sub.Name);
             // obtem o parcelão atual para capturar o saldo devedor para estornar
             ParcelaSAPCallout.Parcela parcelaoAtual = this.parcelaSAPCallout.obter(sub.SBQQ__OriginalQuoteLine__r.DocEntry__c);
+
+            Boolean isDesistencia7dias = this.casoCancelamento.Motivo_do_cancelamento__c == CasePickListsValues.DESISTENCIA_DENTRO_7_DIAS;
     
             if (parcelaoAtual != null) {
                 Decimal saldo = parcelaoAtual.DocTotal - this.valorPago;
@@ -661,6 +690,18 @@ public class CancelarAssinaturasAsyncUseCase {
                 itemSaldoNaoPago.BaseEntry = sub.SBQQ__OriginalQuoteLine__r.DocEntry__c;
                 itemSaldoNaoPago.BaseLine = '0';
                 itemSaldoNaoPago.FreeText = 'Estorno do parcelão atual após desistência dentro dos 7 dias.';
+
+                if (isDesistencia7dias) {
+
+                    ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+                    ParametrosSAP__mdt usageSAP = ParametrosSAP__mdt.getInstance('Usage');
+
+                    itemSaldoNaoPago.Usage = Integer.valueOf(usageSAP.DesistenciaUsage__c);
+                    itemSaldoNaoPago.ItemCode = codeSAP.DesistenciaItemCode__c;
+                    itemSaldoNaoPago.CostingCode = codeSAP.DesistenciaCostingCode__c;
+                    itemSaldoNaoPago.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c; 
+                }
+                
                 requestSaldoNaoPago.DocumentLines.add(itemSaldoNaoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoNaoPago);
@@ -670,27 +711,31 @@ public class CancelarAssinaturasAsyncUseCase {
                 // lança um creditNotes do valor Pago pelo Cliente.
                 CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao requestSaldoPago = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
                 CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao itemSaldoPago = new CriarCartaDeCreditoSAPCallout.DocumentoDoCorpoDaRequisicao();
+
+                ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
     
                 requestSaldoPago.CardCode = sub.SBQQ__Account__r.Id_SAP_txt__c ?? sub.SBQQ__Account__r.Id_SAP__c;
                 requestSaldoPago.ControlAccount = formatarControlAccount(String.valueOf(sub.SBQQ__Product__r.Control_Account__c));
+                requestSaldoPago.ControlAccount = codeSAP.CartaControlAccount__c;
                 requestSaldoPago.DocDate = String.valueOf(Date.today());
                 requestSaldoPago.DocDueDate = String.valueOf(Date.today());
-                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;
+                requestSaldoPago.JournalMemo = 'Valor pago pelo cliente e estornado após desistência dentro dos 7 dias - ' + sub.Name;               
     
                 itemSaldoPago.UnitPrice = imValorPago.ValorTotal__c;
                 itemSaldoPago.FreeText = 'Valor pago pelo cliente e estornado após Desistência dentro dos 7 dias.';
+                itemSaldoPago.AgreementNo = sub.SBQQ__Contract__r.ID_Assinatura_SAP__c;
                 requestSaldoPago.DocumentLines.add(itemSaldoPago);
     
                 this.creditNotesSAPCAllout.criarCreditNotes(requestSaldoPago);
             }
         }
     
-        private void gerarParcelaUnicaParaMulta(SBQQ__Subscription__c sub) {
+        private void gerarParcelaUnicaParaMulta(SBQQ__Subscription__c sub, Item_de_manutencao__c itemMulta) {
             GerarParcelaMultaSAPUseCase.ParametrosEntrada params = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
             params.log = this.log;
             params.token = this.token;
             params.assinatura = sub;
-            params.itemMulta = this.mapAssinaturaItemMultaCancelamento.get(sub.Name);
+            params.itemMulta = itemMulta;
             new GerarParcelaMultaSAPUseCase(params).iniciar();
         }
     
