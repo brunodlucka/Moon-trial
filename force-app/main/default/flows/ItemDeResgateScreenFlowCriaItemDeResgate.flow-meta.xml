@@ -176,9 +176,6 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignRecordIdToReference>itemDeResgateId</assignRecordIdToReference>
-        <connector>
-            <targetReference>RedirecionaParaORegistro</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>Log_Subflow_Excecao_de_flows</targetReference>
         </faultConnector>
@@ -192,6 +189,18 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             <field>Contact__c</field>
             <value>
                 <elementReference>Fornecedor.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DataDeEmbarque__c</field>
+            <value>
+                <elementReference>DataEmbarque</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DataDeUtilizacao__c</field>
+            <value>
+                <elementReference>DataUtilizacao</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -267,9 +276,21 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>TipoDeTransfer__c</field>
+            <value>
+                <elementReference>TipoDeTransfer</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Tipo_da_Viagem__c</field>
             <value>
                 <elementReference>TipoViagem</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Trechos__c</field>
+            <value>
+                <elementReference>Trechos</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
