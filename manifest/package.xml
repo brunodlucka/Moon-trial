@@ -82,6 +82,10 @@
         <members>Sim_Nao</members>
         <name>GlobalValueSet</name>
     </types>
+	<types>
+		<members>paginaAceite</members>
+		<name>LightningComponentBundle</name>
+	</types>
     <types>
         <members>Resgate__c-Layout de página - Resgate - Conversão - Padrão</members>
         <members>Contact-Layout de página - Contato - Fornecedor - Agência</members>
