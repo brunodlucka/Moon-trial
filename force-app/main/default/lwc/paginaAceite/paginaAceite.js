@@ -347,6 +347,7 @@ export default class PaginaAceite extends LightningElement {
         if (this.planoPagamentoEscolhido.includes(CARTAO_CREDITO)) {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
+            this.mostrarTelaPagamentoBoleto = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.calcularIntervaloVencimentoDebitoCredito();
             this.dataDoProvavelVencimento = this.dataVencimentoMinima;
@@ -354,6 +355,7 @@ export default class PaginaAceite extends LightningElement {
         } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
+            this.mostrarTelaPagamentoBoleto = false;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
             this.calcularIntervaloVencimentoDebitoCredito();
             this.dataDoProvavelVencimento = this.dataVencimentoMinima;
@@ -369,6 +371,7 @@ export default class PaginaAceite extends LightningElement {
         } else { // PIX
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = false;
+            this.mostrarTelaPagamentoBoleto = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
             this.dataDoProvavelVencimento = '';
