@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Perda_sobre_vendas__c</fullName>
+    <description>Valor registrado como Perda sobre vendas. Deve refletir exatamente o montante correspondente a esta forma de registro.</description>
+    <inlineHelpText>Informe o valor relacionado à Perda sobre vendas.</inlineHelpText>
+    <label>Perda sobre vendas</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

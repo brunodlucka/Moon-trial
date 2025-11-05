@@ -5,131 +5,90 @@
     <compactLayoutAssignment>Layout_Compacto_Item_de_Resgate_Padrao</compactLayoutAssignment>
     <label>Passagem aérea</label>
     <picklistValues>
+        <picklist>HotelPossuiConvenioClube__c</picklist>
+        <values>
+            <fullName>Não</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Item__c</picklist>
+        <values>
+            <fullName>Aluguel de veículos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cruzeiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Câmbio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospedagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ingresso</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
         <values>
             <fullName>Passagem aérea</fullName>
             <default>true</default>
         </values>
+        <values>
+            <fullName>Seguro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ônibus</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_da_Viagem__c</picklist>
+        <picklist>TipoDeTransfer__c</picklist>
         <values>
-            <fullName>Internacional</fullName>
+            <fullName>Privativo</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Nacional</fullName>
+            <fullName>Regular</fullName>
             <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>UF__c</picklist>
+        <picklist>Trechos__c</picklist>
         <values>
-            <fullName>AC</fullName>
+            <fullName>Ida e volta</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>AL</fullName>
+            <fullName>Multi destinos</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>AM</fullName>
+            <fullName>Somente ida</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>AP</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>BA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>CE</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>DF</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>ES</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>GO</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>MA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>MG</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>MS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>MT</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PB</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PE</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PI</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PR</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>RJ</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>RN</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>RO</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>RR</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>RS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>SC</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>SE</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>SP</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>TO</fullName>
+            <fullName>Somente volta</fullName>
             <default>false</default>
         </values>
     </picklistValues>

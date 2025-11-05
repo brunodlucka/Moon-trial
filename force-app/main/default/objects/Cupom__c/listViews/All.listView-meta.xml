@@ -5,6 +5,7 @@
     <columns>Qntde_desconto__c</columns>
     <columns>Validade__c</columns>
     <columns>Ativo__c</columns>
+    <columns>CREATEDBY_USER</columns>
     <filterScope>Everything</filterScope>
     <label>Tudo</label>
 </ListView>

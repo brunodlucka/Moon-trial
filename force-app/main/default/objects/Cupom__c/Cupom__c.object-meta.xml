@@ -171,9 +171,9 @@
     <searchLayouts>
         <excludedStandardButtons>Accept</excludedStandardButtons>
         <excludedStandardButtons>ChangeOwner</excludedStandardButtons>
-        <excludedStandardButtons>PrintableListView</excludedStandardButtons>
-        <excludedStandardButtons>MassChangeOwner</excludedStandardButtons>
         <excludedStandardButtons>Import</excludedStandardButtons>
+        <excludedStandardButtons>MassChangeOwner</excludedStandardButtons>
+        <excludedStandardButtons>PrintableListView</excludedStandardButtons>
         <searchResultsAdditionalFields>Ativo__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Price_Rule__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Qntde_desconto__c</searchResultsAdditionalFields>

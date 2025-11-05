@@ -6,14 +6,16 @@ public class PeriodoVindiCallout extends BaseCallOut {
         this.log = log;
     }
 
-    public Integer obterUltimoCicloPeloIdAssinatura(String idAssinatura){
+    public Integer obterCicloPeloIdAssinatura(String idAssinatura, String sort_order){
+        List<String> valoresPermitidos = new List<String>{'asc','desc'};
+        if(!valoresPermitidos.contains(sort_order))
+            sort_order='desc';
 
         try {
-
             Map<String, String> mapParams = new Map<String, String> {
                 'query' => 'subscription_id=' + idAssinatura,
                 'sort_by' => 'cycle',
-                'sort_order' => 'desc',
+                'sort_order' => sort_order,
                 'per_page' => '1'
             };
             
@@ -43,6 +45,14 @@ public class PeriodoVindiCallout extends BaseCallOut {
             this.log.excecao(ex);
             return null;
         }
+    }
+
+    public Integer obterPrimeiroCicloPeloIdAssinatura(String idAssinatura){
+        return obterCicloPeloIdAssinatura(idAssinatura, 'asc');
+    }
+
+    public Integer obterUltimoCicloPeloIdAssinatura(String idAssinatura){
+        return obterCicloPeloIdAssinatura(idAssinatura, 'desc');
     }
     
     public List<Period> listarPeriodosPeloIdAssinatura(String idAssinatura) {

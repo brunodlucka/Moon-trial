@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FornecedorAgencia</fullName>
+    <active>true</active>
+    <description>Registro de fornecedores e produtos comercializados na agência.</description>
+    <label>Fornecedor - Agência</label>
+    <picklistValues>
+        <picklist>BuyerAttributes</picklist>
+        <values>
+            <fullName>BusinessUser</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buyer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Champion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DecisionMaker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Detractor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Evaluator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ExecutiveSponsor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TechnicalExpert</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>GenderIdentity</picklist>
+        <values>
+            <fullName>Homem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mulher</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não binário</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não listado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Abandono carrinho</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Abandono de carrinho</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CIPLAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cold calling %28Adição de Diárias%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cold calling %28Reativação%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Landing  page</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead Manual CHAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead Manual ERRO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead Manual Prospecção Externa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead Manual RD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead Manual Receptivo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead manual Indicação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outras Campanhas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RD Station</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redes Sociais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retentativa Black Travel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telefone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Whatsapp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Name</picklist>
+        <values>
+            <fullName>Dr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dra%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prof%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Profa%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sra%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Srta%2E</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ProdutosComercializados__c</picklist>
+        <values>
+            <fullName>Aluguel de Veículos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cruzeiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ingressos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passagem Aérea</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rodoviário</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seguro Viagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pronouns</picklist>
+        <values>
+            <fullName>Ela%2Fdela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ela%2Felas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ele%2Fdele</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ele%2Feles</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ile%2Fdile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não listado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inativo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

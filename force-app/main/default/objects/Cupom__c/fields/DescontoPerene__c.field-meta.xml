@@ -3,7 +3,6 @@
     <fullName>DescontoPerene__c</fullName>
     <defaultValue>false</defaultValue>
     <description>indica se o cupom está relacionado a um convênio.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Marque para indicar se o cupom está relacionado a um convênio</inlineHelpText>
     <label>Desconto perene</label>
     <trackHistory>false</trackHistory>

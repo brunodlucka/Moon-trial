@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cartao_de_Credito__c</fullName>
+    <description>Informe o valor pago via Cartão de Crédito no resgate. O valor deve corresponder ao montante efetivamente utilizado nesta forma de pagamento.</description>
+    <inlineHelpText>Informe o valor que o cliente pagou utilizando Cartão de Crédito.</inlineHelpText>
+    <label>Cartão de Crédito</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

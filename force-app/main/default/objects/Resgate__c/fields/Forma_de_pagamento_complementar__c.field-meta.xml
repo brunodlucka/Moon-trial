@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forma_de_pagamento_complementar__c</fullName>
+    <description>Seleção da forma de pagamento utilizada no resgate. É possível escolher um único valor ou uma combinação de dois valores no máximo.</description>
+    <inlineHelpText>Escolha a forma de pagamento do resgate. Você pode selecionar apenas uma opção ou no máximo duas opções combinadas.</inlineHelpText>
+    <label>Forma de pagamento complementar</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Cartão de Crédito</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Link de pagamento</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Link de pagamento</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Negociação Acionista</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Negociação Acionista</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Pagamento Direto ao Fornecedor</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Pagamento Direto ao Fornecedor</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Pix</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Pix</label>
+            </value>
+            <value>
+                <fullName>Cartão de Crédito + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Cartão de Crédito + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Crédito de Remarcação + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Crédito de Remarcação + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Crédito de Remarcação + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Crédito de Remarcação + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento</fullName>
+                <default>false</default>
+                <label>Link de pagamento</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Negociação Acionista</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Negociação Acionista</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Pagamento Direto ao Fornecedor</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Pagamento Direto ao Fornecedor</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Pix</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Pix</label>
+            </value>
+            <value>
+                <fullName>Link de pagamento + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Link de pagamento + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Negociação Acionista</fullName>
+                <default>false</default>
+                <label>Negociação Acionista</label>
+            </value>
+            <value>
+                <fullName>Negociação Acionista + Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Negociação Acionista + Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Negociação Acionista + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Negociação Acionista + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Negociação Acionista + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Negociação Acionista + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Pagamento Direto ao Fornecedor</fullName>
+                <default>false</default>
+                <label>Pagamento Direto ao Fornecedor</label>
+            </value>
+            <value>
+                <fullName>Pagamento Direto ao Fornecedor + Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Pagamento Direto ao Fornecedor + Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Pagamento Direto ao Fornecedor + Negociação Acionista</fullName>
+                <default>false</default>
+                <label>Pagamento Direto ao Fornecedor + Negociação Acionista</label>
+            </value>
+            <value>
+                <fullName>Pagamento Direto ao Fornecedor + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Pagamento Direto ao Fornecedor + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Pagamento Direto ao Fornecedor + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Pagamento Direto ao Fornecedor + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Pix</fullName>
+                <default>false</default>
+                <label>Pix</label>
+            </value>
+            <value>
+                <fullName>Pix + Crédito de Remarcação</fullName>
+                <default>false</default>
+                <label>Pix + Crédito de Remarcação</label>
+            </value>
+            <value>
+                <fullName>Pix + Negociação Acionista</fullName>
+                <default>false</default>
+                <label>Pix + Negociação Acionista</label>
+            </value>
+            <value>
+                <fullName>Pix + Pagamento Direto ao Fornecedor</fullName>
+                <default>false</default>
+                <label>Pix + Pagamento Direto ao Fornecedor</label>
+            </value>
+            <value>
+                <fullName>Pix + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Pix + Perda sobre vendas</label>
+            </value>
+            <value>
+                <fullName>Pix + Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Pix + Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Transferência Bancária</fullName>
+                <default>false</default>
+                <label>Transferência Bancária</label>
+            </value>
+            <value>
+                <fullName>Transferência Bancária + Perda sobre vendas</fullName>
+                <default>false</default>
+                <label>Transferência Bancária + Perda sobre vendas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

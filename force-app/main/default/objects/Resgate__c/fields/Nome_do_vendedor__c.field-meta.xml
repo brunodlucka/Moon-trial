@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nome_do_vendedor__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Campo utilizado para identificar o colaborador responsável pela venda</description>
+    <inlineHelpText>No campo Nome do Vendedor, informe o usuário do Salesforce vinculado à Empresa Montreal Viagens que realizou a venda.</inlineHelpText>
+    <label>Nome do vendedor</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Resgates</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

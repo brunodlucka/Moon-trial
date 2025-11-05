@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CriarItemDeResgate</fullName>
+    <availability>online</availability>
+    <description>US 9728 - Botão para gerar um item de resgate.</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Criar Item de Resgate</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/flow/ItemDeResgateScreenFlowCriaItemDeResgate?recordId={!Resgate__c.Id}&amp;retURL={!Resgate__c.Id}</url>
+</WebLink>
