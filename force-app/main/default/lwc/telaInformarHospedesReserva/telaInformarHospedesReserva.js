@@ -23,12 +23,54 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api checkin;
     @api checkout;
     @api quartosescolhidos = [];
+    /**
+     * 
+    */
     @track quartosComHospedes = [];
     @api idDoCaso;
     @api hospedes;
     @api mostrarDetalhesDoHotelOmnibees;
     @api informacoesResgateDiarias;
     @track informativos = [];
+
+    @track hospedesNaConta = [
+        {
+            Name: "Ana Souza",
+            DataNascimento: "1995-04-12",
+            Cpf: "123.456.789-00",
+            ContactId: "C005",
+            TelefoneContato: "11987654321"
+        },
+        {
+            Name: "Bruno Lima",
+            DataNascimento: null,
+            Cpf: null,
+            ContactId: "C001",
+            TelefoneContato: null
+        },
+        {
+            Name: "Carla Fernandes",
+            DataNascimento: "1989-11-25",
+            Cpf: "987.654.321-00",
+            ContactId: "C002",
+            TelefoneContato: null
+        },
+        {
+            Name: "Diego Martins",
+            DataNascimento: null,
+            Cpf: "111.222.333-44",
+            ContactId: "C004",
+            TelefoneContato: "21999998888"
+        },
+        {
+            Name: "Eduarda Silva",
+            DataNascimento: "2001-09-03",
+            Cpf: null,
+            ContactId: "C003",
+            TelefoneContato: null
+        }
+    ];
+
     modo = 2;
 
     possuiCrianca = false;
@@ -88,8 +130,11 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         
                     for (let i = 0; i < adultos; i++) {
                         let hospede = {
-                            Label : 'Hóspede',
-                            Name : ''
+                            Label : 'Nome Completo',
+                            Name : '',
+                            DataNascimento: null,
+                            Cpf: null,
+                            ContactId: null
                         }
         
                         hospedesArray.push(hospede);
@@ -99,9 +144,12 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         let Idade = cri.idade;
 
                         let hospede = {
-                            Label : `Hóspede (Criança - ${Idade} ${Idade == 1 ? 'ano' : 'anos'} de idade)`,
+                            Label : `Nome Completo (Criança - ${Idade} ${Idade === 1 ? 'ano' : 'anos'} de idade)`,
                             Name : '',
-                            Idade
+                            Idade,
+                            DataNascimento: null,
+                            Cpf: null,
+                            ContactId: null
                         }
         
                         hospedesArray.push(hospede);
@@ -132,6 +180,27 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             }
         });
     }
+
+    telefoneChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].TelefoneContato = valor;
+        // let user = this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index];
+        // console.log(`nome: ${user.Name} telefone: ${user.TelefoneContato} cpf: ${user.Cpf} dataNascimento: ${user.DataNascimento} contactId: ${user.ContactId}`)
+    }
+
+    cpfChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
+    }
+
+    dataNascimentoChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].DataNascimento = valor;
+    }
+
 
     verificarSePossuiCriancaNaReserva() {
         for (const quarto of this.quartosComHospedes) {
@@ -196,11 +265,14 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     }
 
     nomeHospedeChangeHandler(event) {
-        const quartoIndex = event.target.dataset.rootindex;
-        const tarifaIndex = event.target.dataset.parentindex;
-        const hospedeIndex = event.target.dataset.index;
-
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Name = event.target.value;
+        const { quartoIndex, tarifaIndex, hospedeIndex, selected } = event.detail;
+        const hospede = this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex];
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Name = selected.Name;
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].ContactId = selected.ContactId;
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Cpf = hospede.Cpf ? hospede.Cpf : selected.Cpf;
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].DataNascimento = hospede.DataNascimento ? hospede.DataNascimento : selected.DataNascimento;
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].TelefoneContato = hospede.TelefoneContato ? hospede.TelefoneContato :selected.TelefoneContato;
+        console.log(`nome: ${hospede.Name} telefone: ${hospede.TelefoneContato} cpf: ${hospede.Cpf} dataNascimento: ${hospede.DataNascimento} contactId: ${hospede.ContactId}`)
         this.validarCamposObrigatoriosPreenchidos();
     }
 
@@ -212,8 +284,13 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                 camposInvalidos.push(i);
             }
         });
+        this.template.querySelectorAll('input[type="text"]').forEach((e, i) => {
+            if (!e.checkValidity()) {
+                camposInvalidos.push(i);
+            }
+        });
 
-        this.template.querySelectorAll('input').forEach((e, i) => {
+        this.template.querySelectorAll('input[type="checkbox"]').forEach((e, i) => {
             if (!e.checked) {
                 camposInvalidos.push(i);
             }

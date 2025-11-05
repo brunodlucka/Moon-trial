@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<name>ApexClass</name>
+		<members>inputComSugestaoReserva</members>
+		<members>telaInformarHospedesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<version>63.0</version>
+	<version>65.0</version>
 </Package>
