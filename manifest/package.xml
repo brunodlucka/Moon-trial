@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCancelamentoInvoluntarioRetry</members>
-		<members>BatchCancelamentoInvoluntarioRetryTest</members>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Account.LayoutCompactoContaComunidade</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Account.Principal</members>
+		<name>RecordType</name>
 	</types>
 	<version>63.0</version>
 </Package>
