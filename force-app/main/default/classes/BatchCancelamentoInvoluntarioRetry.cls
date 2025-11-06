@@ -36,9 +36,11 @@ public class BatchCancelamentoInvoluntarioRetry implements Database.Batchable<sO
 
         update contas;
         update itens;
+
+        if (!this.eventList.isEmpty()) EventBus.publish(this.eventList);
     }
 
     public void finish(Database.BatchableContext bc) {
-        if (!this.eventList.isEmpty()) EventBus.publish(this.eventList);
+        System.debug('Batch Finalizado');        
     }
 }
