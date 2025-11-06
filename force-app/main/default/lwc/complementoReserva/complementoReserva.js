@@ -8,6 +8,7 @@ export default class ComplementoReserva extends LightningElement {
     @api dtCheckIn;
     @api dtProximoVencimento;
     @api valorConsumidoReserva;
+    valorTargetRecebimento;
 
     valorTotalComplemento;
     quantidadeMaximaParcelas;
@@ -20,6 +21,15 @@ export default class ComplementoReserva extends LightningElement {
     get textoDinamicoComplemento() {
         return `Selecione mais diárias do seu plano ou pague um adicional de <b style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>,<br>
                 que pode ser dividido em até <b style="color: red;">${this.quantidadeMaximaParcelas} ${this.quantidadeMaximaParcelas == 1 ? 'vez' : 'vezes'}</b>. Simule abaixo:`
+    }
+
+    get deveRenderizar(){
+        return (
+            this.valorTotalComplemento > this.valorTargetRecebimento && 
+            this.dtCheckIn > this.dtProximoVencimento
+        ) || (
+            this.valorTotalComplemento <= this.valorTargetRecebimento
+        )
     }
 
     @api limparComboDeParcelas(valorConsumido) {
@@ -38,11 +48,12 @@ export default class ComplementoReserva extends LightningElement {
         this.loadSpinner = true;
 
         let payload = this.montarPayloadController();
-
+        
         gerarInfoComplementoReserva({ payload })
         .then(response => {
             this.valorTotalComplemento = response.valorTotalComplemento;
             this.quantidadeMaximaParcelas = response.quantidadeMaximaParcelas;
+            this.valorTargetRecebimento = response.valorTargetRecebimento;
             
             if (response.quantidadeMaximaParcelas) {
                 this.gerarItensComboParcelas(1, response.quantidadeMaximaParcelas, response.valorTotalComplemento);
