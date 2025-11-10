@@ -193,7 +193,9 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__RenewalQuantity__c,
                 		SBQQ__Contract__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
-                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
+                        AssinaturaFutura__c,
+                        AssinaturaVigente__c
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c = 7 LIMIT 1];
     }
 
@@ -224,7 +226,9 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__RenewalQuantity__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
-                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
+                        AssinaturaFutura__c,
+                        AssinaturaVigente__c
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 LIMIT 1];
     }
 

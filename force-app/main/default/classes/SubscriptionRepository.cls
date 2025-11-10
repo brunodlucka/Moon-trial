@@ -266,6 +266,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Product__r.Valor_Maximo__c,
+        Vigencia__c,
         (
           SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
           FROM SBQQ__CoveredAssets__r
