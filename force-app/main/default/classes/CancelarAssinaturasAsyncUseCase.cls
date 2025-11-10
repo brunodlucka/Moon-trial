@@ -255,6 +255,7 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void realizarOperacoesVindi() {
+            if (this.casoCancelamento.Id_Fatura_Vindi__c != null) return; //Garante que clientes que chegaram a passar pela Vindi não sejam cobrados novamente em reprocessamentos.
             criarFaturaAvulsaVindi();
             finalizarDebitosPendentesVindi();
         }
@@ -526,6 +527,10 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void estornarDiarias(SBQQ__Subscription__c sub, Item_de_manutencao__c itemDeManutencao) {
+
+            System.debug('IM Recon::: ' + itemDeManutencao.ReconNum__c);
+
+            if (itemDeManutencao.ReconNum__c != null) return; //Garante que clientes que chegaram a passar pela Reconciliação não sejam reprocessados.
 
             System.debug('Executando método estornarDiarias');
 
