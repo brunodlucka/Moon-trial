@@ -60,7 +60,8 @@
                 TipoDeManutencao__c,
                 Cancelamento_Parcial_ou_Total__c,
                 MotivoPerdaoNoShow__c,
-                ValorDeMultaCobrado__c 
+                ValorDeMultaCobrado__c,
+                Id_Fatura_Vindi__c 
             FROM Case 
             WHERE Id = :idDoCaso
         ];
