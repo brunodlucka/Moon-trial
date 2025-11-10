@@ -3,6 +3,10 @@
 	<types>
 		<members>CancelarAssinaturasAsyncUseCase</members>
 		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>63.0</version>
