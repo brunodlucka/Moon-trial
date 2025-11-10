@@ -6,11 +6,11 @@
     <excludeButtons>CreateAccountChannel</excludeButtons>
     <excludeButtons>CreateCallList</excludeButtons>
     <excludeButtons>CreateSurveyInvitation</excludeButtons>
-    <excludeButtons>DataDotComAccountInsights</excludeButtons>
-    <excludeButtons>DataDotComClean</excludeButtons>
+    <excludeButtons>DataDotComCompanyHierarchy</excludeButtons>
     <excludeButtons>DisableCustomerPortalAccount</excludeButtons>
     <excludeButtons>DisablePartnerPortalAccount</excludeButtons>
     <excludeButtons>IncludeOffline</excludeButtons>
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
     <excludeButtons>PartnerScorecard</excludeButtons>
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
@@ -38,6 +38,10 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>ParentId</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>IDSAPFornecedor__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -320,7 +324,7 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
-        <fields>Status__c</fields>
+        <fields>Vigencia__c</fields>
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
         <fields>Valor_Mensal_da_Assinatura__c</fields>

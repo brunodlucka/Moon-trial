@@ -1,13 +1,97 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>ItemDeManutencaoRepository</members>
-		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>AssinaturaParaRenovacaoControllerTest</members>
+		<members>AssinaturaParaRenovacaoUseCase</members>
+		<members>ContractRepository</members>
+		<members>ContractRepositoryTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
+		<members>OrquestradorDiariasFuturasUseCase</members>
+		<members>OrquestradorDiariasFuturasUseCaseTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>QuotePickListsValues</members>
+		<members>QuotePickListsValuesTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>SBQQSubscriptionTriggerHandler</members>
+		<members>SalvarDadosReducaoDiariasController</members>
+		<members>SalvarDadosReducaoDiariasControllerTest</members>
+		<members>SubscriptionPickListsValues</members>
+		<members>SubscriptionPickListsValuesTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TelaDeResgateDiariasController</members>
+		<members>TelaDeResgateDiariasControllerTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>AprovarCotacaoEventHandler</members>
+		<members>RedistribuirAtivosFuturosEventHandler</members>
+		<members>SBQQSubscriptionTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Asset.Layout_Compacto_Ativo_Padr_o</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
+		<members>Asset.AtivoFuturo__c</members>
+		<members>Opportunity.Tipo_da_Oportunidade__c</members>
+		<members>RedistribuirAtivosFuturos__e.AssinaturaAtualId__c</members>
+		<members>RedistribuirAtivosFuturos__e.AssinaturaFuturaId__c</members>
+		<members>RedistribuirAtivosFuturos__e.NovaDataFim__c</members>
+		<members>RedistribuirAtivosFuturos__e.NovaDataInicio__c</members>
+		<members>SBQQ__Quote__c.AssinaturaDeOrigem__c</members>
+		<members>SBQQ__Quote__c.CotacaoFutura__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaFutura__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaVigente__c</members>
+		<members>SBQQ__Subscription__c.QuoteId__c</members>
+		<members>SBQQ__Subscription__c.Status__c</members>
+		<members>SBQQ__Subscription__c.Vigencia__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>telaDeResgateDiariasAceiteDiariasFuturas</members>
+		<members>telaDeResgateDiariasTabelaColunaStatus</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>RedistribuirAtivosFuturos__e</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Ativo_Padrao</members>
+		<members>Pagina_de_registro_Inscricao_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
+		<members>Inscricao_Subflow_Criacao_de_ativos</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>tabelaDeAssinaturas</members>
+		<members>telaDeResgateDiarias</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>63.0</version>
 </Package>

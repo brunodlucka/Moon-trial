@@ -43,6 +43,7 @@ public class OpportunityPickListsValues {
     public static final String UPGRADE_PLANO = 'Upgrade de Plano';
     public static final String ADESAO_DIARIAS = 'Adição de Diárias';
     public static final String ANTECIPACAO_RENOVACAO = 'Antecipação de renovação';
+    public static final String FUTURA = 'Futura';
     //Tipo da Oportunidade//
     
     //Tipo de Pendência//

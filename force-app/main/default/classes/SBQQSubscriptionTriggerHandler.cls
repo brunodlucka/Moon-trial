@@ -9,5 +9,11 @@ public class SBQQSubscriptionTriggerHandler {
 
     public void onBeforeUpdate() { }
 
-    public void onAfterInsert() { }
+    public void onBeforeInsert() {
+        new OrquestradorDiariasFuturasUseCase(newRecordList);
+    }
+
+    public void onAfterInsert() {
+        new OrquestradorDiariasFuturasUseCase(newRecordList,oldRecordMap).iniciar();
+    }
 }

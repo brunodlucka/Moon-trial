@@ -12,6 +12,7 @@ public class SBQQQuoteTriggerHandler {
         new AtualizarStageNameOportunidadeUseCase(newRecordList).executar();
         new AprovarCotacaoBonificacaoUseCase(oldRecordMap, newRecordList).executar();
         new ReducaoAssinaturaAsyncUseCase(oldRecordMap, newRecordList).executar();
+        new OrquestradorDiariasFuturasUseCase(newRecordList, oldRecordMap).executar();
     }
 
     public void onBeforeUpsert() {

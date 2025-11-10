@@ -29,6 +29,19 @@ table tr {
     display: none; 
 }
 
+.verde {
+    color: #2E5A3A !important;
+    font-weight: bold !important;
+}
+.amarelo {
+    color: #FDDE33 !important;
+    font-weight: bold !important;
+}
+.vermelho {
+    color: #C10025 !important;
+    font-weight: bold !important;
+}
+
 /* responsividade, manter sempre no final do CSS */
 
 @media (max-width: 320px) {

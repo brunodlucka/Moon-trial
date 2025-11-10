@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CotacaoFutura__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>01/10/2025 Junior Zandrowski: Campo criado para identificar uma cotação de assinatura futura.</description>
+    <label>Cotação Futura</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -84,6 +84,13 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+            <assignToReference>Registro_de_ativo_que_sera_criado.AtivoFuturo__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AtivoFuturo</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>Colecao_de_registros_de_ativos_que_serao_criados</assignToReference>
             <operator>Add</operator>
             <value>
@@ -268,7 +275,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>11/12/2024 - Leonardo Barão
+    <description>03/10/2025 - Junior Zandrowski
+Inclusão da flag AtivoFuturo__c
+
+11/12/2024 - Leonardo Barão
 Atualizando o Valor líquido diária do ativo com base no preço líquido unitário da assinatura.
 
 04/06/2024 - Leonardo Barão
@@ -277,6 +287,11 @@ Considerando os ativos com status &apos;Reservado&apos; na prorrogação da assi
 15/08/2023 - Léo Araujo
 Este fluxo é acionado por &quot;Inscrição - Flow - Depois Criar e Atualizar&quot; e tem a função de criar ativos sempre que uma assinatura for criada. Caso o cliente já tenha cumprido a carência, os ativos são criados com status &quot;Disponível&quot;. Caso contrário, os ativos são criados com status &quot;Indisponível&quot;. Além disso, caso a assinatura acionadora refira-se a uma renovação, os ativos renovados são prorrogados por mais 12 meses.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>AtivoFuturo</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!Record.Status__c}, &apos;Futura&apos;)</expression>
+    </formulas>
     <formulas>
         <name>Nome_do_ativo_que_sera_criado</name>
         <dataType>String</dataType>
