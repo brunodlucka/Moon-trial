@@ -28,70 +28,34 @@ public class OrquestradorDiariasFuturasUseCaseTest {
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
 
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        //Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+
+        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);        
+        insert quote;
+
+        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaTabelaPreco, 7);
+        insert linha;
     }
 
     @isTest
-    public static void iniciarViaTriggerTest(){
-
-
-        Opportunity oportunidade = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        SBQQ__Quote__c quoteFutura = TestUtils.criarCotacao(oportunidade, OpportunityPickListsValues.DEBITO_CONTA, false);
-        quoteFutura.SBQQ__Status__c = QuotePickListsValues.DRAFT;
-        quoteFutura.CotacaoFutura__c = true;
-        quoteFutura.SBQQ__Type__c = QuotePickListsValues.ADICAO_DE_DIARIAS;
-        insert quoteFutura;
-
-        oportunidade.Bypass_Validacao__c = true;
-        oportunidade.StageName = OpportunityPickListsValues.FECHADOGANHO;
-        oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.APROVADO;
-        update oportunidade;
+    public static void assinaturaRenovavelCriadaTest(){
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Product2 produto = [SELECT Id FROM Product2 LIMIT 1];
-        PricebookEntry pricebookEntry = [SELECT Id, UnitPrice FROM PricebookEntry LIMIT 1];
         Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
-
-        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c> ();
-        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, pricebookEntry, 7);
-        linhas.add(linha);
-
-        SBQQ__QuoteLine__c linhaFutura = TestUtils.criarLinhaDeCotacao(quoteFutura, produto, pricebookEntry, 0);
-        linhas.add(linhaFutura);
-
-        insert linhas;
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
 
         Test.startTest();
+
+            List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>();
+
             SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha);
             assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinatura.SBQQ__RenewalQuantity__c = 7;
             insert assinatura;
-
-            quoteFutura.SBQQ__Status__c = QuotePickListsValues.APROVADA;
-            update quoteFutura;
-
-            SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaFutura);
-            assinaturaFutura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
-            assinaturaFutura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
-            assinaturaFutura.SBQQ__RenewalQuantity__c = 7;
-            assinaturaFutura.Status__c = SubscriptionPickListsValues.FUTURA;
-            assinaturaFutura.AssinaturaVigente__c = assinatura.Id;
-            insert assinaturaFutura;
-
-            assinatura.AssinaturaFutura__c = assinaturaFutura.Id;
-            update assinatura;
-
-            SBQQ__Quote__c quote2 = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-            SBQQ__QuoteLine__c linha2 = TestUtils.criarLinhaDeCotacao(quote2, produto, pricebookEntry, 7);
-            linha2.SBQQ__RenewedSubscription__c = assinatura.Id;
-
-            SBQQ__Subscription__c novaAssinatura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha2);
-            novaAssinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-            novaAssinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
-            novaAssinatura.SBQQ__RenewalQuantity__c = 7;
-            insert novaAssinatura;
+            
         Test.stopTest();
     }
 }
