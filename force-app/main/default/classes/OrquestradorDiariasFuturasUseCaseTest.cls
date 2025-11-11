@@ -53,9 +53,14 @@ public class OrquestradorDiariasFuturasUseCaseTest {
         Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
 
         SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-
+        List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c> ();
         SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, pricebookEntry, 7);
-        insert linha;
+        linhas.add(linha);
+
+        SBQQ__QuoteLine__c linhaFutura = TestUtils.criarLinhaDeCotacao(quoteFutura, produto, pricebookEntry, 0);
+        linhas.add(linhaFutura);
+
+        insert linhas;
 
         Test.startTest();
             SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha);
@@ -67,7 +72,7 @@ public class OrquestradorDiariasFuturasUseCaseTest {
             quoteFutura.SBQQ__Status__c = QuotePickListsValues.APROVADA;
             update quoteFutura;
 
-            SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha);
+            SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaFutura);
             assinaturaFutura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
             assinaturaFutura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
             assinaturaFutura.SBQQ__RenewalQuantity__c = 7;
