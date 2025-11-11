@@ -34,6 +34,9 @@
 		<members>TelaDeResgateDiariasController</members>
 		<members>TelaDeResgateDiariasControllerTest</members>
 		<members>TestUtils</members>
+		<members>AprovarCotacaoEventHandlerTest</members>
+		<members>UpgradeAssinaturaSAPUseCaseTest</members>
+		<members>RedistribuirAtivosFuturosHandlerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
