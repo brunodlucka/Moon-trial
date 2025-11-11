@@ -210,7 +210,7 @@ public class GerarParcelaSAPUseCase {
         parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
-        parcela.U_MON_AssinaturaSF = assinatura != null ? assinatura.Name : null;
+        parcela.U_MON_AssinaturaSF = assinatura.Name;
         // String controlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
 
         // if (controlAccount.length() >= 9) {
