@@ -34,6 +34,8 @@
 		<members>TelaDeResgateDiariasController</members>
 		<members>TelaDeResgateDiariasControllerTest</members>
 		<members>TestUtils</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
