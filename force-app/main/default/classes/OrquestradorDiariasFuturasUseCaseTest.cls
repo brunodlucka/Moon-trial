@@ -58,4 +58,38 @@ public class OrquestradorDiariasFuturasUseCaseTest {
             
         Test.stopTest();
     }
+
+    @isTest
+    public static void assinaturaFuturaCriadaTest(){
+
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Product2 produto = [SELECT Id FROM Product2 LIMIT 1];
+        PricebookEntry pricebookEntry = [SELECT Id, UnitPrice FROM PricebookEntry LIMIT 1];
+        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
+        SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
+
+        SBQQ__Quote__c quoteFutura = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        quoteFutura.SBQQ__Status__c = QuotePickListsValues.DRAFT;
+        quoteFutura.CotacaoFutura__c = true;
+        quoteFutura.SBQQ__Type__c = QuotePickListsValues.ADICAO_DE_DIARIAS;
+        insert quoteFutura;
+
+        SBQQ__QuoteLine__c linhaFutura = TestUtils.criarLinhaDeCotacao(quoteFutura, produto, pricebookEntry, 0);
+        insert linhaFutura;
+
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+
+        Test.startTest();
+
+            SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaFutura);
+            assinaturaFutura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinaturaFutura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinaturaFutura.SBQQ__RenewalQuantity__c = 0;
+            assinaturaFutura.Status__c = SubscriptionPickListsValues.FUTURA;
+            assinaturaFutura.SBQQ__Quantity__c = 4;
+            assinaturaFutura.AssinaturaVigente__c = assinatura.Id;
+            insert assinaturaFutura;
+        Test.stopTest();
+        
+    }
 }
