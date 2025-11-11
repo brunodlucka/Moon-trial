@@ -53,10 +53,9 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
 
             if(subsParaProcessar.size() > 0){
                 processarSubs(subsParaProcessar);
-            }
-            if(assinaturasParaAtualizar.size() > 0){
-                update assinaturasParaAtualizar;
-            }
+            } 
+            if(assinaturasParaAtualizar.size() > 0) update assinaturasParaAtualizar;
+            
 
         } catch (Exception ex) {
             System.debug('OrquestradorDiariasFuturasUseCase [CATCH] --> ' + ex.getMessage());
@@ -73,14 +72,11 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
             List<Opportunity> oportunidadesParaAtualizar = new List<Opportunity>();
 
             for (SBQQ__Quote__c quote : newQuoteList) {
-                if (aprovouCotacaoFutura(quote)) {
-                    oportunidadesParaAtualizar.add(ganharOportunidade(quote));
-                }
+                if (aprovouCotacaoFutura(quote)) oportunidadesParaAtualizar.add(ganharOportunidade(quote));
             }
 
-            if(oportunidadesParaAtualizar.size() > 0) {
-                update oportunidadesParaAtualizar;
-            }
+            if(oportunidadesParaAtualizar.size() > 0) update oportunidadesParaAtualizar;
+            
 
         }catch(Exception e) {
             new Log().excecao(e);
@@ -208,8 +204,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
 
             if (assinaturaRenovada != null && subVigenteFuturaMap.containsKey(assinaturaRenovada)) {
 
-                SBQQ__Subscription__c subFutura = new SBQQ__Subscription__c();
-                subFutura.Id = subVigenteFuturaMap.get(assinaturaRenovada).Id;
+                SBQQ__Subscription__c subFutura = new SBQQ__Subscription__c(Id = subVigenteFuturaMap.get(assinaturaRenovada).Id);
                 subFutura.SBQQ__SubscriptionStartDate__c = sub.SBQQ__EndDate__c.addDays(1);
                 subFutura.SBQQ__SubscriptionEndDate__c = subFutura.SBQQ__SubscriptionStartDate__c.addYears(1).addDays(-1);
                 subFutura.AssinaturaVigente__c = sub.Id;
@@ -217,13 +212,9 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
 
                 System.debug('[OrquestradorDiariasFuturasUseCase] -> [processarSubs] -> [tratarSubsAdesao] -> [FOR TRES] -> IF subFutura -> ' + subFutura);
 
-                SBQQ__Subscription__c subAtual = new SBQQ__Subscription__c();
-                subAtual.Id = sub.Id;
-                subAtual.AssinaturaFutura__c = subFutura.Id;
-                subsParaAtualizar.add(subAtual);
+                subsParaAtualizar.add(new SBQQ__Subscription__c(Id = sub.Id, AssinaturaFutura__c = subFutura.Id));
 
-                Contract contratoParaAtualizar = new Contract();
-                contratoParaAtualizar.Id = subVigenteFuturaMap.get(assinaturaRenovada).SBQQ__Contract__c;
+                Contract contratoParaAtualizar = new Contract(Id = subVigenteFuturaMap.get(assinaturaRenovada).SBQQ__Contract__c);
                 contratoParaAtualizar.StartDate = subFutura.SBQQ__SubscriptionStartDate__c;
                 contratosParaAtualizar.add(contratoParaAtualizar);
                 
