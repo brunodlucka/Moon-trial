@@ -240,7 +240,10 @@ public without sharing class ConfirmarReservaController
                     AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
                     adulto.definirNome(hospedeDto.Name);
                     adulto.definirPrincipal(i == 0 && j == 0);
-                    if(hospedeDto.Cpf != null) adulto.definirCpf(hospedeDto.Cpf);
+                    if(hospedeDto.Cpf != null) {
+                        String tempCpf = hospedeDto.Cpf.replace('-', '').replace('/','').replace('.','');
+                        adulto.definirCpf(tempCpf.length() == 11 ? tempCpf : null);
+                    }
                     if(hospedeDto.DataNascimento != null) adulto.definirDataNascimento(hospedeDto.DataNascimento);
                     if(hospedeDto.TelefoneContato != null) adulto.definirTelefoneContato(hospedeDto.TelefoneContato);
 
