@@ -22,15 +22,15 @@
                 <ul class="slds-listbox slds-listbox_vertical" role="presentation">
                     <template for:each={searchResults} for:item="searchResult">
                         <li 
-                            key={searchResult.value} 
-                            data-value={searchResult.value} 
+                            key={searchResult.ContactId} 
+                            data-value={searchResult.ContactId} 
                             role="presentation" 
                             onclick={selectSearchResult} 
                             class="slds-listbox__item"
                             data-rootindex={quartoIndex}
                             data-parentindex={tarifaIndex}
                             data-index={hospedeIndex}
-                            data-name={searchResult.label}
+                            data-name={searchResult.Name}
                         >
                             <div 
                                 class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
@@ -39,9 +39,9 @@
                                 <span class="slds-media__body">
                                     <span 
                                         class="slds-truncate" 
-                                        title={searchResult.label}
+                                        title={searchResult.Name}
                                     >
-                                        {searchResult.label}
+                                        {searchResult.Name}
                                     </span>
                                 </span>
                             </div>

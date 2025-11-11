@@ -93,4 +93,59 @@ public class TelaDeResgateDiariasControllerTest
         System.assertEquals(10, output.listaAssinaturas[0].diariasDisponiveis, 'A qtd de ativos é diferente de 10.');
         System.assertEquals('Básico Duplo', output.listaAssinaturas[0].nomeProduto, 'O Produto não é Básico Duplo');
     } 
+    @isTest
+    static void sucessoObterHospedesNaContaTest() {
+        // Obtém o caso e dados criados no TestSetup
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        Resgate__c resgate = [SELECT Id FROM Resgate__c WHERE Caso__c = :caso.Id LIMIT 1];
+
+        // CPFs válidos segundo o cálculo oficial (não geram erro de validação)
+        String cpfValido1 = '11144477735';
+        String cpfValido2 = '98765432100';
+
+        // Cria hóspedes
+        Hospede__c hospedeCompleto = new Hospede__c(
+            Name = 'João da Silva',
+            CPF__c = cpfValido1,
+            Data_de_Nascimento__c = Date.newInstance(1990, 5, 20),
+            Telefone_Contato__c = '11999999999',
+            Resgate__c = resgate.Id
+        );
+
+        // Mesmo nome, menos dados (para testar substituição)
+        Hospede__c hospedeIncompleto = new Hospede__c(
+            Name = 'João da Silva',
+            Resgate__c = resgate.Id
+        );
+
+        Hospede__c hospedeOutro = new Hospede__c(
+            Name = 'Maria Souza',
+            CPF__c = cpfValido2,
+            Telefone_Contato__c = '11888888888',
+            Resgate__c = resgate.Id
+        );
+
+        insert new List<Hospede__c>{ hospedeCompleto, hospedeIncompleto, hospedeOutro };
+
+        Test.startTest();
+        List<TelaDeResgateDiariasController.HospedesDaConta> resultado = TelaDeResgateDiariasController.obterHospedesNaConta(caso.Id);
+        Test.stopTest();
+
+        System.assertNotEquals(0, resultado.size(), 'Deve retornar hóspedes');
+        System.assertEquals(2, resultado.size(), 'Deve retornar apenas dois hóspedes únicos (João e Maria)');
+
+        TelaDeResgateDiariasController.HospedesDaConta joao = null;
+        TelaDeResgateDiariasController.HospedesDaConta maria = null;
+        for (TelaDeResgateDiariasController.HospedesDaConta h : resultado) {
+            if (h.Name == 'João da Silva') joao = h;
+            if (h.Name == 'Maria Souza') maria = h;
+        }
+
+        Assert.isNotNull(joao, 'Deve retornar João da Silva');
+        System.assertEquals(cpfValido1, joao.Cpf, 'Deve ser o João com CPF válido preenchido');
+        System.assertEquals('11999999999', joao.TelefoneContato, 'Deve ser o João com telefone preenchido');
+
+        Assert.isNotNull(maria, 'Deve retornar Maria Souza');
+        System.assertEquals(cpfValido2, maria.Cpf, 'CPF da Maria deve estar correto e válido');
+    }
 }

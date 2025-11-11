@@ -1,4 +1,4 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -15,6 +15,7 @@ import msgInformarHospedesReservaMensagemNaoPodeAlterar from'@salesforce/label/c
 import msgInformarHospedesReservaMensagemAlterarGratis from'@salesforce/label/c.msgInformarHospedesReservaMensagemAlterarGratis';
 import termosInformarHospedesReserva from'@salesforce/label/c.termosInformarHospedesReserva';
 import termosCriancaInformarHospedesReserva from'@salesforce/label/c.termosCriancaInformarHospedesReserva';
+import obterHospedesNaConta from '@salesforce/apex/TelaDeResgateDiariasController.obterHospedesNaConta';
 
 export default class TelaInformarHospedesReserva extends LightningElement {
     @api hotel = {};
@@ -32,44 +33,18 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api mostrarDetalhesDoHotelOmnibees;
     @api informacoesResgateDiarias;
     @track informativos = [];
+    @track hospedesNaConta = [];
 
-    @track hospedesNaConta = [
-        {
-            Name: "Ana Souza",
-            DataNascimento: "1995-04-12",
-            Cpf: "123.456.789-00",
-            ContactId: "C005",
-            TelefoneContato: "11987654321"
-        },
-        {
-            Name: "Bruno Lima",
-            DataNascimento: null,
-            Cpf: null,
-            ContactId: "C001",
-            TelefoneContato: null
-        },
-        {
-            Name: "Carla Fernandes",
-            DataNascimento: "1989-11-25",
-            Cpf: "987.654.321-00",
-            ContactId: "C002",
-            TelefoneContato: null
-        },
-        {
-            Name: "Diego Martins",
-            DataNascimento: null,
-            Cpf: "111.222.333-44",
-            ContactId: "C004",
-            TelefoneContato: "21999998888"
-        },
-        {
-            Name: "Eduarda Silva",
-            DataNascimento: "2001-09-03",
-            Cpf: null,
-            ContactId: "C003",
-            TelefoneContato: null
-        }
-    ];
+    
+    // @track hospedesNaConta = [
+        //     {
+            //         Name: "Ana Souza",
+            //         DataNascimento: "1995-04-12",
+            //         Cpf: "123.456.789-00",
+    //         ContactId: "C005",
+    //         TelefoneContato: "11987654321"
+    //     },
+    // ];
 
     modo = 2;
 
@@ -93,8 +68,9 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         this.inicializarObjetoPrincipal();
         this.verificarSePossuiCriancaNaReserva();
         this.obterInformativos();
-
+        
         Promise.all([
+            this.carregarHospedes(),
             loadScript(this, jQueryV2)
         ]).then(() => {
             Promise.all([
@@ -102,14 +78,48 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             ])
         })     
     }
-
+    
     renderedCallback() { 
         this.definirBordaEntreColunas();
+        console.log(this.idDoCaso);
+        // console.log(JSON.parse(JSON.stringify(this.hospedes)));
+
 
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
     }
+
+    validateCpf(cpfInput) {
+        const cpf = (cpfInput.value || '').replace(/\D/g, '');
+        if(cpf.length === 0){
+            cpfInput.setCustomValidity('');
+            cpfInput.reportValidity();
+            return true;
+        }
+        if (cpf.length !== 11 || /^(.)\1+$/.test(cpf)) {
+            cpfInput.setCustomValidity('CPF inválido');
+            cpfInput.reportValidity();
+            return false;
+        }
+
+        const calcDigito = (base) => {
+            let soma = 0;
+            for (let i = 0; i < base; i++) soma += parseInt(cpf[i],10) * (base + 1 - i);
+            const resto = soma % 11;
+            return resto < 2 ? 0 : 11 - resto;
+        };
+
+        const digito1 = calcDigito(9);
+        const digito2 = calcDigito(10);
+
+        const valido = digito1 === parseInt(cpf[9],10) && digito2 === parseInt(cpf[10],10);
+
+        cpfInput.setCustomValidity(valido ? '' : 'CPF inválido');
+        cpfInput.reportValidity();
+        return valido;
+    }
+
 
     posicionarComponenteNaTela() {
         const topo = this.template.querySelector('[data-id="dados-Reserva"]');
@@ -180,6 +190,25 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             }
         });
     }
+    async carregarHospedes() {
+        if (!this.idDoCaso) {
+            console.warn('idDoCaso não definido ainda');
+            return;
+        }
+
+        try {
+            const data = await obterHospedesNaConta({ caseId: this.idDoCaso });
+            if (data && data.length > 0) {
+                console.log(JSON.parse(JSON.stringify(data)));
+                this.hospedesNaConta = data;
+            } else {
+                this.hospedesNaConta = [];
+            }
+        } catch (error) {
+            console.error('Erro ao buscar hóspedes:', error);
+        }
+    }
+
 
     telefoneChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
@@ -192,6 +221,10 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     cpfChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
+        if(valor.length > 0){
+            const isValid = this.validateCpf(event.target);
+            event.target.setCustomValidity(isValid?'':'CPF inválido');
+        }
         this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
     }
 
@@ -267,17 +300,22 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     nomeHospedeChangeHandler(event) {
         const { quartoIndex, tarifaIndex, hospedeIndex, selected } = event.detail;
         const hospede = this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex];
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Name = selected.Name;
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].ContactId = selected.ContactId;
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Cpf = hospede.Cpf ? hospede.Cpf : selected.Cpf;
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].DataNascimento = hospede.DataNascimento ? hospede.DataNascimento : selected.DataNascimento;
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].TelefoneContato = hospede.TelefoneContato ? hospede.TelefoneContato :selected.TelefoneContato;
-        console.log(`nome: ${hospede.Name} telefone: ${hospede.TelefoneContato} cpf: ${hospede.Cpf} dataNascimento: ${hospede.DataNascimento} contactId: ${hospede.ContactId}`)
+        hospede.Name = selected.Name;
+        hospede.ContactId = selected.ContactId;
+        hospede.Cpf = hospede.Cpf ? hospede.Cpf : selected.Cpf;
+        hospede.DataNascimento = hospede.DataNascimento ? hospede.DataNascimento : selected.DataNascimento;
+        hospede.TelefoneContato = hospede.TelefoneContato ? hospede.TelefoneContato :selected.TelefoneContato;
+        this.quartosComHospedes = [...this.quartosComHospedes];
         this.validarCamposObrigatoriosPreenchidos();
     }
 
     validarCamposObrigatoriosPreenchidos() {
         let camposInvalidos = [];
+        const input = this.template.querySelector('[data-id="cpf"]');
+        if(!this.validateCpf(input)){
+            camposInvalidos.push(2);
+        }
+
         
         this.template.querySelectorAll('lightning-input').forEach((e, i) => {
             if (!e.checkValidity()) {

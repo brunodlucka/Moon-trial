@@ -181,8 +181,9 @@ public class ConfirmarReservaControllerTest
     static void testValidarReservaQuartoIndisponivel() 
     {
         String retornoReserva;
+        Account conta = [SELECT Id,Id_Vindi__c FROM Account LIMIT 1];
 
-        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso());
+        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso(conta.Id_Vindi__c));
 
         ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
 
@@ -197,12 +198,12 @@ public class ConfirmarReservaControllerTest
     static void testValidarReservaPortalUser() 
     {
         Contact contato = [SELECT Id, AccountId FROM Contact LIMIT 1];
-        Account conta = [SELECT Id FROM Account LIMIT 1];
+        Account conta = [SELECT Id,Id_Vindi__c FROM Account LIMIT 1];
         User usuarioPortal = TestUtils.criarUsuarioPortal(conta, contato, true);
 
         String retornoReserva;
 
-        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso());
+        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso(conta.Id_Vindi__c));
 
         ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
 

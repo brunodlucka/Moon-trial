@@ -164,6 +164,8 @@ public class MarcarReservaOmnibeesUseCaseTest {
         AdultoNomeadoOmnibees adulto1 = new AdultoNomeadoOmnibees();
         adulto1.definirPrincipal(true);
         adulto1.definirNome('Kratos');
+        adulto1.definirDataNascimento(Date.today().addYears(-18));
+        adulto1.definirCpf('45847961901');
         hospedesNomeados.adultos.add(adulto1);
 
         AdultoNomeadoOmnibees adulto2 = new AdultoNomeadoOmnibees();
@@ -174,6 +176,8 @@ public class MarcarReservaOmnibeesUseCaseTest {
         CriancaNomeadaOmnibees crianca1 = new CriancaNomeadaOmnibees();
         crianca1.definirNome('Atreus');
         crianca1.definirIdade(8);
+        crianca1.definirDataNascimento(Date.today().addYears(-10));
+        crianca1.definirCpf('45847961901');
         hospedesNomeados.criancas.add(crianca1);
 
         CriancaNomeadaOmnibees crianca2 = new CriancaNomeadaOmnibees();
