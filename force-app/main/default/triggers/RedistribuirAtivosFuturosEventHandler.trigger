@@ -39,8 +39,8 @@ trigger RedistribuirAtivosFuturosEventHandler on RedistribuirAtivosFuturos__e (a
             System.debug('chave --> ' + chave);
             System.debug('novasDatasMap --> ' + novasDatasMap);
 
-            ativo.Data_Validade_Inicio__c = novasDatasMap.get(chave).get('inicio');
-            ativo.Data_Validade_Fim__c = novasDatasMap.get(chave).get('fim');
+            ativo.Data_Validade_Inicio__c = novasDatasMap.get(chave)?.get('inicio');
+            ativo.Data_Validade_Fim__c = novasDatasMap.get(chave)?.get('fim');
 
             ativosParaAtualizar.add(ativo);
 

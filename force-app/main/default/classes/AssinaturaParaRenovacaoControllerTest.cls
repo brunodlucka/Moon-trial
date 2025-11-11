@@ -41,8 +41,14 @@ public class AssinaturaParaRenovacaoControllerTest {
         linhaCotacaoProdutoAtual.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linhaCotacaoProdutoAtual;
 
+        SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
+        assinaturaFutura.SBQQ__RenewalQuantity__c = 0;
+        assinaturaFutura.Status__c = SubscriptionPickListsValues.FUTURA;
+        insert assinaturaFutura;
+
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
         assinaturaAtual.SBQQ__RenewalQuantity__c = RENEW_QUANTITY_7;
+        assinaturaAtual.AssinaturaFutura__c = assinaturaFutura.Id;
         insert assinaturaAtual;
 
         SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
@@ -229,7 +235,7 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
                         AssinaturaFutura__c,
                         AssinaturaVigente__c
-                FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 LIMIT 1];
+                FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 AND Status__c != :SubscriptionPickListsValues.FUTURA LIMIT 1];
     }
 
 }
