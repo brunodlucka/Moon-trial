@@ -7,6 +7,8 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
 
     List<Id> subsParaProcessar;
 
+    public OrquestradorDiariasFuturasUseCase(){}
+
     public OrquestradorDiariasFuturasUseCase(List<SBQQ__Subscription__c> newRecordList) {
         this.newRecordList = newRecordList;
         tratarSubFutura();
@@ -92,6 +94,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
             && this.oldQuoteMap.get(quote.Id).SBQQ__Status__c == QuotePickListsValues.DRAFT;
     }
 
+    @TestVisible
     private Opportunity ganharOportunidade(SBQQ__Quote__c quote) {
 
         Opportunity oportunidade = new Opportunity();
@@ -130,11 +133,13 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
 
         System.debug('[OrquestradorDiariasFuturasUseCase] -> [tipoDeCotacaoValida] -> sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c ' + sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c);
 
-        return (sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.ADESAO || 
+        return (
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.ADICAO_DE_DIARIAS ||
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.RENOVACAO ||
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.REATIVACAO ||
-                sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.RENEWAL);
+                sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.RENEWAL ||
+                sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.ADESAO
+               );
     }
 
     private static void tratarSubsAdesao(List<SBQQ__Subscription__c> subsParaProcessar){

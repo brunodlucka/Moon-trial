@@ -28,8 +28,6 @@ public class OrquestradorDiariasFuturasUseCaseTest {
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
 
-        //Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
-
         SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);        
         insert quote;
 
@@ -91,5 +89,20 @@ public class OrquestradorDiariasFuturasUseCaseTest {
             insert assinaturaFutura;
         Test.stopTest();
         
+    }
+
+    @isTest
+    public static void ganharOportunidadeTest(){
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Opportunity oportunidade = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        quote.SBQQ__Opportunity2__c = oportunidade.Id;
+        update quote;
+
+        Test.startTest();
+            Opportunity oportunidadeAtualizada = new OrquestradorDiariasFuturasUseCase().ganharOportunidade(quote);
+        Test.stopTest();
+
+
     }
 }
