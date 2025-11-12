@@ -15,5 +15,19 @@ public class CupomRepositoryTest {
 
         Assert.isNotNull(cupomRetornado);
     }
-    
+
+        @isTest
+        public static void deveRetornarCupomPorNomeTest() {
+            Cupom__c cupom = new Cupom__c();
+            cupom.Name = 'CUPOM_TESTE';
+            cupom.Qntde_desconto__c = 20;
+            insert cupom;
+
+            Test.startTest();
+            List<Cupom__c> cupons = CupomRepository.obterCupomPorNome('CUPOM_TESTE');
+            Test.stopTest();
+
+            Assert.isTrue(cupons.size() > 0);
+            Assert.areEqual('CUPOM_TESTE', cupons[0].Name);
+        }
 }
