@@ -15,6 +15,7 @@ public class AssinaturaMontrealUseCaseTest {
         update standardPricebook;
     }
 
+
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
 
