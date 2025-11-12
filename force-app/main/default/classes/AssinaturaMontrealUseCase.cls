@@ -227,10 +227,9 @@ global class AssinaturaMontrealUseCase {
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
         oportunidade.Pricebook2Id = standardPricebookId;
         preencherDadosDeOrigem(oportunidade,assinaturaRequest);
-        // Novos campos para forma de pagamento
         if (assinaturaRequest.FormaPagamento != null) {
             oportunidade.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
-            // Lógica recorrência e parcelas
+            
                 if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
                     oportunidade.Recorrencia__c = 'Anual - Cartão de crédito';
                     oportunidade.Parcelamento__c = String.valueOf(assinaturaRequest.FormaPagamento.Parcelas);
@@ -270,7 +269,6 @@ global class AssinaturaMontrealUseCase {
         cotacao.Cliente_deseja_ser_fidelizado__c = true;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
-        // Novos campos para forma de pagamento
         if (assinaturaRequest.FormaPagamento != null) {
             cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
         }
@@ -278,7 +276,6 @@ global class AssinaturaMontrealUseCase {
         return cotacao;
     }
 
-    // Mapeia o enumerador para o texto do campo Forma_de_Pagamento__c
     private String mapFormaPagamentoEnum(Integer tipoPagamento) {
         switch on tipoPagamento {
             when 0 { return 'Cartão de Crédito - Recorrência'; }
