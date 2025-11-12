@@ -11,6 +11,11 @@
         <valueSetDefinition>
             <sorted>true</sorted>
             <value>
+                <fullName>Categoria Nova</fullName>
+                <default>false</default>
+                <label>Categoria Nova</label>
+            </value>
+            <value>
                 <fullName>Contrato Novo</fullName>
                 <default>false</default>
                 <label>Contrato Novo</label>
@@ -24,6 +29,11 @@
                 <fullName>Prorrogação</fullName>
                 <default>false</default>
                 <label>Prorrogação</label>
+            </value>
+            <value>
+                <fullName>Reativação</fullName>
+                <default>false</default>
+                <label>Reativação</label>
             </value>
             <value>
                 <fullName>Renovação</fullName>
