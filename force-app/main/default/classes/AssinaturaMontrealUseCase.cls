@@ -310,47 +310,34 @@ global class AssinaturaMontrealUseCase {
         return null;
     }
 
-    // Valida se o cupom é permitido para o produto
     private Boolean cupomValidoParaProduto(String idCupom, String idProduto) {
-        System.debug('cupomValidoParaProduto - idCupom: ' + idCupom);
-        System.debug('cupomValidoParaProduto - idProduto: ' + idProduto);
         if (idCupom == null || idProduto == null) {
-            System.debug('cupomValidoParaProduto - idCupom ou idProduto nulo, retorna true');
-            return true; // Se não tem cupom, não bloqueia
+            return true; 
         }
         Cupom__c cupom = cupomRepo.obterCupomPorId(idCupom);
-        System.debug('cupomValidoParaProduto - cupom: ' + cupom);
         if (cupom == null || cupom.ProdutosPermitidos__c == null) {
-            System.debug('cupomValidoParaProduto - cupom nulo ou ProdutosPermitidos__c nulo, retorna true');
             return true;
         }
-        // Aceita vírgula ou ponto e vírgula como separador
-        List<String> produtosPermitidos = cupom.ProdutosPermitidos__c.split(',|;');
-        System.debug('cupomValidoParaProduto - produtosPermitidos: ' + produtosPermitidos);
+        List<String> produtosPermitidos = new List<String>();
+        if (cupom.ProdutosPermitidos__c != null) {
+            produtosPermitidos = cupom.ProdutosPermitidos__c.split(',|;');
+        }
         String nomeProduto = obterNomeProdutoPorId(idProduto);
-        System.debug('cupomValidoParaProduto - nomeProduto: ' + nomeProduto);
         for (String nome : produtosPermitidos) {
-            System.debug('cupomValidoParaProduto - nome do produto permitido: ' + nome);
             if (nome.trim() == null || nome.trim() == '') continue;
             if (nome.trim().toLowerCase() == nomeProduto.trim().toLowerCase()) {
-                System.debug('cupomValidoParaProduto - produto permitido encontrado, retorna true');
                 return true;
             }
         }
-        System.debug('cupomValidoParaProduto - produto não permitido, retorna false');
         return false;
     }
 
-    // Busca o nome do produto pelo Id
     private String obterNomeProdutoPorId(String idProduto) {
         if (idProduto == null) return '';
-        // Ajuste para buscar o nome do produto pelo Id
-        // Exemplo: Product2 prod = [SELECT Name FROM Product2 WHERE Id = :idProduto LIMIT 1];
         try {
             Product2 prod = [SELECT Name FROM Product2 WHERE Id = :idProduto LIMIT 1];
             return prod.Name;
         } catch (Exception e) {
-            System.debug('obterNomeProdutoPorId - erro ao buscar produto: ' + e.getMessage());
             return '';
         }
     }
