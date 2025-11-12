@@ -1,0 +1,54 @@
+<template>
+    <div class="slds-form-element">
+        <div class="slds-form-element__control">
+            <input 
+                type="text" 
+                class="slds-input" 
+                oninput={search}
+                onclick={stopPropagation}
+                onfocus={showPickListOptions}
+                value={selectedValue}
+                data-rootindex={quartoIndex}
+                data-parentindex={tarifaIndex}
+                data-index={hospedeIndex}
+                required
+            />
+
+            <div 
+                if:true={searchResults}
+                class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                role="listbox"
+            >
+                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                    <template for:each={searchResults} for:item="searchResult">
+                        <li 
+                            key={searchResult.ContactId} 
+                            data-value={searchResult.ContactId} 
+                            role="presentation" 
+                            onclick={selectSearchResult} 
+                            class="slds-listbox__item"
+                            data-rootindex={quartoIndex}
+                            data-parentindex={tarifaIndex}
+                            data-index={hospedeIndex}
+                            data-name={searchResult.Name}
+                        >
+                            <div 
+                                class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                role="option"
+                            >
+                                <span class="slds-media__body">
+                                    <span 
+                                        class="slds-truncate" 
+                                        title={searchResult.Name}
+                                    >
+                                        {searchResult.Name}
+                                    </span>
+                                </span>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </div> 
+        </div>
+    </div>
+</template>

@@ -10,7 +10,13 @@ public class HospedeFactory
         hospede.Quarto__c = entrada.obterQuarto();
         hospede.Resgate__c = entrada.obterIdDoResgate();
         hospede.Item_de_resgate__c = entrada.obterIdQuartoItemResgate();
-		hospede.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
+        hospede.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
+
+        // Novos campos
+        hospede.CPF__c = entrada.obterCpf();
+        hospede.Telefone_Contato__c = entrada.obterTelefone();
+        hospede.Data_de_Nascimento__c = entrada.obterDataNascimento();
+
         return hospede;
     }
 
@@ -25,6 +31,11 @@ public class HospedeFactory
         private Id idTipoRegistro;
         private Id RecordTypeId;
 
+        // Novos campos
+        private String cpf;
+        private String telefone;
+        private Date dataNascimento;
+
         public void definirIdDoResgate(Id idDoResgate){
             this.idDoResgate = idDoResgate;
         }
@@ -37,7 +48,7 @@ public class HospedeFactory
             this.tipo = 'Criança';
         }
         
-        public void definirTipoRegistroReserva () {
+        public void definirTipoRegistroReserva() {
             this.RecordTypeId = HospedeTipoDeRegistro.RESERVA;
         }
 
@@ -87,6 +98,31 @@ public class HospedeFactory
         
         private Id obterIdQuartoItemResgate(){
             return idQuartoItemResgate;
+        }
+
+        // Métodos dos novos campos
+        public void definirCpf(String cpf){
+            this.cpf = cpf;
+        }
+
+        public void definirTelefone(String telefone){
+            this.telefone = telefone;
+        }
+
+        public void definirDataNascimento(Date dataNascimento){
+            this.dataNascimento = dataNascimento;
+        }
+
+        private String obterCpf(){
+            return cpf;
+        }
+
+        private String obterTelefone(){
+            return telefone;
+        }
+
+        private Date obterDataNascimento(){
+            return dataNascimento;
         }
     }
 }

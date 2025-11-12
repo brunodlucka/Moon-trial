@@ -240,11 +240,25 @@ public without sharing class ConfirmarReservaController
                     AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
                     adulto.definirNome(hospedeDto.Name);
                     adulto.definirPrincipal(i == 0 && j == 0);
+                    if(hospedeDto.Cpf != null) {
+                        String tempCpf = hospedeDto.Cpf.replace('-', '').replace('/','').replace('.','');
+                        adulto.definirCpf(tempCpf.length() == 11 ? tempCpf : null);
+                    }
+                    if(hospedeDto.DataNascimento != null) adulto.definirDataNascimento(hospedeDto.DataNascimento);
+                    if(hospedeDto.TelefoneContato != null) adulto.definirTelefoneContato(hospedeDto.TelefoneContato);
+
                     hospedesNomeados.adultos.add(adulto);
                 } else {
                     CriancaNomeadaOmnibees crianca = new CriancaNomeadaOmnibees();
                     crianca.definirNome(hospedeDto.Name);
                     crianca.definirIdade(hospedeDto.Idade);
+                    if(hospedeDto.Cpf != null) {
+                        String tempCpf = hospedeDto.Cpf.replace('-', '').replace('/','').replace('.','');
+                        crianca.definirCpf(tempCpf.length() == 11 ? tempCpf : null);
+                    }
+                    if(hospedeDto.DataNascimento != null) crianca.definirDataNascimento(hospedeDto.DataNascimento);
+                    if(hospedeDto.TelefoneContato != null) crianca.definirTelefoneContato(hospedeDto.TelefoneContato);
+
                     hospedesNomeados.criancas.add(crianca);
                 }
             }
@@ -358,6 +372,9 @@ public without sharing class ConfirmarReservaController
     public class HospedeDTO {
         @AuraEnabled public String Name { get; set; }
         @AuraEnabled public Integer Idade { get; set; }
+        @AuraEnabled public String TelefoneContato { get; set; }
+        @AuraEnabled public Date DataNascimento { get; set; }
+        @AuraEnabled public String Cpf { get; set; }
     }
 
     public class QuartosEscolhidosDTO

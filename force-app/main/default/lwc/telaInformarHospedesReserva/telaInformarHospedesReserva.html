@@ -226,12 +226,68 @@
                                                             </div>
                                                             <br>
                                                             <template for:each={tarifa.hospedes} for:item="hospede" for:index="hospedeIndex">
-                                                                <li key={hospede} class="slds-size_12-of-12 slds-grid slds-wrap" >
-                                                                    <lightning-layout-item size="12" class="inputNome slds-p-bottom_x-small">
+                                                                <li key={hospede} class="slds-grid slds-wrap slds-gutters slds-p-bottom_small">
+
+                                                                    <!-- Nome -->
+                                                                    <lightning-layout-item size="3" class="slds-p-bottom_x-small slds-var-m-right_small slds-var-m-left_small">
                                                                         <legend class="slds-form-element__legend slds-form-element__label">
-                                                                            <abbr class="slds-required" title="required">* </abbr>{hospede.Label}</legend>
-                                                                        <lightning-input type="text" variant="label-hidden" onkeyup={nomeHospedeChangeHandler}
-                                                                            data-rootindex={quartoIndex} data-parentindex={tarifaIndex} data-index={hospedeIndex} required></lightning-input>
+                                                                            <abbr class="slds-required" title="required">* </abbr>{hospede.Label}
+                                                                        </legend>
+                                                                        <c-input-com-sugestao-reserva 
+                                                                            quarto-index={quartoIndex}
+                                                                            tarifa-index={tarifaIndex}
+                                                                            onhospedechange={nomeHospedeChangeHandler}
+                                                                            hospede-index={hospedeIndex}
+                                                                            hospedes-na-conta={hospedesNaConta}>
+                                                                        </c-input-com-sugestao-reserva>
+                                                                    </lightning-layout-item>
+
+                                                                    <!-- Telefone -->
+                                                                    <lightning-layout-item size="3" class="slds-p-bottom_x-small slds-var-m-right_small">
+                                                                        <legend class="slds-form-element__legend slds-form-element__label">
+                                                                            Telefone
+                                                                        </legend>
+                                                                        <lightning-input 
+                                                                            type="tel" 
+                                                                            value={hospede.TelefoneContato}
+                                                                            data-rootindex={quartoIndex}
+                                                                            data-parentindex={tarifaIndex}
+                                                                            data-index={hospedeIndex}
+                                                                            onchange={telefoneChangeHandler}>
+                                                                        </lightning-input>
+                                                                    </lightning-layout-item>
+
+                                                                    <!-- CPF -->
+                                                                    <lightning-layout-item size="3" class="slds-p-bottom_x-small slds-var-m-right_small">
+                                                                        <legend class="slds-form-element__legend slds-form-element__label">
+                                                                            CPF
+                                                                        </legend>
+                                                                        <lightning-input 
+                                                                            type="text" 
+                                                                            value={hospede.Cpf}
+                                                                            data-rootindex={quartoIndex}
+                                                                            data-parentindex={tarifaIndex}
+                                                                            data-index={hospedeIndex}
+                                                                            data-id="cpf"
+                                                                            onchange={cpfChangeHandler}>
+                                                                        </lightning-input>
+                                                                    </lightning-layout-item>
+
+                                                                    <!-- Data de Nascimento -->
+                                                                    <lightning-layout-item size="2" class="slds-p-bottom_x-small">
+                                                                        <legend class="slds-form-element__legend slds-form-element__label">
+                                                                            Data de Nascimento
+                                                                        </legend>
+                                                                        <lightning-input 
+                                                                            type="date" 
+                                                                            label="Data de Nascimento"
+                                                                            value={hospede.DataNascimento}
+                                                                            variant="label-hidden"
+                                                                            data-rootindex={quartoIndex}
+                                                                            data-parentindex={tarifaIndex}
+                                                                            data-index={hospedeIndex}
+                                                                            onchange={dataNascimentoChangeHandler}>
+                                                                        </lightning-input>
                                                                     </lightning-layout-item>
                                                                 </li>
                                                             </template>

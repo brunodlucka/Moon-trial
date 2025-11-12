@@ -1,13 +1,43 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>CancelarAssinaturasAsyncUseCase</members>
-		<members>CancelarAssinaturasAsyncUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>ItemDeManutencaoRepository</members>
-		<members>ItemDeManutencaoRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<version>63.0</version>
+    <types>
+        <members>CasePickListsValuesTest</members>
+        <members>AdultoNomeadoOmnibees</members>
+        <members>ConfirmarReservaController</members>
+        <members>ConfirmarReservaControllerTest</members>
+        <members>CriancaNomeadaOmnibees</members>
+        <members>HospedeFactory</members>
+        <members>HospedeFactoryTest</members>
+        <members>MarcarReservaOmnibeesFacadeFixtures</members>
+        <members>MarcarReservaOmnibeesUseCase</members>
+        <members>MarcarReservaOmnibeesUseCaseTest</members>
+        <members>TelaDeResgateDiariasController</members>
+        <members>TelaDeResgateDiariasControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Account.LayoutCompactoContaComunidade</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>ItensHotelaria__c.TipoDeNegociacao__c</members>
+        <members>Hospede__c.Telefone_Contato__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Account-Layout de página - Conta - Titular</members>
+        <members>Hospede__c-Layout de página - Hóspede - Reserva - Padrão</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Account.Principal</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <members>botaoConfirmarReserva</members>
+        <members>inputComSugestaoReserva</members>
+        <members>telaInformarHospedesReserva</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>62.0</version>
 </Package>
