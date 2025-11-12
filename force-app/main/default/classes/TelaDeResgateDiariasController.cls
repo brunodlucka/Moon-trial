@@ -27,6 +27,57 @@ public without sharing class TelaDeResgateDiariasController {
         }
     }
 
+    @AuraEnabled
+    public static List<HospedesDaConta> obterHospedesNaConta(Id caseId){
+        try {
+            Map<String, Hospede__c> melhoresPorNome = new Map<String, Hospede__c>();
+            List<HospedesDaConta> hdcs = new List<HospedesDaConta>();
+
+            Id accountId = [SELECT Id,AccountId FROM Case WHERE Id = :caseId].AccountId;
+            List<Hospede__c> hospedes = [SELECT Id,Name,CPF__c,Data_de_Nascimento__c, Telefone_Contato__c 
+                FROM Hospede__c WHERE Resgate__r.Caso__r.AccountId = :accountId
+            ];
+
+            for (Hospede__c h : hospedes) {
+                Integer pontuacao = 0;
+                if (String.isNotBlank(h.CPF__c)) pontuacao++;
+                if (h.Data_de_Nascimento__c != null) pontuacao++;
+                if (String.isNotBlank(h.Telefone_Contato__c)) pontuacao++;
+
+                if (!melhoresPorNome.containsKey(h.Name)) {
+                    melhoresPorNome.put(h.Name, h);
+                } else {
+                    Hospede__c atual = melhoresPorNome.get(h.Name);
+
+                    Integer pontuacaoAtual = 0;
+                    if (String.isNotBlank(atual.CPF__c)) pontuacaoAtual++;
+                    if (atual.Data_de_Nascimento__c != null) pontuacaoAtual++;
+                    if (String.isNotBlank(atual.Telefone_Contato__c)) pontuacaoAtual++;
+
+                    if (pontuacao > pontuacaoAtual) {
+                        melhoresPorNome.put(h.Name, h);
+                    }
+                }
+            }
+            for(Hospede__c h: melhoresPorNome.values()){
+                HospedesDaConta hdc = new HospedesDaConta();
+                hdc.ContactId = h.Id;
+                hdc.Cpf = h.CPF__c != null ? h.CPF__c : '';
+                hdc.DataNascimento = h.Data_de_Nascimento__c != null ? String.valueOf(h.Data_de_Nascimento__c) : '';
+                hdc.Name = h.Name != null ? h.Name : '';
+                hdc.TelefoneContato = h.Telefone_Contato__c != null ? h.Telefone_Contato__c : '';
+                hdcs.add(hdc);
+            }
+            System.debug(hdcs);
+            System.debug(caseId);
+            
+            return hdcs;
+
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
     private static Date obterDataProximoVencimentoCliente(Id contaId, Date checkin) {
         /**
          * Feature 7578 - Essa informação é exclusiva para realizar o complemento da reserva
@@ -108,6 +159,14 @@ public without sharing class TelaDeResgateDiariasController {
                 this.listaAssinaturas.add(assinaturaDTO);
             }
         }
+    }
+
+    public class HospedesDaConta {
+        @AuraEnabled public String Name { get; set; }
+        @AuraEnabled public String DataNascimento { get; set; }
+        @AuraEnabled public String Cpf { get; set; }
+        @AuraEnabled public String TelefoneContato { get; set; }
+        @AuraEnabled public String ContactId { get; set; }
     }
 
     public class AssinaturaDTO {

@@ -351,6 +351,9 @@ public class MarcarReservaOmnibeesUseCase
                 entradaCriarHospede.definirIdDoResgate(idDoResgate);
                 entradaCriarHospede.definirNomeDoHospede(adultoNomeado.obterNome());
                 entradaCriarHospede.definirIdQuartoItemResgate(item.Id);
+                entradaCriarHospede.definirCpf(adultoNomeado.obterCpf());
+                entradaCriarHospede.definirDataNascimento(adultoNomeado.obterDataNascimento());
+                entradaCriarHospede.definirTelefone(adultoNomeado.obterTelefoneContato());
                 entradaCriarHospede.definirTipoRegistroReserva();
                 entradasCriarHospede.add(entradaCriarHospede);
             }
@@ -364,6 +367,9 @@ public class MarcarReservaOmnibeesUseCase
                 entradaCriarHospede.definirIdDoResgate(idDoResgate);
                 entradaCriarHospede.definirIdade(criancaNomeada.obterIdade());
                 entradaCriarHospede.definirNomeDoHospede(criancaNomeada.obterNome());
+                entradaCriarHospede.definirCpf(criancaNomeada.obterCpf());
+                entradaCriarHospede.definirDataNascimento(criancaNomeada.obterDataNascimento());
+                entradaCriarHospede.definirTelefone(criancaNomeada.obterTelefoneContato());
                 entradaCriarHospede.definirIdQuartoItemResgate(item.Id);               
                 entradaCriarHospede.definirTipoRegistroReserva();
                 entradasCriarHospede.add(entradaCriarHospede);

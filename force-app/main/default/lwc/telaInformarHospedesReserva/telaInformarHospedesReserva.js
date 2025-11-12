@@ -1,4 +1,4 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -15,6 +15,7 @@ import msgInformarHospedesReservaMensagemNaoPodeAlterar from'@salesforce/label/c
 import msgInformarHospedesReservaMensagemAlterarGratis from'@salesforce/label/c.msgInformarHospedesReservaMensagemAlterarGratis';
 import termosInformarHospedesReserva from'@salesforce/label/c.termosInformarHospedesReserva';
 import termosCriancaInformarHospedesReserva from'@salesforce/label/c.termosCriancaInformarHospedesReserva';
+import obterHospedesNaConta from '@salesforce/apex/TelaDeResgateDiariasController.obterHospedesNaConta';
 
 export default class TelaInformarHospedesReserva extends LightningElement {
     @api hotel = {};
@@ -23,12 +24,28 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api checkin;
     @api checkout;
     @api quartosescolhidos = [];
+    /**
+     * 
+    */
     @track quartosComHospedes = [];
     @api idDoCaso;
     @api hospedes;
     @api mostrarDetalhesDoHotelOmnibees;
     @api informacoesResgateDiarias;
     @track informativos = [];
+    @track hospedesNaConta = [];
+
+    
+    // @track hospedesNaConta = [
+        //     {
+            //         Name: "Ana Souza",
+            //         DataNascimento: "1995-04-12",
+            //         Cpf: "123.456.789-00",
+    //         ContactId: "C005",
+    //         TelefoneContato: "11987654321"
+    //     },
+    // ];
+
     modo = 2;
 
     possuiCrianca = false;
@@ -51,8 +68,9 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         this.inicializarObjetoPrincipal();
         this.verificarSePossuiCriancaNaReserva();
         this.obterInformativos();
-
+        
         Promise.all([
+            this.carregarHospedes(),
             loadScript(this, jQueryV2)
         ]).then(() => {
             Promise.all([
@@ -60,7 +78,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             ])
         })     
     }
-
+    
     renderedCallback() { 
         this.definirBordaEntreColunas();
 
@@ -68,6 +86,37 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             loadStyle(this, lightningCalendarCss)
         ])
     }
+
+    validateCpf(cpfInput) {
+        const cpf = (cpfInput.value || '').replace(/\D/g, '');
+        if(cpf.length === 0){
+            cpfInput.setCustomValidity('');
+            cpfInput.reportValidity();
+            return true;
+        }
+        if (cpf.length !== 11 || /^(.)\1+$/.test(cpf)) {
+            cpfInput.setCustomValidity('CPF inválido');
+            cpfInput.reportValidity();
+            return false;
+        }
+
+        const calcDigito = (base) => {
+            let soma = 0;
+            for (let i = 0; i < base; i++) soma += parseInt(cpf[i],10) * (base + 1 - i);
+            const resto = soma % 11;
+            return resto < 2 ? 0 : 11 - resto;
+        };
+
+        const digito1 = calcDigito(9);
+        const digito2 = calcDigito(10);
+
+        const valido = digito1 === parseInt(cpf[9],10) && digito2 === parseInt(cpf[10],10);
+
+        cpfInput.setCustomValidity(valido ? '' : 'CPF inválido');
+        cpfInput.reportValidity();
+        return valido;
+    }
+
 
     posicionarComponenteNaTela() {
         const topo = this.template.querySelector('[data-id="dados-Reserva"]');
@@ -88,8 +137,11 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         
                     for (let i = 0; i < adultos; i++) {
                         let hospede = {
-                            Label : 'Hóspede',
-                            Name : ''
+                            Label : 'Nome Completo',
+                            Name : '',
+                            DataNascimento: null,
+                            Cpf: null,
+                            ContactId: null
                         }
         
                         hospedesArray.push(hospede);
@@ -99,9 +151,12 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         let Idade = cri.idade;
 
                         let hospede = {
-                            Label : `Hóspede (Criança - ${Idade} ${Idade == 1 ? 'ano' : 'anos'} de idade)`,
+                            Label : `Nome Completo (Criança - ${Idade} ${Idade === 1 ? 'ano' : 'anos'} de idade)`,
                             Name : '',
-                            Idade
+                            Idade,
+                            DataNascimento: null,
+                            Cpf: null,
+                            ContactId: null
                         }
         
                         hospedesArray.push(hospede);
@@ -132,6 +187,47 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             }
         });
     }
+    async carregarHospedes() {
+        if (!this.idDoCaso) {
+            console.warn('idDoCaso não definido ainda');
+            return;
+        }
+
+        try {
+            const data = await obterHospedesNaConta({ caseId: this.idDoCaso });
+            if (data && data.length > 0) {
+                this.hospedesNaConta = data;
+            } else {
+                this.hospedesNaConta = [];
+            }
+        } catch (error) {
+            console.error('Erro ao buscar hóspedes:', error);
+        }
+    }
+
+
+    telefoneChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].TelefoneContato = valor;
+    }
+
+    cpfChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        if(valor.length > 0){
+            const isValid = this.validateCpf(event.target);
+            event.target.setCustomValidity(isValid?'':'CPF inválido');
+        }
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
+    }
+
+    dataNascimentoChangeHandler(event) {
+        const { rootindex, parentindex, index } = event.target.dataset;
+        const valor = event.target.value;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].DataNascimento = valor;
+    }
+
 
     verificarSePossuiCriancaNaReserva() {
         for (const quarto of this.quartosComHospedes) {
@@ -196,24 +292,37 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     }
 
     nomeHospedeChangeHandler(event) {
-        const quartoIndex = event.target.dataset.rootindex;
-        const tarifaIndex = event.target.dataset.parentindex;
-        const hospedeIndex = event.target.dataset.index;
-
-        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Name = event.target.value;
+        const { quartoIndex, tarifaIndex, hospedeIndex, selected } = event.detail;
+        const hospede = this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex];
+        hospede.Name = selected.Name;
+        hospede.ContactId = selected.ContactId;
+        hospede.Cpf = hospede.Cpf ? hospede.Cpf : selected.Cpf;
+        hospede.DataNascimento = hospede.DataNascimento ? hospede.DataNascimento : selected.DataNascimento;
+        hospede.TelefoneContato = hospede.TelefoneContato ? hospede.TelefoneContato :selected.TelefoneContato;
+        this.quartosComHospedes = [...this.quartosComHospedes];
         this.validarCamposObrigatoriosPreenchidos();
     }
 
     validarCamposObrigatoriosPreenchidos() {
         let camposInvalidos = [];
+        const input = this.template.querySelector('[data-id="cpf"]');
+        if(!this.validateCpf(input)){
+            camposInvalidos.push(2);
+        }
+
         
         this.template.querySelectorAll('lightning-input').forEach((e, i) => {
             if (!e.checkValidity()) {
                 camposInvalidos.push(i);
             }
         });
+        this.template.querySelectorAll('input[type="text"]').forEach((e, i) => {
+            if (!e.checkValidity()) {
+                camposInvalidos.push(i);
+            }
+        });
 
-        this.template.querySelectorAll('input').forEach((e, i) => {
+        this.template.querySelectorAll('input[type="checkbox"]').forEach((e, i) => {
             if (!e.checked) {
                 camposInvalidos.push(i);
             }
