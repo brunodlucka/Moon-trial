@@ -81,9 +81,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     
     renderedCallback() { 
         this.definirBordaEntreColunas();
-        console.log(this.idDoCaso);
-        // console.log(JSON.parse(JSON.stringify(this.hospedes)));
-
 
         Promise.all([
             loadStyle(this, lightningCalendarCss)
@@ -199,7 +196,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         try {
             const data = await obterHospedesNaConta({ caseId: this.idDoCaso });
             if (data && data.length > 0) {
-                console.log(JSON.parse(JSON.stringify(data)));
                 this.hospedesNaConta = data;
             } else {
                 this.hospedesNaConta = [];
@@ -214,8 +210,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
         this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].TelefoneContato = valor;
-        // let user = this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index];
-        // console.log(`nome: ${user.Name} telefone: ${user.TelefoneContato} cpf: ${user.Cpf} dataNascimento: ${user.DataNascimento} contactId: ${user.ContactId}`)
     }
 
     cpfChangeHandler(event) {

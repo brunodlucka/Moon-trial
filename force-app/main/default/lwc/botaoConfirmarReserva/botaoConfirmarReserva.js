@@ -273,8 +273,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     hospedes: tar.hospedes
                 });
             })
-            console.log(JSON.parse(JSON.stringify(this.hospedes)));
-
         }
     }
 
