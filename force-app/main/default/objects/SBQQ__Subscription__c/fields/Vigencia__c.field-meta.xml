@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vigencia__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Status__c, &apos;Futura&apos;), &apos;Futura&apos;,
+		IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;)) &amp;&amp; NOT(ISBLANK(SBQQ__RenewedDate__c)), &apos;Renovada&apos;,
+			IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;One-time&apos;)) &amp;&amp; ISBLANK(SBQQ__RenewalQuantity__c), &apos;Vigente (não renovável)&apos;,
+						IF(ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;), &apos;Vigente&apos;, &apos;Não identificado&apos;))))</formula>
+    <label>Vigência</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

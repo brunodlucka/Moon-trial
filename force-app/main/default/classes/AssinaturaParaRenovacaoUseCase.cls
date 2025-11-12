@@ -95,6 +95,11 @@ public class  AssinaturaParaRenovacaoUseCase {
             assinaturaNova.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinaturaNova.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinaturaNova.SBQQ__RenewalQuantity__c = quantidadeRenovacao;
+
+            if(assinaturaAtual.AssinaturaFutura__c != null){
+                assinaturaNova.AssinaturaFutura__c = assinaturaAtual.AssinaturaFutura__c;
+                atualizarAssinaturaFutura(quantidadeRenovacao);
+            }
         }
 
         assinaturasAAtualizar.add(assinaturaNova);
@@ -120,6 +125,63 @@ public class  AssinaturaParaRenovacaoUseCase {
         SBQQ.TriggerControl.enable();
 
         casoRepo.atualizar(caso);
+    }
+
+    private void atualizarAssinaturaFutura(Decimal quantidade){
+
+        QuoteLineRepository quoteLineRepo = new QuoteLineRepository();
+
+        SBQQ__Subscription__c subFutura = assinaturaRepo.obterAssinaturaFuturaComAtivos(assinaturaAtual.AssinaturaFutura__c);
+        SBQQ__QuoteLine__c linhaDaManutencao = quoteLineRepo.obterPorId(assinaturaNova.SBQQ__QuoteLine__c);
+
+        if(subFutura != null && linhaDaManutencao != null){
+
+            Boolean deveRemoverAtivos = subFutura.SBQQ__Quantity__c > quantidade;
+            Integer quantidadeContador = 0;
+            List<Asset> ativosParaRemover = new List<Asset>();
+            List<Asset> ativosParaAtualizar = new List<Asset>();
+
+            SBQQ__QuoteLine__c linhaFuturaNovoPlano = new SBQQ__QuoteLine__c(
+                Id = subFutura.SBQQ__QuoteLine__c,
+                SBQQ__PricebookEntryId__c = linhaDaManutencao.SBQQ__PricebookEntryId__c,
+                SBQQ__Product__c = linhaDaManutencao.SBQQ__Product__c,
+                SBQQ__Quantity__c = quantidade
+            );
+
+            SBQQ__Subscription__c assinaturaFuturaParaAtualizar = new SBQQ__Subscription__c(
+                Id = subFutura.Id,
+                SBQQ__ListPrice__c = linhaDaManutencao.SBQQ__ListPrice__c,
+                SBQQ__NetPrice__c = linhaDaManutencao.SBQQ__NetPrice__c,
+                SBQQ__Product__c = linhaDaManutencao.SBQQ__Product__c,
+                SBQQ__Quantity__c = quantidade,
+                AssinaturaVigente__c = assinaturaNova.Id
+            );
+
+            assinaturasAAtualizar.add(assinaturaFuturaParaAtualizar);
+
+            for (Asset ativo : subFutura.SBQQ__CoveredAssets__r) {
+
+                if(deveRemoverAtivos){
+                    if(quantidadeContador < Integer.valueOf(quantidade)){
+                        ativo.Product2Id = linhaDaManutencao.SBQQ__Product__c;
+                        ativo.Name = 'Diária - ' + linhaDaManutencao.SBQQ__ProductName__c;
+                        ativosParaAtualizar.add(ativo);
+                        quantidadeContador ++;
+                    }else {
+                        ativosParaRemover.add(ativo);
+                    }
+                }else {
+                    ativo.Product2Id = linhaDaManutencao.SBQQ__Product__c;
+                    ativo.Name = 'Diária - ' + linhaDaManutencao.SBQQ__ProductName__c;
+                    ativosParaAtualizar.add(ativo);
+                }
+            }
+
+            quoteLineRepo.atualizar(linhaFuturaNovoPlano);
+            if(ativosParaAtualizar.size() > 0) new AssetRepository().atualizar(ativosParaAtualizar);
+            if(ativosParaRemover.size() > 0) new AssetRepository().excluir(ativosParaRemover);
+
+        }
     }
 
     private Boolean escolheuAssinaturaAtual() {

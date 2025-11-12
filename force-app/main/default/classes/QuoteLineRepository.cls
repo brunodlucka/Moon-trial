@@ -61,6 +61,7 @@ public class QuoteLineRepository extends AbstractRepository {
                                                 SBQQ__Quote__r.Cliente_deseja_ser_fidelizado__c,
                                                 SBQQ__TotalDiscountAmount__c,
                                                 SBQQ__ProductName__c,
+                                                SBQQ__Product__c,
                                                 SBQQ__ListPrice__c,
                                                 SBQQ__ProductCode__c,
                                                 SBQQ__Quantity__c,
@@ -134,6 +135,10 @@ public class QuoteLineRepository extends AbstractRepository {
     public List<SBQQ__QuoteLine__c> obterPorIds(Set<Id> quoteLineIds) {
         return [SELECT Id,
                     SBQQ__Quote__c,
+                    SBQQ__Quote__r.AssinaturaDeOrigem__c,
+                    SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__ListPrice__c,
+                    SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__NetPrice__c,
+                    SBQQ__Quote__r.CotacaoFutura__c,
                     SBQQ__Quote__r.Cliente_deseja_ser_fidelizado__c,
                     SBQQ__TotalDiscountAmount__c,
                     SBQQ__ProductName__c,

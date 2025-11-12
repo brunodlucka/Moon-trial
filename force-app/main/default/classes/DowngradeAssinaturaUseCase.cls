@@ -250,7 +250,8 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__Product__c = this.parametros.priceBookEntryNovoPlano.Product2Id,
             SBQQ__Quantity__c = this.parametros.quantidadeDiariasDowngrade,
             SBQQ__SubscriptionStartDate__c = Date.today(),
-            Status__c = SubscriptionPickListsValues.ATIVO
+            Status__c = SubscriptionPickListsValues.ATIVO,
+            AssinaturaFutura__c = this.parametros.assinaturaAtual.AssinaturaFutura__c
         );
         this.assinaturaDowngrade = (SBQQ__Subscription__c) this.subRepo.cadastrar(subDowngrade);
     }

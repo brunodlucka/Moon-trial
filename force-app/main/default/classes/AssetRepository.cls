@@ -19,10 +19,16 @@
                         Data_de_Utilizacao__c,
                         Utilizacao__c,
                         CreatedDate,
+                        Data_Validade_Inicio__c,
                         Data_Validade_Fim__c,
                         SBQQ__CurrentSubscription__r.Name,
                         Account.Name,
-                        Account.Numero_do_Documento_2__c
+                        Account.Numero_do_Documento_2__c,
+                        AtivoFuturo__c,
+                        Resgate__c,
+                        Valor_de_resgate__c,
+                        SBQQ__CurrentSubscription__r.SBQQ__StartDate__c, 
+                        SBQQ__CurrentSubscription__r.SBQQ__EndDate__c
         FROM Asset
         WHERE SBQQ__CurrentSubscription__c IN: assinaturaIds];
     }

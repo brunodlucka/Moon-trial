@@ -76,8 +76,24 @@ public without sharing class TelaDeResgateDiariasController {
                     continue;
                 }
 
+                String corEstilo;
+                String vigencia = assinatura.Vigencia__c.toUpperCase();
+
+                switch on vigencia {
+                    when 'FUTURA' {
+                        corEstilo = 'amarelo';
+                    }
+                    when 'RENOVADA' {
+                        corEstilo = 'vermelho';
+                    }
+                    when 'VIGENTE \'(NÃO RENOVÁVEL\')', 'VIGENTE' {
+                        corEstilo = 'verde';
+                    }
+                }
+
                 AssinaturaDTO assinaturaDTO = new AssinaturaDTO();
                 assinaturaDTO.nomeAssinatura = assinatura.Name;
+                assinaturaDTO.status = assinatura.Vigencia__c;
                 assinaturaDTO.nomeProduto = assinatura.SBQQ__ProductName__c;
                 assinaturaDTO.diariasDisponiveis = assinatura.SBQQ__CoveredAssets__r.size();
                 assinaturaDTO.diariasSelecionadas = 0;
@@ -88,6 +104,7 @@ public without sharing class TelaDeResgateDiariasController {
                 assinaturaDTO.idBotaoDiminuir = assinaturaDTO.Id+'idBotaoDiminuir';
                 assinaturaDTO.totalDiariasNecessarias = 0;
                 assinaturaDTO.valorMaximoProduto = assinatura.SBQQ__Product__r.Valor_Maximo__c;
+                assinaturaDTO.estiloClasse = 'slds-truncate slds-text-align_center ' + corEstilo;
                 this.listaAssinaturas.add(assinaturaDTO);
             }
         }
@@ -96,6 +113,7 @@ public without sharing class TelaDeResgateDiariasController {
     public class AssinaturaDTO {
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String nomeAssinatura {get; set;}
+        @AuraEnabled public String status {get; set;}
         @AuraEnabled public String nomeProduto {get; set;}
         @AuraEnabled public Integer diariasDisponiveis {get; set;}
         @AuraEnabled public Integer diariasSelecionadas {get; set;}
@@ -105,6 +123,7 @@ public without sharing class TelaDeResgateDiariasController {
         @AuraEnabled public String idBotaoDiminuir {get; set;}
         @AuraEnabled public Integer totalDiariasNecessarias {get; set;}
         @AuraEnabled public Decimal valorMaximoProduto {get; set;}
+        @AuraEnabled public String estiloClasse {get; set;}
     }
 
     public class QuartoDTO {

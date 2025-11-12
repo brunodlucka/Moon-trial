@@ -9,6 +9,7 @@ public class QuotePickListsValues {
     // SBQQ__Type__c
     public static final String ADESAO = 'Adesão';
     public static final String RENOVACAO = 'Renovação';
+    public static final String RENEWAL = 'Renewal';
     public static final String REATIVACAO = 'Reativação';
     public static final String ADICAO_DE_DIARIAS = 'Adição de Diárias';
     public static final String UPGRADE = 'Upgrade de Plano';

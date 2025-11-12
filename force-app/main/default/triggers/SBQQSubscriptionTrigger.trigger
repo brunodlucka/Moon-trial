@@ -1,4 +1,4 @@
-trigger SBQQSubscriptionTrigger on SBQQ__Subscription__c (after insert, before update) {
+trigger SBQQSubscriptionTrigger on SBQQ__Subscription__c (before insert, after insert, before update) {
 
     if(!TriggerSupport.SBQQSubscriptionTriggerAtivada()){
         return;
@@ -9,6 +9,10 @@ trigger SBQQSubscriptionTrigger on SBQQ__Subscription__c (after insert, before u
     handler.oldRecordMap = trigger.oldMap;
     handler.newRecordList = trigger.new;
     
+    if(Trigger.isBefore && Trigger.isInsert){
+        handler.onBeforeInsert();
+    }
+
     if(Trigger.isAfter && Trigger.isInsert) {
     	handler.onAfterInsert();    
     }

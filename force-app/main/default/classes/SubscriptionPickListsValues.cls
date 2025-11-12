@@ -5,6 +5,7 @@ public class SubscriptionPickListsValues {
     public static final String CANCELADO_POR_MIGRACAO = 'Cancelado por migração de plano';
     public static final String ATIVO = 'Ativo';
     public static final String EXPIRADO = 'Expirado';
+    public static final String FUTURA = 'Futura';
     public static final String CANCELAMENTO_CREDITO = 'Cancelamento voluntário crédito';
     public static final String CANCELAMENTO_DEBITO = 'Cancelamento voluntário débito';
     public static final String CANCELAMENTO_QUITADO = 'Cancelamento voluntário quitado';

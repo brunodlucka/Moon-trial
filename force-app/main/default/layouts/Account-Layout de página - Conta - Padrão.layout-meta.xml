@@ -246,37 +246,6 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
-        <label>Informações de Prevenção de Evasão</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>IndiceEvasaoNPSGeral__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>IndiceEvasaoNPSHospedagem__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>IndiceEvasaoCasos__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>IndiceEvasaoAssinaturas__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>IndiceEvasaoGeral__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <style>TwoColumnsLeftToRight</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
         <label>Informações do sistema</label>
         <layoutColumns>
             <layoutItems>
@@ -337,7 +306,7 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
-        <fields>Status__c</fields>
+        <fields>Vigencia__c</fields>
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
         <fields>Valor_Mensal_da_Assinatura__c</fields>

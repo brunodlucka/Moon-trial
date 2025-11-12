@@ -3,6 +3,7 @@
     <fullName>Layout_Compacto_Ativo_Padr_o</fullName>
     <fields>Name</fields>
     <fields>Status</fields>
+    <fields>AtivoFuturo__c</fields>
     <fields>AccountId</fields>
     <fields>Product2Id</fields>
     <fields>SBQQ__CurrentSubscription__c</fields>

@@ -3,7 +3,6 @@
     <fullName>Status__c</fullName>
     <description>08/09/21 - Gabriel Oliveira
 Este campo define o status da Assinatura. Pode ser Ativo, Inativo, Cancelado por Downgrade ou Upgrade</description>
-    <externalId>false</externalId>
     <label>Status</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -65,9 +64,31 @@ Este campo define o status da Assinatura. Pode ser Ativo, Inativo, Cancelado por
                 <label>Cancelamento involuntário quitado</label>
             </value>
             <value>
+                <fullName>Cancelado por migração de plano</fullName>
+                <default>false</default>
+                <label>Cancelado por migração de plano</label>
+            </value>
+            <value>
                 <fullName>Expirado</fullName>
                 <default>false</default>
                 <label>Expirado</label>
+            </value>
+            <value>
+                <fullName>Futura</fullName>
+                <default>false</default>
+                <label>Futura</label>
+            </value>
+            <value>
+                <fullName>Renovada</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Renovada</label>
+            </value>
+            <value>
+                <fullName>Vigente</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Vigente</label>
             </value>
         </valueSetDefinition>
     </valueSet>
