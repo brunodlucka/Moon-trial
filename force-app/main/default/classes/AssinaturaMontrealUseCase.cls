@@ -29,17 +29,20 @@ global class AssinaturaMontrealUseCase {
     }
 
     public Response iniciar(Request assinaturaRequest) {
-
-        RestResponse response = RestContext.response;
+         RestResponse response = RestContext.response;
         response.addHeader('Content-Type', 'application/json');
-
         try {
             String cpfRecebido = assinaturaRequest.dadosCliente.cpf;
-
             if(cpfRecebido == null || cpfRecebido == ''){
                 response.statusCode = 400;
                 assinaturaResponse.sucesso = false;
                 assinaturaResponse.mensagem = 'Erro: Necessário informar um CPF.';
+                return assinaturaResponse;
+            }
+            if (!cupomValidoParaProduto(assinaturaRequest.dadosProduto.idCupom, assinaturaRequest.dadosProduto.idProduto)) {
+                response.statusCode = 400;
+                assinaturaResponse.sucesso = false;
+                assinaturaResponse.mensagem = 'O cupom escolhido é inválido para esse produto! Por favor, escolha outro cupom para prosseguir.';
                 return assinaturaResponse;
             }
 
@@ -68,6 +71,8 @@ global class AssinaturaMontrealUseCase {
             Account conta = criarConta(assinaturaRequest);
             criarObjetos(conta, null, assinaturaRequest, assinaturaResponse);
 
+            assinaturaResponse.sucesso = true;
+            assinaturaResponse.mensagem = MENSAGEM_SUCESSO;
         } catch (Exception ex) {
             new Log().excecao(ex);
             response.statusCode = 422;
@@ -76,7 +81,7 @@ global class AssinaturaMontrealUseCase {
                 assinaturaResponse.mensagem = ex.getDmlMessage(0);
             }else{  
                 assinaturaResponse.mensagem = ex.getMessage();
-            }            
+            }
             if(ex.getMessage().contains('DUPLICATES_DETECTED')){
                 assinaturaResponse.mensagem = 'Erro: O cliente já está cadastrado na base de dados.';
                 response.statusCode = 403;
@@ -219,6 +224,23 @@ global class AssinaturaMontrealUseCase {
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
         oportunidade.Pricebook2Id = standardPricebookId;
         preencherDadosDeOrigem(oportunidade,assinaturaRequest);
+        if (assinaturaRequest.FormaPagamento != null) {
+            oportunidade.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
+            
+                if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
+                    oportunidade.Recorrencia__c = 'Anual - Cartão de crédito';
+                    oportunidade.Parcelamento__c = String.valueOf(assinaturaRequest.FormaPagamento.Parcelas);
+                } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 5) {
+                    oportunidade.Recorrencia__c = 'Anual - PIX';
+                    oportunidade.Parcelamento__c = '1';
+                } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 3) {
+                    oportunidade.Recorrencia__c = 'Anual - BB Realiza';
+                    oportunidade.Parcelamento__c = '1';
+                } else {
+                    oportunidade.Recorrencia__c = 'Mensal';
+                    oportunidade.Parcelamento__c = '1';
+                }
+        }
         opportunityRepo.cadastrar(oportunidade);
         return oportunidade;
     }
@@ -235,7 +257,6 @@ global class AssinaturaMontrealUseCase {
 
     private SBQQ__Quote__c criarCotacao(Request assinaturaRequest, Opportunity opp) {
         SBQQ__Quote__c cotacao = new SBQQ__Quote__c();
-        SBQQ__Quote__c cotacaoRetorno = new SBQQ__Quote__c();
         cotacao.SBQQ__Account__c = opp.AccountId;
         cotacao.SBQQ__Opportunity2__c = opp.Id;
         cotacao.SBQQ__StartDate__c = Date.today();
@@ -245,8 +266,23 @@ global class AssinaturaMontrealUseCase {
         cotacao.Cliente_deseja_ser_fidelizado__c = true;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
+        if (assinaturaRequest.FormaPagamento != null) {
+            cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
+        }
         quoteRepo.cadastrar(cotacao);
         return cotacao;
+    }
+
+    private String mapFormaPagamentoEnum(Integer tipoPagamento) {
+        switch on tipoPagamento {
+            when 0 { return 'Cartão de Crédito - Recorrência'; }
+            when 1 { return 'Cartão de Crédito - Parcelamento'; }
+            when 2 { return 'Débito em Conta'; }
+            when 3 { return 'BB Realiza'; }
+            when 4 { return 'Boleto'; }
+            when 5 { return 'PIX'; }
+            when else { return null; }
+        }
     }
 
     private void inserirLinhasCotacao(Request assinaturaRequest, SBQQ__Quote__c cotacao) {
@@ -268,11 +304,44 @@ global class AssinaturaMontrealUseCase {
         return null;
     }
 
+    private Boolean cupomValidoParaProduto(String idCupom, String idProduto) {
+        if (idCupom == null || idProduto == null) {
+            return true; 
+        }
+        Cupom__c cupom = cupomRepo.obterCupomPorId(idCupom);
+        if (cupom == null || cupom.ProdutosPermitidos__c == null) {
+            return true;
+        }
+        List<String> produtosPermitidos = new List<String>();
+        if (cupom.ProdutosPermitidos__c != null) {
+            produtosPermitidos = cupom.ProdutosPermitidos__c.split(',|;');
+        }
+        String nomeProduto = obterNomeProdutoPorId(idProduto);
+        for (String nome : produtosPermitidos) {
+            if (nome.trim() == null || nome.trim() == '') continue;
+            if (nome.trim().toLowerCase() == nomeProduto.trim().toLowerCase()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String obterNomeProdutoPorId(String idProduto) {
+        if (idProduto == null) return '';
+        try {
+            Product2 prod = [SELECT Name FROM Product2 WHERE Id = :idProduto LIMIT 1];
+            return prod.Name;
+        } catch (Exception e) {
+            return '';
+        }
+    }
+
     global class Request {
         public DadosCliente dadosCliente;
         public DadosProduto dadosProduto;
         public DadosOrigem dadosOrigem;
         public String idCarrinho;
+        public FormaPagamento FormaPagamento;
     }
 
     global class DadosCliente {
@@ -314,5 +383,10 @@ global class AssinaturaMontrealUseCase {
         public String idContato;
         public String idOportunidade;
         public String idCotacao;
+    }
+
+    global class FormaPagamento {
+        public Integer TipoPagamento;
+        public Integer Parcelas;
     }
 }
