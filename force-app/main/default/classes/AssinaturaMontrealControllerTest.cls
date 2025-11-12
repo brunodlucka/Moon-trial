@@ -159,5 +159,6 @@ public class AssinaturaMontrealControllerTest {
         System.assert(opp != null, 'Deveria ter cadastrado uma oportunidade com este nome');
         System.assert(cotacao != null, 'Deveria ter cadastrado uma cotação com este Id de Pricebook');
         System.assertequals(AssinaturaMontrealUseCase.MENSAGEM_SUCESSO, assinaturaResponse.mensagem, 'Deveria ter retornado uma mensagem de sucesso');
+        
     }
 }

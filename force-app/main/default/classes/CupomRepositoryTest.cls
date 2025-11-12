@@ -15,4 +15,5 @@ public class CupomRepositoryTest {
 
         Assert.isNotNull(cupomRetornado);
     }
+    
 }
