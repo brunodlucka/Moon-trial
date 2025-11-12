@@ -9,5 +9,5 @@
 		<members>ItensHotelaria__c.TipoDeNegociacao__c</members>
 		<name>CustomField</name>
 	</types>
-	<version>65.0</version>
+	<version>63.0</version>
 </Package>
