@@ -32,7 +32,6 @@ global class AssinaturaMontrealUseCase {
          RestResponse response = RestContext.response;
         response.addHeader('Content-Type', 'application/json');
         try {
-            // Validações e lógica principal
             String cpfRecebido = assinaturaRequest.dadosCliente.cpf;
             if(cpfRecebido == null || cpfRecebido == ''){
                 response.statusCode = 400;
@@ -40,7 +39,6 @@ global class AssinaturaMontrealUseCase {
                 assinaturaResponse.mensagem = 'Erro: Necessário informar um CPF.';
                 return assinaturaResponse;
             }
-            // Validação do cupom
             if (!cupomValidoParaProduto(assinaturaRequest.dadosProduto.idCupom, assinaturaRequest.dadosProduto.idProduto)) {
                 response.statusCode = 400;
                 assinaturaResponse.sucesso = false;
@@ -73,7 +71,6 @@ global class AssinaturaMontrealUseCase {
             Account conta = criarConta(assinaturaRequest);
             criarObjetos(conta, null, assinaturaRequest, assinaturaResponse);
 
-            // Se tudo der certo
             assinaturaResponse.sucesso = true;
             assinaturaResponse.mensagem = MENSAGEM_SUCESSO;
         } catch (Exception ex) {
