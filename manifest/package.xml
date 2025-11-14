@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountValidation</members>
-		<members>AccountValidationTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ItensHotelaria__c.TipoDeNegociacao__c</members>
+		<members>Case.Hotel__c</members>
 		<name>CustomField</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<version>62.0</version>
 </Package>
