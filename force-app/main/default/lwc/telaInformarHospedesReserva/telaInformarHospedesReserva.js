@@ -225,7 +225,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     dataNascimentoChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
-        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].DataNascimento = valor;
+        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].DataNascimento = valor === ''? null : valor;
     }
 
 
@@ -297,7 +297,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         hospede.Name = selected.Name;
         hospede.ContactId = selected.ContactId;
         hospede.Cpf = hospede.Cpf ? hospede.Cpf : selected.Cpf;
-        hospede.DataNascimento = hospede.DataNascimento ? hospede.DataNascimento : selected.DataNascimento;
+        hospede.DataNascimento = hospede.DataNascimento || selected.DataNascimento || null;
         hospede.TelefoneContato = hospede.TelefoneContato ? hospede.TelefoneContato :selected.TelefoneContato;
         this.quartosComHospedes = [...this.quartosComHospedes];
         this.validarCamposObrigatoriosPreenchidos();
