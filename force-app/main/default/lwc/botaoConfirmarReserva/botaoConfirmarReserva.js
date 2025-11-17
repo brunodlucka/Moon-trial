@@ -197,63 +197,100 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         return 0;
     }
 
-    async validarReserva(){
-        this.atualizaObjetoHospedes();
+    async validarReserva() {
         this.openModalProcessando();
 
-        if(this.comunidade){
-            this.idDoCaso = await criarProtocoloECaso();
-        }
+        try {
+            this.atualizaObjetoHospedes();
 
-        this.Retorno = await reservaEmProcessamento({ idDoCaso: this.idDoCaso, isCommunity: this.comunidade, isRunning: true});
+            if (this.comunidade) {
+                try {
+                    this.idDoCaso = await criarProtocoloECaso();
+                } catch (e) {
+                    this.tratarErro(OUTROSERROS);
+                    return;
+                }
+            }
 
-        if(this.Retorno != SUCESSO)
-        {
-            this.tratarErro(this.Retorno);
+            let retornoProcessamento;
+            try {
+                retornoProcessamento = await reservaEmProcessamento({
+                    idDoCaso: this.idDoCaso,
+                    isCommunity: this.comunidade,
+                    isRunning: true
+                });
+            } catch (e) {
+                this.tratarErro(OUTROSERROS);
+                return;
+            }
+
+            if (retornoProcessamento !== SUCESSO) {
+                this.tratarErro(retornoProcessamento);
+                return;
+            }
+
+            // montar parametros de entrada
+            const paramEntrada = {
+                idDoCaso: this.idDoCaso,
+                codigoDoHotel: this.hotel?.hotelCode,
+                quartosescolhidos: this.obterEstruturaQuartosTarifados(),
+                assinaturasAtivas: (this.assinaturasAtivas?.listaAssinaturas || []).map(a => ({
+                    idDaAssinatura: a.id,
+                    nomeAssinatura: a.nomeAssinatura,
+                    diariasDisponiveis: a.diariasDisponiveis,
+                    diariasSelecionadas: a.diariasSelecionadas
+                })),
+                hospedesDosQuartos: this.hospedes,
+                dataDeCheckIn: this.checkin,
+                dataDeCheckOut: this.checkout,
+                horarioDeCheckIn: this.informacoesadicionaisdohotel?.horario?.horarioDeCheckIn,
+                horarioDeCheckOut: this.informacoesadicionaisdohotel?.horario?.horarioDeCheckOut,
+                quantidadeDiarias: this.quantidadeDiarias,
+                quantidadeParcelasComplemento: this.quantidadeParcelasComplemento,
+                valorTotalComplemento: this.valorTotalComplemento,
+                dataProximoVencimento: this.dtProximoVencimento
+            };
+
+            let retornoValidacao;
+            try {
+                retornoValidacao = await validacaoReserva({
+                    entrada: paramEntrada,
+                    isCommunity: this.comunidade
+                });
+            } catch (e) {
+                this.tratarErro(OUTROSERROS);
+                return;
+            }
+
+            this.retorno = retornoValidacao;
+
+            try {
+                this.resgate = await obterPorIdCasoAndCheckinAndCheckout({
+                    entrada: paramEntrada
+                });
+            } catch (e) {
+                this.tratarErro(OUTROSERROS);
+                return;
+            }
+
+            if (this.retorno === SUCESSO) {
+                this.openModalSucesso();
+            } else {
+                this.tratarErro(this.retorno);
+            }
+        } catch (e) {
+            this.tratarErro(OUTROSERROS);
+        } finally {
             this.closeModalProcessando();
-            return;
+            reservaEmProcessamento({
+                idDoCaso: this.idDoCaso,
+                isCommunity: this.comunidade,
+                isRunning: false
+            });
+
         }
-
-        let paramEntrada = {
-            idDoCaso: this.idDoCaso,
-            codigoDoHotel: this.hotel.hotelCode,
-            quartosescolhidos: this.obterEstruturaQuartosTarifados(),
-            assinaturasAtivas: this.assinaturasAtivas.listaAssinaturas.map(assinatura => ({
-                idDaAssinatura: assinatura.id,
-                nomeAssinatura: assinatura.nomeAssinatura,
-                diariasDisponiveis: assinatura.diariasDisponiveis,
-                diariasSelecionadas: assinatura.diariasSelecionadas,
-            })),
-            hospedesDosQuartos: this.hospedes,
-            dataDeCheckIn: this.checkin,
-            dataDeCheckOut: this.checkout,
-            horarioDeCheckIn: this.informacoesadicionaisdohotel.horario.horarioDeCheckIn,
-            horarioDeCheckOut: this.informacoesadicionaisdohotel.horario.horarioDeCheckOut,
-            quantidadeDiarias: this.quantidadeDiarias,
-            quantidadeParcelasComplemento: this.quantidadeParcelasComplemento,
-            valorTotalComplemento: this.valorTotalComplemento,
-            dataProximoVencimento: this.dtProximoVencimento
-        };
-
-        // incluido abaixo a politica e regime alimentação
-        this.Retorno = null;
-        this.Retorno = await validacaoReserva({
-            entrada: paramEntrada, 
-            isCommunity: this.comunidade
-        });
-
-        this.resgate = await obterPorIdCasoAndCheckinAndCheckout({
-            entrada: paramEntrada
-        });
-
-        if(this.Retorno == SUCESSO){
-           this.openModalSucesso();
-        }else{
-            this.tratarErro(this.Retorno);
-        }
-        this.closeModalProcessando();
-
     }
+
 
     atualizaObjetoHospedes() {
         if (this.quartosComHospedes) {

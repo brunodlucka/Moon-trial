@@ -5,21 +5,9 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.Hotel__c</members>
-		<name>CustomField</name>
+		<members>telaInformarHospedesReserva</members>
+		<members>botaoConfirmarReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Case-Layout de página - Caso - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<version>62.0</version>
+	<version>63.0</version>
 </Package>
