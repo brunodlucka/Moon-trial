@@ -203,18 +203,15 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         try {
             this.atualizaObjetoHospedes();
 
-            // comunidade pode falhar
             if (this.comunidade) {
                 try {
                     this.idDoCaso = await criarProtocoloECaso();
                 } catch (e) {
-                    console.error("Erro ao criar protocolo e caso", e);
                     this.tratarErro(OUTROSERROS);
                     return;
                 }
             }
 
-            // verifica se já está em processamento
             let retornoProcessamento;
             try {
                 retornoProcessamento = await reservaEmProcessamento({
@@ -223,7 +220,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     isRunning: true
                 });
             } catch (e) {
-                console.error("Erro ao verificar reserva em processamento", e);
                 this.tratarErro(OUTROSERROS);
                 return;
             }
@@ -255,7 +251,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                 dataProximoVencimento: this.dtProximoVencimento
             };
 
-            // chamada de validacao
             let retornoValidacao;
             try {
                 retornoValidacao = await validacaoReserva({
@@ -263,43 +258,35 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     isCommunity: this.comunidade
                 });
             } catch (e) {
-                console.error("Erro na validacao da reserva", e);
                 this.tratarErro(OUTROSERROS);
                 return;
             }
 
             this.retorno = retornoValidacao;
 
-            // buscar dados do resgate atualizados
             try {
                 this.resgate = await obterPorIdCasoAndCheckinAndCheckout({
                     entrada: paramEntrada
                 });
             } catch (e) {
-                console.error("Erro ao obter resgate atualizado", e);
                 this.tratarErro(OUTROSERROS);
                 return;
             }
 
-            // sucesso
             if (this.retorno === SUCESSO) {
                 this.openModalSucesso();
             } else {
                 this.tratarErro(this.retorno);
             }
-
         } catch (e) {
-            // qualquer erro inesperado cai aqui
-            console.error("Erro inesperado em validarReserva", e);
             this.tratarErro(OUTROSERROS);
         } finally {
-            // garante que o modal sempre fecha
             this.closeModalProcessando();
             reservaEmProcessamento({
                 idDoCaso: this.idDoCaso,
                 isCommunity: this.comunidade,
                 isRunning: false
-            }).catch(console.error);
+            });
 
         }
     }

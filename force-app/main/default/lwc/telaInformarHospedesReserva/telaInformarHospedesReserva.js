@@ -189,7 +189,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     }
     async carregarHospedes() {
         if (!this.idDoCaso) {
-            console.warn('idDoCaso não definido ainda');
             return;
         }
 
