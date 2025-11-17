@@ -8,7 +8,7 @@ export default class ComplementoReserva extends LightningElement {
     @api dtCheckIn;
     @api dtProximoVencimento;
     @api valorConsumidoReserva;
-    valorTargetRecebimento;
+    @api assinaturaVenceAntesDataCheckin;
 
     valorTotalComplemento;
     quantidadeMaximaParcelas;
@@ -17,19 +17,13 @@ export default class ComplementoReserva extends LightningElement {
     @track parcelamentoOpcoes = [];
 
     loadSpinner = false;
+    get renderizaComplemento(){
+        return Boolean(this.valorTotalComplemento) && this.assinaturaVenceAntesDataCheckin;
+    }
 
     get textoDinamicoComplemento() {
         return `Selecione mais diárias do seu plano ou pague um adicional de <b style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>,<br>
                 que pode ser dividido em até <b style="color: red;">${this.quantidadeMaximaParcelas} ${this.quantidadeMaximaParcelas == 1 ? 'vez' : 'vezes'}</b>. Simule abaixo:`
-    }
-
-    get deveRenderizar(){
-        return (
-            this.valorTotalComplemento > this.valorTargetRecebimento && 
-            this.dtCheckIn > this.dtProximoVencimento
-        ) || (
-            this.valorTotalComplemento <= this.valorTargetRecebimento
-        )
     }
 
     @api limparComboDeParcelas(valorConsumido) {

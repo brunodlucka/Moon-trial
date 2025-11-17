@@ -60,7 +60,7 @@ public without sharing class ComplementoReservaController {
         if (qtdParcelas < 1) qtdParcelas = 1;
 
         if (payload.valorTotalComplemento < payload.valorTargetRecebimento) {
-            payload.quantidadeMaximaParcelas = 1;
+            payload.quantidadeMaximaParcelas = 0;
             return;
         }
 

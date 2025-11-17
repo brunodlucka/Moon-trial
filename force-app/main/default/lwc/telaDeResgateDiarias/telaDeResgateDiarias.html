@@ -197,7 +197,8 @@
                         dt-check-in={dtCheckIn}
                         dt-proximo-vencimento={obterDataProximoVencimento}
                         valor-consumido-reserva={valorConsumidoTotal}
-                        onparcelacomplementochange={parcelamentoChange}>
+                        onparcelacomplementochange={parcelamentoChange}
+                        assinatura-vence-antes-data-checkin={assinaturaVenceAntesDataCheckin}>
                     </c-complemento-reserva>   
                 </template>                
                 <template if:true={valorComplementoMenorQueTarget}>

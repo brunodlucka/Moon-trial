@@ -9,6 +9,7 @@
 	</types>
 	<types>
 		<members>complementoReserva</members>
+		<members>telaDeResgateDiarias</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>65.0</version>
