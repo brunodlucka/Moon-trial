@@ -258,6 +258,8 @@ public class CancelarReservaOmnibeesUseCase {
     private Case criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
 
+        List<Case> casosParaCriar = new List<Case>();
+
         Case casoCancelamentoReserva = new Case();
         casoCancelamentoReserva.Protocolo__c = protocolo.Id;
         casoCancelamentoReserva.Categoria__c = CasePickListsValues.AUTOMATICO;
@@ -268,7 +270,41 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
         casoCancelamentoReserva.Resgate__c = this.resgate.Id;
-        return (Case) this.caseRepo.cadastrar(casoCancelamentoReserva);
+
+        casosParaCriar.add(casoCancelamentoReserva);
+
+        if(!this.semMulta){
+            List<String> ativosFuturos = new List<String>();
+            for (Asset ativo : this.ativosDoResgate) {
+                if(ativo.AtivoFuturo__c) ativosFuturos.add(ativo.Id);
+            }
+            if(ativosFuturos.size() > 0){
+
+                Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
+                Administracao_de_Assuntos__c assuntoInadimplente = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA_INADIMPLENTE);
+                String descricao = '[Resgate Id] ' + this.resgate.Id + '[Ativos] ' + String.join(ativosFuturos, ' | ');
+
+                Case casoCancelamentoDeReservaComAtivosFuturos = new Case();
+                     casoCancelamentoDeReservaComAtivosFuturos.Status                  = CasePickListsValues.NOVO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Origin                  = CasePickListsValues.AUTOMATICO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Tipo_de_atendimento__c  = CasePickListsValues.ATIVO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Categoria__c            = CasePickListsValues.AUTOMATICO;
+                     casoCancelamentoDeReservaComAtivosFuturos.RecordTypeId            = CasoTipoDeRegistro.COBRANCA;
+                     casoCancelamentoDeReservaComAtivosFuturos.Assunto__c              = assuntoInadimplente.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.AccountId               = conta.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.ContactId               = contato.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.OwnerId                 = filaId;
+                     casoCancelamentoDeReservaComAtivosFuturos.Resgate__c              = this.resgate.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.Protocolo__c            = protocolo.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.Description             = 'Reserva Cancelada (com multa) utilizava ativos de uma Assinatura Futura, é necessário as devidas tratativas: ' + descricao;
+                
+                casosParaCriar.add(casoCancelamentoDeReservaComAtivosFuturos);
+            }
+        }
+
+        this.caseRepo.cadastrar(casosParaCriar);
+
+        return casoCancelamentoReserva;
     }
 
     public class EmailDeConfirmacaoDeCancelamento {

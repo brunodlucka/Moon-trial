@@ -281,6 +281,7 @@ public class SubscriptionRepository extends AbstractRepository {
   }
 
   public List<SBQQ__Subscription__c> obterAssinaturasValidasParaCancelamento(Id accountId) {
+
     return [
         SELECT
             Id,
@@ -292,6 +293,7 @@ public class SubscriptionRepository extends AbstractRepository {
             DiariasUtilizadas__c,
             SBQQ__NetPrice__c,
             SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+            AssinaturaFutura__c,
             (
                 SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
                 FROM SBQQ__CoveredAssets__r

@@ -22,12 +22,37 @@ global without sharing class ObterAssinaturasCancelamentoController {
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasValidasParaCancelamento(input.accountId);
             output.qtdAssinaturasAtivas = assinaturas.size();
 
+            Set<Id> assinaturasFuturasSet = new Set<Id>();
+            Map<Id,Id> assinaturaVigenteFuturaMap = new Map<Id,Id>();
+            Map<Id, Boolean> assinaturaFuturaAtivosReservadosMap = new Map<Id, Boolean>();
+            for (SBQQ__Subscription__c assinatura : assinaturas){
+                assinaturasFuturasSet.add(assinatura.AssinaturaFutura__c);
+                assinaturaVigenteFuturaMap.put(assinatura.Id, assinatura.AssinaturaFutura__c);
+            }
+
+            if(assinaturasFuturasSet.size() > 0){
+                List<Asset> ativosFuturosReservados = new AssetRepository().obterAtivosReservadosPorAssinatura(assinaturasFuturasSet);
+                for(Asset ativo : ativosFuturosReservados){
+                    assinaturaFuturaAtivosReservadosMap.put(ativo.SBQQ__CurrentSubscription__c, true);
+                }
+
+            }
+
             for (SBQQ__Subscription__c assinatura : assinaturas) {
                 Integer diariasReservadas = assinatura.SBQQ__CoveredAssets__r?.size();
-                if (diariasReservadas == null || diariasReservadas == 0) {
+                Boolean diariasFuturasReservadas = false;
+
+                if(assinaturaVigenteFuturaMap.containsKey(assinatura.Id) && assinaturaFuturaAtivosReservadosMap.containsKey(assinaturaVigenteFuturaMap.get(assinatura.Id))){
+                    diariasFuturasReservadas = assinaturaFuturaAtivosReservadosMap.get(assinatura.Id);
+                }
+
+                if((!diariasFuturasReservadas) && (diariasReservadas == null || diariasReservadas == 0)){
                     assinaturasReturn.add(assinatura);
                 }
+                
             }
+
+            
         } catch (Exception ex) {
             log.excecaoSemSalvar(ex);
             log.setContaId(input.accountId);
