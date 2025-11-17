@@ -2,7 +2,7 @@
 <Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
     <alerts>
         <fullName>AlertaDeEmailCasoCancelamentoFinalizado</fullName>
-        <description>Alerta de email quando um caso de cancelamento é finalizado.</description>
+        <description>Alerta de e-mail quando um caso de cancelamento é finalizado.</description>
         <protected>false</protected>
         <recipients>
             <field>ContactEmail</field>
