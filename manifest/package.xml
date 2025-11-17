@@ -10,7 +10,6 @@
 		<members>CancelarReservaOmnibeesUseCase</members>
 		<members>CancelarReservaOmnibeesUseCaseTest</members>
 		<members>EfetuarCancelamentoAssControllerTest</members>
-		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
 		<members>IdExternoDeAdministracaodeAssuntos</members>
 		<members>IdExternoDeAdministracaodeAssuntosTest</members>
 		<members>ObterAssinaturasCancelControllerTest</members>
