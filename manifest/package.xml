@@ -18,5 +18,9 @@
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>SBQQ__Subscription__c.Vigencia__c</members>
+		<name>CustomField</name>
+	</types>
 	<version>65.0</version>
 </Package>
