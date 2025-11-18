@@ -16,13 +16,16 @@ public class EnviarOppValidacaoBancariaUseCase {
     public void executar() {
         for (Opportunity opt : newRecordList) {
             if (atendeCriteriosDeExecucao(opt)) {
-                enviarOppParaValidacaoBancariaAsync(opt.Id);
+                EnviarOportunidadeParaValidacaoBancaria__e evento = new EnviarOportunidadeParaValidacaoBancaria__e();
+                evento.OportunidadeId__c = opt.Id;
+
+                EventBus.publish(evento);
             }
         }
     }
 
     @future(callout=true)
-    public static void enviarOppParaValidacaoBancariaAsync(String oportunidadeId) {
+    public static void enviarOppParaValidacaoBancariaAsync(Id oportunidadeId) {
         new EnviarOppValidacaoBancaria(oportunidadeId).iniciar();
     }
 
