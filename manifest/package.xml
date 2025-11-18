@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoDeReservaInadimplenteTest</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>ObterAssinaturasCancelControllerTest</members>
+		<members>ObterAssinaturasCancelamentoController</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>telaInformarHospedesReserva</members>
-		<members>botaoConfirmarReserva</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<version>63.0</version>
+	<version>65.0</version>
 </Package>

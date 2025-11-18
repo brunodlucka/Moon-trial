@@ -90,7 +90,9 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Data_de_Utilizacao__c
+                                    Data_de_Utilizacao__c,
+                                    Resgate__c,
+                                    Resgate__r.Name
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__c IN: assinaturasIds
                             AND Status IN: status];
@@ -130,7 +132,9 @@
                                     Data_de_Utilizacao__c,
                                     Utilizacao__c,
                                     SBQQ__SubscriptionStartDate__c,
-                                    SBQQ__SubscriptionEndDate__c
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Resgate__c,
+                                    Resgate__r.Name
                             FROM Asset
                             WHERE AccountId =: accountId
                             AND Status IN: status];
@@ -205,7 +209,8 @@
                                     DocEntry_PC__c,
                                     Preco_liquido__c,
                                     Preco_de_lista__c,
-                                    Product2.Valor_Maximo__c
+                                    Product2.Valor_Maximo__c,
+                                    AtivoFuturo__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -502,5 +507,15 @@
                 FROM Asset
                 WHERE SBQQ__CurrentSubscription__c IN :assinaturaIds
                 AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.RESERVADO)];
+    }
+
+    public List<Asset> obterAtivosReservadosPorAssinatura(Set<Id> assinaturaIds){
+        return [SELECT Id,
+                       Status,
+                       AccountId,
+                       SBQQ__CurrentSubscription__c
+                FROM Asset
+                WHERE SBQQ__CurrentSubscription__c IN :assinaturaIds
+                AND Status =: AssetPickListsValues.RESERVADO];
     }
 }

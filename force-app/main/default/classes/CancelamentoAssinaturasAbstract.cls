@@ -33,6 +33,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     protected Datetime dataCancelamento;
     protected Boolean cancelouContratoPai;
     protected Decimal creditoParaRateio;
+    protected Id protocoloId;
 
     /* variaveis totalizadoras */
     protected Decimal valorPago;
@@ -199,6 +200,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         protocolo.Origem__c = 'Automação';
         protocolo.Contato__c = this.casoCancelamento.ContactId;
         this.protocoloRepo.cadastrar(protocolo);
+        this.protocoloId = protocolo.Id;
         return protocolo;
     }
 
@@ -243,6 +245,11 @@ public abstract class CancelamentoAssinaturasAbstract {
             expirarAssinaturaProrrogada(sub);
         }
 
+        if(possuiAssinaturaFutura(sub)){
+            cancelarAssinaturaFutura(sub, parametros);
+        }
+
+
         if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
             cancelarContratoFilho(sub);
         }
@@ -253,9 +260,64 @@ public abstract class CancelamentoAssinaturasAbstract {
             cancelarConta(sub);
         }
     }
+
+    private Boolean possuiAssinaturaFutura(SBQQ__Subscription__c sub){
+        return sub.AssinaturaFutura__c != null;
+    }
     
     private Boolean assinaturaOriundaDeRenovacao(SBQQ__Subscription__c sub){
         return sub.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c != null; 
+    }
+
+    private void cancelarAssinaturaFutura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+        SBQQ__Subscription__c assinaturaFutura = new SBQQ__Subscription__c(
+            Id = assinatura.AssinaturaFutura__c, 
+            Status__c = SubscriptionPickListsValues.CANCELAMENTO_QUITADO,
+            Motivo_do_cancelamento__c = parametros.motivoCancelamento,
+            Data_de_cancelamento__c = DateTime.now(),
+            Caso_de_cancelamento__c = this.casoCancelamento.Id
+        );
+        this.listaAtualizacoesSalesforce.add(assinaturaFutura);
+        cancelarOuExpirarAtivos(assinaturaFutura, false);
+        verificarSeExistemAtivosReservados(assinaturaFutura);
+    }
+
+    private void verificarSeExistemAtivosReservados(SBQQ__Subscription__c assinatura){
+        String[] assetsStatus = new String[] {AssetPickListsValues.RESERVADO};
+        List<Asset> assets = this.assetRepo.obterPor(new String[] { assinatura.Id }, assetsStatus);
+
+        if(assets.size() > 0){
+            Map<Id,String> resgateMap = new Map<Id,String>();
+            for (Asset ativo : assets) {
+                if(resgateMap.containsKey(ativo.Resgate__c)) continue;
+                String resgate = 'Reserva [' + ativo.Resgate__r.Name + '] - Id [' + ativo.Resgate__c + ']';
+                resgateMap.put(ativo.Resgate__c, resgate);
+            }
+            criarCasoDeCancelamentoDeReserva(assets[0].AccountId, resgateMap);
+        }
+    }
+
+    public void criarCasoDeCancelamentoDeReserva(Id contaId, Map<Id,String> resgateMap) {
+
+        Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
+        Administracao_de_Assuntos__c assunto = new AdministracaodeAssuntosRepository().obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA_INADIMPLENTE);
+        Id resgateId = new List<Id>(resgateMap.keySet())[0];
+        String descricao = String.join(new List<String>(resgateMap.values()), ' | ');
+
+        Case casoCancelamentoDeReserva = new Case();
+             casoCancelamentoDeReserva.Status                  = CasePickListsValues.NOVO;
+             casoCancelamentoDeReserva.Origin                  = CasePickListsValues.AUTOMATICO;
+             casoCancelamentoDeReserva.Tipo_de_atendimento__c  = CasePickListsValues.ATIVO;
+             casoCancelamentoDeReserva.Categoria__c            = CasePickListsValues.AUTOMATICO;
+             casoCancelamentoDeReserva.RecordTypeId            = CasoTipoDeRegistro.COBRANCA;
+             casoCancelamentoDeReserva.Assunto__c              = assunto.Id;
+             casoCancelamentoDeReserva.AccountId               = contaId;
+             casoCancelamentoDeReserva.OwnerId                 = filaId;
+             casoCancelamentoDeReserva.Resgate__c              = resgateId;
+             casoCancelamentoDeReserva.Protocolo__c            = this.protocoloId;
+             casoCancelamentoDeReserva.Description             = 'Reserva(s) utilizando ativos de uma Assinatura Futura Cancelada, é necessário as devidas tratativas: ' + descricao;
+        
+        this.caseRepo.cadastrar(casoCancelamentoDeReserva);
     }
 
     private void expirarAssinaturaProrrogada(SBQQ__Subscription__c assinatura) {
