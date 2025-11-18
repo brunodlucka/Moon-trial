@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EnviarOppValidacaoBancariaUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoDeReservaInadimplenteTest</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>ObterAssinaturasCancelControllerTest</members>
+		<members>ObterAssinaturasCancelamentoController</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>EnviarOportunidadeParaValidacaoBancaria</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>EnviarOportunidadeParaValidacaoBancaria__e.OportunidadeId__c</members>
+		<members>SBQQ__Subscription__c.Vigencia__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>EnviarOportunidadeParaValidacaoBancaria__e</members>
-		<name>CustomObject</name>
-	</types>
-	<version>62.0</version>
+	<version>65.0</version>
 </Package>
