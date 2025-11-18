@@ -90,7 +90,9 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Data_de_Utilizacao__c
+                                    Data_de_Utilizacao__c,
+                                    Resgate__c,
+                                    Resgate__r.Name
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__c IN: assinaturasIds
                             AND Status IN: status];
