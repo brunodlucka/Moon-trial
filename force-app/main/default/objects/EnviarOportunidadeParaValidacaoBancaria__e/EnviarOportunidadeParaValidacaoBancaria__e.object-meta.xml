@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Evento criado para substituir o método futuro utilizado na criação da Assinatura na Vindi no fluxo de novas adesões, vide US 10163.</description>
+    <eventType>HighVolume</eventType>
+    <label>EnviarOportunidadeParaValidacaoBancaria</label>
+    <pluralLabel>EnviarOportunidadesParaValidacaoBancaria</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>
