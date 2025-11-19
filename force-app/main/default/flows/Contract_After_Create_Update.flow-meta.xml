@@ -2,9 +2,34 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <decisions>
+        <name>ContratoFuturo</name>
+        <label>É Contrato Futuro?</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>subfluxoEnviarPDFContrato</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Quote__r.CotacaoFutura__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>subfluxoVincularOportunidade</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisaoCriadoOuAtualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>182</locationX>
+        <locationX>226</locationX>
         <locationY>431</locationY>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -26,7 +51,7 @@
     <decisions>
         <name>decisaoFluxoHabilitado</name>
         <label>Fluxo habilitado?</label>
-        <locationX>380</locationX>
+        <locationX>446</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -45,7 +70,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>04/05/2022 - Iago Silva
+    <description>19/11/2025 - Junior Zandrowski
+Contratos provenientes de Cotação Futura não devem enviar e-mail.
+
+04/05/2022 - Iago Silva
 Adicionado critério de adição de diárias para chamada do subfluxo de geração e envio de contrato
 27-09-2021 - Bruno Pereira
 Fluxo disparado na ação de criação e atualização do Objeto Contrato(Standard).
@@ -84,7 +112,7 @@ Incluído subflow para geração e envio do contrato.</description>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>254</locationX>
+        <locationX>320</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoFluxoHabilitado</targetReference>
@@ -98,7 +126,7 @@ Incluído subflow para geração e envio do contrato.</description>
         <name>subfluxoAtualizarDatasVencimento</name>
         <label>Atualizar datas de vencimento</label>
         <locationX>50</locationX>
-        <locationY>971</locationY>
+        <locationY>1163</locationY>
         <flowName>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</flowName>
         <inputAssignments>
             <name>Data_inicio_do_contrato_filho</name>
@@ -129,7 +157,7 @@ Incluído subflow para geração e envio do contrato.</description>
         <name>subfluxoAtualizarInformacoesRenovacao</name>
         <label>Atualizar informações de renovação</label>
         <locationX>50</locationX>
-        <locationY>863</locationY>
+        <locationY>1055</locationY>
         <connector>
             <targetReference>subfluxoAtualizarDatasVencimento</targetReference>
         </connector>
@@ -147,7 +175,7 @@ Incluído subflow para geração e envio do contrato.</description>
         <locationX>50</locationX>
         <locationY>539</locationY>
         <connector>
-            <targetReference>subfluxoEnviarPDFContrato</targetReference>
+            <targetReference>ContratoFuturo</targetReference>
         </connector>
         <flowName>Criar_Contrato_Pai</flowName>
         <inputAssignments>
@@ -166,8 +194,8 @@ Incluído subflow para geração e envio do contrato.</description>
     <subflows>
         <name>subfluxoEnviarPDFContrato</name>
         <label>Enviar PDF do contrato</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationX>138</locationX>
+        <locationY>755</locationY>
         <connector>
             <targetReference>subfluxoVincularOportunidade</targetReference>
         </connector>
@@ -183,7 +211,7 @@ Incluído subflow para geração e envio do contrato.</description>
         <name>subfluxoVincularOportunidade</name>
         <label>Vincular a oportunidade</label>
         <locationX>50</locationX>
-        <locationY>755</locationY>
+        <locationY>947</locationY>
         <connector>
             <targetReference>subfluxoAtualizarInformacoesRenovacao</targetReference>
         </connector>
