@@ -8,7 +8,7 @@
         <actionName>RevisaoDeNoShowController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+            <targetReference>EhCancelamentoCaso</targetReference>
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -21,13 +21,14 @@
         <offset>0</offset>
     </actionCalls>
     <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>CasoDeBonificacaoNoShowAprovado</name>
         <label>Caso de Bonificação ou No-Show Aprovado?</label>
         <locationX>974</locationX>
         <locationY>755</locationY>
         <defaultConnector>
-            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+            <targetReference>EhCancelamentoCaso</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -143,7 +144,7 @@
         <name>decisao_Caso_foi_aceito_de_uma_fila</name>
         <label>Caso foi aceito de uma fila?</label>
         <locationX>1260</locationX>
-        <locationY>1139</locationY>
+        <locationY>1739</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Caso_foi_aceito_de_uma_fila</name>
@@ -254,7 +255,7 @@
         <locationX>1260</locationX>
         <locationY>539</locationY>
         <defaultConnector>
-            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+            <targetReference>decisao_TemaDoCasoReserva</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -274,7 +275,91 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>02/09/2025 - Otavio Passarelli:
+    <decisions>
+        <name>decisao_TemaDoCasoReserva</name>
+        <label>Tema do caso é reserva?</label>
+        <locationX>1260</locationX>
+        <locationY>1439</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_Reserva</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Tema__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reserva</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Resgate__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Avaliar estrutura/atendimento do hotel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Remanejamento de hóspede</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atualizar_Registro</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>EhCancelamentoCaso</name>
+        <label>É cancelamento de Caso?</label>
+        <locationX>974</locationX>
+        <locationY>1055</locationY>
+        <defaultConnector>
+            <targetReference>decisao_TemaDoCasoReserva</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Assunto__r.Id_externo__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>AS-0018</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Cancelamento_Parcial_ou_Total__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Total</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CasoSubflowEmailPesquisaPosCancelamento</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>13/11/2025 - Heitor Bresola
+Incluído validação e atualização para casos com tema igual a Reserva [US 9101]
+
+12/11/2025 - Matheus Galvão:
+[US 10062] Adição do alerta de email para Casos de cancelamento finalizados.
+
+02/09/2025 - Otavio Passarelli:
 Incluída decisão para criar Carta de Crédito de bonificação Fideliza [US 8612].
 
 13/02/2025 - Junior Zandrowski:
@@ -304,6 +389,22 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>atualizar_Registro</name>
+        <label>Atualizar registro</label>
+        <locationX>1128</locationX>
+        <locationY>1547</locationY>
+        <connector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Hotel__c</field>
+            <value>
+                <elementReference>$Record.Resgate__r.Administracao_Hotelaria__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>1095</locationX>
         <locationY>0</locationY>
@@ -380,7 +481,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <name>Caso_Subflow_Ressarcimento</name>
         <label>Caso - Subflow - Ressarcimento</label>
         <locationX>1128</locationX>
-        <locationY>1247</locationY>
+        <locationY>1847</locationY>
         <flowName>Caso_Subflow_Ressarcimento</flowName>
         <inputAssignments>
             <name>Caso_Record</name>
@@ -421,12 +522,28 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         </inputAssignments>
     </subflows>
     <subflows>
+        <name>CasoSubflowEmailPesquisaPosCancelamento</name>
+        <label>Caso - Subflow - Email de Pesquisa Pós Cancelamento</label>
+        <locationX>842</locationX>
+        <locationY>1163</locationY>
+        <connector>
+            <targetReference>decisao_TemaDoCasoReserva</targetReference>
+        </connector>
+        <flowName>CasoSubflowEmailPesquisaPosCancelamento</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>CriarCartaDeCreditoFideliza</name>
         <label>Criar carta de crédito Fideliza</label>
         <locationX>1106</locationX>
         <locationY>863</locationY>
         <connector>
-            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+            <targetReference>EhCancelamentoCaso</targetReference>
         </connector>
         <flowName>CartaDeCreditoSubflowCriarCartaDeCredito</flowName>
         <inputAssignments>
@@ -442,7 +559,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <locationX>578</locationX>
         <locationY>863</locationY>
         <connector>
-            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+            <targetReference>EhCancelamentoCaso</targetReference>
         </connector>
         <flowName>OportunidadeSubflowCriarOportunidadeDeBonificacao</flowName>
         <inputAssignments>

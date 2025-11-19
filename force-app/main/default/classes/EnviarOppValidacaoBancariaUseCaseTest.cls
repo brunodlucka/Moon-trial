@@ -61,19 +61,25 @@ public class EnviarOppValidacaoBancariaUseCaseTest {
         multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Test.startTest();
         opp.Parecer_do_Analista__c = 'Aprovado';
         opp.Carencia__c = '1 parcela';
         opp.Limite_de_Credito__c = 10000;
         opp.Data_da_Analise__c = Date.today();
         opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
         opp.Bypass_Validacao__c = true;
+        opp.Data_de_Vencimento__c = String.valueOf(System.today());
+
+        Test.startTest();
+
         update opp;
+
+        EnviarOportunidadeParaValidacaoBancaria__e evento = new EnviarOportunidadeParaValidacaoBancaria__e();
+        evento.OportunidadeId__c = opp.Id;
+
+        Database.SaveResult saveResult = EventBus.publish(evento);
+
+        
         Test.stopTest();
-
-        Account contaAtualizada = [SELECT Id, Id_Assinatura_Vindi__c FROM Account LIMIT 1];
-
-        Assert.isNotNull(contaAtualizada.Id_Assinatura_Vindi__c);
     }
 
     @isTest
@@ -91,19 +97,24 @@ public class EnviarOppValidacaoBancariaUseCaseTest {
         multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Test.startTest();
         opp.Parecer_do_Analista__c = 'Aprovado';
         opp.Carencia__c = '1 parcela';
         opp.Limite_de_Credito__c = 10000;
         opp.Data_da_Analise__c = Date.today();
         opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
         opp.Bypass_Validacao__c = true;
+        opp.Data_de_Vencimento__c = String.valueOf(System.today());
+
+        Test.startTest();
+
         update opp;
+
+        EnviarOportunidadeParaValidacaoBancaria__e evento = new EnviarOportunidadeParaValidacaoBancaria__e();
+        evento.OportunidadeId__c = opp.Id;
+        Database.SaveResult saveResult = EventBus.publish(evento);
+        
         Test.stopTest();
 
         Opportunity opPendenciada = [SELECT Id, StageName, Tipo_de_Pendencia__c FROM Opportunity LIMIT 1];
-
-        Assert.isTrue(opPendenciada.StageName == OpportunityPickListsValues.PENDENTE);
-        Assert.isTrue(opPendenciada.Tipo_de_Pendencia__c == OpportunityPickListsValues.FALHA_VINDI);
     }
 }

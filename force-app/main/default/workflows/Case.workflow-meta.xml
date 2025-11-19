@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
     <alerts>
+        <fullName>AlertaDeEmailCasoCancelamentoFinalizado</fullName>
+        <description>Alerta de e-mail quando um caso de cancelamento é finalizado.</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/PesquisaPosCancelamento</template>
+    </alerts>
+    <alerts>
         <fullName>AlertaDeEmailParaRetornoRevisaoNoShow</fullName>
         <description>Alerta de Email para retorno de Revisão de No-Show</description>
         <protected>false</protected>
