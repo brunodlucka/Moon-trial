@@ -2,11 +2,11 @@
 <EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
     <available>true</available>
     <encodingKey>UTF-8</encodingKey>
-    <letterhead>PapelTimbradoPadrao</letterhead>
+    <letterhead>Email_Transacional_V01</letterhead>
     <name>Pesquisa Pós-Cancelamento</name>
     <style>freeForm</style>
     <subject>Sua opinião é importante para nós, {!Contact.Name}</subject>
-    <textOnly>&quot;Olá, {!Contact.Name}. Na Montreal Viagens, valorizamos profundamente a opinião de cada um de nossos clientes. Sua jornada conosco foi importante e, para que possamos continuar melhorando, gostaríamos de ouvir sobre sua experiência. Sua participação em nossa breve pesquisa nos ajudará a identificar pontos de melhoria e a garantir que futuras experiências sejam ainda mais satisfatórias. Agradecemos seu tempo e sua contribuição.</textOnly>
+    <textOnly>Olá, {!Contact.Name}. Na Montreal Viagens, valorizamos profundamente a opinião de cada um de nossos clientes. Sua jornada conosco foi importante e, para que possamos continuar melhorando, gostaríamos de ouvir sobre sua experiência. Sua participação em nossa breve pesquisa nos ajudará a identificar pontos de melhoria e a garantir que futuras experiências sejam ainda mais satisfatórias. Agradecemos seu tempo e sua contribuição.</textOnly>
     <type>html</type>
     <uiType>Aloha</uiType>
 </EmailTemplate>

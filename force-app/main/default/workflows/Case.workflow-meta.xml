@@ -12,7 +12,7 @@
             <field>SuppliedEmail</field>
             <type>email</type>
         </recipients>
-        <senderAddress>relacionamento@viagensmontreal.com</senderAddress>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
         <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/PesquisaPosCancelamento</template>
     </alerts>
