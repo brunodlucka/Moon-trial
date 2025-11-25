@@ -112,6 +112,8 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
             if (casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c != null && casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__r.Status__c != SubscriptionPickListsValues.ATIVO) {
                 assinaturaIdsAnteriores.add(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
                 casoManutencaoBaseadoNaAssinaturaAtual = this.caseRepo.obterCasoRelacionadoPelaAssinaturaGerada(casoManutencaoBaseadoNaAssinaturaAtual.Assinatura__c);
+            } else {
+                casoManutencaoBaseadoNaAssinaturaAtual = null;
             }
         }
 
