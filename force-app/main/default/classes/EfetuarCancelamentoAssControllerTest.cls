@@ -140,6 +140,10 @@ public class EfetuarCancelamentoAssControllerTest {
         inputs.calculadoraCancelamentoListModel = listModel;
         inputs.casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
         inputs.motivoCancelamento = 'Contenção de gastos';
+        inputs.flags = new List<Boolean>{true};
+        inputs.listaFerramentasRetencao = '';
+        inputs.qtdDiariasRevertidas = 2;
+        inputs.valorLiquidoDiariasRevertidas = 2000;
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 

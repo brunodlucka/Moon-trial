@@ -22,7 +22,35 @@ global class EfetuarCancelamentoAssinaturaController {
             if (obterIdDaConta(input) == null) { throw new GenericException('Não foi possível obter o ID da conta para realizar o cancelamento.'); }
 
             new CancelamentoVoluntarioUseCase(parametros, input.casoCancelamento, obterIdDaConta(input), log).iniciar();
+            Case casoAtualizar = input.casoCancelamento;
+            Boolean anyTrue = input.flags.contains(true);
+            Boolean anyFalse = input.flags.contains(false);
+            Integer qtdAssinaturasCanceladas = input.calculadoraCancelamentoListModel.size();
+            Integer qtdAssinaturasRevertidas = 0;
+            Integer qtdDiariasCanceladas = 0;
+            Decimal valorDiariasCanceladas = 0;
+            for(Boolean b:input.flags){
+                if(!b) qtdAssinaturasRevertidas++;
+            }
+            for(CalculadoraCancelamentoModel calc:input.calculadoraCancelamentoListModel){
+                qtdDiariasCanceladas += Integer.valueOf(calc.assinatura.SBQQ__Quantity__c);
+                valorDiariasCanceladas += calc.assinatura.Valor_liquido_contabil__c;
+            }
             
+
+            String result =
+                anyTrue && !anyFalse ? 'Não Revertido' :
+                anyTrue && anyFalse ? 'Reversão Parcial' :
+                'Reversão Total';
+            casoAtualizar.diariasCanceladas__c = qtdDiariasCanceladas;
+            casoAtualizar.Assinaturas_Canceladas__c = String.valueOf(qtdAssinaturasCanceladas); 
+            casoAtualizar.ValorLiuquidoAssinaturasCanceladas__c = valorDiariasCanceladas;
+            casoAtualizar.Cancelamento_Revertido__c = anyFalse;
+            casoAtualizar.Assinaturas_Revertidas__c = String.valueOf(qtdAssinaturasRevertidas);
+            casoAtualizar.Diarias_Revertidas__c = input.qtdDiariasRevertidas;
+            casoAtualizar.ValorLiquidoAssinaturasRevertidas__c = input.valorLiquidoDiariasRevertidas;
+            casoAtualizar.Ferramenta_de_Retencao__c = input.listaFerramentasRetencao;
+            update casoAtualizar;
             resultado.add(SUCESSO);
         } catch(Exception ex) {
             log.excecaoSemSalvar(ex);
@@ -48,6 +76,18 @@ global class EfetuarCancelamentoAssinaturaController {
 
         @InvocableVariable
         public String motivoCancelamento;
+
+        @InvocableVariable
+        public List<Boolean> flags;
+
+        @InvocableVariable
+        public String listaFerramentasRetencao;
+
+        @InvocableVariable
+        public Integer qtdDiariasRevertidas;
+
+        @InvocableVariable
+        public Decimal valorLiquidoDiariasRevertidas;
 
         public List<CancelamentoAssinaturasAbstract.ParametrosProcesso> converterParametrosProcesso() {
             List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosProcessoList = new List<CancelamentoAssinaturasAbstract.ParametrosProcesso>();

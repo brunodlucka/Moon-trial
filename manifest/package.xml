@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelamentoAssinaturaService</members>
-		<members>CancelamentoAssinaturaServiceTest</members>
+		<members>TestUtils</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
+		<members>CancelamentoAssinaturaService</members>
+		<members>CancelamentoAssinaturaServiceTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>EfetuarCancelamentoAssinaturaController</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Case.ValorLiquidoAssinaturasRevertidas__c</members>
+		<members>Case.ValorLiuquidoAssinaturasCanceladas__c</members>
+		<members>Case.diariasCanceladas__c</members>
+		<members>SBQQ__Subscription__c.Valor_liquido_contabil__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
