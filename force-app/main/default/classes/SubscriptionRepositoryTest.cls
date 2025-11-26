@@ -38,6 +38,25 @@ public class SubscriptionRepositoryTest {
         List<SBQQ__Subscription__History> assinaturaHistories = new SubscriptionRepository().obterHistoricoDa(assinatura.Id);
         System.assert(assinaturaHistories.isEmpty());//não é possível testar
     }
+
+    @isTest
+    static void testarObterAssinaturasParaCancelamentoPor() {
+        SubscriptionRepository repo = new SubscriptionRepository();
+        Account acc = [SELECT Id FROM Account LIMIT 1];
+        List<SBQQ__Subscription__c> lista = repo.obterAssinaturasParaCancelamentoPor(new List<Id>{ acc.Id });
+
+        System.assertNotEquals(0, lista.size());
+    }
+
+    @isTest
+    static void testarObterAssinaturasValidasParaCancelamento() {
+        SubscriptionRepository repo = new SubscriptionRepository();
+        Account acc = [SELECT Id FROM Account LIMIT 1];
+
+        List<SBQQ__Subscription__c> result = repo.obterAssinaturasValidasParaCancelamento(acc.Id);
+
+        System.assertEquals(1, result.size());
+    }
     
     @isTest 
     static void obterPorAccountIdTest() {
