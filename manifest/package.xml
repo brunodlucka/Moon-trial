@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CalculadoraCancelamentoUseCase</members>
-		<members>CalculadoraCancelamentoUseCaseTest</members>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ItensHotelaria__c.NotaBooking__c</members>
+		<members>ItensHotelaria__c.NotaNPS__c</members>
+		<members>ItensHotelaria__c.NotaTrip__c</members>
+		<members>ItensHotelaria__c.Nota_Montreal__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>62.0</version>
 </Package>
