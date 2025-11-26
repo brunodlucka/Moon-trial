@@ -73,7 +73,7 @@ public class CancelamentoAssinaturaService {
                 nomeAssinaturasSelecionadas.add(req.itens[i].assinatura.Name);
             }else{
                 nomeAssinaturasRevertidas.add(req.itens[i].assinatura.Name);
-                resp.quantidadeAssinaturasRevertidas += 1;
+                resp.quantidadeAssinaturasRevertidas += Integer.valueOf(req.itens[i].assinatura.SBQQ__Quantity__c);
                 resp.valorLiquidoAssinaturasRevertidas += req.itens[i].assinatura.SBQQ__NetPrice__c;
             }
         }

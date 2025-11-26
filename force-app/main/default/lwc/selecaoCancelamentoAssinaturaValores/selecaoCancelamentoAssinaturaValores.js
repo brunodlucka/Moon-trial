@@ -16,7 +16,8 @@ export default class SelecaoCancelamentoAssinaturaValores extends LightningEleme
         this.listModelCancelamento = this.calculadoraCancelamentoListModel.map((item, index) => ({
             ...item,
             checked: false,
-            idCheckbox: `chk-${index}`
+            idCheckbox: `chk-${index}`,
+            tituloCard: item.assinatura.Name
         }));
 
         this.notifyFlow();
