@@ -3,6 +3,8 @@
 	<types>
 		<members>CancelamentoAssinaturaService</members>
 		<members>CancelamentoAssinaturaServiceTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

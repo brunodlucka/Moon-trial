@@ -74,7 +74,7 @@ public class CancelamentoAssinaturaService {
             }else{
                 nomeAssinaturasRevertidas.add(req.itens[i].assinatura.Name);
                 resp.quantidadeAssinaturasRevertidas += Integer.valueOf(req.itens[i].assinatura.SBQQ__Quantity__c);
-                resp.valorLiquidoAssinaturasRevertidas += req.itens[i].assinatura.SBQQ__NetPrice__c;
+                resp.valorLiquidoAssinaturasRevertidas += req.itens[i].assinatura.Valor_liquido_contabil__c;
             }
         }
 
@@ -82,13 +82,22 @@ public class CancelamentoAssinaturaService {
         resp.nomeAssinaturasRevertidas = joinWithE(nomeAssinaturasRevertidas) ?? 'Nenhum';
         resp.nomeAssinaturasSelecionadas = joinWithE(nomeAssinaturasSelecionadas)?? 'Nenhum';
 
-        CalculadoraCancelamentoController.FlowOutputs output = CalculadoraCancelamentoController.calcular(inputsToCalc)[0];
-        resp.debitosPendentesTotal = output.debitosPendentesTotal;
-        resp.mensagemDeErro = output.mensagemDeErro;
-        resp.multaNaoCompensatoriaTotal = output.multaNaoCompensatoriaTotal;
-        resp.saldoFinalTotal = output.saldoFinalTotal;
-        resp.valorDiariasUtilizadasTotal = output.valorDiariasUtilizadasTotal;
-        resp.valorPagoTotal = output.valorPagoTotal;
+        if(inputsToCalc[0].calculadoraCancelamentoListModel.size() != 0) {
+            CalculadoraCancelamentoController.FlowOutputs output = CalculadoraCancelamentoController.calcular(inputsToCalc)[0];
+            resp.debitosPendentesTotal = output.debitosPendentesTotal;
+            resp.mensagemDeErro = output.mensagemDeErro;
+            resp.multaNaoCompensatoriaTotal = output.multaNaoCompensatoriaTotal;
+            resp.saldoFinalTotal = output.saldoFinalTotal;
+            resp.valorDiariasUtilizadasTotal = output.valorDiariasUtilizadasTotal;
+            resp.valorPagoTotal = output.valorPagoTotal;
+        } else {
+            resp.debitosPendentesTotal = 0;
+            resp.mensagemDeErro = '';
+            resp.multaNaoCompensatoriaTotal = 0;
+            resp.saldoFinalTotal = 0;
+            resp.valorDiariasUtilizadasTotal = 0;
+            resp.valorPagoTotal = 0;
+        }
         return new List<Response>{ resp };
     }
 

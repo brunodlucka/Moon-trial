@@ -25,6 +25,7 @@ public class SubscriptionRepository extends AbstractRepository {
         DiariasUtilizadas__c,
         Quant_total_de_prorrogacoes__c,
         Quant_total_de_meses_prorrogados__c,
+        Valor_liquido_contabil__c,
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Contract__c,
