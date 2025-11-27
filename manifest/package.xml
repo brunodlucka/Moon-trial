@@ -6,6 +6,7 @@
 		<members>GerarParcelaComplementoSAPUseCase</members>
 		<members>GerarParcelaComplementoSAPUseCaseTest</members>
 		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>		
 		<name>ApexClass</name>
 	</types>
 	<version>62.0</version>
