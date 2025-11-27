@@ -8,5 +8,9 @@
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>NewConsultaAssinaturaSap</members>
+		<name>StaticResource</name>
+	</types>
+	<version>65.0</version>
 </Package>
