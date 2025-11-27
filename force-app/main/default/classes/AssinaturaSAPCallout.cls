@@ -80,6 +80,7 @@ public class AssinaturaSAPCallout extends BaseCallOut{
 
         HttpResponse response = new HttpRestBuilder()
             .setCustomSettings('ConsultaContratoGuardachuva')
+            .setHeader(header)
             .setParams(new Map<String,String>{
                 'contratoPai' => numeroContratoPai,
                 'contratoFilho'=> numeroContratoFilho
