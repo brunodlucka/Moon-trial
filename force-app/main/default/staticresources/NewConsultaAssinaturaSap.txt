@@ -1,0 +1,12 @@
+{
+    "odata.metadata": "https://sistemaerp.clubemontreal.com.br:50000/b1s/v1/$metadata#SAPB1.SQLQueryResult",
+    "SqlText": "SELECT \"AbsID\" as \"ID_Assinatura_SAP__c\", \"U_TitNumber\" as \"Contrato_Pai__c\", \"U_PeriodSeq\" as \"ContractNumber\", \"Status\" from OOAT where \"U_TitNumber\" = 00133534 and \"U_PeriodSeq\" = 00267468 and \"Status\" <> 'T'",
+    "value": [
+        {
+            "ID_Assinatura_SAP__c": 123456,
+            "Contrato_Pai__c": 00133534,
+            "ContractNumber": 00267468,
+            "Status": "A"
+        }
+    ]
+}
