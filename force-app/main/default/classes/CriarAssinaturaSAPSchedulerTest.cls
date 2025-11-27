@@ -125,9 +125,12 @@ public class CriarAssinaturaSAPSchedulerTest {
         mockGetAssinatura.setStaticResource('EmptyConsultaAssinaturaSap');
         Account conta = obterConta();
         Contract contrato = obterContrato();
+        Contrato_Pai__c cp = TestUtils.obterPrimeiroContratoPaiEncontrado();
+        
         String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
         String dataFim = String.valueOf(contrato.EndDate.addYears(2));
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27'+conta.Id_SAP__c+'%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'UMBRELLA_CONTRACT_INFO\')/List?contratoPai='+cp.Name.substring(2)+'&contratoFilho='+contrato.ContractNumber, mockGetAssinatura);
+        // multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27'+conta.Id_SAP__c+'%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
 
 
         // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -175,19 +178,16 @@ public class CriarAssinaturaSAPSchedulerTest {
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
 
         StaticResourceCalloutMock mockGetAssinatura = new StaticResourceCalloutMock();
-        mockGetAssinatura.setStaticResource('EmptyConsultaAssinaturaSap');
+        mockGetAssinatura.setStaticResource('NewConsultaAssinaturaSap');
         Account conta = obterConta();
         Contract contrato = obterContrato();
         String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
         String dataFim = String.valueOf(contrato.EndDate.addYears(2));
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements?$filter=BPCode+eq+%27'+conta.Id_SAP__c+'%27+and+StartDate+eq+%27'+dataInicio+'%27+and+EndDate+eq+%27'+dataFim+'%27&$select=AgreementNo%2CStartDate%2CEndDate%2CDescription%2CStatus&$orderby=AgreementNo+desc', mockGetAssinatura);
+        Contrato_Pai__c cp = TestUtils.obterPrimeiroContratoPaiEncontrado();
 
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'UMBRELLA_CONTRACT_INFO\')/List?contratoPai='+cp.Name.substring(2)+'&contratoFilho='+contrato.ContractNumber, mockGetAssinatura);
 
-        // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        // mockParcela.setStaticResource('PostParcelaSAPResource');
-        // multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
-
-         StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
         mockObterAbsId.setStaticResource('ObterAbsIdResource');
         multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
 
@@ -281,7 +281,7 @@ public class CriarAssinaturaSAPSchedulerTest {
     }
 
     private static Contract obterContrato() {
-        return [SELECT Id, SBQQ__Quote__c, Id_Assinatura_SAP__c,StartDate,EndDate FROM Contract LIMIT 1];
+        return [SELECT Id, SBQQ__Quote__c, Id_Assinatura_SAP__c,StartDate,EndDate,ContractNumber FROM Contract LIMIT 1];
     }
 
     private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {

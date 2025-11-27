@@ -73,17 +73,8 @@ public class AssinaturaSAPCallout extends BaseCallOut{
     }
 
     public AssinaturaEncontradaResponse consultaPorIdSap(Contract contrato){
-        // String dataInicio = String.valueOf(contrato.StartDate.addYears(-1));
-        // String dataFim = String.valueOf(contrato.EndDate.addYears(2));
-        // String descricao = 'CP'+Integer.valueOf(contrato.Contrato_Pai__r.Name.substring(2)) + ' - ' + 'CF'+Integer.valueOf(contrato.ContractNumber);
-        // String idSAP = contrato.Account.Id_SAP__c;
         String numeroContratoPai = contrato.Contrato_Pai__r.Name.substring(2);
         String numeroContratoFilho = contrato.ContractNumber;
-        // Map<String, String> params = new Map<String, String>{
-        //     '$filter' => EncodingUtil.urlEncode('BPCode eq \'' + idSAP + '\' and StartDate eq \'' + dataInicio + '\' and EndDate eq \'' + dataFim + '\'', 'UTF-8'),
-        //     '$select' => EncodingUtil.urlEncode('AgreementNo,StartDate,EndDate,Description,Status', 'UTF-8'),
-        //     '$orderby' => EncodingUtil.urlEncode('AgreementNo desc', 'UTF-8')
-        // };
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
