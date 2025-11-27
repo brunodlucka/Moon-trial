@@ -78,11 +78,12 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
-        HttpRestBuilder builder = new HttpRestBuilder();
-        HttpResponse response = builder
-            .setEndpoint('callout:SAP/SQLQueries(\'UMBRELLA_CONTRACT_INFO\')/List?contratoPai='+numeroContratoPai+'&contratoFilho='+numeroContratoFilho)
-            .setMethod('GET')
-            .setHeader(header)
+        HttpResponse response = new HttpRestBuilder()
+            .setCustomSettings('ConsultaContratoGuardachuva')
+            .setParams(new Map<String,String>{
+                'contratoPai' => numeroContratoPai,
+                'contratoFilho'=> numeroContratoFilho
+            })
             .send();
         AssinaturaEncontradaResponse result;
         try{
