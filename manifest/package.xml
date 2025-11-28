@@ -16,6 +16,7 @@
 		<members>Case.ValorLiuquidoAssinaturasCanceladas__c</members>
 		<members>Case.descricaoFerramenta__c</members>
 		<members>Case.diariasCanceladas__c</members>
+		<members>Case.listaFerramentasRentecao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
