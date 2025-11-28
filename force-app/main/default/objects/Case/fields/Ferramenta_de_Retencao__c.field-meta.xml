@@ -6,20 +6,20 @@
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
-    <type>Picklist</type>
+    <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
-            <sorted>false</sorted>
+            <sorted>true</sorted>
             <value>
-                <fullName>Marcação de reserva</fullName>
+                <fullName>Alteração de categoria</fullName>
                 <default>false</default>
-                <label>Marcação de reserva</label>
+                <label>Alteração de categoria</label>
             </value>
             <value>
-                <fullName>Diária bônus</fullName>
+                <fullName>Congelamento</fullName>
                 <default>false</default>
-                <label>Diária bônus</label>
+                <label>Congelamento</label>
             </value>
             <value>
                 <fullName>Desconto</fullName>
@@ -27,9 +27,40 @@
                 <label>Desconto</label>
             </value>
             <value>
-                <fullName>Congelamento</fullName>
+                <fullName>Diária bônus</fullName>
                 <default>false</default>
-                <label>Congelamento</label>
+                <label>Diária bônus</label>
+            </value>
+            <value>
+                <fullName>Downgrade</fullName>
+                <default>false</default>
+                <label>Downgrade</label>
+            </value>
+            <value>
+                <fullName>Isenção de multa não compensatória</fullName>
+                <default>false</default>
+                <label>Isenção de multa não compensatória</label>
+            </value>
+            <value>
+                <fullName>Marcação de reserva</fullName>
+                <default>false</default>
+                <label>Marcação de reserva</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Outro</label>
+            </value>
+            <value>
+                <fullName>Outros</fullName>
+                <default>false</default>
+                <label>Outros</label>
+            </value>
+            <value>
+                <fullName>Parcela grátis</fullName>
+                <default>false</default>
+                <label>Parcela grátis</label>
             </value>
             <value>
                 <fullName>Prorrogação de assinatura</fullName>
@@ -42,25 +73,16 @@
                 <label>Redução de diárias</label>
             </value>
             <value>
-                <fullName>Outros</fullName>
+                <fullName>Reversão de no-show</fullName>
                 <default>false</default>
-                <label>Outros</label>
+                <label>Reversão de no-show</label>
             </value>
             <value>
                 <fullName>Upgrade</fullName>
                 <default>false</default>
                 <label>Upgrade</label>
             </value>
-            <value>
-                <fullName>Downgrade</fullName>
-                <default>false</default>
-                <label>Downgrade</label>
-            </value>
-            <value>
-                <fullName>Parcela grátis</fullName>
-                <default>false</default>
-                <label>Parcela grátis</label>
-            </value>
         </valueSetDefinition>
     </valueSet>
+    <visibleLines>3</visibleLines>
 </CustomField>

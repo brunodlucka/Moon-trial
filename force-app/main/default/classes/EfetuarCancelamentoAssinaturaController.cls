@@ -26,12 +26,10 @@ global class EfetuarCancelamentoAssinaturaController {
             Boolean anyTrue = input.flags.contains(true);
             Boolean anyFalse = input.flags.contains(false);
             Integer qtdAssinaturasCanceladas = input.calculadoraCancelamentoListModel.size();
-            Integer qtdAssinaturasRevertidas = 0;
+            String qtdAssinaturasRevertidas = input.nomeAssinaturasRevertidas ?? '';
             Integer qtdDiariasCanceladas = 0;
             Decimal valorDiariasCanceladas = 0;
-            for(Boolean b:input.flags){
-                if(!b) qtdAssinaturasRevertidas++;
-            }
+
             for(CalculadoraCancelamentoModel calc:input.calculadoraCancelamentoListModel){
                 qtdDiariasCanceladas += Integer.valueOf(calc.assinatura.SBQQ__Quantity__c);
                 valorDiariasCanceladas += calc.assinatura.Valor_liquido_contabil__c;
@@ -42,14 +40,20 @@ global class EfetuarCancelamentoAssinaturaController {
                 anyTrue && !anyFalse ? 'Não Revertido' :
                 anyTrue && anyFalse ? 'Reversão Parcial' :
                 'Reversão Total';
+            String description = 
+                anyTrue && !anyFalse ? 'O cancelamento de plano foi realizado com sucesso.':
+                anyTrue && anyFalse ? 'O cancelamento de plano foi revertido parcialmente com sucesso.' :
+                'O cancelamento de plano foi revertido com sucesso.';
             casoAtualizar.diariasCanceladas__c = qtdDiariasCanceladas;
             casoAtualizar.Assinaturas_Canceladas__c = String.valueOf(qtdAssinaturasCanceladas); 
             casoAtualizar.ValorLiuquidoAssinaturasCanceladas__c = valorDiariasCanceladas;
             casoAtualizar.Cancelamento_Revertido__c = anyFalse;
-            casoAtualizar.Assinaturas_Revertidas__c = String.valueOf(qtdAssinaturasRevertidas);
+            casoAtualizar.Assinaturas_Revertidas__c = qtdAssinaturasRevertidas;
             casoAtualizar.Diarias_Revertidas__c = input.qtdDiariasRevertidas;
             casoAtualizar.ValorLiquidoAssinaturasRevertidas__c = input.valorLiquidoDiariasRevertidas;
             casoAtualizar.Ferramenta_de_Retencao__c = input.listaFerramentasRetencao;
+            casoAtualizar.Description = description;
+            casoAtualizar.Status = CasePickListsValues.FINALIZADO;
             update casoAtualizar;
             resultado.add(SUCESSO);
         } catch(Exception ex) {
@@ -88,6 +92,9 @@ global class EfetuarCancelamentoAssinaturaController {
 
         @InvocableVariable
         public Decimal valorLiquidoDiariasRevertidas;
+
+        @InvocableVariable
+        public String nomeAssinaturasRevertidas;
 
         public List<CancelamentoAssinaturasAbstract.ParametrosProcesso> converterParametrosProcesso() {
             List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosProcessoList = new List<CancelamentoAssinaturasAbstract.ParametrosProcesso>();
