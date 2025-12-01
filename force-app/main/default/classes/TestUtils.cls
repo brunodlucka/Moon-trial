@@ -1130,6 +1130,7 @@ public without sharing class TestUtils {
     
     public static Contrato_Pai__c obterPrimeiroContratoPaiEncontrado() {
         return [SELECT Id,
+                    Name,
                     Ultima_Atualizacao_Dia_Vencimento__c,
                     Dia_Vencimento__c,
                 	Data_Inicio__c,
