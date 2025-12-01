@@ -1,0 +1,35 @@
+.linhaCard {
+    padding-bottom: 10px;
+}
+
+.my-card {
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border-color: 1, #c9c9c9;
+    border-radius: 0.25rem;
+    border: var(--slds-c-card-sizing-border,var(--sds-c-card-sizing-border,1px)) solid var(--slds-c-card-color-border,var(--sds-c-card-color-border,var(--slds-g-color-border-base-1,#c9c9c9)));
+}
+
+.labelSaldo {
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.valorSaldoPositivo {
+    font-weight: bold;
+    color: blue;
+    font-size: 0.875rem;
+}
+
+.valorSaldoNegativo {
+    font-weight: bold;
+    color: red;
+    font-size: 0.875rem;
+}
+
+.valorCredito {
+    color: blue;
+}
+
+.valorDebito {
+    color: red;
+}

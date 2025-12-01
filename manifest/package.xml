@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaSAPCallout</members>
-		<members>AssinaturaSAPCalloutTest</members>
-		<members>CriarAssinaturaSAPSchedulerTest</members>
-		<members>CriarAssinaturaSAPUseCase</members>
+		<members>CancelamentoAssinaturaService</members>
+		<members>CancelamentoAssinaturaServiceTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>EfetuarCancelamentoAssinaturaController</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>NewConsultaAssinaturaSap</members>
-		<name>StaticResource</name>
+		<members>Case.Ferramenta_de_Retencao__c</members>
+		<members>Case.ValorLiquidoAssinaturasRevertidas__c</members>
+		<members>Case.ValorLiuquidoAssinaturasCanceladas__c</members>
+		<members>Case.descricaoFerramenta__c</members>
+		<members>Case.diariasCanceladas__c</members>
+		<members>Case.listaFerramentasRentecao__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>selecaoCancelamentoAssinaturaValores</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>65.0</version>
 </Package>
