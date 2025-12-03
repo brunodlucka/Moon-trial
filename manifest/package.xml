@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>AccountPickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
-		<name>Flow</name>
+		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
-	<version>65.0</version>
+	<version>63.0</version>
 </Package>
