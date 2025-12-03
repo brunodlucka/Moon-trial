@@ -145,8 +145,8 @@ public class AssinaturaMontrealControllerTest {
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
         Test.startTest();
-    AssinaturaMontrealUseCase.Request assinaturaRequest = (AssinaturaMontrealUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealUseCase.Request.class);
-    AssinaturaMontrealUseCase.Response assinaturaResponse = AssinaturaMontrealController.realizarAssinatura(payload);
+        AssinaturaMontrealUseCase.Request assinaturaRequest = (AssinaturaMontrealUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealUseCase.Request.class);
+        AssinaturaMontrealUseCase.Response assinaturaResponse = AssinaturaMontrealController.realizarAssinatura(assinaturaRequest);
         Test.stopTest();
 
         Account conta = [SELECT Id FROM Account WHERE Name =: 'Gabriel Teste 32 AssinaturaMontrealUseCase'];
@@ -159,6 +159,5 @@ public class AssinaturaMontrealControllerTest {
         System.assert(opp != null, 'Deveria ter cadastrado uma oportunidade com este nome');
         System.assert(cotacao != null, 'Deveria ter cadastrado uma cotação com este Id de Pricebook');
         System.assertequals(AssinaturaMontrealUseCase.MENSAGEM_SUCESSO, assinaturaResponse.mensagem, 'Deveria ter retornado uma mensagem de sucesso');
-
     }
 }

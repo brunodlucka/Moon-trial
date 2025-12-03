@@ -224,10 +224,12 @@ global class AssinaturaMontrealUseCase {
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
         oportunidade.Pricebook2Id = standardPricebookId;
         preencherDadosDeOrigem(oportunidade,assinaturaRequest);
-        if (assinaturaRequest.FormaPagamento != null) {
-            oportunidade.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
-            
-                if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
+            if (assinaturaRequest.FormaPagamento != null) {
+                oportunidade.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
+                if (assinaturaRequest.FormaPagamento.TipoPagamento == 0) {
+                    oportunidade.Recorrencia__c = 'Mensal';
+                    oportunidade.Parcelamento__c = '1';
+                } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
                     oportunidade.Recorrencia__c = 'Anual - Cartão de crédito';
                     oportunidade.Parcelamento__c = String.valueOf(assinaturaRequest.FormaPagamento.Parcelas);
                 } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 5) {
@@ -240,7 +242,7 @@ global class AssinaturaMontrealUseCase {
                     oportunidade.Recorrencia__c = 'Mensal';
                     oportunidade.Parcelamento__c = '1';
                 }
-        }
+            }
         opportunityRepo.cadastrar(oportunidade);
         return oportunidade;
     }
@@ -268,6 +270,20 @@ global class AssinaturaMontrealUseCase {
         cotacao.SBQQ__Status__c = 'Approved';
         if (assinaturaRequest.FormaPagamento != null) {
             cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
+            
+            if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
+                cotacao.Recorrencia__c = 'Anual - Cartão de crédito';
+                cotacao.Parcelamento__c = String.valueOf(assinaturaRequest.FormaPagamento.Parcelas);
+            } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 5) {
+                cotacao.Recorrencia__c = 'Anual - PIX';
+                cotacao.Parcelamento__c = '1';
+            } else if (assinaturaRequest.FormaPagamento.TipoPagamento == 3) {
+                cotacao.Recorrencia__c = 'Anual - BB Realiza';
+                cotacao.Parcelamento__c = '1';
+            } else {
+                cotacao.Recorrencia__c = 'Mensal';
+                cotacao.Parcelamento__c = '1';
+            }
         }
         quoteRepo.cadastrar(cotacao);
         return cotacao;
@@ -275,8 +291,8 @@ global class AssinaturaMontrealUseCase {
 
     private String mapFormaPagamentoEnum(Integer tipoPagamento) {
         switch on tipoPagamento {
-            when 0 { return 'Cartão de Crédito - Recorrência'; }
-            when 1 { return 'Cartão de Crédito - Parcelamento'; }
+            when 0 { return 'Cartão de Crédito'; }
+            when 1 { return 'Cartão de Crédito'; }
             when 2 { return 'Débito em Conta'; }
             when 3 { return 'BB Realiza'; }
             when 4 { return 'Boleto'; }
@@ -337,11 +353,21 @@ global class AssinaturaMontrealUseCase {
     }
 
     global class Request {
+        public AssinaturaRequest assinaturaRequest;
+
+        public DadosCliente dadosCliente { get { return assinaturaRequest.dadosCliente; } }
+        public DadosProduto dadosProduto { get { return assinaturaRequest.dadosProduto; } }
+        public DadosOrigem dadosOrigem { get { return assinaturaRequest.dadosOrigem; } }
+        public String idCarrinho { get { return assinaturaRequest.idCarrinho; } }
+        public FormaPagamento formaPagamento { get { return assinaturaRequest.formaPagamento; } }
+    }
+
+    global class AssinaturaRequest {
         public DadosCliente dadosCliente;
         public DadosProduto dadosProduto;
         public DadosOrigem dadosOrigem;
         public String idCarrinho;
-        public FormaPagamento FormaPagamento;
+        public FormaPagamento formaPagamento;
     }
 
     global class DadosCliente {
@@ -358,7 +384,7 @@ global class AssinaturaMontrealUseCase {
         public String estado;
         public String pais;
         public String complemento;
-        public String Codigo_IBGE_c;
+        public String codigo_IBGE_c;
     }
 
     global class DadosProduto {
@@ -386,7 +412,7 @@ global class AssinaturaMontrealUseCase {
     }
 
     global class FormaPagamento {
-        public Integer TipoPagamento;
-        public Integer Parcelas;
+        public Integer tipoPagamento;
+        public Integer parcelas;
     }
 }
