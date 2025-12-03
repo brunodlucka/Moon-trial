@@ -2,6 +2,12 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>AccountPickListsValuesTest</members>
+		<members>AssinaturaMontrealController</members>
+		<members>AssinaturaMontrealControllerTest</members>
+		<members>AssinaturaMontrealUseCase</members>
+		<members>AssinaturaMontrealUseCaseTest</members>
+		<members>CupomRepository</members>
+		<members>CupomRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
