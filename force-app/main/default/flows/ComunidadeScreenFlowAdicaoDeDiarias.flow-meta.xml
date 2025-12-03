@@ -521,7 +521,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </filters>
         <filters>
             <field>QuantidadeMinimaDeDiarias__c</field>
-            <operator>GreaterThanOrEqualTo</operator>
+            <operator>LessThanOrEqualTo</operator>
             <value>
                 <elementReference>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</elementReference>
             </value>
