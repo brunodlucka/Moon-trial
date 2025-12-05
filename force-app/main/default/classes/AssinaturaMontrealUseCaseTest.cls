@@ -69,7 +69,7 @@ public class AssinaturaMontrealUseCaseTest {
         req.formaPagamento.parcelas      = parcelas;
     }
 
-private static RestRequest criarRequestPadrao() {
+    private static RestRequest criarRequestPadrao() {
         RestRequest request = new RestRequest();
         request.httpMethod = 'POST';
         request.addHeader('Content-Type', 'application/json');
@@ -97,6 +97,33 @@ private static RestRequest criarRequestPadrao() {
         System.assertEquals(false, assinaturaResponse.sucesso);
         System.assertEquals('Erro: Necessário informar um CPF.', assinaturaResponse.mensagem);
     }
+    
+     @isTest
+     public static void deveRetornarErroQuandoCupomInvalido() {
+        Account conta = TestUtils.criarConta(false);
+        Contact contato = TestUtils.criarContato(conta, false);
+
+        Product2 produtoBlackDuplo = TestUtils.criarProdutoBlackDuplo();
+        insert produtoBlackDuplo;
+
+        Cupom__c cupom = new Cupom__c();
+        cupom.Qntde_desconto__c = 10;
+        cupom.ProdutosPermitidos__c = 'Taxa de Adesão;' + produtoBlackDuplo.Name;
+        insert cupom;
+        
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
+
+        AssinaturaMontrealUseCase.Request req = criarAssinaturaRequest(conta);
+        req.dadosProduto.idCupom= cupom.Id;
+
+        Test.startTest();
+        AssinaturaMontrealUseCase.Response assinaturaResponse = new AssinaturaMontrealUseCase().iniciar(req);
+        Test.stopTest();
+
+        System.assertEquals(false, assinaturaResponse.sucesso, 'Deveria retornar sucesso false');
+        System.assertEquals('O cupom escolhido é inválido para esse produto! Por favor, escolha outro cupom para prosseguir.', assinaturaResponse.mensagem, 'Mensagem de erro de cupom inválido');
+     }
 
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
