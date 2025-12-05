@@ -226,7 +226,7 @@ public class AssinaturaMontrealUseCaseTest {
         System.assertEquals(1, oportunidades.size(), 'Deveria ter somente uma oportunidade');
         Product2 produtoBasico = [SELECT Id FROM Product2];
 
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"123","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua São Bento","email":"emailatualizado@test.com","dataNascimento":"1990-01-02","cpf":"47275101033","complemento":"casa","cidade":"Rio de Janeiro","cep":"20090010","celular":"11990029001","bairro":"Centro"}}';
+        String payload = '{"assinaturaRequest": {"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"123","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua São Bento","email":"emailatualizado@test.com","dataNascimento":"1990-01-02","cpf":"47275101033","complemento":"casa","cidade":"Rio de Janeiro","cep":"20090010","celular":"11990029001","bairro":"Centro"}}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
