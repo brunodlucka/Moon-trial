@@ -292,4 +292,27 @@ public class AssinaturaMontrealUseCaseTest {
         System.assert(log != null);
         System.assertequals(false, assinaturaResponse.sucesso, 'Deveria ter retornado sucesso igual a false');
     }
+
+    @isTest
+    public static void deveRetornarErroQuandoProdutoInexistente() {
+        RestRequest request = new RestRequest();
+        RestResponse response = new RestResponse();
+        request.httpMethod = 'POST';
+        request.addHeader('Content-Type', 'application/json');
+        request.requestUri = '/services/apexrest/montreal/assinatura/';
+        RestContext.request = request;
+        RestContext.response = response;
+
+        // Produto inexistente
+        String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t999999999999AAA","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Teste Produto Inexistente","estado":"RJ","endereco":"Rua Teste","email":"testeproduto@teste.com","dataNascimento":"1995-05-19","cpf":"12345678901","complemento":"casa","cidade":"Campos","cep":"28055240","celular":"22999999972","bairro":"Centro"}}}';
+        payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
+
+        Test.startTest();
+        AssinaturaMontrealUseCase.Request assinaturaRequest = (AssinaturaMontrealUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealUseCase.Request.class);
+        AssinaturaMontrealUseCase.Response assinaturaResponse = new AssinaturaMontrealUseCase().iniciar(assinaturaRequest);
+        Test.stopTest();
+
+        System.assertequals(false, assinaturaResponse.sucesso, 'Deveria retornar sucesso igual a false para produto inexistente');
+        System.assert(assinaturaResponse.mensagem != null && assinaturaResponse.mensagem.contains(''), 'Deveria retornar mensagem de erro para produto inexistente');
+    }
 }
