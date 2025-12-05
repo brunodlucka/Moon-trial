@@ -8,6 +8,7 @@
 		<members>AssinaturaMontrealUseCaseTest</members>
 		<members>CupomRepository</members>
 		<members>CupomRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
