@@ -69,6 +69,15 @@ public class AssinaturaMontrealUseCaseTest {
         req.formaPagamento.parcelas      = parcelas;
     }
 
+private static RestRequest criarRequestPadrao() {
+        RestRequest request = new RestRequest();
+        request.httpMethod = 'POST';
+        request.addHeader('Content-Type', 'application/json');
+        request.requestUri = '/services/apexrest/montreal/assinatura/';
+        
+        return request;
+    }
+
    @isTest
     public static void deveRetornarErroQuandoCpfNaoInformado() {
         Account conta = TestUtils.criarConta(false);
@@ -78,13 +87,8 @@ public class AssinaturaMontrealUseCaseTest {
         
         AssinaturaMontrealUseCase.Request req = criarAssinaturaRequest(conta);
 
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
 
         Test.startTest();
         AssinaturaMontrealUseCase.Response assinaturaResponse = new AssinaturaMontrealUseCase().iniciar(req);
@@ -96,14 +100,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
 
         Product2 produtoBasico = [SELECT Id FROM Product2];
         String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}}';
@@ -133,14 +131,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void contaExistenteDeveGerarOportunidadeECotacaoTest() {
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
         
         Product2 produtoBasico = [SELECT Id FROM Product2];
         String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}}';
@@ -172,14 +164,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void oppExistenteEmAnaliseDeCreditoOuPendenteOuValidacaoDadosBancariosDeveRetornarMensagemTest() {
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
 
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
@@ -208,14 +194,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void oppExistenteEmFaseDiferenteDeAnaliseDeCreditoOuPendenteOuValidacaoDadosBancariosDeveGerarNovaOppECotacaoTest() {
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
 
         Account conta = TestUtils.criarConta(true);
         System.debug('Conta no momento que foi criada: ' + conta);
@@ -267,14 +247,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void envioDeDadosInvalidosPelaMontrealNaoDeveGerarContaContatoOportunidadeECotacaoTest() {
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
         
         Product2 produtoBasico = [SELECT Id FROM Product2];
         String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","":"","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}}';
@@ -294,13 +268,8 @@ public class AssinaturaMontrealUseCaseTest {
 
     @isTest
     public static void deveRetornarErroQuandoProdutoInexistente() {
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestUri = '/services/apexrest/montreal/assinatura/';
-        RestContext.request = request;
-        RestContext.response = response;
+        RestContext.request = criarRequestPadrao();
+        RestContext.response = new RestResponse();
 
         // Produto inexistente
         String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t999999999999AAA","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Teste Produto Inexistente","estado":"RJ","endereco":"Rua Teste","email":"testeproduto@teste.com","dataNascimento":"1995-05-19","cpf":"12345678901","complemento":"casa","cidade":"Campos","cep":"28055240","celular":"22999999972","bairro":"Centro"}}}';
