@@ -15,6 +15,85 @@ public class AssinaturaMontrealUseCaseTest {
         update standardPricebook;
     }
 
+    private static AssinaturaMontrealUseCase.Request criarAssinaturaRequest(Account conta) {
+        AssinaturaMontrealUseCase.Request req = new AssinaturaMontrealUseCase.Request();
+        req.assinaturaRequest = new AssinaturaMontrealUseCase.AssinaturaRequest();
+
+        req.assinaturaRequest.dadosCliente = new AssinaturaMontrealUseCase.DadosCliente();
+        req.dadosCliente.nomeCompleto      = conta.Name;
+        req.dadosCliente.email             = conta.Email__c;
+        req.dadosCliente.cpf               = conta.Numero_do_Documento_1__c;
+        req.dadosCliente.dataNascimento    = conta.Data_de_Nascimento__c;
+        req.dadosCliente.celular           = conta.Celular__c;
+        req.dadosCliente.cep               = conta.BillingPostalCode;
+        req.dadosCliente.endereco          = conta.BillingStreet;
+        req.dadosCliente.numero            = conta.Numero_Local__c;
+        req.dadosCliente.bairro            = conta.Bairro__c;
+        req.dadosCliente.cidade            = conta.BillingCity;
+        req.dadosCliente.estado            = conta.BillingState;
+        req.dadosCliente.pais              = 'BR';
+        req.dadosCliente.complemento       = conta.Extensao__c;
+        req.dadosCliente.codigo_IBGE_c     = conta.Codigo_IBGE__c;
+
+        req.assinaturaRequest.dadosProduto = new AssinaturaMontrealUseCase.DadosProduto();
+        req.dadosProduto.idPriceBook        = Test.getStandardPricebookId();
+        req.dadosProduto.idProduto          = [SELECT Id FROM Product2 LIMIT 1].Id;
+        req.dadosProduto.quantidadeDiarias  = 1;
+        req.dadosProduto.fidelizacaoCliente = true;
+        req.dadosProduto.idCupom            = null;
+
+        req.assinaturaRequest.idCarrinho = conta.Id_Vindi__c;
+
+        return req;
+    }
+
+    private static void popularDadosOrigemSite(AssinaturaMontrealUseCase.Request req) {
+        req.assinaturaRequest.dadosOrigem = new AssinaturaMontrealUseCase.DadosOrigem();
+        req.dadosOrigem.codigoParceiro = '0';
+        req.dadosOrigem.codigoVendedor = '0';
+        req.dadosOrigem.codigoOrigem   = 'SITE';
+        req.dadosOrigem.codigoFilial   = 'ONLINE';
+    }
+
+    private static void popularDadosOrigemParceiroExterno(AssinaturaMontrealUseCase.Request req) {
+        req.assinaturaRequest.dadosOrigem = new AssinaturaMontrealUseCase.DadosOrigem();
+        req.dadosOrigem.codigoParceiro = 'SICOOB';
+        req.dadosOrigem.codigoVendedor = 'm1353';
+        req.dadosOrigem.codigoOrigem   = 'Parceiro Externo';
+        req.dadosOrigem.codigoFilial   = 'SICOOB_PA1';
+    }
+
+    private static void popularTipoDePagamento(AssinaturaMontrealUseCase.Request req, Integer tipoPagamento, Integer parcelas) {
+        req.assinaturaRequest.formaPagamento = new AssinaturaMontrealUseCase.FormaPagamento();
+        req.formaPagamento.tipoPagamento = tipoPagamento;
+        req.formaPagamento.parcelas      = parcelas;
+    }
+
+   @isTest
+    public static void deveRetornarErroQuandoCpfNaoInformado() {
+        Account conta = TestUtils.criarConta(false);
+        Contact contato = TestUtils.criarContato(conta, false);
+
+        conta.Numero_do_Documento_1__c = '';
+        
+        AssinaturaMontrealUseCase.Request req = criarAssinaturaRequest(conta);
+
+        RestRequest request = new RestRequest();
+        RestResponse response = new RestResponse();
+        request.httpMethod = 'POST';
+        request.addHeader('Content-Type', 'application/json');
+        request.requestUri = '/services/apexrest/montreal/assinatura/';
+        RestContext.request = request;
+        RestContext.response = response;
+
+        Test.startTest();
+        AssinaturaMontrealUseCase.Response assinaturaResponse = new AssinaturaMontrealUseCase().iniciar(req);
+        Test.stopTest();
+
+        System.assertEquals(false, assinaturaResponse.sucesso);
+        System.assertEquals('Erro: Necessário informar um CPF.', assinaturaResponse.mensagem);
+    }
+
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
 
