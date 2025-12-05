@@ -141,10 +141,9 @@ public class AssinaturaMontrealUseCaseTest {
         request.requestUri = '/services/apexrest/montreal/assinatura/';
         RestContext.request = request;
         RestContext.response = response;
-
         
         Product2 produtoBasico = [SELECT Id FROM Product2];
-        String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}}';
+        String payload = '{"assinaturaRequest":{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
@@ -153,10 +152,10 @@ public class AssinaturaMontrealUseCaseTest {
         AssinaturaMontrealUseCase.Response assinaturaResponse = new AssinaturaMontrealUseCase().iniciar(assinaturaRequest);
         Test.stopTest();
 
-        conta = [SELECT Id FROM Account WHERE Name =: 'Test Account 2'];
+        Account conta = [SELECT Id FROM Account WHERE Name =: 'Test Account 2'];
         System.debug('Conta que deveria ter sido atualizada após receber o payload: ' + conta);
 
-        contato = [SELECT Id FROM Contact WHERE AccountId =: conta.Id];
+        Contact contato = [SELECT Id FROM Contact WHERE AccountId =: conta.Id];
         Opportunity oportunidade = [SELECT Id FROM Opportunity WHERE AccountId =: conta.Id];
         SBQQ__Quote__c cotacao = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Account__r.Id =: conta.Id];
         
