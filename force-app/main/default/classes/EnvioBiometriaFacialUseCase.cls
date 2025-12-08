@@ -10,35 +10,54 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
 
     public void execute(QueueableContext context) {
 
+        System.debug('Executando EnvioBiometriaFacialUseCase');
+
+        Opportunity oportunidadeParaAtualizar = new Opportunity();
+        oportunidadeParaAtualizar.Id = oportunidade.Id;
+
+        Integer contadorRetry = Integer.valueOf(oportunidade.ContadorEnvioBiometriaFacialRetry__c);
+        System.debug('Contador retry inicial::: ' + contadorRetry);
+
+        System.debug('Opportunity instanciada::: ' + oportunidadeParaAtualizar);
+
         try {
             String token = ClearSaleBiometriaCacheTokenManager.getValidToken(this.log);
 
             String transactionId = criarTransaction(token);
+            
+            System.debug('Transaction Id::: ' + transactionId);
 
-            if(transactionId != null){
+            if(transactionId != null) {
+
+                System.debug('Obteve transaction Id');
 
                 String urlBiometria = obterBiometriaURL(transactionId, token);
 
-                if(urlBiometria != null){
-
-                    Opportunity oportunidadeParaAtualizar = new Opportunity();
-                                oportunidadeParaAtualizar.Id = oportunidade.Id;
-                                oportunidadeParaAtualizar.ClearSaleTransactionId__c = transactionId;
-                                oportunidadeParaAtualizar.Biolink__c = urlBiometria;
-
-                    update oportunidadeParaAtualizar;
+                if(urlBiometria != null) {                    
+                                
+                    oportunidadeParaAtualizar.ClearSaleTransactionId__c = transactionId;
+                    oportunidadeParaAtualizar.Biolink__c = urlBiometria;
 
                     enviarEmail();
 
+                } else {
+                    System.debug('URL Biometria nulo, incrementando contador');
+                    oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c = contadorRetry != null ? contadorRetry+=1 : 1;
+                    System.debug('Contador no else::: ' + oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c);
                 }
 
             }
 
         } catch (Exception e) {
+            System.debug('Catch');
             this.log.excecaoSemSalvar(e);
+            oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c = contadorRetry != null ? contadorRetry+=1 : 1;
+            System.debug('Contador no catch::: ' + oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c);
         } finally{
             this.log.setContaId(oportunidade.AccountId);
             this.log.salvar();
+            System.debug('Opportunity antes do update::: ' + oportunidadeParaAtualizar);
+            update oportunidadeParaAtualizar;
         }
     }
 
