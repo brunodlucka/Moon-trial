@@ -58,8 +58,6 @@ public class BatchEnvioBiometriaFacialRetryTest {
 
         Opportunity oportunidade = [SELECT Id, Biolink__c FROM Opportunity LIMIT 1];
 
-        System.debug('Bio Link::: ' + oportunidade.Biolink__c);
-
         Assert.isNotNull(oportunidade.Biolink__c);
    }
 
