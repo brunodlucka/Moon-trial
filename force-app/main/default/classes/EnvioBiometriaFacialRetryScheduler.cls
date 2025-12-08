@@ -7,9 +7,11 @@ public class EnvioBiometriaFacialRetryScheduler implements Schedulable {
 
         abortarSchedulerFinalizada();
         
-        if(!Test.isRunningTest() && novoBatchPodeSerExecutado()) {
-            Database.Batchable<sObject> instanciaDoBatch = (Database.Batchable<sObject>)System.Type.forName(BATCH_NOME).newInstance();
-            Database.executeBatch(instanciaDoBatch, 1);
+        if(novoBatchPodeSerExecutado()) {
+            if (!Test.isRunningTest()) {
+                Database.Batchable<sObject> instanciaDoBatch = (Database.Batchable<sObject>)System.Type.forName(BATCH_NOME).newInstance();
+                Database.executeBatch(instanciaDoBatch, 1);
+            }
         }
     }
 
