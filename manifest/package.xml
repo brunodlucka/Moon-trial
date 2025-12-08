@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountPickListsValuesTest</members>
-		<members>AssinaturaMontrealController</members>
-		<members>AssinaturaMontrealControllerTest</members>
-		<members>AssinaturaMontrealUseCase</members>
-		<members>AssinaturaMontrealUseCaseTest</members>
-		<members>CupomRepository</members>
-		<members>CupomRepositoryTest</members>
-		<members>TestUtils</members>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
-		<name>FlexiPage</name>
+		<members>SurveyTaker__c.SurveyDuplicada__c</members>
+		<name>CustomField</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>Survey_Taker_Flow_Antes_criar_e_atualizar</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>SurveyTaker__c.VR01_SurveyTaker_ImpedirDuplicidade</members>
+		<name>ValidationRule</name>
+	</types>
+	<version>62.0</version>
 </Package>
