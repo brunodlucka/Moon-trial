@@ -86,6 +86,11 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             loadStyle(this, lightningCalendarCss)
         ])
     }
+    get getTodayString() {
+        const today = new Date();
+        return today.toISOString().split('T')[0];
+    }
+
 
     validateCpf(cpfInput) {
         const cpf = (cpfInput.value || '').replace(/\D/g, '');

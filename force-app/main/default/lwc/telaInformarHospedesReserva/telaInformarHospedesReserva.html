@@ -280,6 +280,8 @@
                                                                         </legend>
                                                                         <lightning-input 
                                                                             type="date" 
+                                                                            min="1895-01-01"
+                                                                            max={getTodayString}
                                                                             label="Data de Nascimento"
                                                                             value={hospede.DataNascimento}
                                                                             variant="label-hidden"
