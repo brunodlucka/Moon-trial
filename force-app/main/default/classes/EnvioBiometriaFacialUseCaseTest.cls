@@ -44,7 +44,7 @@ public class EnvioBiometriaFacialUseCaseTest {
     @isTest 
     static void executeTest(){
 
-        Opportunity oportunidade = [SELECT Id, AccountId, CPF__c, DataDeNascimentoDoCliente__c, Name, ContactId FROM Opportunity LIMIT 1];
+        Opportunity oportunidade = [SELECT Id, AccountId, CPF__c, DataDeNascimentoDoCliente__c, Name, ContactId, ContadorEnvioBiometriaFacialRetry__c FROM Opportunity LIMIT 1];
 
         Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());      
 

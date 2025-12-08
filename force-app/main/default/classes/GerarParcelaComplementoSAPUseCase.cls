@@ -76,6 +76,11 @@ public class GerarParcelaComplementoSAPUseCase {
             parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
             parcela.NumAtCard = this.resgate.Name;
             parcela.ControlAccount = formatarControlAccount(String.valueOf(produtoComplemento.Control_Account__c));
+            parcela.U_Mon_Resgate = this.resgate.Name;
+
+            ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
+            taxExtension.MainUsage = produtoDinamico == 'COMPLEMENTO_RESERVA' ? usageComplementoReserva : usageComplementoBonificado;
+            parcela.TaxExtension = taxExtension;
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;
@@ -87,7 +92,7 @@ public class GerarParcelaComplementoSAPUseCase {
             item.CostingCode2 = produtoComplemento.Categoria_SAP__c;
             
             parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
-    
+            
             return parcela;
         }
 

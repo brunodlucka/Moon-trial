@@ -33,6 +33,7 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -53,6 +54,7 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>Adimplente</assignToReference>
             <name>isAdimplente</name>
@@ -80,6 +82,7 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>61.0</apiVersion>
@@ -367,7 +370,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>30/07/2025 - Otavio Passarelli 
+    <description>27/11/2025 - Matheus Galvão
+Ajuste no Get de Assinaturas para pegar somente Assinaturas vigentes. [US 9931].
+
+30/07/2025 - Otavio Passarelli 
 Ajuste nas decisões para motivo da bonificação Fideliza seguir o mesmo fluxo de Diárias indicação amigos [US 9596].
 
 23/12/2024 - Otavio Passarelli
@@ -445,6 +451,20 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

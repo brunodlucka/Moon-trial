@@ -40,7 +40,7 @@ public class CriarAssinaturaSAPUseCase {
             }            
             AssinaturaSAPCallout.AssinaturaEncontradaResponse assinatura = assinaturaSapCallout.consultaPorIdSap(contrato);
             if(assinatura != null  && assinatura.value.size() > 0) {
-                contrato.ID_Assinatura_SAP__c = String.valueOf(assinatura.value[0].AgreementNo);
+                contrato.ID_Assinatura_SAP__c = String.valueOf(assinatura.value[0].ID_Assinatura_SAP);
                 return;
             }
             ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse = itensSAPCallout.consultarTodosProductItemsDoSAP();

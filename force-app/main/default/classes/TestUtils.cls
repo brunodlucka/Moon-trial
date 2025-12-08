@@ -656,6 +656,29 @@ public without sharing class TestUtils {
         );
     }
 
+    public static Product2 criarProdutoBlackDuplo(){
+        return new Product2(
+            Name = 'Black Duplo',
+            ProductCode = 'BLACKDUPLO',
+            Family = 'Duplo',
+            SBQQ__DefaultQuantity__c = 7,
+            SBQQ__NonDiscountable__c = true,
+            SBQQ__SubscriptionTerm__c = 12,
+            SBQQ__SubscriptionType__c = 'Renewable',
+            IsActive = true,
+            IdVindi__c = '172758',
+            IdSap__c = '0000002',
+            SBQQ__AssetConversion__c = 'One per quote line',
+            SBQQ__BlockPricingField__c = 'Quantity',
+            SBQQ__OptionSelectionMethod__c = 'Click',
+            SBQQ__PricingMethod__c = 'List',
+            SBQQ__SubscriptionBase__c = 'List',
+            SBQQ__AssetAmendmentBehavior__c = 'Default',
+            Categoria_SAP__c = '0004',
+            Control_Account__c = 41000001
+        );
+    }
+
     public static Product2 criarProdutoMulta(){
         return new Product2(
             Name = 'Multa',
@@ -1130,6 +1153,7 @@ public without sharing class TestUtils {
     
     public static Contrato_Pai__c obterPrimeiroContratoPaiEncontrado() {
         return [SELECT Id,
+                    Name,
                     Ultima_Atualizacao_Dia_Vencimento__c,
                     Dia_Vencimento__c,
                 	Data_Inicio__c,
@@ -1238,6 +1262,7 @@ public without sharing class TestUtils {
                 		UnitPrice_SAP__c,
                         Valor_Total_Bruto_da_Assinatura__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
+                        Valor_liquido_contabil__c,
                         SBQQ__QuoteLine__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,

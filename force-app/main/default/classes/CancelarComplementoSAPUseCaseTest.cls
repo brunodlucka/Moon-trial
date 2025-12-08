@@ -8,10 +8,24 @@ public class CancelarComplementoSAPUseCaseTest {
 
         Account conta = TestUtils.criarConta(true);
 
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+
+        Pricebook2 priceBook = TestUtils.criarPriceBookVazio();
+
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, priceBook.Id);
+
+        Product2 produtoAssinatura = TestUtils.criarProdutoBasicoDuplo();
+
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produtoAssinatura, contratoFilho);
+
         Resgate__c resgate = new Resgate__c();
         resgate.ValorComplemento__c = 2000;
         resgate.QuantidadeParcelasComplemento__c = 1;
         insert resgate;
+
+        Asset ativo = TestUtils.criarAtivo(false, conta, produtoAssinatura, assinatura);
+        ativo.Resgate__c = resgate.Id;
+        insert ativo;
 
         Carta_de_Credito__c carta = new Carta_de_Credito__c();
         carta.Conta__c = conta.Id;

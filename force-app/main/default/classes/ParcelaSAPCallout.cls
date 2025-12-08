@@ -144,6 +144,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public Parcelinha[] DocumentInstallments { get; set; }
         public Tax TaxExtension  { get; set; }
         public String U_MON_AssinaturaSF { get; set; }
+        public String U_Mon_Resgate { get; set; }
 
         public Boolean criada() {return String.isNotEmpty(DocEntry);}
     }
