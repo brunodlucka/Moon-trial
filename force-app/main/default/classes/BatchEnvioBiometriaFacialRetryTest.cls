@@ -48,16 +48,12 @@ public class BatchEnvioBiometriaFacialRetryTest {
     }
 
    @isTest 
-   static void testBatch(){
+   static void testBatch() {
+
         Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());    
         Test.startTest();
             BatchEnvioBiometriaFacialRetry envioBiometriaRetry = new BatchEnvioBiometriaFacialRetry();
             Database.executeBatch(envioBiometriaRetry);
-
-            // BatchConsultaBiometriaFacial consultaBiometriaScheduler = new BatchConsultaBiometriaFacial();
-            // String cronExpression = '0 0 0 * * ?';
-            // String jobId = System.schedule('consultaBiometria', cronExpression, consultaBiometriaScheduler);
-
         Test.stopTest();
 
         Opportunity oportunidade = [SELECT Id, Biolink__c FROM Opportunity LIMIT 1];
@@ -65,8 +61,6 @@ public class BatchEnvioBiometriaFacialRetryTest {
         System.debug('Bio Link::: ' + oportunidade.Biolink__c);
 
         Assert.isNotNull(oportunidade.Biolink__c);
-
-        // System.assertEquals('Concluída', oportunidade.StatusDaBiometriaFacial__c);
    }
 
    private class MockHttpResponseGenerator implements HttpCalloutMock {
@@ -93,27 +87,4 @@ public class BatchEnvioBiometriaFacialRetryTest {
             return res;
         }
     }
-
-    // private class MockHttpResponseGenerator implements HttpCalloutMock {
-    //     public HTTPResponse respond(HTTPRequest req) {
-    //         HttpResponse res = new HttpResponse();
-    //         res.setHeader('Content-Type', 'application/json');
-    //         res.setStatusCode(200);
-
-    //         if(req.getEndpoint().contains('authentication')){
-    //             ClearSaleBiometriaCacheTokenManager.Resposta resposta = new ClearSaleBiometriaCacheTokenManager.Resposta();
-    //             resposta.token = '123456';
-    //             resposta.expiresInSeconds = 20000;
-
-    //             res.setBody(Json.serialize(resposta));
-    //         }else {
-    //             ConsultaBiometriaFacialUseCase.ResultadoBiometria resultado =  new ConsultaBiometriaFacialUseCase.ResultadoBiometria();
-    //             resultado.score = 80.2;
-    //             resultado.status = 'Done';
-
-    //             res.setBody(Json.serialize(resultado));
-    //         }
-    //         return res;
-    //     }
-    // }
 }
