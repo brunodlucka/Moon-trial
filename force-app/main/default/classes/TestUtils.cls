@@ -656,6 +656,29 @@ public without sharing class TestUtils {
         );
     }
 
+    public static Product2 criarProdutoBlackDuplo(){
+        return new Product2(
+            Name = 'Black Duplo',
+            ProductCode = 'BLACKDUPLO',
+            Family = 'Duplo',
+            SBQQ__DefaultQuantity__c = 7,
+            SBQQ__NonDiscountable__c = true,
+            SBQQ__SubscriptionTerm__c = 12,
+            SBQQ__SubscriptionType__c = 'Renewable',
+            IsActive = true,
+            IdVindi__c = '172758',
+            IdSap__c = '0000002',
+            SBQQ__AssetConversion__c = 'One per quote line',
+            SBQQ__BlockPricingField__c = 'Quantity',
+            SBQQ__OptionSelectionMethod__c = 'Click',
+            SBQQ__PricingMethod__c = 'List',
+            SBQQ__SubscriptionBase__c = 'List',
+            SBQQ__AssetAmendmentBehavior__c = 'Default',
+            Categoria_SAP__c = '0004',
+            Control_Account__c = 41000001
+        );
+    }
+
     public static Product2 criarProdutoMulta(){
         return new Product2(
             Name = 'Multa',
