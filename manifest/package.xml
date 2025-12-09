@@ -5,6 +5,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Hospede__c.CPF__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
 		<members>telaInformarHospedesReserva</members>
 		<name>LightningComponentBundle</name>
 	</types>
