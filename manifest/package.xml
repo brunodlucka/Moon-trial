@@ -5,8 +5,8 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
-		<name>FlexiPage</name>
+		<members>telaInformarHospedesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<version>63.0</version>
+	<version>65.0</version>
 </Package>
