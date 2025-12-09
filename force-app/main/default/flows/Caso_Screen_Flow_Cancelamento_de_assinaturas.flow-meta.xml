@@ -607,7 +607,11 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>29/07/25 - Otavio Passarelli
+    <description>09/12/2025 - Heitor Bresola
+Incluído novas informações sobre assinaturas em telas do fluxo e alteração na lógica de cancelamento e reversão. [US 10065] 
+
+
+29/07/25 - Otavio Passarelli
 Substituição dos elementos individuais de Choice por um único elemento Picklist Choice Set pegando os valores do campo &quot;Motivo do cancelamento&quot; direto do objeto Case, evitando que seja necessário fazer manutenção no Flow quando os valores do campo mudarem.
 
 18/03/2025 - Pedro Cha
@@ -1029,7 +1033,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-7947&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Nº da assinatura&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-6958&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Nome do produto&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;SBQQ__Quantity__c&quot;,&quot;guid&quot;:&quot;column-d447&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Quantidade&quot;,&quot;type&quot;:&quot;number&quot;},{&quot;apiName&quot;:&quot;DiariasNaoUtilizadas__c&quot;,&quot;guid&quot;:&quot;column-5073&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Diárias não utilizadas&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Diárias Não Utilizadas&quot;,&quot;type&quot;:&quot;number&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-7947&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Nº da assinatura&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-6958&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Nome do produto&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;SBQQ__Quantity__c&quot;,&quot;guid&quot;:&quot;column-d447&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Quantidade&quot;,&quot;type&quot;:&quot;number&quot;},{&quot;apiName&quot;:&quot;DiariasNaoUtilizadas__c&quot;,&quot;guid&quot;:&quot;column-5073&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Diárias não utilizadas&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Diárias Não Utilizadas&quot;,&quot;type&quot;:&quot;number&quot;},{&quot;apiName&quot;:&quot;Valor_liquido_contabil__c&quot;,&quot;guid&quot;:&quot;column-5f11&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Valor líquido contábil&quot;,&quot;type&quot;:&quot;currency&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>

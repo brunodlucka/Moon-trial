@@ -6,21 +6,405 @@
     <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
     <picklistValues>
+        <picklist>AcaoFideliza__c</picklist>
+        <values>
+            <fullName>Análise sem necessidade de atuação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de comunicação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de fidelização</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de prevenção de evasão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Assunto_da_Solicitacao__c</picklist>
+        <values>
+            <fullName>AS-0008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0015</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0016</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0034</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0035</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0038</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0046</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0055</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0063</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0064</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0066</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0067</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0093</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0094</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0095</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>BonificacaoFideliza__c</picklist>
+        <values>
+            <fullName>Brinde Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diária bonificada Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voucher Fideliza</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
+        <values>
+            <fullName>Parcial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Total</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Categoria__c</picklist>
+        <values>
+            <fullName>Automático</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Elogio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sugestão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Centro_de_Custo__c</picklist>
+        <values>
+            <fullName>GMK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GRC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GVE</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ClassificacaoDaNota__c</picklist>
+        <values>
+            <fullName>Detrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Neutro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FaixaEtaria__c</picklist>
+        <values>
+            <fullName>Até 24 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 25 e 30 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 31 a 40 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 41 a 50 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 51 e 64 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mais de 64 anos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ferramenta_de_Retencao__c</picklist>
+        <values>
+            <fullName>Alteração de categoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congelamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desconto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diária bônus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Isenção de multa não compensatória</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marcação de reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parcela grátis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prorrogação de assinatura</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redução de diárias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversão de no-show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forma_de_pagamento__c</picklist>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cartão de crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em conta</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Gravidade__c</picklist>
+        <values>
+            <fullName>Grave</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não grave</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MotivoDaBonificacao__c</picklist>
+        <values>
+            <fullName>Diárias bonificadas retenção</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diárias expiradas indevidamente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diárias indicação amigos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MotivoDaInsatisfacao__c</picklist>
+        <values>
+            <fullName>Indisponibilidade de hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas no momento da reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas no momento da venda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação com a rede hoteleira conveniada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação com hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insatisfação geral com a Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não vê valor no produto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planos caros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas Sistêmicos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de cobrança</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas no site%2Faplicativo%2Fcomunidade</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MotivoIsencaoMultaNaoCompensatoria__c</picklist>
+        <values>
+            <fullName>Cliente manteve outra assinatura ativa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente realizou redução temporária</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exceção devido ao tempo de base do cliente</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MotivoPerdaoNoShow__c</picklist>
+        <values>
+            <fullName>Autorizado pelo gestor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Autorizado pelo hotel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_da_finalizacao__c</picklist>
+        <values>
+            <fullName>Cancelamento involuntário</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fatura cancelada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Motivo_do_cancelamento__c</picklist>
         <values>
             <fullName>Ajuste migração</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Ação de Recuperação Inadimplência</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Cadastro sem autorização do cliente</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Cancelamento já solicitado e não realizado</fullName>
             <default>false</default>
         </values>
         <values>
@@ -72,6 +456,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Idade avançada para viajar</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Inadimplência indevida</fullName>
             <default>false</default>
         </values>
@@ -89,10 +477,6 @@
         </values>
         <values>
             <fullName>Não pretende viajar nos próximos meses</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Não recebe boleto ou débito não efetuado</fullName>
             <default>false</default>
         </values>
         <values>
@@ -183,6 +567,21 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Procedencia__c</picklist>
+        <values>
+            <fullName>Improcedente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Procedente</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Reason</picklist>
         <values>
             <fullName>Cobrança indevida de valores</fullName>
@@ -270,6 +669,240 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Reincidencia__c</picklist>
+        <values>
+            <fullName>Não</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ReversaoDeImagem__c</picklist>
+        <values>
+            <fullName>Não</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TemaFideliza__c</picklist>
+        <values>
+            <fullName>Assinaturas prorrogadas sem uso</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Casos de reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente sem reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPS Geral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPS Pós-hospedagem</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tema__c</picklist>
+        <values>
+            <fullName>Agência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cadastro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ouvidoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retaguarda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retenção</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sistema</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TempoDeMontreal__c</picklist>
+        <values>
+            <fullName>Até 1 ano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 1 e 3 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 10 e 15 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 15 e 20 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 3 e 5 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entre 5 e 10 anos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mais de 20 anos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TickeDoCliente__c</picklist>
+        <values>
+            <fullName>A partir de R%24 8 mil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Abaixo de R%24 8 mil</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TipoDeManutencao__c</picklist>
+        <values>
+            <fullName>Permanente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Temporária</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_atendimento__c</picklist>
+        <values>
+            <fullName>Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Receptivo</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_cancelamento__c</picklist>
+        <values>
+            <fullName>Cancelamento involuntário crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento involuntário débito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento involuntário quitado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário débito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário quitado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TratativaFideliza__c</picklist>
+        <values>
+            <fullName>Ação hotel reserva datas especiais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brinde Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contato ativo com cliente %28Atendimento consultivo%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diária bonificada Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E-mail reserva datas especiais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jantar hotel parceiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit café da manhã</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit viagem Premium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kit viagem simples</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não aplicável</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voucher Fideliza</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Feature Request</fullName>
@@ -281,6 +914,21 @@
         </values>
         <values>
             <fullName>Question</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VigenciaBonificacao__c</picklist>
+        <values>
+            <fullName>30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90</fullName>
             <default>false</default>
         </values>
     </picklistValues>
