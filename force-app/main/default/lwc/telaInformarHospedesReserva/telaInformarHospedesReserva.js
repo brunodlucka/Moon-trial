@@ -313,6 +313,15 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         if(!this.validateCpf(input)){
             camposInvalidos.push(2);
         }
+        this.quartosComHospedes.forEach(quarto=>{
+            quarto.tarifas.forEach(tarifa=>{
+                tarifa.hospedes.forEach(hospede=>{
+                    if(!hospede.Name||hospede.Name.length < 2){
+                        camposInvalidos.push(0)
+                    }
+                })
+            })
+        })
 
         
         this.template.querySelectorAll('lightning-input').forEach((e, i) => {
