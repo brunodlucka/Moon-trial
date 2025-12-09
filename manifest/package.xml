@@ -23,6 +23,10 @@
 		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
 		<name>FlexiPage</name>
 	</types>
+		<types>
+    	<members>Case.Cancelamento_de_Assinaturas</members>
+		<name>RecordType</name>
+	</types>
 	<types>
 		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
 		<name>Flow</name>
