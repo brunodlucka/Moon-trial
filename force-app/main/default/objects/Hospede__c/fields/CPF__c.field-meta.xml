@@ -5,7 +5,7 @@
     <externalId>false</externalId>
     <inlineHelpText>Informe o número de cpf. (Sem pontuação)</inlineHelpText>
     <label>CPF</label>
-    <length>14</length>
+    <length>11</length>
     <required>false</required>
     <trackFeedHistory>true</trackFeedHistory>
     <trackHistory>false</trackHistory>

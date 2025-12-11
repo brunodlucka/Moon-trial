@@ -6,6 +6,8 @@
 	</types>
 	<types>
 		<members>Hospede__c.CPF__c</members>
+		<members>Hospede__c.CNPJ__c</members>
+
 		<name>CustomField</name>
 	</types>
 	<types>
