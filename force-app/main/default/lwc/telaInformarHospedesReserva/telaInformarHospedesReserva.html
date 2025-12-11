@@ -259,9 +259,13 @@
 
                                                                     <!-- CPF -->
                                                                     <lightning-layout-item size="3" class="slds-p-bottom_x-small slds-var-m-right_small">
-                                                                        <legend class="slds-form-element__legend slds-form-element__label">
-                                                                            CPF
-                                                                        </legend>
+                                                                        <label class="slds-form-element__legend slds-form-element__label slds-grid slds-grid_vertical-align-center">
+                                                                            <span>CPF / CNPJ</span>
+                                                                            <lightning-helptext 
+                                                                                content="Informe apenas números."
+                                                                                class="slds-m-left_x-small helptext-no-padding">
+                                                                            </lightning-helptext>
+                                                                        </label>
                                                                         <lightning-input 
                                                                             type="text" 
                                                                             value={hospede.Cpf}
@@ -269,6 +273,7 @@
                                                                             data-parentindex={tarifaIndex}
                                                                             data-index={hospedeIndex}
                                                                             data-id="cpf"
+                                                                            max-length="14"
                                                                             onchange={cpfChangeHandler}>
                                                                         </lightning-input>
                                                                     </lightning-layout-item>
@@ -280,6 +285,8 @@
                                                                         </legend>
                                                                         <lightning-input 
                                                                             type="date" 
+                                                                            min="1895-01-01"
+                                                                            max={getTodayString}
                                                                             label="Data de Nascimento"
                                                                             value={hospede.DataNascimento}
                                                                             variant="label-hidden"

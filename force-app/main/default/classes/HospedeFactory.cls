@@ -13,7 +13,11 @@ public class HospedeFactory
         hospede.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
 
         // Novos campos
-        hospede.CPF__c = entrada.obterCpf();
+        if(entrada.obterCpf().length() == 14){
+            hospede.CNPJ__c = entrada.obterCpf();
+        }else{
+            hospede.CPF__c = entrada.obterCpf();
+        }
         hospede.Telefone_Contato__c = entrada.obterTelefone();
         hospede.Data_de_Nascimento__c = entrada.obterDataNascimento();
 

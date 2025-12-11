@@ -86,14 +86,70 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             loadStyle(this, lightningCalendarCss)
         ])
     }
+    get getTodayString() {
+        const today = new Date();
+        return today.toISOString().split('T')[0];
+    }
+
+    validateCnpj(cnpjInput) {
+        const cnpj = (cnpjInput.value || '').replace(/\D/g, '');
+
+        if (cnpj.length === 0) {
+            cnpjInput.setCustomValidity('');
+            cnpjInput.reportValidity();
+            return true;
+        }
+
+        if (cnpj.length !== 14 || /^(.)\1+$/.test(cnpj)) {
+            cnpjInput.setCustomValidity('CNPJ inválido');
+            cnpjInput.reportValidity();
+            return false;
+        }
+
+        const calcDigito = (base) => {
+            let soma = 0;
+            let peso = base === 12 ? 5 : 6;
+
+            for (let i = 0; i < base; i++) {
+                const num = Number(cnpj[i]);
+                if (Number.isNaN(num)) return NaN;
+
+                soma += num * peso;
+                peso--;
+                if (peso < 2) peso = 9;
+            }
+
+            const resto = soma % 11;
+            return resto < 2 ? 0 : 11 - resto;
+        };
+
+        const digito1 = calcDigito(12);
+        const digito2 = calcDigito(13);
+
+        const valido = digito1 === Number(cnpj[12]) &&
+                    digito2 === Number(cnpj[13]);
+
+        cnpjInput.setCustomValidity(valido ? '' : 'CNPJ inválido');
+        cnpjInput.reportValidity();
+        return valido;
+    }
+
+
 
     validateCpf(cpfInput) {
         const cpf = (cpfInput.value || '').replace(/\D/g, '');
+        if (/[A-Za-z]/.test(cpfInput.value)) {
+            cpfInput.setCustomValidity('CPF inválido');
+            cpfInput.reportValidity();
+            return false;
+        }
         if(cpf.length === 0){
             cpfInput.setCustomValidity('');
             cpfInput.reportValidity();
             return true;
         }
+
+
         if (cpf.length !== 11 || /^(.)\1+$/.test(cpf)) {
             cpfInput.setCustomValidity('CPF inválido');
             cpfInput.reportValidity();
@@ -214,17 +270,23 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     cpfChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
-        if(valor.length > 0){
-            const isValid = this.validateCpf(event.target);
-            event.target.setCustomValidity(isValid?'':'CPF inválido');
+        valor.length == 14 ? 
+            this.validateCnpj(event.target) :
+            this.validateCpf(event.target);
+        if(valor.length == 0){
+            event.target.setCustomValidity('');
+            event.target.reportValidity();
         }
-        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
+            
+                this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
+        this.validarCamposObrigatoriosPreenchidos();
     }
 
     dataNascimentoChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
         this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].DataNascimento = valor === ''? null : valor;
+        this.validarCamposObrigatoriosPreenchidos();
     }
 
 
@@ -301,13 +363,29 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         this.quartosComHospedes = [...this.quartosComHospedes];
         this.validarCamposObrigatoriosPreenchidos();
     }
+    validateInput(input){
+        if (input.value.length === 14) {
+            return this.validateCnpj(input);
+        }
+
+        return this.validateCpf(input);
+    }
 
     validarCamposObrigatoriosPreenchidos() {
         let camposInvalidos = [];
         const input = this.template.querySelector('[data-id="cpf"]');
-        if(!this.validateCpf(input)){
+        if(!this.validateInput(input)){
             camposInvalidos.push(2);
         }
+        this.quartosComHospedes.forEach(quarto=>{
+            quarto.tarifas.forEach(tarifa=>{
+                tarifa.hospedes.forEach(hospede=>{
+                    if(!hospede.Name||hospede.Name.length < 2){
+                        camposInvalidos.push(0)
+                    }
+                })
+            })
+        })
 
         
         this.template.querySelectorAll('lightning-input').forEach((e, i) => {
