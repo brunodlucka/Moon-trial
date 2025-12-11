@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>CupomRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CasoScreenflowReativacaoDePlano</members>
-		<name>Flow</name>
+		<members>consultaFaturaVindi</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<version>62.0</version>
+	<version>65.0</version>
 </Package>
