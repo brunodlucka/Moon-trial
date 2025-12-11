@@ -100,8 +100,7 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             return true;
         }
 
-        const invalidBase = cnpj.length !== 14 || /^(.)\1+$/.test(cnpj);
-        if (invalidBase) {
+        if (cnpj.length !== 14 || /^(.)\1+$/.test(cnpj)) {
             cnpjInput.setCustomValidity('CNPJ inválido');
             cnpjInput.reportValidity();
             return false;
@@ -112,7 +111,10 @@ export default class TelaInformarHospedesReserva extends LightningElement {
             let peso = base === 12 ? 5 : 6;
 
             for (let i = 0; i < base; i++) {
-                soma += parseInt(cnpj[i], 10) * peso;
+                const num = Number(cnpj[i]);
+                if (Number.isNaN(num)) return NaN;
+
+                soma += num * peso;
                 peso--;
                 if (peso < 2) peso = 9;
             }
@@ -124,8 +126,8 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         const digito1 = calcDigito(12);
         const digito2 = calcDigito(13);
 
-        const valido = digito1 === parseInt(cnpj[12], 10) &&
-                    digito2 === parseInt(cnpj[13], 10);
+        const valido = digito1 === Number(cnpj[12]) &&
+                    digito2 === Number(cnpj[13]);
 
         cnpjInput.setCustomValidity(valido ? '' : 'CNPJ inválido');
         cnpjInput.reportValidity();
@@ -268,12 +270,15 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     cpfChangeHandler(event) {
         const { rootindex, parentindex, index } = event.target.dataset;
         const valor = event.target.value;
-        const isValid = !valor.length || 
-            valor.length == 14 ? 
-                this.validateCnpj(event.target) :
-                this.validateCpf(event.target);
-        event.target.setCustomValidity(isValid ? '' : 'CPF inválido');
-        this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
+        valor.length == 14 ? 
+            this.validateCnpj(event.target) :
+            this.validateCpf(event.target);
+        if(valor.length == 0){
+            event.target.setCustomValidity('');
+            event.target.reportValidity();
+        }
+            
+                this.quartosComHospedes[rootindex].tarifas[parentindex].hospedes[index].Cpf = valor;
         this.validarCamposObrigatoriosPreenchidos();
     }
 
@@ -358,11 +363,18 @@ export default class TelaInformarHospedesReserva extends LightningElement {
         this.quartosComHospedes = [...this.quartosComHospedes];
         this.validarCamposObrigatoriosPreenchidos();
     }
+    validateInput(input){
+        if (input.value.length === 14) {
+            return this.validateCnpj(input);
+        }
+
+        return this.validateCpf(input);
+    }
 
     validarCamposObrigatoriosPreenchidos() {
         let camposInvalidos = [];
         const input = this.template.querySelector('[data-id="cpf"]');
-        if(!this.validateCpf(input)){
+        if(!this.validateInput(input)){
             camposInvalidos.push(2);
         }
         this.quartosComHospedes.forEach(quarto=>{
