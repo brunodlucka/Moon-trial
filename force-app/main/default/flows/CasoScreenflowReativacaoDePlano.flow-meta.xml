@@ -43,7 +43,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>64.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuiDescricaoFalha</name>
         <label>Atribui descrição falha</label>
@@ -83,12 +82,6 @@
             <stringValue>Caso - Screen Flow - Reativação de plano</stringValue>
         </value>
     </constants>
-    <customProperties>
-        <name>ScreenProgressIndicator</name>
-        <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
-        </value>
-    </customProperties>
     <decisions>
         <name>ClienteAdimplente</name>
         <label>Cliente adimplente?</label>
@@ -146,9 +139,25 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>12/06/2025 - Otavio Passarelli:
+    <description>11/12/2025 - Matheus Galvão:
+
+Ajuste para preencher o pricebook na criação da oportunidade. [US 10265].
+
+04/08/2025 - Pedro Cha:
+
+Feito ajuste para incluir a escolha da forma de pagamento em tela, para que a oportunidade seja criada com a forma escolhida [US 8649].
+
+12/06/2025 - Otavio Passarelli:
 
 Criação do fluxo para fazer reativação de plano para ex-clientes e criação de oportunidades de reativação [US 9449].</description>
+    <dynamicChoiceSets>
+        <name>FormaDePagamentoDaOportunidade</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Forma_de_Pagamento__c</picklistField>
+        <picklistObject>Opportunity</picklistObject>
+    </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>OrigemDaOportunidade</name>
         <dataType>Picklist</dataType>
@@ -227,7 +236,7 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
         <inputAssignments>
             <field>Forma_de_Pagamento__c</field>
             <value>
-                <elementReference>ObterContratoPai.Forma_Pagamento__c</elementReference>
+                <elementReference>SelecioneAFormaDePagamento</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -239,7 +248,13 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
         <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
             <value>
-                <elementReference>SelecioneOrigemDaOpp</elementReference>
+                <elementReference>SelecioneAFormaDePagamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>ObterPricebook.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -285,27 +300,6 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>ObterContratoPai</name>
-        <label>Obter contrato pai</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>TelaEscolhaOrigemDaOpp</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Conta__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>ObterConta.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contrato_Pai__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>ObterOppsAbertas</name>
         <label>Obter opps abertas</label>
         <locationX>0</locationX>
@@ -342,13 +336,41 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>ObterPricebook</name>
+        <label>Obter pricebook</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>TelaEscolhaOrigemDaOpp</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsStandard</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>ObterRTOpp</name>
         <label>Obter tipo registro opp</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>ObterContratoPai</targetReference>
+            <targetReference>ObterPricebook</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -470,7 +492,7 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
     </screens>
     <screens>
         <name>TelaEscolhaOrigemDaOpp</name>
-        <label>Tela escolha origem da oportunidade</label>
+        <label>Tela escolha origem e forma de pagamento da oportunidade</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -484,6 +506,15 @@ Criação do fluxo para fazer reativação de plano para ex-clientes e criação
             <choiceReferences>OrigemDaOportunidade</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Selecione a origem da oportunidade:</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>SelecioneAFormaDePagamento</name>
+            <choiceReferences>FormaDePagamentoDaOportunidade</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Selecione a forma de pagamento</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
