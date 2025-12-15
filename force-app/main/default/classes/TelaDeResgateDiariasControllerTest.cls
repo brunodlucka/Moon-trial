@@ -46,7 +46,8 @@ public class TelaDeResgateDiariasControllerTest
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
         List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(false, 10, conta, produto, assinatura);
         for(Asset a : lstAtivos){
-           a.Data_Validade_Fim__c = Date.today().addDays(1); 
+            a.Data_Validade_Inicio__c = Date.today().addDays(-10); 
+            a.Data_Validade_Fim__c = Date.today().addDays(1); 
         }
         
         insert lstAtivos;
