@@ -3,10 +3,12 @@
     <fullName>Vigencia__c</fullName>
     <externalId>false</externalId>
     <formula>IF(ISPICKVAL(Status__c, &apos;Futura&apos;), &apos;Futura&apos;,
-		IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;)) &amp;&amp; NOT(ISBLANK(SBQQ__RenewedDate__c)), &apos;Renovada&apos;,
-			IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;One-time&apos;)) &amp;&amp; ISBLANK(SBQQ__RenewalQuantity__c), &apos;Vigente (não renovável)&apos;,
-						IF(ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;) &amp;&amp; NOT(OR(CONTAINS(TEXT(Status__c), &apos;Cancelado&apos;), CONTAINS(TEXT(Status__c), &apos;Cancelamento&apos;))), &apos;Vigente&apos;, 
-									IF(OR(CONTAINS(TEXT(Status__c), &apos;Cancelado&apos;), CONTAINS(TEXT(Status__c), &apos;Cancelamento&apos;)), &apos;Cancelado&apos;, &apos;Não identificado&apos;)))))</formula>
+IF(OR(CONTAINS(TEXT(Status__c), &apos;Cancelado&apos;), CONTAINS(TEXT(Status__c), &apos;Cancelamento&apos;)), &apos;Cancelado&apos;,
+IF(AssinaturaBonificada__c = true &amp;&amp; ISPICKVAL(Status__c, &apos;Ativo&apos;), &apos;Vigente (Bonificada)&apos;,
+IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;)) &amp;&amp; NOT(ISBLANK(SBQQ__RenewedDate__c)), &apos;Renovada&apos;,
+IF((ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;One-time&apos;)) &amp;&amp; OR(ISBLANK(SBQQ__RenewalQuantity__c), SBQQ__RenewalQuantity__c = 0.00 ), &apos;Vigente (não renovável)&apos;,
+IF(ISPICKVAL(SBQQ__ProductSubscriptionType__c, &apos;Renewable&apos;) &amp;&amp; NOT(OR(CONTAINS(TEXT(Status__c), &apos;Cancelado&apos;), CONTAINS(TEXT(Status__c), &apos;Cancelamento&apos;))), &apos;Vigente&apos;, 
+ &apos;Não identificado&apos;))))))</formula>
     <label>Vigência</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

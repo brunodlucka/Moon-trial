@@ -11,6 +11,10 @@ public class SubscriptionRepository extends AbstractRepository {
         Id,
         Id_Multa_Vindi__c,
         AssinaturaFutura__c,
+        AssinaturaFutura__r.SBQQ__Contract__c,
+        AssinaturaFutura__r.SBQQ__Contract__r.StartDate,
+        AssinaturaFutura__r.SBQQ__SubscriptionStartDate__c,
+        AssinaturaFutura__r.SBQQ__SubscriptionEndDate__c,
         DiariasNaoUtilizadas__c,
         Name,
         QuoteId__c,
@@ -91,6 +95,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.Valor_Mensal__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
         SBQQ__QuoteLine__r.SBQQ__Product__r.IdVindi__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.Assinatura_para_Antecipacao_de_Renovacao__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
@@ -278,6 +283,7 @@ public class SubscriptionRepository extends AbstractRepository {
       WHERE
         SBQQ__Account__c = :accountId
         AND Status__c = :SubscriptionPickListsValues.ATIVO
+        AND SBQQ__EndDate__c >= TODAY
     ];
   }
 
@@ -343,6 +349,7 @@ public class SubscriptionRepository extends AbstractRepository {
                 (Status =: AssetPickListsValues.RESERVADO AND Resgate__c =: resgateId)
             )
             AND Data_de_validade_projetada__c >= :checkin
+            AND Data_Validade_Inicio__c <= :checkin
           ORDER BY Data_de_validade_projetada__c DESC
         )
       FROM SBQQ__Subscription__c

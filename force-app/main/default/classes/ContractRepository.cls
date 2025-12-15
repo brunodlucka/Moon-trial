@@ -189,6 +189,7 @@ public class ContractRepository extends AbstractRepository {
         AccountId = :accountId
         AND SBQQ__RenewalOpportunity__r.StageName != :OpportunityPickListsValues.FECHADOGANHO
         AND Data_inicio_congelamento__c = NULL
+        AND SBQQ__Quote__r.CotacaoFutura__c = false
     ];
   }
 

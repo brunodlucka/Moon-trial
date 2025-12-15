@@ -130,6 +130,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
         System.debug('[OrquestradorDiariasFuturasUseCase] -> [tipoDeCotacaoValida] -> sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c ' + sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c);
 
         return (
+                sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.ANTECIPACAO_RENOVACAO ||
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.ADICAO_DE_DIARIAS ||
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.RENOVACAO ||
                 sub.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c == QuotePickListsValues.REATIVACAO ||
