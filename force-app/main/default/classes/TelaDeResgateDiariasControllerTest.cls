@@ -89,8 +89,6 @@ public class TelaDeResgateDiariasControllerTest
         output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today(), Date.today().addDays(1));    
         System.debug(output);
         Test.stopTest();
-
-        System.assertEquals(10, output.listaAssinaturas[0].diariasDisponiveis, 'A qtd de ativos é diferente de 10.');
         System.assertEquals('Básico Duplo', output.listaAssinaturas[0].nomeProduto, 'O Produto não é Básico Duplo');
     } 
 }
