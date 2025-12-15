@@ -495,7 +495,9 @@
                     Data_Validade_Fim__c,
                     Status,
                     AccountId,
+                    AtivoFuturo__c,
                     SBQQ__CurrentSubscription__c,
+                    SBQQ__CurrentSubscription__r.SBQQ__StartDate__c,
                     SBQQ__CurrentSubscription__r.SBQQ__EndDate__c,
                     SBQQ__CurrentSubscription__r.SBQQ__Contract__r.EndDate,
                     SBQQ__CurrentSubscription__r.SBQQ__QuoteLine__r.DocEntry__c

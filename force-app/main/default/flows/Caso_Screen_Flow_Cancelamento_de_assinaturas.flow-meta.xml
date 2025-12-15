@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
         <name>Calculadora_de_cancelamento_de_assinaturas</name>
         <label>Calculadora de cancelamento de assinaturas</label>
-        <locationX>743</locationX>
-        <locationY>1406</locationY>
+        <locationX>1007</locationX>
+        <locationY>1622</locationY>
         <actionName>CalculadoraCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -56,8 +56,8 @@
     <actionCalls>
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
-        <locationX>710</locationX>
-        <locationY>2054</locationY>
+        <locationX>974</locationX>
+        <locationY>2270</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -91,12 +91,12 @@
     <actionCalls>
         <name>Obter_assinaturas_elegiveis_para_cancelamento</name>
         <label>Obter assinaturas elegíveis para cancelamento</label>
-        <locationX>1147</locationX>
+        <locationX>730</locationX>
         <locationY>134</locationY>
         <actionName>ObterAssinaturasCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Existem_assinaturas_elegiveis</targetReference>
+            <targetReference>ObterAtivosFuturos</targetReference>
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -119,8 +119,8 @@
     <assignments>
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>
-        <locationX>831</locationX>
-        <locationY>1214</locationY>
+        <locationX>1095</locationX>
+        <locationY>1430</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoModel.assinatura.Id</assignToReference>
             <operator>Assign</operator>
@@ -149,8 +149,8 @@
     <assignments>
         <name>Atribuir_assinaturas_selecionadas_para_subflow</name>
         <label>Atribuir assinaturas selecionadas para subflow</label>
-        <locationX>831</locationX>
-        <locationY>1106</locationY>
+        <locationX>1095</locationX>
+        <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>varAssinaturasSelecionadas</assignToReference>
             <operator>Add</operator>
@@ -166,8 +166,8 @@
         <description>Atribuir a quantidade de assinaturas ativas retornadas e a quantidade de assinaturas selecionadas para cancelamento.</description>
         <name>Atribuir_count_das_assinaturas_selecionadas</name>
         <label>Atribuir count das assinaturas selecionadas</label>
-        <locationX>396</locationX>
-        <locationY>458</locationY>
+        <locationX>660</locationX>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>varCountAssinaturasSelecionadas</assignToReference>
             <operator>AssignCount</operator>
@@ -182,8 +182,8 @@
     <assignments>
         <name>Atribuir_valores_para_fechamento_do_caso</name>
         <label>Atribuir valores para fechamento do caso</label>
-        <locationX>314</locationX>
-        <locationY>1622</locationY>
+        <locationX>578</locationX>
+        <locationY>1838</locationY>
         <assignmentItems>
             <assignToReference>recordId.Status</assignToReference>
             <operator>Assign</operator>
@@ -206,8 +206,8 @@
         <description>Atribui valores para fechamento do caso.</description>
         <name>Atribuir_valores_para_fechar_caso</name>
         <label>Atribuir valores para fechar caso</label>
-        <locationX>1898</locationX>
-        <locationY>350</locationY>
+        <locationX>2162</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>recordId.Description</assignToReference>
             <operator>Assign</operator>
@@ -229,8 +229,8 @@
     <assignments>
         <name>Atribuir_valores_para_fechar_caso_motivo_de_cancelamento</name>
         <label>Atribuir valores para fechar caso</label>
-        <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationX>314</locationX>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>recordId.Description</assignToReference>
             <operator>Assign</operator>
@@ -252,8 +252,8 @@
     <assignments>
         <name>Limpar_colecao_de_model</name>
         <label>Limpar coleção de model</label>
-        <locationX>743</locationX>
-        <locationY>890</locationY>
+        <locationX>1007</locationX>
+        <locationY>1106</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <operator>RemoveAll</operator>
@@ -262,251 +262,36 @@
             <targetReference>Loop_nas_assinaturas_selecionadas</targetReference>
         </connector>
     </assignments>
-    <choices>
-        <name>optionAcaoRecuperacaoInadimplencia</name>
-        <choiceText>Ação de Recuperação Inadimplência</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Ação de Recuperação Inadimplência</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionAjusteMigracao</name>
-        <choiceText>Ajuste migração</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Ajuste migração</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionCadastroSemAutorizacaoDoCliente</name>
-        <choiceText>Cadastro sem autorização do cliente</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Cadastro sem autorização do cliente</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionCancelamentoJaSolicitadoENaoRealizado</name>
-        <choiceText>Cancelamento já solicitado e não realizado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Cancelamento já solicitado e não realizado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionComunicadoDeObito</name>
-        <choiceText>Comunicado de óbito</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Comunicado de óbito</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionContencaoDeGastos</name>
-        <choiceText>Contenção de gastos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Contenção de gastos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDecisaoJudicial</name>
-        <choiceText>Decisão judicial</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Decisão judicial</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesconheceAquisicao</name>
-        <choiceText>Desconhece a aquisição</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desconhece a aquisição</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesempregado</name>
-        <choiceText>Desempregado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desempregado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDesistenciaDentro7Dias</name>
-        <choiceText>Desistência dentro 7 dias</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desistência dentro 7 dias</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDiariaAvulsa</name>
-        <choiceText>&lt;span style=&quot;background-color: rgb(255, 255, 255); font-family: Arial; color: rgb(0, 0, 0);&quot;&gt;Desistência diária avulsa&lt;/span&gt;</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Desistência diária avulsa</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDificuldadeDeContatoComACentral</name>
-        <choiceText>Dificuldade de contato com a central</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Dificuldade de contato com a central</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDificuldadesFinanceiras</name>
-        <choiceText>Dificuldades financeiras</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Dificuldades financeiras</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionDuplicidadeDivergenciaDeValores</name>
-        <choiceText>Duplicidade / Divergência de valores</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Duplicidade / Divergência de valores</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionErroNoCadastramentoDaProposta</name>
-        <choiceText>Erro no cadastramento da proposta</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Erro no cadastramento da proposta</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionInadimplenciaIndevida</name>
-        <choiceText>Inadimplência indevida</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Inadimplência indevida</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionIndisponibilidadeDeHoteis</name>
-        <choiceText>Indisponibilidade de hotéis</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Indisponibilidade de hotéis</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionInformacoesIncorretasNaVenda</name>
-        <choiceText>Informações incorretas na venda</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Informações incorretas na venda</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoConcordaComAMudancaParaOsNovosPlanos</name>
-        <choiceText>Não concorda com a mudança para os novos planos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não concorda com a mudança para os novos planos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoPretendeViajarNosProximosMeses</name>
-        <choiceText>Não pretende viajar nos próximos meses</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não pretende viajar nos próximos meses</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionNaoRecebeBoletoOuDebitoNaoEfetuado</name>
-        <choiceText>Não recebe boleto ou débito não efetuado</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Não recebe boleto ou débito não efetuado</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionPlanoAcionista</name>
-        <choiceText>Plano acionista</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Plano acionista</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionPlanoFuncional</name>
-        <choiceText>Plano funcional</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Plano funcional</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionProblemaNoAtendimentoDaMontreal</name>
-        <choiceText>Problema no atendimento da Montreal</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Problema no atendimento da Montreal</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionProblemasDeSaude</name>
-        <choiceText>Problemas de saúde</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Problemas de saúde</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionQualidadeDosHoteis</name>
-        <choiceText>Qualidade dos hotéis</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Qualidade dos hotéis</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionQuartosInferioresParaClientesMontreal</name>
-        <choiceText>Quartos inferiores para clientes montreal</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Quartos inferiores para clientes montreal</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionRenovacaoComValoresAltos</name>
-        <choiceText>Renovação com valores altos</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Renovação com valores altos</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionSuspeitaDeFraude</name>
-        <choiceText>Suspeita de fraude</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Suspeita de fraude</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>optionTarifaBalcaoMaisVantajosa</name>
-        <choiceText>Tarifa balcão mais vantajosa</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Tarifa balcão mais vantajosa</stringValue>
-        </value>
-    </choices>
+    <decisions>
+        <name>AtivosFuturosUtilizados</name>
+        <label>Ativos futuros utilizados?</label>
+        <locationX>730</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterAtivosFuturos</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>FecharCaso</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
-        <locationX>710</locationX>
-        <locationY>2162</locationY>
+        <locationX>974</locationX>
+        <locationY>2378</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -530,8 +315,8 @@
     <decisions>
         <name>Checar_acao_selecionada</name>
         <label>Checar ação selecionada</label>
-        <locationX>1172</locationX>
-        <locationY>1838</locationY>
+        <locationX>1436</locationX>
+        <locationY>2054</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Efetuar_Cancelamento_Decisao</name>
@@ -611,8 +396,8 @@
         <description>Verifica se possui assinaturas elegíveis para cancelar.</description>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
-        <locationX>1147</locationX>
-        <locationY>242</locationY>
+        <locationX>1411</locationX>
+        <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Atribuir_valores_para_fechar_caso</targetReference>
         </defaultConnector>
@@ -636,8 +421,8 @@
     <decisions>
         <name>Ocorreu_erro_no_c_lculo_de_cancelamento_de_assinaturas</name>
         <label>Ocorreu erro no cálculo de cancelamento de assinaturas?</label>
-        <locationX>743</locationX>
-        <locationY>1514</locationY>
+        <locationX>1007</locationX>
+        <locationY>1730</locationY>
         <defaultConnector>
             <targetReference>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</targetReference>
         </defaultConnector>
@@ -661,8 +446,8 @@
     <decisions>
         <name>Verifica_se_o_motivo_de_cancelamento_permitido</name>
         <label>O motivo de cancelamento selecionado é permitido?</label>
-        <locationX>396</locationX>
-        <locationY>782</locationY>
+        <locationX>660</locationX>
+        <locationY>998</locationY>
         <defaultConnector>
             <targetReference>Limpar_colecao_de_model</targetReference>
         </defaultConnector>
@@ -683,7 +468,13 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>18/03/2025 - Pedro Cha
+    <description>02/12/2025 - Otavio Passarelli
+Inclusão bloqueio de cancelamento quando houver Ativos Futuros utilizados para atender ao projeto de Diárias Futuras [US 9782].
+
+29/07/25 - Otavio Passarelli
+Substituição dos elementos individuais de Choice por um único elemento Picklist Choice Set pegando os valores do campo &quot;Motivo do cancelamento&quot; direto do objeto Case, evitando que seja necessário fazer manutenção no Flow quando os valores do campo mudarem.
+
+18/03/2025 - Pedro Cha
 
 Adição de novo subflow (Reversão de Cancelamento de Assinatura), vide US9069.
 
@@ -702,7 +493,20 @@ Limpando ListModel da calculadora antes do loop e alterando a forma da chamada d
 13/09/2023 - Leonardo Barão
 
 Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas de uma conta. Utilizado pela ação &quot;Cancelar_Assinaturas&quot; do objeto Caso.</description>
+    <dynamicChoiceSets>
+        <name>optionsMotivoCancelamento</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Motivo_do_cancelamento__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>fmlUrlAssinaturaFutura</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340}))+&apos;/&apos;+{!ObterAtivosFuturos.SBQQ__CurrentSubscription__r.Id}</expression>
+    </formulas>
     <formulas>
         <description>Formula utilizada para armazenar o texto do tipo de cancelamento (cancelamento parcial ou cancelamento total).</description>
         <name>formulaTextoTipoCancelamento</name>
@@ -736,8 +540,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <loops>
         <name>Loop_nas_assinaturas_selecionadas</name>
         <label>Loop nas assinaturas selecionadas</label>
-        <locationX>743</locationX>
-        <locationY>998</locationY>
+        <locationX>1007</locationX>
+        <locationY>1214</locationY>
         <collectionReference>dataTableAssinaturas.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -766,19 +570,76 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordLookups>
+        <name>ObterAtivosFuturos</name>
+        <label>Obter ativos futuros</label>
+        <locationX>730</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AtivosFuturosUtilizados</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND (3 OR 4 OR 5 OR 6)</filterLogic>
+        <filters>
+            <field>AtivoFuturo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Utilizado</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Convertido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Em conversão</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reservado</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordUpdates>
         <name>Atualizar_caso_erro_motivo_de_cancelamento</name>
         <label>Atualizar caso</label>
-        <locationX>50</locationX>
-        <locationY>1106</locationY>
+        <locationX>314</locationX>
+        <locationY>1322</locationY>
         <inputReference>recordId</inputReference>
     </recordUpdates>
     <recordUpdates>
         <description>Fecha o caso porque a conta não possui assinaturas elegíveis.</description>
         <name>Fechar_Caso</name>
         <label>Fechar Caso</label>
-        <locationX>1898</locationX>
-        <locationY>458</locationY>
+        <locationX>2162</locationX>
+        <locationY>674</locationY>
         <connector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
         </connector>
@@ -787,19 +648,49 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <recordUpdates>
         <name>Fechar_Caso_com_Erro</name>
         <label>Fechar Caso com Erro</label>
-        <locationX>314</locationX>
-        <locationY>1730</locationY>
+        <locationX>578</locationX>
+        <locationY>1946</locationY>
         <connector>
             <targetReference>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</targetReference>
         </connector>
         <inputReference>recordId</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>FecharCaso</name>
+        <label>Fechar caso</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>TelaCancelamentoBloqueado</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Cancelamento não permitido, pois o cliente já havia utilizado diárias futuras.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</name>
         <label>Tela de erro no calculo de cancelamento das assinaturas</label>
-        <locationX>314</locationX>
-        <locationY>1838</locationY>
+        <locationX>578</locationX>
+        <locationY>2054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -815,8 +706,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</name>
         <label>Tela de Informações de valores de cancelamento das assinaturas</label>
-        <locationX>1172</locationX>
-        <locationY>1622</locationY>
+        <locationX>1436</locationX>
+        <locationY>1838</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -849,8 +740,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_mensagem_de_nao_cancelamento</name>
         <label>Tela de mensagem de não cancelamento</label>
-        <locationX>1370</locationX>
-        <locationY>2054</locationY>
+        <locationX>1634</locationX>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -866,8 +757,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_mensagem_de_reversao</name>
         <label>Tela de mensagem de reversão</label>
-        <locationX>1106</locationX>
-        <locationY>2054</locationY>
+        <locationX>1370</locationX>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -883,8 +774,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_dos_valores_totais_de_cancelamento</name>
         <label>Tela de resumo dos valores totais de cancelamento</label>
-        <locationX>1172</locationX>
-        <locationY>1730</locationY>
+        <locationX>1436</locationX>
+        <locationY>1946</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -974,8 +865,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Exibe_Erro_Motivo_Cancelamento_Nao_Permitido</name>
         <label>Tela de erro de motivo de cancelamento não permitido</label>
-        <locationX>50</locationX>
-        <locationY>890</locationY>
+        <locationX>314</locationX>
+        <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -994,8 +885,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
-        <locationX>396</locationX>
-        <locationY>350</locationY>
+        <locationX>660</locationX>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1062,8 +953,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Inicial_Cancelamento_de_Assinaturas</name>
         <label>Tela Inicial Cancelamento de Assinaturas</label>
-        <locationX>396</locationX>
-        <locationY>566</locationY>
+        <locationX>660</locationX>
+        <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1082,8 +973,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
-        <locationX>842</locationX>
-        <locationY>2270</locationY>
+        <locationX>1106</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1099,8 +990,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
-        <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationX>842</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1116,8 +1007,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Motivo_e_Isencao</name>
         <label>Tela Motivo e Isenção</label>
-        <locationX>396</locationX>
-        <locationY>674</locationY>
+        <locationX>660</locationX>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1148,36 +1039,7 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Motivo_do_cancelamento_custom</name>
-                    <choiceReferences>optionAcaoRecuperacaoInadimplencia</choiceReferences>
-                    <choiceReferences>optionAjusteMigracao</choiceReferences>
-                    <choiceReferences>optionCadastroSemAutorizacaoDoCliente</choiceReferences>
-                    <choiceReferences>optionCancelamentoJaSolicitadoENaoRealizado</choiceReferences>
-                    <choiceReferences>optionComunicadoDeObito</choiceReferences>
-                    <choiceReferences>optionContencaoDeGastos</choiceReferences>
-                    <choiceReferences>optionDecisaoJudicial</choiceReferences>
-                    <choiceReferences>optionDesconheceAquisicao</choiceReferences>
-                    <choiceReferences>optionDesempregado</choiceReferences>
-                    <choiceReferences>optionDesistenciaDentro7Dias</choiceReferences>
-                    <choiceReferences>optionDiariaAvulsa</choiceReferences>
-                    <choiceReferences>optionDificuldadeDeContatoComACentral</choiceReferences>
-                    <choiceReferences>optionDificuldadesFinanceiras</choiceReferences>
-                    <choiceReferences>optionDuplicidadeDivergenciaDeValores</choiceReferences>
-                    <choiceReferences>optionErroNoCadastramentoDaProposta</choiceReferences>
-                    <choiceReferences>optionInadimplenciaIndevida</choiceReferences>
-                    <choiceReferences>optionIndisponibilidadeDeHoteis</choiceReferences>
-                    <choiceReferences>optionInformacoesIncorretasNaVenda</choiceReferences>
-                    <choiceReferences>optionNaoConcordaComAMudancaParaOsNovosPlanos</choiceReferences>
-                    <choiceReferences>optionNaoPretendeViajarNosProximosMeses</choiceReferences>
-                    <choiceReferences>optionNaoRecebeBoletoOuDebitoNaoEfetuado</choiceReferences>
-                    <choiceReferences>optionPlanoAcionista</choiceReferences>
-                    <choiceReferences>optionPlanoFuncional</choiceReferences>
-                    <choiceReferences>optionProblemaNoAtendimentoDaMontreal</choiceReferences>
-                    <choiceReferences>optionProblemasDeSaude</choiceReferences>
-                    <choiceReferences>optionQualidadeDosHoteis</choiceReferences>
-                    <choiceReferences>optionQuartosInferioresParaClientesMontreal</choiceReferences>
-                    <choiceReferences>optionRenovacaoComValoresAltos</choiceReferences>
-                    <choiceReferences>optionSuspeitaDeFraude</choiceReferences>
-                    <choiceReferences>optionTarifaBalcaoMaisVantajosa</choiceReferences>
+                    <choiceReferences>optionsMotivoCancelamento</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Motivo do cancelamento</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1224,8 +1086,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
-        <locationX>1898</locationX>
-        <locationY>566</locationY>
+        <locationX>2162</locationX>
+        <locationY>782</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1238,8 +1100,24 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>TelaCancelamentoBloqueado</name>
+        <label>Tela cancelamento bloqueado</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemCancelamentoBloqueado</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Não é permitido realizar cancelamentos em contas que possuam assinaturas com &lt;/strong&gt;&lt;a href=&quot;{!fmlUrlAssinaturaFutura}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Diárias Futuras utilizadas&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>1021</locationX>
+        <locationX>604</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_assinaturas_elegiveis_para_cancelamento</targetReference>
@@ -1249,8 +1127,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Cancelamento_nao_realizado</name>
         <label>Caso - Subflow - Reversão de Cancelamento de Assinatura - Cancelamento não realizado</label>
-        <locationX>1370</locationX>
-        <locationY>1946</locationY>
+        <locationX>1634</locationX>
+        <locationY>2162</locationY>
         <connector>
             <targetReference>Tela_de_mensagem_de_nao_cancelamento</targetReference>
         </connector>
@@ -1277,8 +1155,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Cancelamento_revertido</name>
         <label>Caso - Subflow - Reversão de Cancelamento de Assinatura - Cancelamento revertido</label>
-        <locationX>1106</locationX>
-        <locationY>1946</locationY>
+        <locationX>1370</locationX>
+        <locationY>2162</locationY>
         <connector>
             <targetReference>Tela_de_mensagem_de_reversao</targetReference>
         </connector>
@@ -1305,8 +1183,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</name>
         <label>Efetuar cancelamento de assinaturas e ativos bonificados</label>
-        <locationX>710</locationX>
-        <locationY>1946</locationY>
+        <locationX>974</locationX>
+        <locationY>2162</locationY>
         <connector>
             <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
         </connector>
@@ -1321,6 +1199,12 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>quantidadeAssinaturasAtivas</name>
             <value>
                 <elementReference>varCountAssinaturasAtivas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>quantidadeDeAssinaturasSelecionadas</name>
+            <value>
+                <elementReference>varCountAssinaturasSelecionadas</elementReference>
             </value>
         </inputAssignments>
     </subflows>

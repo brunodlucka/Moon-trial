@@ -31,10 +31,14 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<Contract> contratos = conRepo.obterPor(idsContrato);
         Map<Id, Contract> mapContrato = obterContratosPorId(contratos);
         List<Contract> listaContratos = new List<Contract>();
+        List<Contract> listaContratosFuturos = new List<Contract>();
         Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
         List<String> produtosParaAgendar = new List<String>();
         Map<Id,Contract> contratoParaAtualizarMap = new Map<Id,Contract>();
         Date dataFimCongelamentoCaso;
+
+        Set<Id> assinaturaFuturaIds = new Set<Id>();
+        List<SBQQ__Subscription__c> assinaturasFuturasParaAtualizar = new List<SBQQ__Subscription__c>();
 
         for(SBQQ__Subscription__c ass : assinaturas) {
 
@@ -84,6 +88,19 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
                 listaContratos.add(contrato);
             }
+
+            if(ass.AssinaturaFutura__c != null && ass.AssinaturaFutura__r.SBQQ__Contract__c != null){
+                assinaturaFuturaIds.add(ass.AssinaturaFutura__c);
+
+                Contract contratoFuturo = new Contract(Id = ass.AssinaturaFutura__r.SBQQ__Contract__c);
+                contratoFuturo.StartDate = ass.AssinaturaFutura__r.SBQQ__Contract__r.StartDate.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                listaContratosFuturos.add(contratoFuturo);
+
+                SBQQ__Subscription__c subFutura = new SBQQ__Subscription__c(Id = ass.AssinaturaFutura__c);
+                subFutura.SBQQ__SubscriptionStartDate__c = ass.AssinaturaFutura__r.SBQQ__SubscriptionStartDate__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                subFutura.SBQQ__SubscriptionEndDate__c = ass.AssinaturaFutura__r.SBQQ__SubscriptionEndDate__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                assinaturasFuturasParaAtualizar.add(subFutura);
+            }
         }
 
         if(!listaContratos.isEmpty()) {
@@ -98,18 +115,22 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             caso.Contrato_filho_congelado__c = listaContratos[0].Id;
             caso.Toggle__c = true;
             caseRepo.atualizar(caso);
+            listaContratos.addAll(listaContratosFuturos);
             conRepo.atualizar(listaContratos);
-            atualizarAtivos(parametroProcesso.idsAssinatura);
+            subRepo.atualizar(assinaturasFuturasParaAtualizar);
+            atualizarAtivos(parametroProcesso.idsAssinatura, assinaturaFuturaIds);
             EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura, parametroProcesso.quantidadeDeMesesParaCongelamento);
         }
     }
 
-    public void atualizarAtivos(List<Id> idAssinaturas){
+    public void atualizarAtivos(List<Id> idAssinaturas, Set<Id> assinaturaFuturaIds){
         
+        idAssinaturas.addAll(assinaturaFuturaIds);
         List<Asset> ativos = assetRepo.obterDisponiveisEReservadosPorAssinatura(new Set<Id>(idAssinaturas));
         List<Asset> ativosParaAtualizar = new List<Asset>();
 
         for (Asset ativo : ativos) {
+            if(ativo.AtivoFuturo__c) ativo.Data_Validade_Inicio__c = ativo.SBQQ__CurrentSubscription__r.SBQQ__StartDate__c;
             ativo.Data_Validade_Fim__c = ativo.SBQQ__CurrentSubscription__r.SBQQ__EndDate__c;
             ativosParaAtualizar.add(ativo);
         }

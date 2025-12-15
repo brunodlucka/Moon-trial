@@ -9,6 +9,8 @@
 		<members>ContractRepositoryTest</members>
 		<members>DowngradeAssinaturaUseCase</members>
 		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarCongelamentoAssinaturaUseCase</members>
+		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
 		<members>EfetuarProcessosContratoCriadoUCTest</members>
 		<members>EfetuarProcessosContratoCriadoUseCase</members>
 		<members>EfetuarReducaoAssinaturaUseCase</members>
@@ -80,6 +82,7 @@
 	</types>
 	<types>
 		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
+		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
 		<members>Inscricao_Subflow_Criacao_de_ativos</members>
 		<name>Flow</name>
