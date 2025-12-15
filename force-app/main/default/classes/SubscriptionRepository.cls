@@ -295,6 +295,7 @@ public class SubscriptionRepository extends AbstractRepository {
             SBQQ__NetPrice__c,
             SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
             AssinaturaFutura__c,
+            Valor_Total_Liquido_da_Assinatura__c,
             (
                 SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
                 FROM SBQQ__CoveredAssets__r
