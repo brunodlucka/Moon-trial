@@ -17,5 +17,9 @@
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Opportunity.VR04_OPP_NaoAlteraDadosSensiveis</members>
+		<name>ValidationRule</name>
+	</types>
 	<version>63.0</version>
 </Package>
