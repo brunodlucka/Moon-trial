@@ -177,6 +177,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.DataInativacao__c</fieldItem>
+                <identifier>RecordDataInativacao__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Pool__c</fieldItem>
                 <identifier>RecordPool_cField</identifier>
             </fieldInstance>
@@ -229,6 +239,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.OwnerId</fieldItem>
                 <identifier>RecordOwnerIdField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DataAtivacaoProspeccao__c</fieldItem>
+                <identifier>RecordDataAtivacaoProspeccao__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5ba020c7-61c7-4698-b4f4-8f830c25ffeb</name>
@@ -786,15 +806,10 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>adminFilters</name>
-                    <valueList>
-                        <valueListItems>
-                            <value>Tema__c|EQUALS|[&quot;Reserva&quot;]</value>
-                        </valueListItems>
-                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>
-                    <value>10</value>
+                    <value>5</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>parentFieldApiName</name>
@@ -815,7 +830,7 @@
                             <value>CASES.CASE_NUMBER</value>
                         </valueListItems>
                         <valueListItems>
-                            <value>CASES.SUBJECT</value>
+                            <value>Assunto__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Resgate__c</value>
