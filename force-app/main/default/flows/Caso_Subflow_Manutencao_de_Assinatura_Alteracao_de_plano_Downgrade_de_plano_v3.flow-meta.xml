@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
@@ -26,7 +26,7 @@
         <inputParameters>
             <name>isentarMultaNaoCompensatoria</name>
             <value>
-                <elementReference>Isentar_multa_nao_compensatoria</elementReference>
+                <booleanValue>true</booleanValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -48,6 +48,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -112,7 +113,7 @@
     <actionCalls>
         <name>Executar_DowngradeAssinaturaController</name>
         <label>Executar DowngradeAssinaturaController</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>1082</locationY>
         <actionName>DowngradeAssinaturaController</actionName>
         <actionType>apex</actionType>
@@ -235,16 +236,18 @@
             </value>
         </inputParameters>
         <nameSegment>DowngradeAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>retornoDowngradeAssinaturaController</assignToReference>
             <name>retorno</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -260,7 +263,7 @@
     <assignments>
         <name>Atribuir_Assinatura_downgrade</name>
         <label>Atribuir &quot;Assinatura downgrade&quot;</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -284,6 +287,13 @@
         <dataType>String</dataType>
     </choices>
     <constants>
+        <name>nomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Caso - Subflow - Manutenção de Assinatura - Alteração de plano - Downgrade de plano</stringValue>
+        </value>
+    </constants>
+    <constants>
         <name>Operacao_de_downgrade_de_plano</name>
         <dataType>String</dataType>
         <value>
@@ -293,7 +303,7 @@
     <decisions>
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_downgrade</targetReference>
@@ -318,7 +328,7 @@
     <decisions>
         <name>Downgrade_realizado_com_sucesso</name>
         <label>Downgrade realizado com sucesso?</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>1190</locationY>
         <defaultConnector>
             <targetReference>Tela_Erro_Downgrade</targetReference>
@@ -335,12 +345,15 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Tela_Finalizar</targetReference>
+                <targetReference>AtualizaDescricaoCaso</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/01/2025 - Leonardo Barão
+    <description>15/12/2025 - Matheus Galvão
+[US 10021] - Remoção das multas no fluxo de downgrade.
+
+21/01/2025 - Leonardo Barão
 Transitando as informações de ciclos pagos e valor pago para a classe do Apex. Mostrando a composição da conta de novo valor total em uma nova tela de resumo.
 
 05/04/2024 - Leonardo Barão
@@ -441,10 +454,37 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordUpdates>
+        <name>AtualizaDescricaoCaso</name>
+        <label>Atualiza Descrição do Caso</label>
+        <locationX>50</locationX>
+        <locationY>1298</locationY>
+        <connector>
+            <targetReference>Tela_Finalizar</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>ErroUpdateCaso</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_do_caso</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>A Multa Não Compensatória não foi aplicada/calculada devido ao processo de Downgrade de Plano/categoria.</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <screens>
         <name>Tela_Confirmar_downgrade</name>
         <label>Confirmar downgrade</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>974</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -465,7 +505,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -611,7 +651,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_Downgrade</name>
         <label>Tela Erro Downgrade</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -627,7 +667,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -656,7 +696,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Finalizar</name>
         <label>Tela Finalizar</label>
         <locationX>50</locationX>
-        <locationY>1298</locationY>
+        <locationY>1406</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -672,7 +712,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade</name>
         <label>Indique a quantidade de diárias que sofrerão downgrade</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -692,6 +732,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fields>
                 <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade_Section1_Column1</name>
                 <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade_Section1_Column2</name>
+                <fieldType>Region</fieldType>
                 <fields>
                     <name>Quantidade_de_diarias_que_sofrerao_downgrade</name>
                     <dataType>Number</dataType>
@@ -708,29 +759,18 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>6</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade_Section1_Column2</name>
+                <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade_Section1_Column3</name>
                 <fieldType>Region</fieldType>
-                <fields>
-                    <name>Isentar_multa_nao_compensatoria</name>
-                    <dataType>Boolean</dataType>
-                    <defaultValue>
-                        <booleanValue>false</booleanValue>
-                    </defaultValue>
-                    <fieldText>Isentar multa não compensatória</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
-                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>6</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -745,7 +785,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>telaComposicaoNovosValores</name>
         <label>Tela composição novos valores</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -783,7 +823,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>textoExibicaoComposicaoValores</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Nova mensalidade:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; {!novaMensalidadeBruto}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Saldo de multa/taxa restante: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;{!totalDebitoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Multa não compensatória:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!multaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valores de desconto/abatimento restantes: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 39, 255);&quot;&gt;{!totalCreditoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 39, 255);&quot;&gt;R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Nova mensalidade:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; {!novaMensalidadeBruto}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Saldo de multa/taxa restante: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;{!totalDebitoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valores de desconto/abatimento restantes: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 39, 255);&quot;&gt;{!totalCreditoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 39, 255); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -802,13 +842,32 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>ErroUpdateCaso</name>
+        <label>Erro ao dar Update no Caso</label>
+        <locationX>314</locationX>
+        <locationY>1406</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>nomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>assetId</name>
         <dataType>String</dataType>

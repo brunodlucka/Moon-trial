@@ -7,6 +7,7 @@
     <label>CPF</label>
     <length>11</length>
     <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Text</type>

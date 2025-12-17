@@ -1,12 +1,56 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>CancelamentoAssinaturaService</members>
+		<members>CancelamentoAssinaturaServiceTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>EfetuarCancelamentoAssinaturaController</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CasoScreenflowReativacaoDePlano</members>
+		<members>SurveyTaker__c.SurveyDuplicada__c</members>
+		<members>Case.Oportunidade__c</members>
+		<members>Case.Ferramenta_de_Retencao__c</members>
+		<members>Case.ValorLiquidoAssinaturasRevertidas__c</members>
+		<members>Case.ValorLiuquidoAssinaturasCanceladas__c</members>
+		<members>Case.descricaoFerramenta__c</members>
+		<members>Case.diariasCanceladas__c</members>
+		<members>Case.listaFerramentasRentecao__c</members>
+		<members>Administracao_Hotelaria__c.DataAtivacaoProspeccao__c</members>
+        <members>Administracao_Hotelaria__c.DataInativacao__c</members>
+        <members>Hospede__c.CPF__c</members>
+		<members>Hospede__c.CNPJ__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
+	</types>
+		<types>
+    	<members>Case.Cancelamento_de_Assinaturas</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+	    <members>Survey_Taker_Flow_Antes_criar_e_atualizar</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
+		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</members>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
 		<name>Flow</name>
 	</types>
-	<version>62.0</version>
+	<types>
+    	<members>telaInformarHospedesReserva</members>
+		<members>consultaFaturaVindi</members>
+		<members>selecaoCancelamentoAssinaturaValores</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+        <members>SurveyTaker__c.VR01_SurveyTaker_ImpedirDuplicidade</members>
+        <name>ValidationRule</name>
+    </types>
+	<version>63.0</version>
 </Package>

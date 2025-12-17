@@ -126,6 +126,16 @@
                 <identifier>RecordMotivo_da_finalizacao_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.descricaoFerramenta__c</fieldItem>
+                <identifier>RecorddescricaoFerramenta__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-60ac490d-a027-4db4-ba1a-d9868c93e42b</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -238,6 +248,10 @@
                 <identifier>RecordContactMobileField</identifier>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-c41029fc-170c-46ab-941b-7331702062b3</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -258,10 +272,6 @@
                 <identifier>RecordSuppliedEmailField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-c41029fc-170c-46ab-941b-7331702062b3</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <name>Facet-989d7214-2d34-4e08-bf2d-1c1105fcc324</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -310,16 +320,6 @@
                 <identifier>RecordNivel_de_atendimento_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Priority</fieldItem>
-                <identifier>RecordPriorityField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-3d23adc6-f6bb-41f8-8390-85312ae818b3</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -330,48 +330,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
-                <identifier>RecordCancelamento_Revertido_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Cancelamento_nao_realizado__c</fieldItem>
-                <identifier>RecordCancelamento_nao_realizado_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
-                <identifier>RecordAssinaturas_Revertidas_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
-                <identifier>RecordDiarias_Revertidas_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
-                <identifier>RecordFerramenta_de_Retencao_cField</identifier>
+                <fieldItem>Record.Priority</fieldItem>
+                <identifier>RecordPriorityField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-f80d7a4b-1f71-4ee2-a533-3830e34683b3</name>
@@ -406,48 +366,6 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Description</fieldItem>
-                <identifier>RecordDescriptionField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-942e964c-dfd1-4e5f-982f-4592f4d4da47</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <name>Facet-5b3dc169-ed2a-4c61-8ebd-6d5dedcd1ece</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-942e964c-dfd1-4e5f-982f-4592f4d4da47</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column7</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-5b3dc169-ed2a-4c61-8ebd-6d5dedcd1ece</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column8</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-1f2abdf8-fb10-4824-af34-662613f44b5e</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Cancelamento_Parcial_ou_Total__c</fieldItem>
@@ -458,10 +376,20 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_nao_realizado__c</fieldItem>
+                <identifier>RecordCancelamento_nao_realizado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Tipo_de_cancelamento__c</fieldItem>
-                <identifier>RecordTipo_de_cancelamento_cField</identifier>
+                <fieldItem>Record.Motivo_do_cancelamento__c</fieldItem>
+                <identifier>RecordMotivo_do_cancelamento_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-56a3ee97-d173-45bc-9e2d-0e04abeb6497</name>
@@ -474,8 +402,38 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Motivo_do_cancelamento__c</fieldItem>
-                <identifier>RecordMotivo_do_cancelamento_cField</identifier>
+                <fieldItem>Record.Tipo_de_cancelamento__c</fieldItem>
+                <identifier>RecordTipo_de_cancelamento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinaturas_Canceladas__c</fieldItem>
+                <identifier>RecordAssinaturas_Canceladas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.diariasCanceladas__c</fieldItem>
+                <identifier>RecorddiariasCanceladas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorLiuquidoAssinaturasCanceladas__c</fieldItem>
+                <identifier>RecordValorLiuquidoAssinaturasCanceladas_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-79b4952b-f81c-4dac-a00b-0d0aed3db8cb</name>
@@ -503,6 +461,105 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-43006710-959b-4dc6-b9df-328070034c57</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Cancelamento_Revertido__c</fieldItem>
+                <identifier>RecordCancelamento_Revertido_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinaturas_Revertidas__c</fieldItem>
+                <identifier>RecordAssinaturas_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Diarias_Revertidas__c</fieldItem>
+                <identifier>RecordDiarias_Revertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-03811d85-9ead-4dfa-910e-dc0d817e0048</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ValorLiquidoAssinaturasRevertidas__c</fieldItem>
+                <identifier>RecordValorLiquidoAssinaturasRevertidas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ferramenta_de_Retencao__c</fieldItem>
+                <identifier>RecordFerramenta_de_Retencao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.descricaoFerramenta__c</fieldItem>
+                <identifier>RecorddescricaoFerramenta_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.listaFerramentasRentecao__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-e59b4943-f080-4f38-a8ed-1e361d5e8046</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-03811d85-9ead-4dfa-910e-dc0d817e0048</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column15</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-e59b4943-f080-4f38-a8ed-1e361d5e8046</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column16</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-395dbd5f-98f6-4f10-bce2-eabcc55ff365</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -585,6 +642,48 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-40d05d2f-b58d-4d9b-b87b-a05c4309d83e</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-942e964c-dfd1-4e5f-982f-4592f4d4da47</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <name>Facet-5b3dc169-ed2a-4c61-8ebd-6d5dedcd1ece</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-942e964c-dfd1-4e5f-982f-4592f4d4da47</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-5b3dc169-ed2a-4c61-8ebd-6d5dedcd1ece</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column8</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-1f2abdf8-fb10-4824-af34-662613f44b5e</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -708,24 +807,6 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-1f2abdf8-fb10-4824-af34-662613f44b5e</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Informações de Descrição</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection4</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
                     <value>Facet-43006710-959b-4dc6-b9df-328070034c57</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -744,6 +825,24 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+                    <value>Facet-395dbd5f-98f6-4f10-bce2-eabcc55ff365</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Detalhes de Retenção</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection8</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
                     <value>Facet-40d05d2f-b58d-4d9b-b87b-a05c4309d83e</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -756,6 +855,24 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection6</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-1f2abdf8-fb10-4824-af34-662613f44b5e</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações de Descrição</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection4</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -836,6 +953,32 @@
                 </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
                 <identifier>force_relatedListSingleContainer3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>parentFieldApiName</name>
+                    <value>Case.Id</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListApiName</name>
+                    <value>ProcessSteps</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListSingleContainer</componentName>
+                <identifier>force_relatedListSingleContainer7</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-5e55ff16-1de6-4979-b0b7-db805fe20749</name>
@@ -969,6 +1112,10 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-e4c9993c-860c-4b6d-b53a-f9513da9e67b</value>

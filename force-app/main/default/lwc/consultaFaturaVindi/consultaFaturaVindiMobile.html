@@ -111,7 +111,7 @@
                                 data-id="idBoleto"
                                 data-formapagamento={faturaAExibir.formaPagamento} 
                                 data-cobranca={faturaAExibir.idCobrancaAberta} 
-                                data-urlboleto={faturaAExibir.urlBoleto} 
+                                data-urlboleto={faturaAExibir.urlBoleto}
                                 data-codigobarras={faturaAExibir.codigoDeBarras}
                                 name="openConfirmation"
                                 class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
@@ -132,6 +132,16 @@
                                 name="openConfirmation"
                                 class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
                             Gerar Boleto
+                        </button>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" if:false={faturaAExibir.faturaPagaOuCancelada}>
+                    <div class="slds-p-vertical_x-small slds-p-horizontal_small">
+                        <button title="Link da Fatura" onclick={linkDaFatura}
+                                data-urldafatura={faturaAExibir.url}
+                                class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
+                            Link da Fatura
                         </button>
                     </div>
                 </lightning-layout-item>

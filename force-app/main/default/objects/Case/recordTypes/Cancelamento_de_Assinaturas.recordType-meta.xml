@@ -6,6 +6,61 @@
     <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
     <picklistValues>
+        <picklist>Ferramenta_de_Retencao__c</picklist>
+        <values>
+            <fullName>Alteração de categoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congelamento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desconto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diária bônus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Downgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Isenção de multa não compensatória</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marcação de reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parcela grátis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prorrogação de assinatura</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redução de diárias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversão de no-show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Origin</picklist>
         <values>
             <fullName>Automático</fullName>

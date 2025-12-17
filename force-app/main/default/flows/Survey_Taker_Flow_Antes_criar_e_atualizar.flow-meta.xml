@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>atribuicao_Atribuir_resgate</name>
         <label>Atribuir resgate</label>
         <locationX>50</locationX>
-        <locationY>719</locationY>
+        <locationY>1235</locationY>
         <assignmentItems>
             <assignToReference>$Record.Resgate__c</assignToReference>
             <operator>Assign</operator>
@@ -14,10 +15,26 @@
             </value>
         </assignmentItems>
     </assignments>
+    <assignments>
+        <name>AtribuirSurveyDuplicada</name>
+        <label>Atribuir survey duplicada</label>
+        <locationX>50</locationX>
+        <locationY>827</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SurveyDuplicada__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>decisao_Pesquisa_de_pos_hospedagem</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>decisao_Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>380</locationX>
+        <locationX>611</locationX>
         <locationY>395</locationY>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -31,7 +48,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisao_Pesquisa_de_pos_hospedagem</targetReference>
+                <targetReference>PesquisaAvaliacaoAtendimentoOuPosHospedagem</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -39,7 +56,7 @@
     <decisions>
         <name>decisao_Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>611</locationX>
+        <locationX>858</locationX>
         <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -62,7 +79,7 @@
         <name>decisao_Pesquisa_de_pos_hospedagem</name>
         <label>Pesquisa de pós-hospedagem?</label>
         <locationX>182</locationX>
-        <locationY>503</locationY>
+        <locationY>1019</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Pesquisa_de_pos_hospedagem</name>
@@ -80,6 +97,62 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>PesquisaAvaliacaoAtendimentoOuPosHospedagem</name>
+        <label>Pesquisa Avaliação de atendimento ou Pós-Hospedagem?</label>
+        <locationX>380</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Outras pesquisas</defaultConnectorLabel>
+        <rules>
+            <name>AtendimentoOuPosHospedagem</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Survey__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Avaliação de pós-hospedagem</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Survey__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Avaliação de Atendimento</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterSurveyPorCasoEContato</targetReference>
+            </connector>
+            <label>Atendimento ou Pós-Hospedagem</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SurveyJaRespondida</name>
+        <label>Survey já respondida?</label>
+        <locationX>182</locationX>
+        <locationY>719</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Pesquisa_de_pos_hospedagem</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não respondida</defaultConnectorLabel>
+        <rules>
+            <name>Respondida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterSurveyPorCasoEContato</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuirSurveyDuplicada</targetReference>
+            </connector>
+            <label>Respondida</label>
+        </rules>
+    </decisions>
+    <description>08/12/2025 - Matheus Galvão:
+[US 10177] - Flow atualizado para limitar a resposta da Survey, evitando que respondam mais de uma vez.</description>
     <environments>Default</environments>
     <interviewLabel>Survey Taker - Flow - Antes Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Survey Taker - Flow - Antes criar e atualizar</label>
@@ -106,7 +179,7 @@
         <name>obter_Resgate</name>
         <label>Obter resgate</label>
         <locationX>50</locationX>
-        <locationY>611</locationY>
+        <locationY>1127</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>atribuicao_Atribuir_resgate</targetReference>
@@ -123,8 +196,37 @@
         <object>Resgate__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <description>Esse Get verifica se a Survey já foi respondida [US 10177].</description>
+        <name>ObterSurveyPorCasoEContato</name>
+        <label>Obter Survey Por Caso e Contato</label>
+        <locationX>182</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SurveyJaRespondida</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Case__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Case__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SurveyTaker__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>485</locationX>
+        <locationX>732</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_Flow_habilitado</targetReference>

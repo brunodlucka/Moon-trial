@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_SurveyTaker_ImpedirDuplicidade</fullName>
+    <active>true</active>
+    <description>Matheus Galvão - [US 10177] Essa regra de validação impede que o cliente responda a mesma pesquisa mais de uma vez.</description>
+    <errorConditionFormula>AND(
+					ISNEW(),
+				 SurveyDuplicada__c
+				)</errorConditionFormula>
+    <errorMessage>Percebemos que você já respondeu a nossa pesquisa recentemente, muito obrigado por dedicar um tempinho para nos ajudar a melhorar! A sua opinião já foi registrada e é muito importante para nós!</errorMessage>
+</ValidationRule>

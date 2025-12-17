@@ -23,6 +23,7 @@ public class SubscriptionRepository extends AbstractRepository {
         DiariasUtilizadas__c,
         Quant_total_de_prorrogacoes__c,
         Quant_total_de_meses_prorrogados__c,
+        Valor_liquido_contabil__c,
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Contract__c,
@@ -87,6 +88,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.Valor_Mensal__c,
         SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
         SBQQ__QuoteLine__r.SBQQ__Product__r.IdVindi__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.Assinatura_para_Antecipacao_de_Renovacao__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
         SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
@@ -273,10 +275,12 @@ public class SubscriptionRepository extends AbstractRepository {
       WHERE
         SBQQ__Account__c = :accountId
         AND Status__c = :SubscriptionPickListsValues.ATIVO
+        AND SBQQ__EndDate__c >= TODAY
     ];
   }
 
   public List<SBQQ__Subscription__c> obterAssinaturasValidasParaCancelamento(Id accountId) {
+
     return [
         SELECT
             Id,
@@ -288,6 +292,7 @@ public class SubscriptionRepository extends AbstractRepository {
             DiariasUtilizadas__c,
             SBQQ__NetPrice__c,
             SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+            Valor_Total_Liquido_da_Assinatura__c,
             (
                 SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
                 FROM SBQQ__CoveredAssets__r
@@ -644,6 +649,7 @@ public class SubscriptionRepository extends AbstractRepository {
         return [SELECT 
                     Id,
                     Name,
+                    Status__c,
                     SBQQ__ProductName__c,
                     SBQQ__Quantity__c,
                     DiariasNaoUtilizadas__c,
