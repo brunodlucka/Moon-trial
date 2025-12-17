@@ -54,8 +54,8 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Boolean temPlanoDuplo {get; set;}
         @AuraEnabled public Integer codigoDaCidade {get; set;}
         @AuraEnabled public Integer codigoDoHotel {get; set;}
-        @AuraEnabled public Date dataDeCheckIn {get; set;}
-        @AuraEnabled public Date dataDeCheckOut {get; set;}
+        @AuraEnabled public String dataDeCheckIn {get; set;}
+        @AuraEnabled public String dataDeCheckOut {get; set;}
         @AuraEnabled public List<Quarto> quartos {get; set;}
         @AuraEnabled public String numeroDaReserva {get; set;}
         @AuraEnabled public String numeroDoQuarto {get; set;}
@@ -75,11 +75,17 @@ public without sharing class ObterDispHoteisOmnibeesController {
         }
 
         public Date getDataDeCheckIn() {
-            return this.dataDeCheckIn;
+            if (String.isBlank(this.dataDeCheckIn)) {
+                return null;
+            }
+            return Date.valueOf(this.dataDeCheckIn);
         }
 
         public Date getDataDeCheckOut() {
-            return this.dataDeCheckOut;
+            if (String.isBlank(this.dataDeCheckOut)) {
+                return null;
+            }
+            return Date.valueOf(this.dataDeCheckOut);
         }
 
         public List<Quarto> getQuartos() {

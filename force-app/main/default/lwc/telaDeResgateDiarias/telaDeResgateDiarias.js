@@ -6,7 +6,6 @@ import telaDeResgateDiariasPagamento from'@salesforce/label/c.telaDeResgateDiari
 import telaDeResgateDiariasMensagemSuaReserva from'@salesforce/label/c.telaDeResgateDiariasMensagemSuaReserva';
 import telaDeResgateDiariasPalavraPontos from'@salesforce/label/c.telaDeResgateDiariasPalavraPontos';
 import telaDeResgateDiariasTabelaColunaAssinatura from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaAssinatura';
-import telaDeResgateDiariasTabelaColunaStatus from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaStatus';
 import telaDeResgateDiariasTabelaColunaPlano from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPlano';
 import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias';
 import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis';
@@ -19,11 +18,11 @@ import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.tela
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
 import telaDeResgateDiariasPontosInsuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosInsuficientes';
 import telaDeResgateDiariasPontosSuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosSuficientes';
-import telaDeResgateDiariasAceiteDiariasFuturas from'@salesforce/label/c.telaDeResgateDiariasAceiteDiariasFuturas';
 import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
+import { formatToYYYYMMDD } from 'c/dateUtils';
 import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
@@ -65,13 +64,13 @@ export default class TelaDeResgateDiarias extends LightningElement
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
         telaDeResgateDiariasMensagemSuaReserva, telaDeResgateDiariasPalavraPontos,
-        telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaStatus, telaDeResgateDiariasTabelaColunaPlano,
+        telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel,
-        telaDeResgateDiariasTabelaColunaDiariasNecessarias, telaDeResgateDiariasMensagemUpgrade, msgAguardeCarregarSpinner, telaDeResgateDiariasAceiteDiariasFuturas
+        telaDeResgateDiariasTabelaColunaDiariasNecessarias, telaDeResgateDiariasMensagemUpgrade, msgAguardeCarregarSpinner
 
      };
 
@@ -84,18 +83,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     quantidadeParcelasComplemento;
     valorTotalComplemento;
     valorComplementoMenorQueTarget = false;
-
-    possuiDiariasVigentesSuficientes = false;
-    possuiDiariasFuturasSuficientes = false;
-    exibirPopUp = false;
-    txtDiariasFuturas = false;
-    txtDiariasRenovadas = false;
-    assinaturasRenovadas = '';
-    diariasFuturasUtilizadas = 0;
-
-    get diariasFuturasForamSelecionadas() {
-        return this.diariasFuturasUtilizadas > 0;
-    }
 
     get obterDataProximoVencimento() {
         return this.assinaturasAtivasDTO ? this.assinaturasAtivasDTO.dtProximoVencimento : null;
@@ -153,15 +140,6 @@ export default class TelaDeResgateDiarias extends LightningElement
             toastErro('Erro inesperado', this, error);
         } finally {
             this.loadSpinner = false;
-
-            if(this.txtDiariasRenovadas){
-                this.exibirPopUp = true;
-            }else{
-                if(!this.possuiDiariasVigentesSuficientes && this.possuiDiariasFuturasSuficientes){
-                    this.exibirPopUp = true;
-                    this.txtDiariasFuturas = true;
-                }
-            }
         }
     }
 
@@ -175,10 +153,21 @@ export default class TelaDeResgateDiarias extends LightningElement
         .then(result =>
         {
             this.assinaturasAtivasDTO = result;
-            this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn;
-            this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada;
-            this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut;
-            this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada;
+            if(this.assinaturasAtivasDTO && this.assinaturasAtivasDTO.listaAssinaturas) {
+                this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
+                    if(assinatura.dataInicial) {
+                        assinatura.dataInicial = formatToYYYYMMDD(new Date(assinatura.dataInicial));
+                    }
+                    if(assinatura.dataFinal) {
+                        assinatura.dataFinal = formatToYYYYMMDD(new Date(assinatura.dataFinal));
+                    }
+                });
+            }
+
+            this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckIn)) : null;
+            this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckInFormatada)) : null;
+            this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOut)) : null;
+            this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOutFormatada)) : null;
         })
         .catch(error => {
             toastErro('Erro inesperado checkin', this, error);
@@ -222,14 +211,6 @@ export default class TelaDeResgateDiarias extends LightningElement
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
         // recupera o item da lista ao qual o usuario clicou no botao de adicionar
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-
-        if(assinatura.status == 'Futura'){
-            if(isSoma){
-                this.diariasFuturasUtilizadas ++;
-            }else{
-                this.diariasFuturasUtilizadas --;
-            }
-        }
 
         this.calcularValorConsumidoPorAssinatura(assinatura, isSoma, event);
 
@@ -338,20 +319,11 @@ export default class TelaDeResgateDiarias extends LightningElement
     verificarBotaoConfirmarReserva(){
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
         const checkboxComplemento = this.template.querySelector(`[data-id="checkbox-Acordo-Complemento"]`);
-        const checkboxDiariasFuturas = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias-Futuras"]`);
 
         if (checkboxComplemento) {
-            if(checkboxDiariasFuturas){
-                this.naoAceitouAcordo = !checkbox.checked || !checkboxComplemento.checked || !checkboxDiariasFuturas.checked;
-            }else{
-                this.naoAceitouAcordo = !checkbox.checked || !checkboxComplemento.checked;
-            }
+            this.naoAceitouAcordo = !checkbox.checked || !checkboxComplemento.checked;
         } else {
-            if(checkboxDiariasFuturas){
-                this.naoAceitouAcordo = !checkbox.checked || !checkboxDiariasFuturas.checked;
-            }else{
-                this.naoAceitouAcordo = !checkbox.checked;
-            }
+            this.naoAceitouAcordo = !checkbox.checked;
         }
     }
 
@@ -415,10 +387,6 @@ export default class TelaDeResgateDiarias extends LightningElement
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
 
-    fecharPopup() {
-        this.exibirPopUp = false;
-    }
-
     buscarDiariasNecessariasAoIniciar(){
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
             assinatura.valorProdutoConsumido = 0;
@@ -426,20 +394,6 @@ export default class TelaDeResgateDiarias extends LightningElement
             assinatura.totalDiariasNecessarias = Math.ceil((this.valortotalreserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
             if (assinatura.totalDiariasNecessarias < 0) {
                 assinatura.totalDiariasNecessarias = 0;
-            }
-
-            if(assinatura.status == 'Renovada'){
-                this.txtDiariasRenovadas = true;
-                this.assinaturasRenovadas = this.assinaturasRenovadas + ' ' + assinatura.nomeAssinatura;
-            }
-
-            if(assinatura.diariasDisponiveis >= assinatura.totalDiariasNecessarias){
-                if(assinatura.status != 'Futura'){
-                    this.possuiDiariasVigentesSuficientes = true;
-                }else{
-                    this.possuiDiariasFuturasSuficientes = true;
-                }
-                
             }
         });       
     }  

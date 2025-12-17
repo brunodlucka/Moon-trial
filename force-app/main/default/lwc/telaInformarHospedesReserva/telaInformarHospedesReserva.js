@@ -1,4 +1,5 @@
 import { LightningElement, api, track, wire } from 'lwc';
+import { getToday } from 'c/dateUtils'; 
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -162,19 +163,15 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         hospedesArray.push(hospede);
                     });
 
-                    let dataAtual = Date.parse(new Date().toJSON().slice(0, 10)); 
-                    let dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis ? Date.parse(t.politicas[0].dataCancelamentoGratis) : null;
+                    const hoje = getToday();
+                    const dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis; // Already YYYY-MM-DD
                     let msgAlterarHospede = '';
-                    let datePart = [];
-
-                    if (t.politicas[0].dataCancelamentoGratis) {
-                        datePart = t.politicas[0].dataCancelamentoGratis.split('-');
-                    }
                     
-                    if (!dataCancelamentoGratis || dataCancelamentoGratis < dataAtual) {
+                    if (!dataCancelamentoGratis || dataCancelamentoGratis < hoje) {
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemNaoPodeAlterar;
                     } else {
-                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2] - 1)));
+                        const dataFormatada = toDDMMYYYY(dataCancelamentoGratis);
+                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', dataFormatada);
                     }
 
                     return {
@@ -276,14 +273,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                 quarto.labelVerMais = 'MOSTRAR MENOS';
             }
         }
-    }
-
-    formatarData(data) {
-        let dia = data.getDate().toString().padStart(2, '0');
-        let mes = (data.getMonth()+1).toString().padStart(2, '0');
-        let ano  = data.getFullYear();
-        let convertTexto = dia + "/" + mes + "/" + ano;
-        return convertTexto;
     }
 
     botaoVoltarClickHandler() {
