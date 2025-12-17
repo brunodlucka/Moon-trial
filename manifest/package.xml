@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>TelaDeResgateDiariasController</members>
+		<members>TelaDeResgateDiariasControllerTest</members>
 		<members>ObterDispHoteisOmnibeesControllerTest</members>
 		<members>ObterDispHoteisOmnibeesController</members>
 		<name>ApexClass</name>
