@@ -67,6 +67,16 @@
                 <default>false</default>
                 <label>Fideliza</label>
             </value>
+            <value>
+                <fullName>Leads de campanhas/divulgação Montreal</fullName>
+                <default>false</default>
+                <label>Leads de campanhas/divulgação Montreal</label>
+            </value>
+            <value>
+                <fullName>Contato Ativo</fullName>
+                <default>false</default>
+                <label>Contato Ativo</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

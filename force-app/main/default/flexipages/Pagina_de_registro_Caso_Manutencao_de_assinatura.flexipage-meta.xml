@@ -455,6 +455,16 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Oportunidade__c</fieldItem>
+                <identifier>RecordOportunidade__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-aa89abe9-2dd6-401d-bb9e-3077a77772e5</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -491,6 +501,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Assinatura__c</fieldItem>
                 <identifier>RecordAssinatura_cField4</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsentarMulta__c</fieldItem>
+                <identifier>RecordIsentarMulta_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-30caafd5-ea79-4d1b-a53a-1db09be07796</name>
