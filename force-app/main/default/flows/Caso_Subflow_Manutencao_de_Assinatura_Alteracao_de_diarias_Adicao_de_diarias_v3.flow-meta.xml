@@ -142,12 +142,19 @@
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_PerfilVendas</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>or</conditionLogic>
             <conditions>
                 <leftValueReference>$Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Vendedor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Gestão de Vendas</stringValue>
                 </rightValue>
             </conditions>
             <connector>
