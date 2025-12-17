@@ -22,7 +22,7 @@ import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
-import { formatToYYYYMMDD } from 'c/dateUtils';
+import { formatToYYYYMMDD,parseYYYYMMDD } from 'c/dateUtils';
 import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
@@ -119,7 +119,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     get assinaturaVenceAntesDataCheckin() {
-        return new Date(this.assinaturasAtivasDTO.dtProximoVencimento) <= new Date(this.checkin.toISOString().split("T")[0]);
+        return new Date(this.assinaturasAtivasDTO.dtProximoVencimento) <= new Date(parseYYYYMMDD(this.checkin));
     }
 
     get cssDinamicoAceite() {
@@ -165,9 +165,9 @@ export default class TelaDeResgateDiarias extends LightningElement
             }
 
             this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckIn)) : null;
-            this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckInFormatada)) : null;
+            this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada ? this.assinaturasAtivasDTO.dtCheckInFormatada : null;
             this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOut)) : null;
-            this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOutFormatada)) : null;
+            this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada ? this.assinaturasAtivasDTO.dtCheckOutFormatada : null;
         })
         .catch(error => {
             toastErro('Erro inesperado checkin', this, error);

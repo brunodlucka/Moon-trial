@@ -1,23 +1,21 @@
 public without sharing class TelaDeResgateDiariasController {
 
     @AuraEnabled
-    public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin, Datetime checkout)
+    public static Output obterAssinaturasAtivas(String idCaso, Date checkin, Date checkout)
     {
         try {            
             Id contaId = obterIdDaConta(idCaso);
-            Date checkinDate = checkin.date();
-            Date checkoutDate = checkout.date();
 
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkinDate, null);
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkin, null);
             
             Output output = new Output();
-            output.dtProximoVencimento = obterDataProximoVencimentoCliente(contaId, checkinDate);
-            output.qtdNoites = checkinDate.daysBetween(checkoutDate);
+            output.dtProximoVencimento = obterDataProximoVencimentoCliente(contaId, checkin);
+            output.qtdNoites = checkin.daysBetween(checkout);
             
-            output.dtCheckIn = checkinDate;
-            output.dtCheckInFormatada = checkin.format('dd/MM/yyyy');
-            output.dtCheckOut = checkoutDate;
-            output.dtCheckOutFormatada = checkout.format('dd/MM/yyyy');
+            output.dtCheckIn = checkin;
+            output.dtCheckInFormatada = fmt(checkin.day())+'/'+fmt(checkin.month())+'/'+checkin.year();
+            output.dtCheckOut = checkout;
+            output.dtCheckOutFormatada = fmt(checkout.day())+'/'+fmt(checkout.month())+'/'+checkout.year();
             
             output.converterDa(listaAssinaturasAtivas);
             return output;
@@ -25,6 +23,9 @@ public without sharing class TelaDeResgateDiariasController {
             new Log().excecao(e);
             throw new AuraHandledException(e.getMessage());
         }
+    }
+    public static String fmt(Integer val){
+        return val.toString().leftPad(2, '0');
     }
 
     @AuraEnabled

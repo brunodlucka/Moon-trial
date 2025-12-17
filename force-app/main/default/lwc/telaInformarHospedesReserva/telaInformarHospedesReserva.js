@@ -1,5 +1,5 @@
 import { LightningElement, api, track, wire } from 'lwc';
-import { getToday } from 'c/dateUtils'; 
+import { getToday,toDDMMYYYY } from 'c/dateUtils'; 
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -35,17 +35,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api informacoesResgateDiarias;
     @track informativos = [];
     @track hospedesNaConta = [];
-
-    
-    // @track hospedesNaConta = [
-        //     {
-            //         Name: "Ana Souza",
-            //         DataNascimento: "1995-04-12",
-            //         Cpf: "123.456.789-00",
-    //         ContactId: "C005",
-    //         TelefoneContato: "11987654321"
-    //     },
-    // ];
 
     modo = 2;
 
