@@ -8,7 +8,7 @@
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Lista_de_assinaturas</targetReference>
+            <targetReference>decisao_Perfil_Vendedor</targetReference>
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -50,6 +50,7 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <choices>
         <name>AlterarDiarias</name>
         <choiceText>Alterar Diárias (Adicionar ou Remover)</choiceText>
@@ -86,6 +87,38 @@
             </conditions>
             <connector>
                 <targetReference>Consulta_de_adimplencia</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_Perfil_Vendedor</name>
+        <label>Perfil vendedor?</label>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
+        <defaultConnector>
+            <targetReference>Lista_de_assinaturas</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_PerfilVendas</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Vendedor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Gestão de Vendas</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tipo_de_manutencao</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -144,7 +177,7 @@
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
         <locationX>578</locationX>
-        <locationY>1106</locationY>
+        <locationY>1298</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Alteracao_de_diarias</name>
@@ -191,7 +224,10 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
-    <description>10/07/2024 - Junior Zandrowski
+    <description>17/12/2025 - Heitor Bresola
+Incluído validação se o tipo de perfil que está executando o fluxo é de vendas. [US 10083]
+
+10/07/2024 - Junior Zandrowski
 Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
 
 21/11/2023 - Leonardo Barão
@@ -459,8 +495,8 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
     <screens>
         <name>Lista_de_assinaturas</name>
         <label>Lista de assinaturas</label>
-        <locationX>578</locationX>
-        <locationY>998</locationY>
+        <locationX>666</locationX>
+        <locationY>1106</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -586,7 +622,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Subflow_Alteracao_de_diarias</name>
         <label>Subflow - Alteração de diárias</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1406</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -624,7 +660,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Subflow_Alteracao_de_plano</name>
         <label>Subflow - Alteração de plano</label>
         <locationX>578</locationX>
-        <locationY>1214</locationY>
+        <locationY>1406</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
