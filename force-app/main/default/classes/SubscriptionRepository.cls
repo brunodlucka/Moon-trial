@@ -288,7 +288,6 @@ public class SubscriptionRepository extends AbstractRepository {
   }
 
   public List<SBQQ__Subscription__c> obterAssinaturasValidasParaCancelamento(Id accountId) {
-
     return [
         SELECT
             Id,
