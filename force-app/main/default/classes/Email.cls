@@ -16,6 +16,8 @@ public class Email {
         this.anexos = new List<Messaging.EmailFileAttachment>();
     }
 
+    public Email() {}
+
     public void montarAnexo(Blob corpo, String nomeArquivo, String tipoConteudo, Boolean setInline) {
         Messaging.EmailFileAttachment anexo = new Messaging.EmailFileAttachment();
         anexo.setBody(corpo);
@@ -55,5 +57,29 @@ public class Email {
             new Log().excecao(ex);
             return false;
         }
+    }
+
+    public static void enviarEmailsIndividuais(List<Resgate__c> resgates,Id emailTemplateId,Id orgwideEmailAddressId){
+
+        List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+
+        for (Resgate__c resgate : resgates) {
+            
+            Messaging.SingleEmailMessage emails = new Messaging.SingleEmailMessage();
+
+            email.setTemplateId(emailTemplateId);
+
+            email.setTargetObjectId(resgateId);
+
+            email.setOrgWideEmailAddressId(orgwideEmailAddressId);
+
+            email.setWhatId(whatId);
+
+            email.setSaveAsActivity(true);
+
+            emails.add(email);
+        }
+
+        Messaging.sendEmail(emails);
     }
 }
