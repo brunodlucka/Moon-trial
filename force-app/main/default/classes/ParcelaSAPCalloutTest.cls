@@ -44,6 +44,15 @@ public class ParcelaSAPCalloutTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'CancelarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -135,6 +144,30 @@ public class ParcelaSAPCalloutTest {
         Test.stopTest();
 
         System.assertEquals(200, statusCode);
+    }
+
+    @isTest
+    static void cancelarParcelaTest() {
+        
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+        multiStaticMock.addRequestMock('callout:SAP/Invoices(5015660)/Cancel', new MockCancelarParcelaSAP());
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        ParcelaSAPCallout parcelaSAPCallout = new ParcelaSAPCallout(log,token);
+
+        Test.startTest();
+            Integer statusCode = parcelaSAPCallout.cancelar('5015660');
+        Test.stopTest();
+
+        Assert.areEqual(204, statusCode);
+
     }
 
     @isTest
@@ -310,6 +343,16 @@ public class ParcelaSAPCalloutTest {
 
     private class Data{
         public Date DocDueDate {get; set;}
+    }
+
+    public class MockCancelarParcelaSAP implements HttpCalloutMock {
+
+        public HTTPResponse respond(HTTPRequest req) {
+            HttpResponse res = new HttpResponse();
+            res.setStatusCode(204);
+            res.setStatus('No Content');
+            return res;
+        }        
     }
 
 }

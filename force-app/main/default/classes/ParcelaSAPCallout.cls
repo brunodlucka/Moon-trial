@@ -118,6 +118,23 @@ public class ParcelaSAPCallout extends BaseCallOut{
        return recuperarParcelas(null, null);
     }
 
+    public Integer cancelar(String DocEntry) {
+
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+                .setCustomSettings('CancelarParcelaSAP')
+                .addPath('(' + DocEntry + ')/Cancel')
+                .setHeader(header)
+                .send();
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+
+        return response.getStatusCode();
+    }
+
     
     public class Parcela {
         public String CardCode { get; set; }

@@ -18,10 +18,14 @@ public class CancelarReservaOmnibeesUseCase {
     private Decimal valorMultaDeCancelamento;
 
     Decimal valorPagoComplemento;
+    Decimal valorTotalPagoDoComplemento;
     ProductRepository productRepo;
     CartaDeCreditoRepository cartaRepo;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    FaturaVindiCallout faturaVindiCallout;
+    ParcelaSAPCallout parcelaSAPCallout;
     Log log;
+    TokenSAP tokenSAP;
 
     List<Asset> ativosDoResgate;
 
@@ -34,6 +38,7 @@ public class CancelarReservaOmnibeesUseCase {
         Decimal valorPagoComplemento
     ) {
         this.log = log;
+        this.tokenSAP = new TokenSAP(this.log);
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
         this.resgateId = resgateId;
@@ -50,6 +55,8 @@ public class CancelarReservaOmnibeesUseCase {
         this.cartaRepo = new CartaDeCreditoRepository();
         
         this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+        this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.tokenSAP);
         this.ativosDoResgate = new List<Asset>();
     }
 
@@ -92,18 +99,19 @@ public class CancelarReservaOmnibeesUseCase {
                 return new ErroNoCancelamento();
             }
 
-                // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
-                if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
-                    try {
-                        cancelarComplementoNaVindi();
-                    } catch (Exception ex) {
-                        System.debug('Erro no cancelamento do complemento na Vindi');
-                        System.debug(ex.getMessage());
-                        System.debug(ex.getStackTraceString());
-                    }
+            // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
+            if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
+                try {
+                    cancelarComplementoNaVindi();
+                    calcularValorTotalPagoDeComplemento();
+                } catch (Exception ex) {
+                    System.debug('Erro no cancelamento do complemento na Vindi');
+                    System.debug(ex.getMessage());
+                    System.debug(ex.getStackTraceString());
                 }
+            }
 
-                insereAtivosResgateCancelado();
+            insereAtivosResgateCancelado();
             executarProcessosSalesforce();
             new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             } catch (Exception ex) {
@@ -165,7 +173,7 @@ public class CancelarReservaOmnibeesUseCase {
     private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
         CartaDeCreditoFactory.Parametros paramCarta = new CartaDeCreditoFactory.Parametros();
         paramCarta.caso = casoCriado;
-        paramCarta.credito = this.valorPagoComplemento;
+        paramCarta.credito = this.valorTotalPagoDoComplemento;
 
         CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
         Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
@@ -305,6 +313,49 @@ public class CancelarReservaOmnibeesUseCase {
         this.caseRepo.cadastrar(casosParaCriar);
 
         return casoCancelamentoReserva;
+    }
+
+    private void calcularValorTotalPagoDeComplemento() {
+
+        obterValorPagoNaVindi();
+
+        Boolean complementoBonificado = verificarComplementoBonificado();
+
+        if (this.valorTotalPagoDoComplemento == 0 || complementoBonificado) {
+            cancelarInvoiceDoComplementoNoSAP(this.resgate.DocEntryParcelaoComplemento__c);
+        }
+    }
+
+    private void obterValorPagoNaVindi() {
+
+        this.valorTotalPagoDoComplemento = 0;
+
+        Set<String> statusDaFatura = new Set<String>{'paid', 'pending'};
+
+        FaturaVindiCallout.BillResponse response = this.faturaVindiCallout.consultarPor(this.resgate.Conta__r.Id_Assinatura_Vindi__c);
+
+        for (FaturaVindiCallout.BillExtension bill : response.bills) {
+
+            if (!statusDaFatura.contains(bill.status)) continue;
+
+            for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                if (faturaContemComplementoDoResgate(billItem.product_item.id, this.resgate.IdVindiComplemento__c)) {
+                    this.valorTotalPagoDoComplemento += Decimal.valueOf(billItem.amount);
+                }
+            }
+        }
+    }
+
+    private Boolean faturaContemComplementoDoResgate(String productItemId, String idVindiComplemento) {
+        return productItemId == idVindiComplemento;
+    }
+
+    private Boolean verificarComplementoBonificado() {
+        return this.resgate.QuantidadeParcelasComplemento__c == 0;
+    }
+
+    private void cancelarInvoiceDoComplementoNoSAP(String DocEntry) {
+        Integer statusCode = parcelaSAPCallout.cancelar(DocEntry);
     }
 
     public class EmailDeConfirmacaoDeCancelamento {
