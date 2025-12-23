@@ -1,5 +1,5 @@
 import { LightningElement, api, track, wire } from 'lwc';
-import { getToday,toDDMMYYYY } from 'c/dateUtils'; 
+import { obterDataHojeYYYYMMDD,converterYYYYMMDDParaDDMMYYYY } from 'c/dateUtils'; 
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -152,14 +152,14 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         hospedesArray.push(hospede);
                     });
 
-                    const hoje = getToday();
+                    const hoje = obterDataHojeYYYYMMDD();
                     const dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis; // Already YYYY-MM-DD
                     let msgAlterarHospede = '';
                     
                     if (!dataCancelamentoGratis || dataCancelamentoGratis < hoje) {
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemNaoPodeAlterar;
                     } else {
-                        const dataFormatada = toDDMMYYYY(dataCancelamentoGratis);
+                        const dataFormatada = converterYYYYMMDDParaDDMMYYYY(dataCancelamentoGratis);
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', dataFormatada);
                     }
 

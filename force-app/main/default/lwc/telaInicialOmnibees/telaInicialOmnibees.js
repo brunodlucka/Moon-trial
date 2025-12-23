@@ -11,7 +11,7 @@ import agendarUpdateDoCarrinho from '@salesforce/apex/CarrinhoDeReservaAgendarUp
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import { NavigationMixin } from 'lightning/navigation';
 import { CurrentPageReference } from 'lightning/navigation';
-import { hojeYYYYMMDD, addDays, toDDMMYYYY } from 'c/dateUtils';
+import { obterDataHojeYYYYMMDDAlias, somarDiasNaDataYYYYMMDD, converterYYYYMMDDParaDDMMYYYY } from 'c/dateUtils';
 
 export default class TelaInicialOmnibees extends NavigationMixin(LightningElement) {
     @track hoje;
@@ -142,12 +142,12 @@ export default class TelaInicialOmnibees extends NavigationMixin(LightningElemen
     }
 
     obterDataAtual() {
-        this.hoje = toDDMMYYYY(hojeYYYYMMDD());
+        this.hoje = converterYYYYMMDDParaDDMMYYYY(obterDataHojeYYYYMMDDAlias());
     }
 
     obterDataLimiteDisponivel() {
-        const hoje = hojeYYYYMMDD();
-        const dataLimite = addDays(hoje, this.limiteCheckIn);
-        this.dataLimiteDisponivel = toDDMMYYYY(dataLimite);
+        const hoje = obterDataHojeYYYYMMDDAlias();
+        const dataLimite = somarDiasNaDataYYYYMMDD(hoje, this.limiteCheckIn);
+        this.dataLimiteDisponivel = converterYYYYMMDDParaDDMMYYYY(dataLimite);
     }
 }

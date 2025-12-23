@@ -22,7 +22,7 @@ import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
-import { formatToYYYYMMDD,parseYYYYMMDD } from 'c/dateUtils';
+import { formatarDataUTCParaYYYYMMDD,converterYYYYMMDDParaDataUTC } from 'c/dateUtils';
 import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
@@ -119,7 +119,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     get assinaturaVenceAntesDataCheckin() {
-        return new Date(this.assinaturasAtivasDTO.dtProximoVencimento) <= new Date(parseYYYYMMDD(this.checkin));
+        return new Date(this.assinaturasAtivasDTO.dtProximoVencimento) <= new Date(converterYYYYMMDDParaDataUTC(this.checkin));
     }
 
     get cssDinamicoAceite() {
@@ -156,17 +156,17 @@ export default class TelaDeResgateDiarias extends LightningElement
             if(this.assinaturasAtivasDTO && this.assinaturasAtivasDTO.listaAssinaturas) {
                 this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
                     if(assinatura.dataInicial) {
-                        assinatura.dataInicial = formatToYYYYMMDD(new Date(assinatura.dataInicial));
+                        assinatura.dataInicial = formatarDataUTCParaYYYYMMDD(new Date(assinatura.dataInicial));
                     }
                     if(assinatura.dataFinal) {
-                        assinatura.dataFinal = formatToYYYYMMDD(new Date(assinatura.dataFinal));
+                        assinatura.dataFinal = formatarDataUTCParaYYYYMMDD(new Date(assinatura.dataFinal));
                     }
                 });
             }
 
-            this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckIn)) : null;
+            this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn ? formatarDataUTCParaYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckIn)) : null;
             this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada ? this.assinaturasAtivasDTO.dtCheckInFormatada : null;
-            this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut ? formatToYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOut)) : null;
+            this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut ? formatarDataUTCParaYYYYMMDD(new Date(this.assinaturasAtivasDTO.dtCheckOut)) : null;
             this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada ? this.assinaturasAtivasDTO.dtCheckOutFormatada : null;
         })
         .catch(error => {
