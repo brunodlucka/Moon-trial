@@ -101,11 +101,9 @@ public class CancelarComplementoSAPUseCase {
             if (possuiCarta()) {
                 request.DocDate = String.valueOf(this.cartaDeCredito.Data_de_emissao__c);
                 request.DocDueDate = String.valueOf(this.cartaDeCredito.Data_de_validade__c);
-                item.FreeText = String.format('Carta de crédito do cliente - Complemento de reserva {0}.', new List<String> { this.resgate.Numero_da_reserva__c });
             } else {
                 request.DocDate = String.valueOf(Date.today());
                 request.DocDueDate = String.valueOf(this.resgate.Check_out__c.date());
-                item.FreeText = String.format('Cancelamento de reserva com complemento {0}.', new List<String> { this.resgate.Numero_da_reserva__c });
             }
             
             item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
@@ -113,6 +111,8 @@ public class CancelarComplementoSAPUseCase {
             
             
             request.DocumentLines.add(item);
+            request.JournalMemo = String.format('Carta de crédito - Complemento de reserva {0}.', new List<String> { this.resgate.Numero_da_reserva__c });
+            request.Comments = this.resgate.Name;
             return request;
         }
 

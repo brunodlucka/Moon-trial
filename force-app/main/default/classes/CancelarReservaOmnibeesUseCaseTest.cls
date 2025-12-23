@@ -92,7 +92,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
         StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
         mockFaturasPagas.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc&per_page=50', mockFaturasPagas);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -114,8 +114,6 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
         Test.stopTest();
 
-        System.debug('Log exception gerado... ' + JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
-
         System.assertEquals(true, resposta.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
         System.assertEquals(null, resposta.descricaoDoErro, 'A descrição do erro deveria ser nula');
         System.assertEquals(1, quantidadeDeEmailsEnviados, 'Deveria ter enviado um email');
@@ -128,10 +126,6 @@ public class CancelarReservaOmnibeesUseCaseTest {
         StaticResourceCalloutMock mockInativarProdutoAssinatura = new StaticResourceCalloutMock();
         mockInativarProdutoAssinatura.setStaticResource('PutProductItemResource');
         multiStaticMock.addRequestMock('callout:Vindi/product_items/844033', mockInativarProdutoAssinatura);
-
-        StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
-        mockFaturasPagas.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -152,7 +146,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         List<Asset> ativos = obterAtivos();
         Protocolo__c protocolo = obterProtocolo(casoCancelamento.Protocolo__c);
 
-        for(Asset ativo : ativos){
+        for(Asset ativo : ativos) {
             System.assertEquals(AssetPicklistsValues.UTILIZADO, ativo.Status, 'O Status do Asset deveria estar como Utilizado');
             System.assertEquals(Date.today(), ativo.Data_de_Utilizacao__c, 'A data de utilização deveria ser hoje');
             System.assertEquals(resgate.Id, ativo.Resgate__c, 'Deveria ter mantido o vinculo do ativo com o resgate');

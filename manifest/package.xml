@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountPickListsValuesTest</members>
+		<members>CancelarComplementoSAPUseCase</members>
+		<members>CancelarComplementoSAPUseCaseTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Hospede__c.CPF__c</members>
-		<members>Hospede__c.CNPJ__c</members>
-
+		<members>Carta_de_Credito__c.Data_de_validade__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>telaInformarHospedesReserva</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<version>65.0</version>
+	<version>63.0</version>
 </Package>
