@@ -25,10 +25,6 @@ const obterDataHojeYYYYMMDD = () => {
     return `${year}-${month}-${day}`;
 };
 
-const obterDataHojeYYYYMMDDAlias = () => {
-    return obterDataHojeYYYYMMDD();
-}
-
 const somarDiasNaDataYYYYMMDD = (dateString, days) => {
     const date = converterYYYYMMDDParaDataUTC(dateString);
     if (!date) return null;
@@ -59,6 +55,5 @@ export {
     obterDataHojeYYYYMMDD,
     somarDiasNaDataYYYYMMDD,
     converterYYYYMMDDParaDDMMYYYY,
-    obterDataHojeYYYYMMDDAlias,
     obterDataAmanhaYYYYMMDD
 };

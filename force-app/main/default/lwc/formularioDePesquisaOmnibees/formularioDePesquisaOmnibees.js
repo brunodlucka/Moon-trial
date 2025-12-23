@@ -1,6 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
-import { obterDataHojeYYYYMMDDAlias, obterDataAmanhaYYYYMMDD } from 'c/dateUtils';
+import { obterDataHojeYYYYMMDD, obterDataAmanhaYYYYMMDD } from 'c/dateUtils';
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
 import obterDadosConsulta from '@salesforce/apex/CarrinhoDeReservaDadosUseCase.obterDadosDeConsulta';
@@ -396,7 +396,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.maxDataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente;
             this.quartos = this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente;
         } else {
-            this.dataDeCheckIn = obterDataHojeYYYYMMDDAlias();
+            this.dataDeCheckIn = obterDataHojeYYYYMMDD();
             this.dataDeCheckOut = obterDataAmanhaYYYYMMDD();
         }
     }
