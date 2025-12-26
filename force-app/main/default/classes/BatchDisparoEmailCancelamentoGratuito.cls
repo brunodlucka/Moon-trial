@@ -1,41 +1,60 @@
-public without sharing class BatchDisparoEmailCancelamentoGratuito implements Database.Batchable<SObject>, Database.Stateful{
-        private  List<Id> resgateIds = new List<Id>();
+/*
+    Classe de teste: BatchDisparoEmailCancelamentGratuitoTest.cls
+*/
 
-        global Database.QueryLocator start(Database.BatchableContext bc){
+global without sharing class BatchDisparoEmailCancelamentoGratuito implements Database.Batchable<SObject>{
+    private  List<Id> resgateIds = new List<Id>();
+    public Id emailTemplateId;
+    public Id orgwideEmailAddressId;
+    public ResgateRepository resgateRepo;
 
-            Date hojeMaisDoisDias = Date.today().addDays(2);
+    public BatchDisparoEmailCancelamentoGratuito(){
 
-            return Database.getQueryLocator([
-                SELECT Id
-                FROM Resgate__c
-                WHERE Status__c = 'Confirmado'
-                AND Data_Cancelamento_Gratis__c =: hojeMaisDoisDias
-                AND RecordType.Name = 'Reserva Clube Montreal'
-                AND EmailRecebido = FALSE //criar um campo de controle para verificar quais clientes já receberam o email
-            ]);
+        String remetente = ConfiguracaoEmpresaUtils.obterRemetente();
+
+        List<OrgWideEmailAddress> emailRemetenteId = [SELECT Id FROM OrgWideEmailAddress WHERE Address = :remetente];
+
+        this.emailTemplateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailParaAvisoCancelamentoGratuito' LIMIT 1].Id;
+        if (emailRemetenteId.size() > 0) {
+            this.orgwideEmailAddressId = emailRemetenteId[0]?.Id;
         }
-
-        global void execute(Database.BatchableContext bc, List<Resgate__c> scope){
-            Set<Id> contasId = new Set<Id>();
-            
-            for (Resgate__c resgate : scope) {
-                resgateIds.add(resgate.Id);
-                contasId.add(resgate.Conta__c);         
-            }
-
-            Id emailTemplateId = '123';//inserir o Id do template de email | custom label
-            Id orgWideEmailId = '456';//inserir o Id do orgWideEmail | custom label
-            Id whatId = null;
-
-            EmailDisparoService.enviarEmailsIndividuais(
-                resgateIds,
-                emailTemplateId,
-                orgWideEmailId,
-                whatId
-            );
-        }
-
-        global void finish(Database.BatchableContext bc){
-             
-        } 
+        
+        this.resgateRepo = new ResgateRepository();
     }
+
+    global Database.QueryLocator start(Database.BatchableContext bc){
+
+        Date hojeMaisDoisDias = Date.today().addDays(2);
+       
+        return Database.getQueryLocator([
+            SELECT Id, Status__c, Data_Cancelamento_Gratis__c, EmailCancelamentoGratisEnviado__c, Conta__c
+            FROM Resgate__c
+            WHERE Status__c =: ResgatePickListsValues.CONFIRMADO
+            AND Data_Cancelamento_Gratis__c =: hojeMaisDoisDias
+            AND RecordType.Id =: ResgateTipoDeRegistro.RESERVA
+            AND EmailCancelamentoGratisEnviado__c = false
+        ]);
+    }
+
+    global void execute(Database.BatchableContext bc, List<Resgate__c> scope){
+        Set<Id> contasId = new Set<Id>();
+        
+        for (Resgate__c resgate : scope) {
+            resgateIds.add(resgate.Id);
+            contasId.add(resgate.Conta__c);         
+        }
+
+        Map<String, Contact> contaContatoMap = new Map<String, Contact>();
+        contaContatoMap = new ContactRepository().obterMapPorIdsConta(contasId);
+
+        Boolean sucessoNoEnvio = new Email().enviarEmailsEmMassa(scope, emailTemplateId, orgwideEmailAddressId, contaContatoMap);
+
+        if (sucessoNoEnvio) {
+           resgateRepo.atualizar(scope);
+        }
+    }
+
+    global void finish(Database.BatchableContext bc){
+            
+    } 
+}

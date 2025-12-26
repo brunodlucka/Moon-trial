@@ -59,27 +59,42 @@ public class Email {
         }
     }
 
-    public static void enviarEmailsIndividuais(List<Resgate__c> resgates,Id emailTemplateId,Id orgwideEmailAddressId){
+    public Boolean enviarEmailsEmMassa(List<Resgate__c> resgates,Id emailTemplateId,Id orgwideEmailAddressId,Map<String, Contact> contaContatoMap) {
 
-        List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+        try {
 
-        for (Resgate__c resgate : resgates) {
+            List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+
+            for (Resgate__c resgate : resgates) {
+                
+                Id contactId = contaContatoMap.get(resgate.Conta__c).Id;
+
+                if (contactId == null) continue;
+
+                Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+
+                email.setTemplateId(emailTemplateId);
+
+                email.setTargetObjectId(contactId);
+
+                email.setOrgWideEmailAddressId(orgwideEmailAddressId);
+
+                email.setWhatId(resgate.Id);
+
+                email.setSaveAsActivity(true);
+
+                emails.add(email);
+
+                resgate.EmailCancelamentoGratisEnviado__c = true;
+            }
+
+            Messaging.sendEmail(emails);
             
-            Messaging.SingleEmailMessage emails = new Messaging.SingleEmailMessage();
-
-            email.setTemplateId(emailTemplateId);
-
-            email.setTargetObjectId(resgateId);
-
-            email.setOrgWideEmailAddressId(orgwideEmailAddressId);
-
-            email.setWhatId(whatId);
-
-            email.setSaveAsActivity(true);
-
-            emails.add(email);
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+            return false; 
         }
 
-        Messaging.sendEmail(emails);
+        return enviadoComSucesso; 
     }
 }

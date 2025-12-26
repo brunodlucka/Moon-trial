@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>LeadPickListsValuesTest</members>
+		<members>BatchDisparoEmailCancelamentGratuitoTest</members>
+		<members>BatchDisparoEmailCancelamentoGratuito</members>
+		<members>Email</members>
+		<members>EmailTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.Oportunidade__c</members>
-		<members>Protocolo__c.Origem__c</members>
+		<members>Resgate__c.EmailCancelamentoGratisEnviado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Opportunity.VR04_OPP_NaoAlteraDadosSensiveis</members>
-		<name>ValidationRule</name>
+		<members>unfiled$public/EmailParaAvisoCancelamentoGratuito</members>
+		<name>EmailTemplate</name>
 	</types>
 	<version>63.0</version>
 </Package>
