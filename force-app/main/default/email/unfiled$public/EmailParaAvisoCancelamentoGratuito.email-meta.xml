@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>24/12/2025 - Matheus Galvão - Email para aviso de cancelamento gratuito</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email Para Aviso Cancelamento Gratuito</name>
+    <style>freeForm</style>
+    <subject>🔔 [Montreal Viagens] Lembrete: Prazo Final para Cancelamento grátis da sua Reserva [{!Resgate__c.Numero_da_reserva__c}]</subject>
+    <textOnly>Olá, {!Contact.FirstName}!
+Esperamos que você esteja animado para a sua próxima viagem!
+Está tudo certo com a sua reserva {!Resgate__c.Numero_da_reserva__c} no {!Resgate__c.Hotel__c}.
+
+Apenas gostaríamos de lembrar que o prazo para cancelamento gratuito se encerra em 2 dias, no dia {!Resgate__c.Data_Cancelamento_Gratis__c} 📅. Após esse período, caso seja necessário cancelar a reserva, será aplicada uma taxa conforme as políticas de cancelamento do hotel.
+
+Se precisar alterar ou cancelar clique no botão abaixo para gerenciar a reserva na comunidade:
+👉 [Gerenciar minha reserva].
+
+Caso tenha alguma dúvida, entre em contato conosco pelo telefone 0800 610 3311 ou pelo WhatsApp no 61996863311.
+
+Ficamos à sua disposição e desejamos uma excelente estadia!</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
