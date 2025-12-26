@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TelaDeResgateDiariasController</members>
-		<members>TelaDeResgateDiariasControllerTest</members>
-		<members>ObterDispHoteisOmnibeesControllerTest</members>
-		<members>ObterDispHoteisOmnibeesController</members>
+		<members>IntegradorOportunidadeClearSale</members>
+		<members>IntegradorOportunidadeClearSaleTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>calendarioOmnibees</members>
-		<members>formularioDePesquisaOmnibees</members>
-		<members>listagemDeQuartosOmnibees</members>
-		<members>telaDeResgateDiarias</members>
-		<members>telaInformarHospedesReserva</members>
-		<members>telaInicialOmnibees</members>
-		<members>dateUtils</members>
-
-		<name>LightningComponentBundle</name>
-	</types>
-	<version>65.0</version>
+	<version>63.0</version>
 </Package>
