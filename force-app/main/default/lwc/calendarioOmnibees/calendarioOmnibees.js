@@ -1,6 +1,6 @@
 import { api, LightningElement, track, wire} from "lwc";
 import {toastErro } from 'c/showToast';
-import { obterDataAtual, converterParaFormatoAmericano, addDays} from 'c/utils';
+import { obterDataHojeYYYYMMDD, somarDiasNaDataYYYYMMDD, formatarDataUTCParaYYYYMMDD } from 'c/dateUtils';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import FORM_FACTOR from '@salesforce/client/formFactor';
@@ -39,8 +39,7 @@ export default class CalendarioOmnibess extends LightningElement {
         limiteMaximoCheckIn()
         .then((result) => {
             this.limiteCheckIn = result;
-            let dataLimiteChekin = this.definirLimiteMaximoDeCheckIn(hoje);
-            this.preencherDataMaximaDeCheckin(dataLimiteChekin);
+            this.maxcheckin = somarDiasNaDataYYYYMMDD(hoje, this.limiteCheckIn);
         })
     }
 
@@ -48,24 +47,24 @@ export default class CalendarioOmnibess extends LightningElement {
         await limiteMaximoCheckOut()
         .then((result) => {
             this.limiteCheckOut = result;
-            let dataMaximaCheckOut = this.definirDataMaximaDeCheckout(dataSelecionada);
-            this.maxcheckout = converterParaFormatoAmericano(dataMaximaCheckOut);
+            this.maxcheckout = somarDiasNaDataYYYYMMDD(dataSelecionada, this.limiteCheckOut);
         })
     }
 
     connectedCallback(){
         try {
-            let hoje = obterDataAtual();
-            this.preencherDataMinimaDeCheckin(hoje);
+            let hoje = obterDataHojeYYYYMMDD();
+            this.minchekin = hoje;
             this.obterLimiteMaximoCheckIn(hoje);
+
             if(this.camposParaPreenchimentoAutomaticoPesquisa) {
                 this.datasNaVertical = true;
-                this.dataEntrada = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
-                this.dataSaida = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente);
-                this.minchekin = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMinAutomaticamente);
-                this.maxcheckin = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMaxAutomaticamente);
-                this.mincheckout = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente);
-                this.maxcheckout = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente);
+                this.dataEntrada = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente));
+                this.dataSaida = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente));
+                this.minchekin = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMinAutomaticamente));
+                this.maxcheckin = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMaxAutomaticamente));
+                this.mincheckout = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente));
+                this.maxcheckout = formatarDataUTCParaYYYYMMDD(new Date(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente));
             }
             else{
                 this.datasNaVertical = false;
@@ -81,7 +80,7 @@ export default class CalendarioOmnibess extends LightningElement {
 
             this.verificarTipoDeTela();
         }catch (erro) {
-            toastErro("Erro innesperado no componente calendarioOmnibees",this, erro);
+            toastErro("Erro inesperado no componente calendarioOmnibees",this, erro);
         }
     }
 
@@ -91,8 +90,8 @@ export default class CalendarioOmnibess extends LightningElement {
 
         if(message && message.buscaAlternativa && message.buscaAlternativa.checkIn && message.buscaAlternativa.checkOut){
 
-            this.dataEntrada = converterParaFormatoAmericano(message.buscaAlternativa.checkIn);
-            this.dataSaida = converterParaFormatoAmericano(message.buscaAlternativa.checkOut);
+            this.dataEntrada = message.buscaAlternativa.checkIn;
+            this.dataSaida = message.buscaAlternativa.checkOut;
 
             let detail = {
                 inputEntrada : this.dataEntrada, 
@@ -116,27 +115,12 @@ export default class CalendarioOmnibess extends LightningElement {
         }
     }
 
-    preencherDataMinimaDeCheckin(date){
-        this.minchekin = converterParaFormatoAmericano(date);
-    }
-
-    preencherDataMaximaDeCheckin(date){
-        this.maxcheckin = converterParaFormatoAmericano(date);
-    }
-
-    definirDataMinimaDeCheckout(dataSelecionada) {
-        return addDays(dataSelecionada, 2);
-    }
-
-    definirDataMaximaDeCheckout(dataSelecionada) {
-        return addDays(dataSelecionada, this.limiteCheckOut);
-    }
-
     async inputCheckInChange(event){
-        let dataSelecionada = new Date(event.target.value);
-        this.dataEntrada = event.target.value;
-        let dataMinimaCheckOut = this.definirDataMinimaDeCheckout(dataSelecionada);
-        this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
+        const dataSelecionada = event.target.value;
+        this.dataEntrada = dataSelecionada;
+        
+        this.mincheckout = somarDiasNaDataYYYYMMDD(dataSelecionada, 2);
+        
         await this.obterLimiteMaximoCheckOut(dataSelecionada);
 
         if (!this.dataSaida || this.dataSaida <= this.dataEntrada) {
@@ -152,7 +136,6 @@ export default class CalendarioOmnibess extends LightningElement {
             maxcheckout : this.maxcheckout
         }
         this.dispararEventoParaContainer('inputcalendario', detail);
-
      }
 
     dispararEventoParaContainer(eventName, detail) {
@@ -177,12 +160,6 @@ export default class CalendarioOmnibess extends LightningElement {
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
-    }
-
-    definirLimiteMaximoDeCheckIn(targetDate){
-        let dataLimite =  new Date(targetDate);
-        dataLimite.setDate(dataLimite.getDate() + this.limiteCheckIn);
-        return dataLimite;
     }
 
     get checkinInvalido() {

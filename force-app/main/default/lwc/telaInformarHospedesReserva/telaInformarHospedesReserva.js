@@ -1,4 +1,5 @@
 import { LightningElement, api, track, wire } from 'lwc';
+import { obterDataHojeYYYYMMDD,converterYYYYMMDDParaDDMMYYYY } from 'c/dateUtils'; 
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -34,17 +35,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @api informacoesResgateDiarias;
     @track informativos = [];
     @track hospedesNaConta = [];
-
-    
-    // @track hospedesNaConta = [
-        //     {
-            //         Name: "Ana Souza",
-            //         DataNascimento: "1995-04-12",
-            //         Cpf: "123.456.789-00",
-    //         ContactId: "C005",
-    //         TelefoneContato: "11987654321"
-    //     },
-    // ];
 
     modo = 2;
 
@@ -218,19 +208,15 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                         hospedesArray.push(hospede);
                     });
 
-                    let dataAtual = Date.parse(new Date().toJSON().slice(0, 10)); 
-                    let dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis ? Date.parse(t.politicas[0].dataCancelamentoGratis) : null;
+                    const hoje = obterDataHojeYYYYMMDD();
+                    const dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis; // Already YYYY-MM-DD
                     let msgAlterarHospede = '';
-                    let datePart = [];
-
-                    if (t.politicas[0].dataCancelamentoGratis) {
-                        datePart = t.politicas[0].dataCancelamentoGratis.split('-');
-                    }
                     
-                    if (!dataCancelamentoGratis || dataCancelamentoGratis < dataAtual) {
+                    if (!dataCancelamentoGratis || dataCancelamentoGratis < hoje) {
                         msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemNaoPodeAlterar;
                     } else {
-                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2] - 1)));
+                        const dataFormatada = converterYYYYMMDDParaDDMMYYYY(dataCancelamentoGratis);
+                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', dataFormatada);
                     }
 
                     return {
@@ -338,14 +324,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
                 quarto.labelVerMais = 'MOSTRAR MENOS';
             }
         }
-    }
-
-    formatarData(data) {
-        let dia = data.getDate().toString().padStart(2, '0');
-        let mes = (data.getMonth()+1).toString().padStart(2, '0');
-        let ano  = data.getFullYear();
-        let convertTexto = dia + "/" + mes + "/" + ano;
-        return convertTexto;
     }
 
     botaoVoltarClickHandler() {

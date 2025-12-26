@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
+import { obterDataHojeYYYYMMDD, obterDataAmanhaYYYYMMDD } from 'c/dateUtils';
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
 import obterDadosConsulta from '@salesforce/apex/CarrinhoDeReservaDadosUseCase.obterDadosDeConsulta';
@@ -227,8 +228,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             obterDadosConsulta({ token: this.tokenSite })
             .then(result => {
                 this.siteCodigoDoHotel = result.codigoHotel;
-                this.dataDeCheckIn = c
-                this.dataDeCheckOut = this.converterParaData(result.checkOut);
+                this.dataDeCheckIn = result.checkIn;
+                this.dataDeCheckOut = result.checkOut;
                 this.quartos = result.quartos;
                 this.destino = result.destino;
 
@@ -245,27 +246,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.destino = event.detail.inputDestino;
     }
 
-    converterParaData(string) {
-        if (string == null) {
-            return null;
-        }
-
-        const [ano, mes, dia] = string.split('-');
-
-        if (ano == null || mes == null || dia == null) {
-            return null;
-        }
-
-        return new Date(ano, mes - 1, dia);
-    }
-
     calendarioEvent(event) {
-        this.dataDeCheckIn = this.converterParaData(event.detail.inputEntrada);
-        this.dataDeCheckOut = this.converterParaData(event.detail.inputSaida);
-        this.minDataDeCheckIn = this.converterParaData(event.detail.minchekin);
-        this.maxDataDeCheckIn = this.converterParaData(event.detail.maxcheckin);
-        this.minDataDeCheckOut = this.converterParaData(event.detail.mincheckout);
-        this.maxDataDeCheckOut = this.converterParaData(event.detail.maxcheckout);
+        this.dataDeCheckIn = event.detail.inputEntrada;
+        this.dataDeCheckOut = event.detail.inputSaida;
+        this.minDataDeCheckIn = event.detail.minchekin;
+        this.maxDataDeCheckIn = event.detail.maxcheckin;
+        this.minDataDeCheckOut = event.detail.mincheckout;
+        this.maxDataDeCheckOut = event.detail.maxcheckout;
     }
 
     quartosEvent(event) {
@@ -408,6 +395,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.minDataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente;
             this.maxDataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente;
             this.quartos = this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente;
+        } else {
+            this.dataDeCheckIn = obterDataHojeYYYYMMDD();
+            this.dataDeCheckOut = obterDataAmanhaYYYYMMDD();
         }
     }
 
@@ -511,8 +501,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                             requisicao: {
                                 codigoDaCidade: this.codigoDaCidade,
                                 codigoDoHotel: codigoDoHotel,
-                                dataDeCheckIn: this.converterParaData(datasAlternativas.dataCheckinAlternativoUm),
-                                dataDeCheckOut: this.converterParaData(datasAlternativas.dataCheckOutAlternativoUm),
+                                dataDeCheckIn: datasAlternativas.dataCheckinAlternativoUm,
+                                dataDeCheckOut: datasAlternativas.dataCheckOutAlternativoUm,
                                 quartos: this.quartos,
                                 numeroDaPagina: this.numeroDaPagina,
                                 identificadorDaResposta: identificadorDaRespostaAux,
@@ -531,8 +521,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                             requisicao: {
                                 codigoDaCidade: this.codigoDaCidade,
                                 codigoDoHotel: codigoDoHotel,
-                                dataDeCheckIn: this.converterParaData(datasAlternativas.dataCheckinAlternativoDois),
-                                dataDeCheckOut: this.converterParaData(datasAlternativas.dataCheckOutAlternativoDois),
+                                dataDeCheckIn: datasAlternativas.dataCheckinAlternativoDois,
+                                dataDeCheckOut: datasAlternativas.dataCheckOutAlternativoDois,
                                 quartos: this.quartos,
                                 numeroDaPagina: this.numeroDaPagina,
                                 identificadorDaResposta: identificadorDaRespostaAux,
@@ -549,13 +539,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
                     if(resultAlternativoUm && !resultAlternativoUm.erro){
                         result = resultAlternativoUm;
-                        this.dataDeCheckInAlternativoUm = this.converterParaData(datasAlternativas.dataCheckinAlternativoUm);
-                        this.dataDeCheckOutAlternativoUm = this.converterParaData(datasAlternativas.dataCheckOutAlternativoUm);
+                        this.dataDeCheckInAlternativoUm = datasAlternativas.dataCheckinAlternativoUm;
+                        this.dataDeCheckOutAlternativoUm = datasAlternativas.dataCheckOutAlternativoUm;
                     }
                     if(resultAlternativoDois && !resultAlternativoDois.erro){
                         result = resultAlternativoDois;
-                        this.dataDeCheckInAlternativoDois = this.converterParaData(datasAlternativas.dataCheckinAlternativoDois);
-                        this.dataDeCheckOutAlternativoDois = this.converterParaData(datasAlternativas.dataCheckOutAlternativoDois);
+                        this.dataDeCheckInAlternativoDois = datasAlternativas.dataCheckinAlternativoDois;
+                        this.dataDeCheckOutAlternativoDois = datasAlternativas.dataCheckOutAlternativoDois;
                     }
 
                     const payload = { buscaAlternativa: {dataDeCheckInAlternativoUm : this.dataDeCheckInAlternativoUm,
