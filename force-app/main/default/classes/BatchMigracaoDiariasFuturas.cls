@@ -109,7 +109,7 @@ public without sharing class BatchMigracaoDiariasFuturas implements Database.Bat
                         ' SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c = '+ '\'' + QuotePickListsValues.REATIVACAO + '\' OR' +
                         ' SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c = '+ '\'' + QuotePickListsValues.RENEWAL + '\' OR' +
                         ' SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c = '+ '\'' + QuotePickListsValues.ADESAO + '\'' +
-                    ') ORDER BY CreatedDate DESC LIMIT ' + limite;
+                    ') AND SBQQ__Account__r.Type = \'Cliente\' ORDER BY CreatedDate DESC LIMIT ' + limite;
         }
 
         return Database.getQueryLocator(query);
