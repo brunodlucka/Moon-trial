@@ -138,6 +138,8 @@ public class QuoteLineRepository extends AbstractRepository {
                     SBQQ__Quote__r.AssinaturaDeOrigem__c,
                     SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__ListPrice__c,
                     SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__NetPrice__c,
+                    SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__StartDate__c,
+                    SBQQ__Quote__r.AssinaturaDeOrigem__r.SBQQ__EndDate__c,
                     SBQQ__Quote__r.CotacaoFutura__c,
                     SBQQ__Quote__r.Cliente_deseja_ser_fidelizado__c,
                     SBQQ__TotalDiscountAmount__c,
