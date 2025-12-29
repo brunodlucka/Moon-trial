@@ -24,7 +24,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculadoraCancelamentoController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -114,7 +113,6 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -180,7 +178,6 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -216,7 +213,6 @@
             </value>
         </inputParameters>
         <nameSegment>CancelamentoAssinaturaService</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>varTotalDebitosPendentes</assignToReference>
             <name>debitosPendentesTotal</name>
@@ -280,7 +276,6 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -291,7 +286,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>
@@ -1396,6 +1390,30 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>caso</name>
             <value>
                 <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>listaFerramentasRetencao</name>
+            <value>
+                <elementReference>listaFerramentasRetencao</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varCountAssinaturasRevertidas</name>
+            <value>
+                <elementReference>varCountAssinaturasRevertidas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varNomeAssinaturasRevertidas</name>
+            <value>
+                <elementReference>varNomeAssinaturasRevertidas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varValorDiariasUtilizadasTotal</name>
+            <value>
+                <elementReference>varValorDiariasUtilizadasTotal</elementReference>
             </value>
         </inputAssignments>
     </subflows>
