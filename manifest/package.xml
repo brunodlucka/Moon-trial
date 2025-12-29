@@ -9,6 +9,8 @@
 		<members>ParcelaSAPCalloutTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
