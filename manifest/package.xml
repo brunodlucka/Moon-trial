@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarReducaoAssinaturaUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
-		<members>QuoteRepository</members>
-		<members>QuoteRepositoryTest</members>
+		<members>AprovarCotacaoEventHandlerTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>AprovarCotacaoEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<version>65.0</version>
 </Package>
