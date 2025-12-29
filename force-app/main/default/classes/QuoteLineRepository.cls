@@ -47,6 +47,7 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__r.Recorrencia__c,
                         SBQQ__Quote__r.Parcelamento__c,
                         SBQQ__Quote__r.SBQQ__Type__c,
+                        SBQQ__Quote__r.CotacaoFutura__c,
                         CiclosDePagamento__c,
                         SBQQ__Number__c,
                         SBQQ__Product__r.Name

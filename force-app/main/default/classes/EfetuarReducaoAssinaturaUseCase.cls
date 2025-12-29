@@ -147,10 +147,10 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura,SBQQ__Subscription__c assinaturaFutura, List<Contract> contratos, Case casoReducao) {
         criarCreditosEDebitos(assinatura, casoReducao);
-        List<SBQQ__QuoteLine__c> linhas = criarCotacao(assinatura, assinaturaFutura);
+        criarCotacao(assinatura, assinaturaFutura);
         permitirAlterarEstruturaDePacote(contratos);
         cancelarAssets(assinaturaFutura);
-        atualizarAssinatura(assinatura, assinaturaFutura, linhas);
+        atualizarAssinatura(assinatura, assinaturaFutura);
         atualizarDescontosRetencao(assinatura);
         atualizarCasoReducao();
     }
@@ -202,7 +202,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         return (assinatura.SBQQ__NetPrice__c / assinatura.SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c).setScale(2, RoundingMode.DOWN) * this.parametros.novaQuantidadeDiarias();
     }
 
-    private void atualizarAssinatura(SBQQ__Subscription__c assinatura, SBQQ__Subscription__c assinaturaFutura, List<SBQQ__QuoteLine__c> linhas){
+    private void atualizarAssinatura(SBQQ__Subscription__c assinatura, SBQQ__Subscription__c assinaturaFutura){
 
         Decimal preco = new PricebookEntryRepository().obterPor(assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
         List<SBQQ__Subscription__c> assinaturasAtualizar = new List<SBQQ__Subscription__c>();
@@ -259,7 +259,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         this.assetRepo.atualizar(ativosParaAtualizar);
     }
 
-    private List<SBQQ__QuoteLine__c> criarCotacao(SBQQ__Subscription__c assinatura, SBQQ__Subscription__c assinaturaFutura) {
+    private void criarCotacao(SBQQ__Subscription__c assinatura, SBQQ__Subscription__c assinaturaFutura) {
 
         List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>{assinatura};
         if (this.parametros.tipoReducao != REDUCAO_TEMPORARIA && assinaturaFutura != null) assinaturas.add(assinaturaFutura);
@@ -268,11 +268,11 @@ public class EfetuarReducaoAssinaturaUseCase {
         List<SBQQ__QuoteLine__c> linhasDeCotacao = new List<SBQQ__QuoteLine__c>();
         Id pricebookPadraoId = this.pricebookRepo.obterPricebookPadrao().Id;
 
+        Id contaId;
+
         for (SBQQ__Subscription__c sub : assinaturas) {
 
-            //Temos os inserts dentro do For, apesar de não ser uma boa prática pois precisamos dos Ids dos registros criados.
-            //Como são no máximo duas assinaturas (quando há futura), estamos longe de prejudicar algum limite de DML.
-            //Outra alternativa seria fazer um SOQL após a inserção para termos os Ids, mas o ganho não será significante e talvez se equipare ao DML no for.
+            contaId = sub.SBQQ__Account__c;
 
             SBQQ__Quote__c cotacao = new SBQQ__Quote__c();
             cotacao.SBQQ__PricebookId__c = pricebookPadraoId;
@@ -284,10 +284,29 @@ public class EfetuarReducaoAssinaturaUseCase {
             cotacao.SBQQ__Status__c = QuotePickListsValues.DRAFT;
             cotacao.CotacaoFutura__c = sub.Id != assinatura.Id ? true : false; 
             this.quoteRepo.cadastrar(cotacao);
+        }
+
+        List<SBQQ__Quote__c> cotacoesCriadas = this.quoteRepo.obterCotacoesPorCasoDeManutencao(this.parametros.casoId, contaId);
+        SBQQ__Quote__c cotacao = new SBQQ__Quote__c();
+        SBQQ__Quote__c cotacaoFutura = new SBQQ__Quote__c();
+        List<String> cotacoesIds = new List<String>();
+
+        for (SBQQ__Quote__c cotacaoLoop : cotacoesCriadas) {
+
+            cotacoesIds.add(cotacaoLoop.Id);
+
+            if(cotacaoLoop.CotacaoFutura__c){
+                cotacaoFutura = cotacaoLoop;
+            }else {
+                cotacao = cotacaoLoop;
+            }
+        }
+
+        for (SBQQ__Subscription__c sub : assinaturas){            
 
             SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
             linha.SBQQ__PricebookEntryId__c = sub.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c;
-            linha.SBQQ__Quote__c = cotacao.Id;
+            linha.SBQQ__Quote__c = sub.Id != assinatura.Id ? cotacaoFutura.Id : cotacao.Id;
             linha.SBQQ__Product__c = sub.SBQQ__ProductId__c;
             linha.SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclos;
             linha.IdVindiItemAssinatura__c = sub.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
@@ -296,17 +315,22 @@ public class EfetuarReducaoAssinaturaUseCase {
             linha.TransNum__c = sub.SBQQ__QuoteLine__r.TransNum__c;
             linha.SBQQ__Number__c = 1;
             linha.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
-            this.quoteLineRepo.cadastrar(linha);
             linhasDeCotacao.add(linha);
 
-            if(cotacao.CotacaoFutura__c){
+        }
+
+        this.quoteLineRepo.cadastrar(linhasDeCotacao);
+
+        List<SBQQ__QuoteLine__c> linhasCriadas = this.quoteLineRepo.obterPorCotacao(cotacoesIds);
+
+        for (SBQQ__QuoteLine__c linha : linhasCriadas) {
+
+            if(linha.SBQQ__Quote__r.CotacaoFutura__c){
                 this.linhaFuturaId = linha.Id;
-            }else{
+            }else {
                 this.linhaAtualId = linha.Id;
             }
         }
-
-        return linhasDeCotacao;
     }
 
     private Resgate_de_Credito__c gerarResgateCredito(Id tipoDeRegistroId, Id cartaCreditoId, Id resgateId, Id contaId, Decimal valor) {
