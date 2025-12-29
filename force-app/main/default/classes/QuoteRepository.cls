@@ -145,6 +145,7 @@ public class QuoteRepository extends AbstractRepository {
                 AND SBQQ__Primary__c = true
                 ORDER BY CreatedDate desc LIMIT 1];
     }
+
     public List<SBQQ__Quote__c> obterCotacoesSemClienteSap() {
         return [SELECT Id, 
                        SBQQ__Account__c
@@ -152,5 +153,33 @@ public class QuoteRepository extends AbstractRepository {
                 WHERE SBQQ__Account__r.Cliente_Inserido_no_SAP__c = false
                 and SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c = 'Adesão'
                 and SBQQ__Account__r.Type in ('Cliente', 'Ex-Cliente')];
+    }
+
+    public List<SBQQ__Quote__c> obterCotacoesComDadosDaOportunidadePor(Set<Id> quoteIds) {
+        return [SELECT
+                        Id,
+                        SBQQ__Account__c,
+                        SBQQ__Opportunity2__r.AccountId, 
+                        SBQQ__Opportunity2__r.Carencia__c, 
+                        SBQQ__Opportunity2__r.CiclosDePagamento__c, 
+                        SBQQ__Opportunity2__r.CloseDate, 
+                        SBQQ__Opportunity2__r.ContactId, 
+                        SBQQ__Opportunity2__r.Data_de_Vencimento__c, 
+                        SBQQ__Opportunity2__r.Forma_de_Pagamento__c, 
+                        SBQQ__Opportunity2__r.name, 
+                        SBQQ__Opportunity2__r.Origem_da_Oportunidade__c, 
+                        SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
+                FROM SBQQ__Quote__c 
+                WHERE Id IN :quoteIds];
+    }
+
+    public List<SBQQ__Quote__c> obterCotacoesPorCasoDeManutencao(Id casoId, Id contaId) {
+        return [SELECT
+                        Id,
+                        CotacaoFutura__c,
+                        CasoManutencao__c,
+                        SBQQ__Account__c
+                FROM SBQQ__Quote__c 
+                WHERE CasoManutencao__c = :casoId AND SBQQ__Account__c = :contaId];
     }
 }
