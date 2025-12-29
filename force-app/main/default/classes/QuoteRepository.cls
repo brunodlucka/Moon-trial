@@ -172,4 +172,14 @@ public class QuoteRepository extends AbstractRepository {
                 FROM SBQQ__Quote__c 
                 WHERE Id IN :quoteIds];
     }
+
+    public List<SBQQ__Quote__c> obterCotacoesPorCasoDeManutencao(Id casoId, Id contaId) {
+        return [SELECT
+                        Id,
+                        CotacaoFutura__c,
+                        CasoManutencao__c,
+                        SBQQ__Account__c
+                FROM SBQQ__Quote__c 
+                WHERE CasoManutencao__c = :casoId AND SBQQ__Account__c = :contaId];
+    }
 }

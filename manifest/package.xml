@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchMigracaoDiariasFuturas</members>
-		<members>BatchMigracaoDiariasFuturasTest</members>
-		<members>OrquestradorDiariasFuturasUseCase</members>
-		<members>OrquestradorDiariasFuturasUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
 		<members>QuoteLineRepository</members>
 		<members>QuoteLineRepositoryTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>63.0</version>
