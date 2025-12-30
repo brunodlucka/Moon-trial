@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AprovarCotacaoEventHandlerTest</members>
+		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
+		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
+		<members>ReagendarIntegracaoBonificadaScheduler</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>AprovarCotacaoEventHandler</members>
-		<name>ApexTrigger</name>
-	</types>
-	<version>65.0</version>
+	<version>63.0</version>
 </Package>

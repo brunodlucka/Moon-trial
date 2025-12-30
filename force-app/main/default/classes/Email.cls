@@ -16,6 +16,8 @@ public class Email {
         this.anexos = new List<Messaging.EmailFileAttachment>();
     }
 
+    public Email() {}
+
     public void montarAnexo(Blob corpo, String nomeArquivo, String tipoConteudo, Boolean setInline) {
         Messaging.EmailFileAttachment anexo = new Messaging.EmailFileAttachment();
         anexo.setBody(corpo);
@@ -55,5 +57,44 @@ public class Email {
             new Log().excecao(ex);
             return false;
         }
+    }
+
+    public Boolean enviarEmailsEmMassa(List<Resgate__c> resgates,Id emailTemplateId,Id orgwideEmailAddressId,Map<String, Contact> contaContatoMap) {
+
+        try {
+
+            List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
+
+            for (Resgate__c resgate : resgates) {
+                
+                Id contactId = contaContatoMap.get(resgate.Conta__c).Id;
+
+                if (contactId == null) continue;
+
+                Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+
+                email.setTemplateId(emailTemplateId);
+
+                email.setTargetObjectId(contactId);
+
+                email.setOrgWideEmailAddressId(orgwideEmailAddressId);
+
+                email.setWhatId(resgate.Id);
+
+                email.setSaveAsActivity(true);
+
+                emails.add(email);
+
+                resgate.EmailCancelamentoGratisEnviado__c = true;
+            }
+
+            Messaging.SendEmailResult[] results = Messaging.sendEmail(emails, false);
+            
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+            return false; 
+        }
+
+        return enviadoComSucesso; 
     }
 }

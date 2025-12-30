@@ -1,4 +1,5 @@
-public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements Queueable, Finalizer, Database.AllowsCallouts  {
+//IntegracaoAssinaturaBonificadaSAPTest
+public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements Queueable, Finalizer, Database.AllowsCallouts {
     ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
     ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
 
@@ -8,9 +9,11 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
 
     private Map<Id, Case> centroDeCustoPorAssinaturaMap;
     private List<SBQQ__QuoteLine__c> linhasParaAtualizar;
+    Integer contadorReagendamentos;
 
-    public IntegracaoAssinaturaBonificadaSAPUseCase(Map<Id, Case> centroDeCustoPorAssinaturaMap) {
+    public IntegracaoAssinaturaBonificadaSAPUseCase(Map<Id, Case> centroDeCustoPorAssinaturaMap, Integer contadorReagendamentos) {
         this.centroDeCustoPorAssinaturaMap = centroDeCustoPorAssinaturaMap;
+        this.contadorReagendamentos = contadorReagendamentos;
     }
     
     public IntegracaoAssinaturaBonificadaSAPUseCase(List<Case> casos, Map<Id, Case> casosAntigosMap) {
@@ -28,7 +31,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
             }
         }
         
-        if(centroDeCustoPorAssinaturaMap.size() > 0) System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(centroDeCustoPorAssinaturaMap));
+        if(centroDeCustoPorAssinaturaMap.size() > 0) System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(centroDeCustoPorAssinaturaMap, 0));
     }
 
     public void execute(QueueableContext context) {
@@ -51,7 +54,7 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
         List<SBQQ__Subscription__c> assinaturas = subscriptionRepo.obterPorId(assinaturasIds);
 
         if (!contratosGuardaChuvaCriados(assinaturas)) {
-            System.enqueueJob(new IntegracaoAssinaturaBonificadaSAPUseCase(centroDeCustoPorAssinaturaMap));
+            reagendarIntegracao(centroDeCustoPorAssinaturaMap);
         } else {
             
             List<Asset> ativos = ativosRepo.obterPor(new List<Id>(assinaturasIds));
@@ -92,6 +95,33 @@ public without sharing class IntegracaoAssinaturaBonificadaSAPUseCase implements
             }
         }
 
+    }
+
+    public void reagendarIntegracao(Map<Id, Case> centroDeCustoPorAssinaturaMap){
+        try {
+
+            if(this.contadorReagendamentos != null && this.contadorReagendamentos <= 3){
+
+                Datetime dt = this.contadorReagendamentos <= 1 ? Datetime.now().addMinutes(5) : Datetime.now().addMinutes(30);
+
+                String cron = '0 ' 
+                    + dt.minute() + ' ' 
+                    + dt.hour() + ' ' 
+                    + dt.day() + ' ' 
+                    + dt.month() + ' ? ' 
+                    + dt.year();
+
+                System.schedule(
+                    'ReagendarIntegracaoBonificadaScheduler_' + dt.getTime(),
+                    cron,
+                    new ReagendarIntegracaoBonificadaScheduler(centroDeCustoPorAssinaturaMap, this.contadorReagendamentos)
+                );
+            }
+            
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+        }
+        
     }
 
     private ParcelaSAPCallout.Parcela montarParcela(SBQQ__Subscription__c sub, Integer quantidade) {

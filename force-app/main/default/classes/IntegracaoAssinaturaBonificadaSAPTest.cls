@@ -106,4 +106,48 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
 
         Test.stopTest();
     }
+
+    @isTest 
+    public static void testeReagendamento(){
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        SBQQ__Subscription__c assinatura = [SELECT Id, SBQQ__Contract__c, SBQQ__Contract__r.ID_Assinatura_SAP__c FROM SBQQ__Subscription__c LIMIT 1];
+        Id assinaturaId = assinatura.Id;
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(false, direito);
+        admAssunto.Name = 'Bonificação de Diárias';
+        insert admAssunto;
+
+        Test.startTest();
+
+            if(assinatura.SBQQ__Contract__c <> null){
+                Contract contrato = new Contract(Id = assinatura.SBQQ__Contract__c);
+                contrato.ID_Assinatura_SAP__c = null;
+                update contrato;
+
+                Case novoCaso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+
+                Case novoCasoParaAtualizar = new Case(Id = novoCaso.Id);
+                novoCasoParaAtualizar.Assinatura_Gerada__c = assinaturaId;
+                novoCasoParaAtualizar.BonificacaoDeDiariasAprovada__c = true;
+                update novoCasoParaAtualizar;
+            }
+
+        Test.stopTest();
+
+    }
 }

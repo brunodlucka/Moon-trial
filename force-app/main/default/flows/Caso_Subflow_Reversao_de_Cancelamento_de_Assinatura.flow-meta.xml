@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_assinaturas_concatenadas_e_editadas</name>
         <label>Atribuir assinaturas concatenadas e editadas</label>
@@ -127,7 +128,7 @@
         <inputAssignments>
             <field>Assinaturas_Revertidas__c</field>
             <value>
-                <elementReference>assinaturasRevertidas</elementReference>
+                <elementReference>varNomeAssinaturasRevertidas</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -143,9 +144,27 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Diarias_Revertidas__c</field>
+            <value>
+                <elementReference>varCountAssinaturasRevertidas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Ferramenta_de_Retencao__c</field>
+            <value>
+                <elementReference>listaFerramentasRetencao</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ValorLiquidoAssinaturasRevertidas__c</field>
+            <value>
+                <elementReference>varValorDiariasUtilizadasTotal</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
@@ -231,5 +250,35 @@
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>listaFerramentasRetencao</name>
+        <dataType>Multipicklist</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varCountAssinaturasRevertidas</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>varNomeAssinaturasRevertidas</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varValorDiariasUtilizadasTotal</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
     </variables>
 </Flow>
