@@ -1,19 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchDisparoEmailCancelamentGratuitoTest</members>
-		<members>BatchDisparoEmailCancelamentoGratuito</members>
 		<members>Email</members>
 		<members>EmailTest</members>
+		<members>BatchDisparoEmailCancelamentoGratuito</members>
+		<members>BatchDisparoEmailCancelamentGratuitoTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Resgate__c.EmailCancelamentoGratisEnviado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>unfiled$public/EmailParaAvisoCancelamentoGratuito</members>
-		<name>EmailTemplate</name>
 	</types>
 	<version>63.0</version>
 </Package>
+
