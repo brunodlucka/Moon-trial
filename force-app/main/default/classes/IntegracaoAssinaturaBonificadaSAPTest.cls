@@ -86,7 +86,8 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Id assinaturaId = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1].Id;
+        SBQQ__Subscription__c assinatura = [SELECT Id, SBQQ__Contract__c, SBQQ__Contract__r.ID_Assinatura_SAP__c FROM SBQQ__Subscription__c LIMIT 1];
+        Id assinaturaId = assinatura.Id;
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
 
@@ -103,6 +104,19 @@ public class IntegracaoAssinaturaBonificadaSAPTest {
             casoParaAtualizar.Assinatura_Gerada__c = assinaturaId;
             casoParaAtualizar.BonificacaoDeDiariasAprovada__c = true;
             update casoParaAtualizar;
+
+            if(assinatura.SBQQ__Contract__c <> null){
+                Contract contrato = new Contract(Id = assinatura.SBQQ__Contract__c);
+                contrato.ID_Assinatura_SAP__c = null;
+                update contrato;
+
+                Case novoCaso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+
+                Case novoCasoParaAtualizar = new Case(Id = novoCaso.Id);
+                novoCasoParaAtualizar.Assinatura_Gerada__c = assinaturaId;
+                novoCasoParaAtualizar.BonificacaoDeDiariasAprovada__c = true;
+                update novoCasoParaAtualizar;
+            }
 
         Test.stopTest();
     }
