@@ -88,7 +88,7 @@ public class Email {
                 resgate.EmailCancelamentoGratisEnviado__c = true;
             }
 
-            Messaging.sendEmail(emails);
+            Messaging.SendEmailResult[] results = Messaging.sendEmail(emails, false);
             
         } catch (Exception ex) {
             new Log().excecao(ex);

@@ -1,31 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
-		<members>BatchDisparoEmailCancelamentGratuitoTest</members>
-		<members>BatchDisparoEmailCancelamentoGratuito</members>
-		<members>IntegradorOportunidadeClearSale</members>
-		<members>IntegradorOportunidadeClearSaleTest</members>
 		<members>Email</members>
 		<members>EmailTest</members>
+		<members>BatchDisparoEmailCancelamentoGratuito</members>
+		<members>BatchDisparoEmailCancelamentGratuitoTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<members>Caso_Subflow_Reversao_de_Cancelamento_de_Assinatura</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>selecaoCancelamentoAssinaturaValores</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Resgate__c.EmailCancelamentoGratisEnviado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>unfiled$public/EmailParaAvisoCancelamentoGratuito</members>
-		<name>EmailTemplate</name>
 	</types>
 	<version>63.0</version>
 </Package>
