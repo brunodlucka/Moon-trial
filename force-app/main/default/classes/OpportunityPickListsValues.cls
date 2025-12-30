@@ -95,4 +95,10 @@ public class OpportunityPickListsValues {
     public static final String MEDIA_PROBABILIDADE = 'Média probabilidade';
     public static final String ALTA_PROBABILIDADE = 'Alta probabilidade';
     //Score Biométrico
+
+    //Carencia
+    public static final String UMA_PARCELA = '1 parcela';
+    public static final String TRES_PARCELAS = '3 parcelas';
+    public static final String SEIS_PARCELAS = '6 parcelas';
+    //Carencia
 }

@@ -30,44 +30,64 @@ public class LimiteDeCreditoPosValorUseCase {
         Boolean origemSite = oportunidade.Origem_da_Oportunidade__c == OpportunityPickListsValues.SITE;
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.id = oportunidade.Id;
+        Integer variacaoLimiteVsCotacao =  (Integer) ((oportunidade.Amount - oportunidade.Limite_de_Credito__c) / oportunidade.Limite_de_Credito__c * 100);
 
-        if(oportunidade.Amount > oportunidade.Limite_de_Credito__c){
-
-            if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade é maior que o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
-            oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+        //todo perguntar se o limite que é para atualizar com x1,15 é de fato o Limite_de_Credito__c
+        //todo: colocar porcentagens em custom metadata
+        if (variacaoLimiteVsCotacao <= -50) { 
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
             deveAtualizarOportunidade = true;
+        } else if(variacaoLimiteVsCotacao <= -20){
+            oportunidadeParaAtualizar.Carencia__c = calcularCarenciaPicklist(oportunidade.Carencia__c, -1);
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            deveAtualizarOportunidade = true;
+        } else if(variacaoLimiteVsCotacao <= 0){
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            deveAtualizarOportunidade = true;
+        } else if(variacaoLimiteVsCotacao <= 15){
+            deveAtualizarOportunidade = false;
+        } else if(variacaoLimiteVsCotacao <= 50){
+            oportunidadeParaAtualizar.Carencia__c = calcularCarenciaPicklist(oportunidade.Carencia__c, 1);
+            deveAtualizarOportunidade = true;
+        } else if(variacaoLimiteVsCotacao <= 100){
+            oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.SEIS_PARCELAS;
+            deveAtualizarOportunidade = true;
+        } else {
+            deveEnviarBiometria = false;
+            deveAtualizarOportunidade = true;
+            oportunidadeParaAtualizar.Parecer_do_Analista__c = OpportunityPickListsValues.COM_PENDENCIAS;
+            oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade excede significamente o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
+        }
 
+        switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
+
+            when 'BB REALIZA' {
+                deveEnviarBiometria = false;
+                if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.';
+                deveAtualizarOportunidade = true;
+
+            }
+            when 'PIX' {
+
+                oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
+                deveAtualizarOportunidade = true;
+
+            }
+            when 'CARTÃO DE CRÉDITO' {
+
+                if(!oportunidade.IgnorarAdimplenciaDoCartao__c) deveConsultarCartaoNaVindi = true;
+                if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
+                    oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
+                    deveAtualizarOportunidade = true;
+                }
+            }
+        }
+
+        if(deveConsultarCartaoNaVindi){
+            validarAdimplenciaNoCartao(oportunidade.Id);
         }else {
-
-            switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
-
-                when 'BB REALIZA' {
-                    deveEnviarBiometria = false;
-                    if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.';
-                    deveAtualizarOportunidade = true;
-
-                }
-                when 'PIX' {
-
-                    oportunidadeParaAtualizar.Carencia__c = '1 parcela';
-                    deveAtualizarOportunidade = true;
-
-                }
-                when 'CARTÃO DE CRÉDITO' {
-
-                    if(!oportunidade.IgnorarAdimplenciaDoCartao__c) deveConsultarCartaoNaVindi = true;
-                    if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
-                        oportunidadeParaAtualizar.Carencia__c = '1 parcela';
-                        deveAtualizarOportunidade = true;
-                    }
-                }
-            }
-
-            if(deveConsultarCartaoNaVindi){
-                validarAdimplenciaNoCartao(oportunidade.Id);
-            }else {
-                if(deveEnviarBiometria) System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
-            }
+            if(deveEnviarBiometria) System.enqueueJob(new EnvioBiometriaFacialUseCase(oportunidade));
         }
 
         if(deveAtualizarOportunidade) return oportunidadeParaAtualizar;
@@ -137,6 +157,22 @@ public class LimiteDeCreditoPosValorUseCase {
         }
     }
 
+    public static String calcularCarenciaPicklist(String carenciaAtual, Integer variacao) {
+        List<String> carencias = new List<String>{
+            OpportunityPickListsValues.UMA_PARCELA,
+            OpportunityPickListsValues.TRES_PARCELAS,
+            OpportunityPickListsValues.SEIS_PARCELAS
+        };
+
+        Integer indexAtual = carencias.indexOf(carenciaAtual);
+        if (indexAtual == -1) indexAtual = 0;
+
+        Integer novoIndex = indexAtual + variacao;
+        if (novoIndex < 0) novoIndex = 0;
+        if (novoIndex >= carencias.size()) novoIndex = carencias.size() - 1;
+
+        return carencias[novoIndex];
+    }
 
     private Boolean devePassarPeloFluxo(Opportunity oportunidade){
         return oportunidade.Amount != null
