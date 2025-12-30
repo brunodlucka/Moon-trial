@@ -17,7 +17,8 @@ export default class SelecaoCancelamentoAssinaturaValores extends LightningEleme
             ...item,
             checked: false,
             idCheckbox: `chk-${index}`,
-            tituloCard: item.assinatura.Name
+            tituloCard: item.assinatura.Name,
+            ciclosPagos: item.ciclosPagos + '/' + item.totalCiclos
         }));
 
         this.notifyFlow();
