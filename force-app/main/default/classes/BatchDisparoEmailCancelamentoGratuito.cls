@@ -2,7 +2,7 @@
     Classe de teste: BatchDisparoEmailCancelamentGratuitoTest.cls
 */
 
-global without sharing class BatchDisparoEmailCancelamentoGratuito implements Database.Batchable<SObject>{
+global without sharing class BatchDisparoEmailCancelamentoGratuito implements Database.Batchable<SObject>, Schedulable{
     private  List<Id> resgateIds = new List<Id>();
     public Id emailTemplateId;
     public Id orgwideEmailAddressId;
@@ -20,6 +20,10 @@ global without sharing class BatchDisparoEmailCancelamentoGratuito implements Da
         }
         
         this.resgateRepo = new ResgateRepository();
+    }
+
+    public void execute(SchedulableContext ctx) {
+        Database.executeBatch(new BatchDisparoEmailCancelamentoGratuito());
     }
 
     global Database.QueryLocator start(Database.BatchableContext bc){
