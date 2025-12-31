@@ -87,6 +87,8 @@ public class CancelarComplementoSAPUseCase {
                 if (!resultComplementoDocs.isEmpty() || Test.isRunningTest()) {
                     CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = montarRequestCartaDeCreditoComplementoSAP();
                     request.DocumentLines[0].UnitPrice = this.resgate.ValorComplemento__c - this.cartaDeCredito.Valor_inicial__c;
+                    request.DocumentLines[0].ItemCode = codeSAP.EstornoDeComplementoItemCode__c;
+                    request.JournalMemo = String.format('Estorno parcial de complemento gerado por cancelamento do resgate - {0}', new List<String> { this.resgate.Name });
                     this.cartaCreditoSAPCallout.criarCreditNotes(request);
                 }
             }

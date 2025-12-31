@@ -1,10 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>IntegracaoAssinaturaBonificadaSAPUseCase</members>
-		<members>IntegracaoAssinaturaBonificadaSAPTest</members>
-		<members>ReagendarIntegracaoBonificadaScheduler</members>
+		<members>CancelarComplementoSAPUseCase</members>
+		<members>CancelarComplementoSAPUseCaseTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>Carta_de_Credito__c.Data_de_validade__c</members>
+		<members>ParametrosSAP__mdt.EstornoDeComplementoItemCode__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
+		<name>Layout</name>
+	</types>
+	<version>65.0</version>
 </Package>
