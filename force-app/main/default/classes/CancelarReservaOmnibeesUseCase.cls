@@ -99,6 +99,8 @@ public class CancelarReservaOmnibeesUseCase {
                 return new ErroNoCancelamento();
             }
 
+            Boolean complementoBonificado = verificarComplementoBonificado();
+
             // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
             if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
                 try {
@@ -109,6 +111,8 @@ public class CancelarReservaOmnibeesUseCase {
                     System.debug(ex.getMessage());
                     System.debug(ex.getStackTraceString());
                 }
+            } else if (complementoBonificado) {
+                cancelarInvoiceDoComplementoNoSAP(this.resgate.DocEntryParcelaoComplemento__c);
             }
 
             insereAtivosResgateCancelado();
@@ -319,9 +323,7 @@ public class CancelarReservaOmnibeesUseCase {
 
         obterValorPagoNaVindi();
 
-        Boolean complementoBonificado = verificarComplementoBonificado();
-
-        if (this.valorTotalPagoDoComplemento == 0 || complementoBonificado) {
+        if (this.valorTotalPagoDoComplemento == 0) {
             cancelarInvoiceDoComplementoNoSAP(this.resgate.DocEntryParcelaoComplemento__c);
         }
     }
