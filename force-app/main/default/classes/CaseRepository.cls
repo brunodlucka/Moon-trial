@@ -272,6 +272,38 @@
                 AND Status != 'Finalizado'];                
     }    
 
+    public Map<Id, List<Case>> obterMapCasosNaoFinalizadosCobrancaManualPor(Set<Id> accountIds) {
+
+        Map<Id, List<Case>> casosPorContaMap = new Map<Id, List<Case>>();
+
+        List<Case> casos = [SELECT Id,
+                                    CaseNumber,
+                                    AccountId,
+                                    Assunto__r.Id_externo__c,
+                                    OwnerId,
+                                    Protocolo__c,
+                                    Protocolo__r.Name,
+                                    QuantidadeDeFaturas__c, 
+                                    ValorTotalEmAtraso__c, 
+                                    VencimentoDaFaturaMaisAntiga__c,
+                                    Ids_Faturas_Inadimplentes_Vindi__c
+                            FROM Case 
+                            WHERE AccountId IN: accountIds
+                            AND Assunto__r.Id_externo__c = 'AS-0083'
+                            AND Status != 'Finalizado'];
+        
+        for(Case caso : casos) {
+
+            if(!casosPorContaMap.containsKey(caso.AccountId)) {
+                casosPorContaMap.put(caso.AccountId, new List<Case>());
+            }
+
+            casosPorContaMap.get(caso.AccountId).add(caso);
+        }
+        return casosPorContaMap;
+                            
+    }  
+
     public List<Case> obterCasosNaoFinalizadosCobrancaManualMesmoProtocolo(Case caso) {
         return [SELECT Id,
                         CaseNumber,
