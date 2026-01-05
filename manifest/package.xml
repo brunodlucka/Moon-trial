@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>LimiteDeCreditoPosValorUseCase</members>
-		<members>LimiteDeCreditoPosValorUseCaseTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
+		<members>AgregarInformacoesDeCobrancaUseCase</members>
+		<members>AgregarInformacoesDeCobrancaUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ConsultaAdimplenciaVindiScheduler</members>
+		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ParametrosLimiteDeCredito__mdt.AcrescimoDeLimite__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>ParametrosLimiteDeCredito.LimiteDeCreditoPadrao</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>ParametrosLimiteDeCredito__mdt-Layout de Parâmetros Limite de Crédito</members>
-		<name>Layout</name>
 	</types>
 	<version>65.0</version>
 </Package>
