@@ -70,7 +70,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void executarTeste(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, IgnorarAdimplenciaDoCartao__c, Biolink__c, Origem_da_Oportunidade__c, Amount, AccountId, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, Biolink__c, Origem_da_Oportunidade__c, Amount, AccountId, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -106,7 +106,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void execultarBemMenorQueLimite(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -125,7 +125,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void execultarPoucoMenorQueLimite(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -144,7 +144,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void execultarPoucoMaiorQueLimite(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -187,7 +187,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void executarPIXTeste(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, IgnorarAdimplenciaDoCartao__c, StageName, Biolink__c, Origem_da_Oportunidade__c, AccountId, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, StageName, Biolink__c, Origem_da_Oportunidade__c, AccountId, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
