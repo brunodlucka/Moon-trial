@@ -8,6 +8,14 @@ public without sharing class AgregarInformacoesDeCobrancaUseCase {
 
     public AgregarInformacoesDeCobrancaUseCase() {}
 
+    public AgregarInformacoesDeCobrancaUseCase(AgregarInformacoesDeCobrancaUseCase.Data data, Case caso) {
+        this.data = data;
+        this.caseRepo = new CaseRepository();
+        this.casoAbertoDeCobranca = caso;
+        this.possuiCasoDeCobrancaAberto = possuiCasoDeCobrancaAberto();
+        this.faturaJaAgregada = verificarFaturaJaAgregada();
+    }
+
     public AgregarInformacoesDeCobrancaUseCase(AgregarInformacoesDeCobrancaUseCase.Data data, Id contaId) {
         this.data = data;
         this.caseRepo = new CaseRepository();
