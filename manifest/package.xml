@@ -5,8 +5,6 @@
 		<members>LimiteDeCreditoPosValorUseCaseTest</members>
 		<members>OpportunityPickListsValues</members>
 		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
