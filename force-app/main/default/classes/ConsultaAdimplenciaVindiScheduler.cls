@@ -36,8 +36,7 @@ global without sharing class ConsultaAdimplenciaVindiScheduler implements Schedu
             // obtem os casos de cobranca manual abertos para utilizar o mesmo protocolo e proprietario
             Set<Id> idContaSet = obterAccountIds(contaList);
             CaseRepository caseRepository = new CaseRepository();
-            List<Case> casoAbertoList = caseRepository.obterCasosNaoFinalizadosCobrancaManualPor(idContaSet);
-            Map<Id, List<Case>> casosAbertosPorContaMap = obterMapDeCasosPorConta(casoAbertoList);
+            Map<Id, List<Case>> casosAbertosPorContaMap = caseRepository.obterMapCasosNaoFinalizadosCobrancaManualPor(idContaSet);
 
             criarCasos(resposta.bills, contaPorCustomerIdVindiMap, administracaoDeAssuntos, casosAbertosPorContaMap);
 
@@ -86,18 +85,6 @@ global without sharing class ConsultaAdimplenciaVindiScheduler implements Schedu
             idContaSet.add(conta.Id);
         }
         return idContaSet;
-    }
-
-    private static Map<Id, List<Case>> obterMapDeCasosPorConta(List<Case> casoList) {
-        Map<Id, List<Case>> casosPorContaMap = new Map<Id, List<Case>>();
-        for(Case caso : casoList) {
-            if(!casosPorContaMap.containsKey(caso.AccountId)) {
-                casosPorContaMap.put(caso.AccountId, new List<Case>());
-            }
-
-            casosPorContaMap.get(caso.AccountId).add(caso);
-        }
-        return casosPorContaMap;
     }
 
     private static void criarProtocolo(List<Protocolo__c> protocoloList, Account conta) {
@@ -158,7 +145,8 @@ global without sharing class ConsultaAdimplenciaVindiScheduler implements Schedu
                     data.charge.bill.id = fatura.id;
                     data.charge.due_at  = fatura.due_at;
 
-                    AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, conta.Id);
+                    Case casoAberto = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0] : null;
+                    AgregarInformacoesDeCobrancaUseCase agregador = new AgregarInformacoesDeCobrancaUseCase(data, casoAberto);
 
                     if(agregador.possuiCasoDeCobrancaAberto) {
                         
