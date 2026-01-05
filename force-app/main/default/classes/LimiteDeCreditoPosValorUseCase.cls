@@ -24,6 +24,7 @@ public class LimiteDeCreditoPosValorUseCase {
 
     private Opportunity calcularNovaCarencia(Opportunity oportunidade){
 
+        ParametrosLimiteDeCredito__mdt pLimiteDeCredito = ParametrosLimiteDeCredito__mdt.getInstance('LimiteDeCreditoPadrao');
         Boolean deveConsultarCartaoNaVindi = false;
         Boolean deveAtualizarOportunidade  = false;
         Boolean deveEnviarBiometria = (oportunidade.Biolink__c == null);
@@ -31,19 +32,19 @@ public class LimiteDeCreditoPosValorUseCase {
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.id = oportunidade.Id;
         Integer variacaoLimiteVsCotacao =  (Integer) ((oportunidade.Amount - oportunidade.Limite_de_Credito__c) / oportunidade.Limite_de_Credito__c * 100);
+        Boolean amountMaiorQueLimite = variacaoLimiteVsCotacao > 0;
 
-        //todo perguntar se o limite que é para atualizar com x1,15 é de fato o Limite_de_Credito__c
-        //todo: colocar porcentagens em custom metadata
+        // variação de valores: abaixo de -50%, entre -50% e -20%, entre -20% e 0%, entre 0% e 15%, entre 15% e 50%, entre 50% e 100%, e acima de 100%
         if (variacaoLimiteVsCotacao <= -50) { 
-            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * pLimiteDeCredito.AcrescimoDeLimite__c;
             oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
             deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= -20){
             oportunidadeParaAtualizar.Carencia__c = calcularCarenciaPicklist(oportunidade.Carencia__c, -1);
-            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * pLimiteDeCredito.AcrescimoDeLimite__c;
             deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= 0){
-            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * 1.15; //todo metadata
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * pLimiteDeCredito.AcrescimoDeLimite__c;
             deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= 15){
             deveAtualizarOportunidade = false;
@@ -60,26 +61,28 @@ public class LimiteDeCreditoPosValorUseCase {
             oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Valor da oportunidade excede significamente o Limite de Crédito. Oportunidade direcionada para Análise de Crédito Manual.';
         }
 
-        switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
-
-            when 'BB REALIZA' {
-                deveEnviarBiometria = false;
-                if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.';
-                deveAtualizarOportunidade = true;
-
-            }
-            when 'PIX' {
-
-                oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
-                deveAtualizarOportunidade = true;
-
-            }
-            when 'CARTÃO DE CRÉDITO' {
-
-                if(!oportunidade.IgnorarAdimplenciaDoCartao__c) deveConsultarCartaoNaVindi = true;
-                if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
+        if(!amountMaiorQueLimite){
+            switch on oportunidade.Forma_de_Pagamento__c.toUpperCase() {
+    
+                when 'BB REALIZA' {
+                    deveEnviarBiometria = false;
+                    if(!origemSite) oportunidadeParaAtualizar.Descricao_de_Pendencia__c = 'Método de Pagamento BB Realiza. Oportunidade direcionada para Análise de Crédito Manual.';
+                    deveAtualizarOportunidade = true;
+    
+                }
+                when 'PIX' {
+    
                     oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
                     deveAtualizarOportunidade = true;
+    
+                }
+                when 'CARTÃO DE CRÉDITO' {
+    
+                    if(!oportunidade.IgnorarAdimplenciaDoCartao__c) deveConsultarCartaoNaVindi = true;
+                    if(oportunidade.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO){
+                        oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.UMA_PARCELA;
+                        deveAtualizarOportunidade = true;
+                    }
                 }
             }
         }

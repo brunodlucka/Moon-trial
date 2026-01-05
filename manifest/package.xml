@@ -7,5 +7,9 @@
 		<members>OpportunityPickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>ParametrosLimiteDeCredito.LimiteDeCreditoPadrao</members>
+		<name>CustomMetadata</name>
+	</types>
+	<version>65.0</version>
 </Package>
