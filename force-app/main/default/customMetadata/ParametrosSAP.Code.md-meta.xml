@@ -63,6 +63,10 @@
         <value xsi:type="xsd:string">0000008</value>
     </values>
     <values>
+        <field>EstornoDeComplementoItemCode__c</field>
+        <value xsi:type="xsd:string">0000000</value>
+    </values>
+    <values>
         <field>ItemBonificadoItemCode__c</field>
         <value xsi:type="xsd:string">0000001</value>
     </values>
