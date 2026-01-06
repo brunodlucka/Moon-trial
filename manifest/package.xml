@@ -11,6 +11,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>ParametrosSAP.Code</members>
+		<name>CustomMetadata</name>
+	</types>
+	<types>
 		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
 		<name>Layout</name>
 	</types>

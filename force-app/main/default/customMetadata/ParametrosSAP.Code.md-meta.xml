@@ -23,6 +23,14 @@
         <value xsi:type="xsd:string">0000158</value>
     </values>
     <values>
+        <field>CartaPadraoCostingCode__c</field>
+        <value xsi:type="xsd:string">41000001</value>
+    </values>
+    <values>
+        <field>CartaPadraoItemCode__c</field>
+        <value xsi:type="xsd:string">0000000</value>
+    </values>
+    <values>
         <field>CompraCostingCode__c</field>
         <value xsi:type="xsd:string">41000001</value>
     </values>
@@ -100,6 +108,10 @@
     </values>
     <values>
         <field>PedidoDeCompraHotelPool__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PedidoDeCompraNoShowDespesa__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>

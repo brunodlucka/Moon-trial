@@ -150,6 +150,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>PedidoDeCompraNoShowDespesa__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>PedidoDeCompraHotelPool__c</field>
             </layoutItems>
             <layoutItems>
