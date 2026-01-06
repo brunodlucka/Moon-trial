@@ -155,13 +155,13 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public String BaseType { get; set; }
         public String BaseLine { get; set; }
 
-        ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
-
         public String obterItemCode() {
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
             return codeSAP.CartaPadraoItemCode__c;
         }
 
         public String obterCostingCode() {
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
             return codeSAP.CartaPadraoCostingCode__c;
         }
     }
