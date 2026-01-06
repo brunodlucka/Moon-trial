@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
+		<members>CriarCartaDeCreditoSAPCallout</members>
+		<members>CriarCartaDeCreditoSAPCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Caso_Aplicacao_de_desconto_de_retencao</members>
-		<name>Flow</name>
+		<members>ParametrosSAP__mdt.CartaPadraoCostingCode__c</members>
+		<members>ParametrosSAP__mdt.CartaPadraoItemCode__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
+		<name>Layout</name>
 	</types>
 	<version>63.0</version>
 </Package>

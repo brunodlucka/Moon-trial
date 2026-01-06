@@ -211,6 +211,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+                <field>CartaPadraoItemCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
                 <field>CartaExpiradaItemCode__c</field>
             </layoutItems>
             <layoutItems>
@@ -224,6 +228,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>DescontoDistributionRule__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>EstornoDeComplementoItemCode__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -254,6 +262,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>VendaCostingCode__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CartaPadraoCostingCode__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
