@@ -47,11 +47,14 @@ public class LimiteDeCreditoPosValorUseCase {
             oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount * pLimiteDeCredito.AcrescimoDeLimite__c;
             deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= 15){
-            deveAtualizarOportunidade = false;
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount;
+            deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= 50){
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount;
             oportunidadeParaAtualizar.Carencia__c = calcularCarenciaPicklist(oportunidade.Carencia__c, 1);
             deveAtualizarOportunidade = true;
         } else if(variacaoLimiteVsCotacao <= 100){
+            oportunidadeParaAtualizar.Limite_de_Credito__c = oportunidade.Amount;
             oportunidadeParaAtualizar.Carencia__c = OpportunityPickListsValues.SEIS_PARCELAS;
             deveAtualizarOportunidade = true;
         } else {
