@@ -35,17 +35,42 @@ public class LimiteDeCreditoPosValorUseCaseTest {
         request2.Method__c = 'POST';
         request2.TimeOut__c = 20000;
         request2.Named_Credential__c = 'Vindi';
-
         requests.add(request2);
 
-        insert requests;
+        Request_Parameters__c request3 = new Request_Parameters__c();
+        request3.Name = 'PostAuthClearSaleBiometriaAPI';
+        request3.Endpoint__c = '/authentication/';
+        request3.Content_Type__c = 'Application/json';
+        request3.Method__c = 'POST';        
+        request3.TimeOut__c = 20000; 
+        request3.Named_Credential__c = 'ClearSaleBiometria';
+        requests.add(request3);
 
+        Request_Parameters__c request4 = new Request_Parameters__c();
+        request4.Name = 'PostBioLinkClearSaleBiometriaAPI';
+        request4.Endpoint__c = '/transaction/{id}/biometrics';
+        request4.Content_Type__c = 'Application/json';
+        request4.Method__c = 'POST';        
+        request4.TimeOut__c = 20000; 
+        request4.Named_Credential__c = 'ClearSaleBiometria';
+        requests.add(request4);
+
+        Request_Parameters__c request5 = new Request_Parameters__c();
+        request5.Name = 'PostTransactionClearSaleBiometriaAPI';
+        request5.Endpoint__c = '/transaction/';
+        request5.Content_Type__c = 'Application/json';
+        request5.Method__c = 'POST';        
+        request5.TimeOut__c = 20000; 
+        request5.Named_Credential__c = 'ClearSaleBiometria';
+        requests.add(request5);
+
+        insert requests;
     }
 
     @isTest 
     static void executarTeste(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, IgnorarAdimplenciaDoCartao__c, Biolink__c, Origem_da_Oportunidade__c, Amount, AccountId, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, Biolink__c, Origem_da_Oportunidade__c, Amount, AccountId, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -66,7 +91,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
-        oportunidadeLista[0].Amount = 850;
+        oportunidadeLista[0].Amount = 1200;
         oportunidadeMap.put(oportunidadeLista[0].Id, oportunidadeTeste);
 
         Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());      
@@ -74,11 +99,67 @@ public class LimiteDeCreditoPosValorUseCaseTest {
         Test.startTest();
             new LimiteDeCreditoPosValorUseCase(oportunidadeMap,oportunidadeLista).executar();
         Test.stopTest();
-
         List<Opportunity> oportunidadeListaResultado = [SELECT Id, Parecer_do_Analista__c FROM Opportunity];
-
         System.assertEquals(OpportunityPickListsValues.COM_PENDENCIAS, oportunidadeListaResultado[0].Parecer_do_Analista__c);
+    }
 
+    @isTest 
+    static void execultarBemMenorQueLimite(){
+
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
+        Opportunity oportunidadeTeste = new Opportunity();
+        oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
+        oportunidadeLista[0].Amount = 250;
+        oportunidadeMap.put(oportunidadeLista[0].Id, oportunidadeTeste);
+
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());      
+
+        Test.startTest();
+            new LimiteDeCreditoPosValorUseCase(oportunidadeMap,oportunidadeLista).executar();
+        Test.stopTest();
+        List<Opportunity> oportunidadeListaResultado = [SELECT Id, Carencia__c FROM Opportunity];
+        System.assertEquals(OpportunityPickListsValues.UMA_PARCELA, oportunidadeListaResultado[0].Carencia__c);
+    }
+
+    @isTest 
+    static void execultarPoucoMenorQueLimite(){
+
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
+        Opportunity oportunidadeTeste = new Opportunity();
+        oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
+        oportunidadeLista[0].Amount = 380;
+        oportunidadeMap.put(oportunidadeLista[0].Id, oportunidadeTeste);
+
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());      
+
+        Test.startTest();
+            new LimiteDeCreditoPosValorUseCase(oportunidadeMap,oportunidadeLista).executar();
+        Test.stopTest();
+        List<Opportunity> oportunidadeListaResultado = [SELECT Id, Carencia__c FROM Opportunity];
+        System.assertEquals(OpportunityPickListsValues.UMA_PARCELA, oportunidadeListaResultado[0].Carencia__c);
+    }
+
+    @isTest 
+    static void execultarPoucoMaiorQueLimite(){
+
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, AccountId, Origem_da_Oportunidade__c, Biolink__c, StageName, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
+        Opportunity oportunidadeTeste = new Opportunity();
+        oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
+        oportunidadeLista[0].Amount = 755;
+        oportunidadeLista[0].Forma_de_Pagamento__c = OpportunityPickListsValues.MENSAL;
+        oportunidadeLista[0].IgnorarAdimplenciaDoCartao__c = true;
+        oportunidadeMap.put(oportunidadeLista[0].Id, oportunidadeTeste);
+
+        Test.setMock(HttpCalloutMock.class, new MockHttpResponseGenerator());      
+
+        Test.startTest();
+            new LimiteDeCreditoPosValorUseCase(oportunidadeMap,oportunidadeLista).executar();
+        Test.stopTest();
+        List<Opportunity> oportunidadeListaResultado = [SELECT Id, Carencia__c FROM Opportunity];
+        System.assertEquals(OpportunityPickListsValues.TRES_PARCELAS, oportunidadeListaResultado[0].Carencia__c);
     }
 
     @isTest 
@@ -106,7 +187,7 @@ public class LimiteDeCreditoPosValorUseCaseTest {
     @isTest 
     static void executarPIXTeste(){
 
-        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, IgnorarAdimplenciaDoCartao__c, StageName, Biolink__c, Origem_da_Oportunidade__c, AccountId, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
+        List<Opportunity> oportunidadeLista = [SELECT Id, Amount, ContadorEnvioBiometriaFacialRetry__c,IgnorarAdimplenciaDoCartao__c, StageName, Biolink__c, Origem_da_Oportunidade__c, AccountId, Limite_de_Credito__c, Forma_de_Pagamento__c, IdVindiPerfilPagamento__c, Tipo_da_Oportunidade__c, Descricao_de_Pendencia__c, Parecer_do_Analista__c, Carencia__c, Recorrencia__c FROM Opportunity];
         Map<Id,Opportunity> oportunidadeMap = new Map<Id,Opportunity>();
         Opportunity oportunidadeTeste = new Opportunity();
         oportunidadeTeste.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
@@ -169,6 +250,20 @@ public class LimiteDeCreditoPosValorUseCaseTest {
                     res.setBody(JSON.serialize(PaymentProfileResponse));
                 }
                 
+            }
+            if(req.getEndpoint().contains('authentication')){
+                res.setStatusCode(200);
+                ClearSaleBiometriaCacheTokenManager.Resposta resposta = new ClearSaleBiometriaCacheTokenManager.Resposta();
+                resposta.token = '123456';
+                resposta.expiresInSeconds = 20000;
+                res.setBody(Json.serialize(resposta));
+            }
+            if(req.getEndpoint().contains('/biometrics')){
+                res.setBody('{"url": "teste.com"}');
+            }else {
+                if(req.getEndpoint().contains('/transaction/')){
+                    res.setBody('{"id": "asdas123asd"}');
+                }
             }
 
             return res;

@@ -43,6 +43,7 @@ public class OpportunityPickListsValues {
     public static final String UPGRADE_PLANO = 'Upgrade de Plano';
     public static final String ADESAO_DIARIAS = 'Adição de Diárias';
     public static final String ANTECIPACAO_RENOVACAO = 'Antecipação de renovação';
+    public static final String FUTURA = 'Futura';
     //Tipo da Oportunidade//
     
     //Tipo de Pendência//
@@ -94,4 +95,10 @@ public class OpportunityPickListsValues {
     public static final String MEDIA_PROBABILIDADE = 'Média probabilidade';
     public static final String ALTA_PROBABILIDADE = 'Alta probabilidade';
     //Score Biométrico
+
+    //Carencia
+    public static final String UMA_PARCELA = '1 parcela';
+    public static final String TRES_PARCELAS = '3 parcelas';
+    public static final String SEIS_PARCELAS = '6 parcelas';
+    //Carencia
 }

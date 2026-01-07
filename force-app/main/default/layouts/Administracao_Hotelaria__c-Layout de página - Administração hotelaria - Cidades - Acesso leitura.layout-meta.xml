@@ -31,6 +31,10 @@
                 <behavior>Readonly</behavior>
                 <field>Cidade_Omnibees__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CNPJ_do_Hotel_Omnibees__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -48,6 +52,10 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Id_da_cidade_Omnibees__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DataDaProspecaoDoNovoDestino__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>

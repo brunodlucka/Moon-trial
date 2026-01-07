@@ -151,6 +151,16 @@
                 <identifier>RecordNovo_Hotel__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DataAtivacaoProspeccao__c</fieldItem>
+                <identifier>RecordDataAtivacaoProspeccao__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-d4f97128-873d-4d3b-8067-55e6c793be0f</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -247,8 +257,28 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.DataAtivacaoProspeccao__c</fieldItem>
-                <identifier>RecordDataAtivacaoProspeccao__cField</identifier>
+                <fieldItem>Record.TiposDeEmpreendimentos__c</fieldItem>
+                <identifier>RecordTipo_de_empreendimentos_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CaracteristicasDoEmpreendimento__c</fieldItem>
+                <identifier>RecordCaracteresticasDoEmpreendimento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.LinkDoSiteDoEmpreendimento__c</fieldItem>
+                <identifier>RecordLinkDoSiteDoEmpreendimento_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5ba020c7-61c7-4698-b4f4-8f830c25ffeb</name>

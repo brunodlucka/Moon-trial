@@ -73,6 +73,18 @@
                 <behavior>Edit</behavior>
                 <field>HotelPetFriendly__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Novo_Hotel_Data_de_Inicio__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Novo_Hotel_Data_de_Fim__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Novo_Hotel__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -86,6 +98,10 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Id_do_hotel_Omnibees__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DataDaProspecaoDoNovoDestino__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
@@ -153,7 +169,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Amenidades__c</field>
+                <field>AmenidadesSimplificadas__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>

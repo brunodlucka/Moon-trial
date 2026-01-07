@@ -146,14 +146,24 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         public Integer Usage = 18;
         public Integer Quantity = 1;
-        public String ItemCode = '0000000';
-        public String CostingCode = '41000001';
+        public String ItemCode = obterItemCode();
+        public String CostingCode = obterCostingCode();
         public String AgreementNo;
         public String CostingCode2;
 
         public String BaseEntry { get; set; }
         public String BaseType { get; set; }
         public String BaseLine { get; set; }
+
+        public String obterItemCode() {
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+            return codeSAP.CartaPadraoItemCode__c;
+        }
+
+        public String obterCostingCode() {
+            ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
+            return codeSAP.CartaPadraoCostingCode__c;
+        }
     }
 
     public class CorpoDaResposta implements CorpoDaRespostaInterface {

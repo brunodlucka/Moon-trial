@@ -3,6 +3,10 @@
     <label>Limite de Crédito Padrão</label>
     <protected>false</protected>
     <values>
+        <field>AcrescimoDeLimite__c</field>
+        <value xsi:type="xsd:double">1.15</value>
+    </values>
+    <values>
         <field>LimiteDeCredito__c</field>
         <value xsi:type="xsd:string">{
     &quot;entre0e350.99&quot;: 0,

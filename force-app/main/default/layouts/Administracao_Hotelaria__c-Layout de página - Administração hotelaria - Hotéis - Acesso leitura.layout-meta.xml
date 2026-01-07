@@ -5,7 +5,6 @@
     <excludeButtons>Clone</excludeButtons>
     <excludeButtons>Delete</excludeButtons>
     <excludeButtons>Edit</excludeButtons>
-    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>Share</excludeButtons>
@@ -71,6 +70,18 @@
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>HotelPetFriendly__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Novo_Hotel_Data_de_Inicio__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Novo_Hotel_Data_de_Fim__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Novo_Hotel__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -147,8 +158,8 @@
                 <field>Descricao_do_hotel_Omnibees__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Amenidades__c</field>
+                <behavior>Edit</behavior>
+                <field>AmenidadesSimplificadas__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -222,7 +233,7 @@
         <fields>NAME</fields>
         <fields>DataDaVisita__c</fields>
         <fields>Observacoes__c</fields>
-        <relatedList>VisitasTecnicas__c.Hotel__c</relatedList>
+        <relatedList>ItensHotelaria__c.Hotel__c</relatedList>
         <sortField>DataDaVisita__c</sortField>
         <sortOrder>Desc</sortOrder>
     </relatedLists>
