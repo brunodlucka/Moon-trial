@@ -368,20 +368,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         else if(classificacaoMinima == 'Conforto Família'){
             return 4;
         }
-        else if(classificacaoMinima == 'Premium Duplo'){
+        else if(classificacaoMinima.toLowerCase().includes('premium')){
             return 5;
         }
-        else if(classificacaoMinima == 'Premium Família'){
+        else if(classificacaoMinima.toLowerCase().includes('black')){
             return 6;
         }
-        else if(classificacaoMinima == 'Black Duplo'){
-            return 7;
-        }
-        else if(classificacaoMinima == 'Black Família'){
-            return 8;
-        }
         else if(classificacaoMinima == 'Flex'){
-            return 9;
+            return 7;
         }
     }
 
