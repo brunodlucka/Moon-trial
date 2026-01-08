@@ -7,11 +7,9 @@ Impede o uso do cupom para produtos que não estejam inclusos no campo &quot;Pro
     <errorConditionFormula>NOT(CONTAINS( ((IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Tranquilidade Duplo&apos;), &apos;Tranquilidade Duplo&apos;, null)) &amp;
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Taxa de Adesão&apos;), &apos;Taxa de Adesão&apos;, null)) &amp;										
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Tranquilidade Família&apos;), &apos;Tranquilidade Família&apos;, null)) &amp;
-				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Black Duplo&apos;), &apos;Black Duplo&apos;, null)) &amp;
-				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Black Família&apos;), &apos;Black Família&apos;, null)) &amp;
+				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Black&apos;), &apos;Black&apos;, null)) &amp;
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Conforto Duplo&apos;), &apos;Conforto Duplo&apos;, null)) &amp;
 				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Conforto Família&apos;), &apos;Conforto Família&apos;, null)) &amp;
-				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Premium Duplo&apos;), &apos;Premium Duplo&apos;, null)) &amp;
-				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Premium Família&apos;), &apos;Premium Família&apos;, null))), SBQQ__ProductName__c))</errorConditionFormula>
+				(IF(INCLUDES(SBQQ__Quote__r.Cupom__r.ProdutosPermitidos__c, &apos;Premium&apos;), &apos;Premium Família&apos;, null))), SBQQ__ProductName__c))</errorConditionFormula>
     <errorMessage>O cupom escolhido é inválido para esse produto! Por favor, escolha outro cupom para prosseguir [VR01_QuoteLine]</errorMessage>
 </ValidationRule>
