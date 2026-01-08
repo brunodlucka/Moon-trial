@@ -1408,6 +1408,31 @@
                 <identifier>c_queryParametrizada3</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cardColor</name>
+                    <value>#0070D2</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>query</name>
+                    <value>SELECT SUM(SBQQ__Quantity__c) FROM SBQQ__Subscription__c WHERE SBQQ__Account__c = :RecordId AND Vigencia__c = &apos;Futura&apos; AND SBQQ__EndDate__c &gt;= TODAY</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>queryData</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>textColor</name>
+                    <value>#FFFFFF</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>titulo</name>
+                    <value>Diárias Futuras</value>
+                </componentInstanceProperties>
+                <componentName>queryParametrizada</componentName>
+                <identifier>c_queryParametrizada</identifier>
+            </componentInstance>
+        </itemInstances>
         <name>Facet-7ab1419f-2466-46f5-acae-e4c309e12c31</name>
         <type>Facet</type>
     </flexiPageRegions>

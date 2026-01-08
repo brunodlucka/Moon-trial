@@ -15,6 +15,9 @@
                         <valueListItems>
                             <value>Delete</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Clone</value>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -132,10 +135,34 @@
                 <identifier>RecordSBQQ_SubscriptionType_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.AssinaturaBonificada__c</fieldItem>
+                <identifier>RecordAssinaturaBonificada_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-b21d8efa-6d50-4e08-a93f-291c17a126e3</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>conditionalFormatRuleset</name>
+                    <value>FarolVigencia</value>
+                </fieldInstanceProperties>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Vigencia__c</fieldItem>
+                <identifier>RecordVigencia_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -204,16 +231,6 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.DiariasNaoUtilizadas__c</fieldItem>
                 <identifier>RecordDiariasNaoUtilizadas_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.AssinaturaBonificada__c</fieldItem>
-                <identifier>RecordAssinaturaBonificada_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-6aa792c8-35a5-4aee-bfdb-51ccbe5934e6</name>
@@ -745,7 +762,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>SDGConfiguration</name>
-                    <value>CustomObject:Extrato de diárias da Assinatura</value>
+                    <value>Relationship</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>SDGTag</name>
@@ -814,6 +831,10 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>tabs</name>
                     <value>maintabs</value>
                 </componentInstanceProperties>
@@ -860,11 +881,11 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>query</name>
-                    <value>SELECT COUNT() FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND Status = &apos;Disponível&apos;</value>
+                    <value>SELECT COUNT() FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND Status = &apos;Disponível&apos; AND AtivoFuturo__c = false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>queryData</name>
-                    <value>SELECT Data_Validade_Fim__c FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND Status = &apos;Disponível&apos;</value>
+                    <value>SELECT Data_Validade_Fim__c FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND Status = &apos;Disponível&apos; AND AtivoFuturo__c = false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>textColor</name>
@@ -902,6 +923,31 @@
                 </componentInstanceProperties>
                 <componentName>queryParametrizada</componentName>
                 <identifier>c_queryParametrizada3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cardColor</name>
+                    <value>#0070D2</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>query</name>
+                    <value>SELECT COUNT() FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND AtivoFuturo__c = true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>queryData</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>textColor</name>
+                    <value>#FFFFFF</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>titulo</name>
+                    <value>Diárias Futuras</value>
+                </componentInstanceProperties>
+                <componentName>queryParametrizada</componentName>
+                <identifier>c_queryParametrizada</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-095bdf2f-f8be-4485-b4b8-1dd8ee6604ac</name>
