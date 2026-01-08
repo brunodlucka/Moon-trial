@@ -4,7 +4,7 @@
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
         <locationX>578</locationX>
-        <locationY>890</locationY>
+        <locationY>1574</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -29,7 +29,7 @@
         <name>Obter_assinaturas_com_ciclos_restantes_Vindi</name>
         <label>Obter assinaturas com ciclos restantes Vindi</label>
         <locationX>842</locationX>
-        <locationY>674</locationY>
+        <locationY>1358</locationY>
         <actionName>ObterAssinaturaIdsVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -39,7 +39,7 @@
         <inputParameters>
             <name>subscriptions</name>
             <value>
-                <elementReference>Obter_assinaturas_ativas</elementReference>
+                <elementReference>AssinaturasAtivas</elementReference>
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
@@ -51,6 +51,38 @@
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>AtribuiAssinaturasNaLista</name>
+        <label>Atribui assinaturas na lista</label>
+        <locationX>1280</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>AssinaturasAtivas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>PercorreLista</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>PercorreLista</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuiAssinaturasNaListaAdicao</name>
+        <label>Atribui assinaturas na lista</label>
+        <locationX>712</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>AssinaturasAtivas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>PercorreListaAdicao</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>PercorreListaAdicao</targetReference>
+        </connector>
+    </assignments>
     <choices>
         <name>AlterarDiarias</name>
         <choiceText>Alterar Diárias (Adicionar ou Remover)</choiceText>
@@ -70,7 +102,7 @@
         <name>A_colecao_de_assinaturas_possui_registros</name>
         <label>A coleção de assinaturas possui registros?</label>
         <locationX>842</locationX>
-        <locationY>782</locationY>
+        <locationY>1466</locationY>
         <defaultConnector>
             <targetReference>Fechar_caso_2</targetReference>
         </defaultConnector>
@@ -95,7 +127,7 @@
         <name>decisao_Perfil_Vendedor</name>
         <label>Perfil vendedor?</label>
         <locationX>578</locationX>
-        <locationY>998</locationY>
+        <locationY>1682</locationY>
         <defaultConnector>
             <targetReference>Lista_de_assinaturas</targetReference>
         </defaultConnector>
@@ -127,7 +159,7 @@
         <name>DiariasFuturasUtilizadas</name>
         <label>Diárias futuras utilizadas?</label>
         <locationX>446</locationX>
-        <locationY>566</locationY>
+        <locationY>1250</locationY>
         <defaultConnector>
             <targetReference>Obter_assinaturas_com_ciclos_restantes_Vindi</targetReference>
         </defaultConnector>
@@ -149,10 +181,67 @@
         </rules>
     </decisions>
     <decisions>
+        <name>DiariasNaoUtilizadasMaior0</name>
+        <label>Diárias não utilizadas &gt; 0 ?</label>
+        <locationX>1412</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>PercorreLista</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Menor</defaultConnectorLabel>
+        <rules>
+            <name>Maior</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PercorreLista.DiariasNaoUtilizadas__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuiAssinaturasNaLista</targetReference>
+            </connector>
+            <label>Maior</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>EhUmaAdicao</name>
+        <label>É uma adição?</label>
+        <locationX>908</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>PercorreLista</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>SimAdicao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_assinaturas_ativas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Obter_caso.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adição de diárias</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PercorreListaAdicao</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
         <locationX>908</locationX>
-        <locationY>350</locationY>
+        <locationY>1034</locationY>
         <defaultConnector>
             <targetReference>Fechar_caso</targetReference>
         </defaultConnector>
@@ -161,7 +250,7 @@
             <name>Sim_existem_assinaturas_elegiveis</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Obter_assinaturas_ativas</leftValueReference>
+                <leftValueReference>AssinaturasAtivas</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -177,7 +266,7 @@
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
         <locationX>578</locationX>
-        <locationY>1298</locationY>
+        <locationY>1982</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Alteracao_de_diarias</name>
@@ -224,7 +313,10 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
-    <description>17/12/2025 - Heitor Bresola
+    <description>08/01/2026 - Otavio Passarelli
+Ajuste para que &quot;Adições de diárias&quot; possam ser feitas mesmo caso o cliente não possua diárias disponíveis, as demais manutenções permanecem sem alterações [US 9090].
+
+17/12/2025 - Heitor Bresola
 Incluído validação se o tipo de perfil que está executando o fluxo é de vendas. [US 10083]
 
 10/07/2024 - Junior Zandrowski
@@ -242,6 +334,34 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
     </formulas>
     <interviewLabel>Caso - Manutenção de Assinatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Manutenção de Assinatura v3</label>
+    <loops>
+        <name>PercorreLista</name>
+        <label>Percorre lista</label>
+        <locationX>1192</locationX>
+        <locationY>458</locationY>
+        <collectionReference>Obter_assinaturas_ativas</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>DiariasNaoUtilizadasMaior0</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>PercorreListaAdicao</name>
+        <label>Percorre lista Adição</label>
+        <locationX>624</locationX>
+        <locationY>458</locationY>
+        <collectionReference>Obter_assinaturas_ativas</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>AtribuiAssinaturasNaListaAdicao</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -268,7 +388,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Existem_assinaturas_elegiveis</targetReference>
+            <targetReference>EhUmaAdicao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -290,13 +410,6 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Ativo</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DiariasNaoUtilizadas__c</field>
-            <operator>GreaterThan</operator>
-            <value>
-                <numberValue>0.0</numberValue>
             </value>
         </filters>
         <filters>
@@ -349,7 +462,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>ObterAtivosFuturos</name>
         <label>Obter ativos futuros</label>
         <locationX>446</locationX>
-        <locationY>458</locationY>
+        <locationY>1142</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>DiariasFuturasUtilizadas</targetReference>
@@ -405,7 +518,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Fechar_caso</name>
         <label>Fechar caso</label>
         <locationX>1370</locationX>
-        <locationY>458</locationY>
+        <locationY>1142</locationY>
         <connector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
         </connector>
@@ -435,7 +548,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Fechar_caso_2</name>
         <label>Fechar caso</label>
         <locationX>1106</locationX>
-        <locationY>890</locationY>
+        <locationY>1574</locationY>
         <connector>
             <targetReference>Nao_existem_assinaturas_elegiveis</targetReference>
         </connector>
@@ -465,7 +578,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>FecharCaso2</name>
         <label>Fechar caso</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>1358</locationY>
         <connector>
             <targetReference>TelaManutencaoBloqueada</targetReference>
         </connector>
@@ -496,7 +609,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Lista_de_assinaturas</name>
         <label>Lista de assinaturas</label>
         <locationX>666</locationX>
-        <locationY>1106</locationY>
+        <locationY>1790</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -564,7 +677,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
         <locationX>1106</locationX>
-        <locationY>998</locationY>
+        <locationY>1682</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -581,7 +694,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
         <locationX>1370</locationX>
-        <locationY>566</locationY>
+        <locationY>1250</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -598,7 +711,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>TelaManutencaoBloqueada</name>
         <label>Tela manutenção bloqueada</label>
         <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationY>1466</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -622,7 +735,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Subflow_Alteracao_de_diarias</name>
         <label>Subflow - Alteração de diárias</label>
         <locationX>314</locationX>
-        <locationY>1406</locationY>
+        <locationY>2090</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -660,7 +773,7 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         <name>Subflow_Alteracao_de_plano</name>
         <label>Subflow - Alteração de plano</label>
         <locationX>578</locationX>
-        <locationY>1406</locationY>
+        <locationY>2090</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -688,6 +801,14 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
         </inputAssignments>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </subflows>
+    <variables>
+        <name>AssinaturasAtivas</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
     <variables>
         <name>Cliente_adimplente</name>
         <dataType>Boolean</dataType>
