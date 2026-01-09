@@ -124,7 +124,10 @@
             <label>Upgrade de plano</label>
         </rules>
     </decisions>
-    <description>02/04/2024 - Leonardo Barão
+    <description>08/01/2026 - Otavio Passarelli
+Ajuste para não exibir os produtos Premium (Product Code &quot;PREMIUMDUPLO&quot;) e Black (Product Code &quot;BLACKDUPLO&quot;) duplicados no componente de tela, de modo a atender a nova migração de produtos [US 10342]. 
+
+02/04/2024 - Leonardo Barão
 Enviando o registro completo da assinatura selecionada e do PricebookEntry selecionado (novo plano) para o subflow de Downgrade.
 
 28/03/2024 - Leonardo Barão
@@ -276,6 +279,20 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção do pro
                 <booleanValue>false</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>PREMIUMDUPLO</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>BLACKDUPLO</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>PricebookEntry</object>
         <sortField>Ordem_de_Classificacao__c</sortField>
@@ -325,6 +342,20 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção do pro
             <operator>IsNull</operator>
             <value>
                 <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>PREMIUMDUPLO</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>BLACKDUPLO</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
