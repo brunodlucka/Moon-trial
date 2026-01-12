@@ -5,20 +5,8 @@
         <name>ApexClass</name>
     </types>
     <types>
-        <members>Cupom__c.ProdutosPermitidos__c</members>
-        <name>CustomField</name>
-    </types>
-    <types>
-        <members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</members>
+        <members>ComunidadeScreenFlowAdicaoDeDiarias</members>
         <name>Flow</name>
-    </types>
-    <types>
-        <members>formularioDePesquisaOmnibees</members>
-        <name>LightningComponentBundle</name>
-    </types>
-    <types>
-        <members>SBQQ__QuoteLine__c.VR01_QuoteLine_CupomInvalido</members>
-        <name>ValidationRule</name>
     </types>
     <version>63.0</version>
 </Package>
