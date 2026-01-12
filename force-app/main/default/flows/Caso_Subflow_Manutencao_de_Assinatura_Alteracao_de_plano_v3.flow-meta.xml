@@ -125,7 +125,7 @@
         </rules>
     </decisions>
     <description>08/01/2026 - Otavio Passarelli
-Ajuste para não exibir os produtos Premium (Product Code &quot;PREMIUMDUPLO&quot;) e Black (Product Code &quot;BLACKDUPLO&quot;) duplicados no componente de tela, de modo a atender a nova migração de produtos [US 10342]. 
+ Ajuste para não exibir os produtos Premium (Product Code &quot;PREMIUMDUPLO&quot;) e Black (Product Code &quot;BLACKDUPLO&quot;) duplicados no componente de tela, de modo a atender a nova migração de produtos [US 10342]. 
 
 02/04/2024 - Leonardo Barão
 Enviando o registro completo da assinatura selecionada e do PricebookEntry selecionado (novo plano) para o subflow de Downgrade.
