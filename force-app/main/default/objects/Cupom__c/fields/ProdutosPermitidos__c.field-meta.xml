@@ -13,14 +13,9 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Black Duplo</fullName>
+                <fullName>Black</fullName>
                 <default>false</default>
-                <label>Black Duplo</label>
-            </value>
-            <value>
-                <fullName>Black Família</fullName>
-                <default>false</default>
-                <label>Black Família</label>
+                <label>Black</label>
             </value>
             <value>
                 <fullName>Conforto Duplo</fullName>
@@ -33,14 +28,9 @@
                 <label>Conforto Família</label>
             </value>
             <value>
-                <fullName>Premium Duplo</fullName>
+                <fullName>Premium</fullName>
                 <default>false</default>
-                <label>Premium Duplo</label>
-            </value>
-            <value>
-                <fullName>Premium Família</fullName>
-                <default>false</default>
-                <label>Premium Família</label>
+                <label>Premium</label>
             </value>
             <value>
                 <fullName>Tranquilidade Duplo</fullName>
@@ -56,6 +46,30 @@
                 <fullName>Taxa de Adesão</fullName>
                 <default>false</default>
                 <label>Taxa de Adesão</label>
+            </value>
+            <value>
+                <fullName>Black Duplo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Black Duplo</label>
+            </value>
+            <value>
+                <fullName>Black Família</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Black Família</label>
+            </value>
+            <value>
+                <fullName>Premium Duplo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Premium Duplo</label>
+            </value>
+            <value>
+                <fullName>Premium Família</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Premium Família</label>
             </value>
         </valueSetDefinition>
     </valueSet>
