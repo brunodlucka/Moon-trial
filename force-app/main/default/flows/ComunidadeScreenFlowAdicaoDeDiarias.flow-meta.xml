@@ -18,7 +18,6 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>var_ClienteAdimplente_acao_ExecutarAdicaoDeDiarias</assignToReference>
             <name>isAdimplente</name>
@@ -72,14 +71,12 @@
             </value>
         </inputParameters>
         <nameSegment>AdicaoDiariasCommunityController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>var_HouveFalhaApex_acao_ExecutarAdicaoDeDiarias</assignToReference>
             <name>falhou</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <description>Atribuição para transformar os valores da multi-picklist &quot;Produtos Permitidos&quot; do Cupom em um único texto para ser utilizado na validação do cupom</description>
         <name>AtribuiProdutosPermitidos</name>
@@ -261,7 +258,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>27/11/2025 - Otavio Passarelli
+    <description>12/01/2026 - Otavio Passarelli 
+Ajuste para novos nomes dos planos Black e Premium [US 10342]
+
+27/11/2025 - Otavio Passarelli
 Ajuste para inclusão e validação de cupom de desconto [US 9087].
 
 21/03/2025 - Otavio Passarelli
@@ -386,7 +386,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <connector>
             <targetReference>tela_SelecionePlano</targetReference>
         </connector>
-        <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
+        <filterLogic>1 AND 2 AND (3 OR 4 OR 5 OR 6)</filterLogic>
         <filters>
             <field>Pricebook2Id</field>
             <operator>EqualTo</operator>
@@ -413,6 +413,20 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <operator>Contains</operator>
             <value>
                 <stringValue>Família</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>BLACKFAMILIA</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>PREMIUMFAMILIA</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -543,14 +557,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_AssinaturaDeAdicaoCriada_tela_AssinaturaDeAdicaoCriada</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;Sua solicitação foi concluída com sucesso e suas diárias já estão disponíveis para utilização.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -567,14 +573,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ClienteInadimplente_tela_ClienteInadimplente</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Clique aqui para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -595,14 +593,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ConfimeAdicao_tela_ConfimeAdicao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Para concluir sua compra, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Confirmar.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -624,14 +614,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ConfiraOsValores_tela_ConfiraOsValores</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>tela_ConfiraOsValores_Section1</name>
@@ -643,14 +625,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_Plano_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -667,14 +641,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_QuantidadeDeDiarias_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -691,14 +657,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_Ciclos_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Ciclos:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;0/12&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -710,14 +668,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>tela_ConfiraOsValores_Section2</name>
@@ -729,14 +679,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_ValorTotal_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!formula_ValorTotal}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -753,14 +695,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_ValorMensal_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!formula_ValorMensal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -780,14 +714,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -799,14 +725,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -824,14 +742,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_HaOportunidadesEmAnaliseDeCredito_tela_HaOportunidadesEmAnaliseDeCredito</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe alguma outra solicitação em análise. Em breve entraremos em contato.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -869,14 +779,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_IndiqueQuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Indique a quantidade de diárias que você deseja adicionar:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 4 e 30&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
@@ -888,14 +790,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 4 e 30.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= 4 &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &lt;= 30 &amp;&amp; FLOOR({!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}) = {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}</formulaExpression>
@@ -922,14 +816,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -947,14 +833,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_OcorreuFalhaNaExecucao_tela_OcorreuFalhaNaExecucao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Não foi possível concluir sua solicitação. Por favor, tente novamente mais tarde. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Caso o problema persista, entre em contato nossa central de atendimento, no telefone 0800-610-3311.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -971,14 +849,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_OportunidadeDeAdicaoCriada_tela_OportunidadeDeAdicaoCriada</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -999,14 +869,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_SelecionePlano_tela_SelecionePlano</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Selecione abaixo o plano para o qual você&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt; deseja adicionar diárias.  Depois, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>tabela_Planos_tela_SelecionePlano</name>
@@ -1055,14 +917,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1084,14 +938,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>MensagemAceiteCupom</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;A sua contratação será validada conforme regras estabelecidas.&amp;nbsp;&lt;/em&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;Ao avançar, você declara estar ciente das condições do regulamento da promoção &quot;&lt;/em&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;&lt;em&gt;{!CupomDeDesconto}&lt;/em&gt;&lt;/strong&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;”, disponível aqui: &lt;/em&gt;&lt;a href=&quot;{!$Label.UrlPromocaoCupom}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;em&gt;https://www.viagensmontreal.com/regulamentos&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1114,14 +960,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>MenssagemCupomInvalido</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O cupom utilizado é inválido ou não existe. Por favor, verifique a ortografia ou prossiga sem utilizar cupom.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
