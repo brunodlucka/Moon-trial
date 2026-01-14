@@ -261,19 +261,14 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             }
         });
     }
-    convertDateIsoToOnlyDate(dataIso) {
-        const dateFormated = dataIso.toISOString().split('T')[0];
-        return dateFormated;
-    }
     botaoConfirmarQuartosClick() {
         if (this.validarFormulario()) {
-                const dataCheckin = this.convertDateIsoToOnlyDate(this.checkin);
                 consultaCarencia({
                     entrada: {
                         idDoCaso: this.idDoCaso,
                         quantidadeDeQuartos: this.quantidadeDeQuartos(),
                         hospedesDosQuartos: this.hospedes,
-                        dataDeCheckIn: dataCheckin,
+                        dataDeCheckIn: this.checkin,
                         quartosSelecionados: this.quartosEscolhidos,
                     }
                 }

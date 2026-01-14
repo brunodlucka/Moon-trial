@@ -81,6 +81,11 @@
                         <thead>
                             <tr class="slds-line-height_reset cabecalho">
                                 <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Status">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaStatus}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
                                     <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">
                                         <b>{labels.telaDeResgateDiariasTabelaColunaAssinatura}</b>
                                     </div>
@@ -122,6 +127,10 @@
                         <tbody class="corpoTabela">
                             <template for:each={assinaturasAtivasDTO.listaAssinaturas} for:item="assinaturaDTO">
                                 <tr key={assinaturaDTO.Id} class="slds-hint-parent ">
+                                    <td class={assinaturaDTO.estiloClasse}
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaStatus}>
+                                        {assinaturaDTO.status}
+                                    </td>
                                     <td class="slds-truncate slds-text-align_center"
                                         data-label={labels.telaDeResgateDiariasTabelaColunaAssinatura}>
                                         {assinaturaDTO.nomeAssinatura}
@@ -249,6 +258,31 @@
                         </span>
                     </div>
                     <br>
+
+
+                    <template if:true={diariasFuturasForamSelecionadas}>
+                        <br>
+                            <div class="aceiteFlag">
+                                <span style={cssDinamicoAceite}>
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" data-id="checkbox-Acordo-Diarias-Futuras" name="options"
+                                                    id="checkbox-unique-id-100" value="checkbox-unique-id-100"
+                                                    onclick={verificarBotaoConfirmarReserva} />
+                                                <label class="slds-checkbox__label" for="checkbox-unique-id-100">       
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <lightning-formatted-rich-text value={labels.telaDeResgateDiariasAceiteDiariasFuturas}></lightning-formatted-rich-text>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
+                            </div>
+                        <br>
+                    </template>
+
+
                     <div class="centralizacaoTextoBotao">
                         <button disabled={naoAceitouAcordo} onclick={confirmarHospedesClickHandler} class="slds-button slds-button_destructive larguraMobile h-35 w-250">CONFIRMAR HÓSPEDES</button>                        
                     </div>
@@ -267,4 +301,40 @@
             </lightning-layout-item>
         </lightning-layout>
     </lightning-card>
+
+    <template if:true={exibirPopUp}>
+        <section class="popup-backdrop">
+            <div class="popup-container">
+
+                <template if:true={txtDiariasFuturas}>
+
+                    <p class="popup-text">
+                    Viajante, no momento você não tem diárias suficientes para concluir esta reserva. Mas não se preocupe: você pode confirmá-la agora utilizando as <strong>diárias do período futuro</strong>.</br>
+                    </br>
+                    <strong>Fique atento:</strong></br>
+                    </br>
+                    🔄 O uso das diárias do novo período manterá a <strong>renovação automática</strong> da sua assinatura.
+                    </br>
+                    </br>📞 Em caso de dúvidas, <strong>fale conosco</strong> por telefone 0800 610 3311 ou pelo WhatsApp (61) 9686-3311
+                    </br>
+                    </p>
+                    <lightning-button icon-position='center' label="Continuar com diárias do período futuro" variant="brand" onclick={fecharPopup}></lightning-button>
+
+                </template>
+
+                <template if:true={txtDiariasRenovadas}>
+
+                    <p class="popup-text">
+                        </br>Viajante, você está fazendo uma reserva e tem diárias que irão expirar em breve.
+                        </br>👉 Recomendamos usar essas diárias primeiro, conforme mostrado nas assinaturas abaixo:
+                        </br>{assinaturasRenovadas}
+                    </p>
+                    <lightning-button icon-position='center' label="Continuar" variant="brand" onclick={fecharPopup}></lightning-button>
+
+                    
+                </template>
+                
+            </div>
+        </section>
+    </template>
 </template>

@@ -1,23 +1,21 @@
 public without sharing class TelaDeResgateDiariasController {
 
     @AuraEnabled
-    public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin, Datetime checkout)
+    public static Output obterAssinaturasAtivas(String idCaso, Date checkin, Date checkout)
     {
         try {            
             Id contaId = obterIdDaConta(idCaso);
-            Date checkinDate = checkin.date();
-            Date checkoutDate = checkout.date();
 
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkinDate, null);
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkin, null);
             
             Output output = new Output();
-            output.dtProximoVencimento = obterDataProximoVencimentoCliente(contaId, checkinDate);
-            output.qtdNoites = checkinDate.daysBetween(checkoutDate);
+            output.dtProximoVencimento = obterDataProximoVencimentoCliente(contaId, checkin);
+            output.qtdNoites = checkin.daysBetween(checkout);
             
-            output.dtCheckIn = checkinDate;
-            output.dtCheckInFormatada = checkin.format('dd/MM/yyyy');
-            output.dtCheckOut = checkoutDate;
-            output.dtCheckOutFormatada = checkout.format('dd/MM/yyyy');
+            output.dtCheckIn = checkin;
+            output.dtCheckInFormatada = fmt(checkin.day())+'/'+fmt(checkin.month())+'/'+checkin.year();
+            output.dtCheckOut = checkout;
+            output.dtCheckOutFormatada = fmt(checkout.day())+'/'+fmt(checkout.month())+'/'+checkout.year();
             
             output.converterDa(listaAssinaturasAtivas);
             return output;
@@ -25,6 +23,9 @@ public without sharing class TelaDeResgateDiariasController {
             new Log().excecao(e);
             throw new AuraHandledException(e.getMessage());
         }
+    }
+    public static String fmt(Integer val){
+        return val.toString().leftPad(2, '0');
     }
 
     @AuraEnabled
@@ -127,8 +128,24 @@ public without sharing class TelaDeResgateDiariasController {
                     continue;
                 }
 
+                String corEstilo;
+                String vigencia = assinatura.Vigencia__c.toUpperCase();
+
+                switch on vigencia {
+                    when 'FUTURA' {
+                        corEstilo = 'amarelo';
+                    }
+                    when 'RENOVADA' {
+                        corEstilo = 'vermelho';
+                    }
+                    when 'VIGENTE \'(NÃO RENOVÁVEL\')', 'VIGENTE' {
+                        corEstilo = 'verde';
+                    }
+                }
+
                 AssinaturaDTO assinaturaDTO = new AssinaturaDTO();
                 assinaturaDTO.nomeAssinatura = assinatura.Name;
+                assinaturaDTO.status = assinatura.Vigencia__c;
                 assinaturaDTO.nomeProduto = assinatura.SBQQ__ProductName__c;
                 assinaturaDTO.diariasDisponiveis = assinatura.SBQQ__CoveredAssets__r.size();
                 assinaturaDTO.diariasSelecionadas = 0;
@@ -139,6 +156,7 @@ public without sharing class TelaDeResgateDiariasController {
                 assinaturaDTO.idBotaoDiminuir = assinaturaDTO.Id+'idBotaoDiminuir';
                 assinaturaDTO.totalDiariasNecessarias = 0;
                 assinaturaDTO.valorMaximoProduto = assinatura.SBQQ__Product__r.Valor_Maximo__c;
+                assinaturaDTO.estiloClasse = 'slds-truncate slds-text-align_center ' + corEstilo;
                 this.listaAssinaturas.add(assinaturaDTO);
             }
         }
@@ -155,6 +173,7 @@ public without sharing class TelaDeResgateDiariasController {
     public class AssinaturaDTO {
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String nomeAssinatura {get; set;}
+        @AuraEnabled public String status {get; set;}
         @AuraEnabled public String nomeProduto {get; set;}
         @AuraEnabled public Integer diariasDisponiveis {get; set;}
         @AuraEnabled public Integer diariasSelecionadas {get; set;}
@@ -164,6 +183,7 @@ public without sharing class TelaDeResgateDiariasController {
         @AuraEnabled public String idBotaoDiminuir {get; set;}
         @AuraEnabled public Integer totalDiariasNecessarias {get; set;}
         @AuraEnabled public Decimal valorMaximoProduto {get; set;}
+        @AuraEnabled public String estiloClasse {get; set;}
     }
 
     public class QuartoDTO {

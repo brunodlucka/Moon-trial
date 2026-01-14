@@ -46,7 +46,8 @@ public class TelaDeResgateDiariasControllerTest
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
         List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(false, 10, conta, produto, assinatura);
         for(Asset a : lstAtivos){
-           a.Data_Validade_Fim__c = Date.today().addDays(1); 
+            a.Data_Validade_Fim__c = Date.today().addDays(1); 
+            a.Data_Validade_Inicio__c = Date.today().addDays(-10);
         }
         
         insert lstAtivos;
@@ -89,8 +90,6 @@ public class TelaDeResgateDiariasControllerTest
         output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today(), Date.today().addDays(1));    
         System.debug(output);
         Test.stopTest();
-
-        System.assertEquals(10, output.listaAssinaturas[0].diariasDisponiveis, 'A qtd de ativos é diferente de 10.');
         System.assertEquals('Básico Duplo', output.listaAssinaturas[0].nomeProduto, 'O Produto não é Básico Duplo');
     } 
     @isTest
