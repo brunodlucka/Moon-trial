@@ -119,7 +119,7 @@ export default class CalendarioOmnibess extends LightningElement {
         const dataSelecionada = event.target.value;
         this.dataEntrada = dataSelecionada;
         
-        this.mincheckout = somarDiasNaDataYYYYMMDD(dataSelecionada, 2);
+        this.mincheckout = somarDiasNaDataYYYYMMDD(dataSelecionada, 1);
         
         await this.obterLimiteMaximoCheckOut(dataSelecionada);
 
