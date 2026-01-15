@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CongelamentoVendas</fullName>
+    <active>true</active>
+    <description>Junior Zandrowski 01/2026 - US 9400</description>
+    <label>Congelamento Vendas</label>
+</RecordType>

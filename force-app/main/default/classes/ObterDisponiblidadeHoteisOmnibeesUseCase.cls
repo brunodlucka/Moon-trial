@@ -1,6 +1,7 @@
 public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     private IDisponibilidadeHoteisOmnibeesCallOut obterDisponibilidaDeHoteisOmnibees;
     private AdministracaoHotelariaRepository admHotelariaRepo;
+    private Integer quantidadeHoteisBloqueados = 0;
 
     public ObterDisponiblidadeHoteisOmnibeesUseCase(IDisponibilidadeHoteisOmnibeesCallOut obterDisponibilidaDeHoteisOmnibees, AdministracaoHotelariaRepository admHotelariaRepo) {
         this.obterDisponibilidaDeHoteisOmnibees = obterDisponibilidaDeHoteisOmnibees;
@@ -32,6 +33,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
 
+        if(this.quantidadeHoteisBloqueados > 0){
+            resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos - this.quantidadeHoteisBloqueados;
+        }
+
         new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada, requisicao.getDataDeCheckIn()).iniciar();
 
         resposta.detalhesDosHoteis = detalhesDosHoteis;
@@ -49,12 +54,13 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         Integer qntDias = obterQuantidadeDeDias(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
 
-        List<AdministracaoHotelariaWrapper> hoteisWrapper = encapsularHoteis(hoteis);
+        List<AdministracaoHotelariaWrapper> hoteisWrapper = encapsularHoteis(hoteis, requisicao);
         MapaDeHoteisPorCodigo hoteisPorCodigo = criarMapaDeHoteisPorCodigo(hoteisWrapper);
         List<DetalhesDoHotel> detalhesDosHoteis = new List<DetalhesDoHotel>();
 
         for (IEstadiaEmQuarto estadiaEmQuarto : estadiaEmQuartos) {
             AdministracaoHotelariaWrapper hotelWrapper = hoteisPorCodigo.obterPor(estadiaEmQuarto);
+            if(hotelWrapper == null) continue;
             PlanoHotel plano = new PlanoHotel(requisicao.getTemPlanoDuplo(), mapProdutos, qntDias, 
                                               estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode());
             detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, plano));
@@ -124,11 +130,41 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         return amenidadesDosQuartos;
     }
 
-    private List<AdministracaoHotelariaWrapper> encapsularHoteis(List<Administracao_Hotelaria__c> hoteis) {
+    private List<AdministracaoHotelariaWrapper> encapsularHoteis(List<Administracao_Hotelaria__c> hoteis, IRequisicao requisicao) {
         List<AdministracaoHotelariaWrapper> hoteisWrapper = new List<AdministracaoHotelariaWrapper>();
 
+        Boolean hotelUnico = (hoteis.size() == 1);
+        Date checkIn       = requisicao.getDataDeCheckIn();
+        Date checkOut      = requisicao.getDataDeCheckOut();
+
         for(Administracao_Hotelaria__c hotel : hoteis) {
-            AdministracaoHotelariaWrapper hotelWrapper = new AdministracaoHotelariaWrapper(hotel);
+
+            Boolean bloquearHotel = false;
+            Boolean sairDoLoop = false;
+
+            for (ItensHotelaria__c congelamento : hotel.Visitas_tecnicas__r) {
+
+                Date dataInicio  = congelamento.DataDeInicio__c;
+                Date dataFim     = congelamento.DataFim__c;
+
+                Boolean existeConflito = (checkIn <= dataFim) && (checkOut >= dataInicio);
+
+                if (existeConflito) {
+
+                    if(!hotelUnico){
+                        sairDoLoop = true;
+                    }else {
+                        bloquearHotel = true;
+                    }
+                }
+            }
+
+            if(sairDoLoop){
+                this.quantidadeHoteisBloqueados = this.quantidadeHoteisBloqueados + 1;
+                continue; 
+            } 
+
+            AdministracaoHotelariaWrapper hotelWrapper = new AdministracaoHotelariaWrapper(hotel, bloquearHotel);
             hoteisWrapper.add(hotelWrapper);
         }
 
@@ -341,6 +377,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             this.admHotelaria = admHotelaria;
             this.estadiaEmQuarto = estadiaEmQuarto;
             this.plano = plano;
+        }
+
+        public Boolean obterHotelBloqueado() {
+            return this.admHotelaria.obterHotelBloqueado();
         }
 
         public List<IRoomType> obterRoomTypes(){
