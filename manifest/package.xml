@@ -21,6 +21,7 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
 		<members>PaginaDeRegistroCongelamentoVendasGeral</members>
 		<name>FlexiPage</name>
 	</types>
@@ -52,5 +53,5 @@
 		<members>congelamentosAtivosNaoEncontrados</members>
 		<name>StaticResource</name>
 	</types>
-	<version>66.0</version>
+	<version>65.0</version>
 </Package>
