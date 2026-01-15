@@ -181,9 +181,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
             let textoQuartos;
             let styleTextoQuartos;
 
-            console.log('[listarHoteisOmnibees] hotel --> ' + hotel);
-            console.log('[listarHoteisOmnibees] hotel.hotelBloqueado --> ' + hotel.hotelBloqueado);
-
             if(hotel.hotelBloqueado){
                 this.bloquearVerQuartos = true;
                 iconeCama = iconeCamaVermelho;
@@ -216,7 +213,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
                     }
                 }
             }
-            
+
             // rating
             let star1 = 1 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
             let star2 = 2 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';

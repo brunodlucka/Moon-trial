@@ -468,10 +468,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 this.carregandoHoteis = false;
                 return;
             }
-
-            console.log('[formularioDePesquisaOmnibees] result.hoteis --> ' + result.hoteis);
-            console.log('[listarHoteisOmnibees] result.hoteis[0] --> ' + result.hoteis[0]);
-            console.log('[listarHoteisOmnibees] result.hoteis[0].hotelBloqueado --> ' + result.hoteis[0].hotelBloqueado);
             
             if(this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite &&
                 ((result.hoteis.length === 1 && result.hoteis[0].hotelBloqueado) || (result.hoteis.length === 0))){
