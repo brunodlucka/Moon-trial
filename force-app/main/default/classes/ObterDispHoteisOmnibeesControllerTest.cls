@@ -258,8 +258,8 @@ public class ObterDispHoteisOmnibeesControllerTest {
             requisicao.codigoDoHotel = codigo;
         }
 
-        requisicao.dataDeCheckIn = String.valueOf(Date.today());
-        requisicao.dataDeCheckOut = String.valueOf(Date.today().addDays(10));
+        requisicao.dataDeCheckIn = Date.today();
+        requisicao.dataDeCheckOut = Date.today().addDays(10);
 
         ObterDispHoteisOmnibeesController.Quarto quarto = new ObterDispHoteisOmnibeesController.Quarto();
         quarto.adultos = 2;

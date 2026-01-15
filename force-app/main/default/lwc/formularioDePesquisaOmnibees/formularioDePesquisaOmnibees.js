@@ -368,20 +368,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         else if(classificacaoMinima == 'Conforto Família'){
             return 4;
         }
-        else if(classificacaoMinima == 'Premium Duplo'){
+        else if(classificacaoMinima.toLowerCase().includes('premium')){
             return 5;
         }
-        else if(classificacaoMinima == 'Premium Família'){
+        else if(classificacaoMinima.toLowerCase().includes('black')){
             return 6;
         }
-        else if(classificacaoMinima == 'Black Duplo'){
-            return 7;
-        }
-        else if(classificacaoMinima == 'Black Família'){
-            return 8;
-        }
         else if(classificacaoMinima == 'Flex'){
-            return 9;
+            return 7;
         }
     }
 
@@ -474,8 +468,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 this.carregandoHoteis = false;
                 return;
             }
+
+            console.log('[formularioDePesquisaOmnibees] result.hoteis --> ' + result.hoteis);
+            console.log('[listarHoteisOmnibees] result.hoteis[0] --> ' + result.hoteis[0]);
+            console.log('[listarHoteisOmnibees] result.hoteis[0].hotelBloqueado --> ' + result.hoteis[0].hotelBloqueado);
             
-            if(result.hoteis.length === 0 && this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite){
+            if(this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite &&
+                ((result.hoteis.length === 1 && result.hoteis[0].hotelBloqueado) || (result.hoteis.length === 0))){
 
                 this.mensagemDeCarregamento = 'Buscando datas alternativas...'
                 
@@ -537,12 +536,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
                     this.buscaAlternativa = true;
 
-                    if(resultAlternativoUm && !resultAlternativoUm.erro){
+                    if(resultAlternativoUm && !resultAlternativoUm.erro && resultAlternativoUm.hoteis.length > 0 && !resultAlternativoUm.hoteis[0].hotelBloqueado){
                         result = resultAlternativoUm;
                         this.dataDeCheckInAlternativoUm = datasAlternativas.dataCheckinAlternativoUm;
                         this.dataDeCheckOutAlternativoUm = datasAlternativas.dataCheckOutAlternativoUm;
                     }
-                    if(resultAlternativoDois && !resultAlternativoDois.erro){
+                    if(resultAlternativoDois && !resultAlternativoDois.erro && resultAlternativoDois.hoteis.length > 0 && !resultAlternativoDois.hoteis[0].hotelBloqueado){
                         result = resultAlternativoDois;
                         this.dataDeCheckInAlternativoDois = datasAlternativas.dataCheckinAlternativoDois;
                         this.dataDeCheckOutAlternativoDois = datasAlternativas.dataCheckOutAlternativoDois;

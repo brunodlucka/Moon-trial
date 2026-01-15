@@ -181,32 +181,42 @@ export default class ListarHoteisOmnibees extends LightningElement {
             let textoQuartos;
             let styleTextoQuartos;
 
-            if(this._buscaAlternativa && (this._buscaAlternativa?.dataDeCheckOutAlternativoUm || this._buscaAlternativa?.dataDeCheckOutAlternativoDois)){
+            console.log('[listarHoteisOmnibees] hotel --> ' + hotel);
+            console.log('[listarHoteisOmnibees] hotel.hotelBloqueado --> ' + hotel.hotelBloqueado);
 
+            if(hotel.hotelBloqueado){
+                this.bloquearVerQuartos = true;
                 iconeCama = iconeCamaVermelho;
-                textoQuartos = 'Poxa, não temos quartos disponíveis nesse período, mas se preferir, poderá reservar em uma das datas sugeridas abaixo:';
+                textoQuartos = this.acessoComunidade ? 'Poxa, não temos quartos disponíveis nesse período.' : 'Congelamento temporário de vendas aplicado pela Hotelaria. Consultar GHO para mais informações!';
                 styleTextoQuartos = 'color: #E62638; font-weight: normal';
-
             }else{
-                if (hotel.totalQuartosDisponiveis == 1) {
-                    iconeCama = iconeCamaLaranja;
-                    textoQuartos = 'Último quarto disponível';
-                    styleTextoQuartos = 'color: #D97616';
-                } else if (hotel.totalQuartosDisponiveis > 1 && hotel.totalQuartosDisponiveis <= 5) {
-                    iconeCama = iconeCamaVerde;
-                    textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
-                    styleTextoQuartos = 'color: #007048';
-                } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
-                    iconeCama = iconeCamaVerde;
-                    textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
-                    styleTextoQuartos = 'color: #007048';
-                } else  {
-                    iconeCama = iconeCamaVerde;
-                    textoQuartos = 'Muitos quartos disponíveis';
-                    styleTextoQuartos = 'color: #007048';
+                if(this._buscaAlternativa && (this._buscaAlternativa?.dataDeCheckOutAlternativoUm || this._buscaAlternativa?.dataDeCheckOutAlternativoDois)){
+
+                    iconeCama = iconeCamaVermelho;
+                    textoQuartos = 'Poxa, não temos quartos disponíveis nesse período, mas se preferir, poderá reservar em uma das datas sugeridas abaixo:';
+                    styleTextoQuartos = 'color: #E62638; font-weight: normal';
+
+                }else{
+                    if (hotel.totalQuartosDisponiveis == 1) {
+                        iconeCama = iconeCamaLaranja;
+                        textoQuartos = 'Último quarto disponível';
+                        styleTextoQuartos = 'color: #D97616';
+                    } else if (hotel.totalQuartosDisponiveis > 1 && hotel.totalQuartosDisponiveis <= 5) {
+                        iconeCama = iconeCamaVerde;
+                        textoQuartos = `Últimos ${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                        styleTextoQuartos = 'color: #007048';
+                    } else if (hotel.totalQuartosDisponiveis >= 6 && hotel.totalQuartosDisponiveis <= 30) {
+                        iconeCama = iconeCamaVerde;
+                        textoQuartos = `${hotel.totalQuartosDisponiveis} quartos disponíveis`;
+                        styleTextoQuartos = 'color: #007048';
+                    } else  {
+                        iconeCama = iconeCamaVerde;
+                        textoQuartos = 'Muitos quartos disponíveis';
+                        styleTextoQuartos = 'color: #007048';
+                    }
                 }
             }
-
+            
             // rating
             let star1 = 1 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
             let star2 = 2 <= hotel.rating ? 'slds-icon_container null slds-icon__svg--default icone-star' : 'slds-icon_container null slds-icon__svg--default icone-nostar';
