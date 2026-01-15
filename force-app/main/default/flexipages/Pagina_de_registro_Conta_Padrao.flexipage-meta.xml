@@ -1318,10 +1318,6 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
                     <name>tabs</name>
                     <value>maintabs</value>
                 </componentInstanceProperties>
@@ -1366,7 +1362,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>query</name>
-                    <value>SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE &apos;Diária%&apos; AND Status = &apos;Disponível&apos;</value>
+                    <value>SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE &apos;Diária%&apos; AND Status = &apos;Disponível&apos; AND AtivoFuturo__c = false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>queryData</name>
@@ -1600,10 +1596,6 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-32db50a6-ef21-464d-9f48-4ddcd7b14fbd</value>
