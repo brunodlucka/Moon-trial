@@ -104,6 +104,75 @@ public class ItemDeManutencaoFactoryTest {
     }
 
     @isTest
+    public static void deveCriarItemDeManutencaoDeMultaDeCancelamento() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeMultaDeCancelamento(100);
+        Test.stopTest();
+
+        System.assertEquals(100, itemDeManutencao.ValorTotal__c);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeDiariasUtilizadas() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeDiariasUtilizadas(2, 100, 10, 12);
+        Test.stopTest();
+
+        System.assertEquals(200, itemDeManutencao.ValorTotal__c);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS, itemDeManutencao.RecordTypeId);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeEstornoDiariasUtilizadas() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeEstornoDeDiariasUtilizadas(3, 100, 10, 12);
+        Test.stopTest();
+
+        System.assertEquals(300, itemDeManutencao.ValorTotal__c);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.ESTORNO_DIARIAS_UTILIZADAS, itemDeManutencao.RecordTypeId);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeDiariasNaoUtilizadas() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDeDiariasNaoUtilizadas(4, 100, 10, 12);
+        Test.stopTest();
+
+        System.assertEquals(400, itemDeManutencao.ValorTotal__c);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_NAO_UTILIZADAS, itemDeManutencao.RecordTypeId);
+    }
+
+    @isTest
+    public static void deveCriarItemDeManutencaoDeDiariasReduzidas() {
+        Case caso = obterPrimeiroCaso();
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+        ItemDeManutencaoFactory factory = new ItemDeManutencaoFactory(assinatura, caso);
+        Item_de_manutencao__c itemDeManutencao = factory.definirItemDiariasReduzidas(100, 5, 10, 12);
+        Test.stopTest();
+
+        System.assertEquals(500, itemDeManutencao.ValorTotal__c);
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS, itemDeManutencao.RecordTypeId);
+    }
+
+    @isTest
     public static void deveCriarItemDeManutencaoDeProrrogacao() {
         Case caso = obterPrimeiroCaso();
         SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();

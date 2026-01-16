@@ -227,6 +227,24 @@ public class FaturaVindiCallout extends BaseCallOut {
         
     }
 
+    public BillResponse consultarFaturasEmAbertoPorAssinatura(String assinaturaVindiId) {
+        String url = 'subscription_id={0}+AND+status!=paid+AND+status!=canceled';
+
+        String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
+    }
+
+    public BillResponse consultarTodasAsFaturasPorAssinatura(String assinaturaVindiId) {
+        String url = 'subscription_id={0}+AND+status!=canceled';
+
+        String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
+    }
+
     public BillResponse excluirFatura(String faturaId) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -425,6 +443,7 @@ public class FaturaVindiCallout extends BaseCallOut {
 
     public class LastTransaction {
         public GatewayResponseFields gateway_response_fields { get; set; }
+        public String status { get; set; }
     }
 
     public class GatewayResponseFields {

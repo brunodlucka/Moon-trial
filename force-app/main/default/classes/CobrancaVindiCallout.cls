@@ -54,6 +54,25 @@ public class CobrancaVindiCallout extends BaseCallOut {
         return chargeResponse;
     }
 
+    public ChargeResponse atualizarCobranca(String body, String idCobranca) {
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('AtualizaCobrancaVindi')
+            .setBody(body)
+            .addPath(idCobranca)
+            .send();
+
+        if(erroServico())
+            throw new CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        ChargeResponse chargeResponse = (ChargeResponse)JSON.deserialize(response.getBody(), ChargeResponse.class);
+
+        return chargeResponse;
+    }
+
     public ChargeResponse consultarCobranca(String idCobranca) {
 
         HttpRestBuilder builder = new HttpRestBuilder();

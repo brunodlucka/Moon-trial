@@ -35,6 +35,7 @@ public class ItemDeManutencaoFactory {
         itemDeManutencao.ValorTotal__c = valorTotalDesconto;
         itemDeManutencao.ValorPercentual__c = valorDescontoPercentual;
         itemDeManutencao.Valor__c = valorDescontoFracionado;
+        itemDeManutencao.DataCriacaoVindi__c = System.today();
 
         return itemDeManutencao;
     }

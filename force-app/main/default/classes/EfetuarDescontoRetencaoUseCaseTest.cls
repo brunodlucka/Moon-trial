@@ -92,6 +92,24 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         request.Named_Credential__c = 'SAP';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.name = 'DeletaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'DELETE';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.name = 'CriarFaturaNoPeriodoVindi';
+        request.Endpoint__c = '/periods/{id}/bill';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -130,6 +148,26 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         mockBills.setStaticResource('GetBillsResource');
         mockBills.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mockBills);
+
+        StaticResourceCalloutMock mockConsultarFaturasEmAbertoPorAssinatura = new StaticResourceCalloutMock();
+        mockConsultarFaturasEmAbertoPorAssinatura.setStaticResource('GetBillsResource');
+        mockConsultarFaturasEmAbertoPorAssinatura.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status!=paid+AND+status!=canceled&per_page=50', mockConsultarFaturasEmAbertoPorAssinatura);
+
+        StaticResourceCalloutMock mockConsultarTodasAsFaturasPorAssinatura = new StaticResourceCalloutMock();
+        mockConsultarTodasAsFaturasPorAssinatura.setStaticResource('GetBillsResource');
+        mockConsultarTodasAsFaturasPorAssinatura.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status!=canceled&per_page=50', mockConsultarTodasAsFaturasPorAssinatura);
+
+        StaticResourceCalloutMock mockDeletarFaturaVindi = new StaticResourceCalloutMock();
+        mockDeletarFaturaVindi.setStaticResource('DeleteBillResource');
+        mockDeletarFaturaVindi.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills/6061715', mockDeletarFaturaVindi);
+
+        StaticResourceCalloutMock mockEmitirFaturaNoPeriodo = new StaticResourceCalloutMock();
+        mockEmitirFaturaNoPeriodo.setStaticResource('PostFaturaNoPeriodoResource');
+        mockEmitirFaturaNoPeriodo.setStatusCode(201);
+        multiStaticMock.addRequestMock('callout:Vindi/periods/6025798/bill', mockEmitirFaturaNoPeriodo);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
