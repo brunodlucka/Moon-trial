@@ -268,6 +268,7 @@ global class AssinaturaMontrealUseCase {
         cotacao.Cliente_deseja_ser_fidelizado__c = true;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
+        cotacao.DataProvavelVencimento__c = assinaturaRequest.formaPagamento.provavelVencimento;
         if (assinaturaRequest.FormaPagamento != null) {
             cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
             
@@ -414,5 +415,6 @@ global class AssinaturaMontrealUseCase {
     global class FormaPagamento {
         public Integer tipoPagamento;
         public Integer parcelas;
+        public Date provavelVencimento;
     }
 }

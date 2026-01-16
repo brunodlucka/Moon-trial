@@ -47,6 +47,9 @@ public without sharing class PaginaAceiteController {
             when 'BB Realiza' {
                 return new EnvioDadosBBRealizaVindiUseCase(parametros);
             }
+            when 'Boleto' {
+                return new EnvioDadosBoletoVindiUseCase(parametros);
+            }
             when else {		  
                 return new EnvioDadosDebitoContaVindiUseCase(parametros);
             }
@@ -102,6 +105,13 @@ public without sharing class PaginaAceiteController {
             this.parcelamento = cotacao.Parcelamento__c;
             this.origemOportunidade = cotacao.SBQQ__Opportunity2__r.Origem_da_Oportunidade__c; 
             this.dadosPagamento = new DadosPagamentoDTO();
+            if(cotacao.DataProvavelVencimento__c != null && cotacao.DataProvavelVencimento__c >= Date.today()){
+                this.dadosPagamento.dataDoProvavelVencimento = String.valueOf(cotacao.DataProvavelVencimento__c);
+                this.dadosPagamento.dataDoProvavelVencimentoPrePreenchida = true;
+            }else {
+                this.dadosPagamento.dataDoProvavelVencimento = String.valueOf(Date.today());
+                this.dadosPagamento.dataDoProvavelVencimentoPrePreenchida = false;
+            }
         }
 
         public void montarDetalhesDaAssinatura(List<SBQQ__QuoteLine__c> assinaturas) {
@@ -271,6 +281,7 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String agencia {get; set;}
         @AuraEnabled public String dataVencimentoDebitoConta {get; set;}
         @AuraEnabled public String dataDoProvavelVencimento {get; set;}
+        @AuraEnabled public Boolean dataDoProvavelVencimentoPrePreenchida {get; set;}
         @AuraEnabled public String codigoOperacao {get; set;}
         @AuraEnabled public String recorrencia { get; set; }
         @AuraEnabled public String parcelamento { get; set; }
