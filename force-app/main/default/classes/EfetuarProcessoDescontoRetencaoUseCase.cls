@@ -53,6 +53,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
                 reemitirFaturasParaAplicarDesconto();
                 atualizarVencimentosDeFaturasReemitidas();                
             } catch (Exception ex) {
+                System.debug('Exception::: ' + ex.getMessage());
                 this.log.excecaoSemSalvar(ex);
             }
         }
