@@ -10,6 +10,8 @@
 		<members>FaturaVindiCalloutTest</members>
 		<members>ItemDeManutencaoFactory</members>
 		<members>ItemDeManutencaoFactoryTest</members>
+		<members>ObterAssinaturaVindiController</members>
+		<members>ObterAssinaturaVindiControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

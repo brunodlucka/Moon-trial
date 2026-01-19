@@ -214,8 +214,7 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         String consultaUrl = String.format(url, new String[] { customerVindiId });
         
-        return this.consultarFaturasVindi(consultaUrl);
-        
+        return this.consultarFaturasVindi(consultaUrl);        
     }
 
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
@@ -223,8 +222,7 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         String consultaUrl = String.format(url, new String[] { customerVindiId });
         
-        return this.consultarFaturasVindi(consultaUrl);
-        
+        return this.consultarFaturasVindi(consultaUrl);        
     }
 
     public BillResponse consultarFaturasEmAbertoPorAssinatura(String assinaturaVindiId) {
@@ -232,8 +230,15 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
         
-        return this.consultarFaturasVindi(consultaUrl);
+        return this.consultarFaturasVindi(consultaUrl);        
+    }
+
+    public BillResponse consultarFaturasPagasPorAssinatura(String assinaturaVindiId) {
+        String url = 'subscription_id={0}+AND+status=paid';
+
+        String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
         
+        return this.consultarFaturasVindi(consultaUrl);        
     }
 
     public BillResponse consultarTodasAsFaturasPorAssinatura(String assinaturaVindiId) {
@@ -241,8 +246,7 @@ public class FaturaVindiCallout extends BaseCallOut {
 
         String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
         
-        return this.consultarFaturasVindi(consultaUrl);
-        
+        return this.consultarFaturasVindi(consultaUrl);        
     }
 
     public BillResponse excluirFatura(String faturaId) {

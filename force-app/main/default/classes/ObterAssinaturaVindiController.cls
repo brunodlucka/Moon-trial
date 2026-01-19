@@ -21,7 +21,7 @@ global without sharing class ObterAssinaturaVindiController {
             flowOutput.ciclo                   = definirCiclo(assinatura, productItem, flowOutput.cycles);
             flowOutput.nomeProduto             = productItem.product.name; 
             flowOutput.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
-            flowOutput.uses                    = productItem.uses;
+            flowOutput.uses                    = obterQuantidadeDeFaturasPagas(assinaturaVindiId, String.valueOf(productItem.id));
             
             flowOutputs.add(flowOutput);
             assinaturaCallout.salvarLogs(null);
@@ -29,6 +29,23 @@ global without sharing class ObterAssinaturaVindiController {
             new Log().excecao(e);
         }
         return flowOutputs;
+    }
+
+    private static Integer obterQuantidadeDeFaturasPagas(String assinaturaVindiId, String productItemId) {
+
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasPagasPorAssinatura(assinaturaVindiId);
+
+        Integer faturasPagas = 0;
+
+        for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+            for (FaturaVindiCallout.BillItem item : bill.bill_items) {
+                if (item.product_item.id == productItemId && bill.status == 'paid') {
+                    faturasPagas++;
+                }
+            }
+        }
+        return faturasPagas;
     }
 
     private static Boolean isAssinaturaLegada(SBQQ__Subscription__c assinatura) {
