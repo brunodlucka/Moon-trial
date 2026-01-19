@@ -75,6 +75,7 @@ global class AssinaturaMontrealUseCase {
             assinaturaResponse.sucesso = true;
             assinaturaResponse.mensagem = MENSAGEM_SUCESSO;
         } catch (Exception ex) {
+
             new Log().excecao(ex);
             response.statusCode = 422;
             assinaturaResponse.sucesso = false;
@@ -269,8 +270,10 @@ global class AssinaturaMontrealUseCase {
         cotacao.Cliente_deseja_ser_fidelizado__c = true;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
-        cotacao.DataProvavelVencimento__c = assinaturaRequest.formaPagamento.provavelVencimento;
         if (assinaturaRequest.FormaPagamento != null) {
+
+            cotacao.DataProvavelVencimento__c = assinaturaRequest.formaPagamento.provavelVencimento;
+
             cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
             
             if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
