@@ -11,6 +11,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
     protected PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     protected DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallout;
     protected FaturaVindiCallout faturaVindiCallout;
+    protected CobrancaVindiCallout cobrancaVindiCallout;
 
     protected ItemDeManutencaoRepository itemDeManutRepo;
     protected SubscriptionRepository subRepo;
@@ -36,6 +37,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(this.log, this.token);
         this.descontoAssinaturaVindiCallout = new DescontoAssinaturaVindiCallout(this.log);
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+        this.cobrancaVindiCallout = new CobrancaVindiCallout();
 
         this.parcelinhasParaDescontar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
 
@@ -139,7 +141,7 @@ public abstract class EfetuarDescontoAssinaturaAbstract {
 
     protected abstract DescontoAssinaturaVindiCallout.Discount montarPayloadDescontoVindi();
 
-    protected void realizarOperacoesVindi() {
+    protected virtual void realizarOperacoesVindi() {
         DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = this.descontoAssinaturaVindiCallout.adicionarDescontoNaAssinatura(montarPayloadDescontoVindi());
         this.itemDeManutencao.IdVindi__c = descontoResponse?.discount?.id;
     }
