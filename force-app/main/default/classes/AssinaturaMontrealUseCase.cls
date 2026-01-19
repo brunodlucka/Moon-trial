@@ -29,8 +29,9 @@ global class AssinaturaMontrealUseCase {
     }
 
     public Response iniciar(Request assinaturaRequest) {
-         RestResponse response = RestContext.response;
+        RestResponse response = RestContext.response;
         response.addHeader('Content-Type', 'application/json');
+
         try {
             String cpfRecebido = assinaturaRequest.dadosCliente.cpf;
             if(cpfRecebido == null || cpfRecebido == ''){

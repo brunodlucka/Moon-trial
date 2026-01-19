@@ -2,13 +2,33 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>AssinaturaMontrealUseCase</members>
+		<members>AssinaturaMontrealUseCaseTest</members>
 		<members>PaginaAceiteController</members>
+		<members>PaginaAceiteControllerTest</members>
 		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>SBQQ__Quote__c.DataProvavelVencimento__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>SBQQ__Quote__c.SBQQ__LineEditor</members>
+		<name>FieldSet</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Cotacao_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
 		<members>paginaAceite</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>65.0</version>
+	<types>
+		<members>SBQQ__Quote__c.VR01_Quote_ValidarDataProvavelVencimento</members>
+		<members>SBQQ__Quote__c.VR02_Quote_DevePreencherVencimento</members>
+		<name>ValidationRule</name>
+	</types>
+	<version>64.0</version>
 </Package>
