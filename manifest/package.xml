@@ -13,7 +13,6 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>GetBillsResource</members>
 		<members>PostFaturaNoPeriodoResource</members>
 		<name>StaticResource</name>
 	</types>
