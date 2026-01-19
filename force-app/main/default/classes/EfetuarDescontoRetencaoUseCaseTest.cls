@@ -110,6 +110,15 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.name = 'AtualizaCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'PUT';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -168,6 +177,11 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         mockEmitirFaturaNoPeriodo.setStaticResource('PostFaturaNoPeriodoResource');
         mockEmitirFaturaNoPeriodo.setStatusCode(201);
         multiStaticMock.addRequestMock('callout:Vindi/periods/6025798/bill', mockEmitirFaturaNoPeriodo);
+
+        StaticResourceCalloutMock mockAtualizarCobranca = new StaticResourceCalloutMock();
+        mockAtualizarCobranca.setStaticResource('GetCobrancaInadimplentesResource');
+        mockAtualizarCobranca.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/charges/6304519', mockAtualizarCobranca);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
