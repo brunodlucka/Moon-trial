@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_Quote_ValidarDataProvavelVencimento</fullName>
+    <active>true</active>
+    <description>Junior Zandrowski 15-01-2026: VR criada para atender a US10272.
+
+Cartão de Crédito até D+20, Débito em Conta e Boleto maior que D+10 e menor que D+21, PIX e BB Realiza = D+0</description>
+    <errorConditionFormula>AND(ISCHANGED(DataProvavelVencimento__c), !$User.Ignorar_regras_de_validacao__c, 
+				OR(AND(ISPICKVAL(Forma_de_Pagamento__c, &apos;Cartão de Crédito&apos;), DataProvavelVencimento__c &gt; (TODAY()+20)),    
+AND(OR(ISPICKVAL(Forma_de_Pagamento__c, &apos;Débito em Conta&apos;), ISPICKVAL(Forma_de_Pagamento__c, &apos;Boleto&apos;)), OR(DataProvavelVencimento__c &lt; (TODAY()+10), DataProvavelVencimento__c &gt; (TODAY()+21))),
+AND(ISPICKVAL(Forma_de_Pagamento__c, &apos;PIX&apos;), DataProvavelVencimento__c &gt; TODAY()),
+AND(ISPICKVAL(Forma_de_Pagamento__c, &apos;BB Realiza&apos;), DataProvavelVencimento__c &gt; TODAY())))</errorConditionFormula>
+    <errorDisplayField>DataProvavelVencimento__c</errorDisplayField>
+    <errorMessage>A Data do Provável Vencimento está fora do período permitido para a Forma de Pagamento escolhida. [VR01_Quote]</errorMessage>
+</ValidationRule>

@@ -28,7 +28,8 @@ public class QuoteRepository extends AbstractRepository {
                         Dados_Pagamento_Enviado_a_Vindi__c,
                         SBQQ__Status__c,
                         Recorrencia__c,
-                        Parcelamento__c
+                        Parcelamento__c,
+                        DataProvavelVencimento__c
                 FROM SBQQ__Quote__c WHERE Id =: quoteId];
                 
             if(quotes.size() > 0)

@@ -97,6 +97,7 @@ export default class PaginaAceite extends LightningElement {
     @track dataVencimentoMinima;
     @track dataVencimentoMaxima;
     @track dataDoProvavelVencimento;
+    @track bloquearEdicaoProvavelVencimento;
     @track mostrarTelaPagamentoCartao = true;
     @track mostrarTelaPagamentoDebito = false;
     @track mostrarTelaPagamentoBoleto = false;
@@ -278,6 +279,9 @@ export default class PaginaAceite extends LightningElement {
     montarLayoutPlanoPagamentoEscolhidoPreSelecionado(){
         this.parcelamentoEscolhido = this.dadosPagina.parcelamento;
         this.planoPagamentoEscolhido = this.dadosPagina.planoPagamentoEscolhido;
+        this.dataDoProvavelVencimento = this.dadosPagina.dadosPagamento.dataDoProvavelVencimento;
+        this.bloquearEdicaoProvavelVencimento = this.dadosPagina.dadosPagamento.dataDoProvavelVencimentoPrePreenchida;
+        
 
         if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
             this.tiposPagamento = [
@@ -350,7 +354,7 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoBoleto = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.calcularIntervaloVencimentoDebitoCredito();
-            this.dataDoProvavelVencimento = this.dataVencimentoMinima;
+            this.dataDoProvavelVencimento = this.dataDoProvavelVencimento ?? this.dataVencimentoMinima;
             this.dadosPagina.dadosPagamento.dataDoProvavelVencimento = this.dataDoProvavelVencimento;
         } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
             this.mostrarTelaPagamentoCartao = false;
@@ -374,7 +378,7 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoBoleto = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
-            this.dataDoProvavelVencimento = '';
+            this.dataDoProvavelVencimento = this.dataDoProvavelVencimento ?? '';
         }
         
         this.atualizarOpcoesTipoPagamento();
@@ -414,8 +418,6 @@ export default class PaginaAceite extends LightningElement {
     alterarDadosHandle(event) {
         let name = event.target.name;
         let value = event.target.value;
-        console.log("Value --> ", value);
-        console.log("Name --> ", name);
 
         if(name in this.dadosPagina.dadosCadastrais){
             switch (name) {
@@ -439,10 +441,8 @@ export default class PaginaAceite extends LightningElement {
                     this.dadosPagina.dadosPagamento[name] = event.target.value;
                     break;
                 case "dataDoProvavelVencimento":
-                    console.log("Data provavel vencimento 1 --> ", this.dataDoProvavelVencimento);
                     this.dataDoProvavelVencimento = value;
                     this.dadosPagina.dadosPagamento[name] = this.dataDoProvavelVencimento;
-                    console.log("Data provavel vencimento 2 --> ", this.dataDoProvavelVencimento);
                     break;
                 default:
                     this.dadosPagina.dadosPagamento[name] = value;
@@ -836,11 +836,9 @@ export default class PaginaAceite extends LightningElement {
     ocorreuExcecao(status) { return status == "EXCECAO"; }
     
     abrirCalendario(event) {
-        console.log(event.target)
         const wrapper = event.target.closest('.slds-form-element__control');
         const input = wrapper?.querySelector('input[type="month"]');
         
-        console.log('Input encontrado:', input);
         input.showPicker?.();
         // input?.focus();
     }
