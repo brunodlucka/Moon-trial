@@ -6,6 +6,8 @@ public class ObterAssinaturaVindiControllerTest {
 
     @testSetup
     public static void criarDadosTesteConsulta() {
+
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         
         Request_Parameters__c request = new Request_Parameters__c();
         request.name = 'ConsultaProductItemAssinaturaVindi';
@@ -14,8 +16,18 @@ public class ObterAssinaturaVindiControllerTest {
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
-        insert request;
+        requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        insert requests;
 
         Account conta = TestUtils.criarConta(true);
 
@@ -63,6 +75,10 @@ public class ObterAssinaturaVindiControllerTest {
         mock2.setStaticResource('GetProductItemResource');
         multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
 
+        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
+        mock3.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status=paid&per_page=50', mock3);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         List<ObterAssinaturaVindiController.FlowInputs> flowInputs = new List<ObterAssinaturaVindiController.FlowInputs>();
@@ -77,7 +93,7 @@ public class ObterAssinaturaVindiControllerTest {
         
         Test.stopTest();
         System.assertEquals(14 , outputs[0].cycles);
-        System.assertEquals(4 , outputs[0].uses);
+        System.assertEquals(1 , outputs[0].uses);
     }
 
 }
