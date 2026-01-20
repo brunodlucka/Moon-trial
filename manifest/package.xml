@@ -1,22 +1,62 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CobrancaVindiCallout</members>
-		<members>CobrancaVindiCalloutTest</members>
-		<members>EfetuarDescontoAssinaturaAbstract</members>
-		<members>EfetuarDescontoRetencaoUseCaseTest</members>
-		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>ItemDeManutencaoFactory</members>
-		<members>ItemDeManutencaoFactoryTest</members>
-		<members>ObterAssinaturaVindiController</members>
-		<members>ObterAssinaturaVindiControllerTest</members>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>AdministracaoHotelariaWrapper</members>
+		<members>AdministracaoHotelariaWrapperTest</members>
+		<members>ItensHotelariaTipoDeRegistro</members>
+		<members>ItensHotelariaTipoDeRegistroTest</members>
+		<members>ObterDispHoteisOmnibeesController</members>
+		<members>ObterDispHoteisOmnibeesControllerTest</members>
+		<members>ObterDispHoteisOmnibeesUseCaseTest</members>
+		<members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>PostFaturaNoPeriodoResource</members>
+		<members>ItensHotelaria__c.Ativo__c</members>
+		<members>ItensHotelaria__c.DataDeInicio__c</members>
+		<members>ItensHotelaria__c.DataFim__c</members>
+		<members>ItensHotelaria__c.RecordTypeName__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>PaginaDeRegistroCongelamentoVendasGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>AdministracaoHotelariaScreenFlowCongelamentoDeVendas</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>formularioDePesquisaOmnibees</members>
+		<members>listarHoteisOmnibees</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c.GestaoDisponibilidadeVendas</members>
+		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>ItensHotelaria__c.CongelamentoVendas</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>bloqueioCongelamentoDuplicado</members>
+		<members>congelamentosAtivosNaoEncontrados</members>
 		<name>StaticResource</name>
 	</types>
-	<version>62.0</version>
+	<types>
+		<members>ItensHotelaria__c.VR02_IHotelaria_ValidaDataFim</members>
+		<members>ItensHotelaria__c.VR03_IHotelaria_ValidaDataInicio</members>
+		<name>ValidationRule</name>
+	</types>
+	<version>64.0</version>
 </Package>

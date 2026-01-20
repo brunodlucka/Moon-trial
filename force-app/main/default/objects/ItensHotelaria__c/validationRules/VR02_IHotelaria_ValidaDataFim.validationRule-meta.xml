@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_IHotelaria_ValidaDataFim</fullName>
+    <active>true</active>
+    <description>US 9400</description>
+    <errorConditionFormula>AND(OR(ISCHANGED(DataFim__c), ISNEW()), DataFim__c &lt; DataDeInicio__c)</errorConditionFormula>
+    <errorDisplayField>DataFim__c</errorDisplayField>
+    <errorMessage>A Data Fim deve ser maior que a Data de Inicio [VR02_Item Hotelaria].</errorMessage>
+</ValidationRule>
