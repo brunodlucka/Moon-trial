@@ -53,5 +53,10 @@
 		<members>congelamentosAtivosNaoEncontrados</members>
 		<name>StaticResource</name>
 	</types>
-	<version>65.0</version>
+	<types>
+		<members>ItensHotelaria__c.VR02_IHotelaria_ValidaDataFim</members>
+		<members>ItensHotelaria__c.VR03_IHotelaria_ValidaDataInicio</members>
+		<name>ValidationRule</name>
+	</types>
+	<version>64.0</version>
 </Package>

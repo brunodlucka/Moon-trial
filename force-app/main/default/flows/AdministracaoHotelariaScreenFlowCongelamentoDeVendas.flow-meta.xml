@@ -30,7 +30,7 @@
         <choiceIcon>
             <iconName>standard:holiday_operating_hours</iconName>
         </choiceIcon>
-        <choiceText>Congelar Vendas</choiceText>
+        <choiceText>&lt;span style=&quot;font-family: Aptos, sans-serif; font-size: 11pt;&quot;&gt;Fecho de Vendas&lt;/span&gt;</choiceText>
         <dataType>String</dataType>
     </choices>
     <choices>
@@ -38,7 +38,7 @@
         <choiceIcon>
             <iconName>standard:goals</iconName>
         </choiceIcon>
-        <choiceText>Descongelar Vendas</choiceText>
+        <choiceText>&lt;span style=&quot;font-family: Aptos, sans-serif; font-size: 11pt;&quot;&gt;Liberação de Fecho de Vendas&lt;/span&gt;</choiceText>
         <dataType>String</dataType>
     </choices>
     <constants>
@@ -77,7 +77,7 @@
                 <leftValueReference>OQueDesejaRealizar.selectedChoiceLabels</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Congelar Vendas</stringValue>
+                    <stringValue>Fecho de Vendas</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -136,7 +136,8 @@
             <label>Há Sobreposição</label>
         </rules>
     </decisions>
-    <description>06/01/2026 - Junior Zandrowski - US 9400</description>
+    <description>20/01/2026 - Junior Zandrowski - Ajustes em nomenclaturas.
+06/01/2026 - Junior Zandrowski - US 9400</description>
     <environments>Default</environments>
     <interviewLabel>Administração Hotelaria - Screen Flow - Congelamento de Vendas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Administração Hotelaria - Screen Flow - Congelamento de Vendas</label>
@@ -623,7 +624,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Copy_2_of_DescongelamentoEfetuado</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Congelamento de Vendas &lt;strong&gt;criado &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; para o Hotel:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;{!recordId.Hotel_Omnibees__c}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Fecho de Vendas &lt;strong&gt;criado &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; para o Hotel:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;{!recordId.Hotel_Omnibees__c}&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <styleProperties>
                         <verticalAlignment>
@@ -1015,7 +1016,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>DescongelamentoEfetuado</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Congelamentos de Venda &lt;strong&gt;inativados &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;!&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Fechos de Venda &lt;strong&gt;inativados &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;!&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <styleProperties>
                         <verticalAlignment>

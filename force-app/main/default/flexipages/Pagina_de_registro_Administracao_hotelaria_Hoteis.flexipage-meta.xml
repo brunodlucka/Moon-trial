@@ -877,7 +877,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>relatedListLabel</name>
-                    <value>Histórico Congelamento de Vendas</value>
+                    <value>Histórico de Disponibilidade de Vendas</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>showActionBar</name>

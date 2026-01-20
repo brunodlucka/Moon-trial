@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_IHotelaria_ValidaDataInicio</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR(ISCHANGED(DataDeInicio__c), ISNEW()), DataDeInicio__c &lt; TODAY())</errorConditionFormula>
+    <errorDisplayField>DataDeInicio__c</errorDisplayField>
+    <errorMessage>A Data de Inicio não pode ser anterior a hoje [VR03_Item Hotelaria].</errorMessage>
+</ValidationRule>
