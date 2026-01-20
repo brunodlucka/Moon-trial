@@ -41,7 +41,7 @@
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c.GestaoCongelamentoVendas</members>
+		<members>Administracao_Hotelaria__c.GestaoDisponibilidadeVendas</members>
 		<name>QuickAction</name>
 	</types>
 	<types>
