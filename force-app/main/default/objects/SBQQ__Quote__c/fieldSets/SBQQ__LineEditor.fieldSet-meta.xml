@@ -213,12 +213,27 @@
         <isRequired>false</isRequired>
     </displayedFields>
     <displayedFields>
-        <field>Cliente_deseja_ser_fidelizado__c</field>
+        <field>Forma_de_Pagamento__c</field>
         <isFieldManaged>false</isFieldManaged>
         <isRequired>false</isRequired>
     </displayedFields>
     <displayedFields>
-        <field>Forma_de_Pagamento__c</field>
+        <field>Recorrencia__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>DataProvavelVencimento__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>Parcelamento__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>Cliente_deseja_ser_fidelizado__c</field>
         <isFieldManaged>false</isFieldManaged>
         <isRequired>false</isRequired>
     </displayedFields>

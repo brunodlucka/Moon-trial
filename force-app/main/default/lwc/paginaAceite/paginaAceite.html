@@ -186,10 +186,20 @@
                                 label="Código de Segurança" pattern="[0-9]+" minlength="3" maxlength="4" onchange={alterarDadosHandle}
                                 required></lightning-input>
                         </div>
-                        <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+
+                        <div if:true={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                            label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} disabled
+                            onchange={alterarDadosHandle} value={dataDoProvavelVencimento}>
+                            </lightning-input>
+                        </div>
+                        <div if:false={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
                             label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
                             onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
-                        </lightning-input>
+                            </lightning-input>
+                        </div>
+                        
                     </div>
                     <div if:true={mostrarTelaPagamentoDebito}>
                         <lightning-combobox class="banco dados-pagamento-iten-medium" name="banco" label="Banco"
@@ -213,10 +223,20 @@
                             </div>
                             <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
                         </div>
-                        <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+
+                        <div if:true={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                            label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} disabled
+                            onchange={alterarDadosHandle} value={dataDoProvavelVencimento}>
+                            </lightning-input>
+                        </div>
+                        <div if:false={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
                             label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} placeholder="Selecione uma data"
                             onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
-                        </lightning-input>
+                            </lightning-input>
+                        </div>
+
                         <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                             <lightning-input  type="number" name='codigoOperacao'
                                 label="Código de Operação" onchange={alterarDadosHandle} minlength=3 maxlength=4 required>
@@ -224,10 +244,20 @@
                         </div>
                     </div>
                     <div if:true={mostrarTelaPagamentoBoleto}>
-                        <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+
+                        <div if:true={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
+                            label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima} disabled
+                            onchange={alterarDadosHandle} value={dataDoProvavelVencimento}>
+                            </lightning-input>
+                        </div>
+                        <div if:false={bloquearEdicaoProvavelVencimento}>
+                            <lightning-input class="dados-pagamento-iten-small" type="date" name="dataDoProvavelVencimento"
                             label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
                             onchange={alterarDadosHandle} value={dataDoProvavelVencimento} required>
-                        </lightning-input>
+                            </lightning-input>
+                        </div>
+
                         <div class="slds-m-left_xx-small">
                             <lightning-formatted-text value="O boleto será enviado na data escolhida." ></lightning-formatted-text>
                         </div>

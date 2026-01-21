@@ -29,8 +29,9 @@ global class AssinaturaMontrealUseCase {
     }
 
     public Response iniciar(Request assinaturaRequest) {
-         RestResponse response = RestContext.response;
+        RestResponse response = RestContext.response;
         response.addHeader('Content-Type', 'application/json');
+
         try {
             String cpfRecebido = assinaturaRequest.dadosCliente.cpf;
             if(cpfRecebido == null || cpfRecebido == ''){
@@ -74,6 +75,7 @@ global class AssinaturaMontrealUseCase {
             assinaturaResponse.sucesso = true;
             assinaturaResponse.mensagem = MENSAGEM_SUCESSO;
         } catch (Exception ex) {
+
             new Log().excecao(ex);
             response.statusCode = 422;
             assinaturaResponse.sucesso = false;
@@ -269,6 +271,9 @@ global class AssinaturaMontrealUseCase {
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
         if (assinaturaRequest.FormaPagamento != null) {
+
+            cotacao.DataProvavelVencimento__c = assinaturaRequest.formaPagamento.provavelVencimento;
+
             cotacao.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
             
             if (assinaturaRequest.FormaPagamento.TipoPagamento == 1) {
@@ -414,5 +419,6 @@ global class AssinaturaMontrealUseCase {
     global class FormaPagamento {
         public Integer tipoPagamento;
         public Integer parcelas;
+        public Date provavelVencimento;
     }
 }

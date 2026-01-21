@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_Quote_DevePreencherVencimento</fullName>
+    <active>true</active>
+    <description>Consultor deve preencher data do provável vencimento (US 10272).</description>
+    <errorConditionFormula>AND($Profile.Name = &apos;Vendedor&apos;,
+ISCHANGED(Forma_de_Pagamento__c),
+ISBLANK(DataProvavelVencimento__c))</errorConditionFormula>
+    <errorDisplayField>DataProvavelVencimento__c</errorDisplayField>
+    <errorMessage>A Data do Provável Vencimento deve ser preenchida! [VR02_Quote]</errorMessage>
+</ValidationRule>
