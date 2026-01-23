@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaDeResgateDiariasAceiteDiariasFuturas</fullName>
-        <categories>Omnibees</categories>
+        <fullName>OnerTravelCSS</fullName>
+        <categories>Oner Travel</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>telaDeResgateDiariasAceiteDiariasFuturas</shortDescription>
-        <value>&lt;b&gt;Estou ciente que, ao utilizar diárias do período futuro, a renovação automática será mantida e não será possível realizar manutenção da assinatura vigente.&lt;/b&gt;</value>
+        <shortDescription>Oner Travel CSS</shortDescription>
+        <value>https://static.onertravel.com/widget/search/production/styles.css</value>
     </labels>
     <labels>
-        <fullName>telaDeResgateDiariasTabelaColunaStatus</fullName>
-        <categories>Omnibees</categories>
+        <fullName>OnerTravelJS</fullName>
+        <categories>Oner Travel</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Tabela - Coluna Status</shortDescription>
-        <value>Status</value>
+        <shortDescription>Oner Travel JS</shortDescription>
+        <value>https://static.onertravel.com/widget/search/production/widget-befly.js</value>
     </labels>
 </CustomLabels>
