@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>nelson.junior@viagensmontreal.com</contactEmail>
+    <label>Connected App Azure</label>
+    <oauthConfig>
+        <callbackUrl>http://localhost:1717/OauthRedirect</callbackUrl>
+        <certificate>MIIDpjCCAo4CCQDdM1MAKKh8LDANBgkqhkiG9w0BAQsFADCBlDELMAkGA1UEBhMCQlIxCzAJBgNVBAgTAkRGMREwDwYDVQQHEwhCcmFzaWxpYTERMA8GA1UEChMITW9udHJlYWwxDDAKBgNVBAsTA0dUSTEPMA0GA1UEAxMGSnVuaW9yMTMwMQYJKoZIhvcNAQkBFiRuZWxzb24uanVuaW9yQHZpYWdlbnNtb250cmVhbC5jb20uaG0wHhcNMjUwOTEyMTcxODMzWhcNMjYwOTEyMTcxODMzWjCBlDELMAkGA1UEBhMCQlIxCzAJBgNVBAgTAkRGMREwDwYDVQQHEwhCcmFzaWxpYTERMA8GA1UEChMITW9udHJlYWwxDDAKBgNVBAsTA0dUSTEPMA0GA1UEAxMGSnVuaW9yMTMwMQYJKoZIhvcNAQkBFiRuZWxzb24uanVuaW9yQHZpYWdlbnNtb250cmVhbC5jb20uaG0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDfxE23TAaoq1zUYQWt+qDuvVoQAEIqm00+LeL4gsFqHPg2dtzysZov94rMwat33Qu63Oa8rD8F/ubQdKJj7jq5Ci8srfeGsGy1y1qyyNGTpSH9vER3So0iqOCo/jOg5NJWBhijBMIagce0EOwydFbThky7VctGIgtk8CMgZkV8BxP3l5MSDVfbj5+VyTfTKGuJ55qJN0JmiWe3m+xElA3vKYsjd24Gy3XKPuCKLiIVBSgrkmYj/51ayK8PhwkpgkZDzZ8I90bM66NiJYL60wXQmsa+ZIyDQdbslYLNzuHzRwi43XjNIexi+xotvzgnT127r35SRLc8J8pb/BQOPlG3AgMBAAEwDQYJKoZIhvcNAQELBQADggEBALahvlMrBrwRlCDqQ9qj3KRB0jmcDMndTXTCtn5ELJELRoH6ja0eZS7R8davXn9730Aj7UkU/Z5MCdrujH+4L/r07oapJxKU31TSW97QDNwH+JuptCCgkI84ZRJoYIRJTCgoJw6Q+ZTYqIuv7xU8mpVBDdzZSYXiVxXF53oXHtDa58vBuCc6fx5hHklsS4PP/g9SNkyqj0aroXM7o05aWpC9yJ/PvXLx9GvKfyZF/v+2/x9gVy0UpkbZ1z7AYhjWZ8H+ETcb+KD+/5JegLzbYhKKLLBWU1NdTWuRgWA63GyMdDeYP+c9TseeTEjB1s6Xs1LHa4SN1GYcrh9vjYgATbI=</certificate>
+        <consumerKey>3MVG9jaVFD0NWW.9iZqYNbEedoaPiwN9MdJ8wl015Daxx5hfKIHeF9JNaKGgexSttJ0CjaamfPunbnYn7TzWS</consumerKey>
+        <isAdminApproved>true</isAdminApproved>
+        <isClientCredentialEnabled>false</isClientCredentialEnabled>
+        <isCodeCredentialEnabled>false</isCodeCredentialEnabled>
+        <isCodeCredentialPostOnly>false</isCodeCredentialPostOnly>
+        <isConsumerSecretOptional>false</isConsumerSecretOptional>
+        <isIntrospectAllTokens>false</isIntrospectAllTokens>
+        <isNamedUserJwtEnabled>false</isNamedUserJwtEnabled>
+        <isPkceRequired>false</isPkceRequired>
+        <isRefreshTokenRotationEnabled>false</isRefreshTokenRotationEnabled>
+        <isSecretRequiredForRefreshToken>false</isSecretRequiredForRefreshToken>
+        <isSecretRequiredForTokenExchange>false</isSecretRequiredForTokenExchange>
+        <isTokenExchangeEnabled>false</isTokenExchangeEnabled>
+        <scopes>Basic</scopes>
+        <scopes>Api</scopes>
+        <scopes>Web</scopes>
+        <scopes>RefreshToken</scopes>
+    </oauthConfig>
+    <oauthPolicy>
+        <ipRelaxation>ENFORCE</ipRelaxation>
+        <isTokenExchangeFlowEnabled>false</isTokenExchangeFlowEnabled>
+        <refreshTokenPolicy>infinite</refreshTokenPolicy>
+    </oauthPolicy>
+    <profileName>System Administrator</profileName>
+</ConnectedApp>
