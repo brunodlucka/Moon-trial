@@ -80,7 +80,7 @@ public without sharing class CancelarReservaOmnibeesController {
         FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(log);
         RetornoValorPagoDTO retorno = new RetornoValorPagoDTO();
         retorno.valorPagoComplemento = 0;
-        retorno.dataValidadeCreditoFormatada = Datetime.now().addMonths(3).format('dd/MM/yyyy');
+        retorno.dataValidadeCreditoFormatada = Datetime.now().addMonths(12).format('dd/MM/yyyy');
 
         try {
             String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { idAssinaturaVindi });
