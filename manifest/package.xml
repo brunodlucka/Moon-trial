@@ -17,5 +17,5 @@
 		<members>agenciaDeViagens</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>66.0</version>
+	<version>64.0</version>
 </Package>
