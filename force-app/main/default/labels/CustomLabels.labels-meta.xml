@@ -1,6 +1,166 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>AgenciaViagemFaleComEspecialista</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Fale Com Especialista</shortDescription>
+        <value>Fale com um especialista!</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoAluguel</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Aluguel</shortDescription>
+        <value>Conforto e autonomia para você viver cada momento da sua viagem.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoCruzeiros</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Cruzeiros</shortDescription>
+        <value>Navegue e desfrute de momentos inesquecíveis a bordo dos melhores cruzeiros.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoDirecionamento</fullName>
+        <categories>Oner Travel</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Direcionamento</shortDescription>
+        <value>Ao seguir com a busca você será direcionado para a página da Agência Montreal.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoPassagens</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Passagens</shortDescription>
+        <value>Qualquer destino ao seu alcance de forma descomplicada e segura.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoPasseios</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Passeios</shortDescription>
+        <value>Viva experiências incríveis e explore o melhor de cada lugar com guias locais.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoRoteiro</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Roteiro</shortDescription>
+        <value>Entre em contato e tenha acesso a ainda mais serviços.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoSeguro</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Seguro</shortDescription>
+        <value>Aproveite cada momento com tranquilidade e segurança.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoTransfer</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Transfer</shortDescription>
+        <value>Transporte seguro e prático do aeroporto ao hotel.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTextoVoo</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Texto Voo</shortDescription>
+        <value>Qualquer destino ao seu alcance de forma descomplicada e segura.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTitulo</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo</shortDescription>
+        <value>Viva o seu destino com a Montreal Agência de Viagem.</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloAluguel</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Aluguel</shortDescription>
+        <value>Aluguel de Carros</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloCruzeiros</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AgenciaViagemTituloCruzeiros</shortDescription>
+        <value>Cruzeiros</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloPassagens</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Passagens</shortDescription>
+        <value>Passagens aéreas</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloPasseios</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Passeios</shortDescription>
+        <value>Passeios</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloRoteiro</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Roteiro</shortDescription>
+        <value>Seu roteiro completo!</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloSeguro</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Seguro</shortDescription>
+        <value>Seguro de Viagem</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemTituloTransfer</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Titulo Transfer</shortDescription>
+        <value>Transfer</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemURLWhatsAgencia</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem URL WhatsApp Agencia</shortDescription>
+        <value>https://wa.me/556130228999?text=Ol%C3%A1!%20Eu%20gostaria%20de%20saber%20mais%20sobre%20a%20Ag%C3%AAncia%20de%20Viagens%20da%20Montreal</value>
+    </labels>
+    <labels>
+        <fullName>AgenciaViagemVivaDestino</fullName>
+        <categories>Agência de Viagens</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencia Viagem Viva Destino</shortDescription>
+        <value>Viva o seu destino com a Montreal Agência de Viagem.</value>
+    </labels>
+    <labels>
         <fullName>OnerTravelCSS</fullName>
         <categories>Oner Travel</categories>
         <language>en_US</language>

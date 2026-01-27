@@ -1,12 +1,79 @@
 import { LightningElement } from 'lwc';
 import OnerTravelCSS from '@salesforce/label/c.OnerTravelCSS';
 import OnerTravelJS from '@salesforce/label/c.OnerTravelJS';
+import AgenciaViagemTextoDirecionamento from '@salesforce/label/c.AgenciaViagemTextoDirecionamento';
+import AgenciaViagemTitulo from '@salesforce/label/c.AgenciaViagemTitulo';
+import AgenciaViagemTextoPassagens from '@salesforce/label/c.AgenciaViagemTextoPassagens';
+import AgenciaViagemTituloPassagens from '@salesforce/label/c.AgenciaViagemTituloPassagens';
+import AgenciaViagemTituloAluguel from '@salesforce/label/c.AgenciaViagemTituloAluguel';
+import AgenciaViagemTextoAluguel from '@salesforce/label/c.AgenciaViagemTextoAluguel';
+import AgenciaViagemTituloSeguro from '@salesforce/label/c.AgenciaViagemTituloSeguro';
+import AgenciaViagemTextoSeguro from '@salesforce/label/c.AgenciaViagemTextoSeguro';
+import AgenciaViagemTituloTransfer from '@salesforce/label/c.AgenciaViagemTituloTransfer';
+import AgenciaViagemTextoTransfer from '@salesforce/label/c.AgenciaViagemTextoTransfer';
+import AgenciaViagemTituloPasseios from '@salesforce/label/c.AgenciaViagemTituloPasseios';
+import AgenciaViagemTextoPasseios from '@salesforce/label/c.AgenciaViagemTextoPasseios';
+import AgenciaViagemTituloCruzeiros from '@salesforce/label/c.AgenciaViagemTituloCruzeiros';
+import AgenciaViagemTextoCruzeiros from '@salesforce/label/c.AgenciaViagemTextoCruzeiros';
+
+import AgenciaViagemVivaDestino from '@salesforce/label/c.AgenciaViagemVivaDestino';
+import AgenciaViagemTituloRoteiro from '@salesforce/label/c.AgenciaViagemTituloRoteiro';
+import AgenciaViagemTextoRoteiro from '@salesforce/label/c.AgenciaViagemTextoRoteiro';
+import AgenciaViagemFaleComEspecialista from '@salesforce/label/c.AgenciaViagemFaleComEspecialista'; 
+import AgenciaViagemURLWhatsAgencia from '@salesforce/label/c.AgenciaViagemURLWhatsAgencia';
+
+import IconeAviaoSVG from '@salesforce/resourceUrl/IconeAviaoSVG';
+import IconeCarroSVG from '@salesforce/resourceUrl/IconeCarroSVG';
+import IconeSeguroSVG from '@salesforce/resourceUrl/IconeSeguroSVG';
+import IconeTransferSVG from '@salesforce/resourceUrl/IconeTransferSVG';
+import IconePasseiosSVG from '@salesforce/resourceUrl/IconePasseiosSVG';
+import IconeCruzeiroSVG from '@salesforce/resourceUrl/IconeCruzeiroSVG';
+
+import { loadStyle } from 'lightning/platformResourceLoader';
+import FontFacePoppins from '@salesforce/resourceUrl/FontFacePoppins';
 
 export default class AgenciaDeViagens extends LightningElement {
+
+    textoDirecionamento = AgenciaViagemTextoDirecionamento;
+    tituloAgenciaViagem = AgenciaViagemTitulo;
+    textoVivaDestino = AgenciaViagemVivaDestino;
+    tituloRoteiro = AgenciaViagemTituloRoteiro;
+    textoRoteiro = AgenciaViagemTextoRoteiro;
+    textoFaleComEspecialista = AgenciaViagemFaleComEspecialista;
+
+    tituloPassagens = AgenciaViagemTituloPassagens;
+    textoPassagens = AgenciaViagemTextoPassagens;
+    tituloAluguel = AgenciaViagemTituloAluguel;
+    textoAluguel = AgenciaViagemTextoAluguel;
+    tituloSeguro = AgenciaViagemTituloSeguro;
+    textoSeguro = AgenciaViagemTextoSeguro;
+
+    tituloTransfer = AgenciaViagemTituloTransfer;
+    textoTransfer = AgenciaViagemTextoTransfer;
+    tituloPasseios = AgenciaViagemTituloPasseios;
+    textoPasseios = AgenciaViagemTextoPasseios;
+    tituloCruzeiros = AgenciaViagemTituloCruzeiros;
+    textoCruzeiros = AgenciaViagemTextoCruzeiros;
+
+    iconeAviao = IconeAviaoSVG;
+    iconeCarro = IconeCarroSVG;
+    iconeSeguro = IconeSeguroSVG;
+
+    iconeTransfer = IconeTransferSVG;
+    iconePasseios = IconePasseiosSVG;
+    iconeCruzeiro = IconeCruzeiroSVG;
 
     renderedCallback() {
         if (this.loaded) return;
         this.loaded = true;
+
+        loadStyle(this, FontFacePoppins + '/fonts.css')
+        .then(() => {
+            console.log('Fontes carregadas com sucesso');
+        })
+        .catch(error => {
+            console.error('Erro ao carregar fontes:', error);
+        });
 
         const link = document.createElement('link');
         link.rel = 'stylesheet';
@@ -21,12 +88,30 @@ export default class AgenciaDeViagens extends LightningElement {
             const widget = document.createElement('befly-widget');
             widget.setAttribute('language', 'pt-br');
             widget.setAttribute('new-tab', 'true');
+            widget.style.setProperty('--primary', '#E62638');
+            widget.style.innerText = `
+                .mat-tab-label:nth-child(4) {
+                    display: none !important;
+                }
+                `;
 
             this.template.querySelector('.widget-container')
                 .appendChild(widget);
         };
 
+        const style = document.createElement('style');
+        style.innerText = `
+        [role="tab"][aria-posinset="3"] {
+            display: none !important;
+        }
+        `;
+        this.template.appendChild(style);
+
         this.template.appendChild(link);
         this.template.appendChild(script);
+    }
+
+    handleClick() {
+        window.open(AgenciaViagemURLWhatsAgencia, '_blank');
     }
 }
