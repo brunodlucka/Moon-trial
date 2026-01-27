@@ -21,6 +21,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>GetConsultaPeriodosVindi</members>
+		<name>StaticResource</name>
+	</types>
+	<types>
 		<members>ParametrosSAP.Code</members>
 		<name>CustomMetadata</name>
 	</types>
