@@ -8,6 +8,11 @@
  */
 public class ExtratoFinanceiroController {
     public static final String EXCECAO = 'excecao';
+    public static CaseFactory caseFactory = new CaseFactory();
+    public static ProtocoloFactory protocoloFactory = new ProtocoloFactory();
+    public static CaseRepository caseRepository = new CaseRepository();
+    public static AdministracaodeAssuntosRepository administracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
+    public static ProtocoloRepository protocoloRepository = new ProtocoloRepository();
 
     @AuraEnabled
     public static String gerarExtrato(String recordId, Date dataInicio, Date dataFim) {
@@ -30,6 +35,23 @@ public class ExtratoFinanceiroController {
             }
 
             Blob pagina = !Test.isRunningTest() ? pageRef.getContent() : Blob.valueOf('Fake');
+
+            User usr = [SELECT Id,ContactId,Contact.AccountId FROM User WHERE Id =: System.UserInfo.getUserId()];
+            Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.EXTRATO_FINANCEIRO);
+            Protocolo__c prototocolo = (Protocolo__c) protocoloRepository.cadastrar(protocoloFactory.criarProtocolo(
+                usr.Contact.AccountId, 
+                usr.ContactId,
+                ProtocoloPicklistsValues.PORTAL_DO_CLIENTE
+            ));
+            Case caso = caseFactory.criarCasoPortalFinanceiro(
+                usr.Contact.AccountId, 
+                usr.ContactId, 
+                prototocolo.Id, 
+                assunto.Id, 
+                CasePickListsValues.TEMA_FINANCEIRO, 
+                CasoTipoDeRegistro.FINANCEIRO
+            );
+            caseRepository.cadastrar(caso);
 
             return EncodingUtil.base64Encode(pagina);
         } catch (Exception ex) {
