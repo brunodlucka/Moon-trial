@@ -9,6 +9,26 @@
 		<name>CspTrustedSite</name>
 	</types>
 	<types>
+		<members>AgenciaViagemFaleComEspecialista</members>
+		<members>AgenciaViagemTextoAluguel</members>
+		<members>AgenciaViagemTextoCruzeiros</members>
+		<members>AgenciaViagemTextoDirecionamento</members>
+		<members>AgenciaViagemTextoPassagens</members>
+		<members>AgenciaViagemTextoPasseios</members>
+		<members>AgenciaViagemTextoRoteiro</members>
+		<members>AgenciaViagemTextoSeguro</members>
+		<members>AgenciaViagemTextoTransfer</members>
+		<members>AgenciaViagemTextoVoo</members>
+		<members>AgenciaViagemTitulo</members>
+		<members>AgenciaViagemTituloAluguel</members>
+		<members>AgenciaViagemTituloCruzeiros</members>
+		<members>AgenciaViagemTituloPassagens</members>
+		<members>AgenciaViagemTituloPasseios</members>
+		<members>AgenciaViagemTituloRoteiro</members>
+		<members>AgenciaViagemTituloSeguro</members>
+		<members>AgenciaViagemTituloTransfer</members>
+		<members>AgenciaViagemURLWhatsAgencia</members>
+		<members>AgenciaViagemVivaDestino</members>
 		<members>OnerTravelCSS</members>
 		<members>OnerTravelJS</members>
 		<name>CustomLabel</name>
@@ -17,5 +37,14 @@
 		<members>agenciaDeViagens</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>64.0</version>
+	<types>
+		<members>IconeAviaoSVG</members>
+		<members>IconeCarroSVG</members>
+		<members>IconeCruzeiroSVG</members>
+		<members>IconePasseiosSVG</members>
+		<members>IconeSeguroSVG</members>
+		<members>IconeTransferSVG</members>
+		<name>StaticResource</name>
+	</types>
+	<version>66.0</version>
 </Package>

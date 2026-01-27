@@ -1,0 +1,73 @@
+.titulo-direcionamento{
+    text-align: center;
+    font-family: "PoppinsBold" !important;
+}
+
+.div-roteiro{
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.title{
+    font-size: 2.0rem;
+    color: #333333;
+    font-weight: bold;
+    font-family: "PoppinsBold" !important;
+    text-align: center;
+}
+
+.icon-title{
+    font-size: 1.5rem;
+    color: #E62638;
+    font-weight: bold;
+    font-family: "PoppinsBold" !important;
+}
+
+.icons-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-svg {
+    width: 80px;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+.icon-text {
+    font-size: 0.9rem;
+    font-family: "Poppins" !important;
+}
+
+.info-text {
+    font-size: 0.9rem;
+    font-family: "Poppins" !important;
+    text-align: center;
+}
+
+.custom-brand-button {
+    --slds-c-button-brand-color-background: #E62638;
+    --slds-c-button-brand-color-background-hover: #C81F2F;
+    --slds-c-button-brand-color-text: #FFFFFF;
+    --slds-c-button-radius-border: 8px;
+    --slds-c-button-spacing-inline: 2.5rem;
+    --slds-c-button-spacing-block: 1.2rem;
+    font-size: 1.2rem;
+    font-family: "Poppins" !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .icons-container {
+        grid-template-columns: 1fr;
+    }
+}
