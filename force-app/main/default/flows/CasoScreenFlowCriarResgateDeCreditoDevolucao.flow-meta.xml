@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <customProperties>
-        <name>ScreenProgressIndicator</name>
-        <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
-        </value>
-    </customProperties>
     <decisions>
         <name>decisao_ExistemValoresParaDevolucao</name>
         <label>Existem valores para devolução?</label>
@@ -220,6 +213,7 @@ Criação de resgate de crédito para clientes que terão o valor da carta de cr
         </inputAssignments>
         <object>Resgate__c</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_MensagemDeFinalizacao</name>
         <label>Tela mensagem de finalização</label>

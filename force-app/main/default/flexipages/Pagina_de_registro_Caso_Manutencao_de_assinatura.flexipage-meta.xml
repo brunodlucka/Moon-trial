@@ -937,8 +937,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Description</fieldItem>
-                <identifier>RecordDescriptionField2</identifier>
+                <fieldItem>Record.UtilizacaoCartaDeCredito__c</fieldItem>
+                <identifier>RecordUtilizacaoCartaDeCredito_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-888c34ce-ce55-4571-996c-29a18057b4da</name>
@@ -953,6 +953,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorDevolucao__c</fieldItem>
                 <identifier>RecordValorDevolucao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField2</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-31f48097-612a-4719-bc6d-a4019aefcbb9</name>
@@ -1483,10 +1493,6 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-0e465470-2e8c-4927-afe0-699fb7bc36f7</value>
