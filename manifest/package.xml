@@ -6,6 +6,7 @@
 	</types>
 	<types>
 		<members>OnerTravel</members>
+		<members>OnerTravelAPI</members>
 		<name>CspTrustedSite</name>
 	</types>
 	<types>
