@@ -1,4 +1,24 @@
 public class CaseFactory {
+    public Case criarCasoPortalFinanceiro(
+        Id idDaConta,Id idDoContato , Id idDoProtocolo, Id idDoAssunto, String tema, Id idTipoRegistro
+    ){
+        Case caso = new Case();
+
+        caso.Priority = CasePickListsValues.PRIORIDADE_BAIXA;
+        caso.Status = CasePickListsValues.FINALIZADO;
+        caso.Categoria__c = CasePickListsValues.SOLICITACAO;
+        caso.AccountId = idDaConta;
+        caso.ContactId = idDoContato;
+        
+        caso.Tema__c = tema;
+        caso.Assunto__c = idDoAssunto;
+        caso.Protocolo__c = idDoProtocolo;
+        caso.RecordTypeId = idTipoRegistro;
+        
+        caso.Origin = CasePickListsValues.PORTAL_CLIENTE;
+
+        return caso;
+    }
     public Case criarCasoDeAtendimento (
         Id idDaConta, Id idDoProtocolo, Id idDoAssunto
     ) {

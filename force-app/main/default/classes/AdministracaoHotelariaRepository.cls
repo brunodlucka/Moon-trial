@@ -23,7 +23,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Sigla_do_estado_Omnibees__c,
-                Amenidades__c
+                Amenidades__c, 
+                (SELECT Id, DataDeInicio__c, DataFim__c FROM Visitas_tecnicas__r WHERE recordTypeId = :ItensHotelariaTipoDeRegistro.CONGELAMENTO_VENDAS AND DataFim__c >= TODAY AND Ativo__c = true)
             FROM Administracao_Hotelaria__c
             WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis
             AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
@@ -260,7 +261,6 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Geolocalizacao__Longitude__s,
                 HotelDestaque__c, 
                 MontrealIndica__c,
-                Novo_Hotel__c,
                 Endereco_do_hotel_Omnibees__c,
                 Localizacao__r.Id,
                 Localizacao__r.Localizacao__r.Id,
@@ -297,7 +297,6 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Geolocalizacao__Longitude__s,
                 HotelDestaque__c, 
                 MontrealIndica__c,
-                Novo_Hotel__c,
                 Endereco_do_hotel_Omnibees__c,
                 Localizacao__r.Id,
                 Localizacao__r.Localizacao__r.Id,
@@ -336,7 +335,6 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Geolocalizacao__Longitude__s,
                 HotelDestaque__c, 
                 MontrealIndica__c,
-                Novo_Hotel__c,
                 Endereco_do_hotel_Omnibees__c,
                 Localizacao__r.Id,
                 Localizacao__r.Localizacao__r.Id,

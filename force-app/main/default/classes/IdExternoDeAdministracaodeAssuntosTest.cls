@@ -18,5 +18,7 @@ public class IdExternoDeAdministracaodeAssuntosTest {
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.REVISAO_NO_SHOW, 'AS-0026');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_PLANO, 'AS-0018');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_INVOLUNTARIO_PLANO, 'AS-0089');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.BONIFICACAO_DIARIAS, 'AS-0100');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.CONGELAMENTO, 'AS-0090');
     }
 }

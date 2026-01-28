@@ -90,4 +90,18 @@ public class CasePickListsValues {
     public static final String BONIFICADAS_RETENCAO = 'Diárias bonificadas retenção';
     public static final String BONIFICADAS_INDICACAO = 'Diárias indicação amigos';
     // MotivoDaBonificacao__c
+
+    // Tema__c
+    public static final String TEMA_AGENCIA = 'Agência';
+    public static final String TEMA_ATENDIMENTO = 'Atendimento';
+    public static final String TEMA_CADASTRO = 'Cadastro';
+    public static final String TEMA_FINANCEIRO = 'Financeiro';
+    public static final String TEMA_OUVIDORIA = 'Ouvidoria';
+    public static final String TEMA_PLANO = 'Plano';
+    public static final String TEMA_RESERVA = 'Reserva';
+    public static final String TEMA_RETAGUARDA = 'Retaguarda';
+    public static final String TEMA_RETENCAO = 'Retenção';
+    public static final String TEMA_SISTEMA = 'Sistema';
+    // Tema__c
+
 }

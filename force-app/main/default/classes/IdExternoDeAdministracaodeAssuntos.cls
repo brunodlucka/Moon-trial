@@ -19,4 +19,7 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String BONIFICACAO_DIARIAS = 'AS-0100';
     public static final String CONGELAMENTO = 'AS-0090';
     public static final String CANCELAMENTO_QUARTO = 'AS-0107';
+    public static final String CANCELAMENTO_DE_RESERVA_INADIMPLENTE = 'AS-0102';
+    public static final String ATUALIZAR_DADOS_BANCARIOS = 'AS-0012';
+    public static final String EXTRATO_FINANCEIRO = 'AS-0048';
 }

@@ -1,9 +1,19 @@
 public class AdministracaoHotelariaWrapper {
 
     private Administracao_Hotelaria__c admHotelaria;
+    private Boolean bloquearHotel;
 
         public AdministracaoHotelariaWrapper(Administracao_Hotelaria__c admHotelaria) {
             this.admHotelaria = admHotelaria;
+        }
+
+        public AdministracaoHotelariaWrapper(Administracao_Hotelaria__c admHotelaria, Boolean bloquearHotel) {
+            this.admHotelaria = admHotelaria;
+            this.bloquearHotel = bloquearHotel;
+        }
+
+        public Boolean obterHotelBloqueado() {
+            return this.bloquearHotel;
         }
 
         public String obterNomeDoHotel() {

@@ -469,7 +469,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 return;
             }
             
-            if(result.hoteis.length === 0 && this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite){
+            if(this.destino.tipoRegistro === 'Hoteis' && !this.tokenSite &&
+                ((result.hoteis.length === 1 && result.hoteis[0].hotelBloqueado) || (result.hoteis.length === 0))){
 
                 this.mensagemDeCarregamento = 'Buscando datas alternativas...'
                 
@@ -531,12 +532,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
                     this.buscaAlternativa = true;
 
-                    if(resultAlternativoUm && !resultAlternativoUm.erro){
+                    if(resultAlternativoUm && !resultAlternativoUm.erro && resultAlternativoUm.hoteis.length > 0 && !resultAlternativoUm.hoteis[0].hotelBloqueado){
                         result = resultAlternativoUm;
                         this.dataDeCheckInAlternativoUm = datasAlternativas.dataCheckinAlternativoUm;
                         this.dataDeCheckOutAlternativoUm = datasAlternativas.dataCheckOutAlternativoUm;
                     }
-                    if(resultAlternativoDois && !resultAlternativoDois.erro){
+                    if(resultAlternativoDois && !resultAlternativoDois.erro && resultAlternativoDois.hoteis.length > 0 && !resultAlternativoDois.hoteis[0].hotelBloqueado){
                         result = resultAlternativoDois;
                         this.dataDeCheckInAlternativoDois = datasAlternativas.dataCheckinAlternativoDois;
                         this.dataDeCheckOutAlternativoDois = datasAlternativas.dataCheckOutAlternativoDois;

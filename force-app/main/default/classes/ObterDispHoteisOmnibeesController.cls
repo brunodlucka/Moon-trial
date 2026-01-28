@@ -213,15 +213,16 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 HotelDTO hotelDTO = new HotelDTO();
                 Integer numeroHoteis = disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos;
 
-                if(hotelMap.get(String.valueOf(detalhesDoHotel.obterHotelCode())) == null){
+                if(hotelMap.get(String.valueOf(detalhesDoHotel.obterHotelCode())) == null || detalhesDoHotel.obterHotelBloqueado()){
                     numeroHoteis = numeroHoteis-1;
                     disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = numeroHoteis;
-                    continue;
+                    if(hotelMap.get(String.valueOf(detalhesDoHotel.obterHotelCode())) == null) continue;
                 }
 
                 this.qtdDias = detalhesDoHotel.obterQuantidadeDeDias();
                 this.fatorCambio = detalhesDoHotel.obterFatorCambio();
 
+                hotelDTO.hotelBloqueado = detalhesDoHotel.obterHotelBloqueado();
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
                 hotelDTO.nomeDoHotel = detalhesDoHotel.obterNomeDoHotel();
                 hotelDTO.enderecoDoHotel = detalhesDoHotel.obterEnderecoDoHotel();
@@ -661,6 +662,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
     }
 
     public class HotelDTO {
+        @AuraEnabled public Boolean hotelBloqueado;
         @AuraEnabled public List<Decimal> pontuacao; 
         @AuraEnabled public List<RoomTypeDTO> quartos;
         @AuraEnabled public List<RoomTypeDTO> roomTypes;

@@ -1,7 +1,11 @@
 public without sharing class AlteracaoPerfilPagamentoController {
     public static final String STATUS_EXCECAO = 'EXCECAO';
     public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor:';
-
+    public static CaseFactory caseFactory = new CaseFactory();
+    public static ProtocoloFactory protocoloFactory = new ProtocoloFactory();
+    public static CaseRepository caseRepository = new CaseRepository();
+    public static ProtocoloRepository protocoloRepository = new ProtocoloRepository();
+    public static AdministracaodeAssuntosRepository administracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
 
     @AuraEnabled
     public static DadosAlteracaoDTO obterInformacoesDoPerfilDePagamento() {
@@ -36,7 +40,25 @@ public without sharing class AlteracaoPerfilPagamentoController {
             EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametrosProcessoVindi = dadosAlterados.obterParametrosParaProcessoDeComunicacaoVindi();
 
             AlteracaoPerfilPagamentoUseCase.Resposta resposta = new AlteracaoPerfilPagamentoUseCase(parametrosProcessoVindi, dadosAlterados.dadosPagamento.isTipoCartaoCredito()).iniciar();
-
+            if(resposta.status == 'SUCESSO'){
+                User usr = [SELECT Id,ContactId,Contact.AccountId FROM User WHERE Id =: System.UserInfo.getUserId()];
+                Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ATUALIZAR_DADOS_BANCARIOS);
+                Protocolo__c prototocolo = (Protocolo__c) protocoloRepository.cadastrar(protocoloFactory.criarProtocolo(
+                    usr.Contact.AccountId, 
+                    usr.ContactId,
+                    ProtocoloPicklistsValues.PORTAL_DO_CLIENTE
+                ));
+                
+                Case caso = caseFactory.criarCasoPortalFinanceiro(
+                    usr.Contact.AccountId, 
+                    usr.ContactId, 
+                    prototocolo.Id, 
+                    assunto.Id, 
+                    CasePickListsValues.TEMA_FINANCEIRO, 
+                    CasoTipoDeRegistro.FINANCEIRO
+                );
+                caseRepository.cadastrar(caso);
+            }
             return new RespostaDTO().converterDa(resposta);
         } catch (Exception e) {
             new Log().excecao(e);
