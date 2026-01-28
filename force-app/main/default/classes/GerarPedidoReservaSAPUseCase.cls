@@ -176,7 +176,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
         
         PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(filtro, path);
 
-        if (pedidoResponse != null && !pedidoResponse.value.isEmpty())
+        if (pedidoResponse != null && pedidoResponse.value != null && !pedidoResponse.value.isEmpty())
             return pedidoResponse.value[0];
 
         return null;
