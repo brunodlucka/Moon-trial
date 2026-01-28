@@ -1,51 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountPickListsValuesTest</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>OnerTravel</members>
-		<members>OnerTravelAPI</members>
-		<name>CspTrustedSite</name>
+		<members>Case.Regra de Atribuição de Casos Montreal</members>
+		<name>AssignmentRule</name>
 	</types>
 	<types>
-		<members>AgenciaViagemFaleComEspecialista</members>
-		<members>AgenciaViagemTextoAluguel</members>
-		<members>AgenciaViagemTextoCruzeiros</members>
-		<members>AgenciaViagemTextoDirecionamento</members>
-		<members>AgenciaViagemTextoPassagens</members>
-		<members>AgenciaViagemTextoPasseios</members>
-		<members>AgenciaViagemTextoRoteiro</members>
-		<members>AgenciaViagemTextoSeguro</members>
-		<members>AgenciaViagemTextoTransfer</members>
-		<members>AgenciaViagemTextoVoo</members>
-		<members>AgenciaViagemTitulo</members>
-		<members>AgenciaViagemTituloAluguel</members>
-		<members>AgenciaViagemTituloCruzeiros</members>
-		<members>AgenciaViagemTituloPassagens</members>
-		<members>AgenciaViagemTituloPasseios</members>
-		<members>AgenciaViagemTituloRoteiro</members>
-		<members>AgenciaViagemTituloSeguro</members>
-		<members>AgenciaViagemTituloTransfer</members>
-		<members>AgenciaViagemURLWhatsAgencia</members>
-		<members>AgenciaViagemVivaDestino</members>
-		<members>OnerTravelCSS</members>
-		<members>OnerTravelJS</members>
-		<name>CustomLabel</name>
+		<members>Case.CartaDeCredito__c</members>
+		<members>Case.UtilizacaoCartaDeCredito__c</members>
+		<members>Case.ValorDevolucao__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>agenciaDeViagens</members>
-		<name>LightningComponentBundle</name>
+		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>IconeAviaoSVG</members>
-		<members>IconeCarroSVG</members>
-		<members>IconeCruzeiroSVG</members>
-		<members>IconePasseiosSVG</members>
-		<members>IconeSeguroSVG</members>
-		<members>IconeTransferSVG</members>
-		<name>StaticResource</name>
+		<members>CasoScreenFlowCriarResgateDeCreditoDevolucao</members>
+		<members>Caso_Screen_Flow_Utilizacao_de_carta_de_credito</members>
+		<name>Flow</name>
 	</types>
-	<version>64.0</version>
+	<types>
+		<members>Case.CriarResgateDevolucao</members>
+		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>Resgate_de_Credito__c.DevolucaoDeValores</members>
+		<name>RecordType</name>
+	</types>
+	<version>63.0</version>
 </Package>

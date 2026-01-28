@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DevolucaoDeValores</fullName>
+    <active>true</active>
+    <description>Utilizado para consumo de crédito estabelecido para devolução de valores ao cliente no fluxo de devolução de valores.</description>
+    <label>Devolução de valores</label>
+</RecordType>
