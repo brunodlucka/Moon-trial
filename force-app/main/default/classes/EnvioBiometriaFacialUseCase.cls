@@ -14,8 +14,12 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
         oportunidadeParaAtualizar.Id = oportunidade.Id;
 
         Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
-        List<EmailMessage> emailsMandados = [SELECT Id FROM EmailMessage WHERE RelatedToId =: oportunidade.Id AND EmailTemplateId =: templateId];
-        if(emailsMandados.size() > 0) return;
+        List<EmailMessage> emailsEnviados = [SELECT Id FROM EmailMessage WHERE RelatedToId =: oportunidade.Id AND EmailTemplateId =: templateId];
+        log.setContaId(oportunidade.AccountId);
+        log.setBody(String.valueOf(emailsEnviados));
+        log.salvar();
+        if(emailsEnviados.size() > 0) return;
+
 
         Integer contadorRetry = Integer.valueOf(oportunidade.ContadorEnvioBiometriaFacialRetry__c);
 
