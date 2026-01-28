@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
         <name>acao_Consultar_adimplencia</name>
         <label>Consultar adimplência</label>
@@ -21,13 +21,14 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
         <name>acao_Efetivar_aplicacao_do_desconto</name>
         <label>Efetivar aplicação do desconto</label>
-        <locationX>1942</locationX>
-        <locationY>2354</locationY>
+        <locationX>2206</locationX>
+        <locationY>2462</locationY>
         <actionName>EfetuarDescontoManualAssController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -71,13 +72,14 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarDescontoManualAssController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
         <name>acao_Obter_assinaturas_para_desconto</name>
         <label>Obter assinaturas para desconto</label>
-        <locationX>2503</locationX>
-        <locationY>998</locationY>
+        <locationX>2767</locationX>
+        <locationY>1106</locationY>
         <actionName>ObterAssinaturasDescontoManualController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -91,6 +93,7 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasDescontoManualController</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -111,14 +114,16 @@
             </value>
         </inputParameters>
         <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>atribuicao_Armazenar_assinaturaDTO</name>
         <label>Armazenar assinaturaDTO</label>
-        <locationX>2030</locationX>
-        <locationY>1862</locationY>
+        <locationX>2294</locationX>
+        <locationY>1970</locationY>
         <assignmentItems>
             <assignToReference>AssinaturaDTO</assignToReference>
             <operator>Assign</operator>
@@ -133,8 +138,8 @@
     <assignments>
         <name>atribuicao_Contagem_de_assinaturas_para_desconto</name>
         <label>Contagem de assinaturas para desconto</label>
-        <locationX>2140</locationX>
-        <locationY>1214</locationY>
+        <locationX>2404</locationX>
+        <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>Contador_de_assinaturas_para_desconto</assignToReference>
             <operator>AssignCount</operator>
@@ -149,7 +154,7 @@
     <assignments>
         <name>atribuicao_Contagem_de_cartas_de_credito_elegiveis</name>
         <label>Contagem de cartas de crédito elegíveis</label>
-        <locationX>2545</locationX>
+        <locationX>2670</locationX>
         <locationY>242</locationY>
         <assignmentItems>
             <assignToReference>Contador_de_cartas_de_credito_elegiveis</assignToReference>
@@ -165,7 +170,7 @@
     <assignments>
         <name>atribuicao_Contagem_de_cartas_nao_oriundas_de_promocoes</name>
         <label>Contagem de cartas não oriundas de promoções</label>
-        <locationX>2816</locationX>
+        <locationX>2786</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Contador_de_cartas_nao_oriundas_de_promocoes</assignToReference>
@@ -230,7 +235,7 @@
         <name>filtro_Apenas_cartas_nao_oriundas_de_promocoes</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Apenas cartas não oriundas de promoções</label>
-        <locationX>2816</locationX>
+        <locationX>2786</locationX>
         <locationY>674</locationY>
         <assignNextValueToReference>currentItem_filtro_Apenas_cartas_nao_oriundas_de_promocoes</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
@@ -268,11 +273,18 @@
             <targetReference>atribuicao_Contagem_de_cartas_oriundas_de_promocoes</targetReference>
         </connector>
     </collectionProcessors>
+    <constants>
+        <name>consDevolucaoCliente</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Devolução para o cliente</stringValue>
+        </value>
+    </constants>
     <decisions>
         <name>decisao_AssinaturaDTO_e_igual_a_assinatura_escolhida</name>
         <label>AssinaturaDTO é igual à assinatura escolhida?</label>
-        <locationX>2162</locationX>
-        <locationY>1754</locationY>
+        <locationX>2426</locationX>
+        <locationY>1862</locationY>
         <defaultConnector>
             <targetReference>loop_AssinaturasDTO</targetReference>
         </defaultConnector>
@@ -296,8 +308,8 @@
     <decisions>
         <name>decisao_Assinaturas_obtidas_com_sucesso</name>
         <label>Assinaturas obtidas com sucesso?</label>
-        <locationX>2503</locationX>
-        <locationY>1106</locationY>
+        <locationX>2767</locationX>
+        <locationY>1214</locationY>
         <defaultConnector>
             <targetReference>subflow_Log_Screen_Subflow_Excecao_de_flows_2</targetReference>
         </defaultConnector>
@@ -346,8 +358,8 @@
     <decisions>
         <name>decisao_Efetivacao_executada_com_sucesso</name>
         <label>Efetivação executada com sucesso?</label>
-        <locationX>1942</locationX>
-        <locationY>2462</locationY>
+        <locationX>2206</locationX>
+        <locationY>2570</locationY>
         <defaultConnector>
             <targetReference>subflow_Log_Screen_Subflow_Excecao_de_flows_3</targetReference>
         </defaultConnector>
@@ -371,20 +383,20 @@
     <decisions>
         <name>decisao_Forma_de_utilizacao_escolhida</name>
         <label>Forma de utilização escolhida</label>
-        <locationX>1433</locationX>
+        <locationX>1418</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <targetReference>filtro_Apenas_cartas_nao_oriundas_de_promocoes</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Abatimento em assinatura</defaultConnectorLabel>
+        <defaultConnectorLabel>Outros</defaultConnectorLabel>
         <rules>
             <name>Agencia_de_viagens_decisao_Forma_de_utilizacao_escolhida</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>picklist_Forma_de_utilizacao_tela_Escolha_da_forma_de_utilizacao</leftValueReference>
+                <leftValueReference>UtilizacaoCartaDeCredito</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>escolha_Agencia_de_viagens</elementReference>
+                    <stringValue>Agência de viagens</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -396,8 +408,8 @@
     <decisions>
         <name>decisao_Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
-        <locationX>2140</locationX>
-        <locationY>1322</locationY>
+        <locationX>2404</locationX>
+        <locationY>1430</locationY>
         <defaultConnector>
             <targetReference>atualizar_Finalizar_caso_desconto_assinat_eleg</targetReference>
         </defaultConnector>
@@ -421,7 +433,7 @@
     <decisions>
         <name>decisao_Ha_cartas_de_credito_elegiveis_desconto</name>
         <label>Há cartas de crédito elegíveis?</label>
-        <locationX>2816</locationX>
+        <locationX>2786</locationX>
         <locationY>890</locationY>
         <defaultConnector>
             <targetReference>atualizar_Finalizar_caso_desconto_carta_eleg</targetReference>
@@ -438,7 +450,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>acao_Obter_assinaturas_para_desconto</targetReference>
+                <targetReference>DevolucaoSaldoDisponivel</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -446,7 +458,7 @@
     <decisions>
         <name>decisao_Ha_cartas_de_credito_elegiveis_geral</name>
         <label>Há cartas de crédito elegíveis?</label>
-        <locationX>2545</locationX>
+        <locationX>2670</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>atualizar_Finalizar_caso</targetReference>
@@ -493,19 +505,57 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>DevolucaoSaldoDisponivel</name>
+        <label>Devolução do saldo disponível?</label>
+        <locationX>2178</locationX>
+        <locationY>998</locationY>
+        <defaultConnector>
+            <targetReference>acao_Obter_assinaturas_para_desconto</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_devolucaoSaldo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>UtilizacaoCartaDeCredito</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>consDevolucaoCliente</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>tela_EscolhaCartaDeCreditoDevolucao</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description>05/02/2025 - Leonardo Barão
 Ajustando o texto da opção de escolha do picklist de &apos;Desconto em assinatura&apos; para &apos;Abatimento em assinatura&apos;.
 
 24/07/2023 - Léo Araujo
 Responsável por executar os processos de utilização de carta de crédito, sendo em desconto de assinatura ou na agência de viagens. É acionado pela ação &quot;Utilizar carta de crédito&quot;, a qual é disposta em casos de utilização de carta de crédito.</description>
+    <dynamicChoiceSets>
+        <name>listaUtilizacaoCartaCredito</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>UtilizacaoCartaDeCredito__c</picklistField>
+        <picklistObject>Case</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>formValidarValorEscolhido</name>
+        <dataType>Boolean</dataType>
+        <expression>{!valorDevolvido} &gt; {!tabelaEscolhaCartaDeCredito.firstSelectedRow.Valor_disponivel__c}</expression>
+    </formulas>
     <interviewLabel>Caso - Screen Flow - Utilização de carta de crédito {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Screen Flow - Utilização de carta de crédito</label>
     <loops>
         <name>loop_AssinaturasDTO</name>
         <label>Loop em assinaturasDTO</label>
-        <locationX>1942</locationX>
-        <locationY>1646</locationY>
+        <locationX>2206</locationX>
+        <locationY>1754</locationY>
         <collectionReference>acao_Obter_assinaturas_para_desconto.assinaturasDTO</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -549,6 +599,47 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     </processMetadataValues>
     <processType>Flow</processType>
     <recordCreates>
+        <name>Criar_Resgate</name>
+        <label>Criar resgate</label>
+        <locationX>1590</locationX>
+        <locationY>1538</locationY>
+        <connector>
+            <targetReference>atualizar_Caso</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>CartaDeCredito__c</field>
+            <value>
+                <elementReference>recordId.CartaDeCredito__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Caso__c</field>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_tipo_de_registro.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Novo</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Resgate__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>criar_Resgate_de_conversao</name>
         <label>Criar resgate de conversão</label>
         <locationX>50</locationX>
@@ -589,7 +680,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <recordLookups>
         <name>obter_Cartas_de_credito_elegiveis</name>
         <label>Obter cartas de crédito elegíveis</label>
-        <locationX>2545</locationX>
+        <locationX>2670</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -621,6 +712,34 @@ Responsável por executar os processos de utilização de carta de crédito, sen
         <object>Carta_de_Credito__c</object>
         <sortField>Name</sortField>
         <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_tipo_de_registro</name>
+        <label>Obter tipo de registro</label>
+        <locationX>1590</locationX>
+        <locationY>1430</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Resgate</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Resgate__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Consumo_credito</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -676,9 +795,54 @@ Responsável por executar os processos de utilização de carta de crédito, sen
         <object>Carta_de_Credito__c</object>
     </recordUpdates>
     <recordUpdates>
+        <name>atualizar_Caso</name>
+        <label>Atualizar caso</label>
+        <locationX>1590</locationX>
+        <locationY>1646</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CartaDeCredito__c</field>
+            <value>
+                <elementReference>tabelaEscolhaCartaDeCredito.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>00G87000000MD3IEAW</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Resgate__c</field>
+            <value>
+                <elementReference>Criar_Resgate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Em andamento</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ValorDevolucao__c</field>
+            <value>
+                <elementReference>valorDevolvido</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>atualizar_Finalizar_caso</name>
         <label>Finalizar caso</label>
-        <locationX>3658</locationX>
+        <locationX>3922</locationX>
         <locationY>458</locationY>
         <connector>
             <targetReference>tela_Nao_ha_cartas_de_credito_elegiveis_geral</targetReference>
@@ -711,8 +875,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <recordUpdates>
         <name>atualizar_Finalizar_caso_desconto_assinat_eleg</name>
         <label>Finalizar caso</label>
-        <locationX>2338</locationX>
-        <locationY>1430</locationY>
+        <locationX>2602</locationX>
+        <locationY>1538</locationY>
         <connector>
             <targetReference>tela_Nao_ha_assinaturas_elegiveis_desconto</targetReference>
         </connector>
@@ -744,7 +908,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <recordUpdates>
         <name>atualizar_Finalizar_caso_desconto_carta_eleg</name>
         <label>Finalizar caso</label>
-        <locationX>3130</locationX>
+        <locationX>3394</locationX>
         <locationY>998</locationY>
         <connector>
             <targetReference>tela_Nao_ha_cartas_de_credito_elegiveis_desconto</targetReference>
@@ -811,8 +975,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Aplicacao_de_desconto_bem_sucedida</name>
         <label>Aplicação de desconto bem-sucedida</label>
-        <locationX>1810</locationX>
-        <locationY>2570</locationY>
+        <locationX>2074</locationX>
+        <locationY>2678</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -828,8 +992,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Confirmacao_do_desconto</name>
         <label>Confirmação do desconto</label>
-        <locationX>1942</locationX>
-        <locationY>2246</locationY>
+        <locationX>2206</locationX>
+        <locationY>2354</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -849,8 +1013,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Escolha_da_assinatura</name>
         <label>Escolha da assinatura</label>
-        <locationX>1942</locationX>
-        <locationY>1538</locationY>
+        <locationX>2206</locationX>
+        <locationY>1646</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -918,8 +1082,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Escolha_da_carta_de_credito</name>
         <label>Escolha da carta de crédito</label>
-        <locationX>1942</locationX>
-        <locationY>1430</locationY>
+        <locationX>2206</locationX>
+        <locationY>1538</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -987,7 +1151,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Escolha_da_forma_de_utilizacao</name>
         <label>Escolha da forma de utilização</label>
-        <locationX>1433</locationX>
+        <locationX>1418</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1018,9 +1182,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                 <name>tela_Escolha_da_forma_de_utilizacao_Section1_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>picklist_Forma_de_utilizacao_tela_Escolha_da_forma_de_utilizacao</name>
-                    <choiceReferences>escolha_Agencia_de_viagens</choiceReferences>
-                    <choiceReferences>escolha_Desconto_em_assinatura</choiceReferences>
+                    <name>UtilizacaoCartaDeCredito</name>
+                    <choiceReferences>listaUtilizacaoCartaCredito</choiceReferences>
                     <dataType>String</dataType>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1055,8 +1218,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Escolha_da_quant_de_ciclos_para_desconto</name>
         <label>Escolha da quant. de ciclos para desconto</label>
-        <locationX>1942</locationX>
-        <locationY>2138</locationY>
+        <locationX>2206</locationX>
+        <locationY>2246</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1252,10 +1415,79 @@ Responsável por executar os processos de utilização de carta de crédito, sen
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>tela_EscolhaCartaDeCreditoDevolucao</name>
+        <label>Escolha da carta de crédito para devolução</label>
+        <locationX>1590</locationX>
+        <locationY>1106</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>telaSelecaoValorDevolucao</targetReference>
+        </connector>
+        <fields>
+            <name>texto_IndiqueACartaTelaEscolhaCartaDeCredito</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Indique abaixo a carta de crédito que o cliente gostaria de utilizar:&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>tabelaEscolhaCartaDeCredito</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>Carta_de_Credito__c</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Tabela de escolha da carta de crédito</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>selectionMode</name>
+                <value>
+                    <stringValue>SINGLE_SELECT</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>minRowSelection</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>filtro_Apenas_cartas_nao_oriundas_de_promocoes</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxRowSelection</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-c392&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Número da carta de crédito&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Data_de_validade__c&quot;,&quot;guid&quot;:&quot;column-686a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Data de validade&quot;,&quot;type&quot;:&quot;date&quot;},{&quot;apiName&quot;:&quot;Valor_disponivel__c&quot;,&quot;guid&quot;:&quot;column-feb3&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Valor disponível&quot;,&quot;type&quot;:&quot;currency&quot;}]</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>tela_Nao_ha_assinaturas_elegiveis_desconto</name>
         <label>Não há assinaturas elegíveis</label>
-        <locationX>2338</locationX>
-        <locationY>1538</locationY>
+        <locationX>2602</locationX>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1271,7 +1503,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Nao_ha_cartas_de_credito_elegiveis_desconto</name>
         <label>Não há cartas de crédito elegíveis</label>
-        <locationX>3130</locationX>
+        <locationX>3394</locationX>
         <locationY>1106</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1288,7 +1520,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <screens>
         <name>tela_Nao_ha_cartas_de_credito_elegiveis_geral</name>
         <label>Não há cartas de crédito elegíveis</label>
-        <locationX>3658</locationX>
+        <locationX>3922</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1319,8 +1551,110 @@ Responsável por executar os processos de utilização de carta de crédito, sen
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>telaInformacaoDevolucao</name>
+        <label>Tela Informação sobre devolução</label>
+        <locationX>1590</locationX>
+        <locationY>1322</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Obter_tipo_de_registro</targetReference>
+        </connector>
+        <fields>
+            <name>texto_InformacaoDevolucao</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Será feito o registro da solicitação de devolução do valor de &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;R$ {!valorDevolvido}&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; para o cliente. Clique em &quot;Avançar&quot; para confirmar a solicitação.&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Atenção!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; Lembre-se de registrar no chatter do caso os dados de pagamento do cliente para que ele possa receber a devolução.” Onde &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;R$ {!valorDevolvido}&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; é o valor que foi informado na tela anterior.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>telaSelecaoValorDevolucao</name>
+        <label>Tela de seleção de valor para devolução</label>
+        <locationX>1590</locationX>
+        <locationY>1214</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>telaInformacaoDevolucao</targetReference>
+        </connector>
+        <fields>
+            <name>telaSelecaoValorDevolucao_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaSelecaoValorDevolucao_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>telaSelecaoValorDevolucao_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>textoIndiqueValorDevolvido</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Indique abaixo o valor que será devolvido para o cliente:&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>valorDevolvido</name>
+                    <dataType>Number</dataType>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <scale>2</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;Por favor selecione um valor igual ou menor que o valor disponível na carta de crédito selecionada!&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!formValidarValorEscolhido} =False</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>telaSelecaoValorDevolucao_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>1</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>telaSelecaoValorDevolucao_Section1_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>2419</locationX>
+        <locationX>2544</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>obter_Cartas_de_credito_elegiveis</targetReference>
@@ -1330,7 +1664,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <subflows>
         <name>subflow_Log_Screen_Subflow_Excecao_de_flows_1</name>
         <label>Criar log</label>
-        <locationX>3922</locationX>
+        <locationX>4186</locationX>
         <locationY>566</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
@@ -1361,8 +1695,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <subflows>
         <name>subflow_Log_Screen_Subflow_Excecao_de_flows_2</name>
         <label>Criar log</label>
-        <locationX>2866</locationX>
-        <locationY>1214</locationY>
+        <locationX>3130</locationX>
+        <locationY>1322</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1392,8 +1726,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <subflows>
         <name>subflow_Log_Screen_Subflow_Excecao_de_flows_3</name>
         <label>Criar log</label>
-        <locationX>2074</locationX>
-        <locationY>2570</locationY>
+        <locationX>2338</locationX>
+        <locationY>2678</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1485,7 +1819,7 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <subflows>
         <name>subflow_Log_Screen_Subflow_Excecao_de_flows_6</name>
         <label>Criar log</label>
-        <locationX>3394</locationX>
+        <locationX>3658</locationX>
         <locationY>1106</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
@@ -1547,8 +1881,8 @@ Responsável por executar os processos de utilização de carta de crédito, sen
     <subflows>
         <name>subflow_Log_Screen_Subflow_Excecao_de_flows_8</name>
         <label>Criar log</label>
-        <locationX>2602</locationX>
-        <locationY>1538</locationY>
+        <locationX>2866</locationX>
+        <locationY>1646</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1700,6 +2034,13 @@ Responsável por executar os processos de utilização de carta de crédito, sen
         <value>
             <stringValue>utilização de carta de crédito</stringValue>
         </value>
+    </variables>
+    <variables>
+        <name>nomeFila</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>recordId</name>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UtilizacaoCartaDeCredito__c</fullName>
+    <label>Utilização carta de crédito</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agência de viagens</fullName>
+                <default>false</default>
+                <label>Agência de viagens</label>
+            </value>
+            <value>
+                <fullName>Abatimento em assinatura</fullName>
+                <default>false</default>
+                <label>Abatimento em assinatura</label>
+            </value>
+            <value>
+                <fullName>Devolução para o cliente</fullName>
+                <default>false</default>
+                <label>Devolução para o cliente</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
