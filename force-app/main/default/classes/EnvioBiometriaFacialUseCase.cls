@@ -13,6 +13,10 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.Id = oportunidade.Id;
 
+        Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
+        List<EmailMessage> emailsMandados = [SELECT Id FROM EmailMessage WHERE RelatedToId =: oportunidade.Id AND EmailTemplateId =: templateId];
+        if(emailsMandados.size() > 0) return;
+
         Integer contadorRetry = Integer.valueOf(oportunidade.ContadorEnvioBiometriaFacialRetry__c);
 
         try {
@@ -28,8 +32,8 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
                                 
                     oportunidadeParaAtualizar.ClearSaleTransactionId__c = transactionId;
                     oportunidadeParaAtualizar.Biolink__c = urlBiometria;
-
-                    enviarEmail();
+                    update oportunidadeParaAtualizar;
+                    enviarEmail(templateId);
 
                 } else {
                     oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c = contadorRetry != null ? contadorRetry+=1 : 1;
@@ -40,10 +44,10 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
         } catch (Exception e) {
             this.log.excecaoSemSalvar(e);
             oportunidadeParaAtualizar.ContadorEnvioBiometriaFacialRetry__c = contadorRetry != null ? contadorRetry+=1 : 1;
+            update oportunidadeParaAtualizar;
         } finally{
             this.log.setContaId(oportunidade.AccountId);
             this.log.salvar();
-            update oportunidadeParaAtualizar;
         }
     }
 
@@ -147,15 +151,13 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
         public String document { get; set; }
     }
 
-    public void enviarEmail() {
+    public void enviarEmail(Id templateId) {
 
         Opportunity oportunidadeParaAtualizar = new Opportunity();
         oportunidadeParaAtualizar.Id = oportunidade.Id;
         String remetente = ConfiguracaoEmpresaUtils.obterRemetente();
 
         List<OrgWideEmailAddress> emailRemetenteId = [SELECT Id FROM OrgWideEmailAddress WHERE Address = :remetente];
-
-        Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
 
         Messaging.SingleEmailMessage mensagem = new Messaging.SingleEmailMessage();
         mensagem.setTargetObjectId(oportunidade.ContactId);
