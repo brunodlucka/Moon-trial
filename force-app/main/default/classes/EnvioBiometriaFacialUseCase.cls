@@ -10,24 +10,22 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
 
     public void execute(QueueableContext context) {
 
-        Opportunity oportunidadeParaAtualizar = new Opportunity();
-        oportunidadeParaAtualizar.Id = oportunidade.Id;
-
         Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
 
         Integer contadorRetry = Integer.valueOf(oportunidade.ContadorEnvioBiometriaFacialRetry__c);
-
+        Opportunity oportunidadeParaAtualizar;
         try {
             String token = ClearSaleBiometriaCacheTokenManager.getValidToken(this.log);
 
             String transactionId = criarTransaction(token);
 
             if(transactionId != null) {
-
                 String urlBiometria = obterBiometriaURL(transactionId, token);
-
+                
+                oportunidadeParaAtualizar = [SELECT Id,ClearSaleTransactionId__c,Biolink__c FROM Opportunity WHERE Id =:oportunidade.id LIMIT 1 FOR UPDATE];
+                if(oportunidadeParaAtualizar.ClearSaleTransactionId__c != null && oportunidadeParaAtualizar.Biolink__c != null)
+                    return;
                 if(urlBiometria != null) {                    
-                                
                     oportunidadeParaAtualizar.ClearSaleTransactionId__c = transactionId;
                     oportunidadeParaAtualizar.Biolink__c = urlBiometria;
                     update oportunidadeParaAtualizar;
