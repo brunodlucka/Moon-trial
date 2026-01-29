@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>EnvioBiometriaFacialUseCase</members>
+		<members>EnvioBiometriaFacialUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>AdministracaoHotelariaScreenFlowCongelamentoDeVendas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.GestaoDisponibilidadeVendas</members>
-		<name>QuickAction</name>
-	</types>
-	<version>59.0</version>
+	<version>64.0</version>
 </Package>
