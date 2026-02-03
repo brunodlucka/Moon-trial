@@ -34,6 +34,7 @@ public class GerarParcelaSAPUseCase {
 
     private Boolean checarSeExisteParcelaCriada = false;
     private Boolean retentativa = false;
+    private Boolean retentativaFaturaAnteriorEncontrada = false;
 
     Boolean evitarSaveLog = false;
 
@@ -314,17 +315,18 @@ public class GerarParcelaSAPUseCase {
 
             Boolean productItemEncontrado = false;
 
+            ciclo = Integer.valueOf(bill.period.cycle);
+
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items){
                 if(billItem.product_item.id == linha.IdVindiItemAssinatura__c){
                     productItemEncontrado = true;
+                    this.retentativaFaturaAnteriorEncontrada = true;
                     break;
                 }
             }
 
-            if(productItemEncontrado){
-                ciclo = Integer.valueOf(bill.period.cycle);
-                break;
-            }
+            if(productItemEncontrado) break;
+            
         }
 
         return ciclo;
@@ -332,7 +334,7 @@ public class GerarParcelaSAPUseCase {
     }
 
     private Integer obterPrimeiroCiclo(Contract contrato, Integer primeiroCiclo){
-        if(contrato.TipoDeContrato__c == OpportunityPickListsValues.ADESAO){
+        if(contrato.TipoDeContrato__c == OpportunityPickListsValues.ADESAO || this.retentativaFaturaAnteriorEncontrada){
             return primeiroCiclo;
         }else {
             return (primeiroCiclo + 1);
