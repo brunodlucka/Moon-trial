@@ -205,6 +205,8 @@ public class FaturaVindiCalloutTest {
         FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
         String consultaUrl = String.format('status=paid+AND+subscription_id={0}+AND+created_at%3E={1}', new String[] { '698416' ,Date.newInstance(2022, 1, 1).format() });
         FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasVindi(consultaUrl);
+
+        Map<String, Integer> mapTest = faturaVindiCallout.preencherFaturasPagas('698416', new Log());
         faturaVindiCallOut.salvarLogs();
         Test.stopTest();
 
