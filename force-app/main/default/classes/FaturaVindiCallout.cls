@@ -255,7 +255,9 @@ public class FaturaVindiCallout extends BaseCallOut {
 
     public BillResponse consultarTodasAsFaturasPorAssinatura(String assinaturaVindiId, String ordenacao) {
 
-        this.ordenacao = ordenacao;
+        if(ordenacao != null){
+            this.ordenacao = ordenacao;
+        }
 
         return this.consultarTodasAsFaturasPorAssinatura(assinaturaVindiId);    
     }
