@@ -310,6 +310,7 @@ public class FaturaVindiCalloutTest {
         Test.startTest();
         FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
         FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarTodasAsFaturasPorAssinatura('566857');
+        FaturaVindiCallout.BillResponse billResponseOrdenada = faturaVindiCallout.consultarTodasAsFaturasPorAssinatura('566857', 'desc');
         faturaVindiCallOut.salvarLogs();
         Test.stopTest();
 
