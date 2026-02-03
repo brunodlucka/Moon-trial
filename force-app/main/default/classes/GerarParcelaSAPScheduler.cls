@@ -66,6 +66,7 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
           this.token
         )
         .habilitarConsultaDeParcelaCriada() // resolvi incluir essa alteração em vez de fazer um caso de uso diferente
+        .setRetentativa()
         .iniciar();
 
       this.log.setCotacao(contrato.SBQQ__Quote__c);

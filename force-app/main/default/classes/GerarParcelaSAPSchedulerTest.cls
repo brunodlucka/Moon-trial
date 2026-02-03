@@ -119,12 +119,6 @@ public class GerarParcelaSAPSchedulerTest {
     Test.startTest();
     GerarParcelaSAPScheduler.autoExecute();
     Test.stopTest();
-
-    //linha = obterLinhaDeCotacao();
-//
-    //Assert.isNotNull(linha.DocEntry__c);
-    //Assert.isNotNull(linha.DocNum__c);
-    //Assert.isNotNull(linha.TransNum__c);
   }
 
   private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {
