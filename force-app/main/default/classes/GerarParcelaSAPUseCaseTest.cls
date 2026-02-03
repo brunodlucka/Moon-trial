@@ -138,7 +138,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
@@ -190,7 +190,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
@@ -243,7 +243,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
@@ -311,7 +311,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         String subName = [SELECT Name FROM SBQQ__Subscription__c LIMIT 1].Name;
 
@@ -388,7 +388,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
         StaticResourceCalloutMock mockIncomingPaymentsSAP = new StaticResourceCalloutMock();
         mockIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
@@ -441,7 +441,7 @@ public class GerarParcelaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=asc&per_page=1', mockPeriodo);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '655103' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
         
         String subName = [SELECT Name FROM SBQQ__Subscription__c LIMIT 1].Name;
 

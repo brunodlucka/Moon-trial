@@ -212,6 +212,21 @@ public class FaturaVindiCalloutTest {
     }
 
     @isTest
+    public static void preencherFaturasPagas() {
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        mock.setHeader('Total', '2');
+        mock.setHeader('Per-Page', '1');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+            Map<String, Integer> mapTest = FaturaVindiCallout.preencherFaturasPagas('698416', new Log());
+        Test.stopTest();
+    }
+
+    @isTest
     public static void consultarPeloIdDoClienteTest() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetBillsResource');
@@ -310,6 +325,7 @@ public class FaturaVindiCalloutTest {
         Test.startTest();
         FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
         FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarTodasAsFaturasPorAssinatura('566857');
+        FaturaVindiCallout.BillResponse billResponseOrdenada = faturaVindiCallout.consultarTodasAsFaturasPorAssinatura('566857', 'desc');
         faturaVindiCallOut.salvarLogs();
         Test.stopTest();
 

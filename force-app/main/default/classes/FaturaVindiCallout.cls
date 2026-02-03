@@ -5,6 +5,8 @@
  */
 
 public class FaturaVindiCallout extends BaseCallOut {
+
+    String ordenacao;
     Log log;
     
     public FaturaVindiCallout() {
@@ -153,10 +155,12 @@ public class FaturaVindiCallout extends BaseCallOut {
 
     public BillResponse consultarFaturasVindi(String consultaUrl) {
 
+        String ordenacao = this.ordenacao ?? 'desc';
+
         String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('sort_by', 'created_at');
-        paramsUrl.put('sort_order', 'desc');
+        paramsUrl.put('sort_order', ordenacao);
         paramsUrl.put('query', consultaUrl);
         paramsUrl.put('per_page', quantidadeDeRegistros);
 
@@ -247,6 +251,15 @@ public class FaturaVindiCallout extends BaseCallOut {
         String consultaUrl = String.format(url, new String[] { assinaturaVindiId });
         
         return this.consultarFaturasVindi(consultaUrl);        
+    }
+
+    public BillResponse consultarTodasAsFaturasPorAssinatura(String assinaturaVindiId, String ordenacao) {
+
+        if(ordenacao != null){
+            this.ordenacao = ordenacao;
+        }
+
+        return this.consultarTodasAsFaturasPorAssinatura(assinaturaVindiId);    
     }
 
     public BillResponse excluirFatura(String faturaId) {
