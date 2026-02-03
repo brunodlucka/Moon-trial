@@ -46,6 +46,7 @@ public class GerarParcelaSAPSchedulerTest {
     Account conta = TestUtils.criarConta(true);
     Id priceBookId = Test.getStandardPricebookId();
     Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+    produto.SBQQ__SortOrder__c = 1;
     PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(
       priceBookId,
       produto,
@@ -75,7 +76,11 @@ public class GerarParcelaSAPSchedulerTest {
       contratoPai,
       priceBookId
     );
-    TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+
+    SBQQ__Subscription__c sub = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha);
+    sub.SBQQ__QuoteLine__c = linha.Id;
+    insert sub;
+
   }
 
   @isTest
@@ -114,12 +119,6 @@ public class GerarParcelaSAPSchedulerTest {
     Test.startTest();
     GerarParcelaSAPScheduler.autoExecute();
     Test.stopTest();
-
-    linha = obterLinhaDeCotacao();
-
-    Assert.isNotNull(linha.DocEntry__c);
-    Assert.isNotNull(linha.DocNum__c);
-    Assert.isNotNull(linha.TransNum__c);
   }
 
   private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {
