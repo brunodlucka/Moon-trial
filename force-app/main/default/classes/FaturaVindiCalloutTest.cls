@@ -205,12 +205,25 @@ public class FaturaVindiCalloutTest {
         FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
         String consultaUrl = String.format('status=paid+AND+subscription_id={0}+AND+created_at%3E={1}', new String[] { '698416' ,Date.newInstance(2022, 1, 1).format() });
         FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasVindi(consultaUrl);
-
-        Map<String, Integer> mapTest = faturaVindiCallout.preencherFaturasPagas('698416', new Log());
         faturaVindiCallOut.salvarLogs();
         Test.stopTest();
 
         System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+    }
+
+    @isTest
+    public static void preencherFaturasPagas() {
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        mock.setHeader('Total', '2');
+        mock.setHeader('Per-Page', '1');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+            Map<String, Integer> mapTest = FaturaVindiCallout.preencherFaturasPagas('698416', new Log());
+        Test.stopTest();
     }
 
     @isTest
