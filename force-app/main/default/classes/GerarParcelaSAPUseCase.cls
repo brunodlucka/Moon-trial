@@ -33,6 +33,7 @@ public class GerarParcelaSAPUseCase {
     AssinaturaVindiCallout assinaturaVindiCallout;
 
     private Boolean checarSeExisteParcelaCriada = false;
+    private Boolean retentativa = false;
 
     Boolean evitarSaveLog = false;
 
@@ -61,31 +62,15 @@ public class GerarParcelaSAPUseCase {
         this.mapaDeLinhaPorAssinatura = montarMapaDeLinhaPorAssinatura();
         this.contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
         this.assinaturaVindiCallout = new AssinaturaVindiCallout(log);
-        // this.isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
     }
 
-    // Construtor utilizado na Migração ReSAP (Inadimplentes).
-    // public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token, Boolean parcelaoInadimplente, Decimal valorInadimplente) {
-    //     this.conta = conta;
-    //     this.linhas = linhas;
-    //     this.contrato = contrato;
-    //     this.log = log;
-    //     this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
-    //     this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log, token);
-    //     this.periodoVindiCallout = new PeriodoVindiCallout(log);
-
-    //     this.mapaDeLinhaPorAssinatura = montarMapaDeLinhaPorAssinatura();
-    //     // this.isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
-    //     this.contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
-
-    //     this.parcelaoInadimplente = parcelaoInadimplente;
-    //     this.valorInadimplente = valorInadimplente;
-    // }
-
     public GerarParcelaSAPUseCase habilitarConsultaDeParcelaCriada() {
-
         checarSeExisteParcelaCriada = true;
+        return this;
+    }
 
+    public GerarParcelaSAPUseCase setRetentativa() {
+        retentativa = true;
         return this;
     }
 
@@ -187,9 +172,8 @@ public class GerarParcelaSAPUseCase {
 
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
 
-        Integer primeiroCiclo = this.periodoVindiCallout.obterPrimeiroCicloPeloIdAssinatura(conta.Id_Assinatura_Vindi__c) ?? 1;
+        Integer primeiroCiclo = identificarCicloInicialParaParcela(conta, linha);
 
-        // Boolean isSandbox = [SELECT IsSandbox FROM Organization LIMIT 1].IsSandbox;
         String payGroupCode = '';
 
         ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
@@ -313,6 +297,38 @@ public class GerarParcelaSAPUseCase {
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{ item };
 
         return parcela;
+    }
+
+    private Integer identificarCicloInicialParaParcela(Account conta, SBQQ__QuoteLine__c linha){
+
+        Integer ciclo = 1;
+
+        if(!retentativa || linha.IdVindiItemAssinatura__c == null){
+            return this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(conta.Id_Assinatura_Vindi__c) ?? ciclo;
+        }
+
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarTodasAsFaturasPorAssinatura(conta.Id_Assinatura_Vindi__c, 'asc');
+
+        for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+
+            Boolean productItemEncontrado = false;
+
+            for(FaturaVindiCallout.BillItem billItem : bill.bill_items){
+                if(billItem.product_item.id == linha.IdVindiItemAssinatura__c){
+                    productItemEncontrado = true;
+                    break;
+                }
+            }
+
+            if(productItemEncontrado){
+                ciclo = Integer.valueOf(bill.period.cycle);
+                break;
+            }
+        }
+
+        return ciclo;
+
     }
 
     private Integer obterPrimeiroCiclo(Contract contrato, Integer primeiroCiclo){
