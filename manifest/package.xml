@@ -9,5 +9,9 @@
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
+		<name>Flow</name>
+	</types>
 	<version>65.0</version>
 </Package>
