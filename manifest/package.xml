@@ -19,6 +19,10 @@
 		<members>AlteracaoPerfilPagamentoControllerTest</members>
 		<members>UpgradePlanoCommunityCallout</members>
 		<members>UpgradePlanoCommunityCalloutTest</members>
+		<members>IdExternoQuestion</members>
+		<members>IdExternoQuestionTest</members>
+		<members>IdExternoSurvey</members>
+		<members>IdExternoSurveyTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
