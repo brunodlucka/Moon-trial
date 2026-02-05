@@ -27,6 +27,15 @@
                     </div>
                     <br></br>
                 </div>
+                <template if:true={caseId}>
+                    <div class="slds-card slds-grid slds-gutters slds-p-around_medium">
+                        <c-survey-community
+                            survey-external-id="SF-0002"
+                            protocol-id={protocoloId}
+                            case-id={caseId}
+                        ></c-survey-community>
+                    </div>
+                </template>
             </div>
             <div slot="footer">
                 <lightning-button variant="neutral"

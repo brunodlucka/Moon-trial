@@ -63,6 +63,15 @@
                     </header>
                     <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
                         <p>{dialogMessage}</p>
+                        <template if:true={caseId}>
+                            <div class="slds-m-top_medium">
+                                <c-survey-community
+                                    survey-external-id="SF-0002"
+                                    protocol-id={protocolId}
+                                    case-id={caseId}
+                                ></c-survey-community>
+                            </div>
+                        </template>
                     </div>
                     <footer class="slds-modal__footer">
                         <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">OK</button>

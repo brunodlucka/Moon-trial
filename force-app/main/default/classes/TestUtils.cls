@@ -467,16 +467,15 @@ public without sharing class TestUtils {
         }
         return assunto;
     }
-
-    public static Administracao_de_Assuntos__c criarAssunto(String nome, String IdExterno,String segmentacao,Boolean persistir){
+    public static Administracao_de_Assuntos__c criarAssuntoAdicaoDeDiarias(Boolean persistir) {
         Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
         assunto.Ativo__c = true;
-        assunto.Name = nome;
+        assunto.Name = 'Adição de diárias';
+        assunto.Segmentacao_URA__c = 'Agência;Central de Reservas;Ouvidoria;SAC;Vendas';
         assunto.Status_inicial__c = 'Novo';
-        assunto.Id_externo__c = IdExterno;
-        assunto.Segmentacao_URA__c = segmentacao;
-
-        if(persistir){
+        assunto.Id_externo__c = 'AS-0002';
+        if(persistir)
+        {
             insert assunto;
         }
         return assunto;
@@ -672,7 +671,7 @@ public without sharing class TestUtils {
 
     public static Product2 criarProdutoBlackDuplo(){
         return new Product2(
-            Name = 'Black',
+            Name = 'Black Duplo',
             ProductCode = 'BLACKDUPLO',
             Family = 'Duplo',
             SBQQ__DefaultQuantity__c = 7,

@@ -5,6 +5,7 @@ import { getCardFlag } from 'c/bandeirasCartaoCredito';
 import obterInformacoesDoPerfilDePagamento from '@salesforce/apex/AlteracaoPerfilPagamentoController.obterInformacoesDoPerfilDePagamento';
 import { mascaraCartaoCredito, retirarMascara, mascaraConta, mascaraAgencia} from 'c/mascaras';
 import enviarDadosAlterados from '@salesforce/apex/AlteracaoPerfilPagamentoController.enviarDadosAlterados';
+import obterCasoDaConta from '@salesforce/apex/SurveyController.obterCasoDaConta';
 import SucessoMsg from '@salesforce/label/c.msgSucessoAlteracaoFormaPgto';
 import BloqueioPeriodoAlteracaoMsg from '@salesforce/label/c.msgBloqueioPeriodoAlteracaoFormaPgto';
 import { loadScript } from 'lightning/platformResourceLoader';
@@ -67,6 +68,8 @@ export default class AlteracaoPerfilPagamento extends LightningElement {
     @track carregouDados;
     @track botaoFinalizarDesabilitado = false;
     @api recordId;
+    caseId;
+    protocolId;
 
     get isBancoDevePreencherOperacao(){
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
@@ -112,6 +115,7 @@ onlyNumericAllowed(event) {
     }
 
     definirPerfisPagamentosPermitidos() {
+        this.tiposPagamento = [];
         this.tiposPagamento.push({ label: CARTAO_CREDITO, value: CARTAO_CREDITO });
         if ( !this.opcaoPagamentoAtualEhCartaoCredito() ) {
             this.tiposPagamento.push({ label: DEBITO_CONTA, value: DEBITO_CONTA });
@@ -144,7 +148,7 @@ onlyNumericAllowed(event) {
         }else{
             this.dadosPagina.dadosPagamento.banco = "";
             this.dadosPagina.dadosPagamento.agencia = "";
-            this.dadosPagina.dadosPagamento.conta = "";
+            this.dadosPagina.dadosPagamento.contaCorrente = "";
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = "";
         }
     }
@@ -311,6 +315,7 @@ onlyNumericAllowed(event) {
 
             if(response.status == "VALIDACAO") {
                 this.showDialog(response.mensagem);
+                this.buscarDadosDoCaso()
                 return;
             }
 
@@ -323,6 +328,7 @@ onlyNumericAllowed(event) {
                       element.value = null;
                     }
                   });
+                this.buscarDadosDoCaso().then(()=>console.log('okkk')).catch(console.error)
             }
         })
         .catch(error => {
@@ -352,8 +358,7 @@ onlyNumericAllowed(event) {
     insereMascaraAgenciaConta() {
         const agencia = this.template.querySelector('.agencia');
         const conta = this.template.querySelector('.conta');
-        const bancoField = this.template.querySelector('.banco');
-        const banco = $(bancoField).val();
+        const banco = this.dadosPagina.dadosPagamento.banco;
 
         if (banco == 'banco_do_brasil') {
             $(agencia).mask('0000-A')        
@@ -398,6 +403,22 @@ onlyNumericAllowed(event) {
             $(erroAgencia).hide();
         }
     }
+
+    async buscarDadosDoCaso() {
+        try {
+            const results = await obterCasoDaConta({ 
+                accountId: this.dadosPagina.dadosCadastrais.id, 
+                assuntoIdExterno: 'AS-0012' 
+            });
+            if (results) {
+                this.caseId = results.caseId;
+                this.protocolId = results.protocolId;
+            }
+        } catch (error) {
+            console.error('Erro ao buscar dados do caso para a pesquisa:', error);
+        }
+    }
+
 
     validaContaCorrente(event) {
         if (event.target.value.endsWith('-')) {

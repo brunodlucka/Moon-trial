@@ -1,13 +1,12 @@
 import { api, LightningElement, track } from 'lwc';
 import { toastErro, toastSucesso, toastAviso } from 'c/showToast';
-import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar'
+import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar';
+import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
 import labelModalAlterarHospedesModalMontrealCabecalho from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealCabecalho';
 import labelModalAlterarHospedesModalMontrealConteudo from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealConteudo';
 import labelModalAlterarHospedesModalMontrealBotaoOK from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealBotaoOK';
 
-
-
-import ModalMontreal from "c/modalMontreal";
+import ModalSurveyMontreal from "c/modalSurveyMontreal";
 
 export default class ModalAlterarReservaEditarHospede extends LightningElement {
     modalIsOpen = {
@@ -39,7 +38,7 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         labelModalAlterarHospedesModalMontrealBotaoOK      
     };
 
-    modo=1;
+    modo = 1;
 
     quantidadeQuartos;
     quantidadeAdultos;
@@ -209,15 +208,35 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         }
     }
 
-
     async exibirMensagemAlteracaoHospedes(msgConteudo, variantIcone) {
-        await ModalMontreal.open({
+        let caseId = null;
+        let protocolId = null;
+
+        if (variantIcone === 'success') {
+            try {
+                const results = await obterDadosDoCaso({ 
+                    resgateId: this.resgate?.Id, 
+                    assuntoIdExterno: 'AS-0013' 
+                });
+                if (results) {
+                    caseId = results.caseId;
+                    protocolId = results.protocolId;
+                }
+            } catch (error) {
+                console.error('Erro ao buscar dados do caso para a pesquisa:', error);
+            }
+        }
+
+        await ModalSurveyMontreal.open({
             title: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
             label: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
             content: msgConteudo,
             okLabel: this.labels.labelModalAlterarHospedesModalMontrealBotaoOK, 
             variant: variantIcone,
-            size: 'small'
+            size: 'small',
+            resgateId: this.resgate?.Id,
+            caseId: caseId,
+            protocolId: protocolId
         }).then(() => {
             document.location.reload();
         });

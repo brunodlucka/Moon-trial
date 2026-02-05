@@ -1,0 +1,60 @@
+<template>
+    <div>
+        <template if:true={carregando}>
+            <lightning-spinner
+                alternative-text="Carregando"
+                size="medium"
+            ></lightning-spinner>
+        </template>
+        <template if:true={sucesso}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <h2>Obrigado por responder!</h2>
+            </div>
+        </template>
+        <template if:true={deveRenderizarSurvey}>
+            <div>
+                <template for:each={questions} for:item="question">
+                    <div key={question.Id} style="margin: 1rem 0">
+                        <label>
+                            {question.Question__c}
+                            <template if:true={question.required}>
+                                <span style="color: red; margin-left: 2px">*</span>
+                            </template>
+                        </label>
+                        <div
+                            style="
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                                margin-top: 0.5rem;
+                            "
+                        >
+                            <template
+                                for:each={question.choices}
+                                for:item="option"
+                            >
+                                <label key={option} style="margin: 0 2px">
+                                    <input
+                                        type="radio"
+                                        name={question.Id}
+                                        data-idexterno={question.IdExterno__c}
+                                        value={option}
+                                        onchange={handleChange}
+                                    />
+                                    {option}
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <div style="text-align: right">
+                    <lightning-button
+                        variant="destructive"
+                        label="Salvar"
+                        onclick={handleSave}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -77,6 +77,7 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <description>Atribuição para transformar os valores da multi-picklist &quot;Produtos Permitidos&quot; do Cupom em um único texto para ser utilizado na validação do cupom</description>
         <name>AtribuiProdutosPermitidos</name>
@@ -212,7 +213,7 @@
         <name>decisao_LimiteDeCreditoSuficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
-        <locationY>2162</locationY>
+        <locationY>2702</locationY>
         <defaultConnector>
             <targetReference>tela_OportunidadeDeAdicaoCriada</targetReference>
         </defaultConnector>
@@ -239,7 +240,7 @@
         <locationX>512</locationX>
         <locationY>2054</locationY>
         <defaultConnector>
-            <targetReference>decisao_LimiteDeCreditoSuficiente</targetReference>
+            <targetReference>ObterContato</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -258,7 +259,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>12/01/2026 - Otavio Passarelli 
+    <description>04/02/2027 - André Mendes
+Ajuste para criação de surveys no final do processo [10285]
+
+12/01/2026 - Otavio Passarelli 
 Ajuste para novos nomes dos planos Black e Premium [US 10342]
 
 27/11/2025 - Otavio Passarelli
@@ -320,6 +324,127 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordCreates>
+        <name>Criar_Caso</name>
+        <label>Criar Caso</label>
+        <locationX>710</locationX>
+        <locationY>2594</locationY>
+        <connector>
+            <targetReference>decisao_LimiteDeCreditoSuficiente</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>ObterContato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assunto__c</field>
+            <value>
+                <elementReference>Obter_Assunto.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Categoria__c</field>
+            <value>
+                <stringValue>Solicitação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Baixa</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Protocolo__c</field>
+            <value>
+                <elementReference>Criar_Protocolo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tema__c</field>
+            <value>
+                <stringValue>Plano</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Criar_Protocolo</name>
+        <label>Criar Protocolo</label>
+        <locationX>710</locationX>
+        <locationY>2270</locationY>
+        <connector>
+            <targetReference>Obter_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>ObterContato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contato__c</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Protocolo__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Obter_Assunto</name>
+        <label>Obter Assunto</label>
+        <locationX>710</locationX>
+        <locationY>2486</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Caso</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id_externo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>AS-0002</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Administracao_de_Assuntos__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>obter_CatalogoDePrecosPadrao</name>
         <label>Obter catálogo de preços padrão</label>
@@ -480,6 +605,34 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_Record_Type</name>
+        <label>Obter Record Type</label>
+        <locationX>710</locationX>
+        <locationY>2378</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Assunto</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Geral</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obter_Usuario</name>
         <label>Obter usuário</label>
         <locationX>899</locationX>
@@ -500,6 +653,27 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <object>User</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>AccountId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>ObterContato</name>
+        <label>Obter Contato</label>
+        <locationX>710</locationX>
+        <locationY>2162</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Protocolo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -549,7 +723,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_AssinaturaDeAdicaoCriada</name>
         <label>Assinatura de adição criada</label>
         <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationY>2810</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -557,6 +731,95 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_AssinaturaDeAdicaoCriada_tela_AssinaturaDeAdicaoCriada</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;Sua solicitação foi concluída com sucesso e suas diárias já estão disponíveis para utilização.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>tela_AssinaturaDeAdicaoCriada_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_AssinaturaDeAdicaoCriada_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AssinaturaDeAdicaoCriada_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunityComCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AssinaturaDeAdicaoCriada_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -573,6 +836,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ClienteInadimplente_tela_ClienteInadimplente</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Clique aqui para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -593,6 +864,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ConfimeAdicao_tela_ConfimeAdicao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Para concluir sua compra, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Confirmar.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -614,6 +893,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_ConfiraOsValores_tela_ConfiraOsValores</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>tela_ConfiraOsValores_Section1</name>
@@ -625,6 +912,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_Plano_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -641,6 +936,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_QuantidadeDeDiarias_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -657,6 +960,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_Ciclos_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Ciclos:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;0/12&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -668,6 +979,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>tela_ConfiraOsValores_Section2</name>
@@ -679,6 +998,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_ValorTotal_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!formula_ValorTotal}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -695,6 +1022,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_ValorMensal_tela_ConfiraOsValores</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!formula_ValorMensal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -714,6 +1049,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -725,6 +1068,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -742,6 +1093,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_HaOportunidadesEmAnaliseDeCredito_tela_HaOportunidadesEmAnaliseDeCredito</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe alguma outra solicitação em análise. Em breve entraremos em contato.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -779,6 +1138,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <name>txt_IndiqueQuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Indique a quantidade de diárias que você deseja adicionar:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 4 e 30&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
@@ -790,6 +1157,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 4 e 30.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= 4 &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &lt;= 30 &amp;&amp; FLOOR({!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}) = {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}</formulaExpression>
@@ -816,6 +1191,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -833,6 +1216,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_OcorreuFalhaNaExecucao_tela_OcorreuFalhaNaExecucao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Não foi possível concluir sua solicitação. Por favor, tente novamente mais tarde. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Caso o problema persista, entre em contato nossa central de atendimento, no telefone 0800-610-3311.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -841,7 +1232,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_OportunidadeDeAdicaoCriada</name>
         <label>Oportunidade de adição criada</label>
         <locationX>842</locationX>
-        <locationY>2270</locationY>
+        <locationY>2810</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -849,6 +1240,95 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_OportunidadeDeAdicaoCriada_tela_OportunidadeDeAdicaoCriada</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>tela_OportunidadeDeAdicaoCriada_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_OportunidadeDeAdicaoCriada_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_OportunidadeDeAdicaoCriada_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunitySemCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_OportunidadeDeAdicaoCriada_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -869,6 +1349,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>txt_SelecionePlano_tela_SelecionePlano</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Selecione abaixo o plano para o qual você&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt; deseja adicionar diárias.  Depois, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>tabela_Planos_tela_SelecionePlano</name>
@@ -917,6 +1405,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -938,6 +1434,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>MensagemAceiteCupom</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;A sua contratação será validada conforme regras estabelecidas.&amp;nbsp;&lt;/em&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;Ao avançar, você declara estar ciente das condições do regulamento da promoção &quot;&lt;/em&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;&lt;em&gt;{!CupomDeDesconto}&lt;/em&gt;&lt;/strong&gt;&lt;em style=&quot;font-size: 14px;&quot;&gt;”, disponível aqui: &lt;/em&gt;&lt;a href=&quot;{!$Label.UrlPromocaoCupom}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;em&gt;https://www.viagensmontreal.com/regulamentos&lt;/em&gt;&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -960,6 +1464,14 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <name>MenssagemCupomInvalido</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O cupom utilizado é inválido ou não existe. Por favor, verifique a ortografia ou prossiga sem utilizar cupom.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>

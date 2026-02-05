@@ -80,6 +80,7 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     @api quantidadeParcelasComplemento;
     @api valorTotalComplemento;
     @api dtProximoVencimento;
+    resgateId = null;
 
     getShowModalErro(){
         return this.ShowModalErro;
@@ -274,6 +275,8 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
             }
 
             if (this.retorno === SUCESSO) {
+                this.resgateId = this.resgate.Id;
+                console.log(this.resgateId)
                 this.openModalSucesso();
             } else {
                 this.tratarErro(this.retorno);

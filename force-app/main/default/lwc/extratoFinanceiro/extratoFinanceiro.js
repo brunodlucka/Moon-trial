@@ -7,6 +7,7 @@ import { CurrentPageReference } from 'lightning/navigation';
 import { toastErro, toastAviso, toastSucesso } from 'c/showToast';
 import { loadScript } from 'lightning/platformResourceLoader';
 import downloadjs from '@salesforce/resourceUrl/downloadjs';
+import obterCasoDaConta from '@salesforce/apex/SurveyController.obterCasoDaConta';
 
 import msgExtratoFinanceiroFaturasNaoEncontradas from'@salesforce/label/c.msgExtratoFinanceiroFaturasNaoEncontradas';
 import msgExtratoFinanceiroPdfGerado from'@salesforce/label/c.msgExtratoFinanceiroPdfGerado';
@@ -40,6 +41,8 @@ export default class ExtratoFinanceiro extends LightningElement {
     
     dataInicio;
     dataFim;
+    @track caseId;
+    @track protocoloId;
 
     mensagemDataFormatoInvalido = 'Sua entrada não corresponde ao formato permitido DD/MM/AAAA';
 
@@ -50,9 +53,11 @@ export default class ExtratoFinanceiro extends LightningElement {
         }
     }
 
-    renderedCallback() {
+    connectedCallback() {
+        this.isCommunity();
+    }
 
-        this.comunidade = this.isCommunity();
+    renderedCallback() {
 
         loadScript(this, downloadjs)
         .then(() => {})
@@ -104,6 +109,7 @@ export default class ExtratoFinanceiro extends LightningElement {
             }
         }
 
+        
         if (event.target.name == DOWNLOAD) {
             this.gerarExtrato();
         } else if (event.target.name == EMAIL) {
@@ -113,7 +119,7 @@ export default class ExtratoFinanceiro extends LightningElement {
 
     isCommunity(){
         isCommunity().then(result => {
-            return result;
+            this.comunidade = result;
         })
     }
 
@@ -144,7 +150,10 @@ export default class ExtratoFinanceiro extends LightningElement {
                 toastAviso(FATURAS_NAO_ENCONTRADAS_MSG, this);
                 return;
             }
-
+            obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
+                this.caseId = result?.caseId
+                this.protocoloId = result?.protocoloId;
+            }).catch(console.error)
             var strFile = DATA_APPLICATION + result;
             window.download(strFile, NOME_ARQUIVO, TIPO_CONTEUDO);
             toastSucesso(PDF_GERADO_MSG, this);
@@ -163,7 +172,10 @@ export default class ExtratoFinanceiro extends LightningElement {
                 toastAviso(FATURAS_NAO_ENCONTRADAS_MSG, this);
                 return;
             }
-
+            obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
+                this.caseId = result?.caseId
+                this.protocoloId = result?.protocoloId;
+            }).catch(console.error)
             toastSucesso(EMAIL_ENVIADO_MSG, this);
         }).catch(error => {
             console.error(error);

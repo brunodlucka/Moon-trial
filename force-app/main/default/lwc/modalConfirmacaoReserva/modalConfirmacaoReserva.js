@@ -22,7 +22,6 @@ import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalCon
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
 import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
 import modalConfirmacaoReservaQuartos from '@salesforce/label/c.modalConfirmacaoReservaQuartos';
-import modalConfirmacaoReservaMensagemAgenciaViagens from '@salesforce/label/c.modalConfirmacaoReservaMensagemAgenciaViagens';
 
 export default class ModalConfirmacaoReserva extends NavigationMixin(LightningElement) {
 
@@ -38,6 +37,7 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
     @api quantidadeParcelasComplemento;
     @api valorTotalComplemento;
     @api isCommunity;
+    @api resgateId;
     idProtocolo;
 
     images = {
@@ -62,7 +62,6 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaAdultos,
         modalConfirmacaoReservaCriancas,
         modalConfirmacaoReservaQuartos,
-        modalConfirmacaoReservaMensagemAgenciaViagens
     }
 
     @wire(getRecord, { recordId: '$idCaso', fields: [campoProtocolo] })
