@@ -1,13 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GerarParcelaSAPScheduler</members>
-		<members>GerarParcelaSAPSchedulerTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>SurveyQuestionRepository</members>
+		<members>SurveyQuestionRepositoryTest</members>
+		<members>SurveyController</members>
+		<members>SurveyControllerTest</members>
+		<members>UpgradePlanoCommunityUseCaseTest</members>
+		<members>UpgradePlanoCommunityUseCase</members>
+		<members>UpgradePlanoCommunityParametrosTest</members>
+		<members>UpgradePlanoCommunityParametros</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>ExtratoFinanceiroController</members>
+		<members>ExtratoFinanceiroControllerTest</members>
+		<members>CaseFactory</members>
+		<members>CaseFactoryTest</members>
+		<members>AlteracaoPerfilPagamentoController</members>
+		<members>AlteracaoPerfilPagamentoControllerTest</members>
+		<members>UpgradePlanoCommunityCallout</members>
+		<members>UpgradePlanoCommunityCalloutTest</members>
+		<members>IdExternoQuestion</members>
+		<members>IdExternoQuestionTest</members>
+		<members>IdExternoSurvey</members>
+		<members>IdExternoSurveyTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
+		<members>Flow_Comundiade</members>
+		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>modalSurveyMontreal</members>
+		<members>modalConfirmacaoReserva</members>
+		<members>modalAlterarReservaEditarHospede</members>
+		<members>botaoConfirmarReserva</members>
+		<members>extratoFinanceiro</members>
+		<members>alteracaoPerfilPagamento</members>
+		<members>surveyCommunity</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>65.0</version>
 </Package>

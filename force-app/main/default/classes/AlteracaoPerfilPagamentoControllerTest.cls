@@ -212,7 +212,7 @@
         StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
         mockObterAbsId.setStaticResource('ObterAbsIdResource');
         multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto('Atualizar dados bancários','AS-0012', 'Agência;Central de Reservas;Cobrança;Ouvidoria;Retenção;SAC',true);
+
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         String s = 'callout:SAP/BusinessPartners(\''+acc.id_Sap__c+'\')';
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
@@ -278,8 +278,7 @@
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
         atualizarSAPMock.setStaticResource('GetAtualizarPagamentoCreditoSAP');
         multiStaticMock.addRequestMock(s, atualizarSAPMock);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto('Atualizar dados bancários','AS-0012', 'Agência;Central de Reservas;Cobrança;Ouvidoria;Retenção;SAC',true);
-
+        
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Test.startTest();

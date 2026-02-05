@@ -1,0 +1,36 @@
+<template>
+    <lightning-modal-header class="backGroundHeader" label={label}>
+    </lightning-modal-header>
+    <lightning-modal-body>
+        <div class="flexContent">
+            <template if:true={iconName}>
+                <div class="slds-p-right_small">
+                    <lightning-icon icon-name={iconName} alternative-text={iconAlternativeText} title={iconTitle}></lightning-icon>  
+                </div>
+            </template>
+            <div>
+                <h1 class="h1Content">{content}</h1>
+            </div>
+        </div>
+        
+        <template if:true={exibirSurvey}>
+            <div class="slds-m-top_medium">
+                <c-survey-community
+                    survey-external-id={surveyExternalId}
+                    protocol-id={protocolId}
+                    case-id={caseId}
+                    resgate-id={resgateId}
+                ></c-survey-community>
+            </div>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer class="backGroundFooter">
+        <div class="flexRodape">
+            <template if:true={okLabel}>
+                <div>
+                    <button class="slds-button slds-button_destructive" onclick={handleOkay}>{okLabel}</button>    
+                </div>
+            </template>
+        </div>
+    </lightning-modal-footer>    
+</template>

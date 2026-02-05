@@ -7,7 +7,9 @@ public class SurveyQuestionRepository extends AbstractRepository {
                 Question__c,
                 IdExterno__c,
                 Survey__c,
-                OrderNumber__c
+                OrderNumber__c,
+                Choices__c,
+                Required__c
         FROM Survey_Question__c
         WHERE Survey__c =: surveyId];
     }

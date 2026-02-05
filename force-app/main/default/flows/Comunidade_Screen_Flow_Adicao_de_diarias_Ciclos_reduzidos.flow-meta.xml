@@ -42,7 +42,6 @@
             </value>
         </inputParameters>
         <nameSegment>AdicaoDiariasCommunityController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>HouveFalhaApex</assignToReference>
             <name>falhou</name>
@@ -66,7 +65,6 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>ClienteAdimplente</assignToReference>
             <name>isAdimplente</name>
@@ -126,7 +124,7 @@
         <name>decisao_LimiteCreditoSuficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
-        <locationY>1646</locationY>
+        <locationY>2186</locationY>
         <defaultConnector>
             <targetReference>tela_AdicaoDeDiariasConcluida</targetReference>
         </defaultConnector>
@@ -160,7 +158,7 @@
         <locationX>512</locationX>
         <locationY>1538</locationY>
         <defaultConnector>
-            <targetReference>decisao_LimiteCreditoSuficiente</targetReference>
+            <targetReference>Obter_Contato</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -204,7 +202,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/03/2025 - Otavio Passarelli
+    <description>05/02/2026 - André Mendes
+Adição de Survey no processo de adição de diárias avulsas
+
+21/03/2025 - Otavio Passarelli
 Ajuste no fluxo para permitir que Adições de diárias sejam feitas mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
 31/01/2024 - Heitor Bresola
@@ -246,6 +247,127 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordCreates>
+        <name>Criar_Caso</name>
+        <label>Criar Caso</label>
+        <locationX>710</locationX>
+        <locationY>2078</locationY>
+        <connector>
+            <targetReference>decisao_LimiteCreditoSuficiente</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>Obter_Contato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assunto__c</field>
+            <value>
+                <elementReference>Obter_Assunto.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Categoria__c</field>
+            <value>
+                <stringValue>Solicitação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Baixa</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Protocolo__c</field>
+            <value>
+                <elementReference>Criar_Protocolo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tema__c</field>
+            <value>
+                <stringValue>Plano</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Criar_Protocolo</name>
+        <label>Criar Protocolo</label>
+        <locationX>710</locationX>
+        <locationY>1754</locationY>
+        <connector>
+            <targetReference>Obter_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>Obter_Contato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contato__c</field>
+            <value>
+                <elementReference>Obter_Contato.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Protocolo__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Obter_Assunto</name>
+        <label>Obter Assunto</label>
+        <locationX>710</locationX>
+        <locationY>1970</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Caso</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id_externo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>AS-0002</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Administracao_de_Assuntos__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>obter_CatalogoPrecosPadrao</name>
         <label>Obter catálogo de preços padrão</label>
@@ -300,6 +422,27 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <queriedFields>Id_Vindi__c</queriedFields>
         <queriedFields>Limite_Credito_Disponivel__c</queriedFields>
         <queriedFields>Validade_da_Analise_de_Credito__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Contato</name>
+        <label>Obter Contato</label>
+        <locationX>710</locationX>
+        <locationY>1646</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Protocolo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -382,6 +525,34 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_Record_Type</name>
+        <label>Obter Record Type</label>
+        <locationX>710</locationX>
+        <locationY>1862</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Assunto</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Geral</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obter_Usuario</name>
         <label>Obter usuário</label>
         <locationX>693</locationX>
@@ -425,7 +596,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <name>Solicitacao_de_analise_de_credito_screen</name>
         <label>Solicitação de análise de crédito</label>
         <locationX>578</locationX>
-        <locationY>1754</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -434,6 +605,71 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 16px;&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <fields>
+            <name>Solicitacao_de_analise_de_credito_screen_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunitySemCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -441,7 +677,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <name>tela_AdicaoDeDiariasConcluida</name>
         <label>Adição de diárias concluída</label>
         <locationX>842</locationX>
-        <locationY>1754</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -449,6 +685,71 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>Adicao_de_diarias_concluida_label</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Sua solicitação foi concluída com &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;sucesso &lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;e suas diárias já estão disponíveis para utilização :)&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>tela_AdicaoDeDiariasConcluida_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunityComCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>

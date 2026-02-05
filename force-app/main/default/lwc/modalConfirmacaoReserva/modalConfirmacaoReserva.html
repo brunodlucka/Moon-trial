@@ -99,12 +99,16 @@
                                         <lightning-formatted-rich-text value={textoDinamicoConsumo}></lightning-formatted-rich-text>
                                     </p>
                                 </lightning-layout-item>                  
-
-                                <lightning-layout-item size="12">
-                                    <p class="slds-p-top_medium texto-pequeno">
-                                        {labels.modalConfirmacaoReservaMensagemAgenciaViagens}
-                                    </p>
-                                </lightning-layout-item>                                
+                                <template if:true={deveRenderizarSurvey}>
+                                    <lightning-layout-item size="12">
+                                        <c-survey-community
+                                            survey-external-id={surveyExternalId}
+                                            protocol-id={idProtocolo}
+                                            case-id={idCaso}
+                                            resgate-id={resgateId}
+                                        ></c-survey-community>
+                                    </lightning-layout-item>                                
+                                </template>
 
                             </lightning-layout>
                         </lightning-layout-item>

@@ -12,9 +12,20 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
         this.token = new TokenOrg('ObterTokenOrgComunidade', this.log);
     }
 
+    public String upgrade(UpgradePlanoCommunityParametros parametros){
+        String body = JSON.serialize(parametros);
+
+        return realizarUpgrade(body);
+    }
+
     public String upgrade(UpgradePlanoAbstract.UpgradePlanoParametros parametros) {
-        Request_Parameters__c params = Request_Parameters__c.getValues('UpgradePlano');
         String body = JSON.serialize(new Parametros(parametros));
+        
+        return realizarUpgrade(body);
+    }
+
+    public String realizarUpgrade(String body) {
+        Request_Parameters__c params = Request_Parameters__c.getValues('UpgradePlano');
 
         String token = this.token.obter();
 
