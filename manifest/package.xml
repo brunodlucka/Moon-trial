@@ -26,7 +26,7 @@
 		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
 		<members>Flow_Comundiade</members>
 		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
-		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
+		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
 		<name>Flow</name>
 	</types>
 	<types>
@@ -35,7 +35,6 @@
 		<members>modalAlterarReservaEditarHospede</members>
 		<members>botaoConfirmarReserva</members>
 		<members>extratoFinanceiro</members>
-		<members>extratoDiariasPdf</members>
 		<members>alteracaoPerfilPagamento</members>
 		<members>surveyCommunity</members>
 		<name>LightningComponentBundle</name>

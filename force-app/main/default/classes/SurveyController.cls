@@ -4,6 +4,11 @@ public without sharing class SurveyController {
     public static SurveyTakerRepository surveyTakerRepo = new SurveyTakerRepository();
     public static SurveyQuestionResponseRepository surveyQuestionResponseRepo = new SurveyQuestionResponseRepository();
     public static Log log = new Log();
+
+    @AuraEnabled
+    public static string obterIdExternoSurvey(){
+        return IdExternoSurvey.AVALIACAO_DE_FACILIDADE_COMUNIDADE;
+    }
     
     @AuraEnabled
     public static void saveSurvey(String caseId, String protocolId, String resgateId, String surveyExternalId, Map<String, String> responsesMap) {

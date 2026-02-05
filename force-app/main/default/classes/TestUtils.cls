@@ -671,7 +671,7 @@ public without sharing class TestUtils {
 
     public static Product2 criarProdutoBlackDuplo(){
         return new Product2(
-            Name = 'Black Duplo',
+            Name = 'Black',
             ProductCode = 'BLACKDUPLO',
             Family = 'Duplo',
             SBQQ__DefaultQuantity__c = 7,

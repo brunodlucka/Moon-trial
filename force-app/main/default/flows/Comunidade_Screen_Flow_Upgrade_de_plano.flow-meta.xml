@@ -128,7 +128,7 @@
         <actionName>UpgradePlanoController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Tela_Conclusao_Upgrade_de_plano</targetReference>
+            <targetReference>ObterContato</targetReference>
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -186,7 +186,6 @@
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuir_o_novo_plano_no_modelo</name>
         <label>Atribuir o novo plano no modelo</label>
@@ -363,7 +362,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/02/2025 - Otavio Passarelli
+    <description>04/02/2026 - André Mendes
+Adição de survey no final do processo [10285]
+
+21/02/2025 - Otavio Passarelli
 Ajuste no fluxo para permitir que Upgrades sejam feitos mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
 31/01/2025 - Leonardo Barão
@@ -416,6 +418,106 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordCreates>
+        <name>Criar_Caso</name>
+        <label>Criar Caso</label>
+        <locationX>50</locationX>
+        <locationY>2834</locationY>
+        <connector>
+            <targetReference>Tela_Conclusao_Upgrade_de_plano</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>ObterContato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assunto__c</field>
+            <value>
+                <elementReference>Obter_Assunto.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Categoria__c</field>
+            <value>
+                <stringValue>Solicitação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Baixa</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Protocolo__c</field>
+            <value>
+                <elementReference>Criar_Protocolo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tema__c</field>
+            <value>
+                <stringValue>Plano</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Criar_Protocolo</name>
+        <label>Criar Protocolo</label>
+        <locationX>50</locationX>
+        <locationY>2510</locationY>
+        <connector>
+            <targetReference>Obter_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>ObterContato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contato__c</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Protocolo__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
     <recordLookups>
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
@@ -477,6 +579,27 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Assunto</name>
+        <label>Obter Assunto</label>
+        <locationX>50</locationX>
+        <locationY>2726</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Caso</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id_externo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>AS-0003</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Administracao_de_Assuntos__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -650,6 +773,34 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_Record_Type</name>
+        <label>Obter Record Type</label>
+        <locationX>50</locationX>
+        <locationY>2618</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Assunto</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Geral</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Obter_usuario</name>
         <label>Obter usuário</label>
         <locationX>1114</locationX>
@@ -670,6 +821,27 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>ObterContato</name>
+        <label>ObterContato</label>
+        <locationX>50</locationX>
+        <locationY>2402</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Protocolo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Erro_Existe_oportunidade_de_upgrade_em_aberto</name>
@@ -683,27 +855,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_upgrade_plano_erro_opp_aberta</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_erro_opp_upgrade_em_aberto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com o upgrade de plano, pois já existe uma oportunidade em aberto para a assinatura selecionada.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -723,40 +879,16 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_upgrade_novo_plano</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_info_novo_plano</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;A assinatura selecionada é da categoria &lt;strong&gt;{!assinaturaSelecionadaLWC.SBQQ__ProductName__c}&lt;/strong&gt;, você quer fazer o upgrade para qual categoria?&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_info_novo_plano_2</name>
             <fieldText>&lt;p&gt;Escolha o novo plano desejado:&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>lwc_novoPlanoSelector</name>
@@ -788,14 +920,6 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
                 <assignToReference>novoPlanoSelecionadoLWC</assignToReference>
                 <name>novoPlanoSelecionado</name>
             </outputParameters>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>false</showFooter>
@@ -813,27 +937,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>C_pia_1_de_cabecalho_padrao_upgrade_erro</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>C_pia_1_de_Texto_nao_existem_assinaturas_elegiveis</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!textoNaoElegivel}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -850,27 +958,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_erro_upgrade_plano_cliente_inadimplente</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_erro_upgrade_cliente_inadimplente</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com o upgrade de plano, pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!formula_ComunidadeConsultarFaturasURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt; para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -879,7 +971,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <name>Tela_Conclusao_Upgrade_de_plano</name>
         <label>Tela Conclusão - Upgrade de plano</label>
         <locationX>50</locationX>
-        <locationY>2402</locationY>
+        <locationY>2942</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -896,14 +988,71 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
+        </fields>
+        <fields>
+            <name>Tela_Conclusao_Upgrade_de_plano_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Conclusao_Upgrade_de_plano_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Conclusao_Upgrade_de_plano_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunity</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Conclusao_Upgrade_de_plano_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -923,27 +1072,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_tela_confirmar_upgrade</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_info_confirmar_upgrade</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Para confirmar sua solicitação, clique em “Avançar”. Lembre-se que uma vez concluído o processo, não é possível revertê-lo.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -961,27 +1094,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>titulo_Erro_Calculadora</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_Erro_Calculadora</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Ocorreu uma falha no upgrade do seu plano. Tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1001,27 +1118,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_upgrade_tela_assinaturas</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>texto_informativo_tela_assinaturas</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Selecione na lista abaixo a assinatura que você deseja escolher para fazer o upgrade e clique em ‘Avançar’. Aqui, você encontrará as assinaturas disponíveis para realizar o processo.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>lwc_assinaturasTiles</name>
@@ -1043,14 +1144,6 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
                 <assignToReference>assinaturaSelecionadaLWC</assignToReference>
                 <name>assinaturaSelecionada</name>
             </outputParameters>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>false</showFooter>
@@ -1068,27 +1161,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_padrao_upgrade_erro</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>Texto_nao_existem_assinaturas_elegiveis</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!textoNaoElegivel}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1108,27 +1185,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <name>cabecalho_upgrade_plano_Detalhes</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>msg_info_upgrade_assinatura_Detalhes</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Vamos lá! Confira atentamente as alterações que serão feitas no seu plano. Os valores levam em consideração o que você já pagou.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>lwc_upgradeAssinaturaDetalhes</name>
@@ -1153,14 +1214,6 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>

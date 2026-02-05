@@ -15,6 +15,7 @@ import msgExtratoFinanceiroEnviadoPorEmail from'@salesforce/label/c.msgExtratoFi
 import msgExtratoFinanceiroDatasInvalidas from'@salesforce/label/c.msgExtratoFinanceiroDatasInvalidas';
 import msgExtratoFinanceiroEscolherDataInicio from'@salesforce/label/c.msgExtratoFinanceiroEscolherDataInicio';
 import msgExtratoFinanceiroEscolherDataFim from'@salesforce/label/c.msgExtratoFinanceiroEscolherDataFim';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 
 const NOME_ARQUIVO = "montreal-extrato-financeiro.pdf";
 const DATA_APPLICATION = "data:application/pdf;base64,";
@@ -43,6 +44,7 @@ export default class ExtratoFinanceiro extends LightningElement {
     dataFim;
     @track caseId;
     @track protocoloId;
+    @track surveyExternalId;
 
     mensagemDataFormatoInvalido = 'Sua entrada não corresponde ao formato permitido DD/MM/AAAA';
 
@@ -150,10 +152,13 @@ export default class ExtratoFinanceiro extends LightningElement {
                 toastAviso(FATURAS_NAO_ENCONTRADAS_MSG, this);
                 return;
             }
-            obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
-                this.caseId = result?.caseId
-                this.protocoloId = result?.protocoloId;
-            }).catch(console.error)
+            obterIdExternoSurvey().then(result=>{
+                this.surveyExternalId = result;
+                obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
+                    this.caseId = result?.caseId
+                    this.protocoloId = result?.protocoloId;
+                }).catch(console.error)
+            })
             var strFile = DATA_APPLICATION + result;
             window.download(strFile, NOME_ARQUIVO, TIPO_CONTEUDO);
             toastSucesso(PDF_GERADO_MSG, this);

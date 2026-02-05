@@ -1,5 +1,6 @@
 import { api, track } from 'lwc';
 import LightningModal from 'lightning/modal';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 
 export default class ModalSurveyMontreal extends LightningModal {
     @api title; 
@@ -14,6 +15,7 @@ export default class ModalSurveyMontreal extends LightningModal {
     @track iconName;
     @track iconAlternativeText;
     @track iconTitle;
+    @track surveyExternalId;
 
     connectedCallback() {
         switch (this.variant) {
@@ -40,10 +42,13 @@ export default class ModalSurveyMontreal extends LightningModal {
             default:
                 console.warn('Variante não reconhecida para determinar o ícone da mensagem');
         }
+        obterIdExternoSurvey().then(result=>{
+            this.surveyExternalId = result
+        })
     }
 
     get exibirSurvey() {
-        return this.variant === 'success' && this.resgateId;
+        return this.variant === 'success' && this.resgateId && this.surveyExternalId;
     }
 
     handleOkay() {

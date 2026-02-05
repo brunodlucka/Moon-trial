@@ -12,6 +12,7 @@ import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
 import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
 import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 
 const CARTAO_CREDITO = "Cartão de Crédito";
 const DEBITO_CONTA = "Débito em Conta";
@@ -70,6 +71,7 @@ export default class AlteracaoPerfilPagamento extends LightningElement {
     @api recordId;
     caseId;
     protocolId;
+    surveyExternalId;
 
     get isBancoDevePreencherOperacao(){
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
@@ -406,14 +408,17 @@ onlyNumericAllowed(event) {
 
     async buscarDadosDoCaso() {
         try {
-            const results = await obterCasoDaConta({ 
-                accountId: this.dadosPagina.dadosCadastrais.id, 
-                assuntoIdExterno: 'AS-0012' 
-            });
-            if (results) {
-                this.caseId = results.caseId;
-                this.protocolId = results.protocolId;
-            }
+            obterIdExternoSurvey().then(async result=>{
+                this.surveyExternalId = result;
+                const results = await obterCasoDaConta({ 
+                    accountId: this.dadosPagina.dadosCadastrais.id, 
+                    assuntoIdExterno: 'AS-0012' 
+                });
+                if (results) {
+                    this.caseId = results.caseId;
+                    this.protocolId = results.protocolId;
+                }
+            })
         } catch (error) {
             console.error('Erro ao buscar dados do caso para a pesquisa:', error);
         }
