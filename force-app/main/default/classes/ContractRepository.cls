@@ -29,6 +29,7 @@ public class ContractRepository extends AbstractRepository {
         Status,
         Data_de_cancelamento__c,
         SBQQ__Quote__r.CotacaoBonificacao__c,
+        SBQQ__Quote__r.CotacaoFutura__c,
         TipoDeContrato__c
       FROM Contract
       WHERE Id = :contractId
@@ -45,23 +46,25 @@ public class ContractRepository extends AbstractRepository {
             Id,
             AccountId,
             ContractTerm,
+            Data_do_primeiro_vencimento__c,
+            Data_do_ultimo_vencimento__c,
             Contrato_Pai__c,
             Contrato_Pai__r.Name,
+            Contrato_Pai__r.Em_Carencia_Contratual__c,
             Id_Assinatura_SAP__c,
             ContractNumber,
             SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
+            SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+            SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
             SBQQ__Quote__c,
+            SBQQ__PreserveBundleStructureUponRenewals__c,
             StartDate,
             EndDate,
             Status,
             Data_de_cancelamento__c,
-            Data_do_primeiro_vencimento__c,
-            Data_do_ultimo_vencimento__c,
-            Contrato_Pai__r.Em_Carencia_Contratual__c,
-            SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
-            SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
-            SBQQ__PreserveBundleStructureUponRenewals__c,
-            SBQQ__Quote__r.CotacaoBonificacao__c
+            SBQQ__Quote__r.CotacaoBonificacao__c,
+            SBQQ__Quote__r.CotacaoFutura__c,
+            TipoDeContrato__c
       FROM Contract
       WHERE Id IN :contractIds
     ];
@@ -186,6 +189,7 @@ public class ContractRepository extends AbstractRepository {
         AccountId = :accountId
         AND SBQQ__RenewalOpportunity__r.StageName != :OpportunityPickListsValues.FECHADOGANHO
         AND Data_inicio_congelamento__c = NULL
+        AND SBQQ__Quote__r.CotacaoFutura__c = false
     ];
   }
 
@@ -215,6 +219,7 @@ public class ContractRepository extends AbstractRepository {
       WHERE
         ID_Assinatura_SAP__c = NULL
         AND Status = :ContratoFilhoPickListsValues.ATIVO
+        AND SBQQ__Quote__r.CotacaoFutura__c = false
     ];
   }
 
