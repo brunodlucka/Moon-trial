@@ -219,6 +219,7 @@ public class ContractRepository extends AbstractRepository {
       WHERE
         ID_Assinatura_SAP__c = NULL
         AND Status = :ContratoFilhoPickListsValues.ATIVO
+        AND SBQQ__Quote__r.CotacaoFutura__c = false
     ];
   }
 
