@@ -99,7 +99,9 @@ public class GerarParcelaComplementoSAPUseCase {
             Integer ultimoCiclo = this.periodoVindiCallout.obterUltimoCicloPeloIdAssinatura(assinaturaVindiId);
             if (ultimoCiclo == null) ultimoCiclo = 0;
 
-            Decimal valorDaParcelinha = (this.resgate.ValorComplemento__c / this.resgate.QuantidadeParcelasComplemento__c).setScale(2, RoundingMode.DOWN);
+            Integer quantidadeDeParcelasDoComplemento = produtoDinamico == 'COMPLEMENTO_RESERVA' ? Integer.valueOf(this.resgate.QuantidadeParcelasComplemento__c) : 1;
+
+            Decimal valorDaParcelinha = (this.resgate.ValorComplemento__c / quantidadeDeParcelasDoComplemento).setScale(2, RoundingMode.DOWN);
             Decimal valorTotalDasParcelinhas = valorDaParcelinha * this.resgate.QuantidadeParcelasComplemento__c;
             Decimal diferenca = this.resgate.ValorComplemento__c - valorTotalDasParcelinhas;
             
