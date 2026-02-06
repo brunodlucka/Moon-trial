@@ -219,6 +219,12 @@ public class ContractRepository extends AbstractRepository {
       WHERE
         ID_Assinatura_SAP__c = NULL
         AND Status = :ContratoFilhoPickListsValues.ATIVO
+        AND Id NOT IN (
+            SELECT SBQQ__Contract__c
+            FROM SBQQ__Subscription__c
+            WHERE SBQQ__StartDate__c > TODAY 
+            AND Status__c =: SubscriptionPickListsValues.FUTURA
+        )
     ];
   }
 
