@@ -40,6 +40,8 @@
 		<members>botaoConfirmarReserva</members>
 		<members>extratoFinanceiro</members>
 		<members>alteracaoPerfilPagamento</members>
+		<members>modalAlterarReservaEditarDataMensagem</members>
+		<members>modalCancelarReserva</members>
 		<members>surveyCommunity</members>
 		<name>LightningComponentBundle</name>
 	</types>

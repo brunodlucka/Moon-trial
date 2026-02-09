@@ -5,6 +5,7 @@ public class ExtratoFinanceiroControllerTest {
     static void makeData() {
         Account conta = TestUtils.criarConta(true);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        TestUtils.criarAssunto('Extrato financeiro','AS-0048', 'Agência;Central de Reservas;Cobrança;Ouvidoria;Retenção;SAC',true);
     }
 
     @isTest

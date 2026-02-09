@@ -177,10 +177,13 @@ export default class ExtratoFinanceiro extends LightningElement {
                 toastAviso(FATURAS_NAO_ENCONTRADAS_MSG, this);
                 return;
             }
-            obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
-                this.caseId = result?.caseId
-                this.protocoloId = result?.protocoloId;
-            }).catch(console.error)
+            obterIdExternoSurvey().then(result=>{
+                this.surveyExternalId = result;
+                obterCasoDaConta({accountId:null,assuntoIdExterno:'AS-0048'}).then(result=>{
+                    this.caseId = result?.caseId
+                    this.protocoloId = result?.protocoloId;
+                }).catch(console.error)
+            })
             toastSucesso(EMAIL_ENVIADO_MSG, this);
         }).catch(error => {
             console.error(error);
