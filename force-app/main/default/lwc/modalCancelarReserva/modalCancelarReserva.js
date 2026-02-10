@@ -15,6 +15,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import GreenCheck from '@salesforce/resourceUrl/GreenCheck';
 import executarCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.executar';
 import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 import { toastErro } from 'c/showToast';
 
 import obterQuantidadeDeDiariasUtilizadas from '@salesforce/apex/CancelarReservaOmnibeesController.obterQuantidadeDeDiariasUtilizadas';
@@ -41,6 +42,7 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
     cancelamentoNaoConfirmado = false;
     caseId;
     protocolId;
+    surveyExternalId;
 
     quantidadeDiariasResgate;
     retornoValorPago;
@@ -110,6 +112,7 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
     }
 
     async connectedCallback() {
+        this.getSurveyExternalId();
         this.loadSpinner = true;
         this.semMulta = this.cancelamentoSemMulta ? true : false;
 
@@ -209,6 +212,14 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
             }
         } catch (error) {
             console.error('Erro ao buscar dados do caso para a pesquisa:', error);
+        }
+    }
+
+    async getSurveyExternalId() {
+        try {
+            this.surveyExternalId = await obterIdExternoSurvey();
+        } catch (error) {
+            console.error('Erro ao obter ID externo da pesquisa:', error);
         }
     }
 }

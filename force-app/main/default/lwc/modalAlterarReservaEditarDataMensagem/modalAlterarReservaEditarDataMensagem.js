@@ -2,6 +2,7 @@ import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
 import executarAlteracao from '@salesforce/apex/AlterarDataReservaController.executar';
 import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 import msgAlterarReservaPeriodoDisponibilidade from '@salesforce/label/c.msgAlterarReservaPeriodoDisponibilidade';
 import msgAlterarReservaPontuacaoIgualSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoIgualSucesso';
 import msgAlterarReservaTituloSucesso from '@salesforce/label/c.msgAlterarReservaTituloSucesso';
@@ -26,12 +27,14 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     comunidade = false;
     caseId;
     protocolId;
+    surveyExternalId;
     
     labels = {
         msgAlterarReservaPeriodoDisponibilidade,
     };   
 
     connectedCallback() {
+        this.getSurveyExternalId();
         this.getComunidade();
 
         if(this.assinaturasAtivas != null) {
@@ -50,6 +53,14 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     
     async getComunidade() {
         this.comunidade = await isCommunity();
+    }
+
+    async getSurveyExternalId() {
+        try {
+            this.surveyExternalId = await obterIdExternoSurvey();
+        } catch (error) {
+            console.error('Erro ao obter ID externo da pesquisa:', error);
+        }
     }
 
     modalIsOpen = {
