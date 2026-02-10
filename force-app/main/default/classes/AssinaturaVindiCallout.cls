@@ -33,6 +33,7 @@
       .send();
 
       SubscriptionResponse assinaturaResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      assinaturaResponse.limiteRequisicoesAtingido = limiteRequisicoesAtingido();
       this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
       return assinaturaResponse;
   }
@@ -231,6 +232,7 @@
       public Period period { get; set; }
       public List<Error> errors { get; set; }
       public Bill bill { get; set; }
+      public Boolean limiteRequisicoesAtingido { get; set; }
 
       public String obterIdDoPeriodo () {
           return period.obterId();
@@ -240,7 +242,7 @@
           return subscription != null;
       }
 
-      public Boolean falhaNaChamada() {return errors?.size() > 0;}
+      public Boolean falhaNaChamada() {return errors?.size() > 0;}      
   }
 
   public virtual class Subscription {

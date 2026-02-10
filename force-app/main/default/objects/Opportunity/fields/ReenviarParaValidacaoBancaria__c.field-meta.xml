@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReenviarParaValidacaoBancaria__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>US 10907 - Junior Zandrowski - 09/02/2026 : Campo de controle utilizado para reenvio automático da oportunidade para Validação de Dados Bancários (quando a pendencia ocorreu pois o limite de requisições para a Vindi foi atingido).</description>
+    <label>Reenviar Para Validação Bancária</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

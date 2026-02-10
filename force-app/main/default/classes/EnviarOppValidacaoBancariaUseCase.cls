@@ -69,10 +69,12 @@ public class EnviarOppValidacaoBancariaUseCase {
                     assinaturaVindiUseCase.vincularItemAssinaturaVindiALinhaCotacao();
                     assinaturaVindiUseCase.setDataVencimentoDebito();
                 } else {
-                    pendenciarOportunidade();
+                    pendenciarOportunidade(subscriptionRespose.limiteRequisicoesAtingido);
                 }
+
+
             } catch (Exception e) {
-                pendenciarOportunidade();
+                pendenciarOportunidade(false);
                 this.log.excecaoSemSalvar(e);
             } finally {
                 this.log.setContaId(this.oportunidade?.AccountId);
@@ -80,14 +82,58 @@ public class EnviarOppValidacaoBancariaUseCase {
             }
         }   
 
-        private void pendenciarOportunidade() {
+        private void pendenciarOportunidade(Boolean atingiuLimiteDeRequisicoes) {
+
+            String retornoVindi;
+            Integer contadorReenvio = this.oportunidade.ContadorReenvioValidacao__c != null ? Integer.valueOf(this.oportunidade.ContadorReenvioValidacao__c) : null;
+
+            if(atingiuLimiteDeRequisicoes){
+
+                contadorReenvio = (contadorReenvio != null ? contadorReenvio + 1 : 0);
+
+                retornoVindi = String.format(
+                    System.Label.msgLimiteDeRequisicoesAtingido,
+                    new List<String>{ String.ValueOf(contadorReenvio) }
+                );
+            }
+
             Opportunity opp = new Opportunity(
                 Id = this.oportunidadeId,
                 StageName = OpportunityPickListsValues.PENDENTE,
                 Tipo_de_Pendencia__c = OpportunityPickListsValues.FALHA_VINDI,
-                Bypass_Validacao__c = true
+                Bypass_Validacao__c = true,
+                ReenviarParaValidacaoBancaria__c = atingiuLimiteDeRequisicoes,
+                ContadorReenvioValidacao__c = contadorReenvio,
+                Retorno_Vindi__c = retornoVindi
             );
+
             update opp;
+
+            if(atingiuLimiteDeRequisicoes && opp.ContadorReenvioValidacao__c < 5){
+                Integer delayMinutos = obterDelayPorTentativa(String.valueOf(opp.ContadorReenvioValidacao__c));
+                RetryValidacaoBancariaPendenteScheduler.scheduleRetry(this.oportunidadeId, delayMinutos);
+            }
+        }
+
+        private Integer obterDelayPorTentativa(String tentativa) {
+
+            switch on tentativa {
+                when '0' {
+                    return 1;
+                }
+                when '1' {
+                    return 3;
+                }
+                when '2' {
+                    return 5;
+                }
+                when '3', '4' {
+                    return 10;
+                }
+                when else {
+                    return 1;
+                }
+            }
         }
     }
 }
