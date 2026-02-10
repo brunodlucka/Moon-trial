@@ -83,6 +83,17 @@
                         </div>
                         <br>
                     </template>
+                    
+                    <template if:true={caseId}>
+                        <div class="slds-m-top_medium">
+                            <c-survey-community
+                                survey-external-id="SF-0002"
+                                protocol-id={protocolId}
+                                case-id={caseId}
+                                resgate-id={resgate.Id}
+                            ></c-survey-community>
+                        </div>
+                    </template>
                     <!-- encaixar aqui o resumo do cancel -->
                     <button class="slds-button slds-button_destructive" onclick={closeModalCancelamentoConfirmado} >{labels.botaoCancelarReservaBotaoVoltarHome}</button>
                     <br><br>

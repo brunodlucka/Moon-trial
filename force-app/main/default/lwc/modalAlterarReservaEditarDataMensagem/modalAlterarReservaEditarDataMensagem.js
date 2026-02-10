@@ -1,6 +1,7 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
 import executarAlteracao from '@salesforce/apex/AlterarDataReservaController.executar';
+import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
 import msgAlterarReservaPeriodoDisponibilidade from '@salesforce/label/c.msgAlterarReservaPeriodoDisponibilidade';
 import msgAlterarReservaPontuacaoIgualSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoIgualSucesso';
 import msgAlterarReservaTituloSucesso from '@salesforce/label/c.msgAlterarReservaTituloSucesso';
@@ -23,6 +24,8 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     showCloseButton = true;
     listaAssinaturas = [];
     comunidade = false;
+    caseId;
+    protocolId;
     
     labels = {
         msgAlterarReservaPeriodoDisponibilidade,
@@ -120,6 +123,23 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         else {
             this.msgFinal = msgAlterarReservaPontuacaoIgualSucesso;
             this.tituloFinal = this.formatLabel(msgAlterarReservaTituloSucesso, this.informacoesDaReserva.numeroDaReservaNoResgate); 
+            this.buscarDadosDoCaso();
+        }
+    }
+
+    async buscarDadosDoCaso() {
+        try {
+            const resgateId = this.informacoesDaReserva?.resgate?.Id;
+            const results = await obterDadosDoCaso({ 
+                resgateId: resgateId, 
+                assuntoIdExterno: 'AS-0006' 
+            });
+            if (results) {
+                this.caseId = results.caseId;
+                this.protocolId = results.protocolId;
+            }
+        } catch (error) {
+            console.error('Erro ao buscar dados do caso para a pesquisa:', error);
         }
     }
 
