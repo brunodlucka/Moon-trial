@@ -36,6 +36,17 @@
                             &nbsp;
                             {tituloFinal}
                         </h1>
+                        <template if:true={caseId}>
+                            <div class="slds-m-top_medium">
+                                <c-survey-community
+                                    survey-external-id={surveyExternalId}
+                                    protocol-id={protocolId}
+                                    case-id={caseId}
+                                    resgate-id={informacoesDaReserva.resgate.Id}
+                                ></c-survey-community>
+                            </div>
+                        </template>
+
                         <br /><br />
                         <lightning-button 
                             class="slds-var-m-left_x-small"
