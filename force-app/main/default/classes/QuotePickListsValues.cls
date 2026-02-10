@@ -21,5 +21,8 @@ public class QuotePickListsValues {
 
     //Recorrencia
     public static final String MENSAL = 'Mensal';
+    public static final String ANUAL_CARTAO_DE_CREDITO = 'Anual - Cartão de crédito';
+    public static final String ANUAL_PIX = 'Anual - PIX';
+    public static final String ANUAL_BB = 'Anual - BB Realiza';
     //Recorrencia
 }

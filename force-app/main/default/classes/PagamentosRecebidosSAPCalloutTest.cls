@@ -118,6 +118,29 @@ public class PagamentosRecebidosSAPCalloutTest {
     }
 
     @isTest
+    public static void obterDescontoDeArredondamentoTest() {
+        PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout  = new PagamentosRecebidosSAPCallout(new Log());
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostDescontoRetencaoSAPResourceDescontoListResponse');
+        multiStaticMock.addRequestMock('callout:SAP/IncomingPayments?$filter=U_MON_IdFatura+eq+\'ARDT-%7B123123%7D\'+&$orderby=DocNum+desc&$top=1', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        PagamentosRecebidosSAPCallout.DescontoListResponse response = pagamentosRecebidosSAPCallout.obterDescontoDeArredondamento('123123');
+        Test.stopTest();
+
+        System.assertNotEquals(null, response.value);
+    }
+
+    @isTest
     public static void deveCancelarPagamentosRecebidosTest() {
         PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout  = new PagamentosRecebidosSAPCallout(new Log());
 

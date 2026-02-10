@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GerarParcelaSAPScheduler</members>
-		<members>GerarParcelaSAPSchedulerTest</members>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>PagamentosRecebidosSAPCallout</members>
+		<members>PagamentosRecebidosSAPCalloutTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>QuotePickListsValues</members>
+		<members>QuotePickListsValuesTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
-	<version>65.0</version>
+	<types>
+		<members>PostDescontoRetencaoSAPResourceDescontoListResponse</members>
+		<name>StaticResource</name>
+	</types>
+	<version>64.0</version>
 </Package>

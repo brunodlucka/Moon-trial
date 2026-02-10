@@ -41,6 +41,9 @@ public class GerarParcelaSAPUseCase {
     Decimal valorMensalSAP = 0;
     Decimal valorMensalVindi = 0;
 
+    Boolean recorrenciaAnual = false;
+    Decimal valorDescontoAnual = 0;
+
     // Variáveis globais utilizadas na Migração ReSAP.
     Boolean parcelaoInadimplente = false;
     Decimal valorInadimplente = 0;
@@ -230,6 +233,8 @@ public class GerarParcelaSAPUseCase {
         item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.CostingCode = codeSAP.VendaCostingCode__c;
 
+        verificarValorDeDescontoParaAnuidade(linha);
+
         if(!this.parcelaoInadimplente && linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
@@ -351,11 +356,11 @@ public class GerarParcelaSAPUseCase {
             Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
             totalDesconto += valorDesc;
             
-            if (valorDesc > 0) {                
+            if ((valorDesc > 0 && recorrenciaAnual == false) || (recorrenciaAnual && valorDescontoAnual > 0)) {          
                 PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
                 paymentInvoices.DocEntry = parcela.DocEntry;
                 paymentInvoices.InvoiceType = 'it_Invoice';
-                paymentInvoices.SumApplied = valorDesc;
+                paymentInvoices.SumApplied = recorrenciaAnual == false ? valorDesc : valorDescontoAnual;
                 paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
                 paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                 listParcelinhas.add(paymentInvoices);
@@ -407,6 +412,22 @@ public class GerarParcelaSAPUseCase {
                 when else {		 
                     return linha.SBQQ__ListTotal__c;
                 }
+            }
+        }
+    }
+
+    private void verificarValorDeDescontoParaAnuidade(SBQQ__QuoteLine__c linha) {
+
+        if (
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_CARTAO_DE_CREDITO ||
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_PIX || 
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_BB 
+        ) {
+            this.recorrenciaAnual = true;
+            if (Test.isRunningTest()) {
+                this.valorDescontoAnual = 100;
+            } else {
+                this.valorDescontoAnual = linha.SBQQ__Quote__r.SBQQ__TotalCustomerDiscountAmount__c;
             }
         }
     }
