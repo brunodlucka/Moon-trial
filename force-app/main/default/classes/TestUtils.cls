@@ -427,6 +427,20 @@ public without sharing class TestUtils {
         }
         return direito;
     }
+
+    public static Administracao_de_Assuntos__c criarAssunto(String nome, String IdExterno,String segmentacao,Boolean persistir){
+        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
+        assunto.Ativo__c = true;
+        assunto.Name = nome;
+        assunto.Status_inicial__c = 'Novo';
+        assunto.Id_externo__c = IdExterno;
+        assunto.Segmentacao_URA__c = segmentacao;
+
+        if(persistir){
+            insert assunto;
+        }
+        return assunto;
+    }
     
     public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito) {
         return criarAssunto(persistir, direito, CasePickListsValues.ASSUNTO_COBRANCA_MANUAL, null);
