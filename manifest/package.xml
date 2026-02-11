@@ -11,6 +11,7 @@
 		<members>PaginaAceiteController</members>
 		<members>PaginaAceiteControllerTest</members>
 		<members>PerfilPagamentoVindiCallOut</members>
+		<members>PerfilPagamentoVindiCallOutTest</members>
 		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
 		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
 		<members>LimiteDeCreditoPosValorUseCaseTest</members>
