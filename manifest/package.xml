@@ -41,5 +41,10 @@
 		<members>VindiTokenizacao</members>
 		<name>RemoteSiteSetting</name>
 	</types>
+	<types>
+		<members>TokenizacaoResource</members>
+		<members>TokenizacaoResponse</members>
+		<name>StaticResource</name>
+	</types>
 	<version>64.0</version>
 </Package>
