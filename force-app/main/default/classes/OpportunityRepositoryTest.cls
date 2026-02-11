@@ -226,4 +226,16 @@ public class OpportunityRepositoryTest {
 
         Assert.isTrue(oportunidades.isEmpty());
     }
+
+    @isTest
+    static void obterOportunidadeParaRetryValidacaoBancaria() {
+
+        Opportunity oportunidade = TestUtils.obterPrimeiraOportunidadeEncontrada();
+
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().obterOportunidadeParaRetryValidacaoBancaria(oportunidade.Id);
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());
+    }
 }

@@ -31,6 +31,7 @@ import lblPaginaAceiteCampoRecorrencia from '@salesforce/label/c.lblPaginaAceite
 import txtAjudaCartaoCreditoRecorrente from '@salesforce/label/c.txtAjudaCartaoCreditoRecorrente';
 import lblPaginaAceiteCampoParcelamento from '@salesforce/label/c.lblPaginaAceiteCampoParcelamento';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
+import msgAlgoInesperadoOcorreu from '@salesforce/label/c.msgAlgoInesperadoOcorreu';
 
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
 import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
@@ -492,8 +493,18 @@ export default class PaginaAceite extends LightningElement {
 
         if (this.dadosPagina.dadosPagamento.tipoPagamento.includes(CARTAO_CREDITO)) {
             try {
-                let response = await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this);
-                this.dadosPagina.paymentProfileToken = response.payment_profile.gateway_token;
+                let response = (await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this));
+
+                let gatewayToken = response?.payment_profile?.gateway_token;
+
+                if(!gatewayToken){
+                    this.spinner.mostrarSpinner = false;
+                    toastErro(msgAlgoInesperadoOcorreu, this, null);
+                    return;
+                }
+
+                this.dadosPagina.paymentProfileToken = gatewayToken;
+
             } catch (error) {
                 this.inserirMascaras();
                 this.spinner.mostrarSpinner = false;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContadorReenvioValidacao__c</fullName>
+    <description>US 10907 - Junior Zandrowski - 10/02/2026 : campo auxiliar utilizado junto ao ReenviarParaValidacaoDeDados__c, até 5 tentativas de reenvio para validação de dados bancários será feita.</description>
+    <externalId>false</externalId>
+    <label>Contador Reenvio Validação</label>
+    <precision>1</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
