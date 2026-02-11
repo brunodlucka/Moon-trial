@@ -13,7 +13,6 @@
 		<members>PerfilPagamentoVindiCallOut</members>
 		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
 		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<members>LimiteDeCreditoPosValorUseCaseTest</members>
 		<members>RetryValidacaoBancariaPendenteScheduler</members>
 		<members>RetryValidacaoBancariaPendenteTest</members>
 		<name>ApexClass</name>
