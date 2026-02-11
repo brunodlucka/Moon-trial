@@ -22,6 +22,12 @@
     </approvalPageFields>
     <approvalStep>
         <allowDelegate>false</allowDelegate>
+        <approvalActions>
+            <action>
+                <name>IsencaoAprovada</name>
+                <type>FieldUpdate</type>
+            </action>
+        </approvalActions>
         <assignedApprover>
             <approver>
                 <name>amanda.lacerda@viagensmontreal.com</name>
@@ -39,6 +45,12 @@
         </assignedApprover>
         <label>Etapa 1</label>
         <name>Etapa_1</name>
+        <rejectionActions>
+            <action>
+                <name>IsencaoReprovada</name>
+                <type>FieldUpdate</type>
+            </action>
+        </rejectionActions>
     </approvalStep>
     <description>14/12/2023 - Flávio Branco
 Processo de aprovação da isenção da multa não compensatória utilizado em casos de de redução de diárias . Ao atendeste marcar a opção de isentar multa não compensatória, esse desconto só será aplicado após a aprovação do gestor.</description>

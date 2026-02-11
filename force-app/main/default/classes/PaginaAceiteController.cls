@@ -24,6 +24,17 @@ public without sharing class PaginaAceiteController {
     }
 
     @AuraEnabled
+    public static PerfilPagamentoVindiCallOut.ResultadoTokenizacao realizarTokenizacao(String body){
+        try {
+            PerfilPagamentoVindiCallOut perfilPagamentoVindiCallout = new PerfilPagamentoVindiCallOut();
+            return perfilPagamentoVindiCallout.tokenizar(body);
+        } catch (Exception e) {
+            new Log().excecao(e);
+            return null;
+        }
+    }
+
+    @AuraEnabled
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
             EnvioDadosBancarioVindiUseCase.Resposta resposta;

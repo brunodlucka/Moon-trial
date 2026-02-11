@@ -1,0 +1,40 @@
+{
+    "id": 0,
+    "status": "active",
+    "holder_name": "string",
+    "registry_code": "string",
+    "bank_branch": "string",
+    "bank_account": "string",
+    "card_expiration": "string",
+    "allow_as_fallback": true,
+    "card_number_first_six": "string",
+    "card_number_last_four": "string",
+    "renewed_card": {
+      "card_number_last_four": "string",
+      "card_expiration": "string"
+    },
+    "card_renewed_at": "string",
+    "token": "string",
+    "gateway_token": "string",
+    "type": "string",
+    "created_at": "string",
+    "updated_at": "string",
+    "payment_company": {
+      "id": 0,
+      "name": "string",
+      "code": "string"
+    },
+    "payment_method": {
+      "id": 0,
+      "public_name": "string",
+      "name": "string",
+      "code": "string",
+      "type": "string"
+    },
+    "customer": {
+      "id": 0,
+      "name": "string",
+      "email": "string",
+      "code": "string"
+    }
+  }

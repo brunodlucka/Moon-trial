@@ -34,7 +34,9 @@ public class OpportunityRepository extends AbstractRepository {
                         Origem_da_Oportunidade__c,
                         SBQQ__PrimaryQuote__c,
                         Account.Id_Vindi__c,
-                        DataDeNascimentoDoCliente__c
+                        DataDeNascimentoDoCliente__c,
+                        ContadorEnvioBiometriaFacialRetry__c,
+                        ContadorReenvioValidacao__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
@@ -254,6 +256,20 @@ public class OpportunityRepository extends AbstractRepository {
             AND Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO
             AND (ContadorEnvioBiometriaFacialRetry__c <= 5 OR ContadorEnvioBiometriaFacialRetry__c = null)
             AND ClearSaleTransactionId__c = null
+        ];
+    }
+
+    public List<Opportunity> obterOportunidadeParaRetryValidacaoBancaria(String oportunidadeId) {
+        return [
+            SELECT 
+                Id,
+                ContadorReenvioValidacao__c,
+                ReenviarParaValidacaoBancaria__c
+            FROM Opportunity
+            WHERE StageName =: OpportunityPickListsValues.PENDENTE
+            AND ContadorReenvioValidacao__c < 5
+            AND ReenviarParaValidacaoBancaria__c = true
+            AND Id =: oportunidadeId
         ];
     }
 }

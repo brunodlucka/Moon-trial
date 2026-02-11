@@ -26,7 +26,7 @@ const toastSucesso = (message, eventDispatcher) => {
 
 const toastAviso = (message, eventDispatcher) => {
     const event = new ShowToastEvent({
-        title: TITLE,
+        title: '',
         message: message,
         variant: 'warning',
         mode: 'dismissable',

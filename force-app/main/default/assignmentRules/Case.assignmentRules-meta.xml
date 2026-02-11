@@ -54,7 +54,7 @@
             <criteriaItems>
                 <field>Case.IsClosed</field>
                 <operation>equals</operation>
-                <value>Falso</value>
+                <value>False</value>
             </criteriaItems>
             <criteriaItems>
                 <field>Case.Status</field>
@@ -154,7 +154,7 @@
             <criteriaItems>
                 <field>Case.IsClosed</field>
                 <operation>equals</operation>
-                <value>Falso</value>
+                <value>False</value>
             </criteriaItems>
             <criteriaItems>
                 <field>Case.Status</field>
@@ -187,6 +187,24 @@
                 <field>Case.Fila_de_atendimento__c</field>
                 <operation>equals</operation>
                 <value>Suporte de Vendas</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Fila_Contas_a_Pagar</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Assunto_do_Caso__c</field>
+                <operation>equals</operation>
+                <value>Utilização de carta de crédito</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Fila_de_atendimento__c</field>
+                <operation>equals</operation>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Status</field>
+                <operation>equals</operation>
+                <value>Em andamento</value>
             </criteriaItems>
         </ruleEntry>
         <ruleEntry>

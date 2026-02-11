@@ -1,4 +1,6 @@
 import { toastAviso } from 'c/showToast';
+import realizarTokenizacao from '@salesforce/apex/PaginaAceiteController.realizarTokenizacao';
+import msgAlgoInesperadoOcorreu from '@salesforce/label/c.msgAlgoInesperadoOcorreu';
 
 const cnpjValido = (cnpj) => {
     cnpj = cnpj.replace(/[^\d]+/g,'');
@@ -106,35 +108,34 @@ const tokenizarCartaoDeCredito = async (dadosPagina, spinner, eventDispatcher) =
             "payment_company_code": dadosPagina.dadosPagamento.bandeiraCartao 
         });
 
-        let tokenBase64 = "Basic " + btoa(dadosPagina.chavePublicaVindi + ":");
+        const response = await realizarTokenizacao({ body: body });
 
-        const response = await fetch(dadosPagina.endpointTokenizacao, {
-            method: "POST",
-            body : body,
-            headers: {
-                "Content-Type":"application/json",
-                "Authorization": tokenBase64
+            if (!response.ok) {
+                throw response;
             }
-        });
 
-        if(!response.ok) {
-           throw response;
-        }
+            const bodyParsed = JSON.parse(response.body);
 
-        return await response.json();
+            return bodyParsed;        
 
     } catch (error) {
+
         spinner.mostrarSpinner = false;
-        error.json()
-        .then(body => { 
-            let mensagemErro = "";
-            if(body && body.errors) {
+
+        const body = JSON.parse(error.body);
+        const statusCode = JSON.parse(error.statusCode);
+
+        let mensagemErro = '';
+
+        if(statusCode == '429' || statusCode == '500'){
+            mensagemErro = msgAlgoInesperadoOcorreu;
+        }else{
+            if (body?.errors) {
                 body.errors.forEach(param => {
 
-                   if(param.parameter == "payment_profile" || param.parameter == "payment_company_id") {
-                       return;
+                    if(param.parameter == "payment_profile" || param.parameter == "payment_company_id") {
+                        return;
                     }
-
                     if(param.parameter == "card_number") {
                         mensagemErro = 'Número do cartão: ' + param.message; 
                     } else if(param.parameter == "card_expiration") {
@@ -144,11 +145,11 @@ const tokenizarCartaoDeCredito = async (dadosPagina, spinner, eventDispatcher) =
                     }else{
                         mensagemErro = param.parameter + ' : ' + param.message;
                     }
-                })
-            }
-
-            toastAviso(mensagemErro, eventDispatcher, error);
-        })
+                });
+            } 
+        }
+        
+        toastAviso(mensagemErro, eventDispatcher, error);
     }
 }
 

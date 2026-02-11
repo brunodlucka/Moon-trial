@@ -10,6 +10,37 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         this.log = log;
     }
 
+    public ResultadoTokenizacao tokenizar(String body) {
+
+        String chavePublicaVindi = ConfiguracaoEmpresaUtils.obterChavePublicaVindi();
+
+        Blob blobChave = Blob.valueOf(chavePublicaVindi + ':');
+        String base64 = EncodingUtil.base64Encode(blobChave);
+        String token = 'Basic ' + base64;
+
+        Map<String,String> headers = new Map<String,String>();
+        headers.put(CONTENT_TYPE, APPLICATION_JSON);
+        headers.put(AUTHORIZATION, token);
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setEndpoint(ConfiguracaoEmpresaUtils.obterEndpointTokenizacaoVindi())
+        .setBody(body)
+        .setHeader(headers)
+        .setMethod('POST')
+        .send();
+
+        if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+        ResultadoTokenizacao result = new ResultadoTokenizacao();
+        result.statusCode = response.getStatusCode();
+        result.ok = response.getStatusCode() >= 200 && response.getStatusCode() < 300;
+        result.body = response.getBody();
+
+        return result;
+    }
+
     public PaymentProfileResponse cadastrar(PaymentProfileRequest paymentProfileRequest) {
 
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -175,4 +206,11 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
 
         public Boolean validoNaEntidadeEmissora() {return status == 'success';}
     }
+
+    public class ResultadoTokenizacao {
+        @AuraEnabled public Integer statusCode;
+        @AuraEnabled public Boolean ok;
+        @AuraEnabled public String body;
+    }
+
 }

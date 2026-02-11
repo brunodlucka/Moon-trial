@@ -11,7 +11,7 @@ public without sharing class BatchCartaDeCreditoExpirada implements Database.Bat
 
     public Database.QueryLocator start(Database.BatchableContext bc) {
         if (query == null){
-            query = 'SELECT Id, CriadoResgatePorExpiracao__c, Valor_disponivel__c, Conta__c FROM Carta_de_Credito__c WHERE Data_de_validade__c = YESTERDAY AND CriadoResgatePorExpiracao__c = false ' +
+            query = 'SELECT Id, CriadoResgatePorExpiracao__c, Valor_disponivel__c, Conta__c FROM Carta_de_Credito__c WHERE Data_de_validade__c >= 2026-01-01 AND CriadoResgatePorExpiracao__c = false ' +
             'AND Valor_disponivel__c > 0 AND Status__c = ' + '\'' + CartaDeCreditoPickListsValues.EXPIRADA + '\'';
         }
 

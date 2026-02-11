@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>UrlPromocaoCupom</fullName>
+        <fullName>msgAlgoInesperadoOcorreu</fullName>
+        <categories>Pagina de Aceite</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>UrlPromocaoCupom</shortDescription>
-        <value>https://www.viagensmontreal.com/regulamentos.html</value>
+        <shortDescription>msgAlgoInesperadoOcorreu</shortDescription>
+        <value>Ops! Algo não saiu como o esperado. Tente novamente em alguns instantes.</value>
+    </labels>
+    <labels>
+        <fullName>msgLimiteDeRequisicoesAtingido</fullName>
+        <categories>Oportunidade</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem Limite de Requisições Atingido</shortDescription>
+        <value>O limite de requisições para a Vindi foi atingido, uma nova tentativa será feita.
+Tentativas: {0}/5</value>
     </labels>
 </CustomLabels>
