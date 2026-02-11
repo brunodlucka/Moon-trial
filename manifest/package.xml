@@ -31,6 +31,7 @@
 	<types>
 		<members>paginaAceite</members>
 		<members>utils</members>
+		<members>showToast</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
