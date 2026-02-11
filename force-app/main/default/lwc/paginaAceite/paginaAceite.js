@@ -499,7 +499,6 @@ export default class PaginaAceite extends LightningElement {
 
                 if(!gatewayToken){
                     this.spinner.mostrarSpinner = false;
-                    toastErro(msgAlgoInesperadoOcorreu, this, null);
                     return;
                 }
 
