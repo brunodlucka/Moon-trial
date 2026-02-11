@@ -497,12 +497,6 @@ export default class PaginaAceite extends LightningElement {
 
                 let gatewayToken = response?.payment_profile?.gateway_token;
 
-                if(!gatewayToken){
-                    this.spinner.mostrarSpinner = false;
-                    toastErro(msgAlgoInesperadoOcorreu, this, null);
-                    return;
-                }
-
                 this.dadosPagina.paymentProfileToken = gatewayToken;
 
             } catch (error) {
