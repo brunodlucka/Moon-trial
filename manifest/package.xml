@@ -16,6 +16,8 @@
 		<members>LimiteDeCreditoPosValorUseCaseTest</members>
 		<members>RetryValidacaoBancariaPendenteScheduler</members>
 		<members>RetryValidacaoBancariaPendenteTest</members>
+		<members>EnvioBiometriaFacialUseCase</members>
+		<members>EnvioBiometriaFacialUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
