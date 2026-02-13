@@ -42,7 +42,9 @@
 		<members>alteracaoPerfilPagamento</members>
 		<members>modalAlterarReservaEditarDataMensagem</members>
 		<members>modalCancelarReserva</members>
+		<members>modalCancelarQuarto</members>
 		<members>surveyCommunity</members>
+		<members>upgradeAssinaturaConcluir</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>65.0</version>

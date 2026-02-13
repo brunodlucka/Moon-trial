@@ -231,7 +231,7 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
             title: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
             label: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
             content: msgConteudo,
-            okLabel: this.labels.labelModalAlterarHospedesModalMontrealBotaoOK, 
+            // okLabel: this.labels.labelModalAlterarHospedesModalMontrealBotaoOK, 
             variant: variantIcone,
             size: 'small',
             resgateId: this.resgate?.Id,
