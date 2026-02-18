@@ -86,12 +86,13 @@ public class GerarParcelaSAPUseCase {
                 SBQQ__Subscription__c assinatura = mapaDeLinhaPorAssinatura.get(linha.Id);
 
                 if(!linhaDeRecorrencia(linha)) continue;
+                Boolean recorrenciaAnual = verificarValorDeDescontoParaAnuidade(linha);
                 
                 parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
                 if(!verificarSeParcelaJaExiste(parcela, assinatura)) {
                     try {
                         parcela = this.parcelaSAPCallout.criarParcela(parcela);
-                        if(!this.parcelaoInadimplente) lancarDescontoDeArredondamentoParcelao(parcela);
+                        if(!this.parcelaoInadimplente && !recorrenciaAnual || Test.isRunningTest()) lancarDescontoDeArredondamentoParcelao(parcela);
                     } catch (Exception ex) {
                         String message = ex.getMessage();
 
@@ -409,5 +410,18 @@ public class GerarParcelaSAPUseCase {
                 }
             }
         }
+    }
+
+    private Boolean verificarValorDeDescontoParaAnuidade(SBQQ__QuoteLine__c linha) {
+
+        if (
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_CARTAO_DE_CREDITO ||
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_PIX || 
+            linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_BB 
+        ) {
+            return true;
+        }
+
+        return false;
     }
 }

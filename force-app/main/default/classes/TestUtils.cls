@@ -1082,7 +1082,8 @@ public without sharing class TestUtils {
                 CiclosDePagamento__c,
                 SBQQ__Quote__r.Recorrencia__c,
                 Valor_Mensal__c,
-                SBQQ__Product__r.Name
+                SBQQ__Product__r.Name,
+                SBQQ__Quote__r.SBQQ__TotalCustomerDiscountAmount__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }

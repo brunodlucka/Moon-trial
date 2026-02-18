@@ -84,6 +84,20 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         return response.getStatusCode();
     }
 
+    public PaymentEntryResponse obterPaymentDiscount(String docEntry) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultaPaymentDiscount')
+            .addPath(docEntry)
+            .setHeader(header)
+            .send();
+
+        return (PaymentEntryResponse) JSON.deserialize(response.getBody(), PaymentEntryResponse.class);
+    }
+
     public class DescontoListResponse { 
         public List<Desconto> value {get; set;}
     }
@@ -113,6 +127,14 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         public Decimal SumApplied { get; set; }
         public Integer InstallmentId { get; set; }
         public String DistributionRule { get; set; }
+    }
+
+    public class PaymentEntryResponse {
+        public List<PaymentEntry> value { get; set; }
+    }
+
+    public class PaymentEntry {
+        public String PaymentEntry { get; set; }
     }
 
 }
