@@ -41,9 +41,6 @@ public class GerarParcelaSAPUseCase {
     Decimal valorMensalSAP = 0;
     Decimal valorMensalVindi = 0;
 
-    Boolean recorrenciaAnual = false;
-    Decimal valorDescontoAnual = 0;
-
     // Variáveis globais utilizadas na Migração ReSAP.
     Boolean parcelaoInadimplente = false;
     Decimal valorInadimplente = 0;
@@ -89,12 +86,13 @@ public class GerarParcelaSAPUseCase {
                 SBQQ__Subscription__c assinatura = mapaDeLinhaPorAssinatura.get(linha.Id);
 
                 if(!linhaDeRecorrencia(linha)) continue;
+                Boolean recorrenciaAnual = verificarValorDeDescontoParaAnuidade(linha);
                 
                 parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
                 if(!verificarSeParcelaJaExiste(parcela, assinatura)) {
                     try {
                         parcela = this.parcelaSAPCallout.criarParcela(parcela);
-                        if(!this.parcelaoInadimplente) lancarDescontoDeArredondamentoParcelao(parcela);
+                        if(!this.parcelaoInadimplente && !recorrenciaAnual) lancarDescontoDeArredondamentoParcelao(parcela);
                     } catch (Exception ex) {
                         String message = ex.getMessage();
 
@@ -233,8 +231,6 @@ public class GerarParcelaSAPUseCase {
         item.CostingCode2 = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.CostingCode = codeSAP.VendaCostingCode__c;
 
-        verificarValorDeDescontoParaAnuidade(linha);
-
         if(!this.parcelaoInadimplente && linha.CiclosDePagamento__c > 1 && (linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.MENSAL || String.isEmpty(linha.SBQQ__Quote__r.Recorrencia__c))){
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
             parcela.NumberOfInstallments = Integer.ValueOf(linha.CiclosDePagamento__c);
@@ -356,11 +352,11 @@ public class GerarParcelaSAPUseCase {
             Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
             totalDesconto += valorDesc;
             
-            if ((valorDesc > 0 && recorrenciaAnual == false) || (recorrenciaAnual && valorDescontoAnual > 0)) {          
+            if (valorDesc > 0) {                
                 PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
                 paymentInvoices.DocEntry = parcela.DocEntry;
                 paymentInvoices.InvoiceType = 'it_Invoice';
-                paymentInvoices.SumApplied = recorrenciaAnual == false ? valorDesc : valorDescontoAnual;
+                paymentInvoices.SumApplied = valorDesc;
                 paymentInvoices.InstallmentId = Integer.valueOf(parcelinha.InstallmentId);
                 paymentInvoices.DistributionRule = codeSAP.DescontoDistributionRule__c;
                 listParcelinhas.add(paymentInvoices);
@@ -416,19 +412,16 @@ public class GerarParcelaSAPUseCase {
         }
     }
 
-    private void verificarValorDeDescontoParaAnuidade(SBQQ__QuoteLine__c linha) {
+    private Boolean verificarValorDeDescontoParaAnuidade(SBQQ__QuoteLine__c linha) {
 
         if (
             linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_CARTAO_DE_CREDITO ||
             linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_PIX || 
             linha.SBQQ__Quote__r.Recorrencia__c == QuotePickListsValues.ANUAL_BB 
         ) {
-            this.recorrenciaAnual = true;
-            if (Test.isRunningTest()) {
-                this.valorDescontoAnual = 100;
-            } else {
-                this.valorDescontoAnual = linha.SBQQ__Quote__r.SBQQ__TotalCustomerDiscountAmount__c;
-            }
+            return true;
         }
+
+        return false;
     }
 }
