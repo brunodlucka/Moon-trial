@@ -190,7 +190,7 @@
             </criteriaItems>
         </ruleEntry>
         <ruleEntry>
-            <assignedTo>Fila_Contas_a_Pagar</assignedTo>
+            <assignedTo>Fila_Contas_a_Receber</assignedTo>
             <assignedToType>Queue</assignedToType>
             <criteriaItems>
                 <field>Case.Assunto_do_Caso__c</field>
