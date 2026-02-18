@@ -427,7 +427,7 @@ public without sharing class TestUtils {
         }
         return direito;
     }
-    
+
     public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito) {
         return criarAssunto(persistir, direito, CasePickListsValues.ASSUNTO_COBRANCA_MANUAL, null);
     }
@@ -1069,7 +1069,8 @@ public without sharing class TestUtils {
                 CiclosDePagamento__c,
                 SBQQ__Quote__r.Recorrencia__c,
                 Valor_Mensal__c,
-                SBQQ__Product__r.Name
+                SBQQ__Product__r.Name,
+                SBQQ__Quote__r.SBQQ__TotalCustomerDiscountAmount__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
