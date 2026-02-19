@@ -3,22 +3,7 @@
 	<types>
 		<members>GerarParcelaSAPUseCase</members>
 		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>PagamentosRecebidosSAPCallout</members>
-		<members>PagamentosRecebidosSAPCalloutTest</members>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
-		<members>QuotePickListsValues</members>
-		<members>QuotePickListsValuesTest</members>
-		<members>TestUtils</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.Regra de Atribuição de Casos Montreal</members>
-		<name>AssignmentRule</name>
-	</types>
-	<types>
-		<members>PostDescontoRetencaoSAPResourceDescontoListResponse</members>
-		<name>StaticResource</name>
 	</types>
 	<version>64.0</version>
 </Package>
