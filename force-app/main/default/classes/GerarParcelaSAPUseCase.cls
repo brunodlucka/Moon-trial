@@ -29,7 +29,6 @@ public class GerarParcelaSAPUseCase {
     SBQQ__QuoteLine__c linhaMultaDeReducao;
     SBQQ__Subscription__c assinatura;
     String categoriaSap;
-    String comentarioDesconto;
     AssinaturaVindiCallout assinaturaVindiCallout;
 
     private Boolean checarSeExisteParcelaCriada = false;
@@ -214,8 +213,6 @@ public class GerarParcelaSAPUseCase {
                 assinatura.Name,
                 assinatura.SBQQ__Product__r.Name
             });
-
-            this.comentarioDesconto = 'ARDT-{' + assinatura.SBQQ__QuoteLine__r.DocEntry__c + '}';
         }
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
@@ -348,6 +345,8 @@ public class GerarParcelaSAPUseCase {
 
         Decimal totalDesconto = 0;
 
+        String comentarioDesconto = 'ARDT-{' + parcela.DocEntry + '}';
+
         for (ParcelaSAPCallout.Parcelinha parcelinha : parcela.DocumentInstallments) {
             Decimal valorDesc = parcelinha.Total - this.valorMensalVindi;
             totalDesconto += valorDesc;
@@ -372,8 +371,8 @@ public class GerarParcelaSAPUseCase {
             desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
             desconto.CashAccount = codeSAP.DescontoCashAccount__c;
             desconto.CashSum = totalDesconto;
-            desconto.JournalRemarks = String.isNotEmpty(this.comentarioDesconto) ? this.comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
-            desconto.U_MON_IdFatura = this.comentarioDesconto;
+            desconto.JournalRemarks = String.isNotEmpty(comentarioDesconto) ? comentarioDesconto : 'Desconto de arredondamento para equalização de valor mensal SAP x Vindi';
+            desconto.U_MON_IdFatura = comentarioDesconto;
             desconto.PaymentInvoices = listParcelinhas;
             this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(desconto);
         }
