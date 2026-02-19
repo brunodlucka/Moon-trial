@@ -206,6 +206,7 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__PricebookEntryId__c = this.parametros.priceBookEntryNovoPlano.Id,
             SBQQ__Product__c = this.parametros.priceBookEntryNovoPlano.Product2Id,
             SBQQ__Quantity__c = this.parametros.quantidadeDiariasDowngrade,
+            IdVindiItemAssinaturaDesconto__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
             SBQQ__Quote__c = cotacao.Id
         );
         linhasCotacao.add(linhaNovoPlano);
@@ -219,6 +220,7 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c,
             SBQQ__Quote__c = cotacao.Id,
             IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+            IdVindiItemAssinaturaDesconto__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
             DocEntry__c = this.assinaturaAtual.SBQQ__QuoteLine__r.DocEntry__c,
             DocNum__c = this.assinaturaAtual.SBQQ__QuoteLine__r.DocNum__c,
             TransNum__c = this.assinaturaAtual.SBQQ__QuoteLine__r.TransNum__c

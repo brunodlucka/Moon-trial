@@ -1,50 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>BaseCallOut</members>
-		<members>EnviarOppValidacaoBancariaUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>PaginaAceiteController</members>
-		<members>PaginaAceiteControllerTest</members>
-		<members>PerfilPagamentoVindiCallOut</members>
-		<members>PerfilPagamentoVindiCallOutTest</members>
-		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<members>LimiteDeCreditoPosValorUseCaseTest</members>
-		<members>RetryValidacaoBancariaPendenteScheduler</members>
-		<members>RetryValidacaoBancariaPendenteTest</members>
-		<members>EnvioBiometriaFacialUseCase</members>
-		<members>EnvioBiometriaFacialUseCaseTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>UpgradePlanoAbstract</members>
+		<members>UpgradePlanoControllerTest</members>
+		<members>UpgradePlanoCommunityCalloutTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Opportunity.ContadorReenvioValidacao__c</members>
-		<members>Opportunity.ReenviarParaValidacaoBancaria__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>msgAlgoInesperadoOcorreu</members>
-		<members>msgLimiteDeRequisicoesAtingido</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>paginaAceite</members>
-		<members>utils</members>
-		<members>showToast</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>VindiTokenizacao</members>
-		<name>RemoteSiteSetting</name>
-	</types>
-	<types>
-		<members>TokenizacaoResource</members>
-		<members>TokenizacaoResponse</members>
-		<name>StaticResource</name>
 	</types>
 	<version>64.0</version>
 </Package>

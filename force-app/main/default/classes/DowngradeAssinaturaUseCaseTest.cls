@@ -44,6 +44,7 @@ public class DowngradeAssinaturaUseCaseTest {
 
         SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = TestUtils.criarLinhaDeCotacao(cotacaoAtual, produtoCompletoDuplo, pricebookEntryCompletoDuplo, 7);
         linhaCotacaoProdutoAtual.IdVindiItemAssinatura__c = '813381';
+        linhaCotacaoProdutoAtual.IdVindiItemAssinaturaDesconto__c = '9006279';
         linhaCotacaoProdutoAtual.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linhaCotacaoProdutoAtual;
 
@@ -103,10 +104,12 @@ public class DowngradeAssinaturaUseCaseTest {
 
         SBQQ__Quote__c cotacaoDowngrade = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Type__c =: QuotePickListsValues.DOWNGRADE LIMIT 1];
         SBQQ__QuoteLine__c linhaCotacaoDowngrade = [SELECT Id FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 1 AND SBQQ__Quote__c =: cotacaoDowngrade.Id];
+        SBQQ__QuoteLine__c linhaPlanoAtualDowngrade = [SELECT Id, IdVindiItemAssinaturaDesconto__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 2 AND SBQQ__Quote__c =: cotacaoDowngrade.Id];
         SBQQ__Subscription__c assinaturaDowngrade = [SELECT Id FROM SBQQ__Subscription__c WHERE SBQQ__OriginalQuoteLine__c =: linhaCotacaoDowngrade.Id];
 
         Assert.isNotNull(cotacaoDowngrade);
         Assert.isNotNull(linhaCotacaoDowngrade);
         Assert.isNotNull(assinaturaDowngrade);
+        Assert.areEqual('9006279', linhaPlanoAtualDowngrade.IdVindiItemAssinaturaDesconto__c, 'O desconto do cupom deve ser replicado para a nova linha de cotação');
     }
 }
