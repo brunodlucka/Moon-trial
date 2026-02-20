@@ -15,10 +15,6 @@
         </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>recipientAddresses</name>
-            <value/>
-        </inputParameters>
-        <inputParameters>
             <name>senderType</name>
             <value>
                 <stringValue>OrgWideEmailAddress</stringValue>
