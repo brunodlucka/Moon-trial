@@ -133,9 +133,9 @@
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
                                     <operator>EQUAL</operator>
-                                    <rightValue>Utilização de carta de crédito</rightValue>
+                                    <rightValue>AS-0096</rightValue>
                                 </criteria>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
@@ -539,6 +539,23 @@
                 <identifier>RecordIsentarMulta_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsencaoDeMulta__c</fieldItem>
+                <identifier>RecordIsencaoDeMulta_cField2</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-30caafd5-ea79-4d1b-a53a-1db09be07796</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -621,6 +638,51 @@
                 <identifier>RecordAssinatura_Gerada_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsencaoDeMulta__c</fieldItem>
+                <identifier>RecordIsencaoDeMulta_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TipoDeAcao__c</fieldItem>
+                <identifier>RecordTipoDeAcao_cField2</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Downgrade de plano</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Upgrade de plano</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-5czpu3orq37</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -691,6 +753,51 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Assinatura_Gerada__c</fieldItem>
                 <identifier>RecordAssinatura_Gerada_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsencaoDeMulta__c</fieldItem>
+                <identifier>RecordIsencaDeMulta_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TipoDeAcao__c</fieldItem>
+                <identifier>RecordTipoDeAcao_cField</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Downgrade de plano</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Upgrade de plano</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Redução de diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-bgrgfsvmlvw</name>

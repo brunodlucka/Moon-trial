@@ -3,18 +3,32 @@
     <fullName>Edicao_de_casos_em_uma_fila</fullName>
     <active>true</active>
     <description>11/04/2022 - Léo Araujo
-Casos em fila não podem ser editados.</description>
+Casos em fila não podem ser editados.
+
+20/02/2026 - Matheus Galvão
+Adição de novos perfis na regra [US 11104].</description>
     <errorConditionFormula>AND(
-				NOT($Permission.Finalizacao_de_Casos_de_Cobranca_Inadimplente),
-    NOT(ISBLANK(Owner:Queue.OwnerId)),
-    NOT($Profile.Name == &apos;PushWebHook Perfil&apos;), 
+NOT($Permission.Finalizacao_de_Casos_de_Cobranca_Inadimplente),
+NOT(
+AND(
 				OR(
-								ISCHANGED(Id_Fatura_Vindi__c),
-								ISCHANGED(Protocolo__c),
-								ISCHANGED(Status),
-								ISCHANGED(Description),
-								ISCHANGED(ContactId)
-								)
-				)</errorConditionFormula>
+								$Profile.Name = &quot;Atendente&quot;,
+        $Profile.Name = &quot;Analista de Crédito&quot;,
+								$Profile.Name = &quot;Gestão Financeiro&quot;
+				),
+Assunto__r.Id_externo__c = &quot;AS-0096&quot;
+)
+),
+NOT(ISBLANK(Owner:Queue.OwnerId)),
+NOT($Profile.Name == &quot;PushWebHook Perfil&quot;),
+OR(
+ISCHANGED(Id_Fatura_Vindi__c),
+ISCHANGED(Protocolo__c),
+ISCHANGED(Status),
+ISCHANGED(Description),
+ISCHANGED(ContactId),
+ISCHANGED(OwnerId)
+)
+)</errorConditionFormula>
     <errorMessage>É necessário ser proprietário do caso para poder editá-lo.</errorMessage>
 </ValidationRule>
