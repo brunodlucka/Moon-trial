@@ -133,9 +133,9 @@
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
-                                    <leftValue>{!Record.Assunto_do_Caso__c}</leftValue>
+                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
                                     <operator>EQUAL</operator>
-                                    <rightValue>Utilização de carta de crédito</rightValue>
+                                    <rightValue>AS-0096</rightValue>
                                 </criteria>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
