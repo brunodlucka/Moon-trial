@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>Envio_de_Contrato</members>
+		<members>FlowUsuarioDepoisCriarAtualizar</members>
+		<members>OportunidadeScheduledFlowOrquestradorEmailsAdesaoReativacao</members>
+		<members>UsuarioFlowEnviaEmailPrimeiroAcesso</members>
+		<name>Flow</name>
+	</types>
+		<types>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>64.0</version>
+	<version>63.0</version>
 </Package>
