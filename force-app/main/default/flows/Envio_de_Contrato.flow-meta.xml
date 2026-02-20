@@ -1,10 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>EnviaEmailGuiaBoasVindas</name>
+        <label>Envia email guia boas vindas</label>
+        <locationX>138</locationX>
+        <locationY>566</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>criarEnviarPDFContrato</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>LogErroAoEnviarEmail</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value/>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>sistemas@viagensmontreal.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>useEmailTemplate</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailTemplateId</name>
+            <value>
+                <elementReference>ObterEmailTemplate.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>attachmentId</name>
+            <value>
+                <stringValue>06889000005uushAAA</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientId</name>
+            <value>
+                <elementReference>ObterContato.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>2.0.1</versionString>
+    </actionCalls>
     <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <constants>
+        <name>NomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Contrato Filho - Subflow - Envio de PDF do contrato</stringValue>
+        </value>
+    </constants>
     <decisions>
         <name>decisaoEnviarPDFContrato</name>
         <label>Enviar PDF do contrato?</label>
-        <locationX>182</locationX>
+        <locationX>358</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -32,12 +98,40 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>criarEnviarPDFContrato</targetReference>
+                <targetReference>EhAdesao</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>26/07/24 - Otavio Passarelli:
+    <decisions>
+        <name>EhAdesao</name>
+        <label>É Adesão?</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>ObterEmailTemplate</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>NaoEhAdesao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Adesão</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarEnviarPDFContrato</targetReference>
+            </connector>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <description>18/02/2026 - Otavio Passarelli:
+Inclusão de disparo de e-mail para envio do guia de boas vindas junto com o PDF do contrato [US 10919].
+
+26/07/24 - Otavio Passarelli:
 Atualização na condição de envio do e-mail para que quando a venda for do tipo Adesão e feita para um CNPJ, não deve ser disparado o e-mail de contrato, apenas CPFs devem receber o contrato.
 
 05/06/24 - Leonardo Araújo:
@@ -68,7 +162,7 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
         <name>criarEnviarPDFContrato</name>
         <label>Enviar PDF do contrato</label>
         <locationX>50</locationX>
-        <locationY>242</locationY>
+        <locationY>998</locationY>
         <inputAssignments>
             <field>SDOC__Doclist__c</field>
             <value>
@@ -102,15 +196,89 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
         <object>SDOC__SDJob__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordLookups>
+        <name>ObterContato</name>
+        <label>Obter Contato</label>
+        <locationX>138</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>EnviaEmailGuiaBoasVindas</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>ObterEmailTemplate</name>
+        <label>Obter Email Template</label>
+        <locationX>138</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ObterContato</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contrato + Guia de Boas Vindas (GMK Onboarding)</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>EmailTemplate</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>56</locationX>
+        <locationX>232</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoEnviarPDFContrato</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>LogErroAoEnviarEmail</name>
+        <label>Log - Erro ao enviar email</label>
+        <locationX>402</locationX>
+        <locationY>674</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>Record</name>
         <dataType>SObject</dataType>
