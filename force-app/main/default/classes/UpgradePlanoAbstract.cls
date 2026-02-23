@@ -126,7 +126,8 @@ global abstract class UpgradePlanoAbstract {
             SBQQ__PricebookEntryId__c = this.parametros.novoPlanoId,
             SBQQ__Product__c = this.novoPlanoUpgrade.Product2Id,
             SBQQ__Quantity__c = this.parametros.quantidadeDiariasUpgrade,
-            SBQQ__Quote__c = this.cotacaoUpgrade.Id
+            SBQQ__Quote__c = this.cotacaoUpgrade.Id,
+            IdVindiItemAssinaturaDesconto__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c
         );
         linhasCotacao.add(linhaProdutoNovo);
 

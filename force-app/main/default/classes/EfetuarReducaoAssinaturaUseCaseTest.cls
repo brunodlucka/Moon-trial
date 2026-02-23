@@ -33,6 +33,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, prod, pbe, 4);
         linhaCotacao.IdVindiItemAssinatura__c = '813381';
+        linhaCotacao.IdVindiItemAssinaturaDesconto__c = '9006279';
         linhaCotacao.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linhaCotacao;
         
@@ -86,7 +87,9 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         Test.stopTest();
 
         SBQQ__Subscription__c subAtualizada = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        SBQQ__QuoteLine__c novaLinha = [SELECT Id, IdVindiItemAssinaturaDesconto__c FROM SBQQ__QuoteLine__c WHERE Id = :subAtualizada.SBQQ__QuoteLine__c LIMIT 1];
 
         System.assert(sub.SBQQ__Quantity__c != subAtualizada.SBQQ__Quantity__c);
+        Assert.areEqual('9006279', novaLinha.IdVindiItemAssinaturaDesconto__c, 'O desconto do cupom deve ser replicado para a nova linha de cotação');
     }	
 }

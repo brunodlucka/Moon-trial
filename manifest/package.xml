@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>UpgradePlanoAbstract</members>
+		<members>UpgradePlanoControllerTest</members>
+		<members>UpgradePlanoCommunityCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Case.Edicao_de_casos_em_uma_fila</members>
-		<name>ValidationRule</name>
-	</types>
-	<version>63.0</version>
+	<version>64.0</version>
 </Package>
