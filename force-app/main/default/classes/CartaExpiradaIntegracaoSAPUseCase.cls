@@ -5,7 +5,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
     List<Id> Ids;
     Log log;
     TokenSAP token;
-    PedidoSAPCallout pedidoSAPCallout;
+    public PedidoSAPCallout pedidoSAPCallout;
 
     public CartaExpiradaIntegracaoSAPUseCase(List<Resgate__c> resgatesCriados) {
         this.resgatesCriados = resgatesCriados;
@@ -71,6 +71,12 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
     }
 
     public PedidoSAPCallout.Pedido criarPedidoVendaSAP(Resgate__c resgate) {
+        PedidoSAPCallout.Pedido pedido = montarPedidoVendaSAP(resgate);
+        return pedidoSAPCallout.criarPedidoVenda(pedido);
+    }
+
+    @TestVisible
+    private PedidoSAPCallout.Pedido montarPedidoVendaSAP(Resgate__c resgate) {
 
         ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
         ParametrosSAP__mdt usagesSAP = ParametrosSAP__mdt.getInstance('Usage');
@@ -85,6 +91,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         pedido.DocDate = String.ValueOf(resgate.CartaDeCredito__r.Data_de_validade__c);
         pedido.NumAtCard = resgate.Name + ' - ' + resgate.CartaDeCredito__r.Name + ' - ' + 'Carta de Crédito Expirada.';
         pedido.U_Mon_Resgate = resgate.Name;
+        pedido.ControlAccount = codeSAP.CartaControlAccount__c;
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
         taxExtension.MainUsage = usage;
@@ -106,7 +113,7 @@ public class CartaExpiradaIntegracaoSAPUseCase implements Queueable, Database.Al
         item.U_AssetCode = resgate.CartaDeCredito__c;
         pedido.DocumentLines.add(item);
 
-        return pedidoSAPCallout.criarPedidoVenda(pedido);
+        return pedido;
     }
 
     public Boolean resgateDeCartaExpirada(Resgate__c resgate){
