@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>CasePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
-		<name>FlexiPage</name>
+		<members>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</members>
+		<name>Flow</name>
 	</types>
-	<types>
-		<members>Case.Edicao_de_casos_em_uma_fila</members>
-		<name>ValidationRule</name>
-	</types>
-	<version>63.0</version>
+	<version>64.0</version>
 </Package>
