@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <decisions>
+        <name>Qual_o_tipo_da_cotacao</name>
+        <label>Qual o tipo da cotação?</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>Obter_contrato_pai</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Outros</defaultConnectorLabel>
+        <rules>
+            <name>Cotacao_de_adesao_ou_renovacao</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Tipo_da_cotacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adesão</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Tipo_da_cotacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Renovação</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_datas_de_vencimento_adesao</targetReference>
+            </connector>
+            <label>Cotação de adesão ou renovação</label>
+        </rules>
+    </decisions>
+    <description>18/05/2022 - Léo Araujo
+Subflow criado para atualizar as datas de vencimento da primeira e última parcelas de um contrato filho.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Data_do_primeiro_vencimento_adesao</name>
+        <dataType>Date</dataType>
+        <expression>{!Data_inicio_do_contrato_filho}</expression>
+    </formulas>
+    <formulas>
+        <name>Data_do_primeiro_vencimento_outros</name>
+        <dataType>Date</dataType>
+        <expression>        IF(
+    ISPICKVAL({!Obter_contrato_pai.Dia_Vencimento__c},&quot;&quot;),
+    IF(
+        (DAY({!Obter_contrato_pai.Data_Inicio__c}) &gt; DAY({!Data_inicio_do_contrato_filho})),
+        DATE(YEAR({!Data_inicio_do_contrato_filho}),MONTH({!Data_inicio_do_contrato_filho}), (MIN(
+    VALUE(TEXT({!Obter_contrato_pai.Dia_Vencimento__c})), {!Data_ultimo_dia_do_mes}))),
+        ADDMONTHS(DATE(YEAR({!Data_inicio_do_contrato_filho}),MONTH({!Data_inicio_do_contrato_filho}),DAY({!Obter_contrato_pai.Data_Inicio__c})), 1)
+        ),
+				IF(
+        VALUE(TEXT({!Obter_contrato_pai.Dia_Vencimento__c})) &gt; DAY({!Data_inicio_do_contrato_filho}), 
+        DATE(YEAR({!Data_inicio_do_contrato_filho}),MONTH({!Data_inicio_do_contrato_filho}), (MIN(
+    VALUE(TEXT({!Obter_contrato_pai.Dia_Vencimento__c})), {!Data_ultimo_dia_do_mes}))),
+        ADDMONTHS(DATE(YEAR({!Data_inicio_do_contrato_filho}),MONTH({!Data_inicio_do_contrato_filho}),VALUE(TEXT({!Obter_contrato_pai.Dia_Vencimento__c}))), 1)
+        )
+				)</expression>
+    </formulas>
+    <formulas>
+        <name>Data_do_ultimo_vencimento_adesao</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!Data_do_primeiro_vencimento_adesao}, 11)</expression>
+    </formulas>
+    <formulas>
+        <name>Data_do_ultimo_vencimento_outros</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!Data_do_primeiro_vencimento_outros}, 11)</expression>
+    </formulas>
+    <formulas>
+        <name>Data_ultimo_dia_do_mes</name>
+        <dataType>Number</dataType>
+        <expression>DAY(
+    ADDMONTHS(
+        DATE(
+            YEAR({!Data_inicio_do_contrato_filho}),
+            MONTH({!Data_inicio_do_contrato_filho}),
+            1
+        ),
+        1
+    ) - 1
+)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Contrato filho - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contrato filho - Subflow - Atualizar datas de vencimento</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Obter_contrato_pai</name>
+        <label>Obter contrato pai</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Atualizar_datas_de_vencimento_outros</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Atualizar_datas_de_vencimento_adesao</name>
+        <label>Atualizar datas de vencimento - adesão</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_do_registro</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Data_do_primeiro_vencimento__c</field>
+            <value>
+                <elementReference>Data_do_primeiro_vencimento_adesao</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_do_ultimo_vencimento__c</field>
+            <value>
+                <elementReference>Data_do_ultimo_vencimento_adesao</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contract</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_datas_de_vencimento_outros</name>
+        <label>Atualizar datas de vencimento - outros</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_do_registro</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Data_do_primeiro_vencimento__c</field>
+            <value>
+                <elementReference>Data_do_primeiro_vencimento_outros</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_do_ultimo_vencimento__c</field>
+            <value>
+                <elementReference>Data_do_ultimo_vencimento_outros</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contract</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Qual_o_tipo_da_cotacao</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Data_inicio_do_contrato_filho</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Id_da_conta</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Id_do_registro</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Tipo_da_cotacao</name>
+        <dataType>Picklist</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>
