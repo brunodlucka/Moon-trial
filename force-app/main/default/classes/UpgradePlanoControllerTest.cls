@@ -25,6 +25,7 @@ public class UpgradePlanoControllerTest {
         insert pbeAtual;
 
         SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbeAtual, 7);
+        quoteLine.IdVindiItemAssinaturaDesconto__c = '9006279';
         insert quoteLine;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -38,6 +39,8 @@ public class UpgradePlanoControllerTest {
 
         oportunidade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
         update oportunidade;
+
+        TestUtils.criarAssunto('Upgrade de Plano', 'AS-0003', 'SAC', true);
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
@@ -80,6 +83,8 @@ public class UpgradePlanoControllerTest {
         parametros.totalCiclos = 12;
         parametros.cicloAtual = 1;
         parametros.mensalidadePlanoUpgrade = 0;
+        parametros.quantidadeDiariasUpgrade = 7;
+        parametros.diariasRestantesContratadasDoPlanoAtual = 7;
 
         RestContext.response = new RestResponse();
 
@@ -89,8 +94,12 @@ public class UpgradePlanoControllerTest {
 
         System.debug(JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
 
+        SBQQ__Quote__c cotacaoUpgrade = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Type__c =: QuotePickListsValues.UPGRADE LIMIT 1];
+        SBQQ__QuoteLine__c linhaPlanoAtualUpgrade = [SELECT Id, IdVindiItemAssinaturaDesconto__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 1 AND SBQQ__Quote__c =: cotacaoUpgrade.Id LIMIT 1];
+
         Assert.areEqual(StatusCode.OK, RestUtil.obterCodigoDeStatusDaRespostaAtual(), 'O código HTTP da resposta deve ser 200 (OK)');
         Assert.areEqual(Blob.valueOf('FECHADO_GANHO'), RestContext.response.responseBody);
+        Assert.areEqual('9006279', linhaPlanoAtualUpgrade.IdVindiItemAssinaturaDesconto__c, 'O desconto do cupom deve ser replicado para a nova linha de cotação');
     }
 
     @isTest

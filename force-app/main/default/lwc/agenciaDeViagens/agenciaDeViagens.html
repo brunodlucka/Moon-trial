@@ -1,0 +1,85 @@
+<template>
+    <div class="conteudos-wrapper">
+        <div class="widget-container" lwc:dom="manual"></div>
+        </br>
+        <div>
+            <h1 class="titulo-direcionamento">{textoDirecionamento}</h1>
+        </div>
+        </br>
+        </br>        
+    </div>
+    
+    </br>
+
+    <div class="conteudos-wrapper-background">
+
+        <div class="title">
+            <h1>{textoVivaDestino}</h1>
+        </div>
+
+        </br> 
+
+        <div class="icons-container">
+
+            <div class="icon-item">
+                <img src={iconeAviao} alt="Avião" class="icon-svg" />
+                <h1 class="icon-title">{tituloPassagens}</h1>
+                <p class="icon-text">{textoPassagens}</p>
+            </div>
+
+            <div class="icon-item">
+                <img src={iconeCarro} alt="Aluguel de Carro" class="icon-svg" />
+                <h1 class="icon-title">{tituloAluguel}</h1>
+                <p class="icon-text">{textoAluguel}</p>
+            </div>
+
+            <div class="icon-item">
+                <img src={iconeSeguro} alt="Seguro Viagem" class="icon-svg" />
+                <h1 class="icon-title">{tituloSeguro}</h1>
+                <p class="icon-text">{textoSeguro}</p>
+            </div>
+
+        </div>
+
+        </br>
+        <div class = "div-roteiro">
+            <h1 class="title">{tituloRoteiro}</h1>
+            <p class="info-text">{textoRoteiro}</p>
+        </div>
+        </br>
+
+        <div class="icons-container">
+
+            <div class="icon-item">
+                <img src={iconeTransfer} alt="Transfer" class="icon-svg" />
+                <h1 class="icon-title">{tituloTransfer}</h1>
+                <p class="icon-text">{textoTransfer}</p>
+            </div>
+
+            <div class="icon-item">
+                <img src={iconePasseios} alt="Passeios" class="icon-svg" />
+                <h1 class="icon-title">{tituloPasseios}</h1>
+                <p class="icon-text">{textoPasseios}</p>
+            </div>
+
+            <div class="icon-item">
+                <img src={iconeCruzeiro} alt="Cruzeiro" class="icon-svg" />
+                <h1 class="icon-title">{tituloCruzeiros}</h1>
+                <p class="icon-text">{textoCruzeiros}</p>
+            </div>
+
+        </div>
+        </br></br>
+
+        <div class = "div-roteiro">
+            <lightning-button
+                variant="brand"
+                label={textoFaleComEspecialista}
+                class="custom-brand-button"
+                onclick={handleClick}>
+            </lightning-button>
+        </div>
+    </div>
+    
+
+</template>

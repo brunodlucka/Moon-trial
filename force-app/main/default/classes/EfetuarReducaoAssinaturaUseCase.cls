@@ -310,6 +310,7 @@ public class EfetuarReducaoAssinaturaUseCase {
             linha.SBQQ__Product__c = sub.SBQQ__ProductId__c;
             linha.SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclos;
             linha.IdVindiItemAssinatura__c = sub.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+            linha.IdVindiItemAssinaturaDesconto__c = sub.SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c;
             linha.DocEntry__c = sub.SBQQ__QuoteLine__r.DocEntry__c;
             linha.DocNum__c = sub.SBQQ__QuoteLine__r.DocNum__c;
             linha.TransNum__c = sub.SBQQ__QuoteLine__r.TransNum__c;

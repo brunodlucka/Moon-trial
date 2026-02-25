@@ -1,12 +1,66 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>UpgradePlanoAbstract</members>
+		<members>UpgradePlanoControllerTest</members>
+		<members>UpgradePlanoCommunityCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</members>
-		<name>Flow</name>
+		<members>OnerTravel</members>
+		<members>OnerTravelAPI</members>
+		<members>OnerTravelServerlessAPI</members>
+		<name>CspTrustedSite</name>
+	</types>
+	<types>
+		<members>AgenciaViagemFaleComEspecialista</members>
+		<members>AgenciaViagemTextoAluguel</members>
+		<members>AgenciaViagemTextoCruzeiros</members>
+		<members>AgenciaViagemTextoDirecionamento</members>
+		<members>AgenciaViagemTextoPassagens</members>
+		<members>AgenciaViagemTextoPasseios</members>
+		<members>AgenciaViagemTextoRoteiro</members>
+		<members>AgenciaViagemTextoSeguro</members>
+		<members>AgenciaViagemTextoTransfer</members>
+		<members>AgenciaViagemTextoVoo</members>
+		<members>AgenciaViagemTitulo</members>
+		<members>AgenciaViagemTituloAluguel</members>
+		<members>AgenciaViagemTituloCruzeiros</members>
+		<members>AgenciaViagemTituloPassagens</members>
+		<members>AgenciaViagemTituloPasseios</members>
+		<members>AgenciaViagemTituloRoteiro</members>
+		<members>AgenciaViagemTituloSeguro</members>
+		<members>AgenciaViagemTituloTransfer</members>
+		<members>AgenciaViagemURLWhatsAgencia</members>
+		<members>AgenciaViagemVivaDestino</members>
+		<members>OnerTravelCSS</members>
+		<members>OnerTravelJS</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>agenciaDeViagens</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>IconeAviaoSVG</members>
+		<members>IconeCarroSVG</members>
+		<members>IconeCruzeiroSVG</members>
+		<members>IconePasseiosSVG</members>
+		<members>IconeSeguroSVG</members>
+		<members>IconeTransferSVG</members>
+		<name>StaticResource</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c.ExclusivoParaPet__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
 	</types>
 	<version>64.0</version>
 </Package>
