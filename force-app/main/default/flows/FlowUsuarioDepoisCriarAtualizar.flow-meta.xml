@@ -8,7 +8,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>FezPrimeiroLogin</targetReference>
+            <targetReference>EhPrimeiroLogin</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -25,14 +25,14 @@
         </rules>
     </decisions>
     <decisions>
-        <name>FezPrimeiroLogin</name>
-        <label>Fez primeiro login?</label>
+        <name>EhPrimeiroLogin</name>
+        <label>É primeiro login?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>SimFezLogin</name>
-            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditionLogic>1 AND (2 OR 3) AND 4</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.LastLoginDate</leftValueReference>
                 <operator>IsNull</operator>
@@ -41,17 +41,24 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.Profile.Name</leftValueReference>
+                <leftValueReference>$Record.LicencaDeUsuario__c</leftValueReference>
                 <operator>Contains</operator>
                 <rightValue>
                     <stringValue>Comunidade</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>$Record.Profile.Name</leftValueReference>
+                <leftValueReference>$Record.LicencaDeUsuario__c</leftValueReference>
                 <operator>Contains</operator>
                 <rightValue>
                     <stringValue>Community</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.LicencaDeUsuario__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>

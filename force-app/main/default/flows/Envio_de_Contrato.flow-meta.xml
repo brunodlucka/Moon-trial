@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>EnviaEmailGuiaBoasVindas</name>
-        <label>Envia email guia boas vindas</label>
-        <locationX>138</locationX>
-        <locationY>566</locationY>
+        <name>EnviaEmailBoasVindas</name>
+        <label>Envia email boas vindas</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <connector>
             <targetReference>criarEnviarPDFContrato</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>LogErroAoEnviarEmail</targetReference>
-        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>senderType</name>
@@ -40,9 +37,6 @@
         </inputParameters>
         <inputParameters>
             <name>attachmentId</name>
-            <value>
-                <stringValue>06889000005uushAAA</stringValue>
-            </value>
         </inputParameters>
         <inputParameters>
             <name>recipientId</name>
@@ -66,12 +60,12 @@
     <decisions>
         <name>decisaoEnviarPDFContrato</name>
         <label>Enviar PDF do contrato?</label>
-        <locationX>358</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>sim_decisaoEnviarPDFContrato</name>
-            <conditionLogic>(1 AND 3) OR 2</conditionLogic>
+            <conditionLogic>(3 AND (1 OR 4)) OR 2</conditionLogic>
             <conditions>
                 <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -93,39 +87,21 @@
                     <stringValue>CPF</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reativação</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
-                <targetReference>EhAdesao</targetReference>
+                <targetReference>ObterEmailTemplate</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <decisions>
-        <name>EhAdesao</name>
-        <label>É Adesão?</label>
-        <locationX>50</locationX>
-        <locationY>242</locationY>
-        <defaultConnector>
-            <targetReference>ObterEmailTemplate</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Sim</defaultConnectorLabel>
-        <rules>
-            <name>NaoEhAdesao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Adesão</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>criarEnviarPDFContrato</targetReference>
-            </connector>
-            <label>Não</label>
-        </rules>
-    </decisions>
     <description>18/02/2026 - Otavio Passarelli:
-Inclusão de disparo de e-mail para envio do guia de boas vindas junto com o PDF do contrato [US 10919].
+Inclusão de e-mail de Boas Vindas e oportunidades de Reativação para envio do PDF do contrato [US 10919].
 
 26/07/24 - Otavio Passarelli:
 Atualização na condição de envio do e-mail para que quando a venda for do tipo Adesão e feita para um CNPJ, não deve ser disparado o e-mail de contrato, apenas CPFs devem receber o contrato.
@@ -158,7 +134,7 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
         <name>criarEnviarPDFContrato</name>
         <label>Enviar PDF do contrato</label>
         <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationY>566</locationY>
         <inputAssignments>
             <field>SDOC__Doclist__c</field>
             <value>
@@ -195,11 +171,11 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
     <recordLookups>
         <name>ObterContato</name>
         <label>Obter Contato</label>
-        <locationX>138</locationX>
-        <locationY>458</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>EnviaEmailGuiaBoasVindas</targetReference>
+            <targetReference>EnviaEmailBoasVindas</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -216,8 +192,8 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
     <recordLookups>
         <name>ObterEmailTemplate</name>
         <label>Obter Email Template</label>
-        <locationX>138</locationX>
-        <locationY>350</locationY>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ObterContato</targetReference>
@@ -243,38 +219,13 @@ Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e env
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>232</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoEnviarPDFContrato</targetReference>
         </connector>
     </start>
     <status>Active</status>
-    <subflows>
-        <name>LogErroAoEnviarEmail</name>
-        <label>Log - Erro ao enviar email</label>
-        <locationX>402</locationX>
-        <locationY>674</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>Record.Account.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>NomeFlow</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
     <variables>
         <name>Record</name>
         <dataType>SObject</dataType>
