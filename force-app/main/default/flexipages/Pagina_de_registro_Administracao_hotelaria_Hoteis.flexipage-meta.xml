@@ -281,6 +281,16 @@
                 <identifier>RecordLinkDoSiteDoEmpreendimento_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ExclusivoParaPet__c</fieldItem>
+                <identifier>RecordExclusivoParaPet_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-5ba020c7-61c7-4698-b4f4-8f830c25ffeb</name>
         <type>Facet</type>
     </flexiPageRegions>

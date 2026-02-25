@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CartaExpiradaIntegracaoSAPUseCase</members>
-		<members>CartaExpiradaIntegracaoSAPUseCaseTest</members>
+		<members>Administracao_Hotelaria__c.ExclusivoParaPet__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>64.0</version>
