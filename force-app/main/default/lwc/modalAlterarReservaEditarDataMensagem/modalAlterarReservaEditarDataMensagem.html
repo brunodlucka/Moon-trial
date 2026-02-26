@@ -2,8 +2,8 @@
     <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open" >
         <div class="slds-modal__container">
             <template if:true={showCloseButton}>
-                <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick} label="Fechar" >
-                    <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" label="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+                <button class="slds-button slds-button_icon slds-modal__close btn-fechar-branco" onclick={closeModalOnclick} label="Fechar" >
+                    <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" label="Fechar"></lightning-icon>
                     <span class="slds-assistive-text" label="Fechar">Fechar e cancelar</span>
                 </button> 
             </template>
@@ -48,27 +48,13 @@
                         </template>
 
                         <br /><br />
-                        <lightning-button 
-                            class="slds-var-m-left_x-small"
-                            variant="destructive" 
-                            data-id="mostrarSelecionarData"
-                            label="FECHAR" 
-                            title="FECHAR" 
-                            onclick={refreshPageOnClick} >
-                        </lightning-button>
+                        <!-- Botão FECHAR removido conforme solicitação de layout -->
                     </template>
 
                     <template if:true={erro}>
                         <h3 class="title">{erro}</h3>
                         <br />
-                        <lightning-button 
-                            class="slds-var-m-left_x-small"
-                            variant="destructive" 
-                            data-id="mostrarSelecionarData"
-                            label="FECHAR" 
-                            title="FECHAR" 
-                            onclick={closeModalOnclick} >
-                        </lightning-button>
+                        <!-- Botão FECHAR removido conforme solicitação de layout -->
                     </template>
                 </div>
             </div>
