@@ -14,7 +14,7 @@
         <template if:true={deveRenderizarSurvey}>
             <div>
                 <template for:each={questions} for:item="question">
-                    <div key={question.Id} style="margin: 1rem 0">
+                    <div key={question.Id} style="margin: 1rem 0; text-align: center;">
                         <label>
                             {question.Question__c}
                             <template if:true={question.required}>
@@ -24,9 +24,11 @@
                         <div
                             style="
                                 display: flex;
-                                justify-content: space-between;
+                                justify-content: center;
+                                gap: 1rem;
                                 align-items: center;
                                 margin-top: 0.5rem;
+                                flex-wrap: wrap;
                             "
                         >
                             <template

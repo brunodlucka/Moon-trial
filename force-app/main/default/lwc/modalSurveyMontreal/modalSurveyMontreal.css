@@ -15,10 +15,6 @@
     flex: 1;
 }
 
-.backGroundFooter {
-    --slds-c-modal-footer-color-background: #f3f3f3;
-}
-
 .backGroundHeader {
     --slds-c-modal-header-color-background: #ba0517;
     --slds-c-modal-header-text-color: white;

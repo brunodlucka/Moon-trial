@@ -6,7 +6,7 @@
  */
 import { LightningElement, track, api } from 'lwc';
 
-import ModalMontreal from "c/modalMontreal";
+import ModalSurveyMontreal from "c/modalSurveyMontreal";
 
 import labelModalCancelarQuartoModalMontrealCabecalho from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealCabecalho';
 import labelModalCancelarQuartoModalMontrealBotaoCancelar from'@salesforce/label/c.labelModalCancelarQuartoModalMontrealBotaoCancelar';
@@ -25,6 +25,7 @@ import telaDeDetalhesDaReservaHospedes from '@salesforce/label/c.telaDeDetalhesD
 import telaDeDetalhesDaReservaNome from '@salesforce/label/c.telaDeDetalhesDaReservaNome';
 
 import cancelarQuartoOmnibees from '@salesforce/apex/CancelarQuartoOmnibeesController.cancelarQuartoOmnibees';
+import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
 
 export default class ModalCancelarQuarto extends LightningElement {
 
@@ -94,7 +95,7 @@ export default class ModalCancelarQuarto extends LightningElement {
             this.exibirMensagemDeAvisoParaSelecionarUmQuarto();
             return false;
         } else {
-            await ModalMontreal.open({
+            await ModalSurveyMontreal.open({
                 title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
                 label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
                 content: this.mensagens.msgModalCancelarQuartoConfirmarCancelamento,
@@ -148,7 +149,7 @@ export default class ModalCancelarQuarto extends LightningElement {
     }
 
     async exibirMensagemDeAvisoParaSelecionarUmQuarto() {
-        await ModalMontreal.open({
+        await ModalSurveyMontreal.open({
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoSelecionarPeloMenosUmQuarto,
@@ -159,7 +160,7 @@ export default class ModalCancelarQuarto extends LightningElement {
     }
 
     async exibirMensagemDeErroNoCancelamentoDeQuarto() {
-        await ModalMontreal.open({
+        await ModalSurveyMontreal.open({
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoErroNoCancelamento,
@@ -172,13 +173,31 @@ export default class ModalCancelarQuarto extends LightningElement {
     }
 
     async exibirMensagemDeSucessoNoCancelamentoDeQuarto() {
-        await ModalMontreal.open({
+        let caseId = this.resgate?.Caso__c;
+        let protocolId = null;
+
+        try {
+            const results = await obterDadosDoCaso({ 
+                resgateId: this.resgate?.Id, 
+                assuntoIdExterno: 'AS-0107' 
+            });
+            if (results) {
+                caseId = results.caseId || caseId;
+                protocolId = results.protocolId;
+            }
+        } catch (error) {
+            console.error('Erro ao buscar dados do caso para a pesquisa:', error);
+        }
+
+        await ModalSurveyMontreal.open({
             title: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             label: this.labels.labelModalCancelarQuartoModalMontrealCabecalho,
             content: this.mensagens.msgModalCancelarQuartoSucessoNoCancelamento.replace('{0}', this.resgate.Numero_da_reserva__c),
-            okLabel: this.labels.labelModalAlterarReservaFechar,
             variant: 'success',
-            size: 'small'
+            size: 'small',
+            resgateId: this.resgate?.Id,
+            caseId: caseId,
+            protocolId: protocolId
         }).then(() => {
             this.closeModalAndRefresh();
         });

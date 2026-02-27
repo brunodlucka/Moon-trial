@@ -127,6 +127,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
 
     preencherMensagemFinal(result) {
         this.msgAlteracao = null;
+        this.showCloseButton = true;
 
         if (result.msgErro) {
             this.erro = result.msgErro;

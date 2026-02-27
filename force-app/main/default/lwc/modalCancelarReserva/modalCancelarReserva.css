@@ -54,3 +54,17 @@
 .slds-spinner--large .slds-spinner-text {
     transform: translate(-26%, -50%) rotate(-90deg);
 }
+
+.btn-fechar-branco {
+    background-color: white !important;
+    border-radius: 4px !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.btn-fechar-branco lightning-icon {
+    --sds-c-icon-color-foreground-default: #706e6b !important;
+}
