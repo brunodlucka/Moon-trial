@@ -23,14 +23,11 @@
                 ></c-survey-community>
             </div>
         </template>
+        
+        <template if:true={okLabel}>
+            <div class="flexRodape slds-m-top_large">
+                <button class="slds-button slds-button_destructive" onclick={handleOkay}>{okLabel}</button>    
+            </div>
+        </template>
     </lightning-modal-body>
-    <lightning-modal-footer class="backGroundFooter">
-        <div class="flexRodape">
-            <template if:true={okLabel}>
-                <div>
-                    <button class="slds-button slds-button_destructive" onclick={handleOkay}>{okLabel}</button>    
-                </div>
-            </template>
-        </div>
-    </lightning-modal-footer>    
 </template>
