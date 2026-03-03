@@ -50,7 +50,8 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__r.CotacaoFutura__c,
                         CiclosDePagamento__c,
                         SBQQ__Number__c,
-                        SBQQ__Product__r.Name
+                        SBQQ__Product__r.Name,
+                        SBQQ__Quote__r.SBQQ__TotalCustomerDiscountAmount__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }
