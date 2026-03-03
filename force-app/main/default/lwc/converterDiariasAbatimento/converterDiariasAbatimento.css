@@ -1,0 +1,147 @@
+.button_decrement {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: .50rem;
+}
+
+.button_increment {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: .50rem;
+}
+
+.margem-botao {
+    padding-left: 2px;
+    padding-right: 2px;
+    width: 110px;
+}
+
+.margem-assinatura {
+    padding-left: 16px;
+}
+
+.margem-valor {
+    padding-right: 16px;
+    width: 16%;
+}
+
+.tamanho-fonte {
+    font-size: 12px;
+}
+
+.custom-modal {
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 500px;
+    width: 95%;
+    animation: fadeScaleIn 0.25s ease-out;
+}
+
+@keyframes fadeScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.custom-header {
+    background: linear-gradient(135deg, #E62638 0%, #b71c2a 100%);
+    color: white;
+    text-align: center;
+    padding: 1.8rem;
+    border-bottom: none;
+}
+
+.title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.custom-body {
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #2e2e2e;
+}
+
+.message {
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.custom-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid #f2f2f2;
+}
+
+.confirm-button {
+    background: linear-gradient(135deg, #E62638 0%, #b71c2a 100%);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(230, 38, 56, 0.3);
+}
+
+.confirm-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(230, 38, 56, 0.4);
+}
+
+.cancel-button {
+    background-color: white;
+    color: #E62638;
+    border: 2px solid #E62638;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.cancel-button:hover:not(:disabled) {
+    background-color: #fff5f6;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spinner-container {
+    margin-top: 1.5rem;
+}
+
+.loading-text {
+    margin-top: 0.8rem;
+    color: #E62638;
+    font-weight: 600;
+}
+
+.backdrop-custom {
+    backdrop-filter: blur(6px);
+}
+
+@media (max-width: 480px) {
+    .custom-footer {
+        flex-direction: column;
+    }
+
+    .confirm-button,
+    .cancel-button {
+        width: 100%;
+    }
+}

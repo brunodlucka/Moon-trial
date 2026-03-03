@@ -1,12 +1,52 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValuesTest</members>
+		<members>AbatimentoFaturasInadimplentesController</members>
+		<members>AbatimentoFaturasInadimplentesTest</members>
+		<members>AbatimentoFaturasIntegracaoSAPUseCase</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CobrancaVindiCallout</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ConverterDiariasController</members>
+		<members>ConverterDiariasControllerTest</members>
+		<members>ConverterDiariasUseCase</members>
+		<members>ConverterDiariasUseCaseTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>ReconciliacaoSAPCallOut</members>
+		<members>ReconciliacaoSAPCallOutTest</members>
+		<members>ResgateDeCreditoRepository</members>
+		<members>ResgateDeCreditoRepositoryTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.Regra de Atribuição de Casos Montreal</members>
-		<name>AssignmentRule</name>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<members>Resgate_de_Credito__c.DetalhesMovimentoFinanceiroVindi__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaUtilizadaParaAbatimento__c</members>
+		<name>CustomField</name>
 	</types>
-	<version>65.0</version>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoScreenFlowAbatimentoFaturasInadimplentes</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>converterDiariasAbatimento</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Case.AbaterFaturas</members>
+		<name>QuickAction</name>
+	</types>
+	<version>63.0</version>
 </Package>

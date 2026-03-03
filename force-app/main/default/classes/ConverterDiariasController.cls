@@ -5,6 +5,10 @@
  ************* utilizando um record type diferente no objeto de Resgate
  * @Data: 19/01/2022
  */
+/**
+ * Classe incrementada para ser utilizada no processo de conversão para abatimento de Diarias (LWC 'converterDiariasAbatimento' chamado pelo Flow 'Caso - Screen Flow - Abatimento de Faturas Inadimplentes')
+ * @Data: 19/02/2026
+ */
 
 public with sharing class ConverterDiariasController {
 
@@ -15,6 +19,26 @@ public with sharing class ConverterDiariasController {
         } catch (Exception e) {
             new Log().excecao(e);
             return new ConverterDiariasUseCase.DetalhesAssinaturaDTO();
+        }
+    }
+
+    @AuraEnabled
+    public static ConverterDiariasUseCase.DetalhesAssinaturaDTO consultarAssinaturasRenovadas(String resgateId) {
+        try {
+            return new ConverterDiariasUseCase().setBuscarApenasRenovadas().consultarAssinaturas(resgateId);
+        } catch (Exception e) {
+            new Log().excecao(e);
+            return new ConverterDiariasUseCase.DetalhesAssinaturaDTO();
+        }
+    }
+
+    @AuraEnabled
+    public static String realizarAbatimentoDeFaturasEmAberto(ConverterDiariasUseCase.DetalhesAssinaturaDTO detalhesAssinaturaDTO, String resgateId, String casoId) {
+        try {
+            return new ConverterDiariasUseCase().realizarAbatimentoDeFaturasEmAberto(detalhesAssinaturaDTO, resgateId, casoId);
+        } catch (Exception e) {
+            new Log().excecao(e);
+            return resgateId;
         }
     }
 

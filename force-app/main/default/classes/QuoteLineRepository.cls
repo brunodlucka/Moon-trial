@@ -184,4 +184,16 @@ public class QuoteLineRepository extends AbstractRepository {
             FROM SBQQ__QuoteLine__c
             WHERE IdVindiItemAssinatura__c != null AND DocEntry__c != null AND TransNum__c != null AND SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c = :vindiId];
     }
+
+    public List<SBQQ__QuoteLine__c> obterPorIdVindiItemAssinatura(Set<String> idVindiItemAssinatura) {
+
+        return [SELECT Id,
+                       IdVindiItemAssinatura__c,
+                       DocEntry__c,  
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c
+            FROM SBQQ__QuoteLine__c
+            WHERE IdVindiItemAssinatura__c IN :idVindiItemAssinatura AND DocEntry__c != null];
+
+    }
 }

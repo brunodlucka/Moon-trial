@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DetalhesMovimentoFinanceiroVindi__c</fullName>
+    <description>Campo de rastreio para salvar o JSON com detalhes do Movimento Financeiro lançado na Vindi.</description>
+    <label>Detalhes Movimento Financeiro Vindi</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

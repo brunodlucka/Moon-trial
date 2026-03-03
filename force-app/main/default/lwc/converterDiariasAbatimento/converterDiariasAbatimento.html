@@ -1,0 +1,159 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <div>
+        <lightning-quick-action-panel label="Converter Diárias" header="Converter Diárias" >
+            <div class="slds-p-around_medium slds-scrollable">
+
+                <div if:true={loadSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+                    <lightning-spinner variant="brand" size="small"></lightning-spinner>
+                </div>
+
+                <div if:true={carregouDados}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                        <thead  class="tamanho-fonte">
+                            <tr class="slds-line-height_reset">
+                                <th class="slds-text-align_center slds-is-sortable margem-assinatura">Assinatura</th>
+                                <th class="slds-text-align_center slds-is-sortable" >Nome do Produto</th>
+                                <th class="slds-text-align_center slds-is-sortable" >Período</th>
+                                <th class="slds-text-align_center slds-is-sortable" style="width: 13%;" >Valor <br> por Diária</th>
+                                <th class="slds-text-align_center slds-is-sortable" >Diárias <br> Disponíveis</th>
+                                <th class="slds-text-align_center slds-is-sortable" style="width: 16%;">A Utilizar:</th>
+                                <th class="slds-text-align_center slds-is-sortable margem-valor">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tamanho-fonte">
+                            <template for:each={detalhesAssinaturaDTO.assinaturasDTO} for:item="assinaturaDTO">
+                                <tr class="slds-hint-parent" key={assinaturaDTO.id}>
+                                    <td class="margem-assinatura">
+                                        <div class="slds-align_absolute-center">{assinaturaDTO.nomeAssinatura}</div>
+                                    </td>
+                                    <td >
+                                        <div class="slds-align_absolute-center">{assinaturaDTO.nomeProduto}</div>
+                                    </td>
+                                    <td >
+                                        <div class="slds-align_absolute-center">{assinaturaDTO.dataInicial} a {assinaturaDTO.dataFinal}</div>
+                                    </td>
+                                    <td >
+                                        <div class="slds-align_absolute-center">{assinaturaDTO.valorUnitarioEmString}</div>
+                                    </td>
+                                    <td >
+                                        <div class="slds-align_absolute-center">{assinaturaDTO.diariasDisponiveis}</div>
+                                    </td>
+                                    <td  style="width: 18%;">
+                                        <div class="slds-align_absolute-center">
+                                            <div class="slds-form-element">
+                                                <div class="slds-form-element__control " >
+                                                    <button class="slds-button slds-button_icon slds-button_icon-small button_decrement" 
+                                                            title="Decrementar contador" 
+                                                            onclick={handleDecrement}
+                                                            name = 'decrementar'>
+                                                        <lightning-icon icon-name="utility:ban" 
+                                                                        alternative-text="Decrementar contador" 
+                                                                        title="Decrementar contador" 
+                                                                        size="small" 
+                                                                        variant="error"
+                                                                        data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
+                                                                        data-id={assinaturaDTO.id}></lightning-icon>
+                                                    <span class="slds-assistive-text ">Decrementar contador</span> 
+                                                    </button>
+                                                    <div>
+                                                        <input type="number" 
+                                                        readonly class="slds-input slds-input_counter margem-botao" 
+                                                        value={assinaturaDTO.diariasAUtilizar}/>
+                                                    </div>
+                                                    <button class="slds-button slds-button_icon slds-button_icon-small button_increment " 
+                                                            title="Incrementar contador" 
+                                                            onclick={handleIncrement}
+                                                            name = 'incrementar'>
+                                                            <lightning-icon icon-name="utility:new" 
+                                                                        alternative-text="Incrementar contador" 
+                                                                        title="Incrementar contador" 
+                                                                        size="small" 
+                                                                        variant="success"
+                                                                        data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
+                                                                        data-id={assinaturaDTO.id}></lightning-icon>
+                                                    <span class="slds-assistive-text ">Incrementar contador</span> 
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td data-id={assinaturaDTO.id}>
+                                        <div class="slds-align_absolute-center" style="width: 90px;" >{assinaturaDTO.valorCreditoEmString}</div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            <p style="margin-right: 45px;"> 
+                                <br> <b>Valor Total: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{detalhesAssinaturaDTO.valorCreditoTotalEmString}</b>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div slot="footer">
+                <lightning-button variant="brand" label="Confirmar Abatimento" name='confirmarAbatimento' onclick={confirmarClick}></lightning-button>
+            </div>
+        </lightning-quick-action-panel>
+    </div>
+
+    <template if:true={abrirModalConfirmacao}>
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-modal="true"
+                 class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container custom-modal animated">
+
+                <header class="slds-modal__header custom-header">
+                    <h2 class="title">
+                        Confirmação
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content custom-body">
+                    
+                    <p class="message">
+                        Ao prosseguir, o <strong>Processo de Abatimento</strong> será iniciado.
+                        Esta ação não poderá ser desfeita.
+                    </p>
+
+                    <template if:true={isLoading}>
+                        <div class="spinner-container">
+                            <lightning-spinner 
+                                alternative-text="Processando"
+                                size="medium">
+                            </lightning-spinner>
+                            <p class="loading-text">
+                                Processando...
+                            </p>
+                        </div>
+                    </template>
+
+                </div>
+
+                <footer class="slds-modal__footer custom-footer">
+
+                    <button class="cancel-button"
+                            onclick={handleCancel}
+                            disabled={isLoading}>
+                        Cancelar
+                    </button>
+
+                    <button class="confirm-button"
+                            onclick={handleConfirm}
+                            disabled={isLoading}>
+                        Desejo prosseguir
+                    </button>
+
+                </footer>
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open backdrop-custom"></div>
+    </template>
+
+</template>

@@ -91,6 +91,22 @@ public class CobrancaVindiCallout extends BaseCallOut {
         return chargeResponse;
     }
 
+    public Boolean cancelarCobranca(String idCobranca) {
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CancelarCobrancaVindi')
+            .addPath(idCobranca)
+            .send();
+
+        if(erroServico())
+            throw new CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        return sucesso();
+    }
+
     public static String formatarData(Date data) {
         String dia = String.valueOf(data.day()).leftPad(2, '0');
         String mes = String.valueOf(data.month()).leftPad(2, '0');
@@ -130,7 +146,7 @@ public class CobrancaVindiCallout extends BaseCallOut {
         }
 
         this.log.add(montador.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-
+        
         ChargeResponse respostaDeCobranca = (ChargeResponse) JSON.deserialize(
             response.getBody(),
             ChargeResponse.class

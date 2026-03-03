@@ -86,6 +86,8 @@ public class ConverterDiariasControllerTest {
         request2.TimeOut__c = 20000;
         request2.Named_Credential__c = 'Vindi';
         insert request2;
+
+        insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
     }
 
     @isTest
@@ -99,6 +101,33 @@ public class ConverterDiariasControllerTest {
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasDisponiveis == 7, 'Diarias disponíveis deveria ser 7');
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorCredito == 0.00, 'Valor crédito deveria ser 0.00');
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorUnitario == 161.37, 'Valor unitário deveria ser 161.37');
+
+        ConverterDiariasUseCase.DetalhesAssinaturaDTO detalhesAssinaturaDTORenovadas =  ConverterDiariasController.consultarAssinaturasRenovadas(resgate.Id);
+    }
+
+    @isTest
+    public static void realizarAbatimentoDeFaturasEmAbertoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+
+        ConverterDiariasUseCase.DetalhesAssinaturaDTO detalhesAssinaturaDTO = ConverterDiariasController.consultarAssinaturas(resgate.Id);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasAUtilizar == 0, 'Diarias a utilizar deveria ser 0');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasDisponiveis == 7, 'Diarias disponíveis deveria ser 7');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorCredito == 0.00, 'Valor crédito deveria ser 0.00');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorUnitario == 161.37, 'Valor unitário deveria ser 161.37');
+
+        Test.startTest();
+            detalhesAssinaturaDTO.valorCreditoTotal = 777.77;
+            ConverterDiariasController.realizarAbatimentoDeFaturasEmAberto(detalhesAssinaturaDTO, resgate.Id, caso.Id);
+        Test.stopTest();
+        
     }
 
     @isTest
