@@ -37,6 +37,8 @@ public with sharing class ConverterDiariasController {
         try {
             return new ConverterDiariasUseCase().realizarAbatimentoDeFaturasEmAberto(detalhesAssinaturaDTO, resgateId, casoId);
         } catch (Exception e) {
+            System.debug('[DEBUG CATCH] -> ' + e.getMessage());
+            System.debug('[DEBUG CATCH] -> ' + e.getStackTraceString());
             new Log().excecao(e);
             return resgateId;
         }

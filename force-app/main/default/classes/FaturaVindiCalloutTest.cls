@@ -45,6 +45,15 @@ public class FaturaVindiCalloutTest {
         insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFatura();
         insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFaturaNoPeriodo();
         insert FaturaVindiCalloutFixtures.criarParametroDeDeletarFatura();
+
+        Request_Parameters__c request4 = new Request_Parameters__c();
+        request4.Name = 'CriaMovimentoFinanceiroVindi';
+        request4.Endpoint__c = '/movements';
+        request4.Content_Type__c = 'Application/json';
+        request4.Method__c = 'POST';
+        request4.TimeOut__c = 20000;
+        request4.Named_Credential__c = 'Vindi';
+        insert request4;
     }
 
     @isTest
@@ -212,6 +221,23 @@ public class FaturaVindiCalloutTest {
     }
 
     @isTest
+    public static void abaterFaturaTest() {
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        mock.setHeader('Total', '2');
+        mock.setHeader('Per-Page', '1');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+            FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+            FaturaVindiCallout.MovementResponse movementResponse = faturaVindiCallout.abaterFatura('698416', 100.48, 'Teste Abatimento');
+        Test.stopTest();
+
+    }
+
+    @isTest
     public static void consultarPeloIdDoClienteTest() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetBillsResource');
@@ -292,12 +318,24 @@ public class FaturaVindiCalloutTest {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
-        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasEmAbertoPorAssinatura('566857');
-        faturaVindiCallOut.salvarLogs();
+            FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+            FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasEmAbertoPorAssinatura('566857');
+            faturaVindiCallOut.salvarLogs();
         Test.stopTest();
 
         System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+    }
+
+    @isTest
+    public static void preencherFaturasPagasTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+            Map<String, Integer> faturasPagas = FaturaVindiCallout.preencherFaturasPagas('566857', new Log());
+        Test.stopTest();
     }
 
     @isTest

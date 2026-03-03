@@ -252,13 +252,12 @@ public class ConverterDiariasUseCase {
 
             if(resgatesDeCreditoParaCriar.size() > 0) resgateCreditoRepo.cadastrar(resgatesDeCreditoParaCriar);
 
+            atualizarAtivosConvertidos(resgateId);
+
             AbatimentoFaturasIntegracaoSAPUseCase.AbatimentoFaturasDTO abatimentoFaturasDTO = new AbatimentoFaturasIntegracaoSAPUseCase.AbatimentoFaturasDTO();
             abatimentoFaturasDTO.resgateId = resgateId;
-            abatimentoFaturasDTO.billIdMovementMap = billIdMovementMap;
-            abatimentoFaturasDTO.billResponse = billResponse;
             abatimentoFaturasDTO.cartaCredito = cartaCredito;
             abatimentoFaturasDTO.productIdDetalhesAbatimentoMap = productIdDetalhesAbatimentoMap;
-            abatimentoFaturasDTO.linhaResgateCreditoMap = linhaResgateCreditoMap;
 
             AbatimentoFaturasIntegracaoSAPUseCase integracaoSAPUseCase = new AbatimentoFaturasIntegracaoSAPUseCase();
             integracaoSAPUseCase.enfileirarIntegracao(abatimentoFaturasDTO);        
@@ -267,6 +266,18 @@ public class ConverterDiariasUseCase {
 
         return cartaCredito.Id;
         
+    }
+
+    private void atualizarAtivosConvertidos(String resgateId){
+        List<Asset> ativos = assetRepo.obterAtivosVinculadosAoResgate(resgateId);
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+        for (Asset ativo : ativos) {
+            Asset ativoParaAtualizar = new Asset();
+            ativoParaAtualizar.Id = ativo.Id;
+            ativoParaAtualizar.Status = AssetPickListsValues.CONVERTIDO;
+            ativosParaAtualizar.add(ativoParaAtualizar);
+        }
+        assetRepo.atualizar(ativosParaAtualizar);
     }
 
     public Map<String, SBQQ__Subscription__c> montarMapVindiItemAssinatura(List<SBQQ__Subscription__c> assinaturas){

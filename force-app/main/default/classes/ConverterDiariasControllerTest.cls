@@ -87,6 +87,24 @@ public class ConverterDiariasControllerTest {
         request2.Named_Credential__c = 'Vindi';
         insert request2;
 
+        Request_Parameters__c request3 = new Request_Parameters__c();
+        request3.Name = 'CancelarCobrancaVindi';
+        request3.Endpoint__c = '/charges/';
+        request3.Content_Type__c = 'Application/json';
+        request3.Method__c = 'DELETE';
+        request3.TimeOut__c = 20000;
+        request3.Named_Credential__c = 'Vindi';
+        insert request3;
+
+        Request_Parameters__c request4 = new Request_Parameters__c();
+        request4.Name = 'CriaMovimentoFinanceiroVindi';
+        request4.Endpoint__c = '/movements';
+        request4.Content_Type__c = 'Application/json';
+        request4.Method__c = 'POST';
+        request4.TimeOut__c = 20000;
+        request4.Named_Credential__c = 'Vindi';
+        insert request4;
+
         insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
     }
 

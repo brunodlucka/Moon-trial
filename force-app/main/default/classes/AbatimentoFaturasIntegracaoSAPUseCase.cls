@@ -7,11 +7,8 @@ public class AbatimentoFaturasIntegracaoSAPUseCase {
 
     public class AbatimentoFaturasDTO {
         public String resgateId {get; set;}
-        public FaturaVindiCallout.BillResponse billResponse  {get; set;}
-        public Map<String, FaturaVindiCallout.MovementResponse> billIdMovementMap {get; set;}
         public Carta_de_Credito__c cartaCredito {get; set;}
         public Map<String, List<DetalhesAbatimentoDTO>> productIdDetalhesAbatimentoMap {get; set;}
-        public Map<String, Resgate_de_Credito__c> linhaResgateCreditoMap {get; set;}
     }
 
     public class DetalhesAbatimentoDTO {
@@ -78,6 +75,8 @@ public class AbatimentoFaturasIntegracaoSAPUseCase {
                     
                 }
             } catch (Exception ex) {
+                System.debug('[EXCEPTION] -> ' + ex.getMessage());
+                System.debug('[EXCEPTION] -> ' + ex.getStackTraceString());
                 new Log().excecao(ex);
             }finally{
                 if(contaId != null) log.setContaId(contaId);

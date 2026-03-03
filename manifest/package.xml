@@ -4,6 +4,7 @@
 		<members>AbatimentoFaturasInadimplentesController</members>
 		<members>AbatimentoFaturasInadimplentesTest</members>
 		<members>AbatimentoFaturasIntegracaoSAPUseCase</members>
+		<members>AbatimentoFaturasIntegracaoSAPUCTest</members>
 		<members>CartaDeCreditoFactory</members>
 		<members>CartaDeCreditoFactoryTest</members>
 		<members>CartaDeCreditoPickListsValues</members>
