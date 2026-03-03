@@ -14,6 +14,7 @@ public class ResgateDeCreditoRepository extends AbstractRepository {
                         QuoteLine__c,
                         QuoteLine__r.DocEntry__c,
                         QuoteLine__r.TransNum__c,
+                        QuoteLine__r.IdVindiItemAssinatura__c,
                         ItemDeManutencao__c,
                         ItemDeManutencao__r.DocEntry__c,
                         ItemDeManutencao__r.TransNum__c,

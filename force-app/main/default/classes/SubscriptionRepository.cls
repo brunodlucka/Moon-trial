@@ -192,6 +192,72 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+  public List<SBQQ__Subscription__c> obterAssinaturasRenovadasPor(String accountId) {
+    return [
+      SELECT
+        Id,
+        Id_Multa_Vindi__c,
+        DiariasNaoUtilizadas__c,
+        Name,
+        DiariasUtilizadas__c,
+        Quant_total_de_prorrogacoes__c,
+        Quant_total_de_meses_prorrogados__c,
+        SBQQ__StartDate__c,
+        SBQQ__EndDate__c,
+        SBQQ__Contract__c,
+        SBQQ__QuoteLine__c,
+        Valor_do_desconto_por_diaria__c,
+        Status__c,
+        SBQQ__Product__c,
+        SBQQ__ProductId__c,
+        SBQQ__ProductName__c,
+        SBQQ__Product__r.IdVindi__c,
+        SBQQ__Product__r.Name,
+        SBQQ__Product__r.Control_Account__c,
+        SBQQ__Product__r.IdSAP__c,
+        SBQQ__Product__r.Valor_Maximo__c,
+        SBQQ__Account__c,
+        SBQQ__Account__r.Name,
+        SBQQ__Account__r.Email__c,
+        SBQQ__Account__r.Id_Assinatura_Vindi__c,
+        SBQQ__Account__r.Id_Vindi__c,
+        SBQQ__Account__r.Id_SAP__c,
+        SBQQ__Account__r.Id_SAP_txt__c,
+        SBQQ__ProductSubscriptionType__c,
+        SBQQ__Contract__r.Id,
+        SBQQ__Contract__r.ContractNumber,
+        SBQQ__Contract__r.ID_Assinatura_SAP__c,
+        SBQQ__SubscriptionType__c,
+        SBQQ__RenewalQuantity__c,
+        SBQQ__SubscriptionEndDate__c,
+        SBQQ__SubscriptionStartDate__c,
+        SBQQ__Quantity__c,
+        SBQQ__ListPrice__c,
+        SBQQ__NetPrice__c,
+        Valor_Total_Liquido_da_Assinatura__c,
+        Valor_Total_Bruto_da_Assinatura__c,
+        Valor_Mensal_da_Assinatura__c,
+        Multa__c,
+        SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+        SBQQ__QuoteLine__r.SBQQ__DefaultSubscriptionTerm__c,
+        SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
+        SBQQ__QuoteLine__r.Id,
+        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
+        SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+        SBQQ__OriginalQuoteLine__r.CiclosDePagamento__c,
+        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+        CreatedDate
+      FROM SBQQ__Subscription__c
+      WHERE
+        SBQQ__Account__c = :accountId
+        AND Status__c = :SubscriptionPickListsValues.ATIVO
+        AND SBQQ__RenewedDate__c <> null
+        AND AssinaturaUtilizadaParaAbatimento__c = false
+    ];
+  }
+
   public List<SBQQ__Subscription__c> obterAssinaturasParaCancelamentoPor(
     List<Id> accountIds
   ) {

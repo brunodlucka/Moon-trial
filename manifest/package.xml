@@ -1,51 +1,53 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SurveyQuestionRepository</members>
-		<members>SurveyQuestionRepositoryTest</members>
-		<members>SurveyController</members>
-		<members>SurveyControllerTest</members>
-		<members>UpgradePlanoCommunityUseCaseTest</members>
-		<members>UpgradePlanoCommunityUseCase</members>
-		<members>UpgradePlanoCommunityParametrosTest</members>
-		<members>UpgradePlanoCommunityParametros</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>ExtratoFinanceiroController</members>
-		<members>ExtratoFinanceiroControllerTest</members>
-		<members>CaseFactory</members>
-		<members>CaseFactoryTest</members>
-		<members>AlteracaoPerfilPagamentoController</members>
-		<members>AlteracaoPerfilPagamentoControllerTest</members>
-		<members>UpgradePlanoCommunityCallout</members>
-		<members>UpgradePlanoCommunityCalloutTest</members>
-		<members>IdExternoQuestion</members>
-		<members>IdExternoQuestionTest</members>
-		<members>IdExternoSurvey</members>
-		<members>IdExternoSurveyTest</members>
-		<members>TestUtils</members>
+		<members>AbatimentoFaturasInadimplentesController</members>
+		<members>AbatimentoFaturasInadimplentesTest</members>
+		<members>AbatimentoFaturasIntegracaoSAPUseCase</members>
+		<members>AbatimentoFaturasIntegracaoSAPUCTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CobrancaVindiCallout</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ConverterDiariasController</members>
+		<members>ConverterDiariasControllerTest</members>
+		<members>ConverterDiariasUseCase</members>
+		<members>ConverterDiariasUseCaseTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>ReconciliacaoSAPCallOut</members>
+		<members>ReconciliacaoSAPCallOutTest</members>
+		<members>ResgateDeCreditoRepository</members>
+		<members>ResgateDeCreditoRepositoryTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
-		<members>Flow_Comundiade</members>
-		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
-		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<members>Resgate_de_Credito__c.DetalhesMovimentoFinanceiroVindi__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaUtilizadaParaAbatimento__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoScreenFlowAbatimentoFaturasInadimplentes</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>modalSurveyMontreal</members>
-		<members>modalConfirmacaoReserva</members>
-		<members>modalAlterarReservaEditarHospede</members>
-		<members>botaoConfirmarReserva</members>
-		<members>extratoFinanceiro</members>
-		<members>alteracaoPerfilPagamento</members>
-		<members>modalAlterarReservaEditarDataMensagem</members>
-		<members>modalCancelarReserva</members>
-		<members>modalCancelarQuarto</members>
-		<members>surveyCommunity</members>
-		<members>upgradeAssinaturaConcluir</members>
+		<members>converterDiariasAbatimento</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<version>65.0</version>
+	<types>
+		<members>Case.AbaterFaturas</members>
+		<name>QuickAction</name>
+	</types>
+	<version>63.0</version>
 </Package>

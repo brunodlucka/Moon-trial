@@ -86,6 +86,26 @@ public class ConverterDiariasControllerTest {
         request2.TimeOut__c = 20000;
         request2.Named_Credential__c = 'Vindi';
         insert request2;
+
+        Request_Parameters__c request3 = new Request_Parameters__c();
+        request3.Name = 'CancelarCobrancaVindi';
+        request3.Endpoint__c = '/charges/';
+        request3.Content_Type__c = 'Application/json';
+        request3.Method__c = 'DELETE';
+        request3.TimeOut__c = 20000;
+        request3.Named_Credential__c = 'Vindi';
+        insert request3;
+
+        Request_Parameters__c request4 = new Request_Parameters__c();
+        request4.Name = 'CriaMovimentoFinanceiroVindi';
+        request4.Endpoint__c = '/movements';
+        request4.Content_Type__c = 'Application/json';
+        request4.Method__c = 'POST';
+        request4.TimeOut__c = 20000;
+        request4.Named_Credential__c = 'Vindi';
+        insert request4;
+
+        insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
     }
 
     @isTest
@@ -99,6 +119,33 @@ public class ConverterDiariasControllerTest {
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasDisponiveis == 7, 'Diarias disponíveis deveria ser 7');
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorCredito == 0.00, 'Valor crédito deveria ser 0.00');
         System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorUnitario == 161.37, 'Valor unitário deveria ser 161.37');
+
+        ConverterDiariasUseCase.DetalhesAssinaturaDTO detalhesAssinaturaDTORenovadas =  ConverterDiariasController.consultarAssinaturasRenovadas(resgate.Id);
+    }
+
+    @isTest
+    public static void realizarAbatimentoDeFaturasEmAbertoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+
+        ConverterDiariasUseCase.DetalhesAssinaturaDTO detalhesAssinaturaDTO = ConverterDiariasController.consultarAssinaturas(resgate.Id);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasAUtilizar == 0, 'Diarias a utilizar deveria ser 0');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].diariasDisponiveis == 7, 'Diarias disponíveis deveria ser 7');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorCredito == 0.00, 'Valor crédito deveria ser 0.00');
+        System.assert(detalhesAssinaturaDTO.assinaturasDTO[0].valorUnitario == 161.37, 'Valor unitário deveria ser 161.37');
+
+        Test.startTest();
+            detalhesAssinaturaDTO.valorCreditoTotal = 777.77;
+            ConverterDiariasController.realizarAbatimentoDeFaturasEmAberto(detalhesAssinaturaDTO, resgate.Id, caso.Id);
+        Test.stopTest();
+        
     }
 
     @isTest

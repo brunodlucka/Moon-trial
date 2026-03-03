@@ -16,6 +16,11 @@ public class FaturaVindiCallout extends BaseCallOut {
     public FaturaVindiCallout(Log log) {
         this.log = log;
     }
+
+    public FaturaVindiCallout setOrdenacao(String ordenacao){
+        this.ordenacao = ordenacao;
+        return this;
+    }
     
     public BillResponse cadastrar(Bill bills) {
         
@@ -300,6 +305,28 @@ public class FaturaVindiCallout extends BaseCallOut {
         return (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
     }
 
+    public MovementResponse abaterFatura(String billId, Decimal valorParaAbater, String descricao){
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+
+        MovementRequest movimentoFinanceiro = new MovementRequest();
+        movimentoFinanceiro.amount = valorParaAbater;
+        movimentoFinanceiro.bill_id = billId;
+        movimentoFinanceiro.description = descricao;
+        movimentoFinanceiro.movement_type = 'credit';
+        movimentoFinanceiro.origin = 'bill_credit';
+
+        HttpResponse response = builder
+            .setCustomSettings('CriaMovimentoFinanceiroVindi')
+            .setBody(JSON.serialize(movimentoFinanceiro))
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        
+        return (MovementResponse) JSON.deserialize(response.getBody(), MovementResponse.class);
+
+    }
+
     public void salvarLogs(SBQQ__Quote__c quote) {
         if(quote != null){
             this.log.setCotacao(quote.Id);
@@ -315,6 +342,25 @@ public class FaturaVindiCallout extends BaseCallOut {
 
     public void salvarLogs() {
         this.log.salvar();
+    }
+
+    public class MovementRequest {
+        public Decimal amount { get; set; }  
+        public String movement_type { get; set; }   
+        public String origin { get; set; }     
+        public String bill_id { get; set; }     
+        public String description { get; set; } 
+    }
+
+    public class MovementResponse {
+        public String id { get; set; }
+        public Decimal amount { get; set; }  
+        public String movement_type { get; set; }   
+        public String description { get; set; }  
+        public String status { get; set; }
+        public BillExtension bill {get; set;}
+        public List<Error> errors { get; set; }
+        public Boolean falhaNaChamada() {return errors?.size() > 0;}
     }
 
     public class BillResponse {

@@ -1,6 +1,7 @@
 public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInterface {
     Log log;
     TokenSAP token;
+    Boolean utilizarValorPreenchido = false;
 
     public interface CalloutInterface {
         void criar (ComandoInterface comando);
@@ -15,6 +16,11 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
     public ReconciliacaoSAPCallOut(Log log, TokenSAP token) {
         this.log = log;
         this.token = token;
+    }
+
+    public ReconciliacaoSAPCallOut setUtilizarValorPreenchido() {
+        this.utilizarValorPreenchido = true;
+        return this;
     }
 
     private Map<String, String> montarCabecalho() {
@@ -45,8 +51,12 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
             dadosParcelao.TransId = comando.getTransIdParcelaUnica();
             dadosParcelao.CreditOrDebit = 'codCredit';
 
-            if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
-            else dadosParcelao.ReconcileAmount = parcelinha.Total;
+            if(this.utilizarValorPreenchido){
+                dadosParcelao.ReconcileAmount = parcelinha.Total;
+            }else {
+                if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+                else dadosParcelao.ReconcileAmount = parcelinha.Total;
+            }
 
             valorRecalculado += dadosParcelao.ReconcileAmount;
             
