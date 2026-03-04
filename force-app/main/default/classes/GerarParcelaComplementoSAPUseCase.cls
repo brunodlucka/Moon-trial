@@ -81,6 +81,7 @@ public class GerarParcelaComplementoSAPUseCase {
             parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
             parcela.NumAtCard = this.resgate.Name;
             parcela.U_Mon_Resgate = this.resgate.Name;
+            parcela.BPL_IDAssignedToInvoice = '1';
             parcela.DocumentInstallments = new List<ParcelaSAPCallout.Parcelinha>();
 
             ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
