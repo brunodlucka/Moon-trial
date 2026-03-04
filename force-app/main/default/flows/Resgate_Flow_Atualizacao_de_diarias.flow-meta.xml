@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>55.0</apiVersion>
-    <description>18/08/2022 - Léo Araujo
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>decisao_StatusDoResgateUtilizadoOuPerdaoParcial</name>
+        <label>Status do resgate é utilizado ou perdão parcial?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_StatusUtilizadoOuPerdaoParcial</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reserva_Clube_Montreal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_diarias</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>04/03/2026 - Heitor Bresola
+Fluxo atualizado para que, quando o status de um resgate com Tipo de Registro &quot;Reserva Clube Montreal&quot; for alterado para &quot;Perdão de noshow - Devolvido parcial&quot;, os ativos vinculados a esse resgate também tenham seu status automaticamente atualizado para &quot;Utilizado&quot;.
+
+18/08/2022 - Léo Araujo
 Quando o status de um resgate com tipo de registro igual à &quot;Reserva Clube Montreal&quot; for atualizado para &quot;Utilizado&quot;, os ativos relacionados àquele resgate devem ter seus status atualizados para &quot;Utilizado&quot;.</description>
     <environments>Default</environments>
     <interviewLabel>Resgate - Flow - Atualização de diárias {!$Flow.CurrentDateTime}</interviewLabel>
@@ -15,7 +41,7 @@ Quando o status de um resgate com tipo de registro igual à &quot;Reserva Clube 
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -28,8 +54,8 @@ Quando o status de um resgate com tipo de registro igual à &quot;Reserva Clube 
     <recordUpdates>
         <name>Atualizar_diarias</name>
         <label>Atualizar diárias</label>
-        <locationX>673</locationX>
-        <locationY>410</locationY>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Resgate__c</field>
@@ -47,16 +73,27 @@ Quando o status de um resgate com tipo de registro igual à &quot;Reserva Clube 
         <object>Asset</object>
     </recordUpdates>
     <start>
-        <locationX>543</locationX>
-        <locationY>48</locationY>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Atualizar_diarias</targetReference>
+            <targetReference>decisao_StatusDoResgateUtilizadoOuPerdaoParcial</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
-        <filterFormula>AND(
-         ISPICKVAL({!$Record.Status__c}, &quot;Utilizado&quot;),
-         {!$Record.RecordType.DeveloperName}=&quot;Reserva_Clube_Montreal&quot;
-)</filterFormula>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Utilizado</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Perdão de noshow - Devolvido parcial</stringValue>
+            </value>
+        </filters>
         <object>Resgate__c</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
