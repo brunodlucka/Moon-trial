@@ -225,6 +225,7 @@ global class AssinaturaMontrealUseCase {
         oportunidade.CloseDate = Date.today() + 10;
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
         oportunidade.Pricebook2Id = standardPricebookId;
+        oportunidade.Cliente_indicante__c = assinaturaRequest?.indicante?.idConta;
         preencherDadosDeOrigem(oportunidade,assinaturaRequest);
             if (assinaturaRequest.FormaPagamento != null) {
                 oportunidade.Forma_de_Pagamento__c = mapFormaPagamentoEnum(assinaturaRequest.FormaPagamento.TipoPagamento);
@@ -365,6 +366,7 @@ global class AssinaturaMontrealUseCase {
         public DadosOrigem dadosOrigem { get { return assinaturaRequest.dadosOrigem; } }
         public String idCarrinho { get { return assinaturaRequest.idCarrinho; } }
         public FormaPagamento formaPagamento { get { return assinaturaRequest.formaPagamento; } }
+        public Indicante indicante { get { return assinaturaRequest.indicante; } }
     }
 
     global class AssinaturaRequest {
@@ -373,6 +375,7 @@ global class AssinaturaMontrealUseCase {
         public DadosOrigem dadosOrigem;
         public String idCarrinho;
         public FormaPagamento formaPagamento;
+        public Indicante indicante;
     }
 
     global class DadosCliente {
@@ -420,5 +423,9 @@ global class AssinaturaMontrealUseCase {
         public Integer tipoPagamento;
         public Integer parcelas;
         public Date provavelVencimento;
+    }
+
+    global class Indicante {
+        public String idConta;
     }
 }
