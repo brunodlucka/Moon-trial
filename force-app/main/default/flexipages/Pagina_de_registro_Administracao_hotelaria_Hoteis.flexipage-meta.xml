@@ -197,6 +197,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.MotivoInativacao__c</fieldItem>
+                <identifier>RecordMotivoInativacao__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.Pool__c</fieldItem>
                 <identifier>RecordPool_cField</identifier>
             </fieldInstance>
