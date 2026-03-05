@@ -56,6 +56,10 @@ public virtual class EnvioDadosBancarioVindiUseCase {
     }
 
     protected virtual void atualizarObjetosObrigatorios() {
+        // Preservar o Limite_de_Credito__c que pode ter sido atualizado pelo trigger
+        Account contaFresca = new AccountRepository().obterPorId(this.account.Id);
+        this.account.Limite_de_Credito__c = contaFresca.Limite_de_Credito__c;
+        
         this.accountRepo.atualizar(this.account);
         if(this.contact != null) {this.contactRepo.atualizar(this.contact);}
         this.clienteVindiCallout.salvarLogs(this.account.Id);
