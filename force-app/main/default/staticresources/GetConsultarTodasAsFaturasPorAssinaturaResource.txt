@@ -1,0 +1,1024 @@
+{
+  "bills": [
+    {
+      "id": 19860928,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860928?token=34de9ce8-9d03-4a32-b237-66a1a1c9c431",
+      "created_at": "2026-03-02T13:58:07.000-03:00",
+      "updated_at": "2026-03-02T13:58:08.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559735,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022624,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:58:08.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:58:07.000-03:00",
+          "updated_at": "2026-03-02T13:58:08.000-03:00",
+          "last_transaction": {
+            "id": 23380332,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "64519AC46F75389362F0CE87A25DBE71",
+            "gateway_transaction_id": "4b65be4b-206a-4b5f-9135-cf4573c18eb6",
+            "gateway_response_fields": {
+              "nsu": "0A68194AA5E6710EEC0750BD9633CF38"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:58:07.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097790,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 1,
+        "start_at": "2026-03-02T00:00:00.000-03:00",
+        "end_at": "2026-04-01T23:59:59.000-03:00",
+        "duration": 2678399
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    },
+    {
+      "id": 19860930,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860930?token=8093642e-21e4-4e74-87d9-abded8092151",
+      "created_at": "2026-03-02T13:59:32.000-03:00",
+      "updated_at": "2026-03-02T13:59:32.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559737,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022626,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:59:32.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:59:32.000-03:00",
+          "updated_at": "2026-03-02T13:59:32.000-03:00",
+          "last_transaction": {
+            "id": 23380334,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "60452F13BECD8960F7FCD2198FFE2C7A",
+            "gateway_transaction_id": "bd18bc06-2583-4aa6-b4d9-9ac60559e6a2",
+            "gateway_response_fields": {
+              "nsu": "A4473F3F3AC59BB0BFB986D3987AAEE0"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:59:32.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097792,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 2,
+        "start_at": "2026-04-02T00:00:00.000-03:00",
+        "end_at": "2026-05-01T23:59:59.000-03:00",
+        "duration": 2591999
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    },
+    {
+      "id": 19860931,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860931?token=c30f8407-2852-41b4-bd04-6beecfa426cf",
+      "created_at": "2026-03-02T13:59:33.000-03:00",
+      "updated_at": "2026-03-02T13:59:34.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559738,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022627,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:59:34.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:59:33.000-03:00",
+          "updated_at": "2026-03-02T13:59:34.000-03:00",
+          "last_transaction": {
+            "id": 23380335,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "C8F83ED03B89EF669D21515B90D51187",
+            "gateway_transaction_id": "c740051c-1c83-4633-8331-43fb4e5daeae",
+            "gateway_response_fields": {
+              "nsu": "0C8217CB52E768242A9F00FD1CC1FD9F"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:59:33.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097793,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 3,
+        "start_at": "2026-05-02T00:00:00.000-03:00",
+        "end_at": "2026-06-01T23:59:59.000-03:00",
+        "duration": 2678399
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    },
+    {
+      "id": 19860932,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860932?token=1bc96413-a4f0-47d5-9ade-2dd3ff3a22aa",
+      "created_at": "2026-03-02T13:59:35.000-03:00",
+      "updated_at": "2026-03-02T13:59:35.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559739,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022628,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:59:35.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:59:35.000-03:00",
+          "updated_at": "2026-03-02T13:59:35.000-03:00",
+          "last_transaction": {
+            "id": 23380336,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "859B40AA4BAAF478C80D7C3A328B5854",
+            "gateway_transaction_id": "185ee5a9-3f34-4a75-8498-6083f16ec73d",
+            "gateway_response_fields": {
+              "nsu": "FFBC563BAA82DD393B6A347AA496CA3C"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:59:35.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097794,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 4,
+        "start_at": "2026-06-02T00:00:00.000-03:00",
+        "end_at": "2026-07-01T23:59:59.000-03:00",
+        "duration": 2591999
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    },
+    {
+      "id": 19860933,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860933?token=ab8c9887-3632-40c1-83a5-5b5d661e69d7",
+      "created_at": "2026-03-02T13:59:36.000-03:00",
+      "updated_at": "2026-03-02T13:59:37.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559740,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022629,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:59:37.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:59:36.000-03:00",
+          "updated_at": "2026-03-02T13:59:37.000-03:00",
+          "last_transaction": {
+            "id": 23380337,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "599E7954C817935E2A2AFFB6DAD7B2F4",
+            "gateway_transaction_id": "6ec4c863-ff3e-4be4-810e-d7ad7a850f1c",
+            "gateway_response_fields": {
+              "nsu": "7982040D1EFEF2F49C4A9B876B160407"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:59:36.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097795,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 5,
+        "start_at": "2026-07-02T00:00:00.000-03:00",
+        "end_at": "2026-08-01T23:59:59.000-03:00",
+        "duration": 2678399
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    },
+    {
+      "id": 19860934,
+      "code": null,
+      "amount": "168.48",
+      "installments": 1,
+      "status": "paid",
+      "seen_at": null,
+      "billing_at": null,
+      "due_at": null,
+      "url": "https://sandbox-app.vindi.com.br/customer/bills/19860934?token=fdb41be9-ecda-4e1a-a2ae-3e7152cede8f",
+      "created_at": "2026-03-02T13:59:37.000-03:00",
+      "updated_at": "2026-03-02T13:59:38.000-03:00",
+      "bill_items": [
+        {
+          "id": 30559741,
+          "amount": "168.48",
+          "quantity": 4,
+          "pricing_range_id": null,
+          "description": null,
+          "pricing_schema": {
+            "id": 1221859,
+            "short_format": "R$ 42,12 / unidade",
+            "price": "42.12",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2026-03-02T13:58:07.000-03:00"
+          },
+          "product": {
+            "id": 236614,
+            "name": "Tranquilidade Duplo",
+            "code": null
+          },
+          "product_item": {
+            "id": 1581595,
+            "product": {
+              "id": 236614,
+              "name": "Tranquilidade Duplo",
+              "code": null
+            }
+          },
+          "discount": null
+        }
+      ],
+      "charges": [
+        {
+          "id": 19022630,
+          "amount": "168.48",
+          "interest": 0,
+          "status": "paid",
+          "due_at": "2026-03-02T23:59:59.000-03:00",
+          "paid_at": "2026-03-02T13:59:38.000-03:00",
+          "installments": 1,
+          "attempt_count": 1,
+          "next_attempt": null,
+          "print_url": null,
+          "created_at": "2026-03-02T13:59:38.000-03:00",
+          "updated_at": "2026-03-02T13:59:38.000-03:00",
+          "last_transaction": {
+            "id": 23380338,
+            "transaction_type": "charge",
+            "status": "success",
+            "amount": "168.48",
+            "installments": 1,
+            "gateway_message": "Transacao aprovada",
+            "gateway_response_code": null,
+            "gateway_authorization": "3C257CADC6C4ED90DD88067A8987E417",
+            "gateway_transaction_id": "bc658f90-50ba-4842-ba49-d4c01d33669a",
+            "gateway_response_fields": {
+              "nsu": "883B87B879A1266E9C14CDE916BBD330"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2026-03-02T13:59:38.000-03:00",
+            "gateway": {
+              "id": 3130,
+              "connector": "fake"
+            },
+            "payment_profile": {
+              "id": 1739754,
+              "holder_name": "BATATA ARCANERIA",
+              "registry_code": null,
+              "bank_branch": null,
+              "bank_account": null,
+              "card_expiration": "2026-12-31T23:59:59.000-03:00",
+              "allow_as_fallback": null,
+              "card_number_first_six": "444444",
+              "card_number_last_four": "4448",
+              "renewed_card": {
+                "card_number_last_four": null,
+                "card_expiration": null
+              },
+              "card_renewed_at": null,
+              "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+              "created_at": "2026-03-02T13:57:38.000-03:00",
+              "payment_company": {
+                "id": 13,
+                "name": "Visa",
+                "code": "visa"
+              }
+            }
+          },
+          "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+          }
+        }
+      ],
+      "bill_affiliates": [],
+      "customer": {
+        "id": 2959717,
+        "name": "Batata Arcaneria",
+        "email": "batata.arcaneria@potato.com",
+        "code": null
+      },
+      "period": {
+        "id": 20097796,
+        "billing_at": "2026-03-02T00:00:00.000-03:00",
+        "cycle": 6,
+        "start_at": "2026-08-02T00:00:00.000-03:00",
+        "end_at": "2026-09-01T23:59:59.000-03:00",
+        "duration": 2678399
+      },
+      "subscription": {
+        "id": 1152337,
+        "code": null,
+        "plan": {
+          "id": 63984,
+          "name": "Montreal Viagens",
+          "code": null
+        },
+        "customer": {
+          "id": 2959717,
+          "name": "Batata Arcaneria",
+          "email": "batata.arcaneria@potato.com",
+          "code": null
+        }
+      },
+      "metadata": {
+
+      },
+      "payment_profile": {
+        "id": 1739754,
+        "holder_name": "BATATA ARCANERIA",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2026-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "444444",
+        "card_number_last_four": "4448",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "73b0d608-d03c-4ebe-b563-6fcbb24f21a8",
+        "created_at": "2026-03-02T13:57:38.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "payment_condition": null
+    }
+  ]
+}
