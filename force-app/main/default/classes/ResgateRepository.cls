@@ -57,7 +57,8 @@ public class ResgateRepository extends AbstractRepository {
                                             ValorDeUtilizacao__c,
                                             DataDoCancelamento__c,
                                             Quartos_confirmados__c,
-                                            DocEntryParcelaoComplemento__c
+                                            DocEntryParcelaoComplemento__c,
+                                            ReconNum__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
