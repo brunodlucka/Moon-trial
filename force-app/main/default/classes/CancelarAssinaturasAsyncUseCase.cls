@@ -544,7 +544,7 @@ public class CancelarAssinaturasAsyncUseCase {
 
             if(cicloAtual > 12){
                 //TRATATIVA PARA CASOS ANTIGOS DE CONGELAMENTO, CASOS PÓS RESAP NÃO PASSAM DE 12 CICLOS.
-                Integer mesesCongelamento = sub.SBQQ__Contract__r.Meses_de_congelamento__c ?? 0;
+                Integer mesesCongelamento = sub.SBQQ__Contract__r?.Meses_de_congelamento__c != null ? Integer.valueOf(sub.SBQQ__Contract__r.Meses_de_congelamento__c) : 0;
                 cicloAtual = cicloAtual - mesesCongelamento;
             }
 
