@@ -385,7 +385,7 @@ public class CancelarAssinaturasAsyncUseCase {
                                 itemEstornoDeDiariasUtilizadas.PagamentoQuitado__c = true;
                                 this.itensParaAtualizar.add(itemEstornoDeDiariasUtilizadas);
                             } else {
-                                estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);                                
+                                if(itemEstornoDeDiariasUtilizadas != null) estornarDiarias(sub, itemEstornoDeDiariasUtilizadas);                                
                             }
 
                             gerarParcelaUnicaParaDiariasUtilizadas(sub);
@@ -541,6 +541,12 @@ public class CancelarAssinaturasAsyncUseCase {
         private Map<Integer,ParcelaSAPCallout.Parcelinha> preencheMapaDeParcelinhasParaAtualizar(SBQQ__Subscription__c sub, Integer cicloAtual) {
             Map<Integer,ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer,ParcelaSAPCallout.Parcelinha>();
             ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = this.parcelinhaSAPCallout.obterParcelinhas(sub.SBQQ__QuoteLine__r.DocEntry__c);
+
+            if(cicloAtual > 12){
+                //TRATATIVA PARA CASOS ANTIGOS DE CONGELAMENTO, CASOS PÓS RESAP NÃO PASSAM DE 12 CICLOS.
+                Integer mesesCongelamento = sub.SBQQ__Contract__r.Meses_de_congelamento__c ?? 0;
+                cicloAtual = cicloAtual - mesesCongelamento;
+            }
 
             if (parcelinhaResponse != null && !parcelinhaResponse.value.isEmpty()) {
                 Integer indexParcelinha = 0;
