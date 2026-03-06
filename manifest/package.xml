@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>EnvioDadosBancarioVindiUseCase</members>
+		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
+		<members>AlterarPerfilPagamentoDebitoVindiTest</members>
+		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
+		<members>EnvioDadosPIXVindiUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.MotivoInativacao__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.VR01_ADM_HOTELARIA_PreencherMotivo</members>
-		<name>ValidationRule</name>
-	</types>
-	<version>64.0</version>
+	<version>65.0</version>
 </Package>
