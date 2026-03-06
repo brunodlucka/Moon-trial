@@ -64,7 +64,7 @@
     </values>
     <values>
         <field>EstornoDeComplementoItemCode__c</field>
-        <value xsi:type="xsd:string">0000000</value>
+        <value xsi:type="xsd:string">0000003</value>
     </values>
     <values>
         <field>ItemBonificadoItemCode__c</field>
