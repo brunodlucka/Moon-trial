@@ -23,7 +23,6 @@
 	</types>
 	<types>
 		<members>GetConsultaPeriodosVindi</members>
-		<members>GetParcelinhasSAPResource</members>
 		<name>StaticResource</name>
 	</types>
 	<types>
