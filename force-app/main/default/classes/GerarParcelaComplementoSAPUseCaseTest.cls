@@ -72,7 +72,11 @@ public class GerarParcelaComplementoSAPUseCaseTest {
 
         StaticResourceCalloutMock mockPeriodo2 = new StaticResourceCalloutMock();
         mockPeriodo2.setStaticResource('GetConsultaPeriodosVindi');
-        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+billing_at%3C%3D2026-03-06&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo2);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=566857&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo2);
+
+        StaticResourceCalloutMock mockPeriodo3 = new StaticResourceCalloutMock();
+        mockPeriodo3.setStaticResource('GetConsultaPeriodosVindi');
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+billing_at%3C%3D2026-03-06&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo3);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
