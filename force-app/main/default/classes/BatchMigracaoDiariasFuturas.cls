@@ -161,6 +161,7 @@ public without sharing class BatchMigracaoDiariasFuturas implements Database.Bat
                         oportunidade.Origem_da_Oportunidade__c = cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.Origem_da_Oportunidade__c;
                         oportunidade.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
                         oportunidade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.FUTURA;
+                        oportunidade.CPF__c = cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.CPF__c;
                         oportunidadesParaCriarMap.put(sub.SBQQ__Account__c, oportunidade);
 
                         SBQQ__Quote__c cotacao = new SBQQ__Quote__c();

@@ -239,6 +239,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
                     oportunidade.Forma_de_Pagamento__c = cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.Forma_de_Pagamento__c;
                     oportunidade.Name = '(Diárias Futuras) ' + cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.Name;
                     oportunidade.Origem_da_Oportunidade__c = cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.Origem_da_Oportunidade__c;
+                    oportunidade.CPF__c = cotacaoMap.get(sub.QuoteId__c).SBQQ__Opportunity2__r.CPF__c;
                     oportunidade.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
                     oportunidade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.FUTURA;
                     oportunidadesParaCriarMap.put(sub.SBQQ__Account__c, oportunidade);

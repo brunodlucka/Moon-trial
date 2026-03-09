@@ -169,7 +169,8 @@ public class QuoteRepository extends AbstractRepository {
                         SBQQ__Opportunity2__r.Forma_de_Pagamento__c, 
                         SBQQ__Opportunity2__r.name, 
                         SBQQ__Opportunity2__r.Origem_da_Oportunidade__c, 
-                        SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
+                        SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
+                        SBQQ__Opportunity2__r.CPF__c
                 FROM SBQQ__Quote__c 
                 WHERE Id IN :quoteIds];
     }
