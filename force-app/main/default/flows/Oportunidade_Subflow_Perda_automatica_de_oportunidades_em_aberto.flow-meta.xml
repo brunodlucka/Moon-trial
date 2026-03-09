@@ -57,13 +57,23 @@
                     <stringValue>Site</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Record.OportunidadeFutura__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>obter_Oportunidades_em_aberto</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>05/07/2024 - Leonardo Barão
+    <description>09/03/2026 - Junior Zandrowski
+Oppts Futuras não devem triggar o flow [US 11228].
+
+05/07/2024 - Leonardo Barão
 Removendo desmarque do ByPass na Oportunidade. (7902)
 
 07/06/2023 - Léo Araujo
