@@ -436,7 +436,7 @@ public class ClienteSAPCallout extends BaseCallOut {
         public void converterDados (Administracao_Hotelaria__c hotel) {
 
             this.CardType = CARD_TYPE;
-            this.CardCode = hotel.Name; 
+            this.CardCode = hotel.CardCodeSAPFormula__c; 
             this.GroupCode = GROUP_CODE;
             this.CardName = StringUtils.removerCaracterEspecial(hotel.Hotel_Omnibees__c?.toUpperCase());
             this.Phone1 = hotel?.Telefone_contato_1__c?.length() < 20 ? hotel.Telefone_contato_1__c : null;

@@ -97,7 +97,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                     Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                     Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c,
                     Localizacao__r.Cidade_Omnibees__c,
-                    Email_hotel_Omnibees__c
+                    Email_hotel_Omnibees__c,
+                    CardCodeSAPFormula__c
               FROM Administracao_Hotelaria__c
              WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS

@@ -225,8 +225,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();        
-        pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
-        //pedido.CardCode = 'AH-38243'; // informando um CardCode valido no SAP DEV....
+        pedido.CardCode = resgate.Administracao_Hotelaria__r.CardCodeSAPFormula__c;
         pedido.Comments = 'Reserva Omnibees de ' + totalNoites + ' diárias';
         pedido.DocDueDate = String.ValueOf(Date.Today().addDays(prazoHotelaria ?? prazoPadrao));
         pedido.TaxDate = resgate.Check_out__c.format('yyyy-MM-dd'); 
