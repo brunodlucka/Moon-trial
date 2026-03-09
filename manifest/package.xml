@@ -5,6 +5,8 @@
 		<members>BatchMigracaoDiariasFuturasTest</members>
 		<members>OrquestradorDiariasFuturasUseCase</members>
 		<members>OrquestradorDiariasFuturasUseCaseTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
