@@ -1442,6 +1442,7 @@ public without sharing class TestUtils {
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                         Administracao_Hotelaria__r.Pool__c,
+                        Administracao_Hotelaria__r.CardCodeSAPFormula__c,
                         Valor__c,
                         Check_in__c,
                         Check_out__c,
