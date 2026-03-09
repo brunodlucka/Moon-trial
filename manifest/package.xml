@@ -7,6 +7,8 @@
 		<members>ClienteSAPCalloutTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>GerarPedidoCompraReservaSAPUseCaseTest</members>
+		<members>GerarPedidoVendaReservaSAPUseCaseTest</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
 		<name>ApexClass</name>
