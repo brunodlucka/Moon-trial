@@ -7,7 +7,6 @@
 		<members>ClienteSAPCalloutTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
 		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>GerarPedidoCompraReservaSAPUseCaseTest</members>
 		<members>TestUtils</members>
 		<members>ResgateRepository</members>
 		<members>ResgateRepositoryTest</members>
