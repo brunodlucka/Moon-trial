@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IntegrarReservasComSAP</fullName>
+    <availability>online</availability>
+    <description>[US 11222 -&gt; Task 11224] - Junior Zandrowski 10/03/2026 - Integração de Reservas com o SAP.</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Integrar Reservas com o SAP</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/flow/ResgateScreenFlowIntegrarReservasComSAP</url>
+</WebLink>
