@@ -22,7 +22,7 @@ import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalCon
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
 import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
 import modalConfirmacaoReservaQuartos from '@salesforce/label/c.modalConfirmacaoReservaQuartos';
-import modalConfirmacaoReservaMensagemAgenciaViagens from '@salesforce/label/c.modalConfirmacaoReservaMensagemAgenciaViagens';
+import obterIdExternoSurvey from '@salesforce/apex/SurveyController.obterIdExternoSurvey';
 
 export default class ModalConfirmacaoReserva extends NavigationMixin(LightningElement) {
 
@@ -38,6 +38,8 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
     @api quantidadeParcelasComplemento;
     @api valorTotalComplemento;
     @api isCommunity;
+    @api resgateId;
+    surveyExternalId;
     idProtocolo;
 
     images = {
@@ -62,7 +64,6 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaAdultos,
         modalConfirmacaoReservaCriancas,
         modalConfirmacaoReservaQuartos,
-        modalConfirmacaoReservaMensagemAgenciaViagens
     }
 
     @wire(getRecord, { recordId: '$idCaso', fields: [campoProtocolo] })
@@ -73,6 +74,20 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         else if (error) {
             console.error(error);
         }
+    }
+    
+    connectedCallback(){
+        this.obterSurveyExternalId();
+    }
+
+    obterSurveyExternalId(){
+        obterIdExternoSurvey().then(result=>{
+            this.surveyExternalId = result
+        })
+    }
+
+    get deveRenderizarSurvey(){
+        return Boolean(this.isCommunity) && Boolean(this.surveyExternalId);
     }
 
     get diariaSingular() {

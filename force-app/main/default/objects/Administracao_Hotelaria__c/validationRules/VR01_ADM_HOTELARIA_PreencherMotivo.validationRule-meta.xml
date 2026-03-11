@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_ADM_HOTELARIA_PreencherMotivo</fullName>
+    <active>true</active>
+    <description>05/03/2026 - Matheus Galvão - 
+Se o campo de data da inativação estiver preenchido, será necessário preencher o motivo da inativação.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(DataInativacao__c)),
+    ISPICKVAL(MotivoInativacao__c,&quot;&quot;)
+)</errorConditionFormula>
+    <errorMessage>Você precisa preencher o motivo da inativação!
+[VR01_ADM_HOTELARIA_PreencherMotivo]</errorMessage>
+</ValidationRule>

@@ -36,22 +36,7 @@ public class ExtratoFinanceiroController {
 
             Blob pagina = !Test.isRunningTest() ? pageRef.getContent() : Blob.valueOf('Fake');
 
-            User usr = [SELECT Id,ContactId,Contact.AccountId FROM User WHERE Id =: System.UserInfo.getUserId()];
-            Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.EXTRATO_FINANCEIRO);
-            Protocolo__c prototocolo = (Protocolo__c) protocoloRepository.cadastrar(protocoloFactory.criarProtocolo(
-                usr.Contact.AccountId, 
-                usr.ContactId,
-                ProtocoloPicklistsValues.PORTAL_DO_CLIENTE
-            ));
-            Case caso = caseFactory.criarCasoPortalFinanceiro(
-                usr.Contact.AccountId, 
-                usr.ContactId, 
-                prototocolo.Id, 
-                assunto.Id, 
-                CasePickListsValues.TEMA_FINANCEIRO, 
-                CasoTipoDeRegistro.FINANCEIRO
-            );
-            caseRepository.cadastrar(caso);
+            gerarProtocoloECaso();
 
             return EncodingUtil.base64Encode(pagina);
         } catch (Exception ex) {
@@ -71,12 +56,15 @@ public class ExtratoFinanceiroController {
             Account conta = contratoPai.Conta__r;
             EmailExtratoFinanceiro emailExtratoFinanceiro = new EmailExtratoFinanceiro(new EmailExtratoFinanceiro.ExtratoPdf(conta, dataInicio, dataFim));
             emailExtratoFinanceiro.adicionarDestinatario(conta.Email__c);
+            gerarProtocoloECaso();
             return emailExtratoFinanceiro.enviar();
         } catch (Exception ex) {
             Log log = new Log();
             log.excecaoSemSalvar(ex);
             log.setContaId(contratoPai?.Conta__c);
             log.salvar();
+            System.debug(ex);
+            System.debug(ex.getStackTraceString());
             return false;
         }
     }
@@ -89,5 +77,23 @@ public class ExtratoFinanceiroController {
 
     private static Contrato_Pai__c obterContratoPaiQueIniciouController(Id contratoPaiId) {
         return new ContratoPaiRepository().obterPorIdTodosOsStatus(contratoPaiId);
+    }
+    private static void gerarProtocoloECaso(){
+        User usr = [SELECT Id,ContactId,Contact.AccountId FROM User WHERE Id =: System.UserInfo.getUserId()];
+        Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.EXTRATO_FINANCEIRO);
+        Protocolo__c prototocolo = (Protocolo__c) protocoloRepository.cadastrar(protocoloFactory.criarProtocolo(
+            usr.Contact.AccountId, 
+            usr.ContactId,
+            ProtocoloPicklistsValues.PORTAL_DO_CLIENTE
+        ));
+        Case caso = caseFactory.criarCasoPortalFinanceiro(
+            usr.Contact.AccountId, 
+            usr.ContactId, 
+            prototocolo.Id, 
+            assunto.Id, 
+            CasePickListsValues.TEMA_FINANCEIRO, 
+            CasoTipoDeRegistro.FINANCEIRO
+        );
+        caseRepository.cadastrar(caso);
     }
 }

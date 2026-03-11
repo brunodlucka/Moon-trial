@@ -1,12 +1,18 @@
 import { api, LightningElement, track } from 'lwc';
 import { toastErro, toastSucesso, toastAviso } from 'c/showToast';
 import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar';
+import obterDadosDoCaso from '@salesforce/apex/SurveyController.obterDadosDoCaso';
+import labelModalAlterarHospedesModalMontrealCabecalho from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealCabecalho';
+import labelModalAlterarHospedesModalMontrealConteudo from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealConteudo';
+import labelModalAlterarHospedesModalMontrealBotaoOK from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealBotaoOK';
+
+import ModalSurveyMontreal from "c/modalSurveyMontreal";
 
 export default class ModalAlterarReservaEditarHospede extends LightningElement {
     modalIsOpen = {
         modalAlterarReservaIsOpen : true,
         modalEditarHospedesIsOpen : false,
-        modalEditarData : false,
+        modalEditarData : false
     }
 
     @track loadSpinner = false;
@@ -26,7 +32,13 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
     @track StatusClass = 'defaultStatusClass';
     @track resgate;
 
-    modo=1;
+    labels = {
+        labelModalAlterarHospedesModalMontrealCabecalho,
+        labelModalAlterarHospedesModalMontrealConteudo,
+        labelModalAlterarHospedesModalMontrealBotaoOK      
+    };
+
+    modo = 1;
 
     quantidadeQuartos;
     quantidadeAdultos;
@@ -130,7 +142,8 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
             "dataDeCheckOut" : this.informacoesDaReserva.dataDeCheckOut,
             "numeroDaReserva" : this.obterNumeroDaReserva(),
             "isCommunity" : this.isCommunity(),
-            "numeroDeQuartos" : this.quantidadeQuartos
+            "numeroDeQuartos" : this.quantidadeQuartos,
+            "dataCancelamentoGratis" : this.resgate.Data_Cancelamento_Gratis__c
         };
         this.alterarReserva(entrada);
     }
@@ -144,14 +157,10 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         alterarHospedes({entrada:entrada})
         .then((response) => {
             if (response.includes('Erro')) {
-                toastErro(response, this);
+                this.exibirMensagemAlteracaoHospedes(response, 'error');
             } else {
-                toastSucesso(response, this);
+                this.exibirMensagemAlteracaoHospedes(response, 'success');
             }
-        }).finally(() => {
-            setTimeout(() => {
-                document.location.reload();
-            }, 2000);
         })
     }
 
@@ -197,5 +206,39 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
                 quarto.labelVerMais = 'MOSTRAR MENOS';
             }
         }
+    }
+
+    async exibirMensagemAlteracaoHospedes(msgConteudo, variantIcone) {
+        let caseId = null;
+        let protocolId = null;
+
+        if (variantIcone === 'success') {
+            try {
+                const results = await obterDadosDoCaso({ 
+                    resgateId: this.resgate?.Id, 
+                    assuntoIdExterno: 'AS-0013' 
+                });
+                if (results) {
+                    caseId = results.caseId;
+                    protocolId = results.protocolId;
+                }
+            } catch (error) {
+                console.error('Erro ao buscar dados do caso para a pesquisa:', error);
+            }
+        }
+
+        await ModalSurveyMontreal.open({
+            title: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
+            label: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
+            content: msgConteudo,
+            // okLabel: this.labels.labelModalAlterarHospedesModalMontrealBotaoOK, 
+            variant: variantIcone,
+            size: 'small',
+            resgateId: this.resgate?.Id,
+            caseId: caseId,
+            protocolId: protocolId
+        }).then(() => {
+            document.location.reload();
+        });
     }
 }

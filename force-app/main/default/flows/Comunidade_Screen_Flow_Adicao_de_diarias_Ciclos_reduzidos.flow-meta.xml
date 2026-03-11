@@ -42,7 +42,6 @@
             </value>
         </inputParameters>
         <nameSegment>AdicaoDiariasCommunityController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>HouveFalhaApex</assignToReference>
             <name>falhou</name>
@@ -66,13 +65,13 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>ClienteAdimplente</assignToReference>
             <name>isAdimplente</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <choices>
         <name>escolha_1</name>
         <choiceText>1</choiceText>
@@ -126,7 +125,7 @@
         <name>decisao_LimiteCreditoSuficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
-        <locationY>1646</locationY>
+        <locationY>2186</locationY>
         <defaultConnector>
             <targetReference>tela_AdicaoDeDiariasConcluida</targetReference>
         </defaultConnector>
@@ -160,7 +159,7 @@
         <locationX>512</locationX>
         <locationY>1538</locationY>
         <defaultConnector>
-            <targetReference>decisao_LimiteCreditoSuficiente</targetReference>
+            <targetReference>Obter_Contato</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -204,7 +203,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/03/2025 - Otavio Passarelli
+    <description>05/02/2026 - André Mendes
+Adição de Survey no processo de adição de diárias avulsas
+
+21/03/2025 - Otavio Passarelli
 Ajuste no fluxo para permitir que Adições de diárias sejam feitas mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
 31/01/2024 - Heitor Bresola
@@ -246,6 +248,127 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+    <recordCreates>
+        <name>Criar_Caso</name>
+        <label>Criar Caso</label>
+        <locationX>710</locationX>
+        <locationY>2078</locationY>
+        <connector>
+            <targetReference>decisao_LimiteCreditoSuficiente</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>Obter_Contato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assunto__c</field>
+            <value>
+                <elementReference>Obter_Assunto.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Categoria__c</field>
+            <value>
+                <stringValue>Solicitação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Baixa</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Protocolo__c</field>
+            <value>
+                <elementReference>Criar_Protocolo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tema__c</field>
+            <value>
+                <stringValue>Plano</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Criar_Protocolo</name>
+        <label>Criar Protocolo</label>
+        <locationX>710</locationX>
+        <locationY>1754</locationY>
+        <connector>
+            <targetReference>Obter_Record_Type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>Obter_Contato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contato__c</field>
+            <value>
+                <elementReference>Obter_Contato.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Portal do Cliente</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Protocolo__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Obter_Assunto</name>
+        <label>Obter Assunto</label>
+        <locationX>710</locationX>
+        <locationY>1970</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Caso</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id_externo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>AS-0002</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Administracao_de_Assuntos__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>obter_CatalogoPrecosPadrao</name>
         <label>Obter catálogo de preços padrão</label>
@@ -300,6 +423,27 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <queriedFields>Id_Vindi__c</queriedFields>
         <queriedFields>Limite_Credito_Disponivel__c</queriedFields>
         <queriedFields>Validade_da_Analise_de_Credito__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Obter_Contato</name>
+        <label>Obter Contato</label>
+        <locationX>710</locationX>
+        <locationY>1646</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Criar_Protocolo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -382,6 +526,34 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_Record_Type</name>
+        <label>Obter Record Type</label>
+        <locationX>710</locationX>
+        <locationY>1862</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_Assunto</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Geral</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obter_Usuario</name>
         <label>Obter usuário</label>
         <locationX>693</locationX>
@@ -417,6 +589,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>FalhaApexLabel</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Não foi possível concluir sua solicitação. Por favor, tente novamente mais tarde. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Caso o problema persista, entre em contato nossa central de atendimento, no telefone 0800-610-3311.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -425,7 +605,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <name>Solicitacao_de_analise_de_credito_screen</name>
         <label>Solicitação de análise de crédito</label>
         <locationX>578</locationX>
-        <locationY>1754</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -433,6 +613,95 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>Solicitacao_de_analise_de_credito_label</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 16px;&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Solicitacao_de_analise_de_credito_screen_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunitySemCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Solicitacao_de_analise_de_credito_screen_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -441,7 +710,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <name>tela_AdicaoDeDiariasConcluida</name>
         <label>Adição de diárias concluída</label>
         <locationX>842</locationX>
-        <locationY>1754</locationY>
+        <locationY>2294</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -449,6 +718,95 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>Adicao_de_diarias_concluida_label</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Sua solicitação foi concluída com &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;sucesso &lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;e suas diárias já estão disponíveis para utilização :)&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>tela_AdicaoDeDiariasConcluida_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SurveyCommunityComCredito</name>
+                    <extensionName>c:surveyCommunity</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>caseId</name>
+                        <value>
+                            <elementReference>Criar_Caso</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>protocolId</name>
+                        <value>
+                            <elementReference>Criar_Protocolo</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>surveyExternalId</name>
+                        <value>
+                            <stringValue>SF-0002</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_AdicaoDeDiariasConcluida_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -465,6 +823,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>ClienteInadimplenteLabel</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Clique aqui para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -485,6 +851,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>confirmarAlteracaoLabel</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;font-size: 16px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Para concluir sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;avançar.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -506,6 +880,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>Conferencia</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique em quantas vezes você gostaria que o valor total da adição de diárias seja dividido. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Note que o valor mensal será alterado automaticamente em decorrência da quantidade de parcelas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>tela_DadosNovaContratacao_Section1</name>
@@ -517,11 +899,27 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <name>Dados_nova_contratacao_plano_label</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!assinaturas_table.firstSelectedRow.Name}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>Dados_nova_contratacao_valorTotal_label</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Valor_Total}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -538,11 +936,27 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <name>Dados_nova_contratacao_qtdDiarias_label</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Quantidade_de_diarias_que_serao_adicionadas_input}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>Dados_nova_contratacao_valorMensal_label</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Valor_Mensal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -559,6 +973,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <name>txt_QuantDeCiclosDePagamento</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de parcelas:&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>var_QuantDeCiclosDePagamento</name>
@@ -571,6 +993,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -582,6 +1012,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -603,6 +1041,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>Selecao_Plano</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Selecione abaixo o plano para o qual você deseja adicionar diárias. Em seguida, clique em &lt;strong&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>assinaturas_table</name>
@@ -651,6 +1097,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -668,6 +1122,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <name>oportunidade_aberta_label</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe alguma outra solicitação em aberto. Em breve entraremos em contato.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -705,6 +1167,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <name>txt_IndiqueQuantidadeDeDiarias</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique a quantidade de diárias que deseja adicionar:&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>Quantidade_de_diarias_que_serao_adicionadas_input</name>
@@ -716,6 +1186,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 1 e 30.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0 &amp;&amp; {!Quantidade_de_diarias_que_serao_adicionadas_input} &lt; 31</formulaExpression>
@@ -742,6 +1220,14 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>

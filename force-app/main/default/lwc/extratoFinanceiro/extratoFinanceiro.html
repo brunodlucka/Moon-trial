@@ -27,6 +27,15 @@
                     </div>
                     <br></br>
                 </div>
+                <template if:true={caseId}>
+                    <div class="slds-align_absolute-center slds-card slds-p-around_medium slds-size_1-of-1 slds-medium-size_8-of-12">
+                        <c-survey-community
+                            survey-external-id={surveyExternalId}
+                            protocol-id={protocoloId}
+                            case-id={caseId}
+                        ></c-survey-community>
+                    </div>
+                </template>
             </div>
             <div slot="footer">
                 <lightning-button variant="neutral"

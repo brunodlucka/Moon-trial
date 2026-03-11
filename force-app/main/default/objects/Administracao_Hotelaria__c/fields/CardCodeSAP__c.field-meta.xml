@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CardCodeSAP__c</fullName>
+    <description>[US 11222] - Campo de controle preenchido pela GHO, utilizado em Hoteis cujo CNPJ já está cadastrado no SAP em outro Hotel.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Deve indicar o Card Code para Hotéis cujo CNPJ já consta cadastrado no SAP, quando não preenchido é utilizado o campo Nome (AH{000000}) na integração.
+Campo preenchido manualmente pela GHO.</inlineHelpText>
+    <label>Card Code SAP</label>
+    <length>15</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

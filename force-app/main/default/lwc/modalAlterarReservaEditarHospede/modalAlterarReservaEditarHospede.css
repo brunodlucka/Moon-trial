@@ -194,3 +194,17 @@ span.ajustar {
 li.divisao-quartos {
     margin-bottom: 10px;
 }
+
+.btn-fechar-branco {
+    background-color: white !important;
+    border-radius: 4px !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.btn-fechar-branco lightning-icon {
+    --sds-c-icon-color-foreground-default: #706e6b !important;
+}

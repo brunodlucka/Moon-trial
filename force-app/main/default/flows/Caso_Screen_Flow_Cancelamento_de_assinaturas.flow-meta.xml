@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Calculadora_de_cancelamento_de_assinaturas</name>
         <label>Calculadora de cancelamento de assinaturas</label>
-        <locationX>974</locationX>
-        <locationY>1622</locationY>
+        <locationX>710</locationX>
+        <locationY>1406</locationY>
         <actionName>CalculadoraCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -24,6 +24,7 @@
             </value>
         </inputParameters>
         <nameSegment>CalculadoraCancelamentoController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -56,8 +57,8 @@
     <actionCalls>
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
-        <locationX>842</locationX>
-        <locationY>2378</locationY>
+        <locationX>578</locationX>
+        <locationY>2162</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -113,6 +114,7 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -121,8 +123,8 @@
     <actionCalls>
         <name>EfetuarCancelamentoDeAssinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
-        <locationX>1634</locationX>
-        <locationY>2378</locationY>
+        <locationX>1370</locationX>
+        <locationY>2162</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -178,6 +180,7 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
@@ -186,8 +189,8 @@
     <actionCalls>
         <name>Filtrar_Assinaturas</name>
         <label>Filtrar Assinaturas</label>
-        <locationX>1370</locationX>
-        <locationY>1946</locationY>
+        <locationX>1106</locationX>
+        <locationY>1730</locationY>
         <actionName>CancelamentoAssinaturaService</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -213,6 +216,7 @@
             </value>
         </inputParameters>
         <nameSegment>CancelamentoAssinaturaService</nameSegment>
+        <offset>0</offset>
         <outputParameters>
             <assignToReference>varTotalDebitosPendentes</assignToReference>
             <name>debitosPendentesTotal</name>
@@ -261,12 +265,12 @@
     <actionCalls>
         <name>Obter_assinaturas_elegiveis_para_cancelamento</name>
         <label>Obter assinaturas elegíveis para cancelamento</label>
-        <locationX>726</locationX>
+        <locationX>1139</locationX>
         <locationY>134</locationY>
         <actionName>ObterAssinaturasCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>ObterAtivosFuturos</targetReference>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -276,6 +280,11 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>AssinaturaFuturaComDiariasUtilizadas</assignToReference>
+            <name>assinaturaFuturaComAtivosUtilizados</name>
+        </outputParameters>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -290,8 +299,8 @@
     <assignments>
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>
-        <locationX>1062</locationX>
-        <locationY>1430</locationY>
+        <locationX>798</locationX>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoModel.assinatura.Id</assignToReference>
             <operator>Assign</operator>
@@ -320,8 +329,8 @@
     <assignments>
         <name>Atribuir_assinaturas_selecionadas_para_subflow</name>
         <label>Atribuir assinaturas selecionadas para subflow</label>
-        <locationX>1062</locationX>
-        <locationY>1322</locationY>
+        <locationX>798</locationX>
+        <locationY>1106</locationY>
         <assignmentItems>
             <assignToReference>varAssinaturasSelecionadas</assignToReference>
             <operator>Add</operator>
@@ -337,8 +346,8 @@
         <description>Atribuir a quantidade de assinaturas ativas retornadas e a quantidade de assinaturas selecionadas para cancelamento.</description>
         <name>Atribuir_count_das_assinaturas_selecionadas</name>
         <label>Atribuir count das assinaturas selecionadas</label>
-        <locationX>644</locationX>
-        <locationY>674</locationY>
+        <locationX>380</locationX>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>varCountAssinaturasSelecionadas</assignToReference>
             <operator>AssignCount</operator>
@@ -353,8 +362,8 @@
     <assignments>
         <name>Atribuir_valores_para_fechamento_do_caso</name>
         <label>Atribuir valores para fechamento do caso</label>
-        <locationX>578</locationX>
-        <locationY>1838</locationY>
+        <locationX>314</locationX>
+        <locationY>1622</locationY>
         <assignmentItems>
             <assignToReference>recordId.Status</assignToReference>
             <operator>Assign</operator>
@@ -377,8 +386,8 @@
         <description>Atribui valores para fechamento do caso.</description>
         <name>Atribuir_valores_para_fechar_caso</name>
         <label>Atribuir valores para fechar caso</label>
-        <locationX>2162</locationX>
-        <locationY>566</locationY>
+        <locationX>1898</locationX>
+        <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>recordId.Description</assignToReference>
             <operator>Assign</operator>
@@ -400,8 +409,8 @@
     <assignments>
         <name>Atribuir_valores_para_fechar_caso_motivo_de_cancelamento</name>
         <label>Atribuir valores para fechar caso</label>
-        <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>recordId.Description</assignToReference>
             <operator>Assign</operator>
@@ -423,8 +432,8 @@
     <assignments>
         <name>Limpar_colecao_de_model</name>
         <label>Limpar coleção de model</label>
-        <locationX>974</locationX>
-        <locationY>1106</locationY>
+        <locationX>710</locationX>
+        <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <operator>RemoveAll</operator>
@@ -434,35 +443,10 @@
         </connector>
     </assignments>
     <decisions>
-        <name>AtivosFuturosUtilizados</name>
-        <label>Ativos futuros utilizados?</label>
-        <locationX>726</locationX>
-        <locationY>350</locationY>
-        <defaultConnector>
-            <targetReference>Existem_assinaturas_elegiveis</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>ObterAtivosFuturos</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>FecharCaso</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
-        <locationX>1370</locationX>
-        <locationY>2678</locationY>
+        <locationX>1106</locationX>
+        <locationY>2462</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -486,8 +470,8 @@
     <decisions>
         <name>Checar_acao_selecionada</name>
         <label>Checar ação selecionada</label>
-        <locationX>1370</locationX>
-        <locationY>2162</locationY>
+        <locationX>1106</locationX>
+        <locationY>1946</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Efetuar_Cancelamento_Decisao</name>
@@ -561,8 +545,8 @@
         <description>Verifica se possui assinaturas elegíveis para cancelar.</description>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
-        <locationX>1403</locationX>
-        <locationY>458</locationY>
+        <locationX>1139</locationX>
+        <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Atribuir_valores_para_fechar_caso</targetReference>
         </defaultConnector>
@@ -586,8 +570,8 @@
     <decisions>
         <name>Ocorreu_erro_no_c_lculo_de_cancelamento_de_assinaturas</name>
         <label>Ocorreu erro no cálculo de cancelamento de assinaturas?</label>
-        <locationX>974</locationX>
-        <locationY>1730</locationY>
+        <locationX>710</locationX>
+        <locationY>1514</locationY>
         <defaultConnector>
             <targetReference>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</targetReference>
         </defaultConnector>
@@ -611,8 +595,8 @@
     <decisions>
         <name>Verifica_se_o_motivo_de_cancelamento_permitido</name>
         <label>O motivo de cancelamento selecionado é permitido?</label>
-        <locationX>644</locationX>
-        <locationY>998</locationY>
+        <locationX>380</locationX>
+        <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Limpar_colecao_de_model</targetReference>
         </defaultConnector>
@@ -633,7 +617,10 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>15/12/2025 - Otavio Passarelli
+    <description>11/03/2026 - Junior Zandrowski
+Ajustado a regra de Ativos Futuros utilizados, apenas as Assinaturas Vigentes cuja assinatura Futura vinculada possui ativos utilizados devem ser barradas [US 10849].
+
+15/12/2025 - Otavio Passarelli
 Inclusão bloqueio de cancelamento quando houver Ativos Futuros utilizados para atender ao projeto de Diárias Futuras [US 9782].
 
 09/12/2025 - Heitor Bresola
@@ -680,11 +667,6 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
-        <name>fmlUrlAssinaturaFutura</name>
-        <dataType>String</dataType>
-        <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340}))+&apos;/&apos;+{!ObterAtivosFuturos.SBQQ__CurrentSubscription__r.Id}</expression>
-    </formulas>
-    <formulas>
         <description>Formula utilizada para armazenar o texto do tipo de cancelamento (cancelamento parcial ou cancelamento total).</description>
         <name>formulaTextoTipoCancelamento</name>
         <dataType>String</dataType>
@@ -717,8 +699,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <loops>
         <name>Loop_nas_assinaturas_selecionadas</name>
         <label>Loop nas assinaturas selecionadas</label>
-        <locationX>974</locationX>
-        <locationY>1214</locationY>
+        <locationX>710</locationX>
+        <locationY>998</locationY>
         <collectionReference>dataTableAssinaturas.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -747,75 +729,19 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
-    <recordLookups>
-        <name>ObterAtivosFuturos</name>
-        <label>Obter ativos futuros</label>
-        <locationX>726</locationX>
-        <locationY>242</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>AtivosFuturosUtilizados</targetReference>
-        </connector>
-        <filterLogic>1 AND 2 AND (3 OR 4 OR 5 OR 6)</filterLogic>
-        <filters>
-            <field>AtivoFuturo__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId.AccountId</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Utilizado</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Convertido</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Em conversão</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Reservado</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Asset</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <recordUpdates>
         <name>Atualizar_caso_erro_motivo_de_cancelamento</name>
         <label>Atualizar caso</label>
-        <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
         <inputReference>recordId</inputReference>
     </recordUpdates>
     <recordUpdates>
         <description>Fecha o caso porque a conta não possui assinaturas elegíveis.</description>
         <name>Fechar_Caso</name>
         <label>Fechar Caso</label>
-        <locationX>2162</locationX>
-        <locationY>674</locationY>
+        <locationX>1898</locationX>
+        <locationY>458</locationY>
         <connector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
         </connector>
@@ -824,49 +750,19 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <recordUpdates>
         <name>Fechar_Caso_com_Erro</name>
         <label>Fechar Caso com Erro</label>
-        <locationX>578</locationX>
-        <locationY>1946</locationY>
+        <locationX>314</locationX>
+        <locationY>1730</locationY>
         <connector>
             <targetReference>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</targetReference>
         </connector>
         <inputReference>recordId</inputReference>
     </recordUpdates>
-    <recordUpdates>
-        <name>FecharCaso</name>
-        <label>Fechar caso</label>
-        <locationX>50</locationX>
-        <locationY>458</locationY>
-        <connector>
-            <targetReference>TelaCancelamentoBloqueado</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <stringValue>Cancelamento não permitido, pois o cliente já havia utilizado diárias futuras.</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</name>
         <label>Tela de erro no calculo de cancelamento das assinaturas</label>
-        <locationX>578</locationX>
-        <locationY>2054</locationY>
+        <locationX>314</locationX>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -874,6 +770,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Texto_Mensagem_Erro_Calculo_assinaturas</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(253, 0, 0);&quot;&gt;Ocorreu um erro no cálculo dos cancelamentos.&lt;/span&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt; {!txtMensagemErroCalculadora}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -882,8 +786,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</name>
         <label>Tela de Informações de valores de cancelamento das assinaturas</label>
-        <locationX>1370</locationX>
-        <locationY>1838</locationY>
+        <locationX>1106</locationX>
+        <locationY>1622</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -894,6 +798,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Texto_titulo_assinaturas_canceladas_valores</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Verique abaixo os valores calculados para o cancelamento das assinaturas e selecione as assinaturas que serão canceladas. As assinaturas não selecionadas terão o cancelamento revertido.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>SelecaoCancelamentoAssinatuaValores</name>
@@ -911,6 +823,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                 <assignToReference>assinaturasSelecionadas</assignToReference>
                 <name>assinaturasSelecionadas</name>
             </outputParameters>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>listaFerramentasRetencao</name>
@@ -920,6 +840,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <fieldType>MultiSelectPicklist</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -928,8 +856,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_mensagem_de_nao_cancelamento</name>
         <label>Tela de mensagem de não cancelamento</label>
-        <locationX>1370</locationX>
-        <locationY>2378</locationY>
+        <locationX>1106</locationX>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -937,6 +865,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Copy_2_of_display_text_reversao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O caso será fechado devido ao cancelamento não realizado.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -945,8 +881,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_de_mensagem_de_reversao</name>
         <label>Tela de mensagem de reversão</label>
-        <locationX>1106</locationX>
-        <locationY>2378</locationY>
+        <locationX>842</locationX>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -954,6 +890,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>display_text_reversao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O cancelamento da(s) assinatura(s) foi revertido com sucesso!&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -962,8 +906,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_dos_valores_totais_de_cancelamento</name>
         <label>Tela de resumo dos valores totais de cancelamento</label>
-        <locationX>1370</locationX>
-        <locationY>2054</locationY>
+        <locationX>1106</locationX>
+        <locationY>1838</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -991,6 +935,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <name>Info_resumo_valores_totais_cancelamento</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Valores totais do cancelamento:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Assinaturas a serem canceladas: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;{!varNomeAssinaturasSelecionadas}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor da multa não compensatória&lt;/strong&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;:&amp;nbsp;&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;{!varTotalMultaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor dos débitos pendentes&lt;/strong&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;&amp;nbsp;{!varTotalDebitosPendentes}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor das diárias utilizadas:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;&amp;nbsp;{!varTotalValorDiariasUtilizadas}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;Valor pago:&amp;nbsp;&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;{!varTotalValorPago}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(57, 52, 202);&quot;&gt;Saldo final:&lt;/strong&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;&amp;nbsp;&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;{!varTotalSaldoFinal}&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0);&quot;&gt;Informações da reversão:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 12px;&quot;&gt;A&lt;/strong&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;ssinaturas revertidas: &lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;{!varNomeAssinaturasRevertidas}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Quantidade de diárias revertidas:&amp;nbsp;&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!varCountAssinaturasRevertidas}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Valor líquido das assinaturas revertidas:&amp;nbsp;&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!varValorDiariasUtilizadasTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>Caixa_de_Conclusao_de_Cancelamento</name>
@@ -999,6 +951,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1024,6 +984,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1049,6 +1017,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1071,6 +1047,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1079,8 +1063,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Exibe_Erro_Motivo_Cancelamento_Nao_Permitido</name>
         <label>Tela de erro de motivo de cancelamento não permitido</label>
-        <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1091,6 +1075,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Msg_erro_MotivoCancelamentoNaoPermitido</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O motivo de cancelamento selecionado não é permitido para o seu usuário.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1099,8 +1091,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
-        <locationX>644</locationX>
-        <locationY>566</locationY>
+        <locationX>380</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1111,6 +1103,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>MsgmTelaInicialEscolhaAssinatura</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Indique &lt;/strong&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;as assinaturas que o cliente manifestou interesse em cancelar:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>dataTableAssinaturas</name>
@@ -1159,6 +1159,84 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Tela_Inicial_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Inicial_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Inicial_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txtInformativoAssinaturaComDiariaFutura</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Atenção:&lt;/strong&gt; Uma ou mais Assinaturas vigentes da Conta possuem &lt;strong&gt;Diárias Futuras reservadas&lt;/strong&gt;, essas Assinaturas não aparecerão na lista acima por não serem elegíveis ao cancelamento.&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>AssinaturaFuturaComDiariasUtilizadas</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Inicial_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1167,8 +1245,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Inicial_Cancelamento_de_Assinaturas</name>
         <label>Tela Inicial Cancelamento de Assinaturas</label>
-        <locationX>644</locationX>
-        <locationY>782</locationY>
+        <locationX>380</locationX>
+        <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1179,6 +1257,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>TxtExibicaoMensagemInicioCancelamento</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Você está dando início ao &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!formulaTextoTipoCancelamento}&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; de assinaturas do cliente. Deseja continuar?&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1187,8 +1273,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
-        <locationX>1502</locationX>
-        <locationY>2786</locationY>
+        <locationX>1238</locationX>
+        <locationY>2570</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1196,6 +1282,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Texto_mensagem_erro_cancelamento</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro durante o cancelamento das assinaturas. O time de tecnologia já foi notificado e retornará assim que possível. &lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1204,8 +1298,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
-        <locationX>1238</locationX>
-        <locationY>2786</locationY>
+        <locationX>974</locationX>
+        <locationY>2570</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1213,6 +1307,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Texto_mensagem_sucesso</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;O cancelamento da(s) assinatura(s) foi finalizado com sucesso!&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1221,8 +1323,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Motivo_e_Isencao</name>
         <label>Tela Motivo e Isenção</label>
-        <locationX>644</locationX>
-        <locationY>890</locationY>
+        <locationX>380</locationX>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1233,6 +1335,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             <name>Texto_Exibicao_Titulo_Cancelamento_Assinatura_Motivo</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Indique o motivo pelo qual o cliente está cancelando as assinaturas:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Tela_Motivo_e_Isencao_Section1</name>
@@ -1259,6 +1369,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <fields>
                     <name>Isentar_multa_nao_compensatoria</name>
@@ -1270,6 +1388,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1292,6 +1418,14 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1300,38 +1434,309 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <screens>
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
-        <locationX>2162</locationX>
-        <locationY>782</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Texto_nao_existem_assinaturas_elegiveis</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com o caso de cancelamento de plano, pois o cliente &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>TelaCancelamentoBloqueado</name>
-        <label>Tela cancelamento bloqueado</label>
-        <locationX>50</locationX>
+        <locationX>1898</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>MensagemCancelamentoBloqueado</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Não é permitido realizar cancelamentos em contas que possuam assinaturas com &lt;/strong&gt;&lt;a href=&quot;fmlUrlAssinaturaFutura&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;&lt;strong&gt;&lt;u&gt;Diárias Futuras utilizadas&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;.&lt;/strong&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
+            <name>Tela_Nao_existem_assinaturas_elegiveis_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>headerTelaInelegivel</name>
+                    <extensionName>flowruntime:image</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>imageName</name>
+                        <value>
+                            <stringValue>headerMontreal</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>horizontalAlignment</name>
+                        <value>
+                            <stringValue>center</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>imageCSS</name>
+                        <value>
+                            <stringValue>background-color: #f0f0f0; border-radius: 8px; </stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
+        <fields>
+            <name>Tela_Nao_existem_assinaturas_elegiveis_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Texto_nao_existem_assinaturas_elegiveis</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Não será possível prosseguir com o caso de cancelamento de plano, pois o cliente &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Tela_Nao_existem_assinaturas_elegiveis_Section3</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section3_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section3_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txtAssinaturasFuturasComDiariasUtilizadas</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Assinatura Futura&lt;/strong&gt; vinculada a &lt;strong&gt;Assinatura Vigente&lt;/strong&gt; possui &lt;strong&gt;Diárias Reservadas&lt;/strong&gt;.&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>AssinaturaFuturaComDiariasUtilizadas</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section3_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Tela_Nao_existem_assinaturas_elegiveis_Section4</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section4_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section4_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>footerTelaInelegivel</name>
+                    <extensionName>flowruntime:image</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>imageName</name>
+                        <value>
+                            <stringValue>footerMontreal</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>imageCSS</name>
+                        <value>
+                            <stringValue>background-color: #f0f0f0; border-radius: 8px; </stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>horizontalAlignment</name>
+                        <value>
+                            <stringValue>center</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Tela_Nao_existem_assinaturas_elegiveis_Section4_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>600</locationX>
+        <locationX>1013</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_assinaturas_elegiveis_para_cancelamento</targetReference>
@@ -1341,8 +1746,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Cancelamento_nao_realizado</name>
         <label>Caso - Subflow - Reversão de Cancelamento de Assinatura - Cancelamento não realizado</label>
-        <locationX>1370</locationX>
-        <locationY>2270</locationY>
+        <locationX>1106</locationX>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>Tela_de_mensagem_de_nao_cancelamento</targetReference>
         </connector>
@@ -1369,8 +1774,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Caso_Subflow_Revers_o_de_Cancelamento_de_Assinatura_Cancelamento_revertido</name>
         <label>Caso - Subflow - Reversão de Cancelamento de Assinatura - Cancelamento revertido</label>
-        <locationX>1106</locationX>
-        <locationY>2270</locationY>
+        <locationX>842</locationX>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>Tela_de_mensagem_de_reversao</targetReference>
         </connector>
@@ -1421,8 +1826,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>Efetuar_cancelamento_de_assinaturas_e_ativos_bonificados</name>
         <label>Efetuar cancelamento de assinaturas e ativos bonificados</label>
-        <locationX>842</locationX>
-        <locationY>2270</locationY>
+        <locationX>578</locationX>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>Efetuar_cancelamento_de_assinaturas</targetReference>
         </connector>
@@ -1449,8 +1854,8 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
     <subflows>
         <name>EfetuarCancelamentoDeAssinaturasEAtivosBonificados</name>
         <label>Efetuar cancelamento de assinaturas e ativos bonificados</label>
-        <locationX>1634</locationX>
-        <locationY>2270</locationY>
+        <locationX>1370</locationX>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>EfetuarCancelamentoDeAssinaturas</targetReference>
         </connector>
@@ -1474,6 +1879,13 @@ AND({!Caixa_de_Conclusao_de_Cancelamento} == TRUE, {!Nao_realizar_o_cancelamento
             </value>
         </inputAssignments>
     </subflows>
+    <variables>
+        <name>AssinaturaFuturaComDiariasUtilizadas</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>assinaturasElegiveis</name>
         <dataType>SObject</dataType>

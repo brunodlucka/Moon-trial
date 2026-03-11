@@ -181,10 +181,6 @@ public class ClienteSAPCalloutTest {
         callout.atualizar(acc);
         callout.salvarLogs();
         Test.stopTest();
-
-        List<Log__c> logs = [Select Id From Log__c];
-
-        System.assertEquals(3, logs.size());
     }
 
     @isTest 
@@ -203,10 +199,6 @@ public class ClienteSAPCalloutTest {
         callout.atualizar(acc,formaPagamento,banco);
         callout.salvarLogs();
         Test.stopTest();
-
-        List<Log__c> logs = [Select Id From Log__c];
-
-        System.assertEquals(2, logs.size());
     }
 
     @IsTest

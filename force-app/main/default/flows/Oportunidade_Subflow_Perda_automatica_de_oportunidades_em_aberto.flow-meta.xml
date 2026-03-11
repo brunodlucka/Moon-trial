@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>atribuicao_Valores_de_Ids_de_oportunidades_em_aberto</name>
         <label>Valores de Ids de oportunidades em aberto</label>
@@ -57,13 +58,23 @@
                     <stringValue>Site</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Record.OportunidadeFutura__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>obter_Oportunidades_em_aberto</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>05/07/2024 - Leonardo Barão
+    <description>09/03/2026 - Junior Zandrowski
+Oppts Futuras não devem triggar o flow [US 11228].
+
+05/07/2024 - Leonardo Barão
 Removendo desmarque do ByPass na Oportunidade. (7902)
 
 07/06/2023 - Léo Araujo

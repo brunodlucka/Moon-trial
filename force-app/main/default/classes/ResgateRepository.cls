@@ -218,6 +218,7 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Pool__c,
+                        Administracao_Hotelaria__r.CardCodeSAPFormula__c,
                         CancelamentoComMulta__c,
                         Valor__c,
                         Pontuacao_da_reserva__c,
@@ -264,6 +265,7 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Pool__c,
+                        Administracao_Hotelaria__r.CardCodeSAPFormula__c,
                         CancelamentoComMulta__c,
                         Valor__c,
                         Pontuacao_da_reserva__c,
@@ -547,7 +549,7 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA 
                     AND QuantidadeParcelasComplemento__c > 0 
-                    AND IdVindiComplemento__c != null
+                    AND IdVindiComplemento__c != null 
                     AND DocEntryParcelaoComplemento__c != null 
                     AND Conta__r.Id_Vindi__c = :idVindi];
     }
