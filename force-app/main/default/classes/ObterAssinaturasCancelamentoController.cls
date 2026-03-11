@@ -22,16 +22,22 @@ global without sharing class ObterAssinaturasCancelamentoController {
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasValidasParaCancelamento(input.accountId);
             output.qtdAssinaturasAtivas = assinaturas.size();
 
-            Set<Id> assinaturasFuturasSet = new Set<Id>();
+            Set<String> assinaturasFuturasSet = new Set<String>();
             Map<Id,Id> assinaturaVigenteFuturaMap = new Map<Id,Id>();
             Map<Id, Boolean> assinaturaFuturaAtivosReservadosMap = new Map<Id, Boolean>();
+
             for (SBQQ__Subscription__c assinatura : assinaturas){
-                assinaturasFuturasSet.add(assinatura.AssinaturaFutura__c);
-                assinaturaVigenteFuturaMap.put(assinatura.Id, assinatura.AssinaturaFutura__c);
+                if(assinatura.AssinaturaFutura__c != null){
+                    assinaturasFuturasSet.add(assinatura.AssinaturaFutura__c);
+                    assinaturaVigenteFuturaMap.put(assinatura.Id, assinatura.AssinaturaFutura__c);
+                }
             }
 
             if(assinaturasFuturasSet.size() > 0){
-                List<Asset> ativosFuturosReservados = new AssetRepository().obterAtivosReservadosPorAssinatura(assinaturasFuturasSet);
+
+                List<String> assetStatus = new List<String> { AssetPickListsValues.EM_CONVERSAO, AssetPickListsValues.UTILIZADO, AssetPickListsValues.CONVERTIDO, AssetPickListsValues.RESERVADO };
+                List<Asset> ativosFuturosReservados = new AssetRepository().obterPor(new List<String>(assinaturasFuturasSet), assetStatus);
+                
                 for(Asset ativo : ativosFuturosReservados){
                     assinaturaFuturaAtivosReservadosMap.put(ativo.SBQQ__CurrentSubscription__c, true);
                 }
@@ -43,7 +49,8 @@ global without sharing class ObterAssinaturasCancelamentoController {
                 Boolean diariasFuturasReservadas = false;
 
                 if(assinaturaVigenteFuturaMap.containsKey(assinatura.Id) && assinaturaFuturaAtivosReservadosMap.containsKey(assinaturaVigenteFuturaMap.get(assinatura.Id))){
-                    diariasFuturasReservadas = assinaturaFuturaAtivosReservadosMap.get(assinatura.Id);
+                    diariasFuturasReservadas = assinaturaFuturaAtivosReservadosMap.get(assinaturaVigenteFuturaMap.get(assinatura.Id));
+                    output.assinaturaFuturaComAtivosUtilizados = diariasFuturasReservadas;
                 }
 
                 if((!diariasFuturasReservadas) && (diariasReservadas == null || diariasReservadas == 0)){
@@ -75,5 +82,8 @@ global without sharing class ObterAssinaturasCancelamentoController {
 
         @InvocableVariable
         public Integer qtdAssinaturasAtivas;
+
+        @InvocableVariable
+        public Boolean assinaturaFuturaComAtivosUtilizados;
     }
 }
