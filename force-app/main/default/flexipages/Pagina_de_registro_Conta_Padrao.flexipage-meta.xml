@@ -1166,6 +1166,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>FieldSetName</name>
+                    <value>ExtratoDeDiarias</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>HideOnError</name>
@@ -1177,6 +1178,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>RelationshipName</name>
+                    <value>Assets</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>SDGConfiguration</name>
@@ -1307,6 +1309,10 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>maintabs</value>
@@ -1586,6 +1592,10 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-32db50a6-ef21-464d-9f48-4ddcd7b14fbd</value>
