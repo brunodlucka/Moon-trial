@@ -15,9 +15,6 @@
                         <valueListItems>
                             <value>Delete</value>
                         </valueListItems>
-                        <valueListItems>
-                            <value>Clone</value>
-                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -748,6 +745,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>FieldSetName</name>
+                    <value>ExtratoDeDiarias</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>HideOnError</name>
@@ -759,6 +757,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>RelationshipName</name>
+                    <value>SBQQ__CoveredAssets__r</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>SDGConfiguration</name>
@@ -937,6 +936,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>queryData</name>
+                    <value>SELECT Data_Validade_Fim__c  FROM Asset WHERE SBQQ__CurrentSubscription__c =:recordId AND AtivoFuturo__c = true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>textColor</name>
@@ -1083,6 +1083,9 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Caso__c</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Valor__c</value>
                         </valueListItems>
                         <valueListItems>
                             <value>ValorTotal__c</value>
