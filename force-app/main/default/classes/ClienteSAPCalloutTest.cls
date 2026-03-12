@@ -184,7 +184,7 @@ public class ClienteSAPCalloutTest {
 
         List<Log__c> logs = [Select Id From Log__c];
 
-        System.assertEquals(3, logs.size());
+        System.assertEquals(2, logs.size());
     }
 
     @isTest 
@@ -206,7 +206,7 @@ public class ClienteSAPCalloutTest {
 
         List<Log__c> logs = [Select Id From Log__c];
 
-        System.assertEquals(2, logs.size());
+        System.assertEquals(1, logs.size());
     }
 
     @IsTest

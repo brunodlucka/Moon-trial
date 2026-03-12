@@ -30,28 +30,35 @@ public without sharing class BatchInternationalStates implements Database.Batcha
 
                String retornoEstados = BatchInternationalHotelsGetStates.sendGetStatesList(countryId);
 
-            if(retornoEstados!= null) {
+            if(retornoEstados == null) { continue; }
 
-                Map<String, Object> mapBody = (Map<String, Object>) JSON.deserializeUntyped(retornoEstados);
-                Map<String, Object> mapPositionsType  = (Map<String, Object>) mapBody.get('PositionsType');
+            Map<String, Object> mapBody;
+            Map<String, Object> mapPositionsType;
+            List<Object> listaPosicao;
 
-                List<Object> listaPosicao = (List<Object>) mapPositionsType.get('Positions');
+            try {
+                mapBody          = (Map<String, Object>) JSON.deserializeUntyped(retornoEstados);
+                mapPositionsType = (Map<String, Object>) mapBody.get('PositionsType');
+                listaPosicao     = (List<Object>) mapPositionsType.get('Positions');
+            } catch (Exception exParse) {
+                continue;
+            }
 
-                for(Object state : (List<Object>) listaPosicao) {
-                    Map<String, Object> mapPosicao = (Map<String, Object>) state;
+            for(Object state : (List<Object>) listaPosicao) {
+                Map<String, Object> mapPosicao = (Map<String, Object>) state;
 
-                    Integer stateId = Integer.valueOf(mapPosicao.get('Code'));
+                Integer stateId = Integer.valueOf(mapPosicao.get('Code'));
 
-                    Administracao_Hotelaria__c varAdministracaoHotelaria = montaRegistro (countryId, countryName, countryRecordId, mapPosicao);
+                Administracao_Hotelaria__c varAdministracaoHotelaria = montaRegistro (countryId, countryName, countryRecordId, mapPosicao);
 
-                    listNewEstates = trataRegistroDuplicado(stateId, varAdministracaoHotelaria, listNewEstates );
-                }
-               }
+                listNewEstates = trataRegistroDuplicado(stateId, varAdministracaoHotelaria, listNewEstates );
+            }
            }
         if(!listNewEstates.isEmpty()){
             try {
                 new administracaoHotelariaRepository().inserirOuAtualizarPorCodigoDoEstado(listNewEstates);
             } catch (Exception ex) {
+                new Log().excecao(ex);
                 throw new BatchInternationalStatesException('Não foi possível inserir/atualizar os estados.', ex);
             }
         }
