@@ -414,7 +414,6 @@ public class ClienteSAPCallout extends BaseCallOut {
     public class Hotel {
 
         private transient final String COUNTY = ' ';
-        private transient final Integer GROUP_CODE = 102;
         private transient final String STREET_NUMBER = '0';
         private transient final String CARD_TYPE = 'cSupplier';
         private transient final String BUILDING_FLOOR_ROOM = null;
@@ -434,10 +433,11 @@ public class ClienteSAPCallout extends BaseCallOut {
         public List<BPAddress> BPAddresses { get; set; }
 
         public void converterDados (Administracao_Hotelaria__c hotel) {
+            ParametrosHotelaria__mdt ph = ParametrosHotelaria__mdt.getInstance('CodigosDeHotelariaSAP');
 
             this.CardType = CARD_TYPE;
             this.CardCode = hotel.CardCodeSAPFormula__c; 
-            this.GroupCode = GROUP_CODE;
+            this.GroupCode = (Integer) (hotel.Localizacao__r.Pais_Omnibees__c == 'Brasil' ? ph.CodigoHotelariaNacionalSAP__c : ph.CodigoHotelariaInternacionalSAP__c);
             this.CardName = StringUtils.removerCaracterEspecial(hotel.Hotel_Omnibees__c?.toUpperCase());
             this.Phone1 = hotel?.Telefone_contato_1__c?.length() < 20 ? hotel.Telefone_contato_1__c : null;
             this.Phone2 = hotel?.Telefone_contato_2__c?.length() < 20 ? hotel.Telefone_contato_2__c  : null;
