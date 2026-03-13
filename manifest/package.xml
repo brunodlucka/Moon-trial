@@ -14,5 +14,9 @@
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
 		<name>Layout</name>
 	</types>
+	<types>
+		<members>AbstractRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
 	<version>66.0</version>
 </Package>
