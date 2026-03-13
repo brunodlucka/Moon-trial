@@ -84,6 +84,10 @@
                 <behavior>Readonly</behavior>
                 <field>Novo_Hotel__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Regiao__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
