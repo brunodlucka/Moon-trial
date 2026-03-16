@@ -305,6 +305,23 @@ public class FaturaVindiCallout extends BaseCallOut {
         return (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
     }
 
+    public BillResponse emitirCobrancaNaFatura (String idFatura) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+
+        HttpResponse response = builder
+            .setCustomSettings('EmitirCobrancaNaFatura')
+            .mergeEndpointField('{id}', idFatura)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        
+        if (response.getStatusCode() != StatusCode.CREATED) {
+            return null;
+        }
+        
+        return (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
+    }
+
     public MovementResponse abaterFatura(String billId, Decimal valorParaAbater, String descricao){
 
         HttpRestBuilder builder = new HttpRestBuilder();

@@ -15,6 +15,8 @@
 		<members>ConverterDiariasControllerTest</members>
 		<members>ConverterDiariasUseCase</members>
 		<members>ConverterDiariasUseCaseTest</members>
+		<members>EmitirCobrancaNaFaturaUseCase</members>
+		<members>EmitirCobrancaNaFaturaUseCaseTest</members>
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
 		<members>QuoteLineRepository</members>
