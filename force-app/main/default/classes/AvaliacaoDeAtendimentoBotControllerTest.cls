@@ -3,8 +3,10 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
 
     static final String PRIMEIRA_PERGUNTA = 'Em uma escala de 1 a 10 qual a nota que você daria para esse atendimento?';
     static final String SEGUNDA_PERGUNTA = 'Em uma escala de 1 a 10 o quanto você indicaria a Montreal para um amigo(a)?';
+    static final String TERCEIRA_PERGUNTA = 'A sua solicitação foi atendida nesse contato?';
     static final Double ORDER_NUMBER_1 = 0;
     static final Double ORDER_NUMBER_2 = 1;
+    static final Double ORDER_NUMBER_3 = 2;
    
     @TestSetup
     public static void criarDadosTest(){
@@ -19,6 +21,8 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         questions.add(question);
         question = TestUtils.criarSurveyQuestion(false, survey.Id, SEGUNDA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_PROBABILIDADE_INDICACAO, ORDER_NUMBER_2);
         questions.add(question);
+        question = TestUtils.criarSurveyQuestion(false, survey.Id, TERCEIRA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_SOLICITACAO_ATENDIDA, ORDER_NUMBER_3);
+        questions.add(question);
         insert questions; 
 
     }
@@ -31,6 +35,7 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         Protocolo__c protocolo = obterProtocolo();
         String notaDoAtendimento = '8';
         String probabilidadeDeIndicacao = '9';
+        String solicitacaoAtendida = 'Sim';
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
 
         sessaoMsg.Conta__c = conta.Id;
@@ -41,6 +46,7 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         input.messagingSessionId = sessaoMsg.Id;
         input.notaDoAtendimento = notaDoAtendimento;
         input.probabilidadeDeIndicacao = probabilidadeDeIndicacao;
+        input.solicitacaoAtendida = solicitacaoAtendida;
 
         Test.startTest();
         List<AvaliacaoDeAtendimentoBotController.BotOutputs> outputs = AvaliacaoDeAtendimentoBotController.iniciar(new List<AvaliacaoDeAtendimentoBotController.BotInputs>{input});

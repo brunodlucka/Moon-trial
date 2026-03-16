@@ -2,8 +2,10 @@
 public class AvaliacaoDeAtendimentoUseCaseTest {
     static final String PRIMEIRA_PERGUNTA = 'Em uma escala de 0 a 10 qual a nota que você daria para esse atendimento?';
     static final String SEGUNDA_PERGUNTA = 'Em uma escala de 0 a 10 o quanto você indicaria a Montreal para um amigo(a)?';
+    static final String TERCEIRA_PERGUNTA = 'A sua solicitação foi atendida nesse contato?';
     static final Double ORDER_NUMBER_1 = 0;
     static final Double ORDER_NUMBER_2 = 1;
+    static final Double ORDER_NUMBER_3 = 2;
 
     @TestSetup
     static void criarDados(){
@@ -22,6 +24,8 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         questions.add(question);
         question = TestUtils.criarSurveyQuestion(false, survey.Id, SEGUNDA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_PROBABILIDADE_INDICACAO, ORDER_NUMBER_2);
         questions.add(question);
+        question = TestUtils.criarSurveyQuestion(false, survey.Id, TERCEIRA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_SOLICITACAO_ATENDIDA, ORDER_NUMBER_3);
+        questions.add(question);
         insert questions;
 
     }
@@ -35,7 +39,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
         Integer notaDoAtendimento = 10;
         Integer probabilidadeDeIndicacao = 9;
-
+        
         Test.startTest();
         new AvaliacaoDeAtendimentoUseCase(conta.Id, protocolo.Id, notaDoAtendimento, probabilidadeDeIndicacao).executar();
         Test.stopTest();
@@ -107,7 +111,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         Protocolo__c protocolo = TestUtils.obterPrimeiroProtocoloEncontrado();
         Integer notaDoAtendimento = 10;
         Integer probabilidadeDeIndicacao = 10;
-        
+          
         Boolean excecaoFoiLancada = false;
         String mensagemDeExcecao;
 
@@ -187,6 +191,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         Protocolo__c protocolo = TestUtils.obterPrimeiroProtocoloEncontrado();
         Integer notaDoAtendimento = 10;
         Integer probabilidadeDeIndicacao = 10;
+  
         List<Survey_Question__c> questions = obterSurveyQuestion();
         delete questions;
         
