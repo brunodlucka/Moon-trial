@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EnvioBiometriaFacialUseCase</members>
-		<members>EnvioBiometriaFacialUseCaseTest</members>
+		<members>AvaliacaoDeAtendimentoBotController</members>
+		<members>AvaliacaoDeAtendimentoBotControllerTest</members>
+		<members>AvaliacaoDeAtendimentoUseCase</members>
+		<members>AvaliacaoDeAtendimentoUseCaseTest</members>
+		<members>IdExternoQuestion</members>
+		<members>IdExternoQuestionTest</members>
 		<name>ApexClass</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>PerguntaNPSAtendimento3</members>
+		<name>ConversationMessageDefinition</name>
+	</types>
+	<version>66.0</version>
 </Package>

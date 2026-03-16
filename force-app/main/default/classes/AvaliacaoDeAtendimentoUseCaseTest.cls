@@ -77,13 +77,14 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
         Integer notaDoAtendimento = 10;
         Integer probabilidadeDeIndicacao = 9;
+        String solicitacaoAtendida = 'Sim';
 
         sessaoMsg.Conta__c = conta.Id;
         sessaoMsg.Protocolo__c = protocolo.Id;
         update sessaoMsg;
 
         Test.startTest();
-        new AvaliacaoDeAtendimentoUseCase(sessaoMsg.Id, notaDoAtendimento, probabilidadeDeIndicacao).executar();
+        new AvaliacaoDeAtendimentoUseCase(sessaoMsg.Id, notaDoAtendimento, probabilidadeDeIndicacao, solicitacaoAtendida).executar();
         Test.stopTest();
 
         SurveyTaker__c surveyTaker = obterSurveyTaker();

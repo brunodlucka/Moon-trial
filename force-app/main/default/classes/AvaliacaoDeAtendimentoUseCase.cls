@@ -4,6 +4,7 @@ public class AvaliacaoDeAtendimentoUseCase {
     String idDoMessagingSession;
     Integer notaDoAtendimento;
     Integer probabilidadeDeIndicacao;
+    String solicitacaoAtendida;
 
     MessagingSession msgSession;
 
@@ -35,7 +36,7 @@ public class AvaliacaoDeAtendimentoUseCase {
         this.surveyQuestionResponseRepo = new SurveyQuestionResponseRepository();
     }
 
-    public AvaliacaoDeAtendimentoUseCase(String messagingSessionId, Integer notaDoAtendimento, Integer probabilidadeDeIndicacao) {
+    public AvaliacaoDeAtendimentoUseCase(String messagingSessionId, Integer notaDoAtendimento, Integer probabilidadeDeIndicacao, String solicitacaoAtendida) {
         this.idDoMessagingSession = messagingSessionId;
         this.messagingSessionRepo = new MessagingSessionRepository();
 
@@ -45,6 +46,7 @@ public class AvaliacaoDeAtendimentoUseCase {
         this.idDoProtocolo = this.msgSession.Protocolo__c;
         this.notaDoAtendimento = notaDoAtendimento;
         this.probabilidadeDeIndicacao = probabilidadeDeIndicacao;
+        this.solicitacaoAtendida = solicitacaoAtendida;
         this.surveyRepo = new SurveyRepository();
         this.contactRepo = new ContactRepository();
         this.surveyQuestionRepo = new SurveyQuestionRepository();
@@ -116,21 +118,24 @@ public class AvaliacaoDeAtendimentoUseCase {
 
         for(Survey_Question__c question : surveyQuestions) {
             if (question.IdExterno__c == IdExternoQuestion.ID_EXTERNO_QUESTAO_NOTA_ATENDIMENTO) {
-                responses.add(montarResponse(question, this.notaDoAtendimento, surveyTaker));
+                responses.add(montarResponse(question, this.notaDoAtendimento, surveyTaker, null));
             }
             else if (question.IdExterno__c == IdExternoQuestion.ID_EXTERNO_QUESTAO_PROBABILIDADE_INDICACAO) {
-                responses.add(montarResponse(question, this.probabilidadeDeIndicacao, surveyTaker));
+                responses.add(montarResponse(question, this.probabilidadeDeIndicacao, surveyTaker, null));
+            }
+            else if (question.IdExterno__c == IdExternoQuestion.ID_EXTERNO_QUESTAO_SOLICITACAO_ATENDIDA) {
+                responses.add(montarResponse(question, null, surveyTaker, this.solicitacaoAtendida));
             }
         }
 
         this.surveyQuestionResponseRepo.cadastrar(responses);
     }
 
-    private SurveyQuestionResponse__c montarResponse(Survey_Question__c question, Integer nota, SurveyTaker__c surveyTaker) {
+    private SurveyQuestionResponse__c montarResponse(Survey_Question__c question, Integer nota, SurveyTaker__c surveyTaker, String solicitacaoAtendida) {
         SurveyQuestionResponse__c response = new SurveyQuestionResponse__c();
 
         response.Survey_Question__c = question.Id;
-        response.Response__c = String.valueOf(nota);
+        response.Response__c = nota != null ? String.valueOf(nota) : solicitacaoAtendida;
         response.SurveyTaker__c = surveyTaker.Id;
 
         return response;
