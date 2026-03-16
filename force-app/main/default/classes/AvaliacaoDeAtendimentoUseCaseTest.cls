@@ -59,7 +59,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
 
         for(SurveyQuestionResponse__c response : responses){
 
-            System.assertEquals(surveyTaker.id, response.SurveyTaker__c, 'Deveria ter vinculado a SurveyTaker às 2 respostas.');
+            System.assertEquals(surveyTaker.id, response.SurveyTaker__c, 'Deveria ter vinculado a SurveyTaker às 3 respostas.');
 
             if(response.Survey_Question__r.IdExterno__c == IdExternoQuestion.ID_EXTERNO_QUESTAO_NOTA_ATENDIMENTO){
                 System.assertEquals('10', response.Response__c, 'Deveria ter preenchido o campo Response__c');
