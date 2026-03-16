@@ -58,7 +58,7 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         System.assertEquals(true, outputs[0].sucesso, 'Deveria ter enviado a pesquisa de satisfação.');
         System.assert(surveyTaker != null, 'Deveria ter criado a survey taker.');
         System.assert(!responses.isEmpty(), 'Deveria ter criado uma lista de respostas.');
-        System.assert(responses.size() == 2, 'Deveria ter criado duas respostas.');
+        System.assert(responses.size() == 3, 'Deveria ter criado três respostas.');
 
     }
 

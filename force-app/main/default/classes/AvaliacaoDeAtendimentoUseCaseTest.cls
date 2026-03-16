@@ -55,7 +55,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         List<Survey_Question__c> questions = obterSurveyQuestion();
 
         List<SurveyQuestionResponse__c> responses = obterSurveyQuestionResponse();
-        System.assertEquals(2, responses.size(), 'Deveria ter criado 2 respostas.');
+        System.assertEquals(3, responses.size(), 'Deveria ter criado 3 respostas.');
 
         for(SurveyQuestionResponse__c response : responses){
 
@@ -102,7 +102,7 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         List<Survey_Question__c> questions = obterSurveyQuestion();
 
         List<SurveyQuestionResponse__c> responses = obterSurveyQuestionResponse();
-        System.assertEquals(2, responses.size(), 'Deveria ter criado 2 respostas.');
+        System.assertEquals(3, responses.size(), 'Deveria ter criado 3 respostas.');
     }    
 
     @isTest
