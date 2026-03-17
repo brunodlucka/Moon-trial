@@ -144,6 +144,16 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Classificacao__c</fieldItem>
+                <identifier>RecordClassificacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.OwnerId</fieldItem>
@@ -432,7 +442,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ValorLiuquidoAssinaturasCanceladas__c</fieldItem>
+                <fieldItem>Record.ValorLiquidoAssinaturasCanceladas__c</fieldItem>
                 <identifier>RecordValorLiuquidoAssinaturasCanceladas_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -528,7 +538,7 @@
                 <identifier>RecorddescricaoFerramenta_cField</identifier>
                 <visibilityRule>
                     <criteria>
-                        <leftValue>{!Record.listaFerramentasRentecao__c}</leftValue>
+                        <leftValue>{!Record.listaFerramentasRetencao__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
                     </criteria>
