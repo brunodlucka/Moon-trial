@@ -24,11 +24,9 @@
             </value>
         </inputParameters>
         <nameSegment>AbatimentoFaturasInadimplentesController</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>65.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirResgateId</name>
         <label>Atribuir Resgate Id</label>
@@ -62,12 +60,6 @@
             <targetReference>SeletorDiariasTela</targetReference>
         </connector>
     </assignments>
-    <customProperties>
-        <name>ScreenProgressIndicator</name>
-        <value>
-            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
-        </value>
-    </customProperties>
     <decisions>
         <name>CasoEmAndamento</name>
         <label>Caso &quot;Em Andamento&quot;?</label>
@@ -91,6 +83,31 @@
                 <targetReference>ObterResgate</targetReference>
             </connector>
             <label>Em Andamento</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ContratoPaiEncontrado</name>
+        <label>Contrato Pai Encontrado?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>ContratoPaiNaoEncontradoTela</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterContratoPai</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ConsultarElegibilidadeParaAbatimento</targetReference>
+            </connector>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
@@ -143,7 +160,8 @@
             <label>Resgate Encontrado</label>
         </rules>
     </decisions>
-    <description>Junior Zandrowski - 02/2026: US 10279 [SQUAD RETENÇÃO] US Abatimento de Faturas em Atraso com Diárias Renovadas</description>
+    <description>Junior Zandrowski - 02/2026: US 10279 [SQUAD RETENÇÃO] US Abatimento de Faturas em Atraso com Diárias Renovadas
+--------------------- 16/03/2026: Bloqueio para habilitar o fluxo apenas para Cartão de Crédito e PIX, devido aos dias de compensação de boleto e débito em conta.</description>
     <environments>Default</environments>
     <formulas>
         <name>ValorToggle</name>
@@ -206,6 +224,41 @@
         <object>Resgate__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordLookups>
+        <name>obterContratoPai</name>
+        <label>obterContratoPai</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ContratoPaiEncontrado</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Forma_Pagamento__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Cartão de Crédito</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Forma_Pagamento__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>PIX</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>ObterResgate</name>
         <label>Obter Resgate</label>
@@ -312,6 +365,87 @@
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <screens>
+        <name>ContratoPaiNaoEncontradoTela</name>
+        <label>Contrato Pai Não Encontrado Tela</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Copy_1_of_headerMontrealTelaInelegivel</name>
+            <extensionName>flowruntime:image</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>imageName</name>
+                <value>
+                    <stringValue>headerMontreal</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>horizontalAlignment</name>
+                <value>
+                    <stringValue>center</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>imageCSS</name>
+                <value>
+                    <stringValue>background-color: #f0f0f0; border-radius: 8px; </stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>ContratoPaiNaoEncontradoTela_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ContratoPaiNaoEncontradoTela_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ContratoPaiNaoEncontradoTela_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Copy_1_of_txtInelegivel</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Não foi possível encontrar um &lt;strong&gt;Contrato Pai &lt;/strong&gt;elegível para o abatimento de faturas.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;Apenas as &lt;strong&gt;formas de pagamento&lt;/strong&gt; &quot;&lt;em&gt;Cartão de Crédito&lt;/em&gt;&quot; e &quot;&lt;em&gt;PIX&lt;/em&gt;&quot; estão habilitadas para o fluxo.&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ContratoPaiNaoEncontradoTela_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>InelegivelTela</name>
         <label>InelegívelTela</label>
@@ -499,7 +633,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>ConsultarElegibilidadeParaAbatimento</targetReference>
+            <targetReference>obterContratoPai</targetReference>
         </connector>
     </start>
     <status>Active</status>

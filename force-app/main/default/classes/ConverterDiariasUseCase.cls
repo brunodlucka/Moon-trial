@@ -129,6 +129,7 @@ public class ConverterDiariasUseCase {
         if(!(saldo > 0)) throw new GenericException('Valor de Credito não pode ser zero.');
 
         Map<String, List<AbatimentoFaturasIntegracaoSAPUseCase.DetalhesAbatimentoDTO>> productIdDetalhesAbatimentoMap = new Map<String, List<AbatimentoFaturasIntegracaoSAPUseCase.DetalhesAbatimentoDTO>>();
+        List<String> billIdsParaEmitirCobranca = new List<String>();
 
         for(FaturaVindiCallout.BillExtension fatura : billResponse.bills) {
 
@@ -150,6 +151,8 @@ public class ConverterDiariasUseCase {
             movimentoFinanceiro = faturaVindiCallout.abaterFatura(fatura.id, valorParaAbater, DESCRICAO_ABATIMENTO);
 
             if(!movimentoFinanceiro.falhaNaChamada()){
+
+                if(!abatimentoTotal) billIdsParaEmitirCobranca.add(fatura.id);
 
                 saldoConsumido += valorParaAbater;
                 saldo -= valorParaAbater;
@@ -212,16 +215,12 @@ public class ConverterDiariasUseCase {
         if(saldoConsumido > 0){
 
             List<SBQQ__Subscription__c> assinaturasParaAtualizar = new List<SBQQ__Subscription__c>();
-            Map<String, Boolean> assinaturaJaAtualizada = new Map<String, Boolean>();
 
-            for (String vindiItemId : IdsVindiItensUtilizados) {
-                if(vindiItemAssinaturaMap.containsKey(vindiItemId) && !assinaturaJaAtualizada.containsKey(vindiItemAssinaturaMap.get(vindiItemId).Id)){
-                    assinaturaJaAtualizada.put(vindiItemAssinaturaMap.get(vindiItemId).Id, true);
-                    SBQQ__Subscription__c assinaturaParaAtualizar = new SBQQ__Subscription__c();
-                    assinaturaParaAtualizar.Id = vindiItemAssinaturaMap.get(vindiItemId).Id;
-                    assinaturaParaAtualizar.AssinaturaUtilizadaParaAbatimento__c = true;
-                    assinaturasParaAtualizar.add(assinaturaParaAtualizar);
-                }
+            for (Id assinaturaId : assinaturasIds) {
+                SBQQ__Subscription__c assinaturaParaAtualizar = new SBQQ__Subscription__c();
+                assinaturaParaAtualizar.Id = assinaturaId;
+                assinaturaParaAtualizar.AssinaturaUtilizadaParaAbatimento__c = true;
+                assinaturasParaAtualizar.add(assinaturaParaAtualizar);
             }
 
             if(assinaturasParaAtualizar.size() > 0) subscriptionRepo.atualizar(assinaturasParaAtualizar);
@@ -260,7 +259,12 @@ public class ConverterDiariasUseCase {
             abatimentoFaturasDTO.productIdDetalhesAbatimentoMap = productIdDetalhesAbatimentoMap;
 
             AbatimentoFaturasIntegracaoSAPUseCase integracaoSAPUseCase = new AbatimentoFaturasIntegracaoSAPUseCase();
-            integracaoSAPUseCase.enfileirarIntegracao(abatimentoFaturasDTO);        
+            integracaoSAPUseCase.enfileirarIntegracao(abatimentoFaturasDTO);    
+            
+            if(billIdsParaEmitirCobranca.size() > 0){
+                EmitirCobrancaNaFaturaUseCase emitirCobrancaUseCase = new EmitirCobrancaNaFaturaUseCase();
+                emitirCobrancaUseCase.enfileirarIntegracao(billIdsParaEmitirCobranca, assinaturas[0].SBQQ__Account__c);
+            }
 
         }
 
@@ -293,9 +297,16 @@ public class ConverterDiariasUseCase {
     }
 
     public Set<String> montarSetVindiItens(List<SBQQ__Subscription__c> assinaturas){
+
+        if(!(assinaturas.size() > 0)) return null;
+
         Set<String> vindiItensSet = new Set<String>();
 
-        for (SBQQ__Subscription__c assinatura : assinaturas) {
+        List<Id> accountIds = new List<Id>{assinaturas[0].SBQQ__Account__c};
+
+        List<SBQQ__Subscription__c> assinaturasDaConta = subscriptionRepo.obterPor(accountIds);
+
+        for (SBQQ__Subscription__c assinatura : assinaturasDaConta) {
             vindiItensSet.add(assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
         }
 
