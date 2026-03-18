@@ -46,7 +46,7 @@ global class EfetuarCancelamentoAssinaturaController {
                 'O cancelamento de plano foi revertido com sucesso.';
             casoAtualizar.diariasCanceladas__c = qtdDiariasCanceladas;
             casoAtualizar.Assinaturas_Canceladas__c = String.valueOf(qtdAssinaturasCanceladas); 
-            casoAtualizar.ValorLiuquidoAssinaturasCanceladas__c = valorDiariasCanceladas;
+            casoAtualizar.ValorLiquidoAssinaturasCanceladas__c = valorDiariasCanceladas;
             casoAtualizar.Cancelamento_Revertido__c = anyFalse;
             casoAtualizar.Assinaturas_Revertidas__c = qtdAssinaturasRevertidas;
             casoAtualizar.Diarias_Revertidas__c = input.qtdDiariasRevertidas;
