@@ -225,8 +225,10 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         private final String MENSAGEM_DATA_ALTERACAO_INVALIDA = System.Label.msgBloqueioPeriodoAlteracaoFormaPgto;
 
         private final String STATUS_SUCESSO = 'SUCESSO';
-        private final String MENSAGEM_SUCESSO = System.Label.msgPedidoEmAnaliseDeCredito;
-
+        private final String TITULO_MENSAGEM = System.Label.ttlMsgPedidoEmAnaliseDeCredito;
+        private final String CONTEUDO_MENSAGEM = System.Label.cntMsgPedidoEmAnaliseDeCredito;
+        private final String MENSAGEM_SUCESSO = TITULO_MENSAGEM +'\n'+CONTEUDO_MENSAGEM;
+        
         private final String MENSAGEM_CARTAO_INVALIDO = System.Label.msgCartaoCreditoInvalido;
 
         public String status = '';
