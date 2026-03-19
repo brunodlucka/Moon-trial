@@ -10,6 +10,11 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>cntMsgPedidoEmAnaliseDeCredito</members>
+		<members>ttlMsgPedidoEmAnaliseDeCredito</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
 		<members>confirmationDialog</members>
 		<name>LightningComponentBundle</name>
 	</types>
