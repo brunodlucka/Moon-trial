@@ -3,7 +3,6 @@
 	<types>
 		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
 		<members>EnvioDadosBancarioVindiUseCase</members>
-		<members>EnvioDadosBoletoVindiUseCaseTest</members>
 		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
 		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
 		<members>EnvioDadosPIXVindiUseCaseTest</members>
