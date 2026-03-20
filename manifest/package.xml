@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
-		<members>EnvioDadosBancarioVindiUseCase</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<members>EnvioDadosPIXVindiUseCaseTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>RevisaoDeNoShowUseCase</members>
+		<members>RevisaoDeNoShowUseCaseTest</members>
+		<members>ValidaResgateNoSapController</members>
+		<members>ValidaResgateNoSapControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>cntMsgPedidoEmAnaliseDeCredito</members>
-		<members>ttlMsgPedidoEmAnaliseDeCredito</members>
-		<name>CustomLabel</name>
+		<members>Resgate__c.Multa_No_Show__c</members>
+		<members>Resgate__c.ValorDeUtilizacao__c</members>
+		<members>Resgate__c.ValorDeComplementoUtilizado__c </members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>confirmationDialog</members>
-		<name>LightningComponentBundle</name>
+		<members>ParametrosSAP.Usage</members>
+		<name>CustomMetadata</name>
+	</types>
+	<types>
+		<members>CasoScreenFlowREvisaoDeNoShow</members>
+		<name>Flow</name>
 	</types>
 	<version>64.0</version>
 </Package>
