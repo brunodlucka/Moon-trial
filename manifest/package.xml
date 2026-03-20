@@ -4,7 +4,7 @@
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoCompraReservaSAPUseCaseTest</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
