@@ -23,6 +23,14 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>CartaPadraoCostingCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CartaPadraoItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
         <field>CompraCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -52,6 +60,10 @@
     </values>
     <values>
         <field>DiariaExpiradaItemCode__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>EstornoDeComplementoItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
