@@ -153,7 +153,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : usageItem;
                 item.Quantity = 1;
-                item.UnitPrice = ativo.Preco_liquido__c;
+                item.UnitPrice = ativo.ValorDeUtilizacao__c;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = codeSAP.VendaCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
@@ -374,8 +374,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
         switch on tipo {
 
             when 'Venda' {
-                item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-                item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+                item.UnitPrice = resgate.ValorComplemento__c;
+                item.LineTotal = resgate.ValorComplemento__c;
                 item.CostingCode = codeSAP.VendaCostingCode__c;                
             }
             when 'Compra' {
