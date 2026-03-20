@@ -14,7 +14,7 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
 
     public String upgrade(UpgradePlanoAbstract.UpgradePlanoParametros parametros) {
         Request_Parameters__c params = Request_Parameters__c.getValues('UpgradePlano');
-        String body = JSON.serialize(new Parametros(parametros));
+        String body = JSON.serialize(parametros);
 
         String token = this.token.obter();
 
