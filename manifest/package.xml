@@ -1,40 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarCancelamentoAssControllerTest</members>
-		<members>EfetuarCancelamentoAssinaturaController</members>
-        <members>CartaExpiradaIntegracaoSAPUseCase</members>
-		<members>CartaExpiradaIntegracaoSAPUseCaseTest</members>
-        <members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>BatchInternationalStates</members>
-		<members>BatchInternationalStatesTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
+		<members>EnvioBiometriaFacialUseCase</members>
+		<members>EnvioBiometriaFacialUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
-        <members>ParametrosHotelaria__mdt.CodigoHotelariaInternacionalSAP__c</members>
-		<members>ParametrosHotelaria__mdt.CodigoHotelariaNacionalSAP__c</members>
-		<members>Case.ValorLiquidoAssinaturasCanceladas__c</members>
-		<members>Case.listaFerramentasRetencao__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Clientes_contas_e_casos</members>
-		<name>ReportType</name>
-	</types>
-    <types>
-		<members>ParametrosHotelaria.CodigosDeHotelariaSAP</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>ParametrosHotelaria__mdt-Parâmetro Hotelaria Layout</members>
-		<name>Layout</name>
-	</types>
-	<version>64.0</version>
+	<version>63.0</version>
 </Package>

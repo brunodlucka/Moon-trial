@@ -12,6 +12,12 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
 
         Id templateId = [SELECT Id FROM EmailTemplate WHERE DeveloperName = 'EmailDeSolicitacaoDeBiometria' LIMIT 1].Id;
 
+        Opportunity estadoAtualOportunidade = [SELECT Id, ClearSaleTransactionId__c, Biolink__c FROM Opportunity WHERE Id =:oportunidade.id LIMIT 1 FOR UPDATE];
+
+        if(estadoAtualOportunidade.ClearSaleTransactionId__c != null && estadoAtualOportunidade.Biolink__c != null){
+            return;
+        } 
+
         Integer contadorRetry = Integer.valueOf(oportunidade.ContadorEnvioBiometriaFacialRetry__c);
 
         Opportunity oportunidadeParaAtualizar = new Opportunity();
@@ -25,12 +31,6 @@ public class EnvioBiometriaFacialUseCase implements Queueable, Database.AllowsCa
             if(transactionId != null) {
 
                 String urlBiometria = obterBiometriaURL(transactionId, token);
-                
-                Opportunity estadoAtualOportunidade = [SELECT Id, ClearSaleTransactionId__c, Biolink__c FROM Opportunity WHERE Id =:oportunidade.id LIMIT 1];
-
-                if(estadoAtualOportunidade.ClearSaleTransactionId__c != null && estadoAtualOportunidade.Biolink__c != null){
-                    return;
-                } 
                     
                 if(urlBiometria != null) {                    
                     oportunidadeParaAtualizar.ClearSaleTransactionId__c = transactionId;
