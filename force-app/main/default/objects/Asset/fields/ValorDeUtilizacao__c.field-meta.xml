@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ValorDeUtilizacao__c</fullName>
     <description>Preço utilizado na integração de Pedido de Venda com o SAP.</description>
-    <formula>IF(SBQQ__CurrentSubscription__r.AssinaturaBonificada__c, Preco_de_lista__c, Preco_liquido__c)</formula>
+    <formula>IF(OR(SBQQ__CurrentSubscription__r.AssinaturaBonificada__c, SBQQ__CurrentSubscription__r.SBQQ__Discount__c = 100), Preco_de_lista__c, Preco_liquido__c)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Preço utilizado na integração de Pedido de Venda com o SAP.</inlineHelpText>
     <label>Valor de Utilização</label>

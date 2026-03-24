@@ -210,7 +210,8 @@
                                     Preco_liquido__c,
                                     Preco_de_lista__c,
                                     Product2.Valor_Maximo__c,
-                                    AtivoFuturo__c
+                                    AtivoFuturo__c,
+                                    ValorDeUtilizacao__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
