@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Regiao__c</fullName>
+    <description>Campo preenchido automaticamente com base nas informações de localização do hotel (EstadoOmnibeesFormula__c). [US 10801].</description>
+    <externalId>false</externalId>
+    <formula>CASE(
+EstadoOmnibeesFormula__c,
+
+&quot;Parana&quot;,&quot;Sul&quot;,
+&quot;Santa Catarina&quot;,&quot;Sul&quot;,
+&quot;Rio Grande do Sul&quot;,&quot;Sul&quot;,
+
+&quot;Sao Paulo&quot;,&quot;Sudeste&quot;,
+&quot;Rio de Janeiro&quot;,&quot;Sudeste&quot;,
+&quot;Minas Gerais&quot;,&quot;Sudeste&quot;,
+&quot;Espirito Santo&quot;,&quot;Sudeste&quot;,
+
+&quot;Mato Grosso&quot;,&quot;Centro-Oeste&quot;,
+&quot;Mato Grosso do Sul&quot;,&quot;Centro-Oeste&quot;,
+&quot;Goias&quot;,&quot;Centro-Oeste&quot;,
+&quot;Distrito Federal&quot;,&quot;Centro-Oeste&quot;,
+
+&quot;Bahia&quot;,&quot;Nordeste&quot;,
+&quot;Pernambuco&quot;,&quot;Nordeste&quot;,
+&quot;Ceara&quot;,&quot;Nordeste&quot;,
+&quot;Rio Grande do Norte&quot;,&quot;Nordeste&quot;,
+&quot;Paraiba&quot;,&quot;Nordeste&quot;,
+&quot;Alagoas&quot;,&quot;Nordeste&quot;,
+&quot;Sergipe&quot;,&quot;Nordeste&quot;,
+&quot;Maranhao&quot;,&quot;Nordeste&quot;,
+&quot;Piaui&quot;,&quot;Nordeste&quot;,
+
+&quot;Amazonas&quot;,&quot;Norte&quot;,
+&quot;Pará&quot;,&quot;Norte&quot;,
+&quot;Acre&quot;,&quot;Norte&quot;,
+&quot;Rondonia&quot;,&quot;Norte&quot;,
+&quot;Roraima&quot;,&quot;Norte&quot;,
+&quot;Amapa&quot;,&quot;Norte&quot;,
+&quot;Tocantins&quot;,&quot;Norte&quot;,
+
+&quot;Internacional&quot;
+)</formula>
+    <label>Região</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
