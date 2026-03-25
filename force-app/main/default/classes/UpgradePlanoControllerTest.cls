@@ -86,13 +86,20 @@ public class UpgradePlanoControllerTest {
         parametros.quantidadeDiariasUpgrade = 7;
         parametros.diariasRestantesContratadasDoPlanoAtual = 7;
 
-        RestContext.response = new RestResponse();
+        RestRequest req = new RestRequest();
+        req.requestUri = '/services/apexrest/v1/upgrade-plano-comunidade';
+        req.httpMethod = 'POST';
+        
+        String json = Json.serialize(parametros);
+        req.requestBody = Blob.valueOf(json);
+
+        RestResponse res = new RestResponse();
+        RestContext.request = req;
+        RestContext.response = res;
 
         Test.startTest();
-        UpgradePlanoController.upgrade(parametros);
+        UpgradePlanoController.upgrade();
         Test.stopTest();
-
-        System.debug(JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
 
         SBQQ__Quote__c cotacaoUpgrade = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Type__c =: QuotePickListsValues.UPGRADE LIMIT 1];
         SBQQ__QuoteLine__c linhaPlanoAtualUpgrade = [SELECT Id, IdVindiItemAssinaturaDesconto__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 1 AND SBQQ__Quote__c =: cotacaoUpgrade.Id LIMIT 1];

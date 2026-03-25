@@ -13,3 +13,7 @@
     font-size: large;
     color: #730001;
 }
+.alinhamento,
+.alinhamento-estilizado {
+    white-space: pre-line;
+}

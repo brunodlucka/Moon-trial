@@ -8,14 +8,20 @@
 global without sharing class UpgradePlanoController {
 
     @HttpPost
-    global static void upgrade(UpgradePlanoAbstract.UpgradePlanoParametros parametros) {
-        UpgradePlanoComunidadeUseCase useCase = new UpgradePlanoComunidadeUseCase(parametros);
+    global static void upgrade() {
+
+        RestRequest req = RestContext.request;
+        String body = req.requestBody.toString();
         
+        UpgradePlanoAbstract.UpgradePlanoParametros parametros = (UpgradePlanoAbstract.UpgradePlanoParametros) JSON.deserialize(body, UpgradePlanoAbstract.UpgradePlanoParametros.class);
+        UpgradePlanoComunidadeUseCase useCase = new UpgradePlanoComunidadeUseCase(parametros);
+
         try {
             useCase.executar();
             RestUtil.definirCodigoDeStatusDaRespostaAtual(StatusCode.OK);
         } catch (Exception ex) {
             RestUtil.definirCodigoDeStatusDaRespostaAtual(StatusCode.INTERNAL_SERVER_ERROR);
+            new Log().excecao(ex);
         }
 
         RestContext.response.responseBody = Blob.valueOf(useCase.obterRetornoStatusOportunidadeUpgrade());

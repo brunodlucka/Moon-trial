@@ -1,9 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EnvioBiometriaFacialUseCase</members>
-		<members>EnvioBiometriaFacialUseCaseTest</members>
-		<name>ApexClass</name>
+        <members>UpgradePlanoCommunityCallout</members>
+        <members>UpgradePlanoCommunityCalloutTest</members>
+        <members>UpgradePlanoController</members>
+        <members>UpgradePlanoControllerTest</members>
+		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
+		<members>EnvioDadosBancarioVindiUseCase</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
+		<members>EnvioDadosPIXVindiUseCaseTest</members>
+        <name>ApexClass</name>
+    </types>
+	<types>
+		<members>confirmationDialog</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<version>63.0</version>
+	<types>
+		<members>cntMsgPedidoEmAnaliseDeCredito</members>
+		<members>ttlMsgPedidoEmAnaliseDeCredito</members>
+		<name>CustomLabel</name>
+	</types>
+    <types>
+        <members>Classes_do_Apex</members>
+        <name>PermissionSet</name>
+    </types>
+	<types>
+		<members>Administracao_Hotelaria__c.Regiao__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Case.Edicao_de_casos_em_uma_fila</members>
+		<name>ValidationRule</name>
+	</types>
+    <version>64.0</version>
 </Package>

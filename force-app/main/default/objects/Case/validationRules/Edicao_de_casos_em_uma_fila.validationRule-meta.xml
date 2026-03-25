@@ -6,29 +6,47 @@
 Casos em fila não podem ser editados.
 
 20/02/2026 - Matheus Galvão
-Adição de novos perfis na regra [US 11104].</description>
+Adição de novos perfis na regra [US 11104].
+
+25/03/2026 - Bruno D Lucka
+Adicionando novos perfis e complemento de validação de ownerID US 11230</description>
     <errorConditionFormula>AND(
-NOT($Permission.Finalizacao_de_Casos_de_Cobranca_Inadimplente),
-NOT(
-AND(
-				OR(
-								$Profile.Name = &quot;Atendente&quot;,
-        $Profile.Name = &quot;Analista de Crédito&quot;,
-								$Profile.Name = &quot;Gestão Financeiro&quot;
-				),
-Assunto__r.Id_externo__c = &quot;AS-0096&quot;
-)
-),
-NOT(ISBLANK(Owner:Queue.OwnerId)),
-NOT($Profile.Name == &quot;PushWebHook Perfil&quot;),
-OR(
-ISCHANGED(Id_Fatura_Vindi__c),
-ISCHANGED(Protocolo__c),
-ISCHANGED(Status),
-ISCHANGED(Description),
-ISCHANGED(ContactId),
-ISCHANGED(OwnerId)
-)
+    NOT($Permission.Finalizacao_de_Casos_de_Cobranca_Inadimplente),
+    NOT(
+        AND(
+            OR(
+                $Profile.Name = &quot;Atendente&quot;,
+                $Profile.Name = &quot;Analista de Crédito&quot;,
+                $Profile.Name = &quot;Gestão Financeiro&quot;,
+                $Profile.Name = &quot;Atendente Chat&quot;,
+                $Profile.Name = &quot;Backoffice Atendimento&quot;,
+                $Profile.Name = &quot;Gestão Atendimento&quot;
+            ),
+            Assunto__r.Id_externo__c = &quot;AS-0096&quot;
+        )
+    ),
+    NOT(ISBLANK(Owner:Queue.OwnerId)),
+    NOT($Profile.Name == &quot;PushWebHook Perfil&quot;),
+    OR(
+        ISCHANGED(Id_Fatura_Vindi__c),
+        ISCHANGED(Protocolo__c),
+        ISCHANGED(Status),
+        ISCHANGED(Description),
+        ISCHANGED(ContactId),
+        AND(
+            ISCHANGED(OwnerId),
+            NOT(
+                OR(
+                    $Profile.Name = &quot;Atendente&quot;,
+                    $Profile.Name = &quot;Analista de Crédito&quot;,
+                    $Profile.Name = &quot;Gestão Financeiro&quot;,
+                    $Profile.Name = &quot;Atendente Chat&quot;,
+                    $Profile.Name = &quot;Backoffice Atendimento&quot;,
+                    $Profile.Name = &quot;Gestão Atendimento&quot;
+                )
+            )
+        )
+    )
 )</errorConditionFormula>
     <errorMessage>É necessário ser proprietário do caso para poder editá-lo.</errorMessage>
 </ValidationRule>

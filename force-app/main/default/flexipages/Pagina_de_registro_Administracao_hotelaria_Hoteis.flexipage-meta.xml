@@ -345,16 +345,6 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CEP_hotel_Omnibees__c</fieldItem>
-                <identifier>RecordCEP_hotel_Omnibees_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Endereco_do_hotel_Omnibees__c</fieldItem>
                 <identifier>RecordEndereco_do_hotel_Omnibees_cField</identifier>
             </fieldInstance>
@@ -389,10 +379,30 @@
                 <identifier>RecordUFOmnibeesFormula_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Regiao__c</fieldItem>
+                <identifier>RecordRegiao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-41460473-abf3-47d3-b400-b525315bdb08</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CEP_hotel_Omnibees__c</fieldItem>
+                <identifier>RecordCEP_hotel_Omnibees_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
