@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountPickListsValues</members>
-		<members>AccountPickListsValuesTest</members>
-		<name>ApexClass</name>
+		<members>consultaFaturaVindi</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<types>
-		<members>Case.Edicao_de_casos_em_uma_fila</members>
-		<name>ValidationRule</name>
+		<members>CasoTipoDeRegistroTest</members>
+		<name>ApexClass</name>
 	</types>
-	<version>66.0</version>
+	<version>64.0</version>
 </Package>
