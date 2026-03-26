@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValorAprovacaoGestor__c</fullName>
+    <description>25/03/2026 - Heitor Bresola
+Campo criado para calcular o valor retido pelo gestor, sendo a diferença entre a valor de multa cobrando pelo hotel e o valor retido do cliente.</description>
+    <formula>IF(ValorDeMultaCobrado__c &gt; ValorTotalRetido__c,ValorDeMultaCobrado__c -  ValorTotalRetido__c, 0)</formula>
+    <label>Valor aprovação gestor</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
