@@ -257,6 +257,19 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         Boolean noShowPerdaoTotal = noShowPerdaoTotal(resgate);
 
+        // No fluxo de No-Show, ValorComplementoSemMargem__c no resgate contém o valor ORIGINAL
+        // do complemento da reserva (antes da revisão), não o valor RETIDO na revisão.
+        // Por isso, para o No-Show derivamos o complemento sem margem a partir de valorDeComplementoRetido
+        // (que é o complemento retido COM margem, repassado pelo use case).
+        // Para fluxos normais (sem no-show), usamos ValorComplementoSemMargem__c normalmente.
+        Decimal valorSemComplemento;
+        if (this.noShow && this.valorDeComplementoRetido != null && this.valorDeComplementoRetido > 0) {
+            Decimal margem = ParametrosReserva__mdt.getInstance('ComplementoReserva')?.Margem__c ?? 0;
+            valorSemComplemento = (this.valorDeComplementoRetido / (1 + margem / 100)).setScale(2, RoundingMode.HALF_DOWN);
+        } else {
+            valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
+        }
+
         // Item de Complemento
         if (resgate.ValorComplemento__c != null || this.valorDeComplementoRetido > 0) {
             String tipo = this.noShow == true ? 'NoShow Compra' : 'Compra';
@@ -277,7 +290,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
                         valorUnitarioDiaria = 1.00;
                     } else {
                         if (resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) {
-                            valorUnitarioDiaria = calcularValorUnitarioNoShowParcial(this.valorInicialDaMulta, totalDiariasUtilizadas);
+                            Decimal valorBaseParaRateio = autorizadoGestor ? this.valorFinalRetidoDeMulta - valorSemComplemento : this.valorInicialDaMulta;
+                            valorUnitarioDiaria = calcularValorUnitarioNoShowParcial(valorBaseParaRateio, totalDiariasUtilizadas);
                         } else {
                             valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
                         }
@@ -311,16 +325,15 @@ public abstract class GerarPedidoReservaSAPAbstract {
         //apenas inclui no ultimo item a diferença
         // se no exemplo a reserva der 1000,00 e o valor somando der 1000,01, o valor vai ser somado negativo 0,01
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
-        // isso minimiza o erro de rateio no arredondamento
-        Decimal valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
-        
+
         if (resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL && this.valorInicialDaMulta != null) {
-            if (this.valorInicialDaMulta - valorTotalResgateRateado != 0) {
+            Decimal valorAlvoRateio = autorizadoGestor ? this.valorFinalRetidoDeMulta - valorSemComplemento : this.valorInicialDaMulta;
+            if (valorTotalResgateRateado > 0 && valorAlvoRateio - valorTotalResgateRateado != 0) {
                 Integer indexRateio = autorizadoGestor && itens.size() >= 2 ? itens.size() - 2 : itens.size() - 1;
-                itens.get(indexRateio).UnitPrice += this.valorInicialDaMulta - valorTotalResgateRateado;
+                itens.get(indexRateio).UnitPrice += valorAlvoRateio - valorTotalResgateRateado;
                 itens.get(indexRateio).LineTotal = itens.get(indexRateio).UnitPrice;
             }
-        } else {
+        } else if (valorTotalResgateRateado > 0) {
             if(resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado != 0) {
                 itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado;
                 itens.get(itens.size() -1).LineTotal = itens.get(itens.size() -1).UnitPrice;
