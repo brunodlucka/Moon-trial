@@ -13,7 +13,14 @@
             <name>Sim</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obterCotacaoAdesaoReativacao.Cupom__r.DescontoPerene__c</leftValueReference>
+                <leftValueReference>obterCotacaoAdesao.Cupom__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>obterCotacaoAdesao.Cupom__r.DescontoPerene__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -25,8 +32,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>23/03/2026 - Junior Zandrowski
-Incluso o tipo &quot;Adição de Diárias&quot; ao buscar Cotações [US 11241].
+    <description>30/03/2026 - Junior Zandrowski
+[US 11241] - Flow Desativado, algumas lacunas no fluxo fizeram com que a lógica precisasse ser movida para o Flow &quot;Contrato Filho - Flow - Depois Criar e Atualizar&quot;
 
 11/06/2024 - Otavio Passarelli
 Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto Perene e, em caso positivo, reaplica-lo na Cotação de Renovação.</description>
@@ -54,15 +61,15 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description>Obtém a Cotação Original (Adesão) da Conta que originou esta Cotação de Renovação</description>
-        <name>obterCotacaoAdesaoReativacao</name>
-        <label>obter Cotação de Adesão ou Reativação</label>
+        <name>obterCotacaoAdesao</name>
+        <label>obter Cotação de Adesão</label>
         <locationX>182</locationX>
         <locationY>287</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>DescontoPerene</targetReference>
         </connector>
-        <filterLogic>1 AND 2 AND 3 AND 4 AND (5 OR 6) AND 7</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>SBQQ__Account__c</field>
             <operator>IsNull</operator>
@@ -85,13 +92,6 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
             </value>
         </filters>
         <filters>
-            <field>SBQQ__Opportunity2__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <filters>
             <field>SBQQ__Type__c</field>
             <operator>EqualTo</operator>
             <value>
@@ -99,14 +99,7 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
             </value>
         </filters>
         <filters>
-            <field>SBQQ__Type__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Adição de Diárias</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Cupom__c</field>
+            <field>SBQQ__Opportunity2__c</field>
             <operator>IsNull</operator>
             <value>
                 <booleanValue>false</booleanValue>
@@ -125,7 +118,7 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
         <inputAssignments>
             <field>Cupom__c</field>
             <value>
-                <elementReference>obterCotacaoAdesaoReativacao.Cupom__c</elementReference>
+                <elementReference>obterCotacaoAdesao.Cupom__c</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
@@ -134,7 +127,7 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>obterCotacaoAdesaoReativacao</targetReference>
+            <targetReference>obterCotacaoAdesao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -169,5 +162,5 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
 </Flow>

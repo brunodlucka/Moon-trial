@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CotacaoCupomPerene__c</fullName>
+    <description>30/03/2026 - Junior Zandrowski [US 11241] - Campo de controle criado para atribuir o Cupom Perene no fluxo de Antecipação de Renovação.
+(Flow: Caso - Antecipação de renovação de assinatura --&gt; Classes: AnteciparRenovacaoAssinaturaController/UseCase)</description>
+    <externalId>false</externalId>
+    <formula>IF(SBQQ__QuoteLine__r.SBQQ__Quote__r.Cupom__r.DescontoPerene__c, SBQQ__QuoteLine__r.SBQQ__Quote__r.Cupom__c, null)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Cotação Cupom Perene</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
