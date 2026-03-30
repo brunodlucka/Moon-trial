@@ -188,7 +188,7 @@ public class LimiteDeCreditoPosValorUseCase {
                     oldRecordMap.get(oportunidade.Id).StageName != OpportunityPickListsValues.ANALISE_CREDITO) 
                     ||
                     (oportunidade.StageName == OpportunityPickListsValues.ANALISE_CREDITO && 
-                    oportunidade.Limite_de_Credito__c != oldRecordMap.get(oportunidade.Id).Limite_de_Credito__c &&
+                    oldRecordMap.get(oportunidade.Id).Limite_de_Credito__c == null &&
                     oportunidade.Origem_da_Oportunidade__c == OpportunityPickListsValues.SITE)
                 )
 
