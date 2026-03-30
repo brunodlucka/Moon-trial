@@ -49,7 +49,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>30/03/2026 - Heitor Bresola 
+    <description>30/03/2026 - Heitor Bresola. 
 Incluído validação para verificar se o proprietário da conta relacionada é um usuário ativo, caso negativo, é usado como padrão o usuário automação. 
 
 Fluxo de tela Porta Cliente Montreal, para criação de Contatos e pessoas autorizadas</description>
