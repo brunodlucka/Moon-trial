@@ -28,10 +28,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>CotacaoRenovacaoEncontrada</name>
+        <label>Cotação de Renovação Encontrada?</label>
+        <locationX>534</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>CotacaoEncontrada</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterCotacaoRenovacao</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>IncluirCupomCotacao</targetReference>
+            </connector>
+            <label>Cotação Encontrada</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisaoCriadoOuAtualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>226</locationX>
+        <locationX>391</locationX>
         <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>OportunidadeRenovacaoCriada</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
             <name>criado_decisaoCriadoOuAtualizado</name>
@@ -52,7 +77,7 @@
     <decisions>
         <name>decisaoFluxoHabilitado</name>
         <label>Fluxo habilitado?</label>
-        <locationX>446</locationX>
+        <locationX>792</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -71,7 +96,47 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>19/11/2025 - Junior Zandrowski
+    <decisions>
+        <description>Valida se a Oportunidade de Renovação foi Criada e se a Cotação original possui Cupom Perene.</description>
+        <name>OportunidadeRenovacaoCriada</name>
+        <label>Oportunidade de Renovação Criada (Cupom Perene)</label>
+        <locationX>732</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>RenovacaoCriada</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__RenewalOpportunity__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.SBQQ__RenewalOpportunity__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.SBQQ__RenewalOpportunity__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Quote__r.Cupom__r.DescontoPerene__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterCotacaoRenovacao</targetReference>
+            </connector>
+            <label>Renovação Criada</label>
+        </rules>
+    </decisions>
+    <description>30/03/2026 - Junior Zandrowski
+[US 11241] - Incluso o preenchimento do Cupom Perene na Cotação de Renovação.
+
+19/11/2025 - Junior Zandrowski
 Contratos provenientes de Cotação Futura não devem enviar e-mail.
 
 04/05/2022 - Iago Silva
@@ -112,8 +177,51 @@ Incluído subflow para geração e envio do contrato.</description>
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>ObterCotacaoRenovacao</name>
+        <label>Obter Cotação de Renovação</label>
+        <locationX>534</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CotacaoRenovacaoEncontrada</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__Opportunity2__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.SBQQ__RenewalOpportunity__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Inclui o Cupom Perene na Cotação de Renovação.</description>
+        <name>IncluirCupomCotacao</name>
+        <label>Incluir Cupom na Cotação</label>
+        <locationX>402</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ObterCotacaoRenovacao.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Cupom__c</field>
+            <value>
+                <elementReference>$Record.SBQQ__Quote__r.Cupom__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Quote__c</object>
+    </recordUpdates>
     <start>
-        <locationX>320</locationX>
+        <locationX>666</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoFluxoHabilitado</targetReference>

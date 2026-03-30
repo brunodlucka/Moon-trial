@@ -100,6 +100,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         cotacao.SBQQ__Status__c = QuotePickListsValues.DRAFT;
         cotacao.SBQQ__SubscriptionTerm__c = 12;
         cotacao.SBQQ__Type__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+        cotacao.Cupom__c = this.assinatura.CotacaoCupomPerene__c;
 
         this.quoteRepo.cadastrar(cotacao);
 
