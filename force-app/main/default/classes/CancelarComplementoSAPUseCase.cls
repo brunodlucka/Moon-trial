@@ -109,6 +109,7 @@ public class CancelarComplementoSAPUseCase {
                     CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = montarRequestCartaDeCreditoComplementoSAP();
                     request.DocumentLines[0].UnitPrice = valorDeEstorno;
                     request.DocumentLines[0].ItemCode = codeSAP.EstornoDeComplementoItemCode__c;
+                    request.DocumentLines[0].Usage = usagesSAP.UsageComplementoReserva__c.intValue();
                     request.JournalMemo = String.format('Estorno parcial de complemento gerado por cancelamento do resgate - {0}', new List<String> { this.resgate.Name });
                     CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface response = this.cartaCreditoSAPCallout.criarCreditNotes(request);
 
@@ -140,7 +141,7 @@ public class CancelarComplementoSAPUseCase {
                 request.DocDueDate = String.valueOf(this.resgate.Check_out__c.date());
             }
             
-            item.Usage = usagesSAP.UsageComplementoReserva__c.intValue();
+            item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
             item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
             
             
