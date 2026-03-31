@@ -140,7 +140,7 @@ public class CancelarComplementoSAPUseCase {
                 request.DocDueDate = String.valueOf(this.resgate.Check_out__c.date());
             }
             
-            item.Usage = usagesSAP.NotaDeEntradaCartaDeCredito__c.intValue();
+            item.Usage = usagesSAP.UsageComplementoReserva__c.intValue();
             item.ItemCode = codeSAP.NotaDeEntradaItemCode__c;
             
             
