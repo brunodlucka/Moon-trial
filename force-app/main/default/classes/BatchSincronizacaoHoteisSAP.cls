@@ -30,7 +30,8 @@ public without sharing class BatchSincronizacaoHoteisSAP implements Database.Bat
 
             try {
                 if (registroInseridoSAP) {
-                    retornoServico = servicoBusinessPartners.atualizarHotel(hotel);
+                    continue;
+                    //retornoServico = servicoBusinessPartners.atualizarHotel(hotel); Temporário devido a US11315, será revertido em algum momento.
                 } else {
                     retornoServico = servicoBusinessPartners.cadastrarHotel(hotel);
                 }
