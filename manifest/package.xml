@@ -27,6 +27,8 @@
 		<members>ItemDeManutencaoFactoryTest</members>
 		<members>ObterAssinaturaVindiController</members>
 		<members>ObterAssinaturaVindiControllerTest</members>
+		<members>BatchMarcarResgateParaReprocessarTest</members>
+		<members>BatchMarcarResgatesParaReprocessamento</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -40,6 +42,7 @@
 		<members>Carta_de_Credito__c.Data_de_validade__c</members>
 		<members>ParametrosSAP__mdt.EstornoDeComplementoItemCode__c</members>
 		<members>Resgate__c.ReconNum__c</members>
+		<members>Resgate__c.Reprocessamento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
