@@ -311,7 +311,7 @@ Fluxo de tela Porta Cliente Montreal, para criação de Contatos e pessoas autor
             <field>Username</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>usuario.automacao@viagensmontreal.com.devheitor</stringValue>
+                <stringValue>usuario.automacao@viagensmontreal.com</stringValue>
             </value>
         </filters>
         <object>User</object>
