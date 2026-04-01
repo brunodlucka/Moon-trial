@@ -29,6 +29,8 @@
 		<members>ObterAssinaturaVindiControllerTest</members>
 		<members>BatchMarcarResgateParaReprocessarTest</members>
 		<members>BatchMarcarResgatesParaReprocessamento</members>
+		<members>BatchSincronizacaoHoteisSAP</members>
+		<members>BatchSincronizacaoHoteisSAPTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
