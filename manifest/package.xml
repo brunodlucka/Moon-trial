@@ -62,5 +62,11 @@
 		<members>ParametrosSAP__mdt-Parâmetros SAP Layout</members>
 		<name>Layout</name>
 	</types>
+	<types>
+		<members>Lead.VR12_LEAD_Validacao_Celular</members>
+		<name>ValidationRule</name>
+	</types>
 	<version>64.0</version>
 </Package>
+
+
