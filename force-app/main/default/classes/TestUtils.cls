@@ -1336,6 +1336,7 @@ public without sharing class TestUtils {
                         SBQQ__ProductSubscriptionType__c,
                         AssinaturaFutura__c,
                         AssinaturaVigente__c,
+                        CotacaoCupomPerene__c,
                         (
                             SELECT Id, Status, Resgate__c, Valor_de_resgate__c
                             FROM SBQQ__CoveredAssets__r

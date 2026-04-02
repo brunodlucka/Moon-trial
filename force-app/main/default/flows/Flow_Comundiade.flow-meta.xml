@@ -2,7 +2,58 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>53.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <description>Fluxo de tela Porta Cliente Montreal, para criação de Contatos e pessoas autorizadas</description>
+    <assignments>
+        <name>Atribuir_usu_rio_ativo</name>
+        <label>Atribuir usuário ativo</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <assignmentItems>
+            <assignToReference>obterContato.OwnerId</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varIdUsuario</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>criarContato</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>consNomeUsuario</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Usuário Automação</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>decisaoProprietarioDaContaAtivo</name>
+        <label>Proprietário da conta ativo?</label>
+        <locationX>182</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>obter_UsuarioAtivo</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_ProprietarioAtivo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterContato.Owner.IsActive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atribuir_usu_rio_ativo</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>30/03/2026 - Heitor Bresola. 
+Incluído validação para verificar se o proprietário da conta relacionada é um usuário ativo, caso negativo, é usado como padrão o usuário automação. 
+
+Fluxo de tela Porta Cliente Montreal, para criação de Contatos e pessoas autorizadas</description>
     <dynamicChoiceSets>
         <name>escolhaVinculo</name>
         <dataType>Picklist</dataType>
@@ -35,22 +86,22 @@
     <processType>Flow</processType>
     <recordCreates>
         <name>criarCaso</name>
-        <label>criarCaso</label>
-        <locationX>176</locationX>
-        <locationY>998</locationY>
+        <label>Criar caso</label>
+        <locationX>182</locationX>
+        <locationY>1406</locationY>
         <connector>
             <targetReference>telaSucesso</targetReference>
         </connector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>pegarContato.AccountId</elementReference>
+                <elementReference>obterContato.AccountId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Assunto__c</field>
             <value>
-                <elementReference>obterAssunto.Id</elementReference>
+                <elementReference>obterAssuntoCaso.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -106,16 +157,16 @@
     </recordCreates>
     <recordCreates>
         <name>criarContato</name>
-        <label>criarContato</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
+        <label>Criar contato</label>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
         <connector>
-            <targetReference>pegarContato</targetReference>
+            <targetReference>criarProtocolo</targetReference>
         </connector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>pegarUsuario.Account.Id</elementReference>
+                <elementReference>obterUsuario.Account.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -175,7 +226,7 @@
         <inputAssignments>
             <field>Vinculo__c</field>
             <value>
-                <elementReference>escolhaVinculo</elementReference>
+                <elementReference>vinculo</elementReference>
             </value>
         </inputAssignments>
         <object>Contact</object>
@@ -183,16 +234,16 @@
     </recordCreates>
     <recordCreates>
         <name>criarProtocolo</name>
-        <label>criarProtocolo</label>
-        <locationX>176</locationX>
-        <locationY>674</locationY>
+        <label>Criar protocolo</label>
+        <locationX>182</locationX>
+        <locationY>1082</locationY>
         <connector>
             <targetReference>obterRecordType</targetReference>
         </connector>
         <inputAssignments>
             <field>Conta__c</field>
             <value>
-                <elementReference>pegarContato.AccountId</elementReference>
+                <elementReference>obterContato.AccountId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -213,11 +264,11 @@
     <recordLookups>
         <name>Obter_RecordType_Dependente</name>
         <label>Obter RecordType Dependente</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>telaCriar</targetReference>
+            <targetReference>telaCriarContato</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -248,10 +299,33 @@
         </outputAssignments>
     </recordLookups>
     <recordLookups>
-        <name>obterAssunto</name>
-        <label>obterAssunto</label>
-        <locationX>176</locationX>
-        <locationY>890</locationY>
+        <name>obter_UsuarioAtivo</name>
+        <label>Obter usuário ativo</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>atualizar_ProprietarioDaConta</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Username</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>usuario.automacao@viagensmontreal.com</stringValue>
+            </value>
+        </filters>
+        <object>User</object>
+        <outputAssignments>
+            <assignToReference>varIdUsuario</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <name>obterAssuntoCaso</name>
+        <label>Obter assunto do caso</label>
+        <locationX>182</locationX>
+        <locationY>1298</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarCaso</targetReference>
@@ -269,13 +343,34 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obterRecordType</name>
-        <label>obterRecordType</label>
-        <locationX>176</locationX>
-        <locationY>782</locationY>
+        <name>obterContato</name>
+        <label>Obter contato</label>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>obterAssunto</targetReference>
+            <targetReference>decisaoProprietarioDaContaAtivo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>obterRecordType</name>
+        <label>Obter record type</label>
+        <locationX>182</locationX>
+        <locationY>1190</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>obterAssuntoCaso</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -297,34 +392,13 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>pegarContato</name>
-        <label>pegarContato</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>criarProtocolo</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$User.ContactId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>pegarUsuario</name>
-        <label>pegarUsuario</label>
-        <locationX>176</locationX>
+        <name>obterUsuario</name>
+        <label>Obter usuário</label>
+        <locationX>182</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>criarContato</targetReference>
+            <targetReference>obterContato</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -338,17 +412,41 @@
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>atualizar_ProprietarioDaConta</name>
+        <label>Atualizar proprietário da conta</label>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
+        <connector>
+            <targetReference>criarContato</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterContato.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>varIdUsuario</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>telaCriar</name>
-        <label>telaCriar</label>
-        <locationX>176</locationX>
+        <name>telaCriarContato</name>
+        <label>Tela criar contato</label>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>pegarUsuario</targetReference>
+            <targetReference>obterUsuario</targetReference>
         </connector>
         <fields>
             <name>txtCriacao</name>
@@ -364,10 +462,10 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>telaCriar_Section1</name>
+            <name>telaCriarContato_Section1</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>telaCriar_Section1_Column1</name>
+                <name>telaCriarContato_Section1_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Nome</name>
@@ -394,7 +492,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaCriar_Section1_Column2</name>
+                <name>telaCriarContato_Section1_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Sobrenome</name>
@@ -421,7 +519,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaCriar_Section1_Column3</name>
+                <name>telaCriarContato_Section1_Column3</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>CPF</name>
@@ -497,7 +595,7 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaCriar_Section1_Column4</name>
+                <name>telaCriarContato_Section1_Column4</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Data_de_Nascimento</name>
@@ -535,10 +633,10 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
             </styleProperties>
         </fields>
         <fields>
-            <name>telaCriar_Section2</name>
+            <name>telaCriarContato_Section2</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>telaCriar_Section2_Column1</name>
+                <name>telaCriarContato_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Email</name>
@@ -571,7 +669,7 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaCriar_Section2_Column2</name>
+                <name>telaCriarContato_Section2_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Celular</name>
@@ -602,10 +700,10 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaCriar_Section2_Column3</name>
+                <name>telaCriarContato_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>V_nculo</name>
+                    <name>vinculo</name>
                     <choiceReferences>escolhaVinculo</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Vínculo</fieldText>
@@ -646,9 +744,9 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
     </screens>
     <screens>
         <name>telaSucesso</name>
-        <label>telaSucesso</label>
-        <locationX>176</locationX>
-        <locationY>1106</locationY>
+        <label>Tela sucesso</label>
+        <locationX>182</locationX>
+        <locationY>1514</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -751,7 +849,7 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_RecordType_Dependente</targetReference>
@@ -764,5 +862,12 @@ VALUE(MID({!CPF},11,1))))))</formulaExpression>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varIdUsuario</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
     </variables>
 </Flow>

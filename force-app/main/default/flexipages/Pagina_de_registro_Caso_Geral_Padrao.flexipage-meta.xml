@@ -694,8 +694,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
-                <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
+                <fieldItem>Record.ValorAprovacaoGestor__c</fieldItem>
+                <identifier>RecordValorAprovacaoGestor_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -706,6 +706,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.MotivoPerdaoNoShow__c</fieldItem>
                 <identifier>RecordMotivoPerdaoNoShow_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
+                <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

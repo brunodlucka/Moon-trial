@@ -3,6 +3,7 @@ public class CaseRepositoryTest {
     public static final String CASE_ID_INEXISTENTE = '50005000004AiPIAA0';
     public static final String MOTIVO = 'Acomodação e Estrutura';
     public static final String ID_FATURA_VINDI_EXISTENTE = '5990103';
+    
     public static final String ID_FATURA_VINDI_INEXISTENTE = '3990120';
 
     @TestSetup

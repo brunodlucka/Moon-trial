@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR12_LEAD_Validacao_Celular</fullName>
+    <active>true</active>
+    <description>Bruno D Lucka - US 10804 
+Celular deve ter 11 dígitos numéricos.
+Exceção: leads com origem RD Station não passam por essa validação.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(MobilePhone)),
+    NOT(ISPICKVAL(LeadSource, &quot;RD Station&quot;)),
+    OR(
+        LEN(MobilePhone) &lt;&gt; 11,
+        NOT(ISNUMBER(MobilePhone))
+    )
+)</errorConditionFormula>
+    <errorDisplayField>MobilePhone</errorDisplayField>
+    <errorMessage>Verifique se o numero respeita a regra de 11 caracteres DDD+Celular. Exemplo: 81912345678 [VR12_LEAD]</errorMessage>
+</ValidationRule>

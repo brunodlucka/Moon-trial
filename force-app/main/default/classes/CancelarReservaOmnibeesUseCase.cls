@@ -18,10 +18,14 @@ public class CancelarReservaOmnibeesUseCase {
     private Decimal valorMultaDeCancelamento;
 
     Decimal valorPagoComplemento;
+    Decimal valorTotalPagoDoComplemento;
     ProductRepository productRepo;
     CartaDeCreditoRepository cartaRepo;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    FaturaVindiCallout faturaVindiCallout;
+    ParcelaSAPCallout parcelaSAPCallout;
     Log log;
+    TokenSAP tokenSAP;
 
     List<Asset> ativosDoResgate;
 
@@ -34,6 +38,7 @@ public class CancelarReservaOmnibeesUseCase {
         Decimal valorPagoComplemento
     ) {
         this.log = log;
+        this.tokenSAP = new TokenSAP(this.log);
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
         this.resgateId = resgateId;
@@ -50,6 +55,8 @@ public class CancelarReservaOmnibeesUseCase {
         this.cartaRepo = new CartaDeCreditoRepository();
         
         this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+        this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.tokenSAP);
         this.ativosDoResgate = new List<Asset>();
     }
 
@@ -92,18 +99,23 @@ public class CancelarReservaOmnibeesUseCase {
                 return new ErroNoCancelamento();
             }
 
-                // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
-                if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
-                    try {
-                        cancelarComplementoNaVindi();
-                    } catch (Exception ex) {
-                        System.debug('Erro no cancelamento do complemento na Vindi');
-                        System.debug(ex.getMessage());
-                        System.debug(ex.getStackTraceString());
-                    }
-                }
+            Boolean complementoBonificado = verificarComplementoBonificado();
 
-                insereAtivosResgateCancelado();
+            // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
+            if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
+                try {
+                    cancelarComplementoNaVindi();
+                    calcularValorTotalPagoDeComplemento();
+                } catch (Exception ex) {
+                    System.debug('Erro no cancelamento do complemento na Vindi');
+                    System.debug(ex.getMessage());
+                    System.debug(ex.getStackTraceString());
+                }
+            } else if (complementoBonificado) {
+                cancelarInvoiceDoComplementoNoSAP(this.resgate.DocEntryParcelaoComplemento__c);
+            }
+
+            insereAtivosResgateCancelado();
             executarProcessosSalesforce();
             new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             } catch (Exception ex) {
@@ -165,7 +177,7 @@ public class CancelarReservaOmnibeesUseCase {
     private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
         CartaDeCreditoFactory.Parametros paramCarta = new CartaDeCreditoFactory.Parametros();
         paramCarta.caso = casoCriado;
-        paramCarta.credito = this.valorPagoComplemento;
+        paramCarta.credito = this.valorTotalPagoDoComplemento;
 
         CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
         Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
@@ -258,6 +270,8 @@ public class CancelarReservaOmnibeesUseCase {
     private Case criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
 
+        List<Case> casosParaCriar = new List<Case>();
+
         Case casoCancelamentoReserva = new Case();
         casoCancelamentoReserva.Protocolo__c = protocolo.Id;
         casoCancelamentoReserva.Categoria__c = CasePickListsValues.AUTOMATICO;
@@ -268,7 +282,82 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
         casoCancelamentoReserva.Resgate__c = this.resgate.Id;
-        return (Case) this.caseRepo.cadastrar(casoCancelamentoReserva);
+
+        casosParaCriar.add(casoCancelamentoReserva);
+
+        if(!this.semMulta){
+            List<String> ativosFuturos = new List<String>();
+            for (Asset ativo : this.ativosDoResgate) {
+                if(ativo.AtivoFuturo__c) ativosFuturos.add(ativo.Id);
+            }
+            if(ativosFuturos.size() > 0){
+
+                Id filaId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
+                Administracao_de_Assuntos__c assuntoInadimplente = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA_INADIMPLENTE);
+                String descricao = '[Resgate Id] ' + this.resgate.Id + '[Ativos] ' + String.join(ativosFuturos, ' | ');
+
+                Case casoCancelamentoDeReservaComAtivosFuturos = new Case();
+                     casoCancelamentoDeReservaComAtivosFuturos.Status                  = CasePickListsValues.NOVO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Origin                  = CasePickListsValues.AUTOMATICO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Tipo_de_atendimento__c  = CasePickListsValues.ATIVO;
+                     casoCancelamentoDeReservaComAtivosFuturos.Categoria__c            = CasePickListsValues.AUTOMATICO;
+                     casoCancelamentoDeReservaComAtivosFuturos.RecordTypeId            = CasoTipoDeRegistro.COBRANCA;
+                     casoCancelamentoDeReservaComAtivosFuturos.Assunto__c              = assuntoInadimplente.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.AccountId               = conta.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.ContactId               = contato.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.OwnerId                 = filaId;
+                     casoCancelamentoDeReservaComAtivosFuturos.Resgate__c              = this.resgate.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.Protocolo__c            = protocolo.Id;
+                     casoCancelamentoDeReservaComAtivosFuturos.Description             = 'Reserva Cancelada (com multa) utilizava ativos de uma Assinatura Futura, é necessário as devidas tratativas: ' + descricao;
+                
+                casosParaCriar.add(casoCancelamentoDeReservaComAtivosFuturos);
+            }
+        }
+
+        this.caseRepo.cadastrar(casosParaCriar);
+
+        return casoCancelamentoReserva;
+    }
+
+    private void calcularValorTotalPagoDeComplemento() {
+
+        obterValorPagoNaVindi();
+
+        if (this.valorTotalPagoDoComplemento == 0) {
+            cancelarInvoiceDoComplementoNoSAP(this.resgate.DocEntryParcelaoComplemento__c);
+        }
+    }
+
+    private void obterValorPagoNaVindi() {
+
+        this.valorTotalPagoDoComplemento = 0;
+
+        Set<String> statusDaFatura = new Set<String>{'paid', 'pending'};
+
+        FaturaVindiCallout.BillResponse response = this.faturaVindiCallout.consultarPor(this.resgate.Conta__r.Id_Assinatura_Vindi__c);
+
+        for (FaturaVindiCallout.BillExtension bill : response.bills) {
+
+            if (!statusDaFatura.contains(bill.status)) continue;
+
+            for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                if (faturaContemComplementoDoResgate(billItem.product_item.id, this.resgate.IdVindiComplemento__c)) {
+                    this.valorTotalPagoDoComplemento += Decimal.valueOf(billItem.amount);
+                }
+            }
+        }
+    }
+
+    private Boolean faturaContemComplementoDoResgate(String productItemId, String idVindiComplemento) {
+        return productItemId == idVindiComplemento;
+    }
+
+    private Boolean verificarComplementoBonificado() {
+        return this.resgate.QuantidadeParcelasComplemento__c == 0;
+    }
+
+    private void cancelarInvoiceDoComplementoNoSAP(String DocEntry) {
+        Integer statusCode = parcelaSAPCallout.cancelar(DocEntry);
     }
 
     public class EmailDeConfirmacaoDeCancelamento {

@@ -51,8 +51,6 @@ public class RevisaoDeNoShowUseCase {
             totalAtivos += detalhe.diariasAUtilizar;
         }
 
-        Decimal valorDoResgate = resgate.ValorComplementoSemMargem__c ?? 0;
-
         for (Asset ativo : ativos) {
 
             assinaturaIds.add(ativo.SBQQ__CurrentSubscription__c);
@@ -70,8 +68,6 @@ public class RevisaoDeNoShowUseCase {
 
             }else {
                 assinaturaQuantidadeDeAtivos.put(ativo.SBQQ__CurrentSubscription__r.Name, assinaturaQuantidadeDeAtivos.get(ativo.SBQQ__CurrentSubscription__r.Name) - 1);
-
-                valorDoResgate += ativo.Valor_de_resgate__c;
             }
             ativosParaAtualizar.add(ativoParaAtualizar);
         }
@@ -80,19 +76,18 @@ public class RevisaoDeNoShowUseCase {
         resgateParaAtualizar.Id = resgate.Id;
         resgateParaAtualizar.Status__c = totalAtivos == 0 ? ResgatePickListsValues.PERDAO_NOSHOW_INTEGRAL : ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL;
         resgateParaAtualizar.CriadoNoSAP__c = false;
-        resgateParaAtualizar.Valor__c = valorDoResgate;
 
         resgateRepo.atualizar(resgateParaAtualizar);
         if(ativosParaAtualizar.size() > 0) assetRepo.atualizar(ativosParaAtualizar);
 
         String cartaId;
-        Decimal valorDeComplementoRetido;
-        Decimal valorDeComplementoRestante;
+        Decimal valorDeComplementoRetido = resgate.ValorComplemento__c != null ? resgate.ValorComplemento__c : 0;
+        Decimal valorDeComplementoRestante = 0;
 
         if (cartaDeCredito != null) {
             cartaId = cartaDeCredito.Id;
-            valorDeComplementoRetido = resgate.ValorComplemento__c - cartaDeCredito.Valor_inicial__c;
-            valorDeComplementoRestante = cartaDeCredito.Valor_inicial__c;
+            valorDeComplementoRetido = (resgate.ValorComplemento__c != null ? resgate.ValorComplemento__c : 0) - (cartaDeCredito.Valor_inicial__c != null ? cartaDeCredito.Valor_inicial__c : 0);
+            valorDeComplementoRestante = cartaDeCredito.Valor_inicial__c != null ? cartaDeCredito.Valor_inicial__c : 0;
         }
 
         if(aposCheckout || valorDeComplementoRetido > 0){

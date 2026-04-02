@@ -3,8 +3,8 @@
     <actionCalls>
         <name>ProcessoDeAprovacaoRevisaoNoShow</name>
         <label>Processo de Aprovação Revisão de No-Show</label>
-        <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationX>446</locationX>
+        <locationY>2270</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -32,12 +32,33 @@
         <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <actionCalls>
+        <name>ValidaResgateSAP</name>
+        <label>Validação do Resgate no SAP</label>
+        <locationX>391</locationX>
+        <locationY>458</locationY>
+        <actionName>ValidaResgateNoSapController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Resgate_fechado</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>resgateName</name>
+            <value>
+                <elementReference>Reservas.firstSelectedRow.Name</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ValidaResgateNoSapController</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>AtribuirApresentarMensagem</name>
         <label>Atribuir Apresentar Mensagem</label>
-        <locationX>754</locationX>
-        <locationY>998</locationY>
+        <locationX>1018</locationX>
+        <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>apresentarMensagem</assignToReference>
             <operator>Assign</operator>
@@ -53,8 +74,8 @@
     <assignments>
         <name>AtribuirQuantidadeDeDiarias</name>
         <label>Atribuir Quantidade de Diárias</label>
-        <locationX>468</locationX>
-        <locationY>566</locationY>
+        <locationX>732</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>quantidadeDeDiarias</assignToReference>
             <operator>AssignCount</operator>
@@ -69,8 +90,8 @@
     <assignments>
         <name>AtribuirValorSaida</name>
         <label>Atribuir Valor de Saida</label>
-        <locationX>182</locationX>
-        <locationY>998</locationY>
+        <locationX>446</locationX>
+        <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>jsonParaComentarios</assignToReference>
             <operator>Assign</operator>
@@ -90,8 +111,8 @@
     <decisions>
         <name>ExisteSaldoDeComplemento</name>
         <label>Existe Saldo de Complemento?</label>
-        <locationX>182</locationX>
-        <locationY>1430</locationY>
+        <locationX>446</locationX>
+        <locationY>1862</locationY>
         <defaultConnector>
             <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
         </defaultConnector>
@@ -120,10 +141,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Resgate_fechado</name>
+        <label>Resgate está fechado</label>
+        <locationX>391</locationX>
+        <locationY>566</locationY>
+        <defaultConnector>
+            <targetReference>ObterAtivos</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ValidaResgateSAP.OrderStatus</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>C</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_Registro</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>ValidaOutput</name>
         <label>Valida Output</label>
-        <locationX>468</locationX>
-        <locationY>890</locationY>
+        <locationX>732</locationX>
+        <locationY>1214</locationY>
         <defaultConnector>
             <targetReference>AtribuirApresentarMensagem</targetReference>
         </defaultConnector>
@@ -141,7 +187,10 @@
             <label>Passou na validação</label>
         </rules>
     </decisions>
-    <description>07/10/2025 - Pedro Cha
+    <description>13/03/2026 - André Mendes
+Campo de Valor de Multa do Hotel como obrigatório #11231
+
+07/10/2025 - Pedro Cha
 Alterações e ajustes no fluxo de No-Show, vide US 9740.
 
 15/04/2025 - Junior Zandrowski
@@ -244,8 +293,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <recordCreates>
         <name>AtualizarReserva</name>
         <label>Atualizar Reserva</label>
-        <locationX>50</locationX>
-        <locationY>1646</locationY>
+        <locationX>314</locationX>
+        <locationY>2078</locationY>
         <connector>
             <targetReference>ProcessoDeAprovacaoRevisaoNoShow</targetReference>
         </connector>
@@ -285,8 +334,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <recordCreates>
         <name>CriarCartaDeCredito</name>
         <label>Criar Carta de Crédito</label>
-        <locationX>50</locationX>
-        <locationY>1538</locationY>
+        <locationX>314</locationX>
+        <locationY>1970</locationY>
         <assignRecordIdToReference>cartaDeCreditoId</assignRecordIdToReference>
         <connector>
             <targetReference>AtualizarReserva</targetReference>
@@ -326,8 +375,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <recordLookups>
         <name>ObterAtivos</name>
         <label>Obter Ativos</label>
-        <locationX>468</locationX>
-        <locationY>458</locationY>
+        <locationX>732</locationX>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>AtribuirQuantidadeDeDiarias</targetReference>
@@ -343,12 +392,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Asset</object>
         <queriedFields>Id</queriedFields>
+        <queriedFields>DocEntry__c</queriedFields>
+        <queriedFields>DocEntry_PC__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>ObterIdDoTipoDeRegistro</name>
         <label>Obter Id do Tipo de Registro</label>
-        <locationX>468</locationX>
+        <locationX>391</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -377,8 +428,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <recordLookups>
         <name>ObterMargem</name>
         <label>Obter Margem</label>
-        <locationX>182</locationX>
-        <locationY>1322</locationY>
+        <locationX>446</locationX>
+        <locationY>1754</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ExisteSaldoDeComplemento</targetReference>
@@ -398,7 +449,7 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <recordLookups>
         <name>ObterResgatesElegiveis</name>
         <label>Obter Resgates Elegíveis</label>
-        <locationX>468</locationX>
+        <locationX>391</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -424,12 +475,84 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>AtualizarCaso</name>
-        <label>Atualizar Caso</label>
-        <locationX>182</locationX>
-        <locationY>1214</locationY>
+        <name>Atualiza_multa_no_resgate</name>
+        <label>Atualiza multa no resgate</label>
+        <locationX>732</locationX>
+        <locationY>1106</locationY>
+        <connector>
+            <targetReference>ValidaOutput</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Multa_No_Show__c</field>
+            <value>
+                <elementReference>ValorMultaHotel</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Resgate__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Registro</name>
+        <label>Atualizar Registro</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <connector>
+            <targetReference>TelaImpossivelProgressao</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Resgate</name>
+        <label>Atualizar Resgate</label>
+        <locationX>446</locationX>
+        <locationY>1646</locationY>
         <connector>
             <targetReference>ObterMargem</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Reservas.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ValorComplementoUtilizado__c</field>
+            <value>
+                <elementReference>valorComplementoAUtilizarFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Resgate__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>AtualizarCaso</name>
+        <label>Atualizar Caso</label>
+        <locationX>446</locationX>
+        <locationY>1538</locationY>
+        <connector>
+            <targetReference>Atualizar_Resgate</targetReference>
         </connector>
         <faultConnector>
             <targetReference>TelaErro</targetReference>
@@ -514,18 +637,26 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>EscolhaDoResgate</name>
         <label>Escolha do Resgate</label>
-        <locationX>468</locationX>
+        <locationX>391</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>ObterAtivos</targetReference>
+            <targetReference>ValidaResgateSAP</targetReference>
         </connector>
         <fields>
             <name>RevisarMultaTela1</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 18px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(47, 47, 47);&quot;&gt;Revisar Multa&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>Reservas</name>
@@ -574,6 +705,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -581,8 +720,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>TelaDeConfirmacao</name>
         <label>Tela de Confirmação</label>
-        <locationX>182</locationX>
-        <locationY>1106</locationY>
+        <locationX>446</locationX>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -593,6 +732,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <name>revisarMultaTela4</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 18px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Revisar Multa&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section1</name>
@@ -610,11 +757,27 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>txtConfirmacao</name>
             <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Confirme as informações abaixo e clique em “Avançar” para prosseguir com a isenção.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section2</name>
@@ -632,6 +795,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section3</name>
@@ -643,6 +814,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>numeroReservaConfirmacao</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Número da Reserva:&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -659,6 +838,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorNumeroReservaConfirmacao</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;{!Reservas.firstSelectedRow.Numero_da_reserva__c}&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -692,6 +879,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section4</name>
@@ -703,6 +898,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>quantidadeDiariasConfirmacao</name>
                     <fieldText>&lt;p&gt;Quantidade de Diárias Perdoadas:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -719,6 +922,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>quantidadeDiariasConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!QuantidadeDiariasEscolha}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -752,6 +963,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section5</name>
@@ -763,6 +982,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>saldoComplemento</name>
                     <fieldText>&lt;p&gt;Saldo Restante de Complemento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -779,6 +1006,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>saldoComplementoValor</name>
                     <fieldText>&lt;p&gt;{!saldoComplementoFormula}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -812,6 +1047,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section6</name>
@@ -823,6 +1066,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>dataCancelamentoConfirmacao</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento do RGT:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -846,6 +1097,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>dataCancelamentoConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -886,6 +1145,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section7</name>
@@ -897,6 +1164,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>dataCancelamentoGratisConfirmacao</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento Grátis:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -920,6 +1195,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>dataCancelamentoGratisConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoGratisFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -960,6 +1243,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section8</name>
@@ -971,6 +1262,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>justificativaConfirmacao</name>
                     <fieldText>&lt;p&gt;Justificativa:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -987,6 +1286,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>justificativaConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!motivoPerdaoFormula}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1020,6 +1327,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section9</name>
@@ -1031,6 +1346,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorMultaHotelConfirmacao</name>
                     <fieldText>&lt;p&gt;Valor de Multa Hotel:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1047,6 +1370,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorMultaHotelConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;{!ValorMultaHotel}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1080,6 +1411,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeConfirmacao_Section10</name>
@@ -1091,6 +1430,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorTotalRetidoConfirmacao</name>
                     <fieldText>&lt;p&gt;Valor Total Retido:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1107,6 +1454,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorTotalRetidoConfirmacaoValor</name>
                     <fieldText>&lt;p&gt;R$ {!atribuirDiarias.outputValorTotalMulta}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1140,6 +1495,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1147,18 +1510,26 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>TelaDeJustificativa</name>
         <label>Tela de Justificativa</label>
-        <locationX>468</locationX>
-        <locationY>782</locationY>
+        <locationX>732</locationX>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>ValidaOutput</targetReference>
+            <targetReference>Atualiza_multa_no_resgate</targetReference>
         </connector>
         <fields>
             <name>RevisarMultaTela3</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;Revisar Multa&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeJustificativa_Section1</name>
@@ -1176,6 +1547,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeJustificativa_Section2</name>
@@ -1194,6 +1573,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;O valor inserido deve ser maior que 0 e  não deve ultrapassar o número de diárias da Reserva!&lt;/strong&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>AND({!QuantidadeDiariasEscolha} &gt; 0, {!QuantidadeDiariasEscolha} &lt;= {!quantidadeDeDiarias})</formulaExpression>
@@ -1216,8 +1603,16 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <fieldText>Valor de Multa Hotel:</fieldText>
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                     <scale>2</scale>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1240,6 +1635,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeJustificativa_Section3</name>
@@ -1272,6 +1675,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1283,6 +1694,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeJustificativa_Section4</name>
@@ -1294,6 +1713,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>valorMaximoDeComplementoAUtilizarInfo</name>
                     <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção&lt;/span&gt;: O valor máximo de complemento para utilização permitido é de: &lt;strong&gt;{!valorMaximoDeComplementoAUtilizar}&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1305,6 +1732,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaDeJustificativa_Section5</name>
@@ -1327,6 +1762,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>diariasNaoAtribuidas</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Antes de avançar é necessário atribuir as diárias e clicar em &apos;&lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Salvar&lt;/strong&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;&apos; para armazenar a escolha feita!&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1363,6 +1806,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1370,8 +1821,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>TelaErro</name>
         <label>Tela de Erro</label>
-        <locationX>490</locationX>
-        <locationY>1322</locationY>
+        <locationX>754</locationX>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1379,11 +1830,27 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <name>cabecalhoErro</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 20px;&quot;&gt;Atenção:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>txtErro</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Ocorreu um erro inesperado durante o processamento das informações, forneça ao administrador do sistema as seguintes informações:&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1391,8 +1858,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>TelaFinalizacao</name>
         <label>Tela de Finalização</label>
-        <locationX>182</locationX>
-        <locationY>1946</locationY>
+        <locationX>446</locationX>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1400,6 +1867,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <name>revisarMultaTelaFinalizacao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 18px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Revisar Multa&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaFinalizacao_Section1</name>
@@ -1417,11 +1892,98 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>txtEnviadoParaAprovacao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;A solicitação de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Isenção de multa&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;&amp;nbsp;foi enviada ao gestor com sucesso!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 16px; font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; color: rgb(0, 0, 0);&quot;&gt;Aguardando Aprovação&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>TelaImpossivelProgressao</name>
+        <label>TelaImpossivelProgressao</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>TelaImpossivelProgressao_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>TelaImpossivelProgressao_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaImpossivelProgressao_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>MsgImpossivelProgressao</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Não é possível prosseguir com a revisão deste resgate, pois os documentos relacionados (Pedido de Compra e Pedido de Venda) já estão fechados no SAP. Por favor entre em contato com o setor Financeiro (GFA)&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Código de Reconhecimento no SAP&lt;/span&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;: 18943&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>TelaImpossivelProgressao_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1429,8 +1991,8 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
     <screens>
         <name>TelaRevisaoMultaAplicada</name>
         <label>Tela de Revisão de Multa Aplicada</label>
-        <locationX>468</locationX>
-        <locationY>674</locationY>
+        <locationX>732</locationX>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1441,6 +2003,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             <name>RevisarMultaTela2</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;Revisar Multa&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section1</name>
@@ -1458,11 +2028,27 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>txtMultaAplicada</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Multa Aplicada:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section2</name>
@@ -1474,6 +2060,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>NumeroDaReserva</name>
                     <fieldText>&lt;p&gt;&lt;strong&gt;Número da Reserva: &lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!Reservas.firstSelectedRow.Numero_da_reserva__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1489,6 +2083,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                 <fields>
                     <name>NumeroDaReservaEscolhida</name>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1500,6 +2102,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section3</name>
@@ -1511,6 +2121,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>ValorDeComplementoUsadoNoRGT</name>
                     <fieldText>&lt;p&gt;Valor de Complemento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1534,6 +2152,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>ValorDeComplementoUsadoNoRGTValor</name>
                     <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.ValorComplemento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1574,6 +2200,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section4</name>
@@ -1585,6 +2219,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>QtdDiariasUtilizadas</name>
                     <fieldText>&lt;p&gt;Qtd. de Diárias Utilizadas:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1601,6 +2243,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>QuantidadeDiariasResgate</name>
                     <fieldText>&lt;p&gt;{!quantidadeDeDiarias}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1634,6 +2284,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section5</name>
@@ -1645,6 +2303,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataDoCancelamento</name>
                     <fieldText>&lt;p&gt;Data do Cancelamento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1668,6 +2334,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataCancelamentoResgate</name>
                     <fieldText>&lt;p&gt;{!DataDoCancelamentoFormatada}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1708,6 +2382,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section6</name>
@@ -1719,6 +2401,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataDoCheckInLabel</name>
                     <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Data do Check In:&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1735,6 +2425,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataDoCheckInValue</name>
                     <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.Check_in__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1768,6 +2466,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section7</name>
@@ -1779,6 +2485,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataDoCheckOutLabel</name>
                     <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Data do Check Out:&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1795,6 +2509,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>DataDoCheckoutValue</name>
                     <fieldText>&lt;p&gt;{!Reservas.firstSelectedRow.Check_out__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1828,6 +2550,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section8</name>
@@ -1839,6 +2569,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>QuantidadeDeNoitesLabel</name>
                     <fieldText>&lt;p&gt;Quantidade de Noites:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1855,6 +2593,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>QuantidadeDeNoitesValue</name>
                     <fieldText>&lt;p&gt;{!QuantidadeDeNoitesFormula}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1888,6 +2634,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section9</name>
@@ -1899,6 +2653,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>ValorTotalDaReservaLabel</name>
                     <fieldText>&lt;p&gt;Valor Total da Reserva:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1915,6 +2677,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>ValorTotalDaReservaValue</name>
                     <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Valor__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1948,6 +2718,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>TelaRevisaoMultaAplicada_Section10</name>
@@ -1959,6 +2737,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>MultaCancelamento</name>
                     <fieldText>&lt;p&gt;Multa Cancelamento:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1982,6 +2768,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
                     <name>MultaCancelamentoReserva</name>
                     <fieldText>&lt;p&gt;R$ {!Reservas.firstSelectedRow.Multa_cancelamento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2022,12 +2816,20 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>342</locationX>
+        <locationX>265</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterIdDoTipoDeRegistro</targetReference>
@@ -2050,6 +2852,14 @@ VALUE({!atribuirDiarias.outputValorTotalMulta}) &gt;= VALUE(TEXT({!ValorMultaHot
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>currentItemFromSourceCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Asset</objectType>
     </variables>
     <variables>
         <name>jsonParaComentarios</name>

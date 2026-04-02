@@ -37,7 +37,7 @@ export default class ModalNovoSiteComunidade extends LightningElement {
     redirecionarSite(event) {
         if (event) event.stopPropagation();
         if (this.redirectUrl) {
-            window.open(this.redirectUrl, '_blank');
+            window.location.href = this.redirectUrl;
         }
     }
 }

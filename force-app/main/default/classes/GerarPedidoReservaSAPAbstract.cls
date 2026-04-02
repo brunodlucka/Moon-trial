@@ -96,6 +96,11 @@ public abstract class GerarPedidoReservaSAPAbstract {
         return 0;
     }
 
+    protected Decimal calcularValorUnitarioNoShowParcial(Decimal valorMultaHotel, Integer totalAtivos) {
+        if (valorMultaHotel == null || totalAtivos == null || totalAtivos == 0) return 0;
+        return (valorMultaHotel / totalAtivos).setScale(2, RoundingMode.HALF_UP);
+    }
+
     protected PedidoSAPCallout.Pedido montarPedidoDeVenda(
         Account conta, 
         List<SBQQ__Subscription__c> lstAssinaturas, 
@@ -148,7 +153,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Usage = ativo.SBQQ__CurrentSubscription__r.AssinaturaBonificada__c || ativo.SBQQ__CurrentSubscription__r.SBQQ__Discount__c == 100 ? usageBonificado : usageItem;
                 item.Quantity = 1;
-                item.UnitPrice = ativo.Preco_liquido__c;
+                item.UnitPrice = ativo.ValorDeUtilizacao__c;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = codeSAP.VendaCostingCode__c;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
@@ -252,6 +257,19 @@ public abstract class GerarPedidoReservaSAPAbstract {
 
         Boolean noShowPerdaoTotal = noShowPerdaoTotal(resgate);
 
+        // No fluxo de No-Show, ValorComplementoSemMargem__c no resgate contém o valor ORIGINAL
+        // do complemento da reserva (antes da revisão), não o valor RETIDO na revisão.
+        // Por isso, para o No-Show derivamos o complemento sem margem a partir de valorDeComplementoRetido
+        // (que é o complemento retido COM margem, repassado pelo use case).
+        // Para fluxos normais (sem no-show), usamos ValorComplementoSemMargem__c normalmente.
+        Decimal valorSemComplemento;
+        if (this.noShow && this.valorDeComplementoRetido != null && this.valorDeComplementoRetido > 0) {
+            Decimal margem = ParametrosReserva__mdt.getInstance('ComplementoReserva')?.Margem__c ?? 0;
+            valorSemComplemento = (this.valorDeComplementoRetido / (1 + margem / 100)).setScale(2, RoundingMode.HALF_DOWN);
+        } else {
+            valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
+        }
+
         // Item de Complemento
         if (resgate.ValorComplemento__c != null || this.valorDeComplementoRetido > 0) {
             String tipo = this.noShow == true ? 'NoShow Compra' : 'Compra';
@@ -271,7 +289,12 @@ public abstract class GerarPedidoReservaSAPAbstract {
                     if (hotelPool(resgate)) {
                         valorUnitarioDiaria = 1.00;
                     } else {
-                        valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
+                        if (resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL) {
+                            Decimal valorBaseParaRateio = autorizadoGestor ? this.valorFinalRetidoDeMulta - valorSemComplemento : this.valorInicialDaMulta;
+                            valorUnitarioDiaria = calcularValorUnitarioNoShowParcial(valorBaseParaRateio, totalDiariasUtilizadas);
+                        } else {
+                            valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, valorTotalPagoPeloCliente, ativo.Valor_de_resgate__c);
+                        }
                         valorTotalResgateRateado += valorUnitarioDiaria;
                     }
     
@@ -302,11 +325,19 @@ public abstract class GerarPedidoReservaSAPAbstract {
         //apenas inclui no ultimo item a diferença
         // se no exemplo a reserva der 1000,00 e o valor somando der 1000,01, o valor vai ser somado negativo 0,01
         // o mesmo acontece se jogar para baixo por se no exemplo der 999,98, o valor somado e posito 0,02
-        // isso minimiza o erro de rateio no arredondamento
-        Decimal valorSemComplemento = resgate.ValorComplementoSemMargem__c ?? 0;
-        if(resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado != 0) {
-            itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado;
-            itens.get(itens.size() -1).LineTotal = itens.get(itens.size() -1).UnitPrice;
+
+        if (resgate.Status__c == ResgatePickListsValues.PERDAO_NOSHOW_PARCIAL && this.valorInicialDaMulta != null) {
+            Decimal valorAlvoRateio = autorizadoGestor ? this.valorFinalRetidoDeMulta - valorSemComplemento : this.valorInicialDaMulta;
+            if (valorTotalResgateRateado > 0 && valorAlvoRateio - valorTotalResgateRateado != 0) {
+                Integer indexRateio = autorizadoGestor && itens.size() >= 2 ? itens.size() - 2 : itens.size() - 1;
+                itens.get(indexRateio).UnitPrice += valorAlvoRateio - valorTotalResgateRateado;
+                itens.get(indexRateio).LineTotal = itens.get(indexRateio).UnitPrice;
+            }
+        } else if (valorTotalResgateRateado > 0) {
+            if(resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado != 0) {
+                itens.get(itens.size() -1).UnitPrice += resgate.Valor__c - valorSemComplemento - valorTotalResgateRateado;
+                itens.get(itens.size() -1).LineTotal = itens.get(itens.size() -1).UnitPrice;
+            }
         }
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
@@ -356,8 +387,8 @@ public abstract class GerarPedidoReservaSAPAbstract {
         switch on tipo {
 
             when 'Venda' {
-                item.UnitPrice = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
-                item.LineTotal = resgate.QuantidadeParcelasComplemento__c == 0 ? 0 : resgate.ValorComplemento__c;
+                item.UnitPrice = resgate.ValorComplemento__c;
+                item.LineTotal = resgate.ValorComplemento__c;
                 item.CostingCode = codeSAP.VendaCostingCode__c;                
             }
             when 'Compra' {
@@ -371,8 +402,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
                 item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
             }
             when 'NoShow Compra' {
-                Decimal valorDeMargem = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
-                Decimal valorDeComplementoRetidoSemMargem = (this.valorDeComplementoRetido / (1 + valorDeMargem/100)).setScale(2, RoundingMode.HALF_DOWN); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
+                Decimal valorDeMargem = ParametrosReserva__mdt.getInstance('ComplementoReserva')?.Margem__c ?? 0;
+                Decimal valorComplementoRetido = this.valorDeComplementoRetido ?? 0;
+                Decimal valorDeComplementoRetidoSemMargem = (valorComplementoRetido / (1 + valorDeMargem/100)).setScale(2, RoundingMode.HALF_DOWN); // O valor retido já leva em consideração a margem. No envio do PC, não devemos considerá-la.
                 item.UnitPrice = valorDeComplementoRetidoSemMargem;
                 item.LineTotal = valorDeComplementoRetidoSemMargem;
                 item.CostingCode = codeSAP.CompraNoShowCostingCode__c;
@@ -396,8 +428,9 @@ public abstract class GerarPedidoReservaSAPAbstract {
         itemBonificacaoGestor.U_BookingId = resgate.Name.substringAfter('RGT-');
         itemBonificacaoGestor.U_TypeId = UM;
         itemBonificacaoGestor.CostingCode2 = '0011';
-        itemBonificacaoGestor.U_AssetCode = resgate.Id;
+        itemBonificacaoGestor.U_AssetCode = caseRepo.obterCasoPerdaoNoShowPorResgateId(resgate.Id)?.Id;
         itemBonificacaoGestor.U_Mon_Reserva = resgate.Numero_da_reserva__c;
+        itemBonificacaoGestor.U_Mon_Resgate = resgate.Name;
 
         return itemBonificacaoGestor;
     }

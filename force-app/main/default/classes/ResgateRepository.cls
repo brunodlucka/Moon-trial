@@ -56,7 +56,9 @@ public class ResgateRepository extends AbstractRepository {
                                             Valor_de_reembolso__c,
                                             ValorDeUtilizacao__c,
                                             DataDoCancelamento__c,
-                                            Quartos_confirmados__c
+                                            Quartos_confirmados__c,
+                                            DocEntryParcelaoComplemento__c,
+                                            ReconNum__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -550,6 +552,7 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA 
                     AND QuantidadeParcelasComplemento__c > 0 
                     AND IdVindiComplemento__c != null 
+                    AND Status__c != :ResgatePickListsValues.CANCELADO
                     AND DocEntryParcelaoComplemento__c != null 
                     AND Conta__r.Id_Vindi__c = :idVindi];
     }

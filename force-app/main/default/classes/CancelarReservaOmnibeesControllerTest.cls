@@ -168,7 +168,7 @@ public class CancelarReservaOmnibeesControllerTest {
         CancelarReservaOmnibeesController.RetornoValorPagoDTO retorno = CancelarReservaOmnibeesController.obterValorPagoComplemento('799523', reserva.Conta__r.Id_Assinatura_Vindi__c, reserva.Conta__c);
         Test.stopTest();
 
-        System.assertEquals(Datetime.now().addMonths(3).format('dd/MM/yyyy'), retorno.dataValidadeCreditoFormatada, 'A data validade deve ser a data atual + 3 meses');
+        System.assertEquals(Datetime.now().addMonths(12).format('dd/MM/yyyy'), retorno.dataValidadeCreditoFormatada, 'A data validade deve ser a data atual + 12 meses');
         System.assert(retorno.valorPagoComplemento > 0, 'O valor pago de complemento deve ser maior que 0');
     }
 

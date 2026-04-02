@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <description>Verifica se o cupom aplicado na Cotação Original desta Renovação possui desconto perene</description>
         <name>DescontoPerene</name>
@@ -31,7 +32,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>11/06/2024 - Otavio Passarelli
+    <description>30/03/2026 - Junior Zandrowski
+[US 11241] - Flow Desativado, algumas lacunas no fluxo fizeram com que a lógica precisasse ser movida para o Flow &quot;Contrato Filho - Flow - Depois Criar e Atualizar&quot;
+
+11/06/2024 - Otavio Passarelli
 Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto Perene e, em caso positivo, reaplica-lo na Cotação de Renovação.</description>
     <environments>Default</environments>
     <interviewLabel>Cotação - Subflow - Aplica Cupom Cotação de Renovação {!$Flow.CurrentDateTime}</interviewLabel>
@@ -158,5 +162,5 @@ Fluxo para verificar se o Cupom aplicado na Cotação Original possui Desconto P
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
 </Flow>
