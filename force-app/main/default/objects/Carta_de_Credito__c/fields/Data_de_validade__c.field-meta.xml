@@ -3,14 +3,22 @@
     <fullName>Data_de_validade__c</fullName>
     <description>31/07/2023 - Léo Araujo
 Indica a validade da carta de crédito. Via de regra, a validade é de 3 meses da data de emissão. Caso a carta seja promocional, sua validade será de 5 meses da data de emissão.</description>
-    <formula>CASE(
-     Origem__c,
-     &quot;Complemento de reserva&quot;, ADDMONTHS(Data_de_emissao__c, 12),
-     &quot;Redução de diárias&quot;, ADDMONTHS(Data_de_emissao__c, 12),
-     &quot;Upgrade de plano&quot;, ADDMONTHS(Data_de_emissao__c, 12),
-     &quot;Downgrade de plano&quot;, ADDMONTHS(Data_de_emissao__c, 12),
-     &quot;Comunicado de óbito&quot;, ADDMONTHS(Data_de_emissao__c, 12), 
-     ADDMONTHS(Data_de_emissao__c, 3)
+    <formula>IF(
+    Alteracao_Manual__c,
+    ADDMONTHS(Data_de_emissao__c, 12),
+    IF(
+        DATEVALUE(CreatedDate) &lt; DATE(2026, 4, 1),
+        ADDMONTHS(Data_de_emissao__c, 3),
+        CASE(
+            Origem__c,
+            &quot;Complemento de reserva&quot;, ADDMONTHS(Data_de_emissao__c, 12),
+            &quot;Redução de diárias&quot;, ADDMONTHS(Data_de_emissao__c, 12),
+            &quot;Upgrade de plano&quot;, ADDMONTHS(Data_de_emissao__c, 12),
+            &quot;Downgrade de plano&quot;, ADDMONTHS(Data_de_emissao__c, 12),
+            &quot;Comunicado de óbito&quot;, ADDMONTHS(Data_de_emissao__c, 12),
+            ADDMONTHS(Data_de_emissao__c, 3)
+        )
+    )
 )</formula>
     <inlineHelpText>A validade é de 3 meses da data de emissão, salvo exceções contempladas nas US 10082 e 10280</inlineHelpText>
     <label>Data de validade</label>
