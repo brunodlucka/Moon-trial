@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>CasePickListsValuesTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Carta_de_Credito__c.Alteracao_Manual__c</members>
-		<members>Carta_de_Credito__c.Data_de_validade__c</members>
-		<name>CustomField</name>
-	</types>
-	<version>64.0</version>
+    <types>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>ReprocessamentoVindiScheduler</members>
+		<members>ReprocessamentoVindiSchedulerTest</members>
+		<members>ReprocessamentoVindiUseCase</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+        <name>Flow</name>
+    </types>
+    <version>64.0</version>
 </Package>

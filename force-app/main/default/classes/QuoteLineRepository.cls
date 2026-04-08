@@ -185,4 +185,34 @@ public class QuoteLineRepository extends AbstractRepository {
             FROM SBQQ__QuoteLine__c
             WHERE IdVindiItemAssinatura__c != null AND DocEntry__c != null AND TransNum__c != null AND SBQQ__Quote__r.SBQQ__Account__r.Id_Vindi__c = :vindiId];
     }
+
+    public List<SBQQ__QuoteLine__c> obterPorIdVindiItemAssinatura(Set<String> idVindiItemAssinatura) {
+
+        return [SELECT Id,
+                       IdVindiItemAssinatura__c,
+                       DocEntry__c,  
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP_txt__c, 
+                       SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c
+            FROM SBQQ__QuoteLine__c
+            WHERE IdVindiItemAssinatura__c IN :idVindiItemAssinatura AND DocEntry__c != null];
+    }
+
+    public List<SBQQ__QuoteLine__c> obterQuoteLinesParaPreencherIdDesconto(){
+        return [
+            SELECT Id,
+                   IdVindiItemAssinatura__c,
+                   IdVindiItemAssinaturaDesconto__c,
+                   SBQQ__Discount__c,
+                   CiclosDePagamento__c,
+                   SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c
+            FROM SBQQ__QuoteLine__c
+            WHERE IdVindiItemAssinaturaDesconto__c = null
+              AND IdVindiItemAssinatura__c != null
+              AND SBQQ__Discount__c > 0
+              AND (CiclosDePagamento__c = 1 OR  SBQQ__Quote__r.SBQQ__Opportunity2__r.Recorrencia__c LIKE '%anual%')
+              AND SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c != null
+              AND 
+              CreatedDate = LAST_N_DAYS:30 
+        ];
+    }
 }

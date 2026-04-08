@@ -1,3 +1,10 @@
+/**
+ * @description       : 
+ * @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+ * @group             : 
+ * @last modified on  : 04-02-2026
+ * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+**/
 @isTest
 public class QuoteLineRepositoryTest {
     public static final String FORMA_DE_PAGAMENTO = 'Cartão de Crédito';
@@ -87,5 +94,16 @@ public class QuoteLineRepositoryTest {
         Test.stopTest();
 
         System.assert(!linhas.isEmpty(), 'A lista não deveria ser vazia');
+    }
+
+    @isTest
+    static void obterQuoteLinesSemDescontoTest() {
+        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
+
+        Test.startTest();
+        List<SBQQ__QuoteLine__c> linhas = new QuoteLineRepository().obterQuoteLinesParaPreencherIdDesconto();
+        Test.stopTest();
+
+        System.assert(linhas.isEmpty(), 'A lista não deveria ser vazia');
     }
 }
