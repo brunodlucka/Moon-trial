@@ -74,8 +74,16 @@ public class EnviarOppValidacaoBancariaUseCase {
 
 
             } catch (Exception e) {
-                pendenciarOportunidade(false);
+
                 this.log.excecaoSemSalvar(e);
+
+                if (!(e.getMessage().contains('Assinatura duplicada!'))) {
+                   
+                    pendenciarOportunidade(false);
+                    
+                }
+                
+                
             } finally {
                 this.log.setContaId(this.oportunidade?.AccountId);
                 this.log.salvar();

@@ -290,6 +290,7 @@ global class AssinaturaVindiCalloutTest {
         AssinaturaVindiCallout callout = new AssinaturaVindiCallout();
 
         Test.startTest();
+        conta.Id_Assinatura_Vindi__c = null;
         AssinaturaVindiCallout.SubscriptionResponse response = callout.cadastrar(quote, conta);
         callout.salvarLogs(quote);
 		Test.stopTest();

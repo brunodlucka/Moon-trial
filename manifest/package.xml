@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-    <types>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
-		<members>ReprocessamentoVindiScheduler</members>
-		<members>ReprocessamentoVindiSchedulerTest</members>
-		<members>ReprocessamentoVindiUseCase</members>
-        <name>ApexClass</name>
-    </types>
-    <types>
-        <members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
-        <name>Flow</name>
-    </types>
-    <version>64.0</version>
+	<types>
+		<members>EnviarOppValidacaoBancariaUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
+		<members>AssinaturaVindiCallout</members>
+		<members>AssinaturaVindiCalloutTest</members>
+		<name>ApexClass</name>
+	</types>
+	<version>64.0</version>
 </Package>

@@ -23,6 +23,13 @@
 
   public SubscriptionResponse cadastrar(SBQQ__Quote__c quote, Account conta) {
 
+    if(conta.Id_Assinatura_Vindi__c != null){
+      SubscriptionResponse assinaturaExistente = obterAssinatura(conta.Id_Assinatura_Vindi__c);
+      if(assinaturaExistente.subscription.status == 'active'){
+        throw new GenericException('Assinatura duplicada!');
+      }
+    }
+
     Subscription assinatura = new Subscription();
     assinatura.converterDa(quote, conta);
 
@@ -255,6 +262,7 @@
     public String code { get; set; }
     public String payment_method_code { get; set; }
     public List<ProductItem> product_items { get; set; }
+    public String status { get; set; }
 
     public Date obterDataVencimentoFormatada() { 
       return String.isNotEmpty(this.next_billing_at) ? Date.valueOf(this.next_billing_at): null;
