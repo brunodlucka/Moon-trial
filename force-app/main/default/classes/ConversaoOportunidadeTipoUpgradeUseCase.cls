@@ -174,6 +174,9 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
             AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
 
+            CalcularPeriodosConsumadosUseCase calcularPeriodosConsumadosUseCase = new CalcularPeriodosConsumadosUseCase(this.log, assinaturaVindiId, productItem);
+            productItem = calcularPeriodosConsumadosUseCase.calcular();
+
             CalculadoraValoresAssinaturaUseCase calculadora;
 
             calculadora = new CalculadoraUpgradeAssinaturaUseCase(this.subscriptionAntiga, 

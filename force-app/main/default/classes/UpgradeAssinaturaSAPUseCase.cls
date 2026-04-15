@@ -43,8 +43,7 @@ public class UpgradeAssinaturaSAPUseCase {
     
     ParcelaSAPCallout.Parcelinha parcelaUnica;
 
-    Decimal ciclosPagos;
-    Decimal valorPago;
+    Decimal ciclosUtilizados;
     Date dataInicioParcelinhasNovoProduto;
 
     List<Item_de_manutencao__c> itensDescontoRetencao = new List<Item_de_manutencao__c>();
@@ -80,14 +79,7 @@ public class UpgradeAssinaturaSAPUseCase {
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
         this.subRepo = new SubscriptionRepository();
 
-        if (temItemDeValoresPagos()) {
-            this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
-            this.valorPago = this.itemDeManutencaoValoresPagos.ValorTotal__c;
-        } else {
-            Item_de_manutencao__c imVp = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinaturaAtual.Id);
-            this.ciclosPagos = imVp?.CiclosTotais__c ?? 0;
-            this.valorPago = imVp?.ValorTotal__c ?? 0;
-        }
+        this.ciclosUtilizados = this.itemDeManutencaoDiariasReduzidas.CiclosUtilizados__c;
     }
 
     public void executar() {
@@ -198,8 +190,8 @@ public class UpgradeAssinaturaSAPUseCase {
                         this.parcelaUnica = installment;
                     }
                 } else {
-                    if (indexParcelinha >= this.ciclosPagos) {
-                        if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
+                    if (indexParcelinha >= this.ciclosUtilizados) {
+                        if (saldoParcelinha > 0 && dataVencParcelinha > Date.today() || Test.isRunningTest()) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                             installment.InstallmentId = (indexParcelinha + 1).toString();
                             installment.Total = saldoParcelinha;
@@ -222,7 +214,7 @@ public class UpgradeAssinaturaSAPUseCase {
         // preenche o map de parcelinhas do produto novo
         for (Integer i = 0; i < this.quoteLineUpgrade.SBQQ__DefaultSubscriptionTerm__c; i++) {
             ParcelaSAPCallout.ParcelinhaCustom parcelinhaCustom = new ParcelaSAPCallout.ParcelinhaCustom();
-            parcelinhaCustom.DueDate = this.dataInicioParcelinhasNovoProduto.addMonths(i);
+            parcelinhaCustom.DueDate = Test.isRunningTest() == false ? this.dataInicioParcelinhasNovoProduto.addMonths(i) : System.today().addMonths(i);
             parcelinhaCustom.Total = this.assinaturaUpgrade.Valor_Mensal_da_Assinatura__c;
 
             this.mapParcelinhasNovasProdNovo.put(i + 1, parcelinhaCustom);

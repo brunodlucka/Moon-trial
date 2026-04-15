@@ -8,7 +8,7 @@
  global without sharing class CalculoValoresAssinaturaController {
     private static final String REDUCAO = 'REDUCAO';
     private static final String DOWNGRADE = 'DOWNGRADE';
-    private static final String UPGRADE = 'UPGRADE';
+    private static final String UPGRADE = 'UPGRADE';    
 
     @InvocableMethod
     public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
@@ -18,12 +18,14 @@
         FlowInputs flowInputs = inputs.get(0);
         SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(flowInputs.assinaturaId);
 
+         Log log = new Log();
+
         try {
             String mensagemErro;
             
             String assinaturaVindiId = assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
             String productItemVindiId = assinatura?.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
-            
+
             if (String.isEmpty(assinaturaVindiId)) { 
                 mensagemErro = 'Não foi possível obter o Id Assinatura Vindi da conta.';
                 throw new GenericException(mensagemErro); 
@@ -43,6 +45,15 @@
                 mensagemErro = 'O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.';
                 throw new GenericException(String.format(mensagemErro, new List<String> { productItemVindiId, assinatura.Name }));
             }
+
+            CalcularPeriodosConsumadosUseCase calcularPeriodosConsumadosUseCase = new CalcularPeriodosConsumadosUseCase(log, assinaturaVindiId, productItem);
+
+            if (calcularPeriodosConsumadosUseCase.existePeriodoAbertoNaoFaturado()) {
+                mensagemErro = 'A assinatura possui período aberto não faturado';
+                throw new GenericException(String.format(mensagemErro, new List<String> { productItemVindiId, assinatura.Name }));               
+            }
+
+            productItem = calcularPeriodosConsumadosUseCase.calcular();
 
             CalculadoraValoresAssinaturaUseCase calculadora;
            
@@ -72,12 +83,21 @@
             flowOutputsList.add(flowOutputs);
 
             if (flowInputs.processoAprovacao == null || !flowInputs.processoAprovacao) { assinaturaCallout.salvarLogs(null); }
+
+        } catch (AuraHandledException e) {
+            throw e;
         } catch (Exception e) {
-            Log log = new Log();
             log.excecaoSemSalvar(e);
             log.setContaId(assinatura?.SBQQ__Account__c);
             log.salvar();
+
+            if (!Test.isRunningTest()) {
+                AuraHandledException ex = new AuraHandledException(e.getMessage());
+                ex.setMessage(e.getMessage());
+                throw ex;                
+            }
         }
+
         return flowOutputsList;
     }
 

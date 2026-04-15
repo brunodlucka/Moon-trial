@@ -10,6 +10,9 @@
         <connector>
             <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Tela_erro_periodo_nao_faturado</targetReference>
+        </faultConnector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
@@ -48,7 +51,6 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
-        <offset>0</offset>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -148,11 +150,9 @@
             </value>
         </inputParameters>
         <nameSegment>UpgradePlanoController</nameSegment>
-        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Atribuicao_no_objeto_modelo</name>
         <label>Atribuição no objeto modelo</label>
@@ -543,7 +543,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <filterLogic>and</filterLogic>
         <filters>
             <field>TipoDeAcao__c</field>
-            <operator>EqualTo</operator>
+            <operator>Contains</operator>
             <value>
                 <stringValue></stringValue>
             </value>
@@ -568,7 +568,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <filterLogic>and</filterLogic>
         <filters>
             <field>TipoDeAcao__c</field>
-            <operator>EqualTo</operator>
+            <operator>Contains</operator>
             <value>
                 <stringValue></stringValue>
             </value>
@@ -630,14 +630,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>Confirmacao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -659,14 +651,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>Upgrade</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Detalhes do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section1</name>
@@ -678,14 +662,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>AssinaturaAtual</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Assinatura atual&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -702,14 +678,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>AssinaturaAlterada</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Ajuste&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -726,14 +694,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>Nova_Assinatura</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Nova assinatura&lt;/b&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -745,14 +705,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section2</name>
@@ -764,14 +716,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>txtAssinaturaAtual</name>
                     <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;Nº da assinatura: {!RecordAssinatura.Name}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Produto: {!RecordAssinatura.SBQQ__ProductName__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de Diárias Contratadas: {!RecordAssinatura.SBQQ__Quantity__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias não utilizadas: {!diariasDisponiveis}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor mensal: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Mensal_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Valor total: &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$&lt;/span&gt; {!RecordAssinatura.Valor_Total_Liquido_da_Assinatura__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Ciclo atual: &lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!cicloAtual}/{!totalCiclos}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -788,14 +732,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>txtAjuste</name>
                     <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;Nº da assinatura: {!RecordAssinatura.Name}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Produto: {!RecordAssinatura.SBQQ__ProductName__c}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias contratadas: {!diariasRestantesContratadasDoPlanoAtual}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias não utilizadas: {!diariasRestantesNaoUtilizadasDoPlanoAtual}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Parcela: R$ {!novaMensalidadePlanoAtual}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Ciclo atual: {!cicloAtual}/{!totalCiclos}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -812,14 +748,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>txtNovaAssinatura</name>
                     <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;Produto: {!RecordPricebookEntry.Name}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias contratadas: {!Quantidade_de_diarias_que_sofrerao_upgrade}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Qtd de diárias não utilizadas: {!Quantidade_de_diarias_que_sofrerao_upgrade}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Parcela: R$ {!mensalidadePlanoUpgrade}&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;Ciclo atual: 0/{!totalCiclosNovoPlano}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -831,14 +759,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -856,18 +776,26 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>MsgErroOportunidadeUpgradeEmAberto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com o upgrade de plano, pois já existe uma oportunidade em aberto. &lt;/span&gt;&lt;a href=&quot;{!oppUpgradePlanoAbertoLink}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt; para acessar a oportunidade em aberto.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_erro_periodo_nao_faturado</name>
+        <label>Tela erro período não faturado</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>MensagemErroPeriodoNaoFaturado</name>
+            <fieldText>&lt;p&gt;Não é possível prosseguir pois a assinatura possuí período em aberto ainda não faturado.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
@@ -892,14 +820,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <helpText>&lt;p&gt;Indique qual será a assinatura a ser renovada dentre a assinatura atual e a assinatura do upgrade.&lt;/p&gt;</helpText>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -921,14 +841,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>DiariasDisponiveisParaDowngrade</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;A assinatura atual possui {!diariasDisponiveis} diária(s) disponível(eis) para upgrade. &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_upgrade_Section1</name>
@@ -944,14 +856,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p&gt;Para prosseguir com a alteração, indique uma quantidade de diárias maior ou igual à 1 e menor ou igual à {!diariasDisponiveis}.&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!Quantidade_de_diarias_que_sofrerao_upgrade} &lt;= {!diariasDisponiveis} &amp;&amp; {!Quantidade_de_diarias_que_sofrerao_upgrade} &gt;=1</formulaExpression>
@@ -978,14 +882,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1003,14 +899,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>UpgradeFinalizado_0</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;Solicitação de &lt;/span&gt;&lt;b style=&quot;font-size: 12px;&quot;&gt;Upgrade de Plano&lt;/b&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt; finalizado&amp;nbsp;com sucesso! Uma oportunidade em &quot;Análise de Crédito&quot; foi criada (clique &lt;/span&gt;&lt;a href=&quot;/{!Id_da_oportunidade_criada}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 12px; color: rgb(16, 19, 231);&quot;&gt;&lt;b&gt;aqui&lt;/b&gt;&lt;/a&gt; &lt;span style=&quot;font-size: 12px;&quot;&gt;para abrir a oportunidade). Caso seja aprovada, no próximo faturamento, o cliente será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1028,14 +916,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>UpgradeFinalizado_0_0</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 12px;&quot;&gt;Upgrade de Plano&lt;/b&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;&amp;nbsp;finalizado&amp;nbsp;com sucesso! Uma oportunidade &quot;Fechada Ganha&quot; foi criada (clique &lt;/span&gt;&lt;a href=&quot;/{!Id_da_oportunidade_criada}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 12px; color: rgb(16, 19, 231);&quot;&gt;&lt;b&gt;aqui&lt;/b&gt;&lt;/a&gt; &lt;span style=&quot;font-size: 12px;&quot;&gt;para abrir a oportunidade). No próximo faturamento, o cliente será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1056,14 +936,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <name>textoCabecalhoDetalhesDoAjuste</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Resumo do ajuste&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>telaResumoAjuste_Section1</name>
@@ -1081,14 +953,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>telaResumoAjuste_Section2</name>
@@ -1100,14 +964,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <name>textoExibicaoResumo</name>
                     <fieldText>&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Nova mensalidade:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; {!mensalidadePlanoUpgrade}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Saldo de multa/taxa restante: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(253, 0, 0);&quot;&gt;{!totalDebitoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valores de desconto/abatimento restantes: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(9, 0, 255);&quot;&gt;{!totalCreditoRestante}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 39, 255);&quot;&gt;R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-2&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1119,14 +975,6 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>

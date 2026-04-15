@@ -12,8 +12,11 @@ public class PeriodoVindiCallout extends BaseCallOut {
             sort_order='desc';
 
         try {
+            
+            String query = 'subscription_id:' + idAssinatura + ' AND billing_at<=' + String.valueOf(System.today());
+
             Map<String, String> mapParams = new Map<String, String> {
-                'query' => 'subscription_id=' + idAssinatura,
+                'query' => EncodingUtil.urlEncode(query, 'UTF-8'),
                 'sort_by' => 'cycle',
                 'sort_order' => sort_order,
                 'per_page' => '1'
@@ -110,6 +113,62 @@ public class PeriodoVindiCallout extends BaseCallOut {
        }
     }
 
+    public VindiUsageResponse obterUsosPorPeriodo(Integer periodId) {
+
+        try {
+
+            HttpRestBuilder builder = new HttpRestBuilder();
+            response = builder
+            .setCustomSettings('ConsultarPeriodosVindi')
+            .addPath('/' + periodId + '/usages')
+            .send();
+
+            if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+            
+            this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+            
+            VindiUsageResponse usageResponse = (VindiUsageResponse) JSON.deserialize(response.getBody(), VindiUsageResponse.class);
+
+            return usageResponse;
+            
+        } catch (Exception ex) {
+            this.log.excecao(ex);
+            throw ex;
+        }
+    }
+
+    public VindiPeriodResponse obterPeriodosFuturos(String idAssinatura, Date dataDeCorte) {
+
+        try {
+
+            String query = 'subscription_id:' + idAssinatura + ' AND start_at>=' + String.valueOf(dataDeCorte);
+
+            Map<String, String> mapParams = new Map<String, String> {
+                'query' =>  EncodingUtil.urlEncode(query, 'UTF-8')
+            };
+
+            HttpRestBuilder builder = new HttpRestBuilder();
+            response = builder
+            .setCustomSettings('ConsultarPeriodosVindi')
+            .setParams(mapParams)
+            .send();
+
+            if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+            this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+            VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
+
+            return periodResponse;
+            
+        } catch (Exception ex) {
+            this.log.excecao(ex);
+            throw ex;
+        }
+    }
+
     public class VindiPeriodResponse {
 
         public Period period { get; set;}
@@ -142,6 +201,27 @@ public class PeriodoVindiCallout extends BaseCallOut {
             Date currentToday = CustomDate.today();
             return billing_at.year() == currentToday.year() &&  billing_at.month() == currentToday.month();
         }
+    }
+
+    public class VindiUsageResponse {
+        public List<Usage> usages { get; set; }
+        public List<Error> errors { get; set; }
+        public Boolean falhaNaChamada() {return errors?.size() > 0;}
+    }
+
+    public class Usage {
+        public Integer id { get; set; }
+        public String created_at { get; set; }
+        public ProductItem product_item { get; set; }
+        public Bill bill { get; set; }        
+    }
+
+    public class ProductItem {
+        public Integer id { get; set; }
+    }
+
+    public class Bill {
+        public Integer id { get; set; }
     }
 
     public class UpdatePeriodCommand {

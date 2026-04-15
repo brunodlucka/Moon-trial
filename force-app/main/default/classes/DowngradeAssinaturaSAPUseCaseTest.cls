@@ -315,6 +315,11 @@ public class DowngradeAssinaturaSAPUseCaseTest {
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + '585009' + '&sort_by=cycle&sort_order=desc&per_page=1', mockPeriodo);
 
+        StaticResourceCalloutMock mockGetPeriodosVindi = new StaticResourceCalloutMock();
+        mockGetPeriodosVindi.setStaticResource('GetConsultaPeriodosVindi');
+        mockGetPeriodosVindi.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A585009+AND+billing_at%3C%3D' + String.valueOf(System.today()) + '&sort_by=cycle&sort_order=desc&per_page=1', mockGetPeriodosVindi);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();

@@ -9,6 +9,9 @@
  
      @testSetup
      public static void criarDadosTesteConsulta() {
+
+         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+
          Request_Parameters__c request = new Request_Parameters__c();
          request.name = 'ConsultaProductItemAssinaturaVindi';
          request.Endpoint__c = '/subscriptions/{id}/product_items';
@@ -16,16 +19,27 @@
          request.Method__c = 'GET';
          request.TimeOut__c = 20000;
          request.Named_Credential__c = 'Vindi';
-         insert request;
+         requests.add(request);
+
+         request = new Request_Parameters__c();
+         request.Name = 'ConsultaFaturaVindi';
+         request.Endpoint__c = '/bills';
+         request.Content_Type__c = 'Application/json';
+         request.Method__c = 'GET';
+         request.TimeOut__c = 20000;
+         request.Named_Credential__c = 'Vindi';
+         requests.add(request);
  
-         Request_Parameters__c request2 = new Request_Parameters__c();
-         request2.Name = 'ConsultaFaturaVindi';
-         request2.Endpoint__c = '/bills';
-         request2.Content_Type__c = 'Application/json';
-         request2.Method__c = 'GET';
-         request2.TimeOut__c = 20000;
-         request2.Named_Credential__c = 'Vindi';
-         insert request2;
+         request = new Request_Parameters__c ();
+         request.Name = 'ConsultarPeriodosVindi';
+         request.Endpoint__c = '/periods';
+         request.Content_Type__c = 'Application/json';
+         request.Method__c = 'GET';
+         request.TimeOut__c = 20000;
+         request.Named_Credential__c = 'Vindi';
+         requests.add(request);
+
+         insert requests;         
  
          Account conta = TestUtils.criarConta(true);
          conta.Id_Vindi__c = '1270757';
@@ -96,6 +110,26 @@
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
  
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&per_page=50', mock2);
+
+         StaticResourceCalloutMock mockConsultarTodasAsFaturasPorAssinatura = new StaticResourceCalloutMock();
+         mockConsultarTodasAsFaturasPorAssinatura.setStaticResource('GetConsultarTodasAsFaturasPorAssinaturaResource');
+         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status!=canceled&per_page=50', mockConsultarTodasAsFaturasPorAssinatura);
+
+         StaticResourceCalloutMock mockObterPeriodosFuturos = new StaticResourceCalloutMock();
+         mockObterPeriodosFuturos.setStaticResource('GetObterPeriodosFuturosResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+start_at%3E%3D2026-09-01', mockObterPeriodosFuturos);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoResource.setStaticResource('GetObterUsosPorPeriodoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/20097797/usages', mockObterUsosPorPeriodoResource);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoFaturadoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoFaturadoResource.setStaticResource('GetObterUsosPorPeriodoFaturadoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/19517653/usages', mockObterUsosPorPeriodoFaturadoResource);
+
+         StaticResourceCalloutMock mockObterPeriodoNaoFaturado = new StaticResourceCalloutMock();
+         mockObterPeriodoNaoFaturado.setStaticResource('GetConsultaPeriodosVindi');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=566857&sort_by=cycle&sort_order=desc', mockObterPeriodoNaoFaturado);
            
          Test.setMock(HttpCalloutMock.class, multiStaticMock);
  
@@ -137,6 +171,26 @@
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
     
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&per_page=50', mock2);
+
+         StaticResourceCalloutMock mockConsultarTodasAsFaturasPorAssinatura = new StaticResourceCalloutMock();
+         mockConsultarTodasAsFaturasPorAssinatura.setStaticResource('GetConsultarTodasAsFaturasPorAssinaturaResource');
+         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status!=canceled&per_page=50', mockConsultarTodasAsFaturasPorAssinatura);
+
+         StaticResourceCalloutMock mockObterPeriodosFuturos = new StaticResourceCalloutMock();
+         mockObterPeriodosFuturos.setStaticResource('GetObterPeriodosFuturosResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+start_at%3E%3D2026-09-01', mockObterPeriodosFuturos);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoResource.setStaticResource('GetObterUsosPorPeriodoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/20097797/usages', mockObterUsosPorPeriodoResource);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoFaturadoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoFaturadoResource.setStaticResource('GetObterUsosPorPeriodoFaturadoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/19517653/usages', mockObterUsosPorPeriodoFaturadoResource);
+
+         StaticResourceCalloutMock mockObterPeriodoNaoFaturado = new StaticResourceCalloutMock();
+         mockObterPeriodoNaoFaturado.setStaticResource('GetConsultaPeriodosVindi');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=566857&sort_by=cycle&sort_order=desc', mockObterPeriodoNaoFaturado);
  
      
          Test.setMock(HttpCalloutMock.class, multiStaticMock);
@@ -175,6 +229,26 @@
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
  
          multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&per_page=50', mock2);
+
+         StaticResourceCalloutMock mockConsultarTodasAsFaturasPorAssinatura = new StaticResourceCalloutMock();
+         mockConsultarTodasAsFaturasPorAssinatura.setStaticResource('GetConsultarTodasAsFaturasPorAssinaturaResource');
+         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=566857+AND+status!=canceled&per_page=50', mockConsultarTodasAsFaturasPorAssinatura);
+
+         StaticResourceCalloutMock mockObterPeriodosFuturos = new StaticResourceCalloutMock();
+         mockObterPeriodosFuturos.setStaticResource('GetObterPeriodosFuturosResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+start_at%3E%3D2026-09-01', mockObterPeriodosFuturos);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoResource.setStaticResource('GetObterUsosPorPeriodoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/20097797/usages', mockObterUsosPorPeriodoResource);
+
+         StaticResourceCalloutMock mockObterUsosPorPeriodoFaturadoResource = new StaticResourceCalloutMock();
+         mockObterUsosPorPeriodoFaturadoResource.setStaticResource('GetObterUsosPorPeriodoFaturadoResource');
+         multiStaticMock.addRequestMock('callout:Vindi/periods/19517653/usages', mockObterUsosPorPeriodoFaturadoResource);
+
+         StaticResourceCalloutMock mockObterPeriodoNaoFaturado = new StaticResourceCalloutMock();
+         mockObterPeriodoNaoFaturado.setStaticResource('GetConsultaPeriodosVindi');
+         multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id=566857&sort_by=cycle&sort_order=desc', mockObterPeriodoNaoFaturado);
          
          Test.setMock(HttpCalloutMock.class, multiStaticMock);
  

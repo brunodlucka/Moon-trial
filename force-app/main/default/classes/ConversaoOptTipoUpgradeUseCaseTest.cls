@@ -167,6 +167,15 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c ();
+        request.Name = 'ConsultarPeriodosVindi';
+        request.Endpoint__c = '/periods';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
 
         Empresa__c empresa = new Empresa__c();
@@ -202,6 +211,18 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         getAssinaturaSAPMock.setStaticResource('GetAssinaturaSapResource');
         StaticResourceCalloutMock LoginSAPMock = new StaticResourceCalloutMock();
         LoginSAPMock.setStaticResource('LoginSapSucesso');
+
+        StaticResourceCalloutMock mockConsultarTodasAsFaturasPorAssinatura = new StaticResourceCalloutMock();
+        mockConsultarTodasAsFaturasPorAssinatura.setStaticResource('GetConsultarTodasAsFaturasPorAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=subscription_id=1234+AND+status!=canceled&per_page=50', mockConsultarTodasAsFaturasPorAssinatura);
+
+        StaticResourceCalloutMock mockObterPeriodosFuturos = new StaticResourceCalloutMock();
+        mockObterPeriodosFuturos.setStaticResource('GetObterPeriodosFuturosResource');
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A1234+AND+start_at%3E%3D2026-09-01', mockObterPeriodosFuturos);
+
+        StaticResourceCalloutMock mockObterUsosPorPeriodoResource = new StaticResourceCalloutMock();
+        mockObterUsosPorPeriodoResource.setStaticResource('GetObterUsosPorPeriodoResource');
+        multiStaticMock.addRequestMock('callout:Vindi/periods/20097797/usages', mockObterUsosPorPeriodoResource);
         
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
         multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', getAssinaturaSAPMock);
@@ -224,7 +245,6 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         List<Carta_de_Credito__c> cartasDeCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c ];
         List<Resgate__c> resgates = [SELECT ID FROM Resgate__c];
         List<Resgate_de_Credito__c> resgatesDeCredito = [SELECT ID FROM Resgate_de_Credito__c];
-        System.debug('Log:' + log);
         System.assertEquals(1,cartasDeCredito.size());
         System.assertEquals(1,resgates.size());
     }

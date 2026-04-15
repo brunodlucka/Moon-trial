@@ -176,6 +176,15 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultarPeriodosVindi';
+        request.Endpoint__c = '/periods';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'Vindi';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -220,8 +229,7 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         insert descRetencao;
 
         Test.startTest();
-        ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync useCase = new ReducaoAssinaturaAsyncUseCase.ReducaoAssinaturaAsync(linha.SBQQ__Quote__c);
-        useCase.executar();
+        ReducaoAssinaturaAsyncUseCase.executarAsync(linha.SBQQ__Quote__c);
         Test.stopTest();
 
         SBQQ__Subscription__c subComDocEntry = [SELECT Id, SBQQ__QuoteLine__r.DocEntry__c FROM SBQQ__Subscription__c WHERE Id =: assinatura.Id];
@@ -284,6 +292,11 @@ public class ReducaoAssinaturaAsyncUseCaseTest {
         mockCancelIncomingPaymentsSAP.setStaticResource('PostDescontoRetencaoSAPResource');
         mockCancelIncomingPaymentsSAP.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
+
+        StaticResourceCalloutMock mockGetPeriodosVindi = new StaticResourceCalloutMock();
+        mockGetPeriodosVindi.setStaticResource('GetConsultaPeriodosVindi');
+        mockGetPeriodosVindi.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A566857+AND+billing_at%3C%3D' + String.valueOf(System.today()) + '&sort_by=cycle&sort_order=desc&per_page=1', mockGetPeriodosVindi);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

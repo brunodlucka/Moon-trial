@@ -46,8 +46,7 @@ public class DowngradeAssinaturaSAPUseCase {
 
     ParcelaSAPCallout.Parcelinha parcelaUnica;
 
-    Decimal ciclosPagos;
-    Decimal valorPago;
+    Decimal ciclosUtilizados;
     Decimal diariasReduzidas;
     Date dataInicioParcelinhasNovoProduto;
 
@@ -87,14 +86,7 @@ public class DowngradeAssinaturaSAPUseCase {
         this.subRepo = new SubscriptionRepository();
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
 
-        if (temItemDeValoresPagos()) {
-            this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
-            this.valorPago = this.itemDeManutencaoValoresPagos.ValorTotal__c;
-        } else {
-            Item_de_manutencao__c imVp = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinaturaAtual.Id);
-            this.ciclosPagos = imVp?.CiclosTotais__c ?? 0;
-            this.valorPago = imVp?.ValorTotal__c ?? 0;
-        }
+        this.ciclosUtilizados = this.itemDeManutencaoDiariasReduzidas.CiclosUtilizados__c;
     }
 
     public void executar() {
@@ -231,7 +223,7 @@ public class DowngradeAssinaturaSAPUseCase {
                         this.parcelaUnica = installment;
                     }
                 } else {
-                    if (indexParcelinha >= this.ciclosPagos) {
+                    if (indexParcelinha >= this.ciclosUtilizados) {
                         if (saldoParcelinha > 0) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                             installment.InstallmentId = (indexParcelinha + 1).toString();
@@ -429,6 +421,7 @@ public class DowngradeAssinaturaSAPUseCase {
             assinatura.SBQQ__Product__r.Name
         });
         parcela.U_MON_AssinaturaSF = assinatura.Name;
+        parcela.BPL_IDAssignedToInvoice = '1';
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usageSAP.UsageVendaPadrao__c.intValue().toString();
