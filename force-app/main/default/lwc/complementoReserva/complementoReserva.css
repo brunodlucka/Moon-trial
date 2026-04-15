@@ -15,3 +15,8 @@
 .grid-item {
     text-align: center;
 }
+
+.texto-mensalidade-vermelho {
+    color: #E62638;
+    font-weight: bold;
+}

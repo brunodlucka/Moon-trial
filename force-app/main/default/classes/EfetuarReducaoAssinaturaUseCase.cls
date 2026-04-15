@@ -204,7 +204,6 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     private void atualizarAssinatura(SBQQ__Subscription__c assinatura, SBQQ__Subscription__c assinaturaFutura){
 
-        Decimal preco = new PricebookEntryRepository().obterPor(assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
         List<SBQQ__Subscription__c> assinaturasAtualizar = new List<SBQQ__Subscription__c>();
 
         if (this.parametros.tipoReducao != REDUCAO_TEMPORARIA) {
@@ -216,9 +215,6 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         for (SBQQ__Subscription__c sub : assinaturas) {
             sub.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
-            sub.SBQQ__ListPrice__c = preco;
-            sub.SBQQ__SpecialPrice__c = preco;
-            sub.SBQQ__RegularPrice__c = preco;
             sub.SBQQ__CustomerPrice__c = sub.SBQQ__NetPrice__c;
             sub.QuoteLineAnterior__c = sub.Id == assinatura.Id ? this.quoteLineAtualId : sub.SBQQ__QuoteLine__c;
             sub.SBQQ__QuoteLine__c = sub.Id == assinatura.Id ? this.linhaAtualId : this.linhaFuturaId;
@@ -316,6 +312,8 @@ public class EfetuarReducaoAssinaturaUseCase {
             linha.TransNum__c = sub.SBQQ__QuoteLine__r.TransNum__c;
             linha.SBQQ__Number__c = 1;
             linha.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
+            linha.SBQQ__ListPrice__c = sub.SBQQ__QuoteLine__r.SBQQ__ListPrice__c;
+            linha.SBQQ__NetPrice__c = sub.SBQQ__QuoteLine__r.SBQQ__NetPrice__c;
             linhasDeCotacao.add(linha);
 
         }

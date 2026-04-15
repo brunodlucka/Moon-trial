@@ -201,6 +201,31 @@ const copyTextToClipboard = (content) => {
     tempTextAreaField.remove();
 }
 
+const atribuirOrdemDeClassificacaoDoHotel = (data) => {
+        if(data === 'Tranquilidade Duplo'){
+            return 1;
+        }
+        else if(data === 'Tranquilidade Família'){
+            return 2;
+        }
+        else if(data === 'Conforto Duplo'){
+            return 3;
+        }
+        else if(data === 'Conforto Família'){
+            return 4;
+        }
+        else if(data.toLowerCase().includes('premium')){
+            return 5;
+        }
+        else if(data.toLowerCase().includes('black')){
+            return 6;
+        }
+        else if(data.toLowerCase() === 'flex'){
+            return 7;
+        }
+        return null
+    }
+
 export {
     cnpjValido,
     cpfValido,
@@ -209,5 +234,6 @@ export {
     converterParaFormatoAmericano,
     addDays,
     converterParaFormatoBrasileiro,
-    copyTextToClipboard
+    copyTextToClipboard,
+    atribuirOrdemDeClassificacaoDoHotel
 }

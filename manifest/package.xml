@@ -1,11 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>AplicarDescontoAssinaturaUseCase</members>
+        <members>AplicarDescontoAssinaturaUseCaseTest</members>
+		<members>GerarParcelaDiariasUtilizadasUseCase</members>
+		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
+		<members>CancelarAssinaturasAsyncUseCase</members>
+		<members>CancelarAssinaturasAsyncUseCaseTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
+		<members>UpgradePlanoAbstract</members>
+		<members>UpgradePlanoControllerTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Asset.ValorDeUtilizacao__c</members>
+        <name>CustomField</name>
+    </types>
 	<types>
-		<members>EnviarOppValidacaoBancariaUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<name>ApexClass</name>
+		<members>Account-Layout de página - Conta - Backoffice</members>
+		<name>Layout</name>
 	</types>
-	<version>64.0</version>
+	<types>
+        <members>complementoReserva</members>
+        <members>telaDeResgateDiarias</members>
+        <members>utils</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>64.0</version>
 </Package>

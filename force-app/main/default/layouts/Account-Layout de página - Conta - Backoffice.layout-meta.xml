@@ -13,6 +13,7 @@
     <excludeButtons>DisablePartnerPortalAccount</excludeButtons>
     <excludeButtons>IncludeOffline</excludeButtons>
     <excludeButtons>IsotopeSubscription</excludeButtons>
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
     <excludeButtons>PartnerScorecard</excludeButtons>
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
@@ -29,6 +30,10 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Cliente_migrado__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>IDSAPFornecedor__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -237,6 +242,17 @@
         <relatedList>RelatedFileList</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>Name</fields>
+        <fields>MessagingChannel</fields>
+        <fields>MessagingEndUser</fields>
+        <fields>Owner</fields>
+        <fields>PlatformType</fields>
+        <fields>Status</fields>
+        <fields>StartTime</fields>
+        <fields>EndTime</fields>
+        <relatedList>MessagingSession.Conta__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <excludeButtons>MassAddToCampaign</excludeButtons>
         <excludeButtons>Merge</excludeButtons>
         <fields>FULL_NAME</fields>
@@ -309,9 +325,10 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
-        <fields>Status__c</fields>
+        <fields>Vigencia__c</fields>
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
+        <fields>Valor_Mensal_da_Assinatura__c</fields>
         <fields>SBQQ__StartDate__c</fields>
         <fields>SBQQ__EndDate__c</fields>
         <relatedList>SBQQ__Subscription__c.SBQQ__Account__c</relatedList>

@@ -13,6 +13,9 @@ public class GerarParcelaDiariasUtilizadasUseCase {
     public void iniciar() {
         try {
 
+            System.debug('[GerarParcelaDiariasUtilizadasUseCase] > iniciar');
+            System.debug('[GerarParcelaDiariasUtilizadasUseCase] > this.entrada: ' + this.entrada);
+
             ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
             parcela = montarParcelaParaDiariaUtilizadaEmCancelamento(this.entrada.assinatura);
 
@@ -39,6 +42,10 @@ public class GerarParcelaDiariasUtilizadasUseCase {
             }
 
             if (parcela.criada()) {
+
+                System.debug('[GerarParcelaDiariasUtilizadasUseCase] > ENTROU NO IF DE PARCELA CRIADA');
+                System.debug('[GerarParcelaDiariasUtilizadasUseCase] > this.entrada.itemDiariasUtilizadas: ' + this.entrada.itemDiariasUtilizadas);
+
                 this.entrada.itemDiariasUtilizadas.DocEntry__c = parcela.DocEntry;
                 this.entrada.itemDiariasUtilizadas.DocNum__c = parcela.DocNum;
                 this.entrada.itemDiariasUtilizadas.TransNum__c = parcela.TransNum;

@@ -22,7 +22,6 @@ public class AplicarDescontoAssinaturaUseCase {
         for (Item_de_manutencao__c itemManut : this.newRecordList) {
             if (atendeRequisitoDeAplicacao(itemManut)) {
                 assinaturasFiltradasIds.add(itemManut.Assinatura__c);
-                // realizarAplicacaoDesconto(itemManut.Assinatura__c);
             }
         }
 
@@ -114,32 +113,10 @@ public class AplicarDescontoAssinaturaUseCase {
         }
 
         private void atualizarDescontoAdicionalProvisaoAssinatura(SBQQ__Subscription__c assinatura) {
-            // Decimal valorDescontoRetencao = 0;
-            // Decimal valorAbatimento = 0;
-
-            // AggregateResult[] aggResult = this.itemManutRepo.obterValorTotalDescontoAdicionalAssinatura(this.assinatura.Id);
-            // for (AggregateResult agg : aggResult) {
-            //     if (agg.get('tipoRegistro') == ItemDeManutencaoTipoDeRegistro.DESCONTO_RETENCAO) 
-            //         valorDescontoRetencao = (Decimal) agg.get('valorTotal');
-            //     else if (agg.get('tipoRegistro') == ItemDeManutencaoTipoDeRegistro.ABATIMENTO_MENSALIDADE)
-            //         valorAbatimento = (Decimal) agg.get('valorTotal');
-            // }
-            
-            // System.debug('[LB] Valor liq assinatura total: ' + this.assinatura.Valor_Total_Liquido_da_Assinatura__c);
-            // System.debug('[LB] Valor total dos descontos de retenção: ' + valorDescontoRetencao);
-            // System.debug('[LB] Valor total de abatimentos: ' + valorAbatimento);
-
             
             assinatura.DescontoAdicionalProvisao__c = mapaDeValoresPorAssinatura.get(assinatura.Id).get('valorDescontoRetencao');
             assinatura.ValorDeAbatimentoTotal__c = mapaDeValoresPorAssinatura.get(assinatura.Id).get('valorAbatimento');
             assinaturasParaAtualizar.add(assinatura);
-
-
-            // this.valorTotalDesconto = valorDescontoRetencao;
-
-            // this.assinatura.DescontoAdicionalProvisao__c = valorDescontoRetencao;
-            // this.assinatura.ValorDeAbatimentoTotal__c = valorAbatimento;
-            // this.subRepo.atualizar(assinaturasParaAtualizar);
         }
 
         private Map<Id, Map<String, Decimal>> montarMapaDeValoresPorAssinatura() {
@@ -193,37 +170,42 @@ public class AplicarDescontoAssinaturaUseCase {
 
             Decimal valorJaUtilizadoPelasDiarias = 0;
             Integer quantidadeAtivosParaRateio = 0;
-            Decimal valorTotalDesconto = mapaDeValoresPorAssinatura.get(assinatura.Id).get('valorDescontoRetencao');
+            Decimal valorTotalDesconto = mapaDeValoresPorAssinatura.get(assinatura.Id).get('valorDescontoRetencao') ?? 0;
 
             List<Asset> ativosParaRateio = new List<Asset>();
 
             for (Asset ativo : assinatura.SBQQ__CoveredAssets__r) {
                 if (ativo.Status == AssetPickListsValues.DISPONIVEL || ativo.Status == AssetPickListsValues.INDISPONIVEL || 
-                        ativo.Status == AssetPickListsValues.EM_PROCESSAMENTO) {
+                        ativo.Status == AssetPickListsValues.EM_PROCESSAMENTO ) {
                     quantidadeAtivosParaRateio++;
                     ativosParaRateio.add(ativo);
                 } else {
+                    if(ativoCancelado(ativo)) continue;
                     valorJaUtilizadoPelasDiarias += ativo.ValorLiquidoDiaria__c ?? ativo.ValorBrutoDiaria__c;
                 }
             }
 
             if (quantidadeAtivosParaRateio > 0) {
-                System.debug('[LB] Valor ja utilizado pelas diarias nao disponiveis: ' + valorJaUtilizadoPelasDiarias);
-                System.debug('[LB] Quantidade de ativos disponiveis para rateio: ' + quantidadeAtivosParaRateio);
     
                 Decimal valorParaRateio = assinatura.Valor_Total_Liquido_da_Assinatura__c - valorTotalDesconto - valorJaUtilizadoPelasDiarias;
                 Decimal valorLiquidoDoAtivoDisponivel = 0;
                 if (valorParaRateio > 0)
                     valorLiquidoDoAtivoDisponivel = valorParaRateio / quantidadeAtivosParaRateio;
     
-                System.debug('[LB] Valor final para rateio: ' + valorParaRateio);
-                System.debug('[LB] Valor liquido da diaria rateada: ' + valorLiquidoDoAtivoDisponivel);
-    
                 for (Asset ativo : ativosParaRateio) {
                     ativo.ValorLiquidoDiaria__c = valorLiquidoDoAtivoDisponivel;
                     ativosParaAtualizar.add(ativo);
                 }
             }
+        }
+
+        @TestVisible
+        private Boolean ativoCancelado(Asset ativo){
+            return ativo.Status == AssetPickListsValues.CANCELADO_POR_REDUCAO
+                || ativo.Status == AssetPickListsValues.CANCELADO_POR_UPGRADE
+                || ativo.Status == AssetPickListsValues.CANCELADO_POR_DOWNGRADE
+                || ativo.Status == AssetPickListsValues.CANCELADO_POR_MIGRACAO
+                || ativo.Status == AssetPickListsValues.CANCELADO;
         }
     }
 }

@@ -107,8 +107,8 @@ public class DowngradeAssinaturaUseCase {
                 
                 SBQQ__QuoteLine__c linhaCotacaoProdutoAtual = new SBQQ__QuoteLine__c(
                     Id = this.linhaCotacaoNovoAtualId,
-                    SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
-                    SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c
+                    SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__ListPrice__c,
+                    SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__NetPrice__c
                 );
 
                 SBQQ__QuoteLine__c linhaProdNovo = new SBQQ__QuoteLine__c(
@@ -216,8 +216,8 @@ public class DowngradeAssinaturaUseCase {
             SBQQ__Number__c = 2,
             SBQQ__Product__c = this.parametros.assinaturaAtual.SBQQ__Product__c,
             SBQQ__Quantity__c = this.parametros.diariasRestantesContratadasDoPlanoAtual,
-            SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
-            SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c,
+            SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__ListPrice__c,
+            SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__NetPrice__c,
             SBQQ__Quote__c = cotacao.Id,
             IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
             IdVindiItemAssinaturaDesconto__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,

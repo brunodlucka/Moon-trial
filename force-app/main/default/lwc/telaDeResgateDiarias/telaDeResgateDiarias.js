@@ -27,7 +27,7 @@ import { toastErro } from 'c/showToast';
 import { formatarDataUTCParaYYYYMMDD,converterYYYYMMDDParaDataUTC } from 'c/dateUtils';
 import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
-
+import { atribuirOrdemDeClassificacaoDoHotel } from 'c/utils';
 
 export default class TelaDeResgateDiarias extends LightningElement
 {
@@ -60,6 +60,9 @@ export default class TelaDeResgateDiarias extends LightningElement
     valorSuficienteReserva = false;
     valorConsumidoTotal = 0;
     totalDiariasNecessarias = 0;
+    jaRendenizouPopUpComplemento = false;
+    txtPopUpcompleto = false;
+    
     horarioCheckInFormatado;
     horarioCheckOutFormatado;
     labels =
@@ -140,6 +143,37 @@ export default class TelaDeResgateDiarias extends LightningElement
         return this.quantidadeParcelasComplemento ? 'width: 768px;' : '';
     }
 
+    get textoDinamicoComplementoPop() {
+
+        const valorParaExibir = this.valorTotalComplemento ? this.valorTotalComplemento : 0;
+
+        return `Agora que você selecionou <b style="color: #E62638;">${this.totalDiariasSelecionadas} diária(s)</b>, você pode escolher entre <b style="color: #E62638;">pagar um complemento de R$ ${valorParaExibir.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> ou utilizar mais diárias do seu plano para marcar esta reserva.<br><br>Confira as opções! <br>`;
+    }
+
+    get exibirAvisoClassificacaoHotel(){
+        if( !this.assinaturaVenceAntesDataCheckin){
+            if(!this.hotel || !this.assinaturasAtivasDTO || !this.assinaturasAtivasDTO.listaAssinaturas ){    
+                return false
+            }
+            return false
+        }
+    
+        const userClasificacao = this.assinaturasAtivasDTO.listaAssinaturas.map(a =>
+            atribuirOrdemDeClassificacaoDoHotel(a.nomeProduto)
+        ).filter(rank => rank !== undefined)
+
+        const selectedClassificacoes = this.quartosescolhidos.flatMap(quarto => quarto.tarifas.map(tarifa => tarifa.classificacao));
+        const selectedRanks = selectedClassificacoes.map(classificacao => atribuirOrdemDeClassificacaoDoHotel(classificacao)).filter(rank => rank !== null && rank !== undefined);
+        const selectedMax = selectedRanks.length > 0 ? Math.max(...selectedRanks) : 0;
+        const usarClasificacaoMaxima = userClasificacao.length > 0 ? Math.max(...userClasificacao) : 0
+
+        return (usarClasificacaoMaxima < selectedMax);
+    }
+
+    get exibirAvisoClassificacaoHotelTexto(){
+        return `Você escolheu um hotel de categoria superior ao seu plano, você pode utilizar mais diárias ou pagar um complemento nesta reserva. <b style="color: #E62638;">Ao selecionar ${this.assinaturasAtivasDTO.qtdNoites} diária(s)</b>, as opções serão apresentadas para você decidir.`;
+    }
+
     async connectedCallback() {
         try
         {
@@ -147,7 +181,7 @@ export default class TelaDeResgateDiarias extends LightningElement
             await this.obterAssinaturasAtivas(); 
             this.inserirHospedesEQuartos();
             this.posicionarComponenteNaTela();  
-            this.buscarDiariasNecessariasAoIniciar();   
+            this.buscarDiariasNecessariasAoIniciar();
             this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);
             this.horarioCheckOutFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckOut);
         } catch(error) {
@@ -157,13 +191,39 @@ export default class TelaDeResgateDiarias extends LightningElement
 
             if(this.txtDiariasRenovadas){
                 this.exibirPopUp = true;
-            }else{
-                if(!this.possuiDiariasVigentesSuficientes && this.possuiDiariasFuturasSuficientes){
-                    this.exibirPopUp = true;
-                    this.txtDiariasFuturas = true;
-                }
+            }else if(!this.possuiDiariasVigentesSuficientes && this.possuiDiariasFuturasSuficientes){
+                this.exibirPopUp = true;
+                this.txtDiariasFuturas = true;
             }
         }
+
+    }
+
+    handleValorComplementoCarregado(event) {
+        this.valorTotalComplemento = event.detail.valor;
+
+        if (this.renderizaComplemento && !this.jaRendenizouPopUpComplemento &&  Boolean(this.valorTotalComplemento) && this.assinaturaVenceAntesDataCheckin ) {
+            this.exibirPopUp = true;
+            this.txtPopUpcompleto = true;
+            this.jaRendenizouPopUpComplemento = true;
+        }
+    }
+
+
+    handleBackdropClick() {
+        if(this.txtPopUpcompleto === true){
+            this.jaRendenizouPopUpComplemento = true
+        }else if(this.txtDiariasFuturas === true){
+            this.txtDiariasFuturas = false;
+            this.jaRendenizouPopUpDiariasFuturas = true;
+        }else if(this.txtDiariasRenovadas === true){
+            this.txtDiariasRenovadas = false;
+        }
+        this.fecharPopup();
+    }
+
+    handleStopPropagation(event) {
+        event.stopPropagation(); 
     }
 
     posicionarComponenteNaTela() {
@@ -208,16 +268,22 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.calcularDiarias(event, true);
     }
 
-    limparComboDeParcelasDoComponenteFilho() {
-        this.quantidadeParcelasComplemento = null;
-        this.valorTotalComplemento = null;
 
-        const compReserva = this.template.querySelector('c-complemento-reserva');
-        
-        if (compReserva && this.renderizaComplemento) {
-            compReserva.limparComboDeParcelas(this.valorConsumidoTotal);
+    limparComboDeParcelasDoComponenteFilho() {
+        const complemento = this.template.querySelector('c-complemento-reserva');
+        if (!complemento) {
+            return;
         }
+
+        this.quantidadeParcelasComplemento = 0;
+        this.valorComplementoMenorQueTarget = false;
+        this.naoAceitouAcordo = true;
+
+
+        complemento.limparComboDeParcelas(this.valorConsumidoTotal);
+
     }
+
 
     calcularDiarias(event, isSoma) {
         let assinaturaId = event.target.dataset.id;
@@ -235,17 +301,18 @@ export default class TelaDeResgateDiarias extends LightningElement
 
         this.calcularValorConsumidoPorAssinatura(assinatura, isSoma, event);
 
-        this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
-            assinatura.totalDiariasNecessarias = Math.ceil((this.valortotalreserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinaturaItem, index) => {
+            assinaturaItem.totalDiariasNecessarias = Math.ceil((this.valortotalreserva - this.valorConsumidoTotal) / assinaturaItem.valorMaximoProduto);
 
-            if(assinatura.totalDiariasNecessarias < 0) {
-                assinatura.totalDiariasNecessarias = 0;
+            if(assinaturaItem.totalDiariasNecessarias < 0) {
+                assinaturaItem.totalDiariasNecessarias = 0;
             }
 
-            this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
+            this.assinaturasAtivasDTO.listaAssinaturas.splice(index, 1, assinaturaItem);
         });
 
         this.limparComboDeParcelasDoComponenteFilho();
+
     }
 
     calcularValorConsumidoPorAssinatura(assinatura, isIncremento, event) {

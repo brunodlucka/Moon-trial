@@ -24,7 +24,8 @@ export default class ComplementoReserva extends LightningElement {
     get textoDinamicoComplemento() {
         return `Selecione mais diárias do seu plano ou pague um adicional de <b style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>,<br>
                 que pode ser dividido em até <b style="color: red;">${this.quantidadeMaximaParcelas} ${this.quantidadeMaximaParcelas == 1 ? 'vez' : 'vezes'}</b>. Simule abaixo:`
-    }
+            }
+
 
     @api limparComboDeParcelas(valorConsumido) {
         this.valorConsumidoReserva = valorConsumido;
@@ -49,6 +50,13 @@ export default class ComplementoReserva extends LightningElement {
             this.quantidadeMaximaParcelas = response.quantidadeMaximaParcelas;
             this.valorTargetRecebimento = response.valorTargetRecebimento;
             
+            this.dispatchEvent(new CustomEvent('valorcarregado', {
+                detail: { valor: response.valorTotalComplemento },
+                bubbles: true,
+                composed: true
+            }));
+
+
             if (response.quantidadeMaximaParcelas) {
                 this.gerarItensComboParcelas(1, response.quantidadeMaximaParcelas, response.valorTotalComplemento);
             } else {
@@ -84,6 +92,7 @@ export default class ComplementoReserva extends LightningElement {
             dtProximoVencimento: this.dtProximoVencimento
         }
     }
+
 
     parcelamentoHandleChange(event) {
         const parcelas = event ? event.target.value : 0;
