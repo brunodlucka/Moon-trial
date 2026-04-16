@@ -168,7 +168,8 @@ public class QuoteLineRepository extends AbstractRepository {
                     TransNum_Parcela_Unica_Diaria_Utilizada__c,
                     DocNum__c,
                     TransNum__c,
-                    SBQQ__PricebookEntryId__c
+                    SBQQ__PricebookEntryId__c,
+                    AssinaturaDeOrigem__c
             FROM SBQQ__QuoteLine__c
             WHERE Id IN: quoteLineIds];
     }

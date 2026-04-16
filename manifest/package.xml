@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ObterAssinaturasCancelControllerTest</members>
-		<members>ObterAssinaturasCancelamentoController</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
+		<members>OrquestradorDiariasFuturasUseCase</members>
+		<members>OrquestradorDiariasFuturasUseCaseTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<members>Caso_Subflow_Cancelamento_de_Assinaturas_e_Ativos_Bonificados</members>
-		<name>Flow</name>
+		<members>SBQQ__QuoteLine__c.AssinaturaDeOrigem__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>64.0</version>
 </Package>

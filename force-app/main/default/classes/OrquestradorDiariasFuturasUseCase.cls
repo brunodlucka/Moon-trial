@@ -251,7 +251,6 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
                     cotacao.SBQQ__Primary__c = true;
                     cotacao.SBQQ__StartDate__c = Date.today();
                     cotacao.CotacaoFutura__c = true;
-                    cotacao.AssinaturaDeOrigem__c = sub.Id;
                     cotacoesParaCriarMap.put(sub.SBQQ__Account__c, cotacao);
                 }
 
@@ -261,6 +260,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
                 linhaDeCotacao.SBQQ__Quantity__c = sub.SBQQ__RenewalQuantity__c;
                 linhaDeCotacao.SBQQ__Quote__c = cotacoesParaCriarMap.get(sub.SBQQ__Account__c).Id;
                 linhaDeCotacao.SBQQ__PricebookEntryId__c = sub.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c;
+                linhaDeCotacao.AssinaturaDeOrigem__c = sub.Id;
                 linhasParaCriarMap.put(sub.Id, linhaDeCotacao);
 
                 subContaMap.put(sub.Id, sub.SBQQ__Account__c);
@@ -343,7 +343,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
             for (SBQQ__Subscription__c sub : this.newRecordList) {
                 if(linhaCotacaoFutura.containsKey(sub.SBQQ__QuoteLine__c)){
 
-                    Id assinaturaDeOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__c;
+                    Id assinaturaDeOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).AssinaturaDeOrigem__c;
 
                     //Date startDateAssinaturaOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__StartDate__c;
                     Date endDateAssinaturaOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__EndDate__c;
