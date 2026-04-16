@@ -25,13 +25,21 @@ global without sharing class ObterAssinaturasCancelamentoController {
             Set<String> assinaturasFuturasSet = new Set<String>();
             Map<Id,Id> assinaturaVigenteFuturaMap = new Map<Id,Id>();
             Map<Id, Boolean> assinaturaFuturaAtivosReservadosMap = new Map<Id, Boolean>();
+            List<String> assinaturasBonificadasNome = new List<String>();
 
             for (SBQQ__Subscription__c assinatura : assinaturas){
                 if(assinatura.AssinaturaFutura__c != null){
                     assinaturasFuturasSet.add(assinatura.AssinaturaFutura__c);
                     assinaturaVigenteFuturaMap.put(assinatura.Id, assinatura.AssinaturaFutura__c);
                 }
+                if(assinatura.AssinaturaBonificada__c){
+                    output.possuiAssinaturaBonificada = true;
+                    assinaturasBonificadasNome.add(assinatura.Name);
+                    output.qtdAssinaturasAtivas -= 1;
+                }
             }
+
+            output.assinaturasBonificadas = assinaturasBonificadasNome;
 
             if(assinaturasFuturasSet.size() > 0){
 
@@ -53,7 +61,7 @@ global without sharing class ObterAssinaturasCancelamentoController {
                     output.assinaturaFuturaComAtivosUtilizados = diariasFuturasReservadas;
                 }
 
-                if((!diariasFuturasReservadas) && (diariasReservadas == null || diariasReservadas == 0)){
+                if((!diariasFuturasReservadas) && (diariasReservadas == null || diariasReservadas == 0) && assinatura.AssinaturaBonificada__c == false){
                     assinaturasReturn.add(assinatura);
                 }
                 
@@ -85,5 +93,11 @@ global without sharing class ObterAssinaturasCancelamentoController {
 
         @InvocableVariable
         public Boolean assinaturaFuturaComAtivosUtilizados;
+
+        @InvocableVariable
+        public Boolean possuiAssinaturaBonificada;
+
+        @InvocableVariable
+        public List<String> assinaturasBonificadas;
     }
 }

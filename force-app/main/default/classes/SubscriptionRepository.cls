@@ -10,8 +10,14 @@ public class SubscriptionRepository extends AbstractRepository {
       SELECT
         Id,
         Id_Multa_Vindi__c,
+        AssinaturaFutura__c,
+        AssinaturaFutura__r.SBQQ__Contract__c,
+        AssinaturaFutura__r.SBQQ__Contract__r.StartDate,
+        AssinaturaFutura__r.SBQQ__SubscriptionStartDate__c,
+        AssinaturaFutura__r.SBQQ__SubscriptionEndDate__c,
         DiariasNaoUtilizadas__c,
         Name,
+        QuoteId__c,
         UnitPrice_SAP__c,
         SBQQ__ProductName__c,
         SBQQ__QuoteLine__r.SBQQ__Quantity__c,
@@ -29,6 +35,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__c,
         SBQQ__QuoteLine__c,
         SBQQ__OriginalQuoteLine__c,
+        SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__r.AssinaturaFutura__c,
         Valor_do_desconto_por_diaria__c,
         SBQQ__QuoteLine__r.SBQQ__ListPrice__c,
         SBQQ__QuoteLine__r.SBQQ__NetPrice__c,
@@ -265,6 +272,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Product__r.Valor_Maximo__c,
+        Vigencia__c,
         (
           SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
           FROM SBQQ__CoveredAssets__r
@@ -280,7 +288,6 @@ public class SubscriptionRepository extends AbstractRepository {
   }
 
   public List<SBQQ__Subscription__c> obterAssinaturasValidasParaCancelamento(Id accountId) {
-
     return [
         SELECT
             Id,
@@ -292,7 +299,9 @@ public class SubscriptionRepository extends AbstractRepository {
             DiariasUtilizadas__c,
             SBQQ__NetPrice__c,
             SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+            AssinaturaFutura__c,
             Valor_Total_Liquido_da_Assinatura__c,
+            AssinaturaBonificada__c,
             (
                 SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
                 FROM SBQQ__CoveredAssets__r
@@ -322,6 +331,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
         SBQQ__Product__r.Valor_Maximo__c,
+        Vigencia__c,
         (
           SELECT
             Id,
@@ -339,12 +349,13 @@ public class SubscriptionRepository extends AbstractRepository {
                 (Status =: AssetPickListsValues.RESERVADO AND Resgate__c =: resgateId)
             )
             AND Data_de_validade_projetada__c >= :checkin
+            AND Data_Validade_Inicio__c <= :checkin
           ORDER BY Data_de_validade_projetada__c DESC
         )
       FROM SBQQ__Subscription__c
       WHERE
         SBQQ__Account__c = :accountId
-        AND Status__c = :SubscriptionPickListsValues.ATIVO
+        AND Status__c IN (:SubscriptionPickListsValues.ATIVO, :SubscriptionPickListsValues.FUTURA)
     ];
   }  
 
@@ -658,12 +669,13 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__RenewalQuantity__c,
                     SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
                     SBQQ__RenewedDate__c,
+                    Vigencia__c,
                     (
                         SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
                         FROM SBQQ__CoveredAssets__r
                     )
                 FROM SBQQ__Subscription__c
-                WHERE Status__c =: SubscriptionPickListsValues.ATIVO
+                WHERE Status__c IN (:SubscriptionPickListsValues.ATIVO, :SubscriptionPickListsValues.FUTURA)
                 AND SBQQ__RenewedDate__c = null
                 AND SBQQ__Account__c =: idConta];
     }
@@ -695,6 +707,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     Valor_Total_Liquido_da_Assinatura__c,
                     DescontoAdicionalProvisao__c,
                     ValorDeAbatimentoTotal__c,
+                    Vigencia__c,
                     (
                         SELECT Id, 
                                 Name, 
@@ -808,5 +821,27 @@ public class SubscriptionRepository extends AbstractRepository {
               Caso_de_cancelamento__r.Assunto__r.Id_externo__c IN (:IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_PLANO, :IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_INVOLUNTARIO_PLANO) AND
               Caso_de_cancelamento__r.CreatedDate >= THIS_YEAR
               ORDER BY SBQQ__Contract__c, Data_de_cancelamento__c];
+  }
+
+  public List<SBQQ__Subscription__c> obterAssinaturasFuturasPor(Set<Id> subsIds){
+    if(subsIds != null){
+      return [SELECT Id, SBQQ__Product__c, SBQQ__Product__r.Name, SBQQ__Account__c, AssinaturaVigente__c, SBQQ__Contract__c FROM SBQQ__Subscription__c WHERE Id IN :subsIds AND Status__c = :SubscriptionPickListsValues.FUTURA AND AssinaturaVigente__c != null];
+    }
+    return null;
+  }
+
+  public SBQQ__Subscription__c obterAssinaturaFuturaComAtivos(Id subId){
+    if(subId != null){
+      List<SBQQ__Subscription__c> assinaturas = [SELECT Id, SBQQ__QuoteLine__c, SBQQ__QuoteLine__r.SBQQ__Quote__c, SBQQ__Quantity__c,
+                (
+                SELECT Id, Product2Id, Name
+                FROM SBQQ__CoveredAssets__r
+                )
+              FROM SBQQ__Subscription__c WHERE Id =: subId];
+
+      if(assinaturas.size() > 0) return assinaturas[0];
+      return null;
+    }
+    return null;
   }
 }
