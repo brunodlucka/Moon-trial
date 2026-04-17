@@ -169,7 +169,11 @@ public class QuoteLineRepository extends AbstractRepository {
                     DocNum__c,
                     TransNum__c,
                     SBQQ__PricebookEntryId__c,
-                    AssinaturaDeOrigem__c
+                    AssinaturaDeOrigem__c,
+                    AssinaturaDeOrigem__r.SBQQ__ListPrice__c,
+                    AssinaturaDeOrigem__r.SBQQ__NetPrice__c,
+                    AssinaturaDeOrigem__r.SBQQ__StartDate__c,
+                    AssinaturaDeOrigem__r.SBQQ__EndDate__c
             FROM SBQQ__QuoteLine__c
             WHERE Id IN: quoteLineIds];
     }

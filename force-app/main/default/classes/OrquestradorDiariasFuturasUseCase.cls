@@ -346,7 +346,7 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
                     Id assinaturaDeOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).AssinaturaDeOrigem__c;
 
                     //Date startDateAssinaturaOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__StartDate__c;
-                    Date endDateAssinaturaOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__EndDate__c;
+                    Date endDateAssinaturaOrigem = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).AssinaturaDeOrigem__r?.SBQQ__EndDate__c;
 
                     Date startDateFutura = endDateAssinaturaOrigem != null ? endDateAssinaturaOrigem.addDays(1) : sub.SBQQ__StartDate__c.addYears(1);
                     Date endDateFutura = endDateAssinaturaOrigem != null ? endDateAssinaturaOrigem.addYears(1) : sub.SBQQ__EndDate__c.addYears(1);
@@ -357,8 +357,8 @@ public without sharing class OrquestradorDiariasFuturasUseCase {
                     sub.SBQQ__SubscriptionStartDate__c = startDateFutura;
                     sub.SBQQ__SubscriptionEndDate__c = endDateFutura;
                     sub.AssinaturaVigente__c = assinaturaDeOrigem;
-                    sub.SBQQ__ListPrice__c = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__ListPrice__c;
-                    sub.SBQQ__NetPrice__c = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).SBQQ__Quote__r?.AssinaturaDeOrigem__r?.SBQQ__NetPrice__c;
+                    sub.SBQQ__ListPrice__c = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).AssinaturaDeOrigem__r?.SBQQ__ListPrice__c;
+                    sub.SBQQ__NetPrice__c = linhaCotacaoFutura.get(sub.SBQQ__QuoteLine__c).AssinaturaDeOrigem__r?.SBQQ__NetPrice__c;
 
                     if(!contratosParaAtualizarMap.containsKey(sub.SBQQ__Contract__c)){
                         Contract contratoParaAtualizar = new Contract();
