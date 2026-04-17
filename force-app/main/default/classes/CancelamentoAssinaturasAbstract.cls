@@ -52,6 +52,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     /* maps globais */
     protected Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas;
     protected Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap;
+    protected Map<Id, Boolean> assinaturaFuturaEstaNaListaMap;
 
     public CancelamentoAssinaturasAbstract(List<ParametrosProcesso> parametros, Case casoCancelamento, Id accountId, Log log) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
@@ -89,6 +90,7 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.contratoPai = this.contratoPaiRepo.obterPor(accountId);
         this.mapContratoFilhoAssinaturas = preencherMapaDeContratoFilhoTodasAssinaturasConta();
         this.assinaturaPorIdMap = preencherMapaDeAssinaturaPorId();
+        this.assinaturaFuturaEstaNaListaMap = new Map<Id, Boolean>();
     }
 
     public void iniciar() {
@@ -281,6 +283,9 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void cancelarAssinaturaFutura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+
+        if(this.assinaturaFuturaEstaNaListaMap.containsKey(assinatura.AssinaturaFutura__c)) return;
+
         SBQQ__Subscription__c assinaturaFutura = new SBQQ__Subscription__c(
             Id = assinatura.AssinaturaFutura__c, 
             Status__c = SubscriptionPickListsValues.CANCELAMENTO_QUITADO,
@@ -289,6 +294,7 @@ public abstract class CancelamentoAssinaturasAbstract {
             Caso_de_cancelamento__c = this.casoCancelamento.Id
         );
         this.listaAtualizacoesSalesforce.add(assinaturaFutura);
+        this.assinaturaFuturaEstaNaListaMap.put(assinatura.AssinaturaFutura__c, true);
         cancelarOuExpirarAtivos(assinaturaFutura, false);
         verificarSeExistemAtivosReservados(assinaturaFutura);
     }

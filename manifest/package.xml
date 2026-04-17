@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>OrquestradorDiariasFuturasUseCase</members>
-		<members>OrquestradorDiariasFuturasUseCaseTest</members>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>SBQQ__QuoteLine__c.AssinaturaDeOrigem__c</members>
-		<name>CustomField</name>
 	</types>
 	<version>64.0</version>
 </Package>
