@@ -7,5 +7,15 @@ public class SBQQSubscriptionTriggerHandler {
         this.newRecordList = new List<SBQQ__Subscription__c>();
     }
 
-    public void onBeforeUpdate() { }
+    public void onBeforeUpdate() {
+        new AjustesPosCancelamentoUseCase(newRecordList,oldRecordMap).iniciar();
+    }
+
+    public void onBeforeInsert() {
+        new OrquestradorDiariasFuturasUseCase(newRecordList);
+    }
+
+    public void onAfterInsert() {
+        new OrquestradorDiariasFuturasUseCase(newRecordList,oldRecordMap).iniciar();
+    }
 }
