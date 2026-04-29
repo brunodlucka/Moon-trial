@@ -270,17 +270,21 @@ export default class TelaDeResgateDiarias extends LightningElement
 
 
     limparComboDeParcelasDoComponenteFilho() {
+
         const complemento = this.template.querySelector('c-complemento-reserva');
+        
         if (!complemento) {
             return;
         }
 
-        this.quantidadeParcelasComplemento = 0;
+        this.quantidadeParcelasComplemento = null;
+        this.valorTotalComplemento = null;
         this.valorComplementoMenorQueTarget = false;
         this.naoAceitouAcordo = true;
 
-
-        complemento.limparComboDeParcelas(this.valorConsumidoTotal);
+        if (complemento && this.renderizaComplemento) {
+            complemento.limparComboDeParcelas(this.valorConsumidoTotal);
+        }
 
     }
 
