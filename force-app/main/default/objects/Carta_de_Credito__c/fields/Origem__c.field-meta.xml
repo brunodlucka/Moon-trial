@@ -3,6 +3,7 @@
     <fullName>Origem__c</fullName>
     <description>15/02/2022 - Léo Araujo
 Campo criado para demonstrar ao usuário o processo que deu origem à carta de crédito.</description>
+    <externalId>false</externalId>
     <inlineHelpText>Processo que deu origem à carta de crédito.</inlineHelpText>
     <label>Origem</label>
     <required>false</required>
@@ -56,6 +57,16 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <fullName>Bonificação Fideliza</fullName>
                 <default>false</default>
                 <label>Bonificação Fideliza</label>
+            </value>
+            <value>
+                <fullName>Abatimento Inadimplência</fullName>
+                <default>false</default>
+                <label>Abatimento Inadimplência</label>
+            </value>
+            <value>
+                <fullName>Bonificação campanhas</fullName>
+                <default>false</default>
+                <label>Bonificação campanhas</label>
             </value>
             <value>
                 <fullName>Legado</fullName>

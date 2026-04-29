@@ -18,14 +18,12 @@
             </value>
         </inputParameters>
         <nameSegment>RevisaoDeNoShowController</nameSegment>
-        <offset>0</offset>
     </actionCalls>
     <apiVersion>57.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <decisions>
         <name>CasoDeBonificacaoNoShowAprovado</name>
         <label>Caso de Bonificação ou No-Show Aprovado?</label>
-        <locationX>974</locationX>
+        <locationX>1106</locationX>
         <locationY>755</locationY>
         <defaultConnector>
             <targetReference>EhCancelamentoCaso</targetReference>
@@ -139,11 +137,41 @@
             </connector>
             <label>Bonificação Fideliza</label>
         </rules>
+        <rules>
+            <name>BonificacaoCampanhas</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Categoria__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Campanhas</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BonificacaoAprovada__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.BonificacaoAprovada__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>CriarCartaDeCreditoFideliza</targetReference>
+            </connector>
+            <label>Bonificação Campanhas</label>
+        </rules>
     </decisions>
     <decisions>
         <name>decisao_Caso_foi_aceito_de_uma_fila</name>
         <label>Caso foi aceito de uma fila?</label>
-        <locationX>1260</locationX>
+        <locationX>1458</locationX>
         <locationY>1739</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -179,7 +207,7 @@
     <decisions>
         <name>decisao_Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>721</locationX>
+        <locationX>820</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_caso_igual_Finalizado</targetReference>
@@ -204,7 +232,7 @@
     <decisions>
         <name>decisao_Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>1221</locationX>
+        <locationX>1403</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -252,7 +280,7 @@
         <description>Verifica se o caso foi finalizado para chamada do subflow de envio de nps.</description>
         <name>decisao_Status_do_caso_igual_Finalizado</name>
         <label>Status do caso igual à &quot;Finalizado&quot;?</label>
-        <locationX>1260</locationX>
+        <locationX>1458</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_TemaDoCasoReserva</targetReference>
@@ -278,7 +306,7 @@
     <decisions>
         <name>decisao_TemaDoCasoReserva</name>
         <label>Tema do caso é reserva?</label>
-        <locationX>1260</locationX>
+        <locationX>1458</locationX>
         <locationY>1439</locationY>
         <defaultConnector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
@@ -324,7 +352,7 @@
     <decisions>
         <name>EhCancelamentoCaso</name>
         <label>É cancelamento de Caso?</label>
-        <locationX>974</locationX>
+        <locationX>1106</locationX>
         <locationY>1055</locationY>
         <defaultConnector>
             <targetReference>decisao_TemaDoCasoReserva</targetReference>
@@ -353,7 +381,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>13/11/2025 - Heitor Bresola
+    <description>27/04/2026 Heitor Bresola.
+Incluído uma nova verificação para campanhas bonificadas 
+
+13/11/2025 - Heitor Bresola
 Incluído validação e atualização para casos com tema igual a Reserva [US 9101]
 
 12/11/2025 - Matheus Galvão:
@@ -392,7 +423,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     <recordUpdates>
         <name>atualizar_Registro</name>
         <label>Atualizar registro</label>
-        <locationX>1128</locationX>
+        <locationX>1326</locationX>
         <locationY>1547</locationY>
         <connector>
             <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
@@ -406,7 +437,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>1095</locationX>
+        <locationX>1277</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_Flow_habilitado</targetReference>
@@ -420,7 +451,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
         <description>Subfluxo para envio do e-mail de atendimento quando caso de 2º nível é finalizado.</description>
         <name>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</name>
         <label>Caso - Subflow -  Email Caso de 2 nível finalizado</label>
-        <locationX>974</locationX>
+        <locationX>1106</locationX>
         <locationY>647</locationY>
         <connector>
             <targetReference>CasoDeBonificacaoNoShowAprovado</targetReference>
@@ -480,7 +511,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     <subflows>
         <name>Caso_Subflow_Ressarcimento</name>
         <label>Caso - Subflow - Ressarcimento</label>
-        <locationX>1128</locationX>
+        <locationX>1326</locationX>
         <locationY>1847</locationY>
         <flowName>Caso_Subflow_Ressarcimento</flowName>
         <inputAssignments>
@@ -524,7 +555,7 @@ Incluído a decisão para encaminhar para criação de Oportunidade de Bonifica�
     <subflows>
         <name>CasoSubflowEmailPesquisaPosCancelamento</name>
         <label>Caso - Subflow - Email de Pesquisa Pós Cancelamento</label>
-        <locationX>842</locationX>
+        <locationX>974</locationX>
         <locationY>1163</locationY>
         <connector>
             <targetReference>decisao_TemaDoCasoReserva</targetReference>

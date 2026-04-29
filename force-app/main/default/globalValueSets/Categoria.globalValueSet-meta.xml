@@ -35,6 +35,11 @@
         <default>false</default>
         <label>Fideliza</label>
     </customValue>
+    <customValue>
+        <fullName>Campanhas</fullName>
+        <default>false</default>
+        <label>Campanhas</label>
+    </customValue>
     <description>11/05/2022 Iago Silva:
 Lista criada para ser compartilhada entre os objetos Administração de assuntos e Casos.</description>
     <masterLabel>Categoria</masterLabel>

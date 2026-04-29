@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CaseNumber</field>
+        <field>TemaCampanhas__c</field>
+        <field>Campanha__c</field>
+        <field>Categoria__c</field>
+        <field>Valor__c</field>
+        <field>Owner</field>
+        <field>CreatedDate</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>heitor.bresola@viagensmontreal.com.prod</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Aprovação Gestor GVE</label>
+        <name>AprovacaoGestorGVE</name>
+    </approvalStep>
+    <description>27/04/2026 - Heitor Bresola:
+Criação do processo de aprovação para criação de Cartas de Crédito Campanhas.</description>
+    <emailTemplate>unfiled$public/EmailParaAprovarCartaCampanhas</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>RequerAprovacao__c = TRUE</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>AtualizarCampoBonificacao</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>AtualizarDescricaoCasoAprovado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>FinalizarCaso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>AlertaPorEmail_AlertaDeEmailAprovacaoDeCartaDeCreditoCampanhas</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>AtualizaStatus</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Processo de aprovação - Carta campanhas</label>
+    <processOrder>6</processOrder>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>false</showApprovalHistory>
+</ApprovalProcess>

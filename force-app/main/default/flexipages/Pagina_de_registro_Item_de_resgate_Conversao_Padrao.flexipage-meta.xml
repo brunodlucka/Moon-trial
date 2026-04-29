@@ -835,6 +835,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Nome_Fantasia__c</fieldItem>
+                <identifier>RecordNome_Fantasia_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.CNPJ__c</fieldItem>
                 <identifier>RecordCNPJ_cField2</identifier>
             </fieldInstance>

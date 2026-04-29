@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Origem__c</fullName>
     <description>Iago Silva - 30/12/2021: Campo criado para definir a informação de origem do caso.</description>
+    <externalId>false</externalId>
     <inlineHelpText>Informa a origem do caso.</inlineHelpText>
     <label>Origem</label>
     <required>false</required>
@@ -76,6 +77,11 @@
                 <fullName>Contato Ativo</fullName>
                 <default>false</default>
                 <label>Contato Ativo</label>
+            </value>
+            <value>
+                <fullName>Campanhas</fullName>
+                <default>false</default>
+                <label>Campanhas</label>
             </value>
         </valueSetDefinition>
     </valueSet>

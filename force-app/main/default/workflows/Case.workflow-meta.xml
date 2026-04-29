@@ -33,6 +33,22 @@
         <template>unfiled$public/EmailParaRetornoRevisaoNoShow</template>
     </alerts>
     <alerts>
+        <fullName>AlertaPorEmail_AlertaDeEmailAprovacaoDeCartaDeCreditoCampanhas</fullName>
+        <description>Alerta de email aprovação de carta de crédito campanhas</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>heitor.bresola@viagensmontreal.com.prod</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>janaina.araujo@viagensmontreal.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/EmailParaAprovarCartaCampanhas</template>
+    </alerts>
+    <alerts>
         <fullName>Alerta_de_Email_para_caso_criado_nivel_1</fullName>
         <description>Alerta de Email para caso criado nível 1</description>
         <protected>false</protected>
@@ -187,6 +203,16 @@
         <reevaluateOnChange>false</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
+        <fullName>AtualizaStatus</fullName>
+        <field>Status</field>
+        <literalValue>Em andamento</literalValue>
+        <name>Atualiza status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
         <fullName>AtualizaStatusEmAprovacao</fullName>
         <field>Status</field>
         <literalValue>Aguardando aprovação</literalValue>
@@ -203,6 +229,26 @@
         <name>Atualiza Status Novo</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarCampoBonificacao</fullName>
+        <field>BonificacaoAprovada__c</field>
+        <literalValue>1</literalValue>
+        <name>Atualizar campo bonificação</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarDescricaoCasoAprovado</fullName>
+        <field>Description</field>
+        <formula>&apos;Carta de Crédito aprovada pela gerência.&apos;</formula>
+        <name>Atualizar Descrição Caso Aprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
         <protected>false</protected>
         <reevaluateOnChange>false</reevaluateOnChange>
     </fieldUpdates>
@@ -301,6 +347,28 @@
         <field>Status</field>
         <literalValue>Finalizado</literalValue>
         <name>Finalizar o caso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>IsencaoAprovada</fullName>
+        <description>O campo Isenção de Multa será automaticamente preenchido com o valor “Sim” após a aprovação da solicitação.</description>
+        <field>IsencaoDeMulta__c</field>
+        <literalValue>Sim</literalValue>
+        <name>Isenção Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>IsencaoReprovada</fullName>
+        <description>O campo isenção de multa receberá o valor &quot;Não&quot; após a reprovação da solicitação</description>
+        <field>IsencaoDeMulta__c</field>
+        <literalValue>Não</literalValue>
+        <name>Isenção Reprovada</name>
         <notifyAssignee>false</notifyAssignee>
         <operation>Literal</operation>
         <protected>false</protected>

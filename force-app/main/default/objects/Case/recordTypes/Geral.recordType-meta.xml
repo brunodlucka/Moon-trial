@@ -7,6 +7,80 @@
     <description>Utilizado para casos gerais da Montreal</description>
     <label>Geral</label>
     <picklistValues>
+        <picklist>Campanha__c</picklist>
+        <values>
+            <fullName>Black Friday</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia das Crianças</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia das Mães</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia dos Namorados</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia dos Pais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mês do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Páscoa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Semana do consumidor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Categoria__c</picklist>
+        <values>
+            <fullName>Automático</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campanhas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Elogio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sugestão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Origin</picklist>
         <values>
             <fullName>Automático</fullName>
@@ -144,6 +218,17 @@
         </values>
         <values>
             <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>TemaCampanhas__c</picklist>
+        <values>
+            <fullName>Campanhas de vendas - GVE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campanhas promocionais</fullName>
             <default>false</default>
         </values>
     </picklistValues>

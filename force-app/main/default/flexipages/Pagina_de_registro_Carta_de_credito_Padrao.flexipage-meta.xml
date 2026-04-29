@@ -96,6 +96,23 @@
                 <identifier>RecordOrigem_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Campanha__c</fieldItem>
+                <identifier>RecordCampanha_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Origem__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Bonificação campanhas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-8c04a7b5-66ea-4f86-a088-0e6364cbfa0d</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -143,6 +160,29 @@
                         <leftValue>{!Record.Cancelamento_debito__c}</leftValue>
                         <operator>EQUAL</operator>
                         <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TipoDeCampanha__c</fieldItem>
+                <identifier>RecordtipoDeCampanha_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Origem__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Bonificação campanhas</rightValue>
                     </criteria>
                 </visibilityRule>
             </fieldInstance>
@@ -343,6 +383,11 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>
