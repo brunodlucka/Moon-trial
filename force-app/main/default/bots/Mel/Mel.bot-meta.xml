@@ -5,6 +5,7 @@
         <mlIntents>
             <developerName>Boleto_com_parcela_em_atraso</developerName>
             <label>Boleto com parcela em atraso</label>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Manda o boleto</utterance>
@@ -37,10 +38,13 @@
         <mlIntents>
             <developerName>Confused</developerName>
             <label>Confuso</label>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Consulta_de_assinaturas</developerName>
             <label>Consulta de assinaturas</label>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>quantas diarias para vwncer</utterance>
@@ -65,12 +69,15 @@
                 <language>pt_BR</language>
                 <utterance>diárias a vencer</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Consulta_de_extrato_de_pagamento</developerName>
             <label>Consulta de extrato de pagamento</label>
         </mlIntents>
         <mlIntents>
+<<<<<<< HEAD
             <developerName>Consulta_saldo_de_diarias</developerName>
             <label>Consulta saldo de diárias</label>
         </mlIntents>
@@ -88,6 +95,8 @@
             </relatedMlIntents>
         </mlIntents>
         <mlIntents>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <description>Encerra o atendimento do Chat bot</description>
             <developerName>Finalizar_atendimento</developerName>
             <label>Cliente - Finalizar atendimento</label>
@@ -109,6 +118,7 @@
             </mlIntentUtterances>
         </mlIntents>
         <mlIntents>
+<<<<<<< HEAD
             <description>Diálogo criado para disponibilizar as ações necessárias para assuntos financeiros;</description>
             <developerName>Menu_Financeiro</developerName>
             <label>Menu Financeiro</label>
@@ -152,14 +162,26 @@
                 <language>pt_BR</language>
                 <utterance>Bom dia! Gostaria que me enviasse o boleto de pagamento</utterance>
             </mlIntentUtterances>
+=======
+            <developerName>MenuPrincipal</developerName>
+            <label>MenuPrincipal</label>
+        </mlIntents>
+        <mlIntents>
+            <description>Diálogo criado para disponibilizar as ações necessárias para assuntos financeiros;</description>
+            <developerName>Menu_Financeiro</developerName>
+            <label>Menu Financeiro</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Menu_Principal_Reserva</developerName>
             <label>MP: Opção 01 - Reserva</label>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Gostaria de editar por favor</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Menu_Principal_Saldo_de_diarias</developerName>
@@ -172,6 +194,7 @@
                 <language>pt_BR</language>
                 <utterance>Teste 1</utterance>
             </mlIntentUtterances>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Quando termina minha assinatura</utterance>
@@ -180,11 +203,14 @@
                 <language>pt_BR</language>
                 <utterance>Quantas diárias tenho</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <relatedMlIntents>
                 <relatedMlIntent>Aplicativo_e_Portal.Acesso_bloqueado</relatedMlIntent>
             </relatedMlIntents>
         </mlIntents>
         <mlIntents>
+<<<<<<< HEAD
             <developerName>MenuPrincipal</developerName>
             <label>MenuPrincipal</label>
             <mlIntentUtterances>
@@ -201,12 +227,15 @@
             </mlIntentUtterances>
         </mlIntents>
         <mlIntents>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <developerName>Negociar_valores</developerName>
             <label>Negociar valores</label>
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Preciso pagar as pendências</utterance>
             </mlIntentUtterances>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Quero negociar divida</utterance>
@@ -219,11 +248,14 @@
                 <language>pt_BR</language>
                 <utterance>Qual valor ?</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <relatedMlIntents>
                 <relatedMlIntent>Financeiro.Negociar_d_bitos</relatedMlIntent>
             </relatedMlIntents>
         </mlIntents>
         <mlIntents>
+<<<<<<< HEAD
             <developerName>Precisa_de_ajuda_com_o_App_ou_Portal_de_Clientes</developerName>
             <label>Precisa de ajuda com o App ou Portal de Clientes</label>
         </mlIntents>
@@ -250,6 +282,10 @@
                 <language>pt_BR</language>
                 <utterance>Alterar hospede</utterance>
             </mlIntentUtterances>
+=======
+            <developerName>Reserva_Opcao_01_Dentro_do_Horario</developerName>
+            <label>Reserva Opção 01 - Dentro do Horario</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Transfer_To_Agent</developerName>
@@ -374,6 +410,7 @@
                 <language>pt_BR</language>
                 <utterance>na verdade eu prefiro falar com um humano mesmo</utterance>
             </mlIntentUtterances>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Gostaria de falar com um atendente</utterance>
@@ -446,6 +483,8 @@
                 <language>pt_BR</language>
                 <utterance>Fala com consultora</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlIntents>
             <developerName>Verificar_status_do_pedido</developerName>
@@ -513,6 +552,7 @@
         <mlIntents>
             <developerName>Welcome</developerName>
             <label>Boas-vindas</label>
+<<<<<<< HEAD
             <mlIntentUtterances>
                 <language>pt_BR</language>
                 <utterance>Mel</utterance>
@@ -617,6 +657,8 @@
                 <language>pt_BR</language>
                 <utterance>Olá bom dia</utterance>
             </mlIntentUtterances>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </mlIntents>
         <mlSlotClasses>
             <dataType>Text</dataType>
@@ -628,7 +670,10 @@
         </mlSlotClasses>
         <name>Mel</name>
     </botMlDomain>
+<<<<<<< HEAD
     <botUser>wilson.vernay@viagensmontreal.com.hm</botUser>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
@@ -658,11 +703,14 @@
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
             <fieldName>MessagingEndUser.ContactId</fieldName>
+<<<<<<< HEAD
             <messageType>Facebook</messageType>
         </contextVariableMappings>
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
             <fieldName>MessagingEndUser.ContactId</fieldName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <messageType>WhatsApp</messageType>
         </contextVariableMappings>
         <dataType>Id</dataType>
@@ -685,11 +733,14 @@
             <fieldName>MessagingSession.MessagingEndUserId</fieldName>
             <messageType>WhatsApp</messageType>
         </contextVariableMappings>
+<<<<<<< HEAD
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
             <fieldName>MessagingSession.MessagingEndUserId</fieldName>
             <messageType>Facebook</messageType>
         </contextVariableMappings>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <dataType>Id</dataType>
         <developerName>EndUserId</developerName>
         <label>ID de usuário final</label>
@@ -718,9 +769,16 @@
         <agentRequired>false</agentRequired>
         <chatButtonName>Equipe_do_Chat</chatButtonName>
     </conversationChannelProviders>
+<<<<<<< HEAD
     <description>Um bot desde o princípio</description>
     <label>Mel</label>
     <logPrivateConversationData>true</logPrivateConversationData>
     <richContentEnabled>false</richContentEnabled>
     <sessionTimeout>480</sessionTimeout>
+=======
+    <description>Um bot desde o princípio.</description>
+    <label>Mel</label>
+    <logPrivateConversationData>true</logPrivateConversationData>
+    <richContentEnabled>false</richContentEnabled>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Bot>

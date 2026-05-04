@@ -129,16 +129,26 @@
     <actionOverrides>
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
+<<<<<<< HEAD
         <content>PaginaDeRegistroDesempenhoPadrao</content>
         <formFactor>Large</formFactor>
+=======
+        <content>Pagina_de_registro_Desempenho_Padrao</content>
+        <formFactor>Small</formFactor>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
+<<<<<<< HEAD
         <content>PaginaDeRegistroDesempenhoPadrao</content>
         <formFactor>Small</formFactor>
+=======
+        <content>Pagina_de_registro_Desempenho_Padrao</content>
+        <formFactor>Large</formFactor>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
@@ -165,12 +175,19 @@ Objeto utilizado para gestão financeira, armazenando dados sobre resultados fis
     <label>Desempenho</label>
     <nameField>
         <displayFormat>DES-{000000}</displayFormat>
+<<<<<<< HEAD
         <label>Número do desempenho</label>
+=======
+        <label>Número do desenpenho</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <trackHistory>true</trackHistory>
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Desempenhos</pluralLabel>
+<<<<<<< HEAD
     <recordTypeTrackHistory>false</recordTypeTrackHistory>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <searchLayouts>
         <excludedStandardButtons>OpenListInQuip</excludedStandardButtons>
         <excludedStandardButtons>NewFromDocument</excludedStandardButtons>

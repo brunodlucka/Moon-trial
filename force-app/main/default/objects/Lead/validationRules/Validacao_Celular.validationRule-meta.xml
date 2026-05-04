@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Celular</fullName>
+    <active>true</active>
+    <description>Validacao ativa no campo Celular__c para garantir a inserção 
+de 11 caracteres no formato 11000000000, sendo: 
+11 -&gt; Código Estatal(Neste Exemplo, SP)
+123456789 -&gt; Número de Celular com 9 Dígitos</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(MobilePhone)),
+OR(
+    LEN(MobilePhone)&lt;&gt;11, 
+				NOT(ISNUMBER(MobilePhone)))
+)</errorConditionFormula>
+    <errorDisplayField>MobilePhone</errorDisplayField>
+    <errorMessage>Verifique se o numero respeita a regra de 11 caracteres DDD+Celular.
+Exemplo: 1190099009</errorMessage>
+</ValidationRule>

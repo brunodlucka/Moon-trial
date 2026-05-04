@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DiariasDevemSerReconciliadasSAP__c</fullName>
+    <description>31/07/2023 - Léo Araujo
+Quando TRUE, indica que a carta de crédito primária deve ser reconciliada com o parcelão das diárias utilizadas proveniente de cancelamento involuntário.</description>
+    <formula>Caso__r.Assunto__r.Id_externo__c = &quot;AS-0089&quot; /* Cancelamento involuntário de plano */ &amp;&amp; RecordType.DeveloperName = &quot;Valores_pagos&quot; &amp;&amp; Assinatura__r.DiariasUtilizadas__c &gt; 0</formula>
+    <inlineHelpText>Quando TRUE, indica que a carta de crédito primária deve ser reconciliada com o parcelão das diárias utilizadas proveniente de cancelamento involuntário</inlineHelpText>
+    <label>Diárias devem ser reconciliadas no SAP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

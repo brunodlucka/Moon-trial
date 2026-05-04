@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "401c6279-7d09-4c38-89b1-551b63567b6b",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "79607f8e-c568-48c1-a11b-b41112777736",
+  "label" : "Minhas Reservas",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-minhas-reservas",
+  "type" : "route",
+  "urlPrefix" : "reservas/minhas-reservas"
+}

@@ -29,6 +29,7 @@ table tr {
     display: none; 
 }
 
+<<<<<<< HEAD
 .verde {
     color: #2E5A3A !important;
     font-weight: bold !important;
@@ -42,6 +43,8 @@ table tr {
     font-weight: bold !important;
 }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 /* responsividade, manter sempre no final do CSS */
 
 @media (max-width: 320px) {

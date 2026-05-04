@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingOwnerRules>
+<<<<<<< HEAD
+=======
+        <fullName>Edicao_leads_nao_identificados</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Compartilhamento criado para disponibilizar o acesso a edição dos leads na fila Leads Central Receptivo</description>
+        <label>Edição leads não identificados</label>
+        <sharedTo>
+            <group>Vendedores</group>
+        </sharedTo>
+        <sharedFrom>
+            <queue>Leads_Central_Receptivo</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Lead_Usuario_Integracao</fullName>
         <accessLevel>Edit</accessLevel>
         <description>07/07/2023 - André Pereira - Regra criada para ser utilizada na perda automática de leads</description>

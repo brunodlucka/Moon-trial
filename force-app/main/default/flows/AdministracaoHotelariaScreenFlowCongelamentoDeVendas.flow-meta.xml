@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
+<<<<<<< HEAD
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+=======
+    <assignments>
+        <name>AtribuirItensLista</name>
+        <label>Atribuir Itens para a Lista</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>congelamentosAtivosLista</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ObterCongelamentosAtivos</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>CongelamentosDeVendaAtivosTela</targetReference>
+        </connector>
+    </assignments>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <name>InativarCongelamento</name>
         <label>Inativar Congelamento</label>
@@ -27,17 +46,23 @@
     </assignments>
     <choices>
         <name>CongelarVendas</name>
+<<<<<<< HEAD
         <choiceIcon>
             <iconName>standard:holiday_operating_hours</iconName>
         </choiceIcon>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <choiceText>&lt;span style=&quot;font-family: Aptos, sans-serif; font-size: 11pt;&quot;&gt;Fecho de Vendas&lt;/span&gt;</choiceText>
         <dataType>String</dataType>
     </choices>
     <choices>
         <name>DescongelarVendas</name>
+<<<<<<< HEAD
         <choiceIcon>
             <iconName>standard:goals</iconName>
         </choiceIcon>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <choiceText>&lt;span style=&quot;font-family: Aptos, sans-serif; font-size: 11pt;&quot;&gt;Liberação de Fecho de Vendas&lt;/span&gt;</choiceText>
         <dataType>String</dataType>
     </choices>
@@ -55,12 +80,15 @@
             <stringValue>CongelamentoVendas</stringValue>
         </value>
     </constants>
+<<<<<<< HEAD
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
             <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <decisions>
         <name>AcaoEscolhida</name>
         <label>Ação Escolhida</label>
@@ -106,7 +134,11 @@
                 </rightValue>
             </conditions>
             <connector>
+<<<<<<< HEAD
                 <targetReference>CongelamentosDeVendaAtivosTela</targetReference>
+=======
+                <targetReference>AtribuirItensLista</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </connector>
             <label>Sim</label>
         </rules>
@@ -396,6 +428,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -404,6 +437,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>ConfigurarCongelamentoTela_Section1</name>
@@ -429,6 +464,7 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -437,6 +473,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -456,6 +494,7 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -464,6 +503,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -486,6 +527,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -494,6 +536,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>ConfigurarCongelamentoTela_Section2</name>
@@ -518,6 +562,7 @@
                     <fieldType>LargeTextArea</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -526,6 +571,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -548,6 +595,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -562,6 +610,11 @@
         <stageReference>
             <elementReference>GestaoDeCongelamento</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>CongelamentoCriadoTela</name>
@@ -596,6 +649,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -604,6 +658,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentoCriadoTela_Section1</name>
@@ -626,6 +682,7 @@
                     <name>Copy_2_of_DescongelamentoEfetuado</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Fecho de Vendas &lt;strong&gt;criado &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; para o Hotel:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt; &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;{!recordId.Hotel_Omnibees__c}&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -634,6 +691,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -656,6 +715,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -670,6 +730,11 @@
         <stageReference>
             <elementReference>Fim</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>CongelamentosDeVendaAtivosTela</name>
@@ -707,6 +772,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -715,6 +781,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentosDeVendaAtivosTela_Section1</name>
@@ -737,6 +805,7 @@
                     <name>txtSelecionarItens</name>
                     <fieldText>&lt;p&gt;Selecione os Congelamentos que deseja &lt;strong&gt;inativar&lt;/strong&gt;:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -745,6 +814,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -767,6 +838,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -775,6 +847,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentosDeVendaAtivosTela_Section2</name>
@@ -792,6 +866,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -800,6 +875,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentosDeVendaAtivosTela_Section3</name>
@@ -853,22 +930,43 @@
                     <inputParameters>
                         <name>tableData</name>
                         <value>
+<<<<<<< HEAD
                             <elementReference>ObterCongelamentosAtivos</elementReference>
+=======
+                            <elementReference>congelamentosAtivosLista</elementReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         </value>
                     </inputParameters>
                     <inputParameters>
                         <name>keyField</name>
+<<<<<<< HEAD
                         <value>
                             <complexValue>{&quot;dataType&quot;:&quot;SObject&quot;,&quot;objectType&quot;:&quot;ItensHotelaria__c&quot;,&quot;fieldReferences&quot;:[&quot;Id&quot;],&quot;elementReference&quot;:&quot;ObterCongelamentosAtivos&quot;}</complexValue>
                             <complexValueType>ComplexObjectFieldDetails</complexValueType>
                         </value>
                     </inputParameters>
                     <inputParameters>
+=======
+                        <value/>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>columns</name>
+                        <value>
+                            <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-5ac3&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Número do item&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;DataDeInicio__c&quot;,&quot;guid&quot;:&quot;column-c081&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Data de Inicio&quot;,&quot;type&quot;:&quot;date-local&quot;},{&quot;apiName&quot;:&quot;DataFim__c&quot;,&quot;guid&quot;:&quot;column-f273&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Data Fim&quot;,&quot;type&quot;:&quot;date-local&quot;},{&quot;apiName&quot;:&quot;Ativo__c&quot;,&quot;guid&quot;:&quot;column-31c5&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Ativo&quot;,&quot;type&quot;:&quot;boolean&quot;}]</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>columnReferences</name>
+                        <value/>
+                    </inputParameters>
+                    <inputParameters>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         <name>isShowSearchBar</name>
                         <value>
                             <booleanValue>true</booleanValue>
                         </value>
                     </inputParameters>
+<<<<<<< HEAD
                     <inputParameters>
                         <name>columns</name>
                         <value>
@@ -893,6 +991,11 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -915,6 +1018,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -923,6 +1027,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentosDeVendaAtivosTela_Section4</name>
@@ -940,6 +1046,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -954,6 +1061,11 @@
         <stageReference>
             <elementReference>GestaoDeCongelamento</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>CongelamentosInativadosTela</name>
@@ -988,6 +1100,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -996,6 +1109,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>CongelamentosInativadosTela_Section1</name>
@@ -1018,6 +1133,7 @@
                     <name>DescongelamentoEfetuado</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Fechos de Venda &lt;strong&gt;inativados &lt;/strong&gt;com &lt;strong style=&quot;color: rgb(0, 0, 0);&quot;&gt;sucesso&lt;/strong&gt;!&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -1026,6 +1142,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1048,6 +1166,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1062,6 +1181,11 @@
         <stageReference>
             <elementReference>Fim</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>ControleCongelamentoVendasTela</name>
@@ -1099,6 +1223,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1107,6 +1232,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>ControleCongelamentoVendasTela_Section1</name>
@@ -1129,6 +1256,7 @@
                     <name>txtOQueDesejaRealizar</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;O que deseja realizar?&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -1137,6 +1265,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <fields>
                     <name>OQueDesejaRealizar</name>
@@ -1153,6 +1283,7 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>middle</stringValue>
@@ -1161,6 +1292,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1183,6 +1316,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1197,6 +1331,11 @@
         <stageReference>
             <elementReference>Inicio</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>NaoExistemCongelamentosAtivosTela</name>
@@ -1231,6 +1370,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1239,6 +1379,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>NaoExistemCongelamentosAtivosTela_Section1</name>
@@ -1282,6 +1424,7 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -1290,6 +1433,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1312,6 +1457,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1326,6 +1472,11 @@
         <stageReference>
             <elementReference>Fim</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>PeriodoSobrepostoTela</name>
@@ -1360,6 +1511,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1368,6 +1520,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>PeriodoSobrepostoTela_Section1</name>
@@ -1411,6 +1565,7 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -1419,6 +1574,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1441,6 +1598,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1455,6 +1613,11 @@
         <stageReference>
             <elementReference>GestaoDeCongelamento</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <screens>
         <name>TelaDeErro</name>
@@ -1489,6 +1652,7 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1497,6 +1661,8 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>TelaDeErro_Section1</name>
@@ -1519,6 +1685,7 @@
                     <name>Copy_1_of_DescongelamentoEfetuado</name>
                     <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Um erro ocorreu durante a execução do fluxo, forneça ao administrador do sistema as seguintes informações:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -1527,6 +1694,8 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1549,6 +1718,7 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1563,6 +1733,11 @@
         <stageReference>
             <elementReference>Fim</elementReference>
         </stageReference>
+=======
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </screens>
     <stages>
         <name>Fim</name>
@@ -1613,6 +1788,17 @@
         </inputAssignments>
     </subflows>
     <variables>
+<<<<<<< HEAD
+=======
+        <name>congelamentosAtivosLista</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ItensHotelaria__c</objectType>
+    </variables>
+    <variables>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>recordId</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>

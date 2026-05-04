@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+<<<<<<< HEAD
     <active>false</active>
+=======
+    <active>true</active>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <allowRecall>false</allowRecall>
     <allowedSubmitters>
         <type>owner</type>
@@ -36,10 +40,13 @@
                 <type>user</type>
             </approver>
             <approver>
+<<<<<<< HEAD
                 <name>heitor.bresola@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <name>levilton.vilasboas@viagensmontreal.com</name>
                 <type>user</type>
             </approver>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Controle_de_Status_do_Lead</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Tentativa 1&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Tentativa 2&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Trabalhando&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Não Convertido&quot;),
+ISPICKVAL(Status, &quot;Aberto&quot;)
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Tentativa 2&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Trabalhando&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Não Convertido&quot;),
+ISPICKVAL(Status, &quot;Tentativa 1&quot;)
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Trabalhando&quot;) ||
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Não Convertido&quot;),
+ISPICKVAL(Status, &quot;Tentativa 2&quot;)
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Não Convertido&quot;),
+ISPICKVAL(Status, &quot;Trabalhando&quot;)
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Convertido&quot;),
+ISPICKVAL(Status, &quot;Fechado - Não Convertido&quot;)
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED(Status),
+ISPICKVAL(PRIORVALUE(Status), &quot;Fechado - Não Convertido&quot;),
+ISPICKVAL(Status, &quot;Fechado - Convertido&quot;)
+)
+)</errorConditionFormula>
+    <errorMessage>Um Status de Lead nunca pode ser alterado para um Status anterior. Contate seu Gerente.</errorMessage>
+</ValidationRule>

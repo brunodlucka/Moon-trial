@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <categoryGroupVisibilities>
+        <dataCategories>jornada_vendedor</dataCategories>
+        <dataCategories>jornada_atendente</dataCategories>
+        <dataCategories>Jornada_Financeiro</dataCategories>
+        <dataCategories>Jornada_Cobran_a</dataCategories>
+        <dataCategories>Jornada_Hotelaria</dataCategories>
+        <dataCategories>Jornada_Gestor</dataCategories>
+        <dataCategories>Jornada_Administra_o_Sistema</dataCategories>
+        <dataCategories>Jornada_Administra_o_Knowledge</dataCategories>
+        <dataCategories>Monitoria_de_atendimento</dataCategories>
+        <dataCategoryGroup>Guia_do_usu_rio</dataCategoryGroup>
+        <visibility>CUSTOM</visibility>
+    </categoryGroupVisibilities>
+    <custom>true</custom>
+    <userLicense>Customer Community Login</userLicense>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>EnableNotifications</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>SelectFilesFromSalesforce</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ShareFilesWithNetworks</name>
+    </userPermissions>
+</Profile>

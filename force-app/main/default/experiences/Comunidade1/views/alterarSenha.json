@@ -1,0 +1,107 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "2276c301-848f-4679-a6eb-a8393cd67a7b",
+  "label" : "Alterar senha",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "104d4c0a-ebef-4008-b16c-d046f6df8ac7",
+          "columns" : [ {
+            "UUID" : "72f82afc-7495-44d1-bf00-62414e84425c",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "2cc2a366-b4bf-4410-b028-364958e57091",
+            "columnKey" : "a5b86",
+            "columnName" : "Column 2",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "f06fb7b5-b756-4caa-94b5-29ae96cdda5b",
+            "columnKey" : "0c101",
+            "columnName" : "Column 3",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "104d4c0a-ebef-4008-b16c-d046f6df8ac7",
+      "regions" : [ {
+        "id" : "72f82afc-7495-44d1-bf00-62414e84425c",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "richTextValue" : "<p style=\"text-align: center;\"><span style=\"font-size: 22px;\">ALTERAR SENHA﻿</span></p>"
+          },
+          "componentName" : "forceCommunity:richTextInline",
+          "id" : "8cfe3c81-2631-488d-aa54-c8e344dc591a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "buttonColor" : "#EC1E37",
+            "errorTextColor" : "#EC1E37",
+            "inputColor" : "#FFFFFF",
+            "textButton" : "Alterar senha",
+            "textButtonColor" : "#FFFFFF"
+          },
+          "componentName" : "c:alterarSenha",
+          "id" : "8f36b240-11e4-4dbd-83b2-52b72eed03bf",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "2cc2a366-b4bf-4410-b028-364958e57091",
+        "regionLabel" : "Column 2",
+        "regionName" : "a5b86",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "id" : "f06fb7b5-b756-4caa-94b5-29ae96cdda5b",
+        "regionLabel" : "Column 3",
+        "regionName" : "0c101",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c504e634-cbc4-4fb5-bd55-669519153e0d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Alterar senha"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "64355479-a8e4-4f8c-a52e-dd63065874cd",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "138fe398-1a34-4c4d-b246-9f53d5050976",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-alterar-senha"
+}

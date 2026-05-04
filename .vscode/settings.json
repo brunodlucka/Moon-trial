@@ -5,6 +5,7 @@
     "**/.sfdx": true
   },
 "salesforcedx-vscode-core.show-cli-success-msg": false,
+<<<<<<< HEAD
 "salesforce.einsteinForDevelopers.enable": true,
 "salesforce.einsteinForDevelopers.enableAutocompletions": false,
 "salesforce.einsteinForDevelopers.enableAutocompletionsByFileType": {
@@ -14,4 +15,7 @@
     "html": true
 },
 "xml.preferences.showSchemaDocumentationType": "none"
+=======
+"salesforce.einsteinForDevelopers.enable": false
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 }

@@ -133,6 +133,7 @@
                 <field>TransNum__c</field>
             </layoutItems>
             <layoutItems>
+<<<<<<< HEAD
                 <behavior>Edit</behavior>
                 <field>DocEntry_taxa_verif__c</field>
             </layoutItems>
@@ -144,6 +145,23 @@
                 <behavior>Edit</behavior>
                 <field>TransNum_taxa_verif__c</field>
             </layoutItems>
+=======
+                <behavior>Readonly</behavior>
+                <field>DocEntry_taxa_verif__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>DocNum_taxa_verif__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>TransNum_taxa_verif__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Ciclos_totais_Legado__c</field>
+            </layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -195,7 +213,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000000EfMx</masterLabel>
+=======
+        <masterLabel>00hHa0000000pMs</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

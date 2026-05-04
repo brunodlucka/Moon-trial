@@ -100,12 +100,11 @@ public class ExtratoDiariasPdfControllerTest {
 
     @isTest
     public static void gerarExtratoDeTodasAssinaturasAtivasDaContaTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-
         List<Id> subsIds = new List<Id>();
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         subsIds.add(assinatura.Id);
 
+<<<<<<< HEAD
         Product2 completo = TestUtils.criarProdutoCompletoDuplo();
         insert completo;
 
@@ -127,6 +126,8 @@ public class ExtratoDiariasPdfControllerTest {
         assinatura = TestUtils.criarAssinatura(true, conta, completo, contratoFilho, linhaCompleto);
         subsIds.add(assinatura.Id);
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         List<Asset> assets = [SELECT Id,
                                     Name,
                                     CreatedDate,

@@ -12,8 +12,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 1,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 1814.850,
             "U_MON_CicloCobranca": 1
+=======
+            "PaidToDate": 1814.850
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -25,8 +29,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 2,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 2
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -38,8 +46,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 3,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 3
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -51,8 +63,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 4,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 4
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -64,8 +80,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 5,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 5
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -77,8 +97,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 6,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 6
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -90,8 +114,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 7,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 7
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -103,8 +131,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 8,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 8
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -116,8 +148,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 9,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 9
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -129,8 +165,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 10,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 10
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -142,8 +182,12 @@
             "InsTotal": 1814.850,
             "InstlmntID": 11,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 11
+=======
+            "PaidToDate": 164.980
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         },
         {
             "CardCode": "SFRESAP036155",
@@ -155,8 +199,15 @@
             "InsTotal": 1814.850,
             "InstlmntID": 12,
             "MainUsage": 22,
+<<<<<<< HEAD
             "PaidToDate": 164.980,
             "U_MON_CicloCobranca": 12
         }
     ]
 }
+=======
+            "PaidToDate": 164.980
+        }
+    ]
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

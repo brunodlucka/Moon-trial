@@ -1,0 +1,65 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "88605006-b731-4f6b-8cac-6ccdcdc9eb53",
+  "label" : "Record Detail",
+  "regions" : [ {
+    "id" : "9dfa197e-416a-4b19-af75-47cbf88fe750",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "a2a0aa4b-8376-4b6e-95e5-856f05a796df",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Detalhes",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Relacionado",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "none",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Atividade"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "09217129-94ba-4fd2-85df-5e03e161bd23",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0a97c993-2298-472a-8572-067d10283172",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ba808d7b-f02c-4477-a3b5-fb10f501b5b1",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "dca8e9b4-dcf7-43a9-a104-e34f941a3ca2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "22dc218b-1ed5-4114-82e7-87205e3c1bb3",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail"
+}

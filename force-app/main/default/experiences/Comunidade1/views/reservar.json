@@ -1,0 +1,68 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "0b0684d8-ce8c-4450-8f3e-8f077e59ba55",
+  "label" : "Reservar",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "591a7ad3-0df8-40c5-942a-86aef939c2e3",
+          "columns" : [ {
+            "UUID" : "75c204c9-886e-41f4-b6be-db1c2ffd8bcd",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "591a7ad3-0df8-40c5-942a-86aef939c2e3",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:containerTelaDePesquisaOmnibees",
+          "id" : "6c1ce02b-51c1-423c-a63e-7dccb0aa6806",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "75c204c9-886e-41f4-b6be-db1c2ffd8bcd",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4c29fa07-5e5f-4587-b4d8-d796eb345e08",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Reservar"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "d592f3c0-3b7a-49d9-8c71-42f5c8a5beb0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b7c04d0b-07a0-45a5-8e11-1bc59b2f7d8d",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-reservar"
+}

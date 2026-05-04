@@ -192,6 +192,7 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+<<<<<<< HEAD
   public List<SBQQ__Subscription__c> obterAssinaturasRenovadasPor(String accountId) {
     return [
       SELECT
@@ -258,6 +259,8 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
   public List<SBQQ__Subscription__c> obterAssinaturasParaCancelamentoPor(
     List<Id> accountIds
   ) {
@@ -367,6 +370,10 @@ public class SubscriptionRepository extends AbstractRepository {
             SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
             AssinaturaFutura__c,
             Valor_Total_Liquido_da_Assinatura__c,
+<<<<<<< HEAD
+=======
+            AssinaturaBonificada__c,
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             (
                 SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
                 FROM SBQQ__CoveredAssets__r

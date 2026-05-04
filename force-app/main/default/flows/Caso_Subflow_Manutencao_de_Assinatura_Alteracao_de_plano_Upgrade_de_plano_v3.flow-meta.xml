@@ -10,6 +10,12 @@
         <connector>
             <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
         </connector>
+<<<<<<< HEAD
+=======
+        <faultConnector>
+            <targetReference>Tela_erro_periodo_nao_faturado</targetReference>
+        </faultConnector>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
@@ -109,7 +115,11 @@
         <name>ExecClasseUpgradePlanoConsoleUseCase</name>
         <label>Executar a classe UpgradePlanoConsoleUseCase</label>
         <locationX>710</locationX>
+<<<<<<< HEAD
         <locationY>1514</locationY>
+=======
+        <locationY>1622</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <actionName>UpgradePlanoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -154,7 +164,11 @@
         <name>Atribuicao_no_objeto_modelo</name>
         <label>Atribuição no objeto modelo</label>
         <locationX>710</locationX>
+<<<<<<< HEAD
         <locationY>1190</locationY>
+=======
+        <locationY>1298</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignmentItems>
             <assignToReference>upgradeAssinaturaModel.diariasDisponiveis</assignToReference>
             <operator>Assign</operator>
@@ -221,7 +235,11 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Atribuicao_no_objeto_modelo</targetReference>
+=======
+            <targetReference>AtualizandoCampoTipoDeAcao1</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <assignments>
@@ -237,7 +255,11 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Atribuicao_no_objeto_modelo</targetReference>
+=======
+            <targetReference>AtualizandoCampoTipoDeAcao2</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <choices>
@@ -323,7 +345,11 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
+<<<<<<< HEAD
         <locationY>1622</locationY>
+=======
+        <locationY>1730</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_upgrade_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -344,7 +370,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>14/03/2025 - Otavio Passarelli
+=======
+    <description>03/02/2025 Bruno D Lucka - 
+Ajuste no fluxo para o preenchimento automático de valores no campo &quot;tipo de ação&quot; no objeto caso {US 9128}
+
+14/03/2025 - Otavio Passarelli
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Ajuste no fluxo para permitir que seja feito Upgrade mesmo que já exista uma oportunidade na fase &quot;Em Renovação&quot; [US 8927].
 
 31/01/2025 - Leonardo Barão
@@ -459,7 +492,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
         <locationX>710</locationX>
+<<<<<<< HEAD
         <locationY>1406</locationY>
+=======
+        <locationY>1514</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ExecClasseUpgradePlanoConsoleUseCase</targetReference>
@@ -526,6 +563,59 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+<<<<<<< HEAD
+=======
+        <description>Quando a renovação for realizada mantendo as mesmas características da assinatura original, o campo “Tipo de ação” será preenchido com a opção “Manutenção Temporária”, garantindo a correta classificação do processo. um</description>
+        <name>AtualizandoCampoTipoDeAcao1</name>
+        <label>Atualizando campo tipo de ação</label>
+        <locationX>578</locationX>
+        <locationY>1106</locationY>
+        <connector>
+            <targetReference>Atribuicao_no_objeto_modelo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TipoDeAcao__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>TipoDeAcao__c</field>
+            <value>
+                <stringValue>Manutenção Temporaria</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Quando a renovação for realizada mantendo as mesmas características da assinatura original, o campo “Tipo de ação” será preenchido com a opção “Manutenção Definitiva”, garantindo a correta classificação do processo. dois</description>
+        <name>AtualizandoCampoTipoDeAcao2</name>
+        <label>Atualizando campo tipo de ação</label>
+        <locationX>842</locationX>
+        <locationY>1106</locationY>
+        <connector>
+            <targetReference>Atribuicao_no_objeto_modelo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TipoDeAcao__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>TipoDeAcao__c</field>
+            <value>
+                <stringValue>Manutenção Definitiva</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Atualizar_caso_para_finalizado</name>
         <label>Atualizar caso para finalizado</label>
         <locationX>50</locationX>
@@ -562,7 +652,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Confirmar_upgrade</name>
         <label>Confirmar upgrade</label>
         <locationX>710</locationX>
+<<<<<<< HEAD
         <locationY>1298</locationY>
+=======
+        <locationY>1406</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -726,6 +820,25 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
+<<<<<<< HEAD
+=======
+        <name>Tela_erro_periodo_nao_faturado</name>
+        <label>Tela erro período não faturado</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>MensagemErroPeriodoNaoFaturado</name>
+            <fieldText>&lt;p&gt;Não é possível prosseguir pois a assinatura possuí período em aberto ainda não faturado.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
         <locationX>710</locationX>
@@ -819,7 +932,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Solicitacao_de_upgrade_criada_com_sucesso</name>
         <label>Solicitação de upgrade criada com sucesso</label>
         <locationX>842</locationX>
+<<<<<<< HEAD
         <locationY>1730</locationY>
+=======
+        <locationY>1838</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -836,7 +953,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Upgrade_concluido_com_sucesso</name>
         <label>Upgrade concluído com sucesso</label>
         <locationX>578</locationX>
+<<<<<<< HEAD
         <locationY>1730</locationY>
+=======
+        <locationY>1838</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>

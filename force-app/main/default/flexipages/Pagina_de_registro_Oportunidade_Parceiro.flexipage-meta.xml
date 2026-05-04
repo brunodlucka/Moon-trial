@@ -33,6 +33,41 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+<<<<<<< HEAD
+=======
+                            <value>Opportunity.Reenviar_para_validacao</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.StageName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Pendente</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Tipo_de_Pendencia__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Validação de Dados Bancários</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Opportunity.Reenviar_para_Analise_de_Credito</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.StageName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Pendente</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Tipo_de_Pendencia__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Validação de Dados Bancários</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                             <value>Opportunity.Perder_Oportunidade</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
@@ -58,6 +93,7 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+<<<<<<< HEAD
                         <valueListItems>
                             <value>Opportunity.Reenviar_para_Analise_de_Credito</value>
                             <visibilityRule>
@@ -84,6 +120,8 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>

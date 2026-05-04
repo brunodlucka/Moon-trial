@@ -102,20 +102,26 @@
                 <behavior>Readonly</behavior>
                 <field>Forma_de_Pagamento__c</field>
             </layoutItems>
+<<<<<<< HEAD
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Recorrencia__c</field>
             </layoutItems>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Data_de_Vencimento__c</field>
             </layoutItems>
+<<<<<<< HEAD
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Parcelamento__c</field>
             </layoutItems>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>
@@ -334,7 +340,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000001Jbng</masterLabel>
+=======
+        <masterLabel>00h87000000N3iP</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

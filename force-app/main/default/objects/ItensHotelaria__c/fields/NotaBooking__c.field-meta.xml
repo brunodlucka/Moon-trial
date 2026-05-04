@@ -3,9 +3,15 @@
     <fullName>NotaBooking__c</fullName>
     <externalId>false</externalId>
     <label>Nota Booking</label>
+<<<<<<< HEAD
     <precision>3</precision>
     <required>false</required>
     <scale>0</scale>
+=======
+    <precision>4</precision>
+    <required>false</required>
+    <scale>1</scale>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Number</type>

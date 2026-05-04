@@ -21,6 +21,29 @@
         <reevaluateOnChange>false</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
+<<<<<<< HEAD
+=======
+        <fullName>AtualizarCarenciaBoleto</fullName>
+        <field>Carencia__c</field>
+        <literalValue>6 parcelas</literalValue>
+        <name>Atualizar Carência - Boleto</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AtualizarCarenciaReativacaoBoleto</fullName>
+        <field>Carencia__c</field>
+        <literalValue>6 parcelas</literalValue>
+        <name>Atualizar Carência - Reativação Boleto</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>AtualizarFaseFechadoGanho</fullName>
         <field>StageName</field>
         <literalValue>Fechado Ganho</literalValue>
@@ -31,6 +54,19 @@
         <reevaluateOnChange>true</reevaluateOnChange>
     </fieldUpdates>
     <fieldUpdates>
+<<<<<<< HEAD
+=======
+        <fullName>AtualizarFaseValidacaoBancaria</fullName>
+        <field>StageName</field>
+        <literalValue>Validação de Dados Bancários</literalValue>
+        <name>Atualizar Fase para Validação Bancária</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Atualizar_Fase_para_Fechado_Perdido</fullName>
         <field>StageName</field>
         <literalValue>Fechado Perdido</literalValue>

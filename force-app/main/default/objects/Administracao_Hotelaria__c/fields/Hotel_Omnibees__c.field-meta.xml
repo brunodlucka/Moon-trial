@@ -6,8 +6,9 @@ Nome do hotel retornado da consulta na API Omnibees HotelSearch (Property -&gt; 
     <externalId>false</externalId>
     <inlineHelpText>Nome do hotel retornado da consulta na API Omnibees HotelSearch.</inlineHelpText>
     <label>Hotel Omnibees</label>
-    <length>100</length>
+    <length>255</length>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>

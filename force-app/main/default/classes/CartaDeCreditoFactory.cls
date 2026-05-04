@@ -49,11 +49,14 @@ public class CartaDeCreditoFactory {
         return this.cartaDeCredito;
     }
 
+<<<<<<< HEAD
     public Carta_de_Credito__c criarCartaDeCreditoAbatimento() {
         this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.ABATIMENTO_INADIMPLENCIA;
         return this.cartaDeCredito;
     }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public class Parametros {
         public Case caso;
         public Decimal credito;

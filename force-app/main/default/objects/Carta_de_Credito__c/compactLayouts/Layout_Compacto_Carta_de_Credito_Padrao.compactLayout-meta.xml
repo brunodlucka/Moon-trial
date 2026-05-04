@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_Compacto_Carta_de_Credito_Padrao</fullName>
+    <fields>Name</fields>
+    <fields>Conta__c</fields>
+    <fields>Data_de_validade__c</fields>
+    <fields>Valor_disponivel__c</fields>
+    <label>Layout Compacto Carta de Crédito - Padrão</label>
+</CompactLayout>

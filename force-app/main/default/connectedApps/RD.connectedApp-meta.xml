@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>fernapereira@deloitte.com</contactEmail>
+    <label>RD</label>
+    <oauthConfig>
+        <callbackUrl>https://app.rdstation.com.br/auth/salesforce/callback</callbackUrl>
+        <consumerKey>3MVG9kBt168mda_.LniPM5D_Z0Piksyr_M3pBHueez1D7JEdUhQv8T5lRUWt6w1HubQCzVf5QEXf7t0ADBNQ7</consumerKey>
+        <isAdminApproved>false</isAdminApproved>
+        <isConsumerSecretOptional>false</isConsumerSecretOptional>
+        <isIntrospectAllTokens>false</isIntrospectAllTokens>
+        <isSecretRequiredForRefreshToken>true</isSecretRequiredForRefreshToken>
+        <scopes>Api</scopes>
+        <scopes>Full</scopes>
+        <scopes>RefreshToken</scopes>
+    </oauthConfig>
+    <oauthPolicy>
+        <ipRelaxation>ENFORCE</ipRelaxation>
+        <refreshTokenPolicy>infinite</refreshTokenPolicy>
+    </oauthPolicy>
+</ConnectedApp>

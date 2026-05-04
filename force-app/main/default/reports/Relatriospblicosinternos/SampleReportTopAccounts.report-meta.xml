@@ -59,6 +59,13 @@
         <name>probability</name>
         <value>&gt;0</value>
     </params>
+<<<<<<< HEAD
+=======
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <reportType>Opportunity</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

@@ -34,6 +34,7 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+<<<<<<< HEAD
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
@@ -1151,6 +1152,11 @@ Página de registro padrão utilizada no objeto &quot;Item de manutenção&quot;
                 </componentInstanceProperties>
                 <componentName>flexipage:tabset</componentName>
                 <identifier>flexipage_tabset</identifier>
+=======
+            <componentInstance>
+                <componentName>force:detailPanel</componentName>
+                <identifier>force_detailPanel</identifier>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </componentInstance>
         </itemInstances>
         <name>main</name>

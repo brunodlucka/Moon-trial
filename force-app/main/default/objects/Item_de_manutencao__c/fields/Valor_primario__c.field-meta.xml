@@ -3,7 +3,10 @@
     <fullName>Valor_primario__c</fullName>
     <description>25/06/2023 - Léo Araujo
 Indica o valor pago na Vindi para a assinatura vinculada ao registro. Utilizado para a criação da carta de crédito primária no SAP.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <inlineHelpText>Indica o valor pago na Vindi para a assinatura vinculada ao registro. Utilizado para a criação da carta de crédito primária no SAP.</inlineHelpText>
     <label>Valor primário</label>
     <precision>18</precision>

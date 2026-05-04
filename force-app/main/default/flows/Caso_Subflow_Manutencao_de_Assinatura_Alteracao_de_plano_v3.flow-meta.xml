@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+<<<<<<< HEAD
+=======
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <name>Armazenar_Id_do_plano_selecionado</name>
         <label>Armazenar Id do plano selecionado</label>
@@ -125,7 +129,11 @@
         </rules>
     </decisions>
     <description>08/01/2026 - Otavio Passarelli
+<<<<<<< HEAD
  Ajuste para não exibir os produtos Premium (Product Code &quot;PREMIUMDUPLO&quot;) e Black (Product Code &quot;BLACKDUPLO&quot;) duplicados no componente de tela, de modo a atender a nova migração de produtos [US 10342]. 
+=======
+Ajuste para não exibir os produtos Premium (Product Code &quot;PREMIUMDUPLO&quot;) e Black (Product Code &quot;BLACKDUPLO&quot;) duplicados no componente de tela, de modo a atender a nova migração de produtos [US 10342]. 
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
 02/04/2024 - Leonardo Barão
 Enviando o registro completo da assinatura selecionada e do PricebookEntry selecionado (novo plano) para o subflow de Downgrade.

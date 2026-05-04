@@ -278,4 +278,8 @@ Até logo!</message>
         <nlpProviderType>EinsteinAi</nlpProviderType>
     </nlpProviders>
     <smallTalkEnabled>false</smallTalkEnabled>
+<<<<<<< HEAD
+=======
+    <toneType>Casual</toneType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </BotVersion>

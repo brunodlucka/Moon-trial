@@ -83,6 +83,11 @@
         <detailHeading>false</detailHeading>
         <editHeading>false</editHeading>
         <layoutColumns/>
+<<<<<<< HEAD
+=======
+        <layoutColumns/>
+        <layoutColumns/>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <style>CustomLinks</style>
     </layoutSections>
     <miniLayout>

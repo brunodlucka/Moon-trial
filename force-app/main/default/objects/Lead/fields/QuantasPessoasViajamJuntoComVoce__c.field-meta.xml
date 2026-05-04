@@ -6,6 +6,10 @@
     <label>Quantas pessoas viajam junto com você?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
+<<<<<<< HEAD
+=======
+    <trackHistory>false</trackHistory>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <type>MultiselectPicklist</type>
     <valueSet>
         <restricted>true</restricted>

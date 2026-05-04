@@ -63,6 +63,14 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <label>Abatimento Inadimplência</label>
             </value>
             <value>
+<<<<<<< HEAD
+=======
+                <fullName>Bonificação campanhas</fullName>
+                <default>false</default>
+                <label>Bonificação campanhas</label>
+            </value>
+            <value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fullName>Legado</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

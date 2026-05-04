@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reprocessamento_Vindi__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Álvaro Silva 15-01-23
+Campo criado para identificar clientes migrados que estão em reprocessamento financeiro na Vindi restringido serviços.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Identifica os clientes migrados do legado e que estão em reprocessamento financeiro na Vindi. Serviços serão restringidos.</inlineHelpText>
+    <label>Reprocessamento Vindi</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

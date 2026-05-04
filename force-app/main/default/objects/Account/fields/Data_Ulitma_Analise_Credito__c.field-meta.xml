@@ -4,9 +4,9 @@
     <description>15-12-2021 - Bruno Pereira
 Campo com a ultima data de Analise de Credito.</description>
     <externalId>false</externalId>
-    <label>Data da Ulitma Analise de Crédito</label>
+    <label>Data da última análise de crédito</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <type>Date</type>
 </CustomField>

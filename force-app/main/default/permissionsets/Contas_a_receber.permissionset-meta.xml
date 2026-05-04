@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>20/01/2023 - Alex - Conjunto criado para conceder permissão de leitura em inscrições  para visualização de assinatura.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Contas a receber</label>
+    <license>SalesforceCPQ.CPQStandardPerm</license>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>SBQQ__Subscription__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+</PermissionSet>

@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ValorDeUtilizacao__c</fullName>
+<<<<<<< HEAD
         <description>16/03/2026 - André Mendes
+=======
+    <description>16/03/2026 - André Mendes
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Campo de multa no-show adicionado ao fluxo e por consequência ao cálculo do valor de utilização. US 11231
 
 22/01/2025 - Junior Zandrowski
 Campo criado para atender a US 8943. Deve reunir os Valores em um campo único para facilitar o envio ao SAP.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <formula>CASE(RecordType.DeveloperName, 
     &apos;Reserva_Clube_Montreal&apos;, IF(NOT(ISBLANK(Multa_No_Show__c)), Multa_No_Show__c, Valor__c), 
     &apos;Conversao&apos;, Credito_convertido__c, 

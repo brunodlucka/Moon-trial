@@ -226,7 +226,11 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+<<<<<<< HEAD
                     <value>none</value>
+=======
+                    <value>readonly</value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fieldInstanceProperties>
                 <fieldItem>Record.Forma_Pagamento__c</fieldItem>
                 <identifier>RecordForma_Pagamento_cField1</identifier>

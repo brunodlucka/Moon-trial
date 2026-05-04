@@ -3,7 +3,6 @@
     <fullName>Price_Rule__c</fullName>
     <deleteConstraint>Restrict</deleteConstraint>
     <description>Referencia a regra de preço envolvida no desconto.</description>
-    <externalId>false</externalId>
     <inlineHelpText>Informe a regra de preço utilizada no cupom.</inlineHelpText>
     <label>Regra de preço</label>
     <referenceTo>SBQQ__PriceRule__c</referenceTo>

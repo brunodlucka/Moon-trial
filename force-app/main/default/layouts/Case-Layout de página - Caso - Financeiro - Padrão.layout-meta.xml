@@ -6,9 +6,15 @@
     <excludeButtons>ChangeRecordType</excludeButtons>
     <excludeButtons>Clone</excludeButtons>
     <excludeButtons>CloseCase</excludeButtons>
+<<<<<<< HEAD
     <excludeButtons>CreateGroupAction</excludeButtons>
     <excludeButtons>MassAccept</excludeButtons>
     <excludeButtons>MergeCase</excludeButtons>
+=======
+    <excludeButtons>MassAccept</excludeButtons>
+    <excludeButtons>MergeCase</excludeButtons>
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>SendSurveyInvitation</excludeButtons>
@@ -41,6 +47,7 @@
                 <behavior>Readonly</behavior>
                 <field>Assunto__c</field>
             </layoutItems>
+<<<<<<< HEAD
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Motivo_da_finalizacao__c</field>
@@ -48,6 +55,15 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
+=======
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Classificacao__c</field>
+            </layoutItems>
+            <layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <behavior>Required</behavior>
                 <field>Status</field>
             </layoutItems>
@@ -231,7 +247,11 @@
     <showRunAssignmentRulesCheckbox>true</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>true</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000001JaYt</masterLabel>
+=======
+        <masterLabel>00h87000000N3hq</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>3</sizeX>
         <sizeY>2</sizeY>
         <summaryLayoutItems>

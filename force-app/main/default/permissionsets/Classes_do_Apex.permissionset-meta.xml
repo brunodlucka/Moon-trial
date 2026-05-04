@@ -8491,6 +8491,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>CancelamentoAsync__e</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8500,6 +8504,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>CobrancaRejeitadaVindi__b</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8509,6 +8517,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>ComplementoSAP__b</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8518,6 +8530,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Gerar_PDF_Event__e</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8527,6 +8543,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>MigracaoPlano__b</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8536,6 +8556,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>ProcessoRetryParcelaSAP__e</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8545,6 +8569,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>ResgateCancelado__b</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8554,6 +8582,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>Resgate__c</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
@@ -8563,6 +8595,10 @@
         <allowRead>true</allowRead>
         <modifyAllRecords>false</modifyAllRecords>
         <object>UpgradeAsync__e</object>
+<<<<<<< HEAD
+=======
+        <viewAllFields>false</viewAllFields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <recordTypeVisibilities>

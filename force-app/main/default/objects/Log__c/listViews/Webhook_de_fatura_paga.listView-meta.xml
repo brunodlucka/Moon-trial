@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Webhook_de_fatura_paga</fullName>
+    <columns>NAME</columns>
+    <columns>Tipo__c</columns>
+    <columns>Dados_Requisicao__c</columns>
+    <columns>Dados_Resposta__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Tipo__c</field>
+        <operation>equals</operation>
+        <value>WebHook Fatura Paga</value>
+    </filters>
+    <label>Webhook de fatura paga</label>
+</ListView>

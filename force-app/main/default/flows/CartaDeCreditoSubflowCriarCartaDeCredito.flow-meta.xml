@@ -7,7 +7,11 @@
         <locationY>0</locationY>
         <actionName>CartaDeCreditoFidelizaController</actionName>
         <actionType>apex</actionType>
+<<<<<<< HEAD
         <flowTransactionModel>Automatic</flowTransactionModel>
+=======
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputParameters>
             <name>cartaDeCreditoId</name>
             <value>
@@ -15,11 +19,17 @@
             </value>
         </inputParameters>
         <nameSegment>CartaDeCreditoFidelizaController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>64.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+=======
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <constants>
         <name>NomeFlow</name>
         <dataType>String</dataType>
@@ -27,7 +37,58 @@
             <stringValue>Carta de Crédito - Subflow - Criar carta de crédito</stringValue>
         </value>
     </constants>
+<<<<<<< HEAD
     <description>02/09/2025 - Otavio Passarelli:
+=======
+    <decisions>
+        <name>decisao_VerificarTemaCaso</name>
+        <label>Verificar tema do caso</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Resultado Padrão</defaultConnectorLabel>
+        <rules>
+            <name>Sim_Fideliza</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId.TemaFideliza__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Bonificação Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>recordId.Assunto__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fideliza - Carta de Crédito</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CriaCartaDeCreditoFideliza</targetReference>
+            </connector>
+            <label>Fideliza</label>
+        </rules>
+        <rules>
+            <name>Campanhas</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId.Categoria__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Campanhas</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criar_CartaDeCreditoCampanha</targetReference>
+            </connector>
+            <label>Campanhas</label>
+        </rules>
+    </decisions>
+    <description>25/04/2026 - Heitor Bresola
+Incluído uma validação para criar cartas oriundas do tema campanhas.
+
+02/09/2025 - Otavio Passarelli:
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Criação do fluxo para criações de cartas de crédito, inicialmente apenas para bonificações do Fideliza [US 8612].</description>
     <environments>Default</environments>
     <interviewLabel>Carta de Crédito - Subflow - Criar carta de crédito {!$Flow.CurrentDateTime}</interviewLabel>
@@ -57,9 +118,16 @@ Criação do fluxo para criações de cartas de crédito, inicialmente apenas pa
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
+<<<<<<< HEAD
             <targetReference>IntegrarCartaNoSAP</targetReference>
         </connector>
         <faultConnector>
+=======
+            <targetReference>LogErroAoCriarCartaDeCredito</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <targetReference>LogErroAoCriarCartaDeCredito</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -95,11 +163,75 @@ Criação do fluxo para criações de cartas de crédito, inicialmente apenas pa
         <object>Carta_de_Credito__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+<<<<<<< HEAD
+=======
+    <recordCreates>
+        <name>criar_CartaDeCreditoCampanha</name>
+        <label>Cria carta de crédito campanha</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>LogErroAoCriarCartaDeCredito</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>LogErroAoCriarCartaDeCredito</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Campanha__c</field>
+            <value>
+                <elementReference>recordId.Assunto_do_Caso__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Caso__c</field>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_de_emissao__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem__c</field>
+            <value>
+                <stringValue>Bonificação campanhas</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TipoDeCampanha__c</field>
+            <value>
+                <elementReference>recordId.Campanha__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Valor_inicial__c</field>
+            <value>
+                <elementReference>recordId.Valor__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Carta_de_Credito__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
+<<<<<<< HEAD
             <targetReference>CriaCartaDeCreditoFideliza</targetReference>
+=======
+            <targetReference>decisao_VerificarTemaCaso</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </start>
     <status>Active</status>
@@ -108,6 +240,12 @@ Criação do fluxo para criações de cartas de crédito, inicialmente apenas pa
         <label>Log - Erro ao criar carta de crédito</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+<<<<<<< HEAD
+=======
+        <connector>
+            <targetReference>IntegrarCartaNoSAP</targetReference>
+        </connector>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

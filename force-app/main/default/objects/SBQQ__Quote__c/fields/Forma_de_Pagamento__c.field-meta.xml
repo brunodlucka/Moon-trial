@@ -3,7 +3,6 @@
     <fullName>Forma_de_Pagamento__c</fullName>
     <description>20/09/21 - Gabriel Oliveira
 Campo para armazenar a forma de pagamento escolhida pelo cliente na página de aceite</description>
-    <externalId>false</externalId>
     <label>Forma de Pagamento</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
@@ -32,6 +31,14 @@ Campo para armazenar a forma de pagamento escolhida pelo cliente na página de a
                 <default>false</default>
                 <label>BB Realiza</label>
             </value>
+<<<<<<< HEAD
+=======
+            <value>
+                <fullName>Boleto</fullName>
+                <default>false</default>
+                <label>Boleto</label>
+            </value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </valueSetDefinition>
     </valueSet>
 </CustomField>

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "6ff5d1b9-73a7-4a75-8c9f-5ce0f817395b",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "d2a7e41f-8987-4ed7-be7f-22ae748f16cb",
+  "label" : "Reservas",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-reservas",
+  "type" : "route",
+  "urlPrefix" : "reservas"
+}

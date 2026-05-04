@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>16/05/2022 - Gabriel Oliveira
+Botão para acionar o fluxo de tela Resgate - Flow - Botão &quot;Nova Conversão&quot;, que cria um registro de Resgate do tipo Conversão e redireciona o usuário para o registro criado. Este botão substitui a quick action Nova Conversão</description>
+    <flowDefinition>Resgate_Flow_Botao_Nova_Conversao</flowDefinition>
+    <label>Nova Conversão</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

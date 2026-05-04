@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <decisions>
+        <name>Possui_Hifen</name>
+        <label>Possui Hifen?</label>
+        <locationX>467</locationX>
+        <locationY>186</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Sim_possui_hifen</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Nome_da_oportunidade</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>-</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_nome_da_oportunidade</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>03/03/2022 - Léo Araujo
+Ao converter um lead, uma oportunidade é criada. O Salesforce cria essa oportunidade com um hífen no final do nome. Este flow retira esse hífen.</description>
+    <formulas>
+        <name>Nome_da_oportunidade_sem_hifen</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE({!Nome_da_oportunidade}, &apos;-&apos;, &apos;&apos;)</expression>
+    </formulas>
+    <interviewLabel>Oportunidade - Subflow - Remover Hífen da Oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Oportunidade - Subflow - Remover Hífen da Oportunidade</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Atualizar_nome_da_oportunidade</name>
+        <label>Atualizar nome da oportunidade</label>
+        <locationX>474</locationX>
+        <locationY>361</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_da_oportunidade</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Nome_da_oportunidade_sem_hifen</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <start>
+        <locationX>348</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Possui_Hifen</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Id_da_oportunidade</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Nome_da_oportunidade</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

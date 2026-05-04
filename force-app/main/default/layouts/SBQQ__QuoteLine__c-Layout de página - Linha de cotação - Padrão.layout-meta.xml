@@ -135,6 +135,7 @@
                 <field>TransNum__c</field>
             </layoutItems>
             <layoutItems>
+<<<<<<< HEAD
                 <behavior>Edit</behavior>
                 <field>DocEntry_taxa_verif__c</field>
             </layoutItems>
@@ -144,6 +145,17 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+=======
+                <behavior>Readonly</behavior>
+                <field>DocEntry_taxa_verif__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>DocNum_taxa_verif__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>TransNum_taxa_verif__c</field>
             </layoutItems>
         </layoutColumns>
@@ -197,7 +209,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000000EfME</masterLabel>
+=======
+        <masterLabel>00hHa0000000pMt</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

@@ -24,7 +24,15 @@
                 <type>user</type>
             </approver>
             <approver>
+<<<<<<< HEAD
                 <name>raquel.miranda@viagensmontreal.com</name>
+=======
+                <name>juliana.andrade@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>karyna.benedetti@viagensmontreal.com</name>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <type>user</type>
             </approver>
             <approver>

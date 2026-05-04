@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Todos_os_casos1</fullName>
+    <booleanFilter>1 AND (2 OR 3) AND 4 AND 5 AND 6</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>Assunto_do_Caso__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>OWNER_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Finalizado</value>
+    </filters>
+    <filters>
+        <field>Assunto_do_Caso__c</field>
+        <operation>contains</operation>
+        <value>downgrade</value>
+    </filters>
+    <filters>
+        <field>Assunto_do_Caso__c</field>
+        <operation>contains</operation>
+        <value>desconto</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>6/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Credito__c</field>
+        <operation>notEqual</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Assinatura_Gerada__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Todos os casos</label>
+</ListView>

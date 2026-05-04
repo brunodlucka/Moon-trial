@@ -14,6 +14,7 @@
                     <div class="dados-pessoais">
 
                         <lightning-input class="dados-pessoais-itens" type="text" name="nome"
+<<<<<<< HEAD
                             value={dadosPagina.dadosCadastrais.nome} label="Nome" onchange={alterarDadosHandle} required>
                         </lightning-input>
                         <lightning-input class="dados-pessoais-itens" type="text" name="sobreNome"
@@ -27,6 +28,19 @@
                         <lightning-input type="text" class="celular dados-pessoais-itens" name="celular"
                             value={dadosPagina.dadosCadastrais.celular} label="Celular" minlength="15" maxlength="15"
                             onblur={validarQuantidadeDigitosTelefone} onchange={alterarDadosHandle} required>
+=======
+                            value={dadosPagina.dadosCadastrais.nome} label="Nome" disabled required>
+                        </lightning-input>
+                        <lightning-input class="dados-pessoais-itens" type="text" name="sobreNome"
+                            value={dadosPagina.dadosCadastrais.sobreNome} label="Sobrenome" disabled required></lightning-input>
+                        <lightning-input class="dados-pessoais-itens" type="email" name="email"
+                            value={dadosPagina.dadosCadastrais.email} label="E-mail"
+                            message-when-value-missing="Preencha o E-mail"
+                            message-when-type-mismatch="E-mail no formato inválido." disabled required></lightning-input>
+                        <lightning-input type="text" class="celular dados-pessoais-itens" name="celular"
+                            value={dadosPagina.dadosCadastrais.celular} label="Celular" minlength="15" maxlength="15"
+                            disabled required>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         </lightning-input>
                         <div class="slds-form-element dados-pessoais-itens divNumeroDocumento">
                             <label class="slds-form-element__label" for="txtNumeroDocumento">
@@ -40,7 +54,11 @@
                         <template if:false={tipoContaPJ}>
                             <lightning-input class="dados-pessoais-itens" type="date" name="dataNascimento"
                                 value={dadosPagina.dadosCadastrais.dataNascimento} label="Data de Nascimento"
+<<<<<<< HEAD
                                 onchange={alterarDadosHandle} required></lightning-input>
+=======
+                                disabled required></lightning-input>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         </template>
                         <hr class="newhr">
                         <lightning-input class="dados-endereco-iten-small" type="text" name="cep" disabled
@@ -54,6 +72,7 @@
                             onchange={alterarDadosHandle} required></lightning-input>
                         <lightning-input class="dados-endereco-iten-large" type="text" name="logradouro"
                             value={dadosPagina.dadosCadastrais.logradouro} label="Logradouro" max-length="35"
+<<<<<<< HEAD
                             onchange={alterarDadosHandle} required></lightning-input>
                         <lightning-input class="dados-endereco-iten-small" type="text" name="numero"
                             value={dadosPagina.dadosCadastrais.numero} label="Número" max-length="8" 
@@ -61,6 +80,15 @@
                         <lightning-input class="dados-endereco-iten-small" type="text" name="bairro"
                             value={dadosPagina.dadosCadastrais.bairro} label="Bairro" max-length="35" 
                             onchange={alterarDadosHandle} required></lightning-input>
+=======
+                            disabled required></lightning-input>
+                        <lightning-input class="dados-endereco-iten-small" type="text" name="numero"
+                            value={dadosPagina.dadosCadastrais.numero} label="Número" max-length="8" 
+                            disabled required></lightning-input>
+                        <lightning-input class="dados-endereco-iten-small" type="text" name="bairro"
+                            value={dadosPagina.dadosCadastrais.bairro} label="Bairro" max-length="35" 
+                            disabled required></lightning-input>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </div>
                 </lightning-accordion-section>
 
@@ -263,6 +291,48 @@
                         </div>
                     </div>
                 </lightning-accordion-section>
+<<<<<<< HEAD
+=======
+
+                <lightning-accordion-section name="Informações Adicionais" label="Informações Adicionais">
+                
+                           <div class="termos-paragrafo">
+                        <p>
+                            <span> Pagamento:</span> {_infoAssinatura}
+                        </p>
+                        <p>
+                            <span>Renovação:</span> {_renovacaoAssinatura}
+                        </p>
+                        <p>
+                            <span>Validade:</span> {_validadecaoAssinatura}
+                        </p>
+                        <p>
+                            <span>Utilização:</span> {_utilizacaoAssinatura}
+                        </p>
+                        <p>
+                            <span>Taxa de Adesão:</span> {_isencaoAssinatura}
+                        </p>
+                        <p>
+                            <span>Arrependimento:</span> {_txtArrependimento}
+                        </p>
+                        <p>
+                            O inteiro teor do regulamento geral de utilização do seu Plano de Hospedagem, encontra-se
+                            disponível no link: <a target="_blank"
+                                href="https://www.viagensmontreal.com/regulamentos.html">https://www.viagensmontreal.com/regulamentos.html</a>
+                            . O Regulamento contém todas as informações necessárias para a plena utilização da sua
+                            Assinatura, sobretudo no que tange à:<br>
+                            direitos e deveres do Cliente; renovação automática; cancelamento; prazo de utilização da das
+                            diárias e; marcação das reservas.
+                        </p>
+                        <br>
+                        <p>
+                            Consulte nossos canais de Atendimento em <a href="https://www.viagensmontreal.com"> https://www.viagensmontreal.com</a>
+                        </p>
+                    </div>
+                
+                </lightning-accordion-section>
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </lightning-accordion>
             <hr>
             <div class="aceite">
@@ -301,6 +371,7 @@
 
 
                     <br>
+<<<<<<< HEAD
 
                     <div class="termos-paragrafo">
                         <p>
@@ -337,6 +408,10 @@
                     </div>
                 </div>
 
+=======
+                </div>
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </div>
             <div slot="footer" class="footer">
                 <lightning-button disabled={botaoFinalizarDesabilitado} variant="success" label="Concluir Assinatura"

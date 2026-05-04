@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Quando o Cliente deseja verificar algo relacionado a compra do plano.</description>
+    <label>Compra de planos e diárias</label>
+    <mlIntents>
+        <developerName>Andamento_da_aquisi_o</developerName>
+        <label>Andamento da aquisição</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>verificar a compra</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero saber se deu certo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>saber se minha compra deu certo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>eu fiz a compra pelo site</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>eu comprei no site</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <description>Quando o Cliente já possui um plano e deseja comprar mais diárias.</description>
+        <developerName>Comprar_mais_di_rias</developerName>
+        <label>Comprar mais diárias</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero comprar mais algumas diárias</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>já sou cliente e preciso de mais diárias</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso de mais diárias</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <description>Quando ainda não é Cliente Montreal e deseja comprar um dos nossos Planos.</description>
+        <developerName>Comprar_um_plano</developerName>
+        <label>Comprar um plano</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>comprar plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero ser clientea</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>comprar diárias</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero comprar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>comprar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Olá, gostaria de saber como funciona?</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Bom dia ! , vc pode me enviar os planos</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Como funciona ?</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Tenho interesse</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Gostaria de saber mais informações..</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

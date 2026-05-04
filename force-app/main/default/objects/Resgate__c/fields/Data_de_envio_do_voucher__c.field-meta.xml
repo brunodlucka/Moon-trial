@@ -6,7 +6,7 @@ Campo para armazenar a data e hora que o voucher da reserva foi enviado ao clien
     <externalId>false</externalId>
     <label>Data de envio do voucher</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>DateTime</type>
 </CustomField>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LocalizacaoCidadeApoio__c</fullName>
+    <description>14/08/2025 - Bruno D Lucka
+Retorna a localização da cidade de forma automatizada. Quando o tipo de registro é “Cidades”, o campo verifica se Nome_Padrao__c está preenchido e retorna seu valor. Caso esteja vazio, retorna o valor do campo Cidade_Omnibees__c</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    RecordType.DeveloperName = &quot;Cidades&quot;,
+    BLANKVALUE(Nome_padrao__c, Cidade_Omnibees__c),
+    NULL
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Para registros do tipo Cidades, primeiro retorna o valor de Nome Padrão; se estiver vazio, mostra automaticamente o valor de Cidade Omnibees.</inlineHelpText>
+    <label>Localização - Cidade Apoio</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

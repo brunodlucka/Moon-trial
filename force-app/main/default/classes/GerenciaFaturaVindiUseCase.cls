@@ -21,6 +21,10 @@ public class GerenciaFaturaVindiUseCase {
     private static final String FATURA_DTO_PENDENTE = 'Pendente';
     private static final String FATURA_DTO_PROCESSANDO = 'Processando';
     private static final String NOME_MODELO_BOLETO_UNICO = 'ModeloDoEmailDeBoletoUnico';
+<<<<<<< HEAD
+=======
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public String assuntoEmailBoleto = ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeBoletos();
     public String remetente = ConfiguracaoEmpresaUtils.obterRemetente();
 
@@ -57,8 +61,12 @@ public class GerenciaFaturaVindiUseCase {
             return new DetalhesFaturaDTO();
         }
 
+<<<<<<< HEAD
         String urlQuery = String.format('customer_id={0}', new List<String> { contratoPai.Conta__r.Id_Vindi__c });
         FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
+=======
+        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarPorCliente(contratoPai.Conta__r.Id_Vindi__c);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
 
@@ -119,6 +127,7 @@ public class GerenciaFaturaVindiUseCase {
         return consultarFaturas(contratoPai, false);
     }
 
+<<<<<<< HEAD
     public DetalhesFaturaDTO consultaFaturasPaginadasPeloIdDaConta(Id contaId, Date dataInicio, Date dataFim) {
         Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPorAccountIdTodosOsStatus(contaId);
 
@@ -135,6 +144,8 @@ public class GerenciaFaturaVindiUseCase {
         return detalhesFatura;
     }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public void enviarEmailBoleto(String idContratoPai, String urlBoleto, String codigoDeBarras) {
         Contrato_Pai__c contratoPai = contratoPaiRepo.obterPorId(idContratoPai);
         Account conta = accountRepo.obterPorId(contratoPai.Conta__c);
@@ -166,6 +177,7 @@ public class GerenciaFaturaVindiUseCase {
             codigoDeBarras
         });
     }
+
 
     public void salvarLogs () {
         this.faturaVindiCallout.salvarLogs();
@@ -199,10 +211,15 @@ public class GerenciaFaturaVindiUseCase {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
+<<<<<<< HEAD
                 fatura.dataEmissao = Datetime.valueOf(String.valueOf(bill.created_at).substringBefore('T')).format('dd/MM/yyyy');
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
                 fatura.url = bill?.url;
+=======
+                fatura.status = bill?.status;
+                fatura.statusClass = bill?.status;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 fatura.parcela = bill?.period?.cycle == null ? 'Fatura Avulsa' : bill?.period?.cycle;
                 fatura.id = bill?.id;
                 fatura.faturaPagaOuCancelada = bill.status == PAGO || bill.status == CANCELADO ? true : false;
@@ -214,14 +231,28 @@ public class GerenciaFaturaVindiUseCase {
                 fatura.dataVencimento = bill?.period?.billing_at?.date()?.format();
 
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
+<<<<<<< HEAD
                 
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
                     }else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
+=======
+                    DateTime dataVencimento = charge?.due_at;
+                    fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
+
+                    if (charge.status == PAGO) {
+                        fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
+                    } 
+                    else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         /* a Vindi não recomenda Reissue para cobranças em status processing, porém foi validado pelo PO */
                         fatura.idCobrancaAberta = charge?.id;
                         fatura.urlBoleto = charge?.print_url;
                         fatura.codigoDeBarras = charge?.last_transaction?.gateway_response_fields?.typable_barcode;
+<<<<<<< HEAD
+=======
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         fatura.formaPagamento = charge?.payment_method?.code;
                         DateTime dataVencimento = charge?.due_at;
                         fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
@@ -237,6 +268,21 @@ public class GerenciaFaturaVindiUseCase {
                         
                         if(!fatura.pagamentoEmBoleto && !fatura.faturaCancelada) {
                             fatura.permiteGerarBoletoPeloAtendente = true;
+                        }
+
+                        // se o cliente é debito e a data de emissão de boleto é inferior ou igual a data de vencimento daquela cobrança,
+                        // então a cobrança está em processamento bancário e deve-se exibir a mensagem de alerta para o atendente
+
+                        if(charge.isDebitoEmConta() && dataVencimento != null && dataVencimento.date() >= Date.today()) {
+                            fatura.cobrancaEmProcessamentoBancario = true;
+                        }
+                        
+                        if(!fatura.pagamentoEmBoleto && !fatura.faturaCancelada) {
+                            fatura.permiteGerarBoletoPeloAtendente = true;
+                        }
+                        
+                        if(dataVencimento != null && dataVencimento.date() <= Date.today()) {
+                            fatura.permiteGerarBoletoPeloCliente = true;
                         }
 
                         // se o cliente é debito e a data de emissão de boleto é inferior ou igual a data de vencimento daquela cobrança,
@@ -299,17 +345,26 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String dataPagamento {get; set;}
         @AuraEnabled public String valorParcela {get; set;}
+        @AuraEnabled public Decimal valorParcelaEmDecimal {get; set;}
         @AuraEnabled public String status {get {return status;} set{status = deParaStatus(value);}}
         @AuraEnabled public String statusClass {get {return statusClass;} set{statusClass = deParaStatusClass(value);}}
         @AuraEnabled public String parcela {get; set;}
         @AuraEnabled public String urlBoleto {get; set;}
+<<<<<<< HEAD
         @AuraEnabled public String url {get; set;}
         @AuraEnabled public String codigoDeBarras {get; set;}
+=======
+        @AuraEnabled public String codigoDeBarras {get; set;}
+        @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         @AuraEnabled public String formaPagamento {get; set;}
         @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
         @AuraEnabled public Boolean pagamentoEmBoleto {get; set;}
         @AuraEnabled public Boolean faturaCancelada {get; set;}
+<<<<<<< HEAD
         @AuraEnabled public Boolean faturaPagaOuCancelada {get; set;}
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         @AuraEnabled public Boolean permiteGerarBoletoPeloAtendente {get; set;}
         @AuraEnabled public Boolean permiteGerarBoletoPeloCliente {get; set;}
         @AuraEnabled public Boolean cobrancaEmProcessamentoBancario {get; set;}
@@ -321,6 +376,10 @@ public class GerenciaFaturaVindiUseCase {
             'processing' => 'Processando',
             'fraud_review' => 'Em revisão de fraude'
         };
+<<<<<<< HEAD
+=======
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Map<String, String> statusClassMap = new Map<String,String>
         {
             'paid' => 'pagaStatusClass',
@@ -343,6 +402,7 @@ public class GerenciaFaturaVindiUseCase {
                 produto.nomeProduto = billItem?.product?.name == SALDO_MIGRADO ? COMPLEMENTO : billItem?.product?.name;
                 produto.valorProduto = setValorProduto(billItem?.amount);
                 produto.valorProdutoEmDecimal = Decimal.valueOf(billItem?.amount);
+<<<<<<< HEAD
                 produto.numeroAssinatura = nomeAssinaturaMap.get(billItem?.product_item?.id);
                 String producItemId = billItem?.product_item?.id;
                 String cicloAtual = String.valueOf(productItemCicloAtualMap.get(producItemId));
@@ -355,6 +415,8 @@ public class GerenciaFaturaVindiUseCase {
                         productItemCicloAtualMap.put(producItemId, productItemCicloAtualMap.get(producItemId)-1);
                     }
                 }
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
                 if (billItem.quantity > '0' && billItem.product.name != PRODUTO_TAXA_ADESAO) {
                     produto.quantidadeProduto = billItem?.quantity;

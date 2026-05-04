@@ -6,6 +6,7 @@
         <publicGroups>
             <publicGroup>Grupo_Canal_de_Atendimento</publicGroup>
         </publicGroups>
+<<<<<<< HEAD
         <users>
             <user>alivan.silva@viagensmontreal.com</user>
             <user>ana.silva@viagensmontreal.com</user>
@@ -20,5 +21,11 @@
     <queueRoutingConfig>Roteamento_do_Chat</queueRoutingConfig>
     <queueSobject>
         <sobjectType>MessagingSession</sobjectType>
+=======
+    </queueMembers>
+    <queueRoutingConfig>Roteamento_do_Chat</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </queueSobject>
 </Queue>

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "b06830fc-bda1-473e-b3fe-543a37e11730",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "0bbff8b8-0266-4559-8958-a2c966d863de",
+  "label" : "Obrigado Pelo Contato",
+  "pageAccess" : "Public",
+  "routeType" : "custom-obrigado-pelo-contato",
+  "type" : "route",
+  "urlPrefix" : "obrigado-pelo-contato"
+}

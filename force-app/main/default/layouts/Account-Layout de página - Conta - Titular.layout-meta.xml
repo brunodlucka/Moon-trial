@@ -6,12 +6,21 @@
     <excludeButtons>CreateAccountChannel</excludeButtons>
     <excludeButtons>CreateCallList</excludeButtons>
     <excludeButtons>CreateSurveyInvitation</excludeButtons>
+<<<<<<< HEAD
     <excludeButtons>DataDotComCompanyHierarchy</excludeButtons>
+=======
+    <excludeButtons>DataDotComAccountInsights</excludeButtons>
+    <excludeButtons>DataDotComClean</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>Delete</excludeButtons>
     <excludeButtons>DisableCustomerPortalAccount</excludeButtons>
     <excludeButtons>DisablePartnerPortalAccount</excludeButtons>
     <excludeButtons>IncludeOffline</excludeButtons>
     <excludeButtons>IsotopeSubscription</excludeButtons>
+<<<<<<< HEAD
+=======
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>PartnerScorecard</excludeButtons>
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
@@ -24,12 +33,16 @@
         <detailHeading>false</detailHeading>
         <editHeading>false</editHeading>
         <label>Account Information</label>
+<<<<<<< HEAD
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>IDSAPFornecedor__c</field>
             </layoutItems>
         </layoutColumns>
+=======
+        <layoutColumns/>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <layoutColumns/>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
@@ -119,7 +132,11 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
+<<<<<<< HEAD
         <fields>Vigencia__c</fields>
+=======
+        <fields>Status__c</fields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
         <fields>Valor_Mensal_da_Assinatura__c</fields>

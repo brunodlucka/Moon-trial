@@ -2,12 +2,18 @@
 public class TokenOrgTest {
 
     private static final String OBTER_TOKEN_ORG = 'ObterTokenOrg';
+<<<<<<< HEAD
     private static final String INTROSPECTAR_TOKEN_ORG = 'IntrospectarTokenOrg';
 
     @TestSetup
     public static void criarDados() {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
+=======
+
+    @TestSetup
+    public static void criarDados() {
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Request_Parameters__c request = new Request_Parameters__c ();
         request.Name = OBTER_TOKEN_ORG;
         request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
@@ -17,6 +23,7 @@ public class TokenOrgTest {
         request.Client_Secret__c = 'secret';
         request.Username__c = 'username';
         request.Password__c = 'password';
+<<<<<<< HEAD
         requests.add(request);
 
         request = new Request_Parameters__c ();
@@ -29,6 +36,10 @@ public class TokenOrgTest {
         requests.add(request);
 
         insert requests;
+=======
+
+        insert request;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     @isTest
@@ -43,6 +54,7 @@ public class TokenOrgTest {
 
         Assert.isNotNull(token);
     }
+<<<<<<< HEAD
 
     @isTest
     public static void introspectTokenTest() {
@@ -73,4 +85,6 @@ public class TokenOrgTest {
         Assert.isNotNull(introspectToken.token);
         Assert.isNotNull(introspectToken.obterDataHoraValidadeToken());
     }
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 }

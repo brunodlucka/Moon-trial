@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Gest_o_de_Atendimento_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Fila Aprovação desconto retenção</label>
+    <queue>Fila_Aprovacao_desconto_retencao</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

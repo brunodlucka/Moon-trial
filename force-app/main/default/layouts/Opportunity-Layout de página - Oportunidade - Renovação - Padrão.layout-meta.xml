@@ -9,6 +9,10 @@
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>Share</excludeButtons>
     <excludeButtons>StartOutboundConversation</excludeButtons>
+<<<<<<< HEAD
+=======
+    <excludeButtons>Submit</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <layoutSections>
         <customLabel>false</customLabel>
         <detailHeading>true</detailHeading>
@@ -70,6 +74,7 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
+<<<<<<< HEAD
         <label>Informações de cobrança</label>
         <layoutColumns>
             <layoutItems>
@@ -97,6 +102,8 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <label>Informações de insucesso</label>
         <layoutColumns>
             <layoutItems>
@@ -193,6 +200,12 @@
         <fields>Actor</fields>
         <relatedList>RelatedProcessHistoryList</relatedList>
     </relatedLists>
+<<<<<<< HEAD
+=======
+    <relatedLists>
+        <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <relatedObjects>AccountId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
@@ -200,7 +213,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000000EbYp</masterLabel>
+=======
+        <masterLabel>00h87000000MyKm</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

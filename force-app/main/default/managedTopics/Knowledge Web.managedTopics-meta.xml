@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ManagedTopics xmlns="http://soap.sforce.com/2006/04/metadata">
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Administração Knowledge</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Administração Knowledge</name>
+        <parentName></parentName>
+        <position>9</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Administração Sistema</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Administração Sistema</name>
+        <parentName></parentName>
+        <position>7</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Atendente</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Atendente</name>
+        <parentName></parentName>
+        <position>2</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Cobrança</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Cobrança</name>
+        <parentName></parentName>
+        <position>4</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Financeiro</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Financeiro</name>
+        <parentName></parentName>
+        <position>3</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Gestor</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Gestor</name>
+        <parentName></parentName>
+        <position>6</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Hotelaria</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Hotelaria</name>
+        <parentName></parentName>
+        <position>5</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Jornada Vendedor</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Jornada Vendedor</name>
+        <parentName></parentName>
+        <position>1</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Featured:Monitoria de atendimento</fullName>
+        <managedTopicType>Featured</managedTopicType>
+        <name>Monitoria de atendimento</name>
+        <parentName></parentName>
+        <position>8</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Administração Knowledge</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Administração Knowledge</name>
+        <parentName></parentName>
+        <position>9</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Administração Sistema</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Administração Sistema</name>
+        <parentName></parentName>
+        <position>7</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Atendente</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Atendente</name>
+        <parentName></parentName>
+        <position>2</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Cobrança</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Cobrança</name>
+        <parentName></parentName>
+        <position>4</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Financeiro</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Financeiro</name>
+        <parentName></parentName>
+        <position>3</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Gestor</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Gestor</name>
+        <parentName></parentName>
+        <position>6</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Hotelaria</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Hotelaria</name>
+        <parentName></parentName>
+        <position>5</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Jornada Vendedor</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Jornada Vendedor</name>
+        <parentName></parentName>
+        <position>1</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+    <managedTopic>
+        <fullName>Knowledge Web.Navigational:Monitoria de atendimento</fullName>
+        <managedTopicType>Navigational</managedTopicType>
+        <name>Monitoria de atendimento</name>
+        <parentName></parentName>
+        <position>8</position>
+        <topicDescription> </topicDescription>
+    </managedTopic>
+</ManagedTopics>

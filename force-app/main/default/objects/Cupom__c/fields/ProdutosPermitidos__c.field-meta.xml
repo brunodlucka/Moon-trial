@@ -48,12 +48,30 @@
                 <label>Taxa de Adesão</label>
             </value>
             <value>
+<<<<<<< HEAD
+=======
+                <fullName>Black Duplo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Black Duplo</label>
+            </value>
+            <value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fullName>Black Família</fullName>
                 <default>false</default>
                 <isActive>false</isActive>
                 <label>Black Família</label>
             </value>
             <value>
+<<<<<<< HEAD
+=======
+                <fullName>Premium Duplo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Premium Duplo</label>
+            </value>
+            <value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fullName>Premium Família</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

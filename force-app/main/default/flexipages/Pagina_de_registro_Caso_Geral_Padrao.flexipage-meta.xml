@@ -237,12 +237,15 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+<<<<<<< HEAD
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Delete</value>
                         </valueListItems>
                         <valueListItems>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                             <value>Case.RevisarMultaNoShow</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
@@ -373,6 +376,7 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+<<<<<<< HEAD
                             <value>Case.AbaterFaturas</value>
                             <visibilityRule>
                                 <criteria>
@@ -382,6 +386,29 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+=======
+                            <value>Case.SolicitarVoucher</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.Categoria__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Campanhas</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Edit</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Delete</value>
+                        </valueListItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -455,11 +482,23 @@
                 <fieldItem>Record.Tema__c</fieldItem>
                 <identifier>RecordTema_cField</identifier>
                 <visibilityRule>
+<<<<<<< HEAD
+=======
+                    <booleanFilter>1 AND 2</booleanFilter>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <criteria>
                         <leftValue>{!Record.Categoria__c}</leftValue>
                         <operator>NE</operator>
                         <rightValue>Fideliza</rightValue>
                     </criteria>
+<<<<<<< HEAD
+=======
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>NE</operator>
+                        <rightValue>Campanhas</rightValue>
+                    </criteria>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </visibilityRule>
             </fieldInstance>
         </itemInstances>
@@ -484,6 +523,26 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+<<<<<<< HEAD
+=======
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TemaCampanhas__c</fieldItem>
+                <identifier>RecordTemaCampanhas_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Campanhas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Assunto__c</fieldItem>
@@ -598,6 +657,71 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+<<<<<<< HEAD
+=======
+                <fieldItem>Record.Campanha__c</fieldItem>
+                <identifier>RecordCampanha_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-834c86ad-cd78-46e1-aee8-6db079690785</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.BonificacaoAprovada__c</fieldItem>
+                <identifier>RecordBonificacaoAprovada_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valor__c</fieldItem>
+                <identifier>RecordValor_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-66757712-4e58-428b-b736-8b754289f987</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-834c86ad-cd78-46e1-aee8-6db079690785</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column21</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-66757712-4e58-428b-b736-8b754289f987</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column22</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-2ea73faf-aea5-465b-8a16-2dbc967849c8</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fieldItem>Record.Resgate__c</fieldItem>
                 <identifier>RecordResgate_cField</identifier>
             </fieldInstance>
@@ -704,8 +828,13 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+<<<<<<< HEAD
                 <fieldItem>Record.ValorAprovacaoGestor__c</fieldItem>
                 <identifier>RecordValorAprovacaoGestor_cField</identifier>
+=======
+                <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
+                <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -724,6 +853,7 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+<<<<<<< HEAD
                 <fieldItem>Record.QuantidadeDeAtivosReserva__c</fieldItem>
                 <identifier>RecordQuantidadeDeAtivosReserva_cField</identifier>
             </fieldInstance>
@@ -734,6 +864,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fieldItem>Record.PerdaoNoShowAprovado__c</fieldItem>
                 <identifier>RecordPerdaoNoShowAprovado_cField</identifier>
             </fieldInstance>
@@ -1516,6 +1648,34 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
+<<<<<<< HEAD
+=======
+                    <value>Facet-2ea73faf-aea5-465b-8a16-2dbc967849c8</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações sobre campanhas</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection11</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Categoria__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Campanhas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <value>Facet-a35a423e-cd9e-480d-8726-fc62a20f6786</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
@@ -1910,10 +2070,13 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+<<<<<<< HEAD
                     <name>label</name>
                     <value>Tabs</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <name>tabs</name>
                     <value>Facet-e4c9993c-860c-4b6d-b53a-f9513da9e67b</value>
                 </componentInstanceProperties>

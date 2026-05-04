@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+<<<<<<< HEAD
+=======
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <description>Marcação do campo Toggle como verdadeiro. Quando esse campo é marcado, a regra de validação VR01_OPP_ImpedirCriacaoDoRegistro é acionada, impedindo a criação do registro.</description>
         <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
@@ -147,6 +151,16 @@
                     <stringValue>Upgrade de Plano</stringValue>
                 </rightValue>
             </conditions>
+<<<<<<< HEAD
+=======
+            <conditions>
+                <leftValueReference>OportunidadeBonificacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <connector>
                 <targetReference>atribuicao_Alterar_valor_do_toggle_Nao_site</targetReference>
             </connector>
@@ -376,7 +390,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>16/10/2024 - Heitor Bresola
+=======
+    <description>06/04/2026- Matheus Galvão
+Deixa as Oportunidades de Bonificação de Diárias passarem [US 10975].
+
+16/10/2024 - Heitor Bresola
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Inclusão da decisão para verificar a dvisão do propríetário da oportunidade. 
 
 
@@ -427,6 +448,14 @@ CASE(TEXT({!$Record.Account.Type}),
         <dataType>Boolean</dataType>
         <expression>IF({!$Record.Toggle__c}=TRUE, FALSE, TRUE)</expression>
     </formulas>
+<<<<<<< HEAD
+=======
+    <formulas>
+        <name>OportunidadeBonificacao</name>
+        <dataType>Boolean</dataType>
+        <expression>CONTAINS({!$Record.Name}, &apos;Bonificação&apos;)</expression>
+    </formulas>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <interviewLabel>Oportunidade - Flow - Antes Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Flow - Antes Criar e Atualizar</label>
     <processMetadataValues>

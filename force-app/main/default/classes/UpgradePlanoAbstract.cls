@@ -136,8 +136,13 @@ global abstract class UpgradePlanoAbstract {
             SBQQ__Number__c = 2,
             SBQQ__Product__c = this.assinaturaAtual.SBQQ__Product__c,
             SBQQ__Quantity__c = this.parametros.diariasRestantesContratadasDoPlanoAtual,
+<<<<<<< HEAD
             SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__ListPrice__c,
             SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__NetPrice__c,
+=======
+            SBQQ__ListPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__ListPrice__c,
+            SBQQ__NetPrice__c = this.assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__NetPrice__c,
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             SBQQ__Quote__c = this.cotacaoUpgrade.Id,
             IdVindiItemAssinatura__c = this.assinaturaAtual.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
             DocEntry__c = this.assinaturaAtual.SBQQ__QuoteLine__r.DocEntry__c,

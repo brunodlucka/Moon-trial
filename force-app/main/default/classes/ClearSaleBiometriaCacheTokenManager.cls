@@ -1,5 +1,9 @@
 public class ClearSaleBiometriaCacheTokenManager {
     public static final String CACHE_KEY = 'apiTokenBio';
+<<<<<<< HEAD
+=======
+    Log log;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
     public static String getValidToken(Log log) {
 

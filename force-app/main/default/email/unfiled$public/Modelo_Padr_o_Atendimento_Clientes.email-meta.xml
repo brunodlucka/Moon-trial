@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Modelo padrão para envio de comunicações para o cliente.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Modelo Padrão - Atendimento Clientes</name>
+    <style>freeForm</style>
+    <subject>Central de atendimento Montreal Viagens</subject>
+    <textOnly>Protocolo: {!Case.Protocolo__c}
+Assunto: {!Case.Assunto__c}
+
+Olá {!Contact.FirstName}, me chamo {!Case.OwnerFirstName} e faço parte da Montreal Viagens.
+
+
+
+Sempre que precisar estaremos à disposição para outros esclarecimentos através do Chat, no 0800 610 3311, de segunda a sexta das 9h às 18h ou através do WhatsApp no número (61) 99686-3311.
+
+Até logo,
+Montreal Viagens.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

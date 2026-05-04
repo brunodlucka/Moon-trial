@@ -8,7 +8,10 @@
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
+<<<<<<< HEAD
     <testClassName>AtualizarAtivosEmRenovacaoUseCaseTest</testClassName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <testClassName>AtualizarDadosClienteUseCaseTest</testClassName>
     <testClassName>AtualizarDiaVencimentoVindiUseCaseTest</testClassName>
     <testClassName>AtualizarHospedesUseCaseTest</testClassName>
@@ -41,6 +44,10 @@
     <testClassName>EfetuarCongelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarDescontoRetencaoUseCaseTest</testClassName>
     <testClassName>EfetuarProcessosAdesaoAssinaturaTest</testClassName>
+<<<<<<< HEAD
+=======
+    <testClassName>EfetuarProcessosContratoCriadoUCTest</testClassName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <testClassName>EfetuarProcessosContratoUpdateUCTest</testClassName>
     <testClassName>EfetuarProcessosResgateCancelUseCaseTest</testClassName>
     <testClassName>EfetuarReducaoAssinaturaUseCaseTest</testClassName>
@@ -53,6 +60,10 @@
     <testClassName>EnvioDadosDebitoContaVindiUseCaseTest</testClassName>
     <testClassName>EnvioDeBoletosUseCaseTest</testClassName>
     <testClassName>ExtratoDiariasUseCaseTest</testClassName>
+<<<<<<< HEAD
+=======
+    <testClassName>FaturaCanceladaTaxaVerificUseCaseTest</testClassName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <testClassName>FaturaVindiConversaoUseCaseTest</testClassName>
     <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
@@ -64,6 +75,10 @@
     <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
+<<<<<<< HEAD
+=======
+    <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
@@ -88,7 +103,10 @@
     <testClassName>WebHookFaturaEmitidaUseCaseTest</testClassName>
     <testClassName>WebHookFaturaPagaUseCaseTest</testClassName>
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
+<<<<<<< HEAD
     <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
     <testClassName>EfetuarProcessosContratoCriadoUCTest</testClassName>
     <testClassName>FaturaCanceladaTaxaVerificUseCaseTest</testClassName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </ApexTestSuite>

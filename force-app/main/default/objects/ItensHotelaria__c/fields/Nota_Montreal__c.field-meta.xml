@@ -8,7 +8,11 @@
     <label>Nota Montreal</label>
     <precision>18</precision>
     <required>false</required>
+<<<<<<< HEAD
     <scale>0</scale>
+=======
+    <scale>1</scale>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Number</type>

@@ -4,11 +4,19 @@
         <name>envioPesquisaNPS</name>
         <label>envioPesquisaNPS</label>
         <locationX>50</locationX>
+<<<<<<< HEAD
         <locationY>575</locationY>
         <actionName>LiveChatTranscript.Email_para_envio_de_pesquisa_NPS_Chat</actionName>
         <actionType>emailAlert</actionType>
         <connector>
             <targetReference>atualizaTranscricao</targetReference>
+=======
+        <locationY>815</locationY>
+        <actionName>LiveChatTranscript.Email_para_envio_de_pesquisa_NPS_Chat</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>atualizaRegistroAtendimento</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
@@ -19,6 +27,7 @@
         </inputParameters>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
+<<<<<<< HEAD
     <decisions>
         <name>verificaEmail</name>
         <label>verificaEmail</label>
@@ -37,6 +46,27 @@
             </conditions>
             <conditions>
                 <leftValueReference>$Record.Account.Email__c</leftValueReference>
+=======
+    <constants>
+        <name>idUsuarioAutomatico</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>0054x000004Og8PAAS</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description>Verificar E-mail</description>
+        <name>Verificar_E_mail</name>
+        <label>Verificar E-mail</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <defaultConnectorLabel>E-mail não preenchido</defaultConnectorLabel>
+        <rules>
+            <name>E_mail_preenchido</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>encontraContato.Email</leftValueReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -48,6 +78,7 @@
             <label>E-mail preenchido</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>15/10/2022 -  Vitor Nishida
 Fluxo para envio da pesquisa NPS quando é realizado um atendimento humano iniciado pelo chat</description>
     <environments>Default</environments>
@@ -55,6 +86,16 @@ Fluxo para envio da pesquisa NPS quando é realizado um atendimento humano inici
         <name>dataHoje</name>
         <dataType>Date</dataType>
         <expression>TODAY()</expression>
+=======
+    <description>Vitor - 13/10/2022 
+Fluxo para envio do e-mail com a pesquisa de satisfação NPS</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>dataHoje</description>
+        <name>dataHoje</name>
+        <dataType>Date</dataType>
+        <expression>NOW()</expression>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </formulas>
     <interviewLabel>Transcrição de chat - Flow - Envio Pesquisa NPS {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Transcrição de chat - Flow - Envio Pesquisa NPS</label>
@@ -78,12 +119,18 @@ Fluxo para envio da pesquisa NPS quando é realizado um atendimento humano inici
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+<<<<<<< HEAD
         <name>encontrarTranscricao</name>
         <label>encontrarTranscricao</label>
+=======
+        <name>EncontraAtendimento</name>
+        <label>EncontraAtendimento</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationX>182</locationX>
         <locationY>335</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
+<<<<<<< HEAD
             <targetReference>verificaEmail</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
@@ -126,6 +173,9 @@ Fluxo para envio da pesquisa NPS quando é realizado um atendimento humano inici
         <locationY>0</locationY>
         <connector>
             <targetReference>encontrarTranscricao</targetReference>
+=======
+            <targetReference>encontrarConta</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -142,17 +192,130 @@ Fluxo para envio da pesquisa NPS quando é realizado um atendimento humano inici
                 <booleanValue>true</booleanValue>
             </value>
         </filters>
+<<<<<<< HEAD
+=======
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>LiveChatTranscript</object>
+        <sortField>Id</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>encontraContato</name>
+        <label>encontraContato</label>
+        <locationX>182</locationX>
+        <locationY>575</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Verificar_E_mail</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <sortField>Id</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Encontrar dados da conta atendida</description>
+        <name>encontrarConta</name>
+        <label>encontrarConta</label>
+        <locationX>182</locationX>
+        <locationY>455</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>encontraContato</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <sortField>Id</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>atualizaRegistroAtendimento</name>
+        <label>atualizaRegistroAtendimento</label>
+        <locationX>50</locationX>
+        <locationY>935</locationY>
+        <inputAssignments>
+            <field>Data_de_Envio_NPS__c</field>
+            <value>
+                <elementReference>dataHoje</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>EncontraAtendimento</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OwnerId</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>0054x000004Og8PAAS</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <object>LiveChatTranscript</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
     <variables>
+<<<<<<< HEAD
         <name>idTranscricao</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+=======
+        <name>idConta</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>idTranscricao</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <objectType>LiveChatTranscript</objectType>
     </variables>
 </Flow>

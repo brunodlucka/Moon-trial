@@ -7,7 +7,7 @@
     <inlineHelpText>Método de cálculo do preço da assinatura. Um valor em branco indica que o item de linha não é um produto de assinatura.</inlineHelpText>
     <label>Subscription Pricing</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

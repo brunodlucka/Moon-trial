@@ -5,6 +5,20 @@
     <description>Tipo de registro utilizado para vincular resgates de crédito que irão consumir saldo da carta para aplicação de descontos na assinatura</description>
     <label>Consumo de crédito</label>
     <picklistValues>
+<<<<<<< HEAD
+=======
+        <picklist>MotivoPerdaoNoShow__c</picklist>
+        <values>
+            <fullName>Autorizado pelo gestor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Autorizado pelo hotel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <picklist>Status__c</picklist>
         <values>
             <fullName>Aguardando pagamento</fullName>

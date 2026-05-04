@@ -168,7 +168,12 @@ public class QuoteLineRepository extends AbstractRepository {
                     TransNum_Parcela_Unica_Diaria_Utilizada__c,
                     DocNum__c,
                     TransNum__c,
-                    SBQQ__PricebookEntryId__c
+                    SBQQ__PricebookEntryId__c,
+                    AssinaturaDeOrigem__c,
+                    AssinaturaDeOrigem__r.SBQQ__ListPrice__c,
+                    AssinaturaDeOrigem__r.SBQQ__NetPrice__c,
+                    AssinaturaDeOrigem__r.SBQQ__StartDate__c,
+                    AssinaturaDeOrigem__r.SBQQ__EndDate__c
             FROM SBQQ__QuoteLine__c
             WHERE Id IN: quoteLineIds];
     }
@@ -195,6 +200,28 @@ public class QuoteLineRepository extends AbstractRepository {
                        SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c
             FROM SBQQ__QuoteLine__c
             WHERE IdVindiItemAssinatura__c IN :idVindiItemAssinatura AND DocEntry__c != null];
+<<<<<<< HEAD
 
+=======
+    }
+
+    public List<SBQQ__QuoteLine__c> obterQuoteLinesParaPreencherIdDesconto(){
+        return [
+            SELECT Id,
+                   IdVindiItemAssinatura__c,
+                   IdVindiItemAssinaturaDesconto__c,
+                   SBQQ__Discount__c,
+                   CiclosDePagamento__c,
+                   SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c
+            FROM SBQQ__QuoteLine__c
+            WHERE IdVindiItemAssinaturaDesconto__c = null
+              AND IdVindiItemAssinatura__c != null
+              AND SBQQ__Discount__c > 0
+              AND (CiclosDePagamento__c = 1 OR  SBQQ__Quote__r.SBQQ__Opportunity2__r.Recorrencia__c LIKE '%anual%')
+              AND SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c != null
+              AND 
+              CreatedDate = LAST_N_DAYS:30 
+        ];
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 }

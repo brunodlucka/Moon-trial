@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+<<<<<<< HEAD
+=======
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>Submit</excludeButtons>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -34,6 +38,13 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
+<<<<<<< HEAD
+=======
+                <behavior>Edit</behavior>
+                <field>Classificacao__c</field>
+            </layoutItems>
+            <layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <behavior>Readonly</behavior>
                 <field>OwnerId</field>
             </layoutItems>

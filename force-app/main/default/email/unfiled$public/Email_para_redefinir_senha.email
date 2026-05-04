@@ -6,4 +6,8 @@
             style=""><font face="arial">Obrigado,</font></div><div style=""><font face="arial">{!Organization.Name}</font></div>]]>
         </td>
     </tr>
+<<<<<<< HEAD
 </table>
+=======
+</table>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

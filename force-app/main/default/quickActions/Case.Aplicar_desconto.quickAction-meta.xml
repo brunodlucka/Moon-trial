@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>27/10/2022 Eduardo Murakami - Aplicar desconto de retenção.</description>
+    <flowDefinition>Caso_Aplicacao_de_desconto_de_retencao</flowDefinition>
+    <label>Aplicar desconto</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

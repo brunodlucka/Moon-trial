@@ -15,8 +15,11 @@ public class VindiUtils {
 
     public static final string CARTAO_CREDITO_CODE = 'credit_card';
     public static final string BOLETO_CODE = 'bank_slip';
+<<<<<<< HEAD
     public static final String PIX_CODE = 'pix';
     public static final String CASH_CODE = 'cash';
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
     public static final string PaymentTypeBankDebit ='PaymentMethod::BankDebit';
     public static final string PaymentTypeCreditCard ='PaymentMethod::CreditCard';

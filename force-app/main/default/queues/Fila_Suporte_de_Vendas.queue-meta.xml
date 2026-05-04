@@ -6,7 +6,11 @@
         <users>
             <user>anderson.costa@viagensmontreal.com</user>
             <user>bruno.freitas@viagensmontreal.com</user>
+<<<<<<< HEAD
             <user>heitor.bresola@viagensmontreal.com</user>
+=======
+            <user>heitor.bresola@viagensmontreal.com.prod</user>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </users>
     </queueMembers>
     <queueRoutingConfig>Roteamento_Casos</queueRoutingConfig>

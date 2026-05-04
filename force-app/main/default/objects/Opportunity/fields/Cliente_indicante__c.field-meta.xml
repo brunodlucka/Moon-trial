@@ -11,7 +11,11 @@ Campo criado para cadastro de cliente indicante.</description>
     <relationshipName>Oportunidades</relationshipName>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
+<<<<<<< HEAD
     <trackHistory>true</trackHistory>
+=======
+    <trackHistory>false</trackHistory>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
 </CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>10/03/2022
+Utilizado no processo de ganho de oportunidade via webhook quando a taxa de verificação é paga.</description>
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://montrealviagens.lightning.force.com</url>
+</RemoteSiteSetting>

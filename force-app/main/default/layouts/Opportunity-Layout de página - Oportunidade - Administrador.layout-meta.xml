@@ -9,6 +9,10 @@
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>Share</excludeButtons>
     <excludeButtons>StartOutboundConversation</excludeButtons>
+<<<<<<< HEAD
+=======
+    <excludeButtons>Submit</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <layoutSections>
         <customLabel>false</customLabel>
         <detailHeading>true</detailHeading>
@@ -101,7 +105,11 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+<<<<<<< HEAD
                 <field>Recorrencia__c</field>
+=======
+                <field>SBQQ__Contracted__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -111,7 +119,11 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
+<<<<<<< HEAD
                 <field>Parcelamento__c</field>
+=======
+                <field>Ganhar_Opt_Cartao_Credito_via_Aprovacao__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -204,7 +216,11 @@
                 <field>ClearSale_Localidade__c</field>
             </layoutItems>
         </layoutColumns>
+<<<<<<< HEAD
         <style>TwoColumnsTopToBottom</style>
+=======
+        <style>TwoColumnsLeftToRight</style>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </layoutSections>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -272,17 +288,29 @@
             <sortOrder>3</sortOrder>
         </platformActionListItems>
         <platformActionListItems>
+<<<<<<< HEAD
             <actionName>NewEvent</actionName>
+=======
+            <actionName>SDOC__SendEmail</actionName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <actionType>QuickAction</actionType>
             <sortOrder>4</sortOrder>
         </platformActionListItems>
         <platformActionListItems>
+<<<<<<< HEAD
             <actionName>NewTask</actionName>
+=======
+            <actionName>NewEvent</actionName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <actionType>QuickAction</actionType>
             <sortOrder>5</sortOrder>
         </platformActionListItems>
         <platformActionListItems>
+<<<<<<< HEAD
             <actionName>SDOC__SendEmail</actionName>
+=======
+            <actionName>NewTask</actionName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <actionType>QuickAction</actionType>
             <sortOrder>6</sortOrder>
         </platformActionListItems>
@@ -356,6 +384,12 @@
         <fields>Comments</fields>
         <relatedList>RelatedProcessHistoryList</relatedList>
     </relatedLists>
+<<<<<<< HEAD
+=======
+    <relatedLists>
+        <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <relatedObjects>AccountId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>true</showHighlightsPanel>
@@ -363,7 +397,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000000EfMJ</masterLabel>
+=======
+        <masterLabel>00h87000000MyKk</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

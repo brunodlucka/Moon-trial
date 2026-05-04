@@ -3,7 +3,10 @@
     <fullName>DocumentoComprobatorio__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Indica se o cupom tem exigência de documentação comprobatória de vínculo com o convenio em questão.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <inlineHelpText>Marque para informar se o cupom tem exigência de documentação comprobatória de vínculo com o convenio em questão.</inlineHelpText>
     <label>Documento comprobatório</label>
     <trackHistory>false</trackHistory>

@@ -41,11 +41,14 @@ public class AssinaturaParaRenovacaoControllerTest {
         linhaCotacaoProdutoAtual.SBQQ__DefaultSubscriptionTerm__c = 12;
         insert linhaCotacaoProdutoAtual;
 
+<<<<<<< HEAD
         SBQQ__Subscription__c assinaturaFutura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
         assinaturaFutura.SBQQ__RenewalQuantity__c = 0;
         assinaturaFutura.Status__c = SubscriptionPickListsValues.FUTURA;
         insert assinaturaFutura;
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linhaCotacaoProdutoAtual);
         assinaturaAtual.SBQQ__RenewalQuantity__c = RENEW_QUANTITY_7;
         assinaturaAtual.AssinaturaFutura__c = assinaturaFutura.Id;
@@ -199,9 +202,13 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__RenewalQuantity__c,
                 		SBQQ__Contract__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+<<<<<<< HEAD
                         SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
                         AssinaturaFutura__c,
                         AssinaturaVigente__c
+=======
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c = 7 LIMIT 1];
     }
 
@@ -232,10 +239,15 @@ public class AssinaturaParaRenovacaoControllerTest {
                         SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__RenewalQuantity__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+<<<<<<< HEAD
                         SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c,
                         AssinaturaFutura__c,
                         AssinaturaVigente__c
                 FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 AND Status__c != :SubscriptionPickListsValues.FUTURA LIMIT 1];
+=======
+                        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
+                FROM SBQQ__Subscription__c WHERE SBQQ__RenewalQuantity__c != 7 LIMIT 1];
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
 }

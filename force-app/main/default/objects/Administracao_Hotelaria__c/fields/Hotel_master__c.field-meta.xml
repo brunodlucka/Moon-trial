@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hotel_master__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>01/04/2025 Heitor Bresola 
+Campo utilizado para identificar o hotel principal (master), permitindo agrupar diferentes registros do mesmo hotel quando houver alterações de CNPJ ou recriações necessárias para integração [US 11314]</description>
+    <externalId>false</externalId>
+    <label>Hotel master</label>
+    <referenceTo>Administracao_Hotelaria__c</referenceTo>
+    <relationshipLabel>Administração Hotelaria (Hotel master)</relationshipLabel>
+    <relationshipName>AdministracaoHotelaria</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

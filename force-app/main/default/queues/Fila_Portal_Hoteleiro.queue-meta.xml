@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Fila Portal Hoteleiro</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Grupo_Portal_Hoteleiro</publicGroup>
+        </publicGroups>
+        <users>
+            <user>deloitte@montrealviagens.com</user>
+            <user>glaucia.alves@viagensmontreal.com</user>
+            <user>samanta.oliveira@viagensmontreal.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Roteamento_Casos</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

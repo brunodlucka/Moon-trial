@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>24/11/2021 - Fernando
+Site remoto para liberação de consultas na API do Serasa</description>
+    <disableProtocolSecurity>false</disableProtocolSecurity>
+    <isActive>true</isActive>
+    <url>https://sitenet43.serasa.com.br</url>
+</RemoteSiteSetting>

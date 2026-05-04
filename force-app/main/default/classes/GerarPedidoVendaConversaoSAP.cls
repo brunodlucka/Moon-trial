@@ -1,7 +1,10 @@
 public class GerarPedidoVendaConversaoSAP extends GerarPedidoSAPAbstract {
+<<<<<<< HEAD
 
     Map<Id, List<Asset>> mapAtivosPV = new Map<Id, List<Asset>>();
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public GerarPedidoVendaConversaoSAP(List<Resgate__c> resgates) {
         super(resgates);
     }
@@ -32,6 +35,7 @@ public class GerarPedidoVendaConversaoSAP extends GerarPedidoSAPAbstract {
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+<<<<<<< HEAD
 
         String docEntryPV;
         Boolean ocorreuFalhaPV = false;
@@ -80,6 +84,32 @@ public class GerarPedidoVendaConversaoSAP extends GerarPedidoSAPAbstract {
             }
 
             if (!ativosPV.isEmpty()) mapAtivosPV.put(subId, ativosPV);
+=======
+        List<Asset> diariasUtilizadas = this.diariasUtilizadasPorResgateMap.get(resgate.Id);
+        Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
+        Set<Id> assinaturaIdsPV = obterAssinaturaIdsParaGerarPV(diariasUtilizadas);
+        
+        for (Id assinaturaId : assinaturaIdsPV) {
+            SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
+            Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
+            List<Asset> diariasUtilizadasDaAssinatura = diariasUtilizadasPorAssinaturaMap.get(assinaturaId);
+
+            PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaConversao(assinatura, totalDiarias, resgate));
+
+            this.log.setResgateId(resgate.Id);
+
+            System.debug('Resgate de conversão para criar PV: ' + resgate.Name + 
+                         ' Assinatura: ' + assinatura.Name + 
+                         ' DocEntry: ' + pedido.DocEntry);
+
+            for (Asset ativo : diariasUtilizadasDaAssinatura) {
+                Asset ativoAAtualizar = new Asset(Id = ativo.Id);
+                ativoAAtualizar.DocEntry__c = pedido.DocEntry;
+                ativoAAtualizar.Status = AssetPickListsValues.CONVERTIDO;
+                ativoAAtualizar.Data_de_Utilizacao__c = Date.today();
+                this.ativosAAtualizar.add(ativoAAtualizar);
+            }                         
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         }
     }
 }

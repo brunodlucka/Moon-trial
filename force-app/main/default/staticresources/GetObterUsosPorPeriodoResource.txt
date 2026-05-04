@@ -1,0 +1,22 @@
+{
+  "usages": [
+    {
+      "id": 28595681,
+      "description": null,
+      "created_at": "2026-03-02T14:00:08.000-03:00",
+      "metadata": {
+
+      },
+      "product_item": {
+        "id": 1581595,
+        "product": {
+          "id": 236614,
+          "name": "Tranquilidade Duplo",
+          "code": null
+        }
+      },
+      "bill": null,
+      "quantity": 4
+    }
+  ]
+}

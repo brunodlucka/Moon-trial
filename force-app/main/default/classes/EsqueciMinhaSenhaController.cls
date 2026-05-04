@@ -24,4 +24,8 @@ public without sharing class EsqueciMinhaSenhaController {
             return false;
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

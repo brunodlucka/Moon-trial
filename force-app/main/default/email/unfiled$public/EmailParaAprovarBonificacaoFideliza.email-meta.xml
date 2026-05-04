@@ -15,6 +15,10 @@ Número do caso: {!Case.CaseNumber}
 Valor inicial: {!Case.ValorCartaDeCreditoFideliza__c}
 Data de emissão: a partir da aprovação
 Validade: 90 dias
+<<<<<<< HEAD
+=======
+Descrição: {!Case.DescricaoDaReclamacao__c}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
 Para aprovar a criação da Carta de Crédito, responda APROVAR. Para reprovar, responda REJEITAR.</textOnly>
     <type>html</type>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__System__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Marks this option as managed by the system which means users can not manually select or deselect.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Selecione a caixa de seleção para indicar que essa opção é gerenciada pelo sistema, o que a torna indisponível para seleção pelo usuário.</inlineHelpText>
+    <label>System</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

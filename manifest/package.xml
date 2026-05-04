@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+<<<<<<< HEAD
 		<members>AnteciparRenovacaoAssinaturaUseCase</members>
 		<members>AnteciparRenovacaoAssinaturaUseCaseTest</members>
 		<members>TestUtils</members>
@@ -67,4 +68,90 @@
 		<name>ValidationRule</name>
 	</types>
 	<version>64.0</version>
+=======
+		<members>AbstractRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Case.ProcessoDeAprovacaoCartaCampanhas</members>
+		<name>ApprovalProcess</name>
+	</types>
+    <types>
+		<members>txtTermosAceitesInfoAssinatura</members>
+		<members>txtTermosAceitesIsencaoAssinatura</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>paginaAceite</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c.Categoria__c</members>
+		<members>Administracao_de_Assuntos__c.Categorias_Flow_Magic_Builder__c</members>
+		<members>Administracao_de_Assuntos__c.TemasParaCampanhasFMP__c</members>
+		<members>Carta_de_Credito__c.Campanha__c</members>
+		<members>Carta_de_Credito__c.Data_de_validade__c</members>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<members>Carta_de_Credito__c.TipoDeCampanha__c</members>
+		<members>Case.BonificacaoAprovada__c</members>
+		<members>Case.Campanha__c</members>
+		<members>Case.Categoria__c</members>
+		<members>Case.RequerAprovacao__c</members>
+		<members>Case.TemaCampanhas__c</members>
+		<members>Protocolo__c.Origem__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>AdministracaoAssuntosTemaCampanhas</members>
+		<name>CustomPermission</name>
+	</types>
+	<types>
+		<members>unfiled$public/EmailParaAprovarCartaCampanhas</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Carta_de_credito_Padrao</members>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<members>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CartaDeCreditoSubflowCriarCartaDeCredito</members>
+		<members>CasoScreenflowSolicitarCartaDeCreditoCampanhas</members>
+		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Protocolo_Criacao_de_caso</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Categoria</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>AcessoTemaCampanhas</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Case.SolicitarVoucher</members>
+		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>Case.Geral</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>Case</members>
+		<name>Workflow</name>
+	</types>
+	<types>
+		<members>Case.AtualizaStatus</members>
+		<members>Case.AtualizarCampoBonificacao</members>
+		<members>Case.AtualizarDescricaoCasoAprovado</members>
+		<name>WorkflowFieldUpdate</name>
+	</types>
+    <types>
+		<members>Case.AlertaPorEmail_AlertaDeEmailAprovacaoDeCartaDeCreditoCampanhas</members>
+		<name>WorkflowAlert</name>
+	</types>
+	<version>65.0</version>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Package>

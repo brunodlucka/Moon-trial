@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "239c324c-341b-4af3-a311-793cad487f26",
+  "headMarkup" : null,
+  "id" : "1d3d249a-1265-499e-9ccb-f000b80b20ce",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : true,
+  "label" : "main",
+  "templateName" : "Help Center Template",
+  "type" : "appPage"
+}

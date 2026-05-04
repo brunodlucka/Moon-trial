@@ -86,6 +86,7 @@ public class CaseFactoryTest {
         System.assertEquals(caso.Assunto__c, assunto.Id);
         System.assertEquals(caso.Resgate__c, reserva.Id);
     }
+<<<<<<< HEAD
     @isTest
     public static void deveObterCasoPortalFinanceiro() {
         Account conta = TestUtils.criarConta(true);
@@ -107,5 +108,35 @@ public class CaseFactoryTest {
         System.assertEquals(assunto.Id, caso.Assunto__c);
         System.assertEquals('Financeiro', caso.Tema__c);
         System.assertEquals(CasoTipoDeRegistro.GERAL, caso.RecordTypeId);
+=======
+
+    @IsTest
+    public static void deveObterCasoPortalFinanceiro() {
+        String nomeDoAssunto = 'Financeiro';
+        String tema = 'Boleto';
+
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Protocolo__c protocolo = criarProtocolo(conta.Id);
+        Administracao_de_Assuntos__c assunto = criarAssunto(nomeDoAssunto);
+        
+        CaseFactory fabrica = new CaseFactory();
+
+        Case caso = fabrica.criarCasoPortalFinanceiro(
+            conta.Id, 
+            contato.Id, 
+            protocolo.Id, 
+            assunto.Id, 
+            tema, 
+            CasoTipoDeRegistro.GERAL
+        );
+
+        System.assertEquals(caso.AccountId, conta.Id);
+        System.assertEquals(caso.ContactId, contato.Id);
+        System.assertEquals(caso.Protocolo__c, protocolo.Id);
+        System.assertEquals(caso.Assunto__c, assunto.Id);
+        System.assertEquals(caso.Tema__c, tema);
+        System.assertEquals(caso.RecordTypeId, CasoTipoDeRegistro.GERAL);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 }

@@ -10,6 +10,12 @@
         <connector>
             <targetReference>AtribuirReducaoAssinaturaModel</targetReference>
         </connector>
+<<<<<<< HEAD
+=======
+        <faultConnector>
+            <targetReference>Tela_erro_periodo_nao_faturado</targetReference>
+        </faultConnector>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
@@ -42,7 +48,10 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <outputParameters>
             <assignToReference>CicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -207,7 +216,10 @@
             </value>
         </inputParameters>
         <nameSegment>EfetuarReducaoAssinaturaController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </actionCalls>
     <actionCalls>
         <name>Processo_Isencao_de_Multa_Nao_Compensatoria</name>
@@ -239,7 +251,10 @@
             </value>
         </inputParameters>
         <nameSegment>submit</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
@@ -296,10 +311,15 @@
             </value>
         </inputParameters>
         <nameSegment>SalvarDadosReducaoDiariasController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+=======
+    </actionCalls>
+    <apiVersion>53.0</apiVersion>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <name>AtribuiAssinaturaFutura</name>
         <label>Atribui Assinatura Futura</label>
@@ -887,6 +907,25 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
+<<<<<<< HEAD
+=======
+    <screens>
+        <name>Tela_erro_periodo_nao_faturado</name>
+        <label>Tela erro período não faturado</label>
+        <locationX>842</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>MensagemErroPeriodoNaoFaturado</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Não é possível prosseguir pois a assinatura possuí período em aberto ainda não faturado.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>

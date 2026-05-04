@@ -72,7 +72,11 @@
         <inputParameters>
             <name>botId</name>
             <value>
+<<<<<<< HEAD
                 <stringValue>0Xx880000000I6bCAE</stringValue>
+=======
+                <stringValue>0XxN500000002zVKAQ</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </value>
         </inputParameters>
         <inputParameters>

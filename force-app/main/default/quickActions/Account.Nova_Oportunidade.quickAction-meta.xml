@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Álvaro - Ação para criação de nova oportunidade através da conta.</description>
+    <flowDefinition>Oportunidade_Flow_Nova_Oportunidade</flowDefinition>
+    <label>Nova Oportunidade</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

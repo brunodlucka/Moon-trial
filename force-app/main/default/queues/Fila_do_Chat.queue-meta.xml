@@ -10,18 +10,24 @@
             <role>Coordenador_Atendimento_Cobranca</role>
             <role>Gerente_de_Atendimento_e_Cobran_a</role>
         </roles>
+<<<<<<< HEAD
         <users>
             <user>helder.guedes@viagensmontreal.com</user>
             <user>jeniffer.lima@viagensmontreal.com</user>
             <user>leonardo.barao@viagensmontreal.com</user>
             <user>mayara.waleska@viagensmontreal.com</user>
         </users>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </queueMembers>
     <queueRoutingConfig>Roteamento_do_Chat</queueRoutingConfig>
     <queueSobject>
         <sobjectType>LiveChatTranscript</sobjectType>
     </queueSobject>
+<<<<<<< HEAD
     <queueSobject>
         <sobjectType>MessagingSession</sobjectType>
     </queueSobject>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Queue>

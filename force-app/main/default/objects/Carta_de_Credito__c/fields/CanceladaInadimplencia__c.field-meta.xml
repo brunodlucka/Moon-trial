@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CanceladaInadimplencia__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>26/07/2023 - Léo Araujo
+Quando marcado, indica que a carta de crédito foi cancelada devido à inadimplência do cliente. Atualmente, apenas cartas de crédito promocionais são canceladas por esse motivo.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Quando marcado, indica que a carta de crédito foi cancelada devido à inadimplência do cliente</inlineHelpText>
+    <label>Cancelada por inadimplência</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

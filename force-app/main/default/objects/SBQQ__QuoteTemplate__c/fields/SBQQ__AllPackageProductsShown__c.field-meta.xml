@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__AllPackageProductsShown__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Flag that determines whether all package products are printed on quote documents or only ones that are non-zero.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Selecione a caixa de seleção caso todos os produtos do pacote devam ser impressos em documentos de cotação, caso contrário, apenas aqueles que forem diferentes de zero serão impressos.</inlineHelpText>
+    <label>Show All Package Product</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

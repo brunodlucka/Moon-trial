@@ -292,9 +292,16 @@ public class AprovarCotacaoDowngradeUseCaseTest {
                                                 FROM SBQQ__QuoteLine__c WHERE SBQQ__Number__c = 1 AND SBQQ__Quote__c =: cotUpdate.Id];
         
         Assert.isNotNull(linhaCotDowngrade);
+<<<<<<< HEAD
         // Assert.isNotNull(linhaCotDowngrade.DocEntry__c);
         // Assert.isNotNull(linhaCotDowngrade.DocNum__c);
         // Assert.isNotNull(linhaCotDowngrade.TransNum__c);
         // Assert.isNotNull(linhaCotDowngrade.IdVindiItemAssinatura__c);
+=======
+        Assert.isNotNull(linhaCotDowngrade.DocEntry__c);
+        Assert.isNotNull(linhaCotDowngrade.DocNum__c);
+        Assert.isNotNull(linhaCotDowngrade.TransNum__c);
+        Assert.isNotNull(linhaCotDowngrade.IdVindiItemAssinatura__c);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 }

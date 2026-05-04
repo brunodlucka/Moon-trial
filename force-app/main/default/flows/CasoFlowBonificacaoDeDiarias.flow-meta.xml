@@ -3,8 +3,13 @@
     <actionCalls>
         <name>AprovacaoDeBonificacao</name>
         <label>Aprovação de Bonificação</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>2594</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>2570</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -39,7 +44,11 @@
     <actionCalls>
         <name>ConsultarAdimplencia</name>
         <label>Consultar Adimplência</label>
+<<<<<<< HEAD
         <locationX>1458</locationX>
+=======
+        <locationX>1194</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>350</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -63,8 +72,13 @@
     <actionCalls>
         <name>ObterAssinaturaVindi</name>
         <label>Obter Assinatura Vindi</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>2162</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>2138</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <actionName>ObterAssinaturaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -87,10 +101,17 @@
     </actionCalls>
     <apiVersion>61.0</apiVersion>
     <assignments>
+<<<<<<< HEAD
         <name>Atribuir_Produto_Escolhido_nos_Planos</name>
         <label>Atribuir Produto Escolhido nos Planos</label>
         <locationX>578</locationX>
         <locationY>1838</locationY>
+=======
+        <name>AtribuirProdutoIndicacaoAmigos</name>
+        <label>Atribuir Produto Indicação Amigos</label>
+        <locationX>314</locationX>
+        <locationY>1922</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignmentItems>
             <assignToReference>IdDoProduto</assignToReference>
             <operator>Assign</operator>
@@ -105,8 +126,13 @@
     <assignments>
         <name>AtribuirProdutoOutros</name>
         <label>Atribuir Produto Outros</label>
+<<<<<<< HEAD
         <locationX>1106</locationX>
         <locationY>1838</locationY>
+=======
+        <locationX>842</locationX>
+        <locationY>1922</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignmentItems>
             <assignToReference>IdDoProduto</assignToReference>
             <operator>Assign</operator>
@@ -119,6 +145,7 @@
         </connector>
     </assignments>
     <assignments>
+<<<<<<< HEAD
         <description>Apenas Tranquilidade Duplo para Retenção</description>
         <name>AtribuirProdutoRetencao</name>
         <label>Atribuir Produto Retenção</label>
@@ -140,6 +167,12 @@
         <label>Atribuir Registros a Lista</label>
         <locationX>314</locationX>
         <locationY>1214</locationY>
+=======
+        <name>AtribuirRegistrosALista</name>
+        <label>Atribuir Registros a Lista</label>
+        <locationX>446</locationX>
+        <locationY>998</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignmentItems>
             <assignToReference>EntradaDaTabelaDePrecos</assignToReference>
             <operator>Assign</operator>
@@ -152,6 +185,7 @@
         </connector>
     </assignments>
     <assignments>
+<<<<<<< HEAD
         <name>AtribuirRegistrosAListaPromocao</name>
         <label>Atribuir Registros a Lista - Promoção</label>
         <locationX>578</locationX>
@@ -171,6 +205,75 @@
         <name>EAdimplente</name>
         <label>É Adimplente?</label>
         <locationX>1458</locationX>
+=======
+        <name>AtribuiVigenciaFideliza</name>
+        <label>Atribui vigência Fideliza</label>
+        <locationX>710</locationX>
+        <locationY>1514</locationY>
+        <assignmentItems>
+            <assignToReference>VigenciaEscolhida</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>VigenciaFideliza</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TelaDeMotivoDaCriacaoDasDiarias</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuiVigenciaPadrao</name>
+        <label>Atribui vigência padrão</label>
+        <locationX>446</locationX>
+        <locationY>1514</locationY>
+        <assignmentItems>
+            <assignToReference>VigenciaEscolhida</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Vigencia</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TelaDeMotivoDaCriacaoDasDiarias</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>vigencia12meses</name>
+        <choiceText>12 meses</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>365.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>vigencia30dias</name>
+        <choiceText>30</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>30</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>vigencia60dias</name>
+        <choiceText>60</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>60</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>vigencia90dias</name>
+        <choiceText>90</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>90</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>EAdimplente</name>
+        <label>É Adimplente?</label>
+        <locationX>1194</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>458</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -196,7 +299,11 @@
     <decisions>
         <name>ExistemAssinaturasAtivas</name>
         <label>Existem Assinaturas Ativas?</label>
+<<<<<<< HEAD
         <locationX>754</locationX>
+=======
+        <locationX>622</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>ConsultarAdimplencia</targetReference>
@@ -221,13 +328,19 @@
     <decisions>
         <name>MotivoInformado</name>
         <label>Motivo Informado</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>782</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>674</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <defaultConnector>
             <targetReference>TelaEspecificacoesDaBonificacao</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Outro</defaultConnectorLabel>
         <rules>
+<<<<<<< HEAD
             <name>DiariasBonificadasIndicacaoAmigos</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
@@ -299,6 +412,9 @@
         <defaultConnectorLabel>Escolha de Assinaturas</defaultConnectorLabel>
         <rules>
             <name>EscolhaDePlanos</name>
+=======
+            <name>DiariasIndicacaoAmigosFideliza</name>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <conditionLogic>or</conditionLogic>
             <conditions>
                 <leftValueReference>MotivoDaBonificacao</leftValueReference>
@@ -311,6 +427,7 @@
                 <leftValueReference>MotivoDaBonificacao</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
+<<<<<<< HEAD
                     <stringValue>Diárias bonificadas promoção</stringValue>
                 </rightValue>
             </conditions>
@@ -318,13 +435,91 @@
                 <targetReference>Atribuir_Produto_Escolhido_nos_Planos</targetReference>
             </connector>
             <label>Escolha de Planos</label>
+=======
+                    <stringValue>Diárias bonificadas Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterPricebook</targetReference>
+            </connector>
+            <label>Diárias indicação amigos / Fideliza</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>MotivoInformadoParaAtribuicaoDeProduto</name>
+        <label>Motivo Informado para Atribuição de Produto</label>
+        <locationX>578</locationX>
+        <locationY>1814</locationY>
+        <defaultConnector>
+            <targetReference>AtribuirProdutoOutros</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Outros</defaultConnectorLabel>
+        <rules>
+            <name>DiariasIndicacaoAmigos2</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>MotivoDaBonificacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Diárias indicação amigos</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>MotivoDaBonificacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Diárias bonificadas Fideliza</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuirProdutoIndicacaoAmigos</targetReference>
+            </connector>
+            <label>Diárias indicação amigos</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>QualVigenciaEscolhida</name>
+        <label>Qual vigência escolhida?</label>
+        <locationX>578</locationX>
+        <locationY>1406</locationY>
+        <defaultConnector>
+            <targetReference>AtribuiVigenciaFideliza</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Fideliza</defaultConnectorLabel>
+        <rules>
+            <name>Padrao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Vigencia</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>VigenciaFideliza</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuiVigenciaPadrao</targetReference>
+            </connector>
+            <label>Padrão</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </rules>
     </decisions>
     <decisions>
         <name>Retencao</name>
         <label>Retenção?</label>
+<<<<<<< HEAD
         <locationX>1106</locationX>
         <locationY>1946</locationY>
+=======
+        <locationX>842</locationX>
+        <locationY>2030</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <defaultConnector>
             <targetReference>AtualizarCaso</targetReference>
         </defaultConnector>
@@ -340,13 +535,25 @@
                 </rightValue>
             </conditions>
             <connector>
+<<<<<<< HEAD
                 <targetReference>AtribuirProdutoRetencao</targetReference>
+=======
+                <targetReference>ObterAssinaturaVindi</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>25/07/2025 - Pedro Cha
 Adição de novos tipos de bonificações e demais ajustes, vide US 8524
+=======
+    <description>27/11/2025 - Matheus Galvão
+Ajuste no Get de Assinaturas para pegar somente Assinaturas vigentes. [US 9931].
+
+30/07/2025 - Otavio Passarelli 
+Ajuste nas decisões para motivo da bonificação Fideliza seguir o mesmo fluxo de Diárias indicação amigos [US 9596].
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
 23/12/2024 - Otavio Passarelli
 Ajustando API Name do processo de aprovação de bonificação de diárias para comtemplar casos do Fideliza.
@@ -354,6 +561,7 @@ Ajustando API Name do processo de aprovação de bonificação de diárias para 
 18/09/2024 - Leonardo Barão
 Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranquilidade&apos; e &apos;Conforto&apos; (Migração de planos #8103).</description>
     <dynamicChoiceSets>
+<<<<<<< HEAD
         <name>CentroDeCusto</name>
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
@@ -362,6 +570,8 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <picklistObject>Case</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>MotivoDaBonificacaoOpcoes</name>
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
@@ -376,13 +586,24 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <object xsi:nil="true"/>
         <picklistField>VigenciaBonificacao__c</picklistField>
         <picklistObject>Case</picklistObject>
+<<<<<<< HEAD
         <sortOrder>Asc</sortOrder>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
         <name>NumeroDeCiclos</name>
         <dataType>Number</dataType>
+<<<<<<< HEAD
         <expression>CASE({!MotivoDaBonificacao}, &apos;Diárias indicação amigos&apos;, 12, &apos;Diárias bonificadas Promoção&apos;, 12, &apos;Diárias Bonificadas - Erro Operacional&apos;, 12, &apos;Diárias expiradas indevidamente&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3), &apos;Diárias bonificadas Fideliza&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3), {!ObterAssinaturaVindi.cycles} - {!ObterAssinaturaVindi.uses})</expression>
+=======
+        <expression>CASE({!MotivoDaBonificacao},
+&apos;Diárias indicação amigos&apos;, 12,
+&apos;Diárias bonificadas Fideliza&apos;, 12,
+&apos;Diárias expiradas indevidamente&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3),
+{!ObterAssinaturaVindi.cycles} - {!ObterAssinaturaVindi.uses})</expression>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <scale>0</scale>
     </formulas>
     <interviewLabel>Caso - Flow - {!$Flow.CurrentDateTime}</interviewLabel>
@@ -407,6 +628,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
+<<<<<<< HEAD
         <name>BuscarClienteIndicado</name>
         <label>Buscar Cliente Indicado</label>
         <locationX>314</locationX>
@@ -438,6 +660,11 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <name>ObterAssinaturasAtivas</name>
         <label>Obter Assinaturas Ativas</label>
         <locationX>754</locationX>
+=======
+        <name>ObterAssinaturasAtivas</name>
+        <label>Obter Assinaturas Ativas</label>
+        <locationX>622</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -458,6 +685,23 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                 <stringValue>Ativo</stringValue>
             </value>
         </filters>
+<<<<<<< HEAD
+=======
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -465,11 +709,19 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <recordLookups>
         <name>ObterPricebook</name>
         <label>Obter Pricebook</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>MotivoInformado</targetReference>
+=======
+        <locationX>446</locationX>
+        <locationY>782</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ObterPricebookEntriesAtivosIdealECompleto</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -493,8 +745,13 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <recordLookups>
         <name>ObterPricebookEntriesAtivosIdealECompleto</name>
         <label>Obter Pricebook Entries Ativos (Ideal e Completo)</label>
+<<<<<<< HEAD
         <locationX>314</locationX>
         <locationY>1106</locationY>
+=======
+        <locationX>446</locationX>
+        <locationY>890</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>AtribuirRegistrosALista</targetReference>
@@ -532,6 +789,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <object>PricebookEntry</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+<<<<<<< HEAD
     <recordLookups>
         <name>ObterPricebookEntriesAtivosTranquilidade</name>
         <label>Obter Pricebook Entries Ativos (Tranquilidade)</label>
@@ -593,6 +851,13 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <label>Atualizar Caso</label>
         <locationX>842</locationX>
         <locationY>2486</locationY>
+=======
+    <recordUpdates>
+        <name>AtualizarCaso</name>
+        <label>Atualizar Caso</label>
+        <locationX>578</locationX>
+        <locationY>2462</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>AprovacaoDeBonificacao</targetReference>
         </connector>
@@ -615,6 +880,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
             </value>
         </inputAssignments>
         <inputAssignments>
+<<<<<<< HEAD
             <field>Centro_de_Custo__c</field>
             <value>
                 <elementReference>Centro_de_Custo</elementReference>
@@ -627,6 +893,8 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
             </value>
         </inputAssignments>
         <inputAssignments>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <field>Description</field>
             <value>
                 <elementReference>MotivoDaCriacaoDasDiarias</elementReference>
@@ -665,7 +933,11 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <inputAssignments>
             <field>VigenciaBonificacao__c</field>
             <value>
+<<<<<<< HEAD
                 <elementReference>Vigencia</elementReference>
+=======
+                <elementReference>VigenciaEscolhida</elementReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </value>
         </inputAssignments>
         <object>Case</object>
@@ -718,6 +990,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <showHeader>false</showHeader>
     </screens>
     <screens>
+<<<<<<< HEAD
         <name>Tela_de_Informe_do_Centro_de_Custo</name>
         <label>Tela de Informe do Centro de Custo</label>
         <locationX>1106</locationX>
@@ -751,6 +1024,12 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <label>Tela de Erro</label>
         <locationX>1546</locationX>
         <locationY>2702</locationY>
+=======
+        <name>TelaDeErro</name>
+        <label>Tela de Erro</label>
+        <locationX>1282</locationX>
+        <locationY>2678</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -763,6 +1042,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <showHeader>false</showHeader>
     </screens>
     <screens>
+<<<<<<< HEAD
         <name>TelaDeInformeDoClienteIndicado</name>
         <label>Tela de Informe do Cliente Indicado</label>
         <locationX>314</locationX>
@@ -794,12 +1074,21 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <name>TelaDeMotivoDaBonificacao</name>
         <label>Tela de Motivo Da Bonificação</label>
         <locationX>842</locationX>
+=======
+        <name>TelaDeMotivoDaBonificacao</name>
+        <label>Tela de Motivo Da Bonificação</label>
+        <locationX>578</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
+<<<<<<< HEAD
             <targetReference>ObterPricebook</targetReference>
+=======
+            <targetReference>MotivoInformado</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <fields>
             <name>SelecioneOMotivoDaBonificacao</name>
@@ -822,8 +1111,13 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <screens>
         <name>TelaDeMotivoDaCriacaoDasDiarias</name>
         <label>Tela de Motivo da Criação das Diárias</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>1622</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>1706</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -843,8 +1137,13 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <screens>
         <name>TelaDeSolicitacaoEnviada</name>
         <label>Tela de Solicitação Enviada</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>2702</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>2678</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -859,8 +1158,13 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <screens>
         <name>TelaEspecificacoesDaBonificacao</name>
         <label>Tela Especificações da Bonificação</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>1406</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>1190</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -872,7 +1176,11 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
             <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60); font-size: 14px;&quot;&gt;Escolha o plano desejado:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <visibilityRule>
+<<<<<<< HEAD
                 <conditionLogic>or</conditionLogic>
+=======
+                <conditionLogic>and</conditionLogic>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
@@ -880,6 +1188,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                         <stringValue>Diárias indicação amigos</stringValue>
                     </rightValue>
                 </conditions>
+<<<<<<< HEAD
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
@@ -887,6 +1196,8 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                         <stringValue>Diárias bonificadas Promoção</stringValue>
                     </rightValue>
                 </conditions>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </visibilityRule>
         </fields>
         <fields>
@@ -942,14 +1253,22 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
+<<<<<<< HEAD
                         <stringValue>Diárias bonificadas Promoção</stringValue>
+=======
+                        <stringValue>Diárias indicação amigos</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </rightValue>
                 </conditions>
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
+<<<<<<< HEAD
                         <stringValue>Diárias indicação amigos</stringValue>
+=======
+                        <stringValue>Diárias bonificadas Fideliza</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -967,6 +1286,7 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                         <stringValue>Diárias indicação amigos</stringValue>
                     </rightValue>
                 </conditions>
+<<<<<<< HEAD
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>NotEqualTo</operator>
@@ -974,6 +1294,8 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                         <stringValue>Diárias bonificadas Promoção</stringValue>
                     </rightValue>
                 </conditions>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </visibilityRule>
         </fields>
         <fields>
@@ -1036,7 +1358,11 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>NotEqualTo</operator>
                     <rightValue>
+<<<<<<< HEAD
                         <stringValue>Diárias bonificadas Promoção</stringValue>
+=======
+                        <stringValue>Diárias bonificadas Fideliza</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -1047,13 +1373,22 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
     <screens>
         <name>TelaQuantidadeDeDiariasEVigencia</name>
         <label>Tela Quantidade de Diárias e Vigência</label>
+<<<<<<< HEAD
         <locationX>842</locationX>
         <locationY>1514</locationY>
+=======
+        <locationX>578</locationX>
+        <locationY>1298</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
+<<<<<<< HEAD
             <targetReference>TelaDeMotivoDaCriacaoDasDiarias</targetReference>
+=======
+            <targetReference>QualVigenciaEscolhida</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <fields>
             <name>QuantidadeDeDiarias</name>
@@ -1066,14 +1401,24 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         </fields>
         <fields>
             <name>Vigencia</name>
+<<<<<<< HEAD
             <choiceReferences>VigenciaBonificacao</choiceReferences>
+=======
+            <choiceReferences>vigencia30dias</choiceReferences>
+            <choiceReferences>vigencia60dias</choiceReferences>
+            <choiceReferences>vigencia90dias</choiceReferences>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <dataType>String</dataType>
             <fieldText>Vigência</fieldText>
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <visibilityRule>
+<<<<<<< HEAD
                 <conditionLogic>or</conditionLogic>
+=======
+                <conditionLogic>and</conditionLogic>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
@@ -1081,6 +1426,26 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
                         <stringValue>Diárias expiradas indevidamente</stringValue>
                     </rightValue>
                 </conditions>
+<<<<<<< HEAD
+=======
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>VigenciaFideliza</name>
+            <choiceReferences>vigencia12meses</choiceReferences>
+            <dataType>Number</dataType>
+            <defaultSelectedChoiceReference>vigencia12meses</defaultSelectedChoiceReference>
+            <fieldText>Vigência Fideliza</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isDisabled>
+                <booleanValue>true</booleanValue>
+            </isDisabled>
+            <isRequired>true</isRequired>
+            <scale>3</scale>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <conditions>
                     <leftValueReference>MotivoDaBonificacao</leftValueReference>
                     <operator>EqualTo</operator>
@@ -1094,7 +1459,11 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <showHeader>false</showHeader>
     </screens>
     <start>
+<<<<<<< HEAD
         <locationX>628</locationX>
+=======
+        <locationX>496</locationX>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterAssinaturasAtivas</targetReference>
@@ -1138,4 +1507,14 @@ Ajustando filtro de obter produtos do catálogo com os novos nomes &apos;Tranqui
         <isOutput>false</isOutput>
         <objectType>Case</objectType>
     </variables>
+<<<<<<< HEAD
+=======
+    <variables>
+        <name>VigenciaEscolhida</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Flow>

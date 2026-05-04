@@ -3,7 +3,10 @@
     <apiVersion>53.0</apiVersion>
     <description>21/10/21 - Gabriel Oliveira
 Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cotação for criada</description>
+<<<<<<< HEAD
     <environments>Default</environments>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <interviewLabel>Cotação - Subflow - Atualizar Fase da Oportunidade Para Proposta Enviada {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Subflow - Atualizar Fase da Oportunidade Para Cotação Criada</label>
     <processMetadataValues>
@@ -15,7 +18,11 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
+<<<<<<< HEAD
             <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+=======
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -29,7 +36,11 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
         <name>Obter_Cotacao</name>
         <label>Obter Cotação</label>
         <locationX>176</locationX>
+<<<<<<< HEAD
         <locationY>134</locationY>
+=======
+        <locationY>195</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
@@ -49,8 +60,13 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
     <recordUpdates>
         <name>Ativar_ByPass</name>
         <label>Ativar ByPass</label>
+<<<<<<< HEAD
         <locationX>176</locationX>
         <locationY>242</locationY>
+=======
+        <locationX>353</locationX>
+        <locationY>195</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>Atualizar_Oportunidade</targetReference>
         </connector>
@@ -80,8 +96,13 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
     <recordUpdates>
         <name>Atualizar_Oportunidade</name>
         <label>Atualizar Oportunidade</label>
+<<<<<<< HEAD
         <locationX>176</locationX>
         <locationY>350</locationY>
+=======
+        <locationX>512</locationX>
+        <locationY>196</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>Desativar_ByPass</targetReference>
         </connector>
@@ -106,19 +127,27 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
                 <stringValue>Cotação Criada</stringValue>
             </value>
         </inputAssignments>
+<<<<<<< HEAD
         <inputAssignments>
             <field>Tipo_da_Oportunidade__c</field>
             <value>
                 <elementReference>Obter_Cotacao.SBQQ__Type__c</elementReference>
             </value>
         </inputAssignments>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <object>Opportunity</object>
     </recordUpdates>
     <recordUpdates>
         <name>Desativar_ByPass</name>
         <label>Desativar ByPass</label>
+<<<<<<< HEAD
         <locationX>176</locationX>
         <locationY>458</locationY>
+=======
+        <locationX>667</locationX>
+        <locationY>195</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <filterLogic>and</filterLogic>
         <filters>
             <field>SBQQ__PrimaryQuote__c</field>
@@ -144,7 +173,11 @@ Subflow para atualizar fase da Oportunidade para Proposta Enviada quando uma Cot
     </recordUpdates>
     <start>
         <locationX>50</locationX>
+<<<<<<< HEAD
         <locationY>0</locationY>
+=======
+        <locationY>50</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>Obter_Cotacao</targetReference>
         </connector>

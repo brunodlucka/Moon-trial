@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campos_Chaves</fullName>
+    <fields>Name</fields>
+    <fields>Item__c</fields>
+    <fields>Valor__c</fields>
+    <label>Campos Chaves</label>
+</CompactLayout>

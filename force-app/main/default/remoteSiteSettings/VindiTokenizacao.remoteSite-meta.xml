@@ -2,5 +2,9 @@
 <RemoteSiteSetting xmlns="http://soap.sforce.com/2006/04/metadata">
     <disableProtocolSecurity>false</disableProtocolSecurity>
     <isActive>true</isActive>
+<<<<<<< HEAD
     <url>https://sandbox-app.vindi.com.br</url>
+=======
+    <url>https://app.vindi.com.br</url>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </RemoteSiteSetting>

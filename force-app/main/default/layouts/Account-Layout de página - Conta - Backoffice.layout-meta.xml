@@ -7,13 +7,21 @@
     <excludeButtons>CreateAccountChannel</excludeButtons>
     <excludeButtons>CreateCallList</excludeButtons>
     <excludeButtons>CreateSurveyInvitation</excludeButtons>
+<<<<<<< HEAD
     <excludeButtons>DataDotComAccountInsights</excludeButtons>
     <excludeButtons>DataDotComClean</excludeButtons>
+=======
+    <excludeButtons>DataDotComCompanyHierarchy</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>Delete</excludeButtons>
     <excludeButtons>DisableCustomerPortalAccount</excludeButtons>
     <excludeButtons>DisablePartnerPortalAccount</excludeButtons>
     <excludeButtons>IncludeOffline</excludeButtons>
     <excludeButtons>IsotopeSubscription</excludeButtons>
+<<<<<<< HEAD
+=======
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>PartnerScorecard</excludeButtons>
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
@@ -31,6 +39,13 @@
                 <behavior>Readonly</behavior>
                 <field>Cliente_migrado__c</field>
             </layoutItems>
+<<<<<<< HEAD
+=======
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>IDSAPFornecedor__c</field>
+            </layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
@@ -321,9 +336,16 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
+<<<<<<< HEAD
         <fields>Status__c</fields>
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
+=======
+        <fields>Vigencia__c</fields>
+        <fields>SBQQ__Quantity__c</fields>
+        <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
+        <fields>Valor_Mensal_da_Assinatura__c</fields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fields>SBQQ__StartDate__c</fields>
         <fields>SBQQ__EndDate__c</fields>
         <relatedList>SBQQ__Subscription__c.SBQQ__Account__c</relatedList>

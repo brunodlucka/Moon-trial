@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TemaCampanhas__c</fullName>
+    <description>24/04/2026 - Heitor Bresola
+Criação do campo para Casos abertos por campanhas promocionais, pois os temas não podem ficar na mesma Picklist, devido limitação do uso do Managed App &quot;Flow Mafic Picklist&quot;.</description>
+    <externalId>false</externalId>
+    <label>Tema campanhas</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Campanhas promocionais</fullName>
+                <default>false</default>
+                <label>Campanhas promocionais</label>
+            </value>
+            <value>
+                <fullName>Campanhas de vendas - GVE</fullName>
+                <default>false</default>
+                <label>Campanhas de vendas - GVE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>63.0</apiVersion>
+<<<<<<< HEAD
+=======
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <name>Atribuir_assinaturas_concatenadas_e_editadas</name>
         <label>Atribuir assinaturas concatenadas e editadas</label>

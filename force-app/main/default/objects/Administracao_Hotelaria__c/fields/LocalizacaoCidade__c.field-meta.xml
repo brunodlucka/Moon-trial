@@ -2,6 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>LocalizacaoCidade__c</fullName>
     <description>29/08/2023 - Léo Araujo
+<<<<<<< HEAD
 Formula utilizada para recuperar o nome da cidade onde o hotel está localizado.</description>
     <externalId>false</externalId>
     <formula>IF(
@@ -11,6 +12,27 @@ Formula utilizada para recuperar o nome da cidade onde o hotel está localizado.
 )</formula>
     <label>Localização - Cidade</label>
     <required>false</required>
+=======
+Formula utilizada para recuperar o nome da cidade onde o hotel está localizado.
+11/08/2025 - Bruno D Lucka
+Quando o tipo de registro for Hóteis, retorna sempre o valor de Nome_Padrao__c ou, se estiver vazio, retorna o valor de Cidade_Omnibees__c</description>
+    <externalId>false</externalId>
+    <formula>IF(
+RecordType.DeveloperName = &quot;Hoteis&quot;,
+CASE(
+Localizacao__r.RecordType.DeveloperName,
+&quot;Cidades&quot;,
+BLANKVALUE(Localizacao__r.Nome_padrao__c, Localizacao__r.Cidade_Omnibees__c),
+&quot;Bairros&quot;,
+BLANKVALUE(Localizacao__r.Localizacao__r.Nome_padrao__c, Localizacao__r.Localizacao__r.Cidade_Omnibees__c),
+NULL
+),
+NULL
+)</formula>
+    <label>Localização - Cidade</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>27/01/2022 - Bruno Pereira - Email enviado como resposta automática toda vez que um novo caso for criado via Web-To-Case</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email Web-To-Case</name>
+    <style>freeForm</style>
+    <subject>Montreal Viagens - Caso: {!Case.CaseNumber}: {!Case.CaseSubject}</subject>
+    <textOnly>ESTA É UMA RESPOSTA AUTOMÁTICA E NÃO DEVE SER RESPONDIDA.
+
+Olá!
+
+Esta é uma resposta automática que tem por finalidade informar que, recebemos o seu contato e já estamos atuando para melhor te atender. O seu contato gerou o seguinte caso conosco:
+
+{!Case.CaseNumber} - {!Case.Reason}.
+
+Fique atento a sua caixa de email! De acordo com as nossas diretrizes, o prazo máximo de resposta é de 72 horas.
+
+Obrigado,
+
+Montreal Viagens</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

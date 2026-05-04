@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "0b0684d8-ce8c-4450-8f3e-8f077e59ba55",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "ae3a8231-20ee-481d-bec0-6745792ac625",
+  "label" : "Reservar",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-reservar",
+  "type" : "route",
+  "urlPrefix" : "reservar"
+}

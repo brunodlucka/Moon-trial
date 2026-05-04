@@ -103,4 +103,8 @@ export default class InputComSugestaoReserva extends LightningElement {
             i.Name.toLowerCase().includes(this.selectedValue.toLowerCase()||'')
         )
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

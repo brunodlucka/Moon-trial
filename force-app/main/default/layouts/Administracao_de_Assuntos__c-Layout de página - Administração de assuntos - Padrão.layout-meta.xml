@@ -34,7 +34,11 @@
                 <field>Name</field>
             </layoutItems>
             <layoutItems>
+<<<<<<< HEAD
                 <behavior>Readonly</behavior>
+=======
+                <behavior>Required</behavior>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>Status_inicial__c</field>
             </layoutItems>
             <layoutItems>
@@ -50,7 +54,11 @@
                 <field>Fila__c</field>
             </layoutItems>
             <layoutItems>
+<<<<<<< HEAD
                 <behavior>Readonly</behavior>
+=======
+                <behavior>Required</behavior>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>Segmentacao_URA__c</field>
             </layoutItems>
             <layoutItems>

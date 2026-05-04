@@ -7,7 +7,11 @@
     <name>Email para envio de pesquisa NPS Chat</name>
     <style>freeForm</style>
     <subject>Protocolo de solicitação de caso encerrado</subject>
+<<<<<<< HEAD
     <textOnly>Olá!
+=======
+    <textOnly>Olá, {!Contact.Name}.
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
 Sua ocorrência foi concluída no dia {!Case.ClosedDate}. Seguem abaixo os dados do atendimento:
 

@@ -4,8 +4,13 @@
     <decisions>
         <name>Tipo_da_Conta</name>
         <label>Tipo da Conta</label>
+<<<<<<< HEAD
         <locationX>446</locationX>
         <locationY>431</locationY>
+=======
+        <locationX>336</locationX>
+        <locationY>370</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Prospect</name>
@@ -53,7 +58,10 @@
             <label>Ex-Cliente</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <environments>Default</environments>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <interviewLabel>Cotação - Atualização do campo Tipo {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Atualização do campo Tipo</label>
     <processMetadataValues>
@@ -65,7 +73,11 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
+<<<<<<< HEAD
             <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+=======
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -78,8 +90,13 @@
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
+<<<<<<< HEAD
         <locationX>446</locationX>
         <locationY>323</locationY>
+=======
+        <locationX>175</locationX>
+        <locationY>368</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tipo_da_Conta</targetReference>
@@ -99,8 +116,13 @@
     <recordUpdates>
         <name>Cotacao_Adesao</name>
         <label>Cotação - Adesão</label>
+<<<<<<< HEAD
         <locationX>50</locationX>
         <locationY>539</locationY>
+=======
+        <locationX>631</locationX>
+        <locationY>238</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>SBQQ__Type__c</field>
             <value>
@@ -112,8 +134,13 @@
     <recordUpdates>
         <name>Cotacao_Adicao_de_Diarias</name>
         <label>Cotação - Adição de Diárias</label>
+<<<<<<< HEAD
         <locationX>314</locationX>
         <locationY>539</locationY>
+=======
+        <locationX>631</locationX>
+        <locationY>362</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>SBQQ__Type__c</field>
             <value>
@@ -125,8 +152,13 @@
     <recordUpdates>
         <name>Cotacao_Reativacao</name>
         <label>Cotação - Reativação</label>
+<<<<<<< HEAD
         <locationX>578</locationX>
         <locationY>539</locationY>
+=======
+        <locationX>625</locationX>
+        <locationY>490</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>SBQQ__Type__c</field>
             <value>
@@ -136,8 +168,13 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
+<<<<<<< HEAD
         <locationX>320</locationX>
         <locationY>0</locationY>
+=======
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>Obter_Conta</targetReference>
         </connector>
@@ -153,5 +190,9 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
+<<<<<<< HEAD
     <status>Obsolete</status>
+=======
+    <status>Active</status>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Flow>

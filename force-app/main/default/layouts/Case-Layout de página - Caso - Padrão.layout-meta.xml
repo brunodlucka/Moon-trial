@@ -7,7 +7,10 @@
     <excludeButtons>Clone</excludeButtons>
     <excludeButtons>CloseCase</excludeButtons>
     <excludeButtons>MergeCase</excludeButtons>
+<<<<<<< HEAD
     <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>SendSurveyInvitation</excludeButtons>
@@ -51,6 +54,13 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
+<<<<<<< HEAD
+=======
+                <behavior>Edit</behavior>
+                <field>Classificacao__c</field>
+            </layoutItems>
+            <layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <behavior>Readonly</behavior>
                 <field>OwnerId</field>
             </layoutItems>

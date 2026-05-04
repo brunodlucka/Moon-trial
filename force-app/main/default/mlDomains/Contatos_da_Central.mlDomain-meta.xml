@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Formas de contado e informações sobre horários.</description>
+    <label>Contatos da Central</label>
+    <mlIntents>
+        <description>Contatos com a central.</description>
+        <developerName>Telefones_de_contato</developerName>
+        <label>Telefones de contato</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>qual o telefone de vocês</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>qual o telefone da montreal</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>qual número eu ligo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Não tenho mais esse email</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Ninguém atende</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Não  tem número</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Vcs são terríveis</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Ola gostaria de simulação pra 8 dias ( pessoas)</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Como faço  pra falar com vcs</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Estou tentando fazer uma reserva para o Rio de janeiro</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>tem algum contato, que eu possa ligar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Desejo o número que posso ligar falar com  alguém</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Olá, gostaria de mudar o plano.</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quais as pousadas  no setor Perdizes  em São Paulo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Tem um whatsapp</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Preciso de uma definição, caso não resolvam vou cancelar o plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Me passa o zap</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Boa tarde, estou querendo fazer uma reserva para o feriado do dia 1 de maio. Porém as minhas diárias contratadas vencem  um dia antes, 30 de abril. como faço para prorrogar as dias rias por mais um tempo?</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>informe o telefone da atentende  do clube montrel</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>E não tou conseguindo mudar o nome do hospedeiro</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>de Paris para Barcelona dia 07.05.2023 e saída dia 09.05.2023</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

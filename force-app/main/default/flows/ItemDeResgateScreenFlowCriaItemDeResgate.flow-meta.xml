@@ -377,6 +377,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             <name>RedirecionaRegistro</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;/{!itemDeResgateId}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;&lt;strong&gt;Clique aqui para acessar o registro criado.&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -406,6 +417,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <fields>
                     <name>Valor</name>
@@ -415,6 +437,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>2</scale>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <fields>
                     <name>InicioViagem</name>
@@ -423,6 +456,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -441,6 +485,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -483,6 +538,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <fields>
                     <name>NumeroReserva</name>
@@ -491,6 +557,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -509,6 +586,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -528,6 +616,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>or</conditionLogic>
                         <conditions>
@@ -554,6 +653,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -572,6 +682,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -590,6 +711,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -608,6 +740,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -626,6 +769,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -645,6 +799,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <scale>0</scale>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -663,6 +828,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>or</conditionLogic>
                         <conditions>
@@ -689,6 +865,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -708,6 +895,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -726,6 +924,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -747,6 +956,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Criar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -764,6 +984,17 @@ Criação do fluxo para criar registros de Item de Resgate [US 9728].</descripti
             <name>MensagemErroAoCriarItemDeResgate</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção: &lt;/strong&gt;Houve um erro durante a criação do Item de Resgate.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Forneça ao administrador do sistema as seguintes informações:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;{!$Flow.FaultMessage}&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Ok</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>

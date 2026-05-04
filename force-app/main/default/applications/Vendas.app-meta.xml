@@ -20,6 +20,10 @@
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>true</isNavTabPersistenceDisabled>
+<<<<<<< HEAD
+=======
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Vendas</label>
     <navType>Console</navType>
     <profileActionOverrides>
@@ -1159,7 +1163,10 @@
         <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+<<<<<<< HEAD
         <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
@@ -1168,6 +1175,582 @@
         <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+<<<<<<< HEAD
+=======
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Analista de Crédito</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Backoffice Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Financeiro</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão Atendimento</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Gestão de Vendas</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Hotelaria</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Planejamento - GPP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Vendedor</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <recordType>Item_de_resgate__c.Hotel_Reserva_Clube_Montreal</recordType>
         <type>Flexipage</type>
         <profile>Admin</profile>
@@ -4488,6 +5071,7 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
+<<<<<<< HEAD
         <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
@@ -4704,6 +5288,8 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <content>Pagina_de_registro_Caso_Manutencao_de_assinatura</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Case</pageOrSobjectType>
@@ -5296,6 +5882,61 @@
     </profileActionOverrides>
     <profileActionOverrides>
         <actionName>View</actionName>
+<<<<<<< HEAD
+=======
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Outros</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Pagina_de_registro_Item_de_resgate_Conversao_Padrao</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
+        <recordType>Item_de_resgate__c.Passagem_aerea</recordType>
+        <type>Flexipage</type>
+        <profile>Atendente Chat</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <content>Pagina_de_registro_Item_de_resgate_Reserva_Padrao</content>
         <formFactor>Small</formFactor>
         <pageOrSobjectType>Item_de_resgate__c</pageOrSobjectType>
@@ -5630,6 +6271,7 @@
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
+<<<<<<< HEAD
     <profileActionOverrides>
         <actionName>View</actionName>
         <content>Pagina_de_registro_Informativos_Geral</content>
@@ -7502,13 +8144,18 @@
         <type>Flexipage</type>
         <profile>Gestão Financeiro</profile>
     </profileActionOverrides>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <tabs>standard-home</tabs>
     <tabs>standard-Feed</tabs>
     <tabs>standard-Lead</tabs>
     <tabs>standard-Opportunity</tabs>
     <tabs>standard-Account</tabs>
     <tabs>standard-Contact</tabs>
+<<<<<<< HEAD
     <tabs>standard-Case</tabs>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <tabs>Knowledge__kav</tabs>
     <tabs>standard-Task</tabs>
     <tabs>standard-Event</tabs>
@@ -7544,9 +8191,12 @@
             <tab>standard-Account</tab>
         </mappings>
         <mappings>
+<<<<<<< HEAD
             <tab>standard-Case</tab>
         </mappings>
         <mappings>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <fieldName>AccountId</fieldName>
             <tab>standard-Contact</tab>
         </mappings>

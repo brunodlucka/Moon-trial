@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lyout_Compacto_Tarefas</fullName>
+    <fields>Subject</fields>
+    <fields>WhoId</fields>
+    <fields>ActivityDate</fields>
+    <fields>Status</fields>
+    <label>Lyout Compacto - Tarefas</label>
+</CompactLayout>

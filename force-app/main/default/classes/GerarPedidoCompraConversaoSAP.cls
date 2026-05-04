@@ -1,7 +1,10 @@
 public class GerarPedidoCompraConversaoSAP extends GerarPedidoSAPAbstract {
+<<<<<<< HEAD
 
     Map<Id, List<Asset>> mapAtivosPC = new Map<Id, List<Asset>>();
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public GerarPedidoCompraConversaoSAP(List<Resgate__c> resgates) {
         super(resgates);
     }
@@ -32,14 +35,18 @@ public class GerarPedidoCompraConversaoSAP extends GerarPedidoSAPAbstract {
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+<<<<<<< HEAD
 
         String docEntryPC;
         Boolean ocorreuFalhaPC = false;
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         List<Asset> diariasUtilizadas = this.diariasUtilizadasPorResgateMap.get(resgate.Id);
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
         Set<Id> assinaturaIdsPC = obterAssinaturaIdsParaGerarPC(diariasUtilizadas);
 
+<<<<<<< HEAD
         Integer totalDiarias = diariasUtilizadas.size();
         SBQQ__Subscription__c Assinatura = this.assinaturasPorIdMap.values()[0];
         String cardCodePC = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
@@ -81,6 +88,30 @@ public class GerarPedidoCompraConversaoSAP extends GerarPedidoSAPAbstract {
             }
 
             if (!ativosPC.isEmpty()) mapAtivosPC.put(subId, ativosPC);
+=======
+        if (diariasUtilizadasPorAssinaturaMap.size() > 0) {
+            for (Id assinaturaId : assinaturaIdsPC) {
+                SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
+                Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
+                List<Asset> diariasUtilizadasDaAssinatura = diariasUtilizadasPorAssinaturaMap.get(assinaturaId);
+
+                PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraConversao(assinatura, totalDiarias, resgate));
+
+                this.log.setResgateId(resgate.Id);
+        
+                System.debug('Resgate de conversão para criar PC: ' + resgate.Name + 
+                                ' Assinatura: ' + assinatura.Name + 
+                                ' DocEntry: ' + pedido.DocEntry);
+        
+                for (Asset ativo : diariasUtilizadasDaAssinatura) {
+                    Asset ativoAAtualizar = new Asset(Id = ativo.Id);
+                    ativoAAtualizar.DocEntry_PC__c = pedido.DocEntry;
+                    ativoAAtualizar.Status = AssetPickListsValues.CONVERTIDO;
+                    ativoAAtualizar.Data_de_Utilizacao__c = Date.today();
+                    this.ativosAAtualizar.add(ativoAAtualizar);
+                }
+            }
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         }
     }
 }

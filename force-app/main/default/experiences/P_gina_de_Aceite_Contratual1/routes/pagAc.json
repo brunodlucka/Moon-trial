@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "9ff3ca5a-0e9a-4568-9265-7c18e6ae3a1f",
+  "appPageId" : "1c983861-1135-4d64-89cb-88b5114fe9dd",
+  "configurationTags" : [ ],
+  "id" : "523affe1-ca8f-4489-8b05-741911c115f4",
+  "label" : "PagAc",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-pagac",
+  "type" : "route",
+  "urlPrefix" : "pagac"
+}

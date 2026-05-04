@@ -116,8 +116,12 @@ public class ProrrogacaoContratoControllerTest {
         input.assinaturaIdVindi = 123456;
         input.ciclos = CICLOS;
         input.idAssinatura = assinaturaAtual.Id;
+<<<<<<< HEAD
         input.valorMensal = 2000.00;
         input.valorTotal = 6000.00;
+=======
+        input.valor = 2000.00;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         input.casoId = caso.Id;
         listInput.add(input);
 

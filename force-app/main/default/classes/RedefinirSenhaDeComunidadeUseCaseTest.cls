@@ -29,7 +29,11 @@ public class RedefinirSenhaDeComunidadeUseCaseTest {
     }
 
     private static Account criarConta () {
+<<<<<<< HEAD
         Account conta = TestUtils.criarConta(false);
+=======
+        Account conta = new Account();
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         conta.Name = 'João da Silva';
         conta.Celular__c = '11988776655';

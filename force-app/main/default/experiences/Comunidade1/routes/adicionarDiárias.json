@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "4e3a9539-37be-4425-8ff9-efd5c4e092f6",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "95f92927-865a-41db-8723-caeebdc88df8",
+  "label" : "Adicionar Diárias",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-adicionar-dirias",
+  "type" : "route",
+  "urlPrefix" : "adicionar-diarias"
+}

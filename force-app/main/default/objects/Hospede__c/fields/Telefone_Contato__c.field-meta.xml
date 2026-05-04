@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Telefone_Contato__c</fullName>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Telefone Contato</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

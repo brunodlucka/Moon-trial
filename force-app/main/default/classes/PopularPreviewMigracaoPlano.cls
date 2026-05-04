@@ -46,7 +46,18 @@ public class PopularPreviewMigracaoPlano {
 
     public void atualizaNovaInfo() {
         this.novaQtdTotal = calcularDePara(this.subAtual.SBQQ__Quantity__c);
+<<<<<<< HEAD
         this.novaQtdDisponivel = calcularDePara(this.subAtual.DiariasNaoUtilizadas__c);
+=======
+
+        // NOVA QUANTIDADE DISPONIVEL
+        if (this.subAtual.DiariasNaoUtilizadas__c == 0 ||
+            this.novaQtdTotal - this.subAtual.SBQQ__Quantity__c + this.subAtual.DiariasNaoUtilizadas__c < 0) {
+            this.novaQtdDisponivel = 0;
+        } else {
+            this.novaQtdDisponivel = this.novaQtdTotal - this.subAtual.SBQQ__Quantity__c + this.subAtual.DiariasNaoUtilizadas__c;
+        }
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         // NOVA QUANTIDADE DE RENOVACAO
         if (this.subAtual.SBQQ__ProductSubscriptionType__c == SubscriptionPickListsValues.RENEWABLE &&

@@ -3,7 +3,7 @@
     <fullName>Validacao_idade_minima</fullName>
     <active>true</active>
     <description>25/02/2022 - Gabriel Oliveira</description>
-    <errorConditionFormula>YEAR(TODAY()) - YEAR(Data_de_Nascimento__c) &lt; 16</errorConditionFormula>
+    <errorConditionFormula>YEAR(TODAY()) - YEAR(Data_de_Nascimento__c) &lt; 18</errorConditionFormula>
     <errorDisplayField>Data_de_Nascimento__c</errorDisplayField>
-    <errorMessage>O cliente precisa ter no mínimo 16 anos.</errorMessage>
+    <errorMessage>O cliente precisa ter no mínimo 18 anos.</errorMessage>
 </ValidationRule>

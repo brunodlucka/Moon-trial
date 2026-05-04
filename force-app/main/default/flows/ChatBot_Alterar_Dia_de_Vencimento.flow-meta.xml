@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <description>29/03/22 - Gabriel Oliveira
+Fluxo responsável por alterar o dia de vencimento para o atendimento via ChatBot.
+Somente é possível realizar esta operação para formas de pagamento diferente de Cartão de Crédito.</description>
+    <interviewLabel>ChatBot - Alterar Dia de Vencimento {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Alterar Dia de Vencimento</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Atualizar_Contrato_Pai</name>
+        <label>Atualizar Contrato Pai</label>
+        <locationX>572</locationX>
+        <locationY>235</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contratoPaiId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Dia_Vencimento__c</field>
+            <value>
+                <elementReference>diaVencimento</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contrato_Pai__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>449</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Atualizar_Contrato_Pai</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>contratoPaiId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>diaVencimento</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

@@ -5,7 +5,10 @@
 Campo criado para suprir as necessidades do Zapier.</description>
     <externalId>false</externalId>
     <formula>Account.Email__c</formula>
+<<<<<<< HEAD
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Email</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

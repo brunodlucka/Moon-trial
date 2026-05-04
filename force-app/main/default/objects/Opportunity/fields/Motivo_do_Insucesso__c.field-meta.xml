@@ -3,7 +3,10 @@
     <fullName>Motivo_do_Insucesso__c</fullName>
     <description>13/09/21 - Léo Araujo
 Campo criado para registrar o motivo do insucesso na perda de uma Oportunidade.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Motivo do Insucesso</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>

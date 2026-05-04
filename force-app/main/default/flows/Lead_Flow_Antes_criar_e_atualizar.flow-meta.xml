@@ -669,5 +669,9 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
+<<<<<<< HEAD
     <status>Active</status>
+=======
+    <status>Obsolete</status>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Flow>

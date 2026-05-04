@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Padrao</fullName>
+    <columns>NAME</columns>
+    <columns>Endpoint__c</columns>
+    <columns>Method__c</columns>
+    <columns>Content_Type__c</columns>
+    <columns>Named_Credential__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Padrão</label>
+    <language>pt_BR</language>
+</ListView>

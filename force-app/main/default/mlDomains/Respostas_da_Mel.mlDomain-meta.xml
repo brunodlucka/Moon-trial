@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Respostas que a Mel irá dar ao Cliente em caso de mensagens destinadas a ela.</description>
+    <label>Respostas da Mel</label>
+    <mlIntents>
+        <description>Respostas da Mel quando o Cliente enviar um agradecimento.</description>
+        <developerName>Resposta_de_agradecimento</developerName>
+        <label>Resposta de agradecimento</label>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Obrigado</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Obrigada</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Cancelar atendimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Desculpe eu consegui falar pelo telefone obrigado</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Obg</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Gratidão</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Não tenho interesse no plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Certo obrigado</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

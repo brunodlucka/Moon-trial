@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>10/09/21 - Gabriel Oliveira
+Documento para armazenar a logo da Montreal que será apresentada no PDF de Cotação.</description>
+    <internalUseOnly>false</internalUseOnly>
+    <name>Logo Montreal</name>
+    <public>true</public>
+</Document>

@@ -51,6 +51,14 @@
         <label>Tarifa balcão mais vantajosa</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
+=======
+        <fullName>Ação de Recuperação Inadimplência</fullName>
+        <default>false</default>
+        <label>Ação de Recuperação Inadimplência</label>
+    </customValue>
+    <customValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Comunicado de óbito</fullName>
         <default>false</default>
         <label>Comunicado de óbito</label>
@@ -61,6 +69,14 @@
         <label>Não pretende viajar nos próximos meses</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
+=======
+        <fullName>Cancelamento já solicitado e não realizado</fullName>
+        <default>false</default>
+        <label>Cancelamento já solicitado e não realizado</label>
+    </customValue>
+    <customValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Desempregado</fullName>
         <default>false</default>
         <label>Desempregado</label>
@@ -86,11 +102,27 @@
         <label>Dificuldade de contato com a central</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
+=======
+        <fullName>Não recebe boleto ou débito não efetuado</fullName>
+        <default>false</default>
+        <label>Não recebe boleto ou débito não efetuado</label>
+    </customValue>
+    <customValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Decisão judicial</fullName>
         <default>false</default>
         <label>Decisão judicial</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
+=======
+        <fullName>Cadastro sem autorização do cliente</fullName>
+        <default>false</default>
+        <label>Cadastro sem autorização do cliente</label>
+    </customValue>
+    <customValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fullName>Desistência dentro 7 dias</fullName>
         <default>false</default>
         <label>Desistência dentro 7 dias</label>
@@ -136,6 +168,7 @@
         <label>Plano funcional</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
         <fullName>Assinatura não renovada</fullName>
         <default>false</default>
         <label>Assinatura não renovada</label>
@@ -207,6 +240,12 @@
         <default>false</default>
         <isActive>false</isActive>
         <label>Óbito</label>
+=======
+        <fullName>Conteção de gastos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Conteção de gastos</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </customValue>
     <customValue>
         <fullName>Sem pretensão de viajar</fullName>
@@ -215,10 +254,35 @@
         <label>Sem pretensão de viajar</label>
     </customValue>
     <customValue>
+<<<<<<< HEAD
         <fullName>Conteção de gastos</fullName>
         <default>false</default>
         <isActive>false</isActive>
         <label>Conteção de gastos</label>
+=======
+        <fullName>Óbito</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Óbito</label>
+    </customValue>
+    <customValue>
+        <fullName>Quantidade de diárias superior ao contratado</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Quantidade de diárias superior ao contratado</label>
+    </customValue>
+    <customValue>
+        <fullName>Dificuldade de contato com a cobrança</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Dificuldade de contato com a cobrança</label>
+    </customValue>
+    <customValue>
+        <fullName>Valor de balcão ou internet mais vantajoso</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Valor de balcão ou internet mais vantajoso</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </customValue>
     <description>08/02 - Fernando
 Picklist global com valores de motivo de cancelamento.</description>

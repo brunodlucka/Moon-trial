@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+<<<<<<< HEAD
     <decisions>
         <name>Dependente</name>
         <label>Dependente</label>
@@ -23,6 +24,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <environments>Default</environments>
     <interviewLabel>DEV - gerar caso qd dependente atualizado {!$Flow.CurrentDateTime}</interviewLabel>
     <label>DEV - gerar caso qd dependente atualizado</label>
@@ -35,7 +38,11 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
+<<<<<<< HEAD
             <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+=======
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -48,8 +55,13 @@
     <recordCreates>
         <name>criarCaso</name>
         <label>criarCaso</label>
+<<<<<<< HEAD
         <locationX>50</locationX>
         <locationY>935</locationY>
+=======
+        <locationX>543</locationX>
+        <locationY>499</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>AccountId</field>
             <value>
@@ -59,7 +71,11 @@
         <inputAssignments>
             <field>Assunto__c</field>
             <value>
+<<<<<<< HEAD
                 <elementReference>Obter_assunto_Atualizar_dados_do_autorizado.Id</elementReference>
+=======
+                <stringValue>a1T8700000003HVEAY</stringValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -98,10 +114,17 @@
     <recordCreates>
         <name>criarProtocolo</name>
         <label>criarProtocolo</label>
+<<<<<<< HEAD
         <locationX>50</locationX>
         <locationY>695</locationY>
         <connector>
             <targetReference>Obter_assunto_Atualizar_dados_do_autorizado</targetReference>
+=======
+        <locationX>342</locationX>
+        <locationY>461</locationY>
+        <connector>
+            <targetReference>criarCaso</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <inputAssignments>
             <field>Conta__c</field>
@@ -119,6 +142,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
+<<<<<<< HEAD
         <name>Obter_assunto_Atualizar_dados_do_autorizado</name>
         <label>Obter assunto &quot;Atualizar dados do autorizado&quot;</label>
         <locationX>50</locationX>
@@ -172,6 +196,12 @@
         <label>obterConta</label>
         <locationX>50</locationX>
         <locationY>575</locationY>
+=======
+        <name>obterConta</name>
+        <label>obterConta</label>
+        <locationX>179</locationX>
+        <locationY>364</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarProtocolo</targetReference>
@@ -189,11 +219,27 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
+<<<<<<< HEAD
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Record_Type</targetReference>
         </connector>
+=======
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>obterConta</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Dependente__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <object>Contact</object>
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

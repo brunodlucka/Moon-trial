@@ -8,7 +8,10 @@ public without sharing class AtualizarHospedesController {
         @AuraEnabled public String numeroDeQuartos {get; set;}
         @AuraEnabled public Boolean isCommunity {get; set;}
         @AuraEnabled public Id idResgate {get; set;}
+<<<<<<< HEAD
         @AuraEnabled public Date dataCancelamentoGratis  {get; set;}
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     @AuraEnabled
@@ -39,7 +42,10 @@ public without sharing class AtualizarHospedesController {
         entradaUseCase.hospedesDosQuartos = hospedesOmnibees;
         entradaUseCase.idResgate = entrada.idResgate;
         entradaUseCase.isCommunity = entrada.isCommunity;
+<<<<<<< HEAD
         entradaUseCase.dataCancelamentoGratis = entrada.dataCancelamentoGratis;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         entradaUseCase.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
         return entradaUseCase;
     }

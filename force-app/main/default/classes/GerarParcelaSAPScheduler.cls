@@ -85,4 +85,8 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
   public void finish(Database.BatchableContext bc) {
     System.debug('Finalizou batch de criar Parcelas no SAP.');
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

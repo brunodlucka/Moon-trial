@@ -31,6 +31,13 @@ public class ObterAssinaturasCancelControllerTest {
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
         
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+<<<<<<< HEAD
+=======
+
+        SBQQ__Subscription__c assinaturaBonificada = TestUtils.criarAssinatura(false, conta, produto, contratoFilho, linha);
+        assinaturaBonificada.AssinaturaBonificada__c = true;
+        insert assinaturaBonificada;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     @isTest

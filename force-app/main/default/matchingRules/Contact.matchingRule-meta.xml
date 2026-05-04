@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MatchingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <matchingRules>
+        <fullName>Contatos_com_Email_Duplicados</fullName>
+        <description>27/09/21 - Léo Araujo
+Emails não podem ser iguais para dois ou mais contatos.</description>
+        <label>Contatos com Email Duplicados</label>
+        <matchingRuleItems>
+            <blankValueBehavior>NullNotAllowed</blankValueBehavior>
+            <fieldName>Email</fieldName>
+            <matchingMethod>Exact</matchingMethod>
+        </matchingRuleItems>
+        <ruleStatus>Active</ruleStatus>
+    </matchingRules>
+</MatchingRules>

@@ -4,7 +4,11 @@
     <defaultValue>false</defaultValue>
     <externalId>false</externalId>
     <label>Legado</label>
+<<<<<<< HEAD
     <trackHistory>false</trackHistory>
+=======
+    <trackHistory>true</trackHistory>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

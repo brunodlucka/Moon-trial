@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+<<<<<<< HEAD
+=======
+    <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>Submit</excludeButtons>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -34,6 +38,13 @@
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
+<<<<<<< HEAD
+=======
+                <behavior>Edit</behavior>
+                <field>Classificacao__c</field>
+            </layoutItems>
+            <layoutItems>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <behavior>Readonly</behavior>
                 <field>OwnerId</field>
             </layoutItems>
@@ -140,10 +151,13 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
+<<<<<<< HEAD
                 <field>Assinaturas_Canceladas__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>Motivo_do_cancelamento__c</field>
             </layoutItems>
         </layoutColumns>
@@ -157,18 +171,24 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
+<<<<<<< HEAD
                 <field>Multa_por_permanencia_minima__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>Multa_nao_compensatoria__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+<<<<<<< HEAD
                 <field>Multa_de_Adesao__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>Debitos_pendentes__c</field>
             </layoutItems>
         </layoutColumns>
@@ -374,7 +394,11 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>true</showSubmitAndAttachButton>
     <summaryLayout>
+<<<<<<< HEAD
         <masterLabel>00h8B000000EZpK</masterLabel>
+=======
+        <masterLabel>00h87000000Mz03</masterLabel>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

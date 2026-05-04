@@ -128,7 +128,11 @@
         <actionName>UpgradePlanoController</actionName>
         <actionType>apex</actionType>
         <connector>
+<<<<<<< HEAD
             <targetReference>ObterContato</targetReference>
+=======
+            <targetReference>Tela_Conclusao_Upgrade_de_plano</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -362,10 +366,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>04/02/2026 - André Mendes
 Adição de survey no final do processo [10285]
 
 21/02/2025 - Otavio Passarelli
+=======
+    <description>21/02/2025 - Otavio Passarelli
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Ajuste no fluxo para permitir que Upgrades sejam feitos mesmo com uma oportunidade na fase &quot;Em Renovação&quot; aberta na conta do cliente [US 8927].
 
 31/01/2025 - Leonardo Barão
@@ -418,6 +426,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
+<<<<<<< HEAD
     <recordCreates>
         <name>Criar_Caso</name>
         <label>Criar Caso</label>
@@ -518,6 +527,8 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <object>Protocolo__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <recordLookups>
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
@@ -582,6 +593,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+<<<<<<< HEAD
         <name>Obter_Assunto</name>
         <label>Obter Assunto</label>
         <locationX>50</locationX>
@@ -603,6 +615,8 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Obter_conta</name>
         <label>Obter conta</label>
         <locationX>1114</locationX>
@@ -773,6 +787,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+<<<<<<< HEAD
         <name>Obter_Record_Type</name>
         <label>Obter Record Type</label>
         <locationX>50</locationX>
@@ -801,6 +816,8 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Obter_usuario</name>
         <label>Obter usuário</label>
         <locationX>1114</locationX>
@@ -821,6 +838,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+<<<<<<< HEAD
     <recordLookups>
         <name>ObterContato</name>
         <label>ObterContato</label>
@@ -842,6 +860,8 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Erro_Existe_oportunidade_de_upgrade_em_aberto</name>
@@ -971,7 +991,11 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <name>Tela_Conclusao_Upgrade_de_plano</name>
         <label>Tela Conclusão - Upgrade de plano</label>
         <locationX>50</locationX>
+<<<<<<< HEAD
         <locationY>2942</locationY>
+=======
+        <locationY>2402</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -989,6 +1013,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+<<<<<<< HEAD
         <fields>
             <name>Tela_Conclusao_Upgrade_de_plano_Section1</name>
             <fieldType>RegionContainer</fieldType>
@@ -1054,6 +1079,8 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
     </screens>

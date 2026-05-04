@@ -110,4 +110,8 @@ public class CartaExpiradaIntegracaoSAPUseCaseTest {
             'O ControlAccount do pedido deve ser preenchido com o valor de ParametrosSAP__mdt Code.CartaControlAccount__c'
         );
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

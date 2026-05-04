@@ -2,8 +2,29 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>64.0</apiVersion>
     <assignments>
+<<<<<<< HEAD
         <name>Adicionar_ativo_para_lista</name>
         <label>Adicionar ativo para lista</label>
+=======
+        <name>Adicionar_Assinatura_Para_Lista</name>
+        <label>Adicionar Assinatura para lista</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>AssinaturasParaAtualizar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>SetarStatusDasAssinaturasParaExpiradoLoop</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>SetarContratoFilhoParaCancelado</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Adicionar_Ativo_Para_Lista</name>
+        <label>Adicionar Ativo para lista</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -23,6 +44,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
+<<<<<<< HEAD
             <assignToReference>assinaturaBonificadaId</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -31,6 +53,16 @@
         </assignmentItems>
         <connector>
             <targetReference>Obter_assinatura_bonificada_para_cancelamento</targetReference>
+=======
+            <assignToReference>IdsAssinaturasBonificadas</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>AtribuirIddasAssinaturasBonificadas.Assinatura_Gerada__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AtribuirIddasAssinaturasBonificadas</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <assignments>
@@ -46,7 +78,11 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Obter_Caso_de_Bonificacao_de_Diarias</targetReference>
+=======
+            <targetReference>Obter_Casos_de_Bonificacao_de_Diarias</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <assignments>
@@ -55,14 +91,22 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
+<<<<<<< HEAD
             <assignToReference>Obter_assinatura_bonificada_para_cancelamento.Status__c</assignToReference>
+=======
+            <assignToReference>SetarStatusDasAssinaturasParaExpiradoLoop.Status__c</assignToReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <operator>Assign</operator>
             <value>
                 <stringValue>Expirado</stringValue>
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Obter_ativos_para_cancelamento</targetReference>
+=======
+            <targetReference>Adicionar_Assinatura_Para_Lista</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <assignments>
@@ -78,16 +122,86 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Adicionar_ativo_para_lista</targetReference>
         </connector>
     </assignments>
     <decisions>
         <name>Cliente_ainda_tera_assinaturas_ativas_apos_cancelamento</name>
         <label>Cliente ainda terá assinaturas ativas após cancelamento?</label>
+=======
+            <targetReference>Adicionar_Ativo_Para_Lista</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetarContratoFilhoParaCancelado</name>
+        <label>Setar Contrato Filho para Cancelado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ContratoFilho.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SetarStatusDasAssinaturasParaExpiradoLoop.SBQQ__Contract__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ContratoFilho.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Cancelado</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ContratosFilhosParaAtualizar</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ContratoFilho</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>SetarStatusDasAssinaturasParaExpiradoLoop</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>NomeFlowConstante</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Caso - Subflow - Cancelamento de Assinaturas e Ativos Bonificados</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <description>Bypass temporário para resolver o TIMEOUT que está ocorrendo ao cancelar uma assinatura.</description>
+        <name>Bypass_temporario</name>
+        <label>Bypass temporário</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CancelamentoTotalSendoEfetuado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Bypass</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>bypass</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CancelamentoTotalSendoEfetuado</name>
+        <label>Cancelamento Total Sendo Efetuado?</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
+<<<<<<< HEAD
             <name>PossuiApenasUmaAssinaturaAtiva</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
@@ -95,11 +209,21 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <numberValue>1.0</numberValue>
+=======
+            <name>CancelamentoTotalSendoEfetuadoSim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>cancelamentoTotal</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </rightValue>
             </conditions>
             <connector>
                 <targetReference>Atribuir_Id_da_Conta</targetReference>
             </connector>
+<<<<<<< HEAD
             <label>Não</label>
         </rules>
     </decisions>
@@ -107,6 +231,63 @@
     <interviewLabel>Caso - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Subflow - Cancelamento de Assinaturas e Ativos Bonificados</label>
     <loops>
+=======
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ExisteCasosDeBonificaoDeDiarias</name>
+        <label>Existe Casos de Bonificação de Diárias?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ExisteCasoDeBonificaoDeDiariasSim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Casos_de_Bonificacao_de_Diarias</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuirIddasAssinaturasBonificadas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>Junior Zandrowski - 16/05/2026 - Ajustes para obter também as Assinaturas Bonificadas do Cliente, além das por indicação. Adicionado Cancelamento dos Contratos Filhos e Fault Paths [11283].
+
+Bypass temporário para resolver o TIMEOUT que está ocorrendo ao cancelar uma assinatura.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>cancelamentoTotal</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+({!quantidadeAssinaturasAtivas} - {!quantidadeDeAssinaturasSelecionadas}) = 0, 
+true, 
+false
+)</expression>
+    </formulas>
+    <interviewLabel>Caso - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Caso - Subflow - Cancelamento de Assinaturas e Ativos Bonificados</label>
+    <loops>
+        <name>AtribuirIddasAssinaturasBonificadas</name>
+        <label>Atribuir Id das Assinaturas Bonificadas</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Obter_Casos_de_Bonificacao_de_Diarias</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Atribuir_Id_da_assinatura_bonificada_para_cancelamento</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Obter_assinaturas_bonificadas_para_cancelamento</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Cancelar_ativos</name>
         <label>Cancelar ativos</label>
         <locationX>0</locationX>
@@ -117,7 +298,25 @@
             <targetReference>Setar_status_do_ativo_para_Expirado</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
+<<<<<<< HEAD
             <targetReference>Atualizar_assinatura_bonificada</targetReference>
+=======
+            <targetReference>Atualizar_assinaturas_bonificada</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>SetarStatusDasAssinaturasParaExpiradoLoop</name>
+        <label>Setar Status das Assinaturas para Expirado Loop</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Obter_assinaturas_bonificadas_para_cancelamento</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Setar_status_da_assinatura_para_Expirado</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Obter_ativos_para_cancelamento</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -140,23 +339,41 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+<<<<<<< HEAD
         <name>Obter_assinatura_bonificada_para_cancelamento</name>
         <label>Obter assinatura bonificada para cancelamento</label>
+=======
+        <name>Obter_assinaturas_bonificadas_para_cancelamento</name>
+        <label>Obter assinaturas bonificadas para cancelamento</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
+<<<<<<< HEAD
             <targetReference>Setar_status_da_assinatura_para_Expirado</targetReference>
+=======
+            <targetReference>SetarStatusDasAssinaturasParaExpiradoLoop</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
+<<<<<<< HEAD
             <operator>EqualTo</operator>
             <value>
                 <elementReference>assinaturaBonificadaId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
+=======
+            <operator>In</operator>
+            <value>
+                <elementReference>IdsAssinaturasBonificadas</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
@@ -172,9 +389,15 @@
         <filterLogic>and</filterLogic>
         <filters>
             <field>SBQQ__CurrentSubscription__c</field>
+<<<<<<< HEAD
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Obter_assinatura_bonificada_para_cancelamento.Id</elementReference>
+=======
+            <operator>In</operator>
+            <value>
+                <elementReference>IdsAssinaturasBonificadas</elementReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -182,15 +405,27 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+<<<<<<< HEAD
         <name>Obter_Caso_de_Bonificacao_de_Diarias</name>
         <label>Obter Caso de Bonificação de Diárias</label>
+=======
+        <description>Obtém casos de Bonificação, do Cliente e de Indicados pelo cliente.</description>
+        <name>Obter_Casos_de_Bonificacao_de_Diarias</name>
+        <label>Obter Casos de Bonificação de Diárias</label>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
+<<<<<<< HEAD
             <targetReference>Atribuir_Id_da_assinatura_bonificada_para_cancelamento</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
+=======
+            <targetReference>ExisteCasosDeBonificaoDeDiarias</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2) AND 3</filterLogic>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <filters>
             <field>Cliente_Indicado__c</field>
             <operator>EqualTo</operator>
@@ -199,17 +434,32 @@
             </value>
         </filters>
         <filters>
+<<<<<<< HEAD
+=======
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>clienteSolicitandoCancelamento</elementReference>
+            </value>
+        </filters>
+        <filters>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <field>Assunto_do_Caso__c</field>
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Bonificação de Diárias</stringValue>
             </value>
         </filters>
+<<<<<<< HEAD
         <getFirstRecordOnly>true</getFirstRecordOnly>
+=======
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+<<<<<<< HEAD
         <name>Atualizar_assinatura_bonificada</name>
         <label>Atualizar assinatura bonificada</label>
         <locationX>0</locationX>
@@ -226,10 +476,50 @@
         <locationY>0</locationY>
         <inputReference>ativosParaAtualizar</inputReference>
     </recordUpdates>
+=======
+        <name>Atualizar_assinaturas_bonificada</name>
+        <label>Atualizar Assinaturas Bonificadas</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Atualizar_Ativos</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>RegistrarLogErro</targetReference>
+        </faultConnector>
+        <inputReference>AssinaturasParaAtualizar</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Ativos</name>
+        <label>Atualizar Ativos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>AtualizarContratosFilhos</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>RegistrarLogErro</targetReference>
+        </faultConnector>
+        <inputReference>ativosParaAtualizar</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>AtualizarContratosFilhos</name>
+        <label>Atualizar Contratos Filhos</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>RegistrarLogErro</targetReference>
+        </faultConnector>
+        <inputReference>ContratosFilhosParaAtualizar</inputReference>
+    </recordUpdates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
+<<<<<<< HEAD
             <targetReference>Cliente_ainda_tera_assinaturas_ativas_apos_cancelamento</targetReference>
         </connector>
     </start>
@@ -240,6 +530,44 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+=======
+            <targetReference>Bypass_temporario</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>RegistrarLogErro</name>
+        <label>Registrar Log de Erro</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>clienteSolicitandoCancelamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeFlowConstante</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>AssinaturasParaAtualizar</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </variables>
     <variables>
         <name>ativosParaAtualizar</name>
@@ -250,6 +578,16 @@
         <objectType>Asset</objectType>
     </variables>
     <variables>
+<<<<<<< HEAD
+=======
+        <name>Bypass</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>casoDeCancelamento</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
@@ -265,6 +603,32 @@
         <isOutput>false</isOutput>
     </variables>
     <variables>
+<<<<<<< HEAD
+=======
+        <name>ContratoFilho</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contract</objectType>
+    </variables>
+    <variables>
+        <name>ContratosFilhosParaAtualizar</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contract</objectType>
+    </variables>
+    <variables>
+        <name>IdsAssinaturasBonificadas</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>quantidadeAssinaturasAtivas</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
@@ -275,4 +639,15 @@
             <numberValue>0.0</numberValue>
         </value>
     </variables>
+<<<<<<< HEAD
+=======
+    <variables>
+        <name>quantidadeDeAssinaturasSelecionadas</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>1</scale>
+    </variables>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </Flow>

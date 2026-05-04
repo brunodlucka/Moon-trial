@@ -58,6 +58,10 @@ global with sharing class BuscaHoteisAtivosController {
                     resultadoHoteis.hotelDestaque   = hotel.HotelDestaque__c;
                     resultadoHoteis.montrealIndica  = hotel.MontrealIndica__c;
                     resultadoHoteis.hotelPetFriendly= hotel.HotelPetFriendly__c;
+<<<<<<< HEAD
+=======
+                    resultadoHoteis.novoHotel       = hotel.Novo_Hotel__c;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     resultadoHoteis.amenidades      = obterAmenidades(hotel.Amenidades__c);
                     preencherCamposEndereco(resultadoHoteis, hotel);
 
@@ -227,6 +231,10 @@ global with sharing class BuscaHoteisAtivosController {
         public Boolean hotelDestaque;
         public Boolean montrealIndica;
         public Boolean hotelPetFriendly;
+<<<<<<< HEAD
+=======
+        public Boolean novoHotel;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         public List<Integer> amenidades;
         public String rua;
         public String cidade;

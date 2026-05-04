@@ -6,6 +6,7 @@
     <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
     <picklistValues>
+<<<<<<< HEAD
         <picklist>AcaoFideliza__c</picklist>
         <values>
             <fullName>Análise sem necessidade de atuação</fullName>
@@ -108,38 +109,35 @@
     </picklistValues>
     <picklistValues>
         <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
+=======
+        <picklist>Ferramenta_de_Retencao__c</picklist>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <values>
-            <fullName>Parcial</fullName>
+            <fullName>Alteração de categoria</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Total</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Categoria__c</picklist>
-        <values>
-            <fullName>Automático</fullName>
+            <fullName>Congelamento</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Elogio</fullName>
+            <fullName>Desconto</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Informação</fullName>
+            <fullName>Diária bônus</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Reclamação</fullName>
+            <fullName>Downgrade</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Solicitação</fullName>
+            <fullName>Isenção de multa não compensatória</fullName>
             <default>false</default>
         </values>
         <values>
+<<<<<<< HEAD
             <fullName>Sugestão</fullName>
             <default>false</default>
         </values>
@@ -264,13 +262,17 @@
         <picklist>Forma_de_pagamento__c</picklist>
         <values>
             <fullName>Boleto</fullName>
+=======
+            <fullName>Marcação de reserva</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
         <values>
-            <fullName>Cartão de crédito</fullName>
+            <fullName>Outros</fullName>
             <default>false</default>
         </values>
         <values>
+<<<<<<< HEAD
             <fullName>Débito em conta</fullName>
             <default>false</default>
         </values>
@@ -421,13 +423,21 @@
         </values>
         <values>
             <fullName>Decisão judicial</fullName>
+=======
+            <fullName>Parcela grátis</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Desconhece a aquisição</fullName>
+            <fullName>Prorrogação de assinatura</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
         <values>
+            <fullName>Redução de diárias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+<<<<<<< HEAD
             <fullName>Desempregado</fullName>
             <default>false</default>
         </values>
@@ -513,6 +523,13 @@
         </values>
         <values>
             <fullName>Tarifa balcão mais vantajosa</fullName>
+=======
+            <fullName>Reversão de no-show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
     </picklistValues>
@@ -669,6 +686,7 @@
         </values>
     </picklistValues>
     <picklistValues>
+<<<<<<< HEAD
         <picklist>Reincidencia__c</picklist>
         <values>
             <fullName>Não</fullName>
@@ -903,6 +921,8 @@
         </values>
     </picklistValues>
     <picklistValues>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <picklist>Type</picklist>
         <values>
             <fullName>Feature Request</fullName>

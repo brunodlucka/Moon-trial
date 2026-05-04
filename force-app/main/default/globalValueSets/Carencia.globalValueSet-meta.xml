@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>3 Parcelas</fullName>
+        <default>true</default>
+        <label>3 Parcelas</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Parcela</fullName>
+        <default>false</default>
+        <label>1 Parcela</label>
+    </customValue>
+    <description>08/09/21 - Léo Araujo
+Campo picklist com os períodos de carência.</description>
+    <masterLabel>Carência</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

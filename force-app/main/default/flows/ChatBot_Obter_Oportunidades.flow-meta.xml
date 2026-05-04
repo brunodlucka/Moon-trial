@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <description>Obtém as oportunidades em aberto ou as oportunidades que foram fechadas nos últimos 15 dias.</description>
+    <formulas>
+        <description>Data para encontrar as oportunidades que foram fechadas recentemente</description>
+        <name>dataFechadoRecente</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} - 15</expression>
+    </formulas>
+    <interviewLabel>Chat bot - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Obter Oportunidades</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Busca as ultimas oportunidades em aberto ou fechadas nos últimos dias do cliente, para serem exibidas no chat bot.</description>
+        <name>getOportunidades</name>
+        <label>getOportunidades</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <filterLogic>1 AND ((2 OR (3 AND 4)))</filterLogic>
+        <filters>
+            <field>ContactId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contatoBot.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsClosed</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CloseDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>dataFechadoRecente</elementReference>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <outputReference>oportunidades</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>StageName</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Tipo_da_Oportunidade__c</queriedFields>
+        <queriedFields>Tipo_de_Pendencia__c</queriedFields>
+        <queriedFields>Data_da_Analise__c</queriedFields>
+        <queriedFields>Forma_de_Pagamento__c</queriedFields>
+        <queriedFields>Carencia__c</queriedFields>
+        <queriedFields>CreatedDate</queriedFields>
+        <queriedFields>CloseDate</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getOportunidades</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Contato passado do bot.</description>
+        <name>contatoBot</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>oportunidadeEncontrada</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>oportunidades</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+</Flow>

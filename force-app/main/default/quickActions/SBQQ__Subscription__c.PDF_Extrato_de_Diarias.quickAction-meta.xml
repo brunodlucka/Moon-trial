@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>13/04/2022 - Gabriel Oliveira
+Botão para gerar PDF do Extrato de Diárias</description>
+    <label>PDF - Extrato de Diárias</label>
+    <lightningWebComponent>extratoDiariasPdf</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

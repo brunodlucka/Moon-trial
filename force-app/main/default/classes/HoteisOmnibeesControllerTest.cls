@@ -161,4 +161,8 @@ public class HoteisOmnibeesControllerTest {
             FROM Administracao_Hotelaria__c WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.CIDADES
         ];
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

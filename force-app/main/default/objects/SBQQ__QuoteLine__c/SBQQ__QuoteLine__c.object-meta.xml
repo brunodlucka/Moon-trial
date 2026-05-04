@@ -130,7 +130,11 @@
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
         <content>Pagina_de_registro_Linha_de_cotacao_Padrao</content>
+<<<<<<< HEAD
         <formFactor>Small</formFactor>
+=======
+        <formFactor>Large</formFactor>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
@@ -138,7 +142,11 @@
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
         <content>Pagina_de_registro_Linha_de_cotacao_Padrao</content>
+<<<<<<< HEAD
         <formFactor>Large</formFactor>
+=======
+        <formFactor>Small</formFactor>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>

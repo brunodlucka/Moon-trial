@@ -7,6 +7,7 @@ Descrição do hotel retornado da consulta na API Omnibees HotelSearch (Property
     <inlineHelpText>Descrição do hotel retornado da consulta na API Omnibees HotelSearch.</inlineHelpText>
     <label>Descrição do hotel Omnibees</label>
     <length>100000</length>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>LongTextArea</type>
     <visibleLines>5</visibleLines>

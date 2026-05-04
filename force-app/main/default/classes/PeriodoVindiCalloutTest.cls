@@ -211,6 +211,116 @@ public class PeriodoVindiCalloutTest {
         
     }
 
+<<<<<<< HEAD
+=======
+    @isTest
+    static void obterCicloPeloIdAssinaturaTest() {
+
+        String idAssinatura = '73839443';
+
+        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+
+        PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
+
+        Integer ciclo = vindiCallOut.obterCicloPeloIdAssinatura(idAssinatura, 'desc');
+
+        Test.stopTest();
+
+        Assert.isNotNull(ciclo);
+    }
+
+    @isTest
+    public static void obterPrimeiroCicloPeloIdAssinaturaTest() {
+
+        String idAssinatura = '73839443';
+
+        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+
+        PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
+
+        Integer ciclo = vindiCallOut.obterPrimeiroCicloPeloIdAssinatura(idAssinatura);
+
+        Test.stopTest();
+
+        Assert.isNotNull(ciclo);        
+    }
+
+    @isTest
+    public static void obterUltimoCicloPeloIdAssinaturaTest() {
+
+        String idAssinatura = '73839443';
+
+        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+
+        PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
+
+        Integer ciclo = vindiCallOut.obterUltimoCicloPeloIdAssinatura(idAssinatura);
+
+        Test.stopTest();
+
+        Assert.isNotNull(ciclo);        
+    }
+
+    @isTest
+    public static void obterUsosPorPeriodoTest() {
+
+        Integer periodId = 12345;
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockObterUsosPorPeriodoResource = new StaticResourceCalloutMock();
+        mockObterUsosPorPeriodoResource.setStaticResource('GetObterUsosPorPeriodoResource');
+        multiStaticMock.addRequestMock('callout:Vindi/periods/12345/usages', mockObterUsosPorPeriodoResource);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        PeriodoVindiCallout periodoVindiCallOut = new PeriodoVindiCallout(new Log());
+        PeriodoVindiCallout.VindiUsageResponse usageResponse = periodoVindiCallOut.obterUsosPorPeriodo(periodId);
+        Test.stopTest();
+
+        Assert.isNotNull(usageResponse.usages);
+        Assert.isNotNull(usageResponse.usages[0].id);
+        Assert.isNotNull(usageResponse.usages[0].created_at);
+        Assert.isNotNull(usageResponse.usages[0].product_item.id);
+        Assert.isNull(usageResponse.usages[0].bill);
+    }
+
+    @isTest
+    public static void obterPeriodosFuturosTest() {
+
+        String idAssinatura = '73839443';
+        Date dataDeCorte = Date.newInstance(2026, 09, 01);
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockObterPeriodosFuturos = new StaticResourceCalloutMock();
+        mockObterPeriodosFuturos.setStaticResource('GetObterPeriodosFuturosResource');
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A73839443+AND+start_at%3E%3D2026-09-01', mockObterPeriodosFuturos);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        PeriodoVindiCallout periodoVindiCallOut = new PeriodoVindiCallout(new Log());
+        PeriodoVindiCallout.VindiPeriodResponse periodResponse = periodoVindiCallOut.obterPeriodosFuturos(idAssinatura, dataDeCorte);
+        Test.stopTest();
+
+        Assert.isNotNull(periodResponse);
+    }
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public class MockPeriodUpdateRequest implements HttpCalloutMock {
         public List<HttpResponse> responses {get; private set;}
         public List<PeriodoVindiCallout.UpdatePeriodCommand> comands {get; private set;}

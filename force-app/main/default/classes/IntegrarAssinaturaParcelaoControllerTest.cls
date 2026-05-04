@@ -120,7 +120,11 @@ public  class IntegrarAssinaturaParcelaoControllerTest {
         Contract contrato = [SELECT ID FROM Contract LIMIT 1];
         Test.startTest();
        
+<<<<<<< HEAD
         IntegrarAssinaturaParcelaoController.adicionar(contrato.Id);
+=======
+        String retorno = IntegrarAssinaturaParcelaoController.adicionar(contrato.Id);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Test.stopTest();
         
         SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
@@ -128,6 +132,10 @@ public  class IntegrarAssinaturaParcelaoControllerTest {
         Assert.isNotNull(linha.DocNum__c);
         Assert.isNotNull(linha.TransNum__c);
     }    
+<<<<<<< HEAD
 }
 
 
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

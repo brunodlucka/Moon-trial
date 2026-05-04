@@ -5,6 +5,20 @@
     <description>19/02/2025 - Junior Zandrowski (RecordType criado para atender as USs 9135 e 9136)</description>
     <label>Registros Expirados</label>
     <picklistValues>
+<<<<<<< HEAD
+=======
+        <picklist>MotivoPerdaoNoShow__c</picklist>
+        <values>
+            <fullName>Autorizado pelo gestor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Autorizado pelo hotel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <picklist>Status__c</picklist>
         <values>
             <fullName>Aguardando pagamento</fullName>

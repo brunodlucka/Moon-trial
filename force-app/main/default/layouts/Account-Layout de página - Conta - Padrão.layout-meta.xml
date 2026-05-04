@@ -306,7 +306,11 @@
         <fields>NAME</fields>
         <fields>Assinatura_renovada__c</fields>
         <fields>SBQQ__ProductName__c</fields>
+<<<<<<< HEAD
         <fields>Vigencia__c</fields>
+=======
+        <fields>Status__c</fields>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <fields>SBQQ__Quantity__c</fields>
         <fields>Valor_Total_Liquido_da_Assinatura__c</fields>
         <fields>Valor_Mensal_da_Assinatura__c</fields>

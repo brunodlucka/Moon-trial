@@ -1,0 +1,39 @@
+
+{
+  "charges": [
+    {
+      "updated_at": "2023-01-24T16:00:53.000-03:00",
+      "status": "pending",
+      "print_url": "https://sandbox-app.vindi.com.br/customer/charges/8950138?b=9226921&m=6236&t=4ae29b23-8a48-48c6-b7de-7a3cefb2fb67",
+      "payment_method_code": null,
+      "payment_method": {
+        "type": "PaymentMethod::BankSlip",
+        "public_name": "Boleto banc�rio",
+        "name": "Boleto Banc�rio",
+        "id": "6236",
+        "code": "bank_slip"
+      },
+      "paid_at": null,
+      "last_transaction": {
+        "gateway_response_fields": {
+          "typable_barcode": "34191.75009 00133.071118 11111.160005 7 92420000099650"
+        }
+      },
+      "installments": 1,
+      "id": "8950138",
+      "due_at": "2023-01-27T02:59:59.000Z",
+      "customer": {
+        "name": "Review Sprint 1 - Teste 1",
+        "id": 1640431,
+        "email": "teste15@test.com.br"
+      },
+      "created_at": "2023-01-24T16:00:53.000-03:00",
+      "bill": {
+        "id": 9226921
+      },
+      "attempt_count": 0,
+      "amount": "996.5"
+    }
+  ]
+}
+  

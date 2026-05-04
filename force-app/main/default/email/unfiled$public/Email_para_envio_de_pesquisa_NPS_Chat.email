@@ -1,6 +1,7 @@
 <table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
 <tr valign="top" height="400" >
 <td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="1" >
+<<<<<<< HEAD
 <![CDATA[<p class="MsoNormal" align="center" style="text-align: center; color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; line-height: 150%;"><font face="Arial, sans-serif" style=""><span style="line-height: 150%;">Olá!</span></font></p>
 
 <p class="MsoNormal" align="center" style="text-align: center; color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; line-height: 150%;"><br></p>
@@ -14,5 +15,14 @@ alguma dúvida, entre em contato conosco pelo telefone </span><span style="line-
 610 3311</span><span style="line-height: 150%;">,
 pelo </span><span style="line-height: 150%;">Portal
 do Cliente</span><span style="line-height: 150%;"> no site ou no </span><span style="line-height: 150%;">App Montreal Viagens</span></font><span style="font-size: 12pt; line-height: 150%;"><font face="Arial, sans-serif">.</font></span></p>]]></td>
+=======
+<![CDATA[<p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><font face="Arial, sans-serif">Olá!</font></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><br></p><p class="MsoNormal" align="center" style="text-align: center; line-height: 24px;"><font style="font-size: 12pt;">Seu atendimento foi concluído no dia&nbsp;</font><font face="arial" style="font-size: 12pt;"><b>{!LiveChatTranscript.CreatedDate}</b></font><span style="font-size: 12pt; line-height: 24px;">.</span></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><span style="font-size: 12pt;"><br></span></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><span style="font-size: 12pt;">Seguem abaixo os dados do atendimento:</span></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><span style="font-size: 12pt; text-align: left;"><br></span></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><span style="font-size: 12pt; text-align: left;">Número do protocolo:</span><b style="font-size: 12pt; text-align: left;">&nbsp;</b><b style="font-size: 12pt;">{!LiveChatTranscript.Protocolo__c}</b></p><p class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; line-height: 24px;"><font face="Arial, sans-serif" style="font-size: 12pt; text-align: left;">Atendente:&nbsp;</font><b style="font-size: 12pt; text-align: left; font-family: Arial, sans-serif;">{!LiveChatTranscript.OwnerFullName}</b></p>
+
+<p class="MsoNormal" align="center" style="color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; text-align: center; line-height: 150%;"><a href="https://montrealviagens.my.salesforce-sites.com/avaliacaodeatendimento/TakeSurvey?id=a218700000001eCAAQ&amp;cId={!Contact.Id}&amp;caId={!Case.Id}"><br></a></p><p class="MsoNormal" align="center" style="color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; text-align: center; line-height: 150%;"><b><a href="https://montrealviagens.my.salesforce-sites.com/avaliacaodeatendimento/TakeSurvey?id=a218700000001eCAAQ&amp;cId={!Contact.Id}&amp;caId={!Case.Id}">Avaliar atendimento</a></b></p><p class="MsoNormal" align="center" style="color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; text-align: center; line-height: 150%;"><br></p><p class="MsoNormal" align="center" style="color: rgb(0, 0, 0); font-size: 12pt; font-family: arial; text-align: center; line-height: 150%;"><font face="Arial, sans-serif" style=""><span style="line-height: 150%;">Caso tenha
+alguma dúvida, entre em contato conosco pelo telefone </span><span style="line-height: 150%;">0800
+610 3311</span><span style="line-height: 150%;">,
+pelo </span><span style="line-height: 150%;">Portal
+do Cliente</span><span style="line-height: 150%;"> no site ou no </span><span style="line-height: 150%;">App Montreal Viagens</span></font><span style="line-height: 150%;"><font face="Arial, sans-serif" style="">.</font><font face="Merriweather" style="font-size: 16pt;"><o:p></o:p></font></span></p>]]></td>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </tr>
 </table>

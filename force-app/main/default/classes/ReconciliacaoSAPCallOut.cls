@@ -18,11 +18,14 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         this.token = token;
     }
 
+<<<<<<< HEAD
     public ReconciliacaoSAPCallOut setUtilizarValorPreenchido() {
         this.utilizarValorPreenchido = true;
         return this;
     }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     private Map<String, String> montarCabecalho() {
         return new Map<String,String> {
             'Cookie' => this.token.obter()
@@ -51,12 +54,17 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
             dadosParcelao.TransId = comando.getTransIdParcelaUnica();
             dadosParcelao.CreditOrDebit = 'codCredit';
 
+<<<<<<< HEAD
             if(this.utilizarValorPreenchido){
                 dadosParcelao.ReconcileAmount = parcelinha.Total;
             }else {
                 if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
                 else dadosParcelao.ReconcileAmount = parcelinha.Total;
             }
+=======
+            if (parcelinha == null || parcelinha.Total > valorParaAbaterParcelinha) dadosParcelao.ReconcileAmount = valorParaAbaterParcelinha;
+            else dadosParcelao.ReconcileAmount = parcelinha.Total;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
             valorRecalculado += dadosParcelao.ReconcileAmount;
             

@@ -4,7 +4,11 @@
         <label>Mel NPS</label>
         <name>Mel_NPS</name>
     </botMlDomain>
+<<<<<<< HEAD
     <botUser>usuario.automacao@viagensmontreal.com.hm</botUser>
+=======
+    <botUser>usuario.automacao@viagensmontreal.com</botUser>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
@@ -31,6 +35,14 @@
             <fieldName>MessagingSession.Id</fieldName>
             <messageType>EmbeddedMessaging</messageType>
         </contextVariableMappings>
+<<<<<<< HEAD
+=======
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <dataType>Id</dataType>
         <developerName>RoutableId</developerName>
         <label>ID roteável</label>
@@ -38,7 +50,11 @@
     <defaultOutboundFlow>OmniFlowOutboundRotearDaMel</defaultOutboundFlow>
     <description>Um bot para realizar pesquisa NPS</description>
     <label>Mel NPS</label>
+<<<<<<< HEAD
     <logPrivateConversationData>false</logPrivateConversationData>
+=======
+    <logPrivateConversationData>true</logPrivateConversationData>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <richContentEnabled>true</richContentEnabled>
     <sessionTimeout>480</sessionTimeout>
     <type>Bot</type>

@@ -3,7 +3,10 @@
     <fullName>Valor_secundario__c</fullName>
     <description>25/06/2023 - Léo Araujo
 Indica o resultado da diferença entre o valor total líquido e o valor pago na Vindi para a assinatura vinculada ao registro. Utilizado para a criação da carta de crédito secundária no SAP.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <formula>IF(RecordType.DeveloperName = &quot;Valores_pagos&quot;, Assinatura__r.Valor_Total_Liquido_da_Assinatura__c - Valor_primario__c, null)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Indica o resultado da diferença entre o valor total líquido e o valor pago na Vindi para a assinatura vinculada ao registro. Utilizado para a criação da carta de crédito secundária no SAP.</inlineHelpText>

@@ -115,7 +115,11 @@
                 </rightValue>
             </conditions>
             <conditions>
+<<<<<<< HEAD
                 <leftValueReference>$Record.DataReferencia__c</leftValueReference>
+=======
+                <leftValueReference>$Record.Data_referencia__c</leftValueReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <operator>IsChanged</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -143,7 +147,11 @@ Responsável por calcular e atribuir os valores M-1 e M-12 aos registros de Dese
     <formulas>
         <name>Data_de_referencia_ano_anterior_inicial</name>
         <dataType>Date</dataType>
+<<<<<<< HEAD
         <expression>DATE(YEAR({!$Record.DataReferencia__c})-1, MONTH({!$Record.DataReferencia__c}), 1)</expression>
+=======
+        <expression>DATE(YEAR({!$Record.Data_referencia__c})-1, MONTH({!$Record.Data_referencia__c}), 1)</expression>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </formulas>
     <formulas>
         <name>Data_de_referencia_mes_anterior_final</name>
@@ -153,7 +161,11 @@ Responsável por calcular e atribuir os valores M-1 e M-12 aos registros de Dese
     <formulas>
         <name>Data_de_referencia_mes_anterior_inicial</name>
         <dataType>Date</dataType>
+<<<<<<< HEAD
         <expression>DATE(YEAR({!$Record.DataReferencia__c}), MONTH({!$Record.DataReferencia__c}) -1, 1)</expression>
+=======
+        <expression>DATE(YEAR({!$Record.Data_referencia__c}), MONTH({!$Record.Data_referencia__c}) -1, 1)</expression>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </formulas>
     <formulas>
         <name>M1</name>
@@ -220,14 +232,22 @@ Responsável por calcular e atribuir os valores M-1 e M-12 aos registros de Dese
             </value>
         </filters>
         <filters>
+<<<<<<< HEAD
             <field>DataReferencia__c</field>
+=======
+            <field>Data_referencia__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <operator>GreaterThanOrEqualTo</operator>
             <value>
                 <elementReference>Data_de_referencia_ano_anterior_inicial</elementReference>
             </value>
         </filters>
         <filters>
+<<<<<<< HEAD
             <field>DataReferencia__c</field>
+=======
+            <field>Data_referencia__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <operator>LessThanOrEqualTo</operator>
             <value>
                 <elementReference>Data_de_referencia_ano_anterior_final</elementReference>
@@ -269,14 +289,22 @@ Responsável por calcular e atribuir os valores M-1 e M-12 aos registros de Dese
             </value>
         </filters>
         <filters>
+<<<<<<< HEAD
             <field>DataReferencia__c</field>
+=======
+            <field>Data_referencia__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <operator>GreaterThanOrEqualTo</operator>
             <value>
                 <elementReference>Data_de_referencia_mes_anterior_inicial</elementReference>
             </value>
         </filters>
         <filters>
+<<<<<<< HEAD
             <field>DataReferencia__c</field>
+=======
+            <field>Data_referencia__c</field>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <operator>LessThanOrEqualTo</operator>
             <value>
                 <elementReference>Data_de_referencia_mes_anterior_final</elementReference>

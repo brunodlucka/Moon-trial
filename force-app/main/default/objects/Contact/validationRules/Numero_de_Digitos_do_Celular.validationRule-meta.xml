@@ -4,7 +4,11 @@
     <active>true</active>
     <description>30/12/2021 - Léo Araujo
 Valida se o número de Celular informado tem 11 dígitos e é formado apenas por números
+<<<<<<< HEAD
 14/01 - Álvaro.
+=======
+14/01  - Álvaro. 
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Adicionada regra para ignorar o tipo de registro Funcionário.</description>
     <errorConditionFormula>AND(NOT(LEN(MobilePhone) = 11 &amp;&amp; REGEX(MobilePhone,&quot;[0-9]*&quot;)), NOT(RecordType.DeveloperName = &quot;Funcionario&quot;))</errorConditionFormula>
     <errorDisplayField>MobilePhone</errorDisplayField>

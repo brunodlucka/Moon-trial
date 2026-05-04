@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "aed18f72-3228-4a12-a7e6-d959b5e1fb06",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "e3a913af-f0e5-45d4-8a24-452f5ca4dc70",
+  "label" : "Alterar Forma de Pagamento",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-alterar-forma-de-pagamento",
+  "type" : "route",
+  "urlPrefix" : "alterar-forma-de-pagamento"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "0f0a79be-460d-48c8-bc98-cc4eb5770c11",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "b8c4874c-c4b5-4845-bef3-baf76c5e02b9",
+  "label" : "Fale Conosco",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-fale-conosco",
+  "type" : "route",
+  "urlPrefix" : "fale-conosco"
+}

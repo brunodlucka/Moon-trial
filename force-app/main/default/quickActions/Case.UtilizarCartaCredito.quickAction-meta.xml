@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permite ao usuário utilizar cartas de crédito de forma manual para aplicar desconto na assinatura do cliente.</description>
+    <flowDefinition>Utilizacao_Manual_Cartas_Credito</flowDefinition>
+    <label>Utilizar carta de crédito</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

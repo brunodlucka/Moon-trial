@@ -3,14 +3,18 @@
     <label>Prazo Padrão</label>
     <protected>false</protected>
     <values>
+<<<<<<< HEAD
         <field>AquisicaoDeClienteCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>CartaControlAccount__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+<<<<<<< HEAD
         <field>CartaExpiradaItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -23,6 +27,8 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>CompraCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -39,10 +45,13 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+<<<<<<< HEAD
         <field>DiariaExpiradaItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>ItemBonificadoItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -171,14 +180,18 @@
         <value xsi:type="xsd:double">15.0</value>
     </values>
     <values>
+<<<<<<< HEAD
         <field>RetencaoCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>TaxaProrrogacaoItemCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+<<<<<<< HEAD
         <field>UsageComplementoBonificado__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -187,6 +200,8 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>UsageMulta__c</field>
         <value xsi:nil="true"/>
     </values>
@@ -203,10 +218,13 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+<<<<<<< HEAD
         <field>VendaInternaCostingCode__c</field>
         <value xsi:nil="true"/>
     </values>
     <values>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <field>VendaItemCode__c</field>
         <value xsi:nil="true"/>
     </values>

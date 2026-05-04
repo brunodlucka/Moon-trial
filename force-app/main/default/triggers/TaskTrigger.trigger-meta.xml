@@ -1,5 +1,13 @@
+<<<<<<< HEAD
 <?xml version='1.0' encoding='UTF-8'?>
 <ApexTrigger xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>59.0</apiVersion>
   <status>Active</status>
 </ApexTrigger>
+=======
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTrigger xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <status>Active</status>
+</ApexTrigger>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

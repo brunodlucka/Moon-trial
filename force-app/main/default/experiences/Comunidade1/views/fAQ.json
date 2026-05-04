@@ -1,0 +1,60 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "4aa93755-24c5-4b70-bc0b-f89c2cd12168",
+  "label" : "FAQ",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "e44b136c-dc21-48ad-94f2-ee03fa1e4234",
+          "columns" : [ {
+            "UUID" : "80307814-f703-42c6-a6e5-8c6fc1835be4",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "e44b136c-dc21-48ad-94f2-ee03fa1e4234",
+      "regions" : [ {
+        "id" : "80307814-f703-42c6-a6e5-8c6fc1835be4",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "65e24cde-99fd-470c-b781-07faf176c7ed",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "FAQ"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "d0be55c5-896d-40a1-bdfe-19d0b5643032",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dee13723-c7b2-4d1a-81f3-9d3718d5a5cb",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-faq"
+}

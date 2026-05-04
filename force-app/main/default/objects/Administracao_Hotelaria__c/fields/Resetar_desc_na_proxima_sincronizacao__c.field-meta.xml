@@ -7,6 +7,7 @@ Quando desmarcado, a descrição do hotel não será atualizada na próxima sinc
     <externalId>false</externalId>
     <inlineHelpText>Quando desmarcado, a descrição do hotel não será resetada na próxima sincronização.</inlineHelpText>
     <label>Resetar desc. na próxima sincronização</label>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

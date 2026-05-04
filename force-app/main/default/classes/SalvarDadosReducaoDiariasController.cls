@@ -22,9 +22,12 @@ global without sharing class SalvarDadosReducaoDiariasController {
         AssetRepository assetRepository = new AssetRepository();
 
         List<Asset> ativosList = assetRepository.obterPorManutencaoTemporaria(input.assinaturaId, new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL }, input.diariasAlteradas);
+<<<<<<< HEAD
         if(input.assinaturaFuturaId != null){
             ativosList.addAll(assetRepository.obterPorManutencaoTemporaria(input.assinaturaFuturaId, new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL }, input.diariasAlteradas));
         }
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         List<Asset> ativosParaAtualizar = new List<Asset>();
 
         for (Asset ativo : ativosList) {
@@ -51,7 +54,10 @@ global without sharing class SalvarDadosReducaoDiariasController {
         public Integer diariasAlteradas;
         @InvocableVariable
         public String tipoReducao;
+<<<<<<< HEAD
         @InvocableVariable
         public String assinaturaFuturaId;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 }

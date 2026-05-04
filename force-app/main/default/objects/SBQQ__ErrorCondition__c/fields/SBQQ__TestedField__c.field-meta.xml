@@ -3,7 +3,12 @@
     <fullName>SBQQ__TestedField__c</fullName>
     <deprecated>false</deprecated>
     <description>Field on the Quote object that should be used in testing this condition.</description>
+<<<<<<< HEAD
     <inlineHelpText>Field on the Quote object that should be used in testing this condition.</inlineHelpText>
+=======
+    <externalId>false</externalId>
+    <inlineHelpText>Campo no objeto Cotação que deve ser usado ao testar essa condição.</inlineHelpText>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Tested Field</label>
     <required>false</required>
     <trackTrending>false</trackTrending>
@@ -47,6 +52,7 @@
                 <default>false</default>
                 <label>Status_do_cupom__c</label>
             </value>
+<<<<<<< HEAD
             <value>
                 <fullName>PerfilDoUsuario__c</fullName>
                 <default>false</default>
@@ -57,6 +63,8 @@
                 <default>false</default>
                 <label>PermissoesCustomizadasDoUsuario__c</label>
             </value>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>Quote</controllingFieldValue>
@@ -81,6 +89,7 @@
             <valueName>Status_do_cupom__c</valueName>
         </valueSettings>
         <valueSettings>
+<<<<<<< HEAD
             <controllingFieldValue>Quote</controllingFieldValue>
             <valueName>PerfilDoUsuario__c</valueName>
         </valueSettings>
@@ -89,6 +98,8 @@
             <valueName>PermissoesCustomizadasDoUsuario__c</valueName>
         </valueSettings>
         <valueSettings>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <controllingFieldValue>Product Option</controllingFieldValue>
             <controllingFieldValue>Configuration Attributes</controllingFieldValue>
             <valueName>Unit Price</valueName>

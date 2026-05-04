@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+<<<<<<< HEAD
+=======
+    <description>Atualizado por Vitor - 22/10/2022
+
+Campos conta, contato e protocolo criados no fluxo ChatBot_Criar_Protocolo_de_Atendimento</description>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <environments>Default</environments>
     <interviewLabel>Sessão do Messaging - Whatsapp - Criar Protocolo e Caso {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Sessão do Messaging - Depois e Atualizar</label>
@@ -26,8 +32,13 @@
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
+<<<<<<< HEAD
         <locationX>303</locationX>
         <locationY>379</locationY>
+=======
+        <locationX>333</locationX>
+        <locationY>395</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_Sessao_do_Messaging</targetReference>
@@ -47,8 +58,13 @@
     <recordLookups>
         <name>Obter_Contato</name>
         <label>Obter Contato</label>
+<<<<<<< HEAD
         <locationX>176</locationX>
         <locationY>379</locationY>
+=======
+        <locationX>183</locationX>
+        <locationY>394</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Conta</targetReference>
@@ -68,8 +84,13 @@
     <recordUpdates>
         <name>Atualizar_Sessao_do_Messaging</name>
         <label>Atualizar Sessão do Messaging</label>
+<<<<<<< HEAD
         <locationX>435</locationX>
         <locationY>378</locationY>
+=======
+        <locationX>515</locationX>
+        <locationY>394</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>Email_Contato__c</field>
             <value>

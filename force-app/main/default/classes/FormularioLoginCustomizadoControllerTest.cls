@@ -86,4 +86,8 @@ public class FormularioLoginCustomizadoControllerTest {
         System.assert(resposta instanceof FormularioLoginCustomizadoController.Falha, 'Deveria ser uma instancia da classe interna Falha');
         System.assertEquals(null, resposta.url, 'A url deveria ser nula pois Site.login() sempre retorna nulo em classes de teste');
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

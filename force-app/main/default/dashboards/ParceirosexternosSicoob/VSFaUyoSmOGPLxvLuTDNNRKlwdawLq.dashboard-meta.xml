@@ -319,8 +319,13 @@
     </dashboardGridLayout>
     <dashboardType>SpecifiedUser</dashboardType>
     <isGridLayout>true</isGridLayout>
+<<<<<<< HEAD
     <owner>heitor.bresola@viagensmontreal.com</owner>
     <runningUser>heitor.bresola@viagensmontreal.com</runningUser>
+=======
+    <owner>leonardo.barao@viagensmontreal.com</owner>
+    <runningUser>leonardo.barao@viagensmontreal.com</runningUser>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <textColor>#000000</textColor>
     <title>Dashboard gestor parceiro externo Sicoob</title>
     <titleColor>#000000</titleColor>

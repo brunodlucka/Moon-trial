@@ -8,5 +8,9 @@ Campo utilizado para realizar distribuição automática de Leads por critério 
     <externalId>false</externalId>
     <label>Distribuição automática</label>
     <trackFeedHistory>false</trackFeedHistory>
+<<<<<<< HEAD
+=======
+    <trackHistory>false</trackHistory>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <type>Checkbox</type>
 </CustomField>

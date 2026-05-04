@@ -1,6 +1,7 @@
 //Adding 2 DML statements here so Guest user can submit these 2 DMLs
 //Without this, Guest user will not be able to submit these records becasue of new Guest user security
 //
+<<<<<<< HEAD
 public without sharing class  ViewSurveyControllerWithoutSharing {
     //this method is ONLY to do DML in without sharing mode
     //Make sure to try/catch any errors in the calling method
@@ -12,4 +13,17 @@ public without sharing class  ViewSurveyControllerWithoutSharing {
     public static void createSurveyQuestionResponse(List <SurveyQuestionResponse__c> sqrList){
         insert sqrList;
     }
+=======
+public without sharing class ViewSurveyControllerWithoutSharing {
+	//this method is ONLY to do DML in without sharing mode
+	//Make sure to try/catch any errors in the calling method
+	public static void createSurveyTaken(SurveyTaker__c st) {
+		insert st;
+	}
+	//this method is ONLY to do DML in without sharing mode
+	//Make sure to try/catch any errors in the calling method
+	public static void createSurveyQuestionResponse(List<SurveyQuestionResponse__c> sqrList) {
+		insert sqrList;
+	}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 }

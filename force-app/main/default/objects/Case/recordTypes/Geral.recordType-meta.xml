@@ -7,6 +7,7 @@
     <description>Utilizado para casos gerais da Montreal</description>
     <label>Geral</label>
     <picklistValues>
+<<<<<<< HEAD
         <picklist>AcaoFideliza__c</picklist>
         <values>
             <fullName>Análise sem necessidade de atuação</fullName>
@@ -22,6 +23,43 @@
         </values>
         <values>
             <fullName>Ação de prevenção de evasão</fullName>
+=======
+        <picklist>Campanha__c</picklist>
+        <values>
+            <fullName>Black Friday</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia das Crianças</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia das Mães</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia dos Namorados</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dia dos Pais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mês do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Páscoa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Semana do consumidor</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
     </picklistValues>
@@ -32,11 +70,27 @@
             <default>false</default>
         </values>
         <values>
+<<<<<<< HEAD
             <fullName>Neutro</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Não aplicável</fullName>
+=======
+            <fullName>Campanhas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Elogio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fideliza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
         <values>
@@ -45,6 +99,7 @@
         </values>
     </picklistValues>
     <picklistValues>
+<<<<<<< HEAD
         <picklist>FaixaEtaria__c</picklist>
         <values>
             <fullName>Até 24 anos</fullName>
@@ -146,6 +201,8 @@
         </values>
     </picklistValues>
     <picklistValues>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <picklist>Origin</picklist>
         <values>
             <fullName>Automático</fullName>
@@ -302,6 +359,7 @@
         </values>
     </picklistValues>
     <picklistValues>
+<<<<<<< HEAD
         <picklist>Reincidencia__c</picklist>
         <values>
             <fullName>Não</fullName>
@@ -476,6 +534,15 @@
         </values>
         <values>
             <fullName>Voucher Fideliza</fullName>
+=======
+        <picklist>TemaCampanhas__c</picklist>
+        <values>
+            <fullName>Campanhas de vendas - GVE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campanhas promocionais</fullName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <default>false</default>
         </values>
     </picklistValues>

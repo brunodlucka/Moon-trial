@@ -1,0 +1,52 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "26b1928a-a3aa-4c75-bf8c-52d61bab552a",
+  "label" : "Question Detail",
+  "regions" : [ {
+    "id" : "608634ea-7feb-4517-87ef-19ce9f188bb9",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "id" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:feedItemDetail",
+      "id" : "1c821d9f-1917-4db5-b384-b7328066427f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9eefd7b3-1cd9-4f11-b749-4de4d1be463e",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "1400780d-7670-4010-a6ae-40128be2be58",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "a94a3a8d-7c0f-4343-84d4-7270f9e56cb9",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record.Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "fa908235-eec6-4a52-a5e4-2cb9651ba136",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c5903465-0fb4-4a4a-82fe-a73e71a3fe26",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "feeditem"
+}

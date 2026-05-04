@@ -96,6 +96,26 @@
                 <identifier>RecordOrigem_cField</identifier>
             </fieldInstance>
         </itemInstances>
+<<<<<<< HEAD
+=======
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Campanha__c</fieldItem>
+                <identifier>RecordCampanha_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Origem__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Bonificação campanhas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Facet-8c04a7b5-66ea-4f86-a088-0e6364cbfa0d</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -147,6 +167,32 @@
                 </visibilityRule>
             </fieldInstance>
         </itemInstances>
+<<<<<<< HEAD
+=======
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TipoDeCampanha__c</fieldItem>
+                <identifier>RecordtipoDeCampanha_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Origem__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Bonificação campanhas</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </fieldInstance>
+        </itemInstances>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Facet-63236d8f-7535-4e52-9447-97443c48e6d0</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -343,6 +389,14 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>actionNames</name>
+<<<<<<< HEAD
+=======
+                    <valueList>
+                        <valueListItems>
+                            <value>New</value>
+                        </valueListItems>
+                    </valueList>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>maxRecordsToDisplay</name>

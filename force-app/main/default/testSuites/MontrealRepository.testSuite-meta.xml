@@ -13,9 +13,17 @@
     <testClassName>ContentVersionRepositoryTest</testClassName>
     <testClassName>ContractRepositoryTest</testClassName>
     <testClassName>ContratoPaiRepositoryTest</testClassName>
+<<<<<<< HEAD
     <testClassName>EntitlementRepositoryTest</testClassName>
     <testClassName>HospedeRepositoryTest</testClassName>
     <testClassName>ItemDeResgateRepositoryTest</testClassName>
+=======
+    <testClassName>CupomRepositoryTest</testClassName>
+    <testClassName>EntitlementRepositoryTest</testClassName>
+    <testClassName>HospedeRepositoryTest</testClassName>
+    <testClassName>ItemDeResgateRepositoryTest</testClassName>
+    <testClassName>LeadRepositoryTest</testClassName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <testClassName>OpportunityRepositoryTest</testClassName>
     <testClassName>PricebookEntryRepositoryTest</testClassName>
     <testClassName>PricebookRepositoryTest</testClassName>
@@ -32,5 +40,8 @@
     <testClassName>SurveyQuestionRepositoryTest</testClassName>
     <testClassName>SurveyRepositoryTest</testClassName>
     <testClassName>UserRepositoryTest</testClassName>
+<<<<<<< HEAD
     <testClassName>LeadRepositoryTest</testClassName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 </ApexTestSuite>

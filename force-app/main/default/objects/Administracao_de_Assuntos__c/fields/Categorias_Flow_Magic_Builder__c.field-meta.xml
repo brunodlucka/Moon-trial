@@ -40,6 +40,14 @@ Campo criação unica e exclusivamente para gestão dos valores disponível na a
                 <default>false</default>
                 <label>Fideliza</label>
             </value>
+<<<<<<< HEAD
+=======
+            <value>
+                <fullName>Campanhas</fullName>
+                <default>false</default>
+                <label>Campanhas</label>
+            </value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </valueSetDefinition>
     </valueSet>
 </CustomField>

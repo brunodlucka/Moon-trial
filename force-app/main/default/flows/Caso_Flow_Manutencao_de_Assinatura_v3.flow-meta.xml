@@ -18,7 +18,10 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <outputParameters>
             <assignToReference>Cliente_adimplente</assignToReference>
             <name>isAdimplente</name>
@@ -43,7 +46,10 @@
             </value>
         </inputParameters>
         <nameSegment>ObterAssinaturaIdsVindiController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <outputParameters>
             <assignToReference>colecao_Assinaturas</assignToReference>
             <name>output</name>
@@ -620,6 +626,17 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <name>Texto_Escolha_uma_assinatura</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Escolha uma assinatura:&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tabela_Assinaturas</name>
@@ -668,6 +685,17 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -685,6 +713,17 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <name>C_pia_1_de_Texto_nao_existem_assinaturas_elegiveis</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;﻿Não será possível prosseguir com o caso de {!Obter_caso.Assunto__r.Name}, pois o cliente &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; assinaturas com ciclos de pagamento restantes.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -702,6 +741,17 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <name>Texto_nao_existem_assinaturas_elegiveis</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;﻿Não será possível prosseguir com o caso de {!Obter_caso.Assunto__r.Name}, pois o cliente &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -719,6 +769,17 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <name>MensagemManutencaoBloqueada</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não é permitido realizar manutenções em contas que possuam assinaturas com &lt;/strong&gt;&lt;a href=&quot;{!fmlUrlAssinaturaFutura}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Diárias Futuras utilizadas&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>

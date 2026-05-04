@@ -46,8 +46,12 @@ public class DowngradeAssinaturaSAPUseCase {
 
     ParcelaSAPCallout.Parcelinha parcelaUnica;
 
+<<<<<<< HEAD
     Decimal ciclosPagos;
     Decimal valorPago;
+=======
+    Decimal ciclosUtilizados;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     Decimal diariasReduzidas;
     Date dataInicioParcelinhasNovoProduto;
 
@@ -87,6 +91,7 @@ public class DowngradeAssinaturaSAPUseCase {
         this.subRepo = new SubscriptionRepository();
         this.itemDeManutRepo = new ItemDeManutencaoRepository();
 
+<<<<<<< HEAD
         if (temItemDeValoresPagos()) {
             this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
             this.valorPago = this.itemDeManutencaoValoresPagos.ValorTotal__c;
@@ -95,6 +100,9 @@ public class DowngradeAssinaturaSAPUseCase {
             this.ciclosPagos = imVp?.CiclosTotais__c ?? 0;
             this.valorPago = imVp?.ValorTotal__c ?? 0;
         }
+=======
+        this.ciclosUtilizados = this.itemDeManutencaoDiariasReduzidas.CiclosUtilizados__c;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     public void executar() {
@@ -231,7 +239,11 @@ public class DowngradeAssinaturaSAPUseCase {
                         this.parcelaUnica = installment;
                     }
                 } else {
+<<<<<<< HEAD
                     if (indexParcelinha >= this.ciclosPagos) {
+=======
+                    if (indexParcelinha >= this.ciclosUtilizados) {
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         if (saldoParcelinha > 0) {
                             ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();
                             installment.InstallmentId = (indexParcelinha + 1).toString();
@@ -429,6 +441,10 @@ public class DowngradeAssinaturaSAPUseCase {
             assinatura.SBQQ__Product__r.Name
         });
         parcela.U_MON_AssinaturaSF = assinatura.Name;
+<<<<<<< HEAD
+=======
+        parcela.BPL_IDAssignedToInvoice = '1';
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
         taxExtension.MainUsage = usageSAP.UsageVendaPadrao__c.intValue().toString();

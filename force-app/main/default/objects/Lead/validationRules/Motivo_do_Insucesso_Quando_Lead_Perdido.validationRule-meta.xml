@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_do_Insucesso_Quando_Lead_Perdido</fullName>
+    <active>true</active>
+    <description>23/09/21 - Fernando
+Regra para obrigar o Vendedor a preencher o campo Motivo do Insucesso antes de alterar o Status para Fechado - Não Convertido</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status, &quot;Fechado - Não Convertido&quot;), 
+  ISBLANK(TEXT(Motivo_do_Insucesso__c))
+)</errorConditionFormula>
+    <errorMessage>Para marcar o status do Lead como Fechado - Não Convertido, favor informar o Motivo do Insucesso.</errorMessage>
+</ValidationRule>

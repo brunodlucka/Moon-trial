@@ -52,6 +52,10 @@ public abstract class CancelamentoAssinaturasAbstract {
     /* maps globais */
     protected Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas;
     protected Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap;
+<<<<<<< HEAD
+=======
+    protected Map<Id, Boolean> assinaturaFuturaEstaNaListaMap;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
     public CancelamentoAssinaturasAbstract(List<ParametrosProcesso> parametros, Case casoCancelamento, Id accountId, Log log) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
@@ -89,6 +93,10 @@ public abstract class CancelamentoAssinaturasAbstract {
         this.contratoPai = this.contratoPaiRepo.obterPor(accountId);
         this.mapContratoFilhoAssinaturas = preencherMapaDeContratoFilhoTodasAssinaturasConta();
         this.assinaturaPorIdMap = preencherMapaDeAssinaturaPorId();
+<<<<<<< HEAD
+=======
+        this.assinaturaFuturaEstaNaListaMap = new Map<Id, Boolean>();
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     public void iniciar() {
@@ -159,6 +167,14 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void criarItensDeManutencao(SBQQ__Subscription__c sub, ParametrosProcesso param) {
+<<<<<<< HEAD
+=======
+
+        System.debug('[CancelamentoAssinaturasAbstract] > criarItensDeManutencao');
+        System.debug('[CancelamentoAssinaturasAbstract] > sub: ' + sub);
+        System.debug('[CancelamentoAssinaturasAbstract] > param: ' + param);
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         if (sub.AssinaturaBonificada__c) return;
         ItemDeManutencaoFactory factoryItem = new ItemDeManutencaoFactory(sub, this.casoCancelamento);
         if (param.valorPago > 0)
@@ -166,8 +182,19 @@ public abstract class CancelamentoAssinaturasAbstract {
         if (param.multaNaoCompensatoria + param.debitosPendentes > 0)
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeMultaDeCancelamento(param.multaNaoCompensatoria + param.debitosPendentes));
         if (assinaturaPossuiDiariasUtilizadas(sub)){
+<<<<<<< HEAD
             this.listaItemDeManutAbater.add(factoryItem.definirItemDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
             Item_de_manutencao__c itemDeEstornoDiariasUtilizadas = factoryItem.definirItemDeEstornoDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais);
+=======
+
+            System.debug('[CancelamentoAssinaturasAbstract] > ENTROU NO IF POSSUI DIARIAS UTILIZADAS');
+
+            this.listaItemDeManutAbater.add(factoryItem.definirItemDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais));
+            Item_de_manutencao__c itemDeEstornoDiariasUtilizadas = factoryItem.definirItemDeEstornoDeDiariasUtilizadas(sub.DiariasUtilizadas__c.intValue(), sub.SBQQ__NetPrice__c, param.cicloAtual, param.ciclosTotais);
+
+            System.debug('[CancelamentoAssinaturasAbstract] > itemDeEstornoDiariasUtilizadas: ' + itemDeEstornoDiariasUtilizadas);
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             if(itemDeEstornoDiariasUtilizadas.ValorTotal__c > 0)
                 this.listaItemDeManut.add(itemDeEstornoDiariasUtilizadas);
         }
@@ -270,6 +297,12 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void cancelarAssinaturaFutura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+<<<<<<< HEAD
+=======
+
+        if(this.assinaturaFuturaEstaNaListaMap.containsKey(assinatura.AssinaturaFutura__c)) return;
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         SBQQ__Subscription__c assinaturaFutura = new SBQQ__Subscription__c(
             Id = assinatura.AssinaturaFutura__c, 
             Status__c = SubscriptionPickListsValues.CANCELAMENTO_QUITADO,
@@ -278,6 +311,10 @@ public abstract class CancelamentoAssinaturasAbstract {
             Caso_de_cancelamento__c = this.casoCancelamento.Id
         );
         this.listaAtualizacoesSalesforce.add(assinaturaFutura);
+<<<<<<< HEAD
+=======
+        this.assinaturaFuturaEstaNaListaMap.put(assinatura.AssinaturaFutura__c, true);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         cancelarOuExpirarAtivos(assinaturaFutura, false);
         verificarSeExistemAtivosReservados(assinaturaFutura);
     }

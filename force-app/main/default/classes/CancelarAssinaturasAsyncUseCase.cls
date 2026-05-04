@@ -106,14 +106,27 @@ public class CancelarAssinaturasAsyncUseCase {
             this.contratoPai = this.contratoPaiRepo.obterPor(this.casoCancelamento.AccountId);
     
             preencherMapaDeAssinaturaEContratoFilhoPorId(assinaturaIds);
+<<<<<<< HEAD
+=======
+
+            System.debug('[CancelarAssinaturasAsyncUseCase] > ANTES DO FOR DE IMs > this.itensDeManutencao: ' + this.itensDeManutencao);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     
             for (Item_de_manutencao__c im : this.itensDeManutencao) {
                 if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.MULTA) {
                     this.totalMulta += im.ValorTotal__c;
                     this.mapAssinaturaItemMultaCancelamento.put(im.Assinatura__r.Name, im);
                 } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS) {
+<<<<<<< HEAD
                     this.totalDiariasUtilizadas += im.ValorTotal__c;
                     this.mapAssinaturaItemDiariasUtilizadas.put(im.Assinatura__r.Name, im);
+=======
+                    System.debug('[CancelarAssinaturasAsyncUseCase] > Entrou no IF de DIARIAS_UTILIZADAS');
+                    this.totalDiariasUtilizadas += im.ValorTotal__c;
+                    this.mapAssinaturaItemDiariasUtilizadas.put(im.Assinatura__r.Name, im);
+                    System.debug('[CancelarAssinaturasAsyncUseCase] > im: ' + im);
+                    System.debug('[CancelarAssinaturasAsyncUseCase] > this.mapAssinaturaItemDiariasUtilizadas: ' + this.mapAssinaturaItemDiariasUtilizadas);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.DIARIAS_NAO_UTILIZADAS) {
                     this.mapAssinaturaItemDiariasNaoUtilizadas.put(im.Assinatura__r.Name, im);
                 } else if (im.RecordTypeId == ItemDeManutencaoTipoDeRegistro.VALORES_PAGOS) {
@@ -727,11 +740,24 @@ public class CancelarAssinaturasAsyncUseCase {
         }
     
         private void gerarParcelaUnicaParaDiariasUtilizadas(SBQQ__Subscription__c sub) {
+<<<<<<< HEAD
+=======
+
+            System.debug('[CancelarAssinaturasAsyncUseCase] > gerarParcelaUnicaParaDiariasUtilizadas > sub: ' + sub);
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada params = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
             params.log = this.log;
             params.token = this.token;
             params.assinatura = sub;
             params.itemDiariasUtilizadas = this.mapAssinaturaItemDiariasUtilizadas.get(sub.Name);
+<<<<<<< HEAD
+=======
+
+            System.debug('[CancelarAssinaturasAsyncUseCase] > gerarParcelaUnicaParaDiariasUtilizadas > this.mapAssinaturaItemDiariasUtilizadas: ' + this.mapAssinaturaItemDiariasUtilizadas);
+            System.debug('[CancelarAssinaturasAsyncUseCase] > gerarParcelaUnicaParaDiariasUtilizadas > params: ' + params);
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             new GerarParcelaDiariasUtilizadasUseCase(params).iniciar();
         }
     

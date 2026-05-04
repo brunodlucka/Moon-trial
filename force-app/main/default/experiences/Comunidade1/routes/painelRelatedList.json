@@ -1,0 +1,10 @@
+{
+  "activeViewId" : "26090656-d3e1-4da9-a62b-acb14fcb088a",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "6ed32533-82bc-4aee-9a42-637ec093509b",
+  "label" : "Painel Related List",
+  "routeType" : "relatedlist-01Z",
+  "type" : "route",
+  "urlPrefix" : "dashboard"
+}

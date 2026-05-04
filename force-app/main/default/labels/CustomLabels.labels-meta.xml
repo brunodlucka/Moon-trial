@@ -15,5 +15,24 @@
         <protected>false</protected>
         <shortDescription>ttlMsgPedidoEmAnaliseDeCredito</shortDescription>
         <value>Dados recebidos com sucesso!</value>
+<<<<<<< HEAD
+=======
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesInfoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrência mensal.</value>
+    </labels>
+    <labels>
+        <fullName>txtTermosAceitesIsencaoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>Em contrapartida à isenção da Taxa de Adesão concedida, o cliente ficará sujeito ao cumprimento do prazo de permanência mínima de 12 (doze) meses, período no qual não poderá cancelar o plano contratado, sob pena de multa.</value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </labels>
 </CustomLabels>

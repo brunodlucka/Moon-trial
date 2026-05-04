@@ -4,7 +4,7 @@
     <protected>false</protected>
     <values>
         <field>Cambio__c</field>
-        <value xsi:type="xsd:double">7.0</value>
+        <value xsi:type="xsd:double">6.0</value>
     </values>
     <values>
         <field>Moeda__c</field>

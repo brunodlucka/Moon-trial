@@ -7,7 +7,11 @@ public class AvaliacaoDeAtendimentoBotController {
 
         try{
             BotInputs input = inputs.get(0);
+<<<<<<< HEAD
             new AvaliacaoDeAtendimentoUseCase(input.messagingSessionId, Integer.valueOf(input.notaDoAtendimento), Integer.valueOf(input.probabilidadeDeIndicacao), input.solicitacaoAtendida).executar();
+=======
+            new AvaliacaoDeAtendimentoUseCase(input.messagingSessionId, Integer.valueOf(input.notaDoAtendimento), Integer.valueOf(input.probabilidadeDeIndicacao)).executar();
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             botOutput.sucesso = true;
         }
         catch (Exception e) {
@@ -27,9 +31,12 @@ public class AvaliacaoDeAtendimentoBotController {
 
         @InvocableVariable (label = '"Em uma escala de 1 a 10 o quanto você indicaria a Montreal para um amigo(a)?"')
         public String probabilidadeDeIndicacao;
+<<<<<<< HEAD
 
         @InvocableVariable (label = '"A sua solicitação foi atendida nesse contato?"')
         public String solicitacaoAtendida;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
     
     public class BotOutputs{

@@ -93,4 +93,8 @@ private class ValidaResgateNoSapControllerTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

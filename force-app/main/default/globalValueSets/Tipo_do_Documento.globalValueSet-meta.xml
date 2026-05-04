@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>CPF</fullName>
+        <default>true</default>
+        <label>CPF</label>
+    </customValue>
+    <customValue>
+        <fullName>CNPJ</fullName>
+        <default>false</default>
+        <label>CNPJ</label>
+    </customValue>
+    <description>06/09/21 - Léo
+Picklist global para escolha do tipo de documento (CPF ou CNPJ)</description>
+    <masterLabel>Tipo do Documento</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

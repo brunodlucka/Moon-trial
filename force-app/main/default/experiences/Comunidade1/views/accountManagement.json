@@ -1,0 +1,93 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "23140cdb-7a7a-42fd-96f9-6824d153608a",
+  "label" : "Account Management",
+  "regions" : [ {
+    "id" : "45ca4efe-c032-4726-9cea-c6ab24b36b05",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "7158bb92-d6b4-4890-abf7-94098f5b1d31",
+          "activeTab" : "tab1",
+          "tabs" : [ {
+            "UUID" : "3eb0391b-cd21-4822-b56c-4a8950dfd4c8",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : {
+                "customTitle" : "Members",
+                "parentRecordId" : "{!CurrentUser.accountId}",
+                "relatedListName" : "Users",
+                "showBreadCrumbs" : "false",
+                "showCustomTitle" : "true",
+                "showManualRefreshButton" : "false",
+                "showRowNumbers" : "false"
+              },
+              "fqn" : "forceCommunity:relatedList"
+            } ],
+            "tabKey" : "tab1",
+            "tabName" : "Members"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "7158bb92-d6b4-4890-abf7-94098f5b1d31",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "customTitle" : "Seus Dados",
+            "parentRecordId" : "{!CurrentUser.accountId}",
+            "relatedListName" : "Users",
+            "showBreadCrumbs" : false,
+            "showCustomTitle" : true,
+            "showManualRefreshButton" : true,
+            "showRowNumbers" : false
+          },
+          "componentName" : "forceCommunity:relatedList",
+          "id" : "d6273629-25e7-47de-a505-41fc9bb32827",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "3eb0391b-cd21-4822-b56c-4a8950dfd4c8",
+        "regionLabel" : "Members",
+        "regionName" : "tab1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ac3f9b88-b91f-4e0e-885f-4dca94cd5be4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "6428c25a-a931-4cf3-bc0c-709fadf9cf55",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Account Management"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1331e1ad-c000-4b4b-9c26-133bae3139ac",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f0936d50-b42b-4baf-8da5-1baf2b38e4bc",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "account-management"
+}

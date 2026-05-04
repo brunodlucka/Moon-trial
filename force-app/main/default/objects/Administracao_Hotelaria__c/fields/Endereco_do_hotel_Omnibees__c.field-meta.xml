@@ -8,6 +8,7 @@ Endereço do hotel retornado da consulta na API Omnibees HotelSearch (Property-&
     <label>Endereço do hotel Omnibees</label>
     <length>255</length>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>

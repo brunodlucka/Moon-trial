@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+<<<<<<<< HEAD:force-app/main/default/classes/AplicarDescontoAssinaturaUseCase.cls-meta.xml
     <apiVersion>62.0</apiVersion>
     <packageVersions>
         <majorNumber>254</majorNumber>
+========
+    <apiVersion>55.0</apiVersion>
+    <packageVersions>
+        <majorNumber>248</majorNumber>
+>>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65:force-app/main/default/classes/AnteciparRenovacaoAssControllerTest.cls-meta.xml
         <minorNumber>1</minorNumber>
         <namespace>SBQQ</namespace>
     </packageVersions>

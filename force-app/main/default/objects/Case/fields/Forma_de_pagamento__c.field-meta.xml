@@ -28,6 +28,11 @@
                 <default>false</default>
                 <label>Débito em conta</label>
             </value>
+            <value>
+                <fullName>Dinheiro</fullName>
+                <default>false</default>
+                <label>Dinheiro</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

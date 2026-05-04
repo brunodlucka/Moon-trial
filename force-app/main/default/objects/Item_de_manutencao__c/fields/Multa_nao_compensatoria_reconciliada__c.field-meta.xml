@@ -4,7 +4,10 @@
     <defaultValue>false</defaultValue>
     <description>26/06/2023 - Léo Araujo
 Indica se o parcelão da multa não compensatória foi reconciliado no SAP com o crédito primário.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <inlineHelpText>Indica se o parcelão da multa não compensatória foi reconciliado no SAP com o crédito primário</inlineHelpText>
     <label>Multa não compensatória reconciliada</label>
     <trackHistory>false</trackHistory>

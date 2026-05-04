@@ -9,6 +9,7 @@
                         <thead>
                             <tr class="slds-line-height_reset cabecalho">
                                 <th scope="col">
+<<<<<<< HEAD
                                     <div class="slds-truncate slds-text-align_center tabelaHead"
                                         title={label.telaDeResgateDiariasTabelaColunaStatus}>
                                         <b>{label.telaDeResgateDiariasTabelaColunaStatus}</b>
@@ -16,6 +17,8 @@
                                     </div>
                                 </th>
                                 <th scope="col">
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                                     <div class="slds-truncate slds-text-align_center tabelaHead" title={label.txtTabelaDeAssinaturasCabecalhoAssinatura}>
                                         <b>{label.txtTabelaDeAssinaturasCabecalhoAssinatura}</b>
                                     </div>
@@ -45,11 +48,22 @@
                                         <span style="position:relative; top:-4px;"><lightning-helptext content={label.txtTabelaDeAssinaturasToolTipDiariasDisponiveis}></lightning-helptext></span>
                                     </div>
                                 </th>
+<<<<<<< HEAD
+=======
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title={label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}</b>
+                                        &nbsp;
+                                    </div>
+                                </th>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                             </tr>
                         </thead>
                         <tbody class="corpoTabela">
                             <template for:each={assinaturas} for:item="assinatura">
                                 <tr key={assinatura.Id} class="slds-hint-parent">
+<<<<<<< HEAD
                                     <td class={assinatura.estiloClasse}>
                                         <div class="containerTableDataMobile">
                                             <div class="negritoMobile">
@@ -64,6 +78,8 @@
                                             {assinatura.tipoAssinatura}
                                         </div>
                                     </td>   
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                                     <td class="slds-cell-wrap slds-truncate slds-text-align_center">
                                         <div class="containerTableDataMobile">
                                             <div class="negritoMobile">
@@ -130,7 +146,25 @@
                                         <div class="contentTableDataDesktop">
                                             {assinatura.diariasDisponiveis}
                                         </div>
+<<<<<<< HEAD
                                     </td>                                                                                               
+=======
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}
+                                                &nbsp;
+                                            </div>
+                                            <div>
+                                                {assinatura.tipoAssinatura}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.tipoAssinatura}
+                                        </div>
+                                    </td>                                                                                                  
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                                 </tr>
                             </template>
                         </tbody>

@@ -1,8 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+<<<<<<< HEAD
     <description>05/09/2022 - Gabriel Oliveira
 Incluída busca do perfil Dependente Comunidade.</description>
+=======
+    <decisions>
+        <name>Dependente</name>
+        <label>Dependente</label>
+        <locationX>171</locationX>
+        <locationY>422</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Dependented</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dependente</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Perfil_de_Dependente_Comunidade</targetReference>
+            </connector>
+            <label>Dependente</label>
+        </rules>
+    </decisions>
+    <description>05/09/2022 - Gabriel Oliveira
+Incluída busca do perfil Dependente Comunidade.
+
+25/01/2023 - Álvaro Silva
+Retirada a váriavel varnickname para preenchimento do campo apelido na criação do usuário. Alterado para o campo CommunityNickname ser preenchido com o CPF do contato. 
+Alinhado com Leonardo Araujo em 24/01/23</description>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <environments>Default</environments>
     <formulas>
         <name>varAlias</name>
@@ -38,8 +69,13 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordCreates>
         <name>criarUsuario</name>
         <label>criarUsuario</label>
+<<<<<<< HEAD
         <locationX>450</locationX>
         <locationY>386</locationY>
+=======
+        <locationX>487</locationX>
+        <locationY>605</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -58,7 +94,11 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <inputAssignments>
             <field>CommunityNickname</field>
             <value>
+<<<<<<< HEAD
                 <elementReference>varNickname</elementReference>
+=======
+                <elementReference>$Record.CPF__c</elementReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -133,8 +173,13 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordLookups>
         <name>Obter_Perfil_de_Dependente_Comunidade</name>
         <label>Obter Perfil de Dependente Comunidade</label>
+<<<<<<< HEAD
         <locationX>192</locationX>
         <locationY>387</locationY>
+=======
+        <locationX>169</locationX>
+        <locationY>601</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarUsuario</targetReference>
@@ -162,8 +207,13 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordUpdates>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
+<<<<<<< HEAD
         <locationX>649</locationX>
         <locationY>386</locationY>
+=======
+        <locationX>836</locationX>
+        <locationY>576</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <inputAssignments>
             <field>Data_Autorizacao_da_Permissao__c</field>
             <value>
@@ -182,7 +232,11 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <locationX>50</locationX>
         <locationY>50</locationY>
         <connector>
+<<<<<<< HEAD
             <targetReference>Obter_Perfil_de_Dependente_Comunidade</targetReference>
+=======
+            <targetReference>Dependente</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
         <filterLogic>and</filterLogic>
         <filters>

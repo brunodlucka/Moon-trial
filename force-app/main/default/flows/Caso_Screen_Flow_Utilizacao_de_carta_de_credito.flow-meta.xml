@@ -984,6 +984,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Aplicacao_de_desconto_bem_sucedida_tela_Aplicacao_de_desconto_bem_sucedida</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;A aplicação de desconto na assinatura {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.Name} foi &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 255);&quot;&gt;concluída com sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;!&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1005,6 +1016,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Confirmacao_do_desconto_tela_Confirmacao_do_desconto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confirme com o cliente se ele gostaria de efetivar a aplicação do desconto na assinatura {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.Name}. &lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Se sim, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1026,6 +1048,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Escolha_da_assinatura_tela_Escolha_da_assinatura</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Indique abaixo a assinatura que o cliente gostaria de aplicar o desconto:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura</name>
@@ -1074,6 +1107,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1095,6 +1139,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Indique_a_carta_tela_Escolha_da_carta_de_credito</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Indique abaixo a carta de crédito que o cliente gostaria de utilizar:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tabela_Escolha_da_carta_de_credito_tela_Escolha_da_carta_de_credito</name>
@@ -1143,6 +1198,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1163,6 +1229,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Escolha_da_forma_de_utilizacao_tela_Escolha_da_forma_de_utilizacao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique abaixo como o cliente gostaria de utilizar a(s) carta(s) de crédito:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tela_Escolha_da_forma_de_utilizacao_Section1</name>
@@ -1188,6 +1265,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1210,6 +1298,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1231,6 +1330,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Escolha_a_quant_ciclos_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Indique abaixo a quantidade de ciclos que o cliente gostaria de aplicar o desconto:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tela_Escolha_da_quant_de_ciclos_para_desconto_Section1</name>
@@ -1256,6 +1366,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;A quant. de ciclos deve ser, no máximo, igual à quant. de meses de pagamento restantes. Além disso, o valor da próxima mensalidade da assinatura escolhida não pode ser R$ 0.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!var_Quant_ciclos_tela_Escolha_da_quant_de_ciclos_para_desconto} &gt; 0 &amp;&amp; {!var_Quant_ciclos_tela_Escolha_da_quant_de_ciclos_para_desconto} &lt;= ({!AssinaturaDTO.cycles}-{!AssinaturaDTO.uses}) &amp;&amp; {!AssinaturaDTO.valorProximaMensalidade} &gt; 0</formulaExpression>
@@ -1282,6 +1403,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>secao_Inform_da_assinat_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
@@ -1294,6 +1426,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>txt_Nome_da_assinatura_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <fieldText>&lt;p&gt;Assinatura: {!AssinaturaDTO.nome}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1310,6 +1453,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>txt_Nome_do_produto_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <fieldText>&lt;p&gt;Produto: {!AssinaturaDTO.nomeProduto}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1326,6 +1480,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>txt_Valor_da_assinatura_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <fieldText>&lt;p&gt;Valor da assinatura na próxima mensalidade: R$ {!AssinaturaDTO.valorProximaMensalidade}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1342,6 +1507,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>txt_Ciclos_da_assinatura_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <fieldText>&lt;p&gt;Ciclos: {!AssinaturaDTO.uses}/{!AssinaturaDTO.cycles}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1353,6 +1529,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>secao_Inform_da_carta_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
@@ -1365,6 +1552,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>txt_Valor_disponivel_carta_tela_Escolha_da_quant_de_ciclos_para_desconto</name>
                     <fieldText>&lt;p&gt;Valor disponível: R$ {!tabela_Escolha_da_carta_de_credito_tela_Escolha_da_carta_de_credito.firstSelectedRow.Valor_disponivel__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1409,6 +1607,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1430,6 +1639,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>texto_IndiqueACartaTelaEscolhaCartaDeCredito</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Indique abaixo a carta de crédito que o cliente gostaria de utilizar:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <fields>
             <name>tabelaEscolhaCartaDeCredito</name>
@@ -1478,6 +1698,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1495,6 +1726,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Nao_ha_assinaturas_elegiveis_tela_Nao_ha_assinaturas_elegiveis_desconto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;﻿Não será possível prosseguir, pois o cliente não possui assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1512,6 +1754,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Nao_ha_cartas_credito_eleg_tela_Nao_ha_cartas_de_credito_elegiveis_desconto</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Não será possível prosseguir, pois o cliente não possui cartas de crédito elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1529,6 +1782,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Nao_ha_cartas_credito_eleg_tela_Nao_ha_cartas_de_credito_elegiveis_geral</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Não será possível prosseguir, pois o cliente não possui cartas de crédito elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1546,6 +1810,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>txt_Nao_ha_cartas_eleg_inadimp_tela_Nao_ha_cartas_de_credito_elegiveis_inadimp</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;﻿&lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;﻿Não será possível prosseguir, pois o cliente não possui cartas de crédito elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1566,6 +1841,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             <name>texto_InformacaoDevolucao</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Será feito o registro da solicitação de devolução do valor de &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;R$ {!valorDevolvido}&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; para o cliente. Clique em &quot;Avançar&quot; para confirmar a solicitação.&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Atenção!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; Lembre-se de registrar no chatter do caso os dados de pagamento do cliente para que ele possa receber a devolução.” Onde &lt;/span&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;R$ {!valorDevolvido}&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; é o valor que foi informado na tela anterior.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1603,6 +1889,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <name>textoIndiqueValorDevolvido</name>
                     <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Indique abaixo o valor que será devolvido para o cliente:&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 </fields>
                 <fields>
                     <name>valorDevolvido</name>
@@ -1611,6 +1908,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <scale>2</scale>
+<<<<<<< HEAD
+=======
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <validationRule>
                         <errorMessage>&lt;p&gt;Por favor selecione um valor igual ou menor que o valor disponível na carta de crédito selecionada!&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!formValidarValorEscolhido} =False</formulaExpression>
@@ -1648,6 +1956,17 @@ Responsável por executar os processos de utilização de carta de crédito, sen
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
+<<<<<<< HEAD
+=======
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>

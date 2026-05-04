@@ -26,10 +26,14 @@ public class EfetuarProcessosContratoCriadoUseCase {
     @future(callout=true)
     public static void iniciar(String contractId) {
         try {
+<<<<<<< HEAD
             Contract contrato = new ContractRepository().obterPor(contractId);
 
             if(assinaturaFutura(contrato)) return;
 
+=======
+            Contract contrato = new ContractRepository().obterPor(contractId); 
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             if (adesaoOuReativacao(contrato)) {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
             } else if (adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
@@ -38,10 +42,13 @@ public class EfetuarProcessosContratoCriadoUseCase {
         } catch(Exception e) {
             new Log().excecao(e);
         }
+<<<<<<< HEAD
     }
 
     private static Boolean assinaturaFutura(Contract contrato){
         return contrato.SBQQ__Quote__r.CotacaoFutura__c;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     public class EfetuarProcessosAssinatura {

@@ -5,11 +5,20 @@
     <description>11/11/2022 - Léo Araujo
 Valida se o status do caso pode ser alterado. Atualmente, somente é utilizada para casos de retenção.</description>
     <errorConditionFormula>AND(
+<<<<<<< HEAD
 					$Profile.Name != &quot;Administrador do sistema&quot;,
 					RecordType.DeveloperName = &quot;Retencao&quot;,
      NOT(ISCHANGED(Toggle__c)),
 					ISCHANGED(Status) = TRUE,
 				 ISPICKVAL(PRIORVALUE(Status), &quot;Novo&quot;)
 	   )</errorConditionFormula>
+=======
+    $Profile.Name != &quot;Administrador do sistema&quot;,
+    RecordType.DeveloperName = &quot;Retencao&quot;,
+    NOT(ISCHANGED(Toggle__c)),
+    ISCHANGED(Status) = TRUE,
+    ISPICKVAL(PRIORVALUE(Status), &quot;Novo&quot;)
+    )</errorConditionFormula>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <errorMessage>Não é possível alterar manualmente o status de casos de retenção.</errorMessage>
 </ValidationRule>

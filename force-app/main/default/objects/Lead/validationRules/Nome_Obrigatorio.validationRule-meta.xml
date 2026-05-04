@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nome_Obrigatorio</fullName>
+    <active>true</active>
+    <description>04/11/21 - Léo Araujo
+Regra de validação para tornar campo Nome obrigatório.</description>
+    <errorConditionFormula>AND(
+ISBLANK(FirstName),
+NOT(ISPICKVAL(LeadSource, &quot;RD Station&quot;)),
+NOT(ISPICKVAL(LeadSource, &quot;Telefone&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>FirstName</errorDisplayField>
+    <errorMessage>O preenchimento deste campo é obrigatório.</errorMessage>
+</ValidationRule>

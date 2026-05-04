@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Cancelamento de reserva - parcelas em aberto</customNotifTypeName>
+    <desktop>true</desktop>
+    <masterLabel>Cancelamento de reserva - parcelas em aberto</masterLabel>
+    <mobile>true</mobile>
+    <slack>false</slack>
+</CustomNotificationType>

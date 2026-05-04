@@ -9,7 +9,10 @@ public class CartaDeCreditoPickListsValuesTest {
         System.assertEquals('Upgrade de plano', CartaDeCreditoPickListsValues.UPGRADE_PLANO);
         System.assertEquals('Downgrade de plano', CartaDeCreditoPickListsValues.DOWNGRADE_PLANO);
         System.assertEquals('Indicações', CartaDeCreditoPickListsValues.INDICACOES);
+<<<<<<< HEAD
         System.assertEquals('Abatimento Inadimplência', CartaDeCreditoPickListsValues.ABATIMENTO_INADIMPLENCIA);
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         // Origem__c
 
         // Status__c

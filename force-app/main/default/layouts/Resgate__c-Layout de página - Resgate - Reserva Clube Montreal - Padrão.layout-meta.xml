@@ -4,7 +4,10 @@
     <excludeButtons>ChangeRecordType</excludeButtons>
     <excludeButtons>Clone</excludeButtons>
     <excludeButtons>Delete</excludeButtons>
+<<<<<<< HEAD
     <excludeButtons>OpenSlackRecordChannel</excludeButtons>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <excludeButtons>PrintableView</excludeButtons>
     <excludeButtons>RecordShareHierarchy</excludeButtons>
     <excludeButtons>Share</excludeButtons>
@@ -86,6 +89,7 @@
         <label>Informações de complemento da reserva</label>
         <layoutColumns>
             <layoutItems>
+<<<<<<< HEAD
                 <behavior>Readonly</behavior>
                 <field>QuantidadeParcelasComplemento__c</field>
             </layoutItems>
@@ -107,6 +111,29 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+=======
+                <behavior>Edit</behavior>
+                <field>QuantidadeParcelasComplemento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>ValorComplemento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Valor__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DataProximoVencimento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>CartaDeCredito__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <field>ComplementoCanceladoVindi__c</field>
             </layoutItems>
         </layoutColumns>

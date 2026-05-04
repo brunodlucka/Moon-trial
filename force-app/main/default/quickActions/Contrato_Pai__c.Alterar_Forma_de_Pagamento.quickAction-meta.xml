@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flowDefinition>Contrato_Pai_Envio_de_email_com_link_para_alteracao_do_perfil_de_pagamento</flowDefinition>
+    <label>Alterar Forma de Pagamento</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

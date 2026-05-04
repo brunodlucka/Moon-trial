@@ -1,0 +1,38 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "b06830fc-bda1-473e-b3fe-543a37e11730",
+  "label" : "Obrigado Pelo Contato",
+  "regions" : [ {
+    "id" : "7fe0ead4-9db1-4e5d-b9d7-1400dbc39058",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "5f285074-2c4d-4bab-83c9-21aaacc04075",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "dcd0d33a-50ac-49e7-95ce-7d9ed8adc8ba",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Obrigado Pelo Contato"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4b372a15-1a16-46a4-b629-e7c63de28984",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c36252fe-e720-455d-873b-bbfe630d7a50",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "m7sLHk4YfJThQwzea84fBP3pPSJPU5",
+  "type" : "view",
+  "viewType" : "custom-obrigado-pelo-contato"
+}

@@ -3,8 +3,9 @@
     <fullName>Email_Hotel_Omnibees__c</fullName>
     <description>US 2417125 - Benedito Reis Junior</description>
     <externalId>false</externalId>
-    <label>Email do Hotel Omnibees</label>
+    <label>Email do hotel Omnibees</label>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Email</type>
     <unique>false</unique>

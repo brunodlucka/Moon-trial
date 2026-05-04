@@ -44,6 +44,10 @@ public class RDStationEnviarDadosDeReservaUseCase {
                     Conta__r.Name,
                     Conta__r.Email__c,
                     Conta__r.Celular__c,
+<<<<<<< HEAD
+=======
+                    Conta__r.Dados_Enviados_ao_RD_Station__c,
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     Administracao_Hotelaria__r.Hotel_Omnibees__c,
                     Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c
                 FROM Resgate__c
@@ -51,7 +55,13 @@ public class RDStationEnviarDadosDeReservaUseCase {
             ];
     
             for (Resgate__c resgateParaEnvio : resgatesParaEnvio) {
+<<<<<<< HEAD
                 montarRequisicao(resgateParaEnvio, log);
+=======
+                if (!resgateParaEnvio.Conta__r.Dados_Enviados_ao_RD_Station__c) {
+                    montarRequisicao(resgateParaEnvio, log);                    
+                }
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             }
         } catch (Exception e) {
             log.excecaoSemSalvar(e);
@@ -90,6 +100,11 @@ public class RDStationEnviarDadosDeReservaUseCase {
             montador.getHttpRequest().getBody(), 
             resposta.getBody()
         );
+<<<<<<< HEAD
+=======
+
+        atualizarInformacaoDaConta(resgateParaEnvio.Conta__r.Id);
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 
     public static String montarCorpoDaRequisicao(Resgate__c resgateParaEnvio) {
@@ -105,6 +120,20 @@ public class RDStationEnviarDadosDeReservaUseCase {
         return JSON.serialize(dadosDeReserva);
     }
 
+<<<<<<< HEAD
+=======
+    public static void atualizarInformacaoDaConta(Id contaId) {
+
+        AccountRepository accountRepo = new AccountRepository();
+
+        Account contaParaAtualizar = accountRepo.obterPorId(contaId);
+
+        contaParaAtualizar.Dados_Enviados_ao_RD_Station__c = true;
+
+        accountRepo.atualizar(contaParaAtualizar);
+    }
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     public class DadosDeReserva {
 
         public String cf_nome_da_conta { get; set; }

@@ -145,6 +145,13 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+<<<<<<< HEAD
+=======
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <name>tabs</name>
                     <value>Facet-f1656f25-0962-470e-927e-76ef7e568d71</value>
                 </componentInstanceProperties>

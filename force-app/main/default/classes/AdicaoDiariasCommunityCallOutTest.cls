@@ -6,9 +6,15 @@ public class AdicaoDiariasCommunityCallOutTest {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c ();
+<<<<<<<< HEAD:force-app/main/default/classes/AdicaoDiariasCommunityCallOutTest.cls
         request.Name = 'AdicionarDiarias';
         request.Endpoint__c = '/services/apexrest/v1/adicao-diarias-community';
         request.Method__c = 'POST';
+========
+        request.Name = 'AtualizarOportunidade';
+        request.Endpoint__c = '/services/data/v51.0/sobjects/Opportunity/';
+        request.Method__c = 'PATCH';
+>>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65:force-app/main/default/classes/OpportunityCallOutTest.cls
         request.TimeOut__c = 20000;
         requests.add(request);
 
@@ -36,6 +42,14 @@ public class AdicaoDiariasCommunityCallOutTest {
         adicionarDiarias.setStatusCode(200);
         multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/adicao-diarias-community', adicionarDiarias);
 
+<<<<<<<< HEAD:force-app/main/default/classes/AdicaoDiariasCommunityCallOutTest.cls
+========
+        StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
+        ganharOportunidade.setStaticResource('GanharOportunidadeResource');
+        ganharOportunidade.setStatusCode(200);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
+        
+>>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65:force-app/main/default/classes/OpportunityCallOutTest.cls
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         AdicaoDiariasCommunityParametros parametros = new AdicaoDiariasCommunityParametros();

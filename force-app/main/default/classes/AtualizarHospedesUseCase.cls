@@ -2,7 +2,10 @@ public without sharing class AtualizarHospedesUseCase {
 
     public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
     public static final string MSG_FALHA = 'Erro ao atualizar Hóspede(s)';
+<<<<<<< HEAD
     public static final string MSG_ALTERACAO_TARDIA = Label.labelModalAlterarHospedesModalMontrealConteudo;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
     private ResgateRepository resgateRepo;
     private HospedeRepository hospedeRepository;
@@ -36,6 +39,7 @@ public without sharing class AtualizarHospedesUseCase {
     }
 
     public String atualizar() {
+<<<<<<< HEAD
         try{           
             AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
 
@@ -43,6 +47,11 @@ public without sharing class AtualizarHospedesUseCase {
 
             if(dataCancelamentoGratisMaiorIgualQueHoje){
 
+=======
+        try{
+            AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = this.alterarReservaOmnibeesUseCase.obterReserva(entradaDaUseCase);
 
             AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = alterarReservaOmnibeesUseCase.obterDisponibilidade(entradaDaUseCase);
@@ -62,10 +71,14 @@ public without sharing class AtualizarHospedesUseCase {
             Boolean confirmarAlteracao = true;
             alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
 
+<<<<<<< HEAD
         }
 
         List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
 
+=======
+            List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
             Id contaId;
             if(this.entrada.isCommunity) {
@@ -103,8 +116,12 @@ public without sharing class AtualizarHospedesUseCase {
 
             enviarVoucher(this.entrada.idResgate);
 
+<<<<<<< HEAD
             return dataCancelamentoGratisMaiorIgualQueHoje ? MSG_SUCESSO : MSG_ALTERACAO_TARDIA;            
             
+=======
+            return MSG_SUCESSO;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         }
         catch(Exception ex) {
             this.logIntegracoes.salvar();
@@ -199,7 +216,10 @@ public without sharing class AtualizarHospedesUseCase {
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
         public Map<String,String> nomesAlterados                {get; set;}
+<<<<<<< HEAD
         public Date dataCancelamentoGratis                      {get; set;}
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }
 }

@@ -35,7 +35,10 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         Protocolo__c protocolo = obterProtocolo();
         String notaDoAtendimento = '8';
         String probabilidadeDeIndicacao = '9';
+<<<<<<< HEAD
         String solicitacaoAtendida = 'Sim';
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
 
         sessaoMsg.Conta__c = conta.Id;

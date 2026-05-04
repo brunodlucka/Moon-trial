@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>15/09/21 - Gabriel Oliveira. Modelo de email que será enviado ao cliente com o link da Página de Aceite</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email da Página de Aceite</name>
+    <style>freeForm</style>
+    <subject>Finalize sua assinatura Montreal Viagens</subject>
+    <textOnly>Olá, {!SBQQ__Quote__c.SBQQ__Account__c}!
+
+Estamos muito felizes por ter escolhido a Montreal Viagens. Falta pouco para finalizarmos sua assinatura.
+
+
+Recebemos seu pedido. Para concluir sua Assinatura insira seus dados de pagamento clicando aqui.
+
+
+
+
+🔒 Ao clicar no link você será direcionado para um ambiente seguro. Nós não alugamos ou vendemos seus dados pessoais para ninguém. Cumprimos com os mais altos padrões de segurança online.
+
+
+Obrigado,
+
+Montreal Viagens</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

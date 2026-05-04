@@ -9,7 +9,10 @@ public class CartaDeCreditoPickListsValues {
      public static final String COMPLEMENTO_RESERVA = 'Complemento de reserva';
      public static final String COMUNICADO_OBITO = 'Comunicado de óbito';
      public static final String BONIFICACAO_FIDELIZA = 'Bonificação Fideliza';
+<<<<<<< HEAD
      public static final String ABATIMENTO_INADIMPLENCIA = 'Abatimento Inadimplência';
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
      // Origem__c
 
      // Status__c

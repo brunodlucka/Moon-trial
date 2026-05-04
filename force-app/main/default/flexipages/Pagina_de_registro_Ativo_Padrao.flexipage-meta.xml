@@ -32,6 +32,7 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+<<<<<<< HEAD
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
@@ -611,6 +612,11 @@
             <componentInstance>
                 <componentName>force:recordDetailPanelMobile</componentName>
                 <identifier>force_recordDetailPanelMobile</identifier>
+=======
+            <componentInstance>
+                <componentName>force:detailPanel</componentName>
+                <identifier>force_detailPanel</identifier>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             </componentInstance>
         </itemInstances>
         <name>detailTabContent</name>
@@ -678,10 +684,13 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+<<<<<<< HEAD
                     <name>label</name>
                     <value>Tabs</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <name>tabs</name>
                     <value>maintabs</value>
                 </componentInstanceProperties>

@@ -31,15 +31,21 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         List<Contract> contratos = conRepo.obterPor(idsContrato);
         Map<Id, Contract> mapContrato = obterContratosPorId(contratos);
         List<Contract> listaContratos = new List<Contract>();
+<<<<<<< HEAD
         List<Contract> listaContratosFuturos = new List<Contract>();
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Map<String,Date> vindiIdDataVencimentoMap = new Map<String,Date>();
         List<String> produtosParaAgendar = new List<String>();
         Map<Id,Contract> contratoParaAtualizarMap = new Map<Id,Contract>();
         Date dataFimCongelamentoCaso;
 
+<<<<<<< HEAD
         Set<Id> assinaturaFuturaIds = new Set<Id>();
         List<SBQQ__Subscription__c> assinaturasFuturasParaAtualizar = new List<SBQQ__Subscription__c>();
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         for(SBQQ__Subscription__c ass : assinaturas) {
 
             Date dataFimCongelamento;
@@ -88,6 +94,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
 
                 listaContratos.add(contrato);
             }
+<<<<<<< HEAD
 
             if(ass.AssinaturaFutura__c != null && ass.AssinaturaFutura__r.SBQQ__Contract__c != null){
                 assinaturaFuturaIds.add(ass.AssinaturaFutura__c);
@@ -135,6 +142,38 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             ativosParaAtualizar.add(ativo);
         }
 
+=======
+        }
+
+        if(!listaContratos.isEmpty()) {
+
+            if(produtosParaAgendar.size() > 0){
+                Date dataReativacao = dataFimCongelamentoCaso != null ? dataFimCongelamentoCaso : Date.today().addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+                caso.DataFimCongelamento__c = dataReativacao;
+                caso.ProdutosCongelados__c = String.join(produtosParaAgendar, ', ');
+            }
+
+            caso.Status = CasePickListsValues.FINALIZADO;
+            caso.Contrato_filho_congelado__c = listaContratos[0].Id;
+            caso.Toggle__c = true;
+            caseRepo.atualizar(caso);
+            conRepo.atualizar(listaContratos);
+            atualizarAtivos(parametroProcesso.idsAssinatura);
+            EfetuarCongelamentoAssinaturaUseCase.atualizarNoSAP(parametroProcesso.idsAssinatura, parametroProcesso.quantidadeDeMesesParaCongelamento);
+        }
+    }
+
+    public void atualizarAtivos(List<Id> idAssinaturas){
+        
+        List<Asset> ativos = assetRepo.obterDisponiveisEReservadosPorAssinatura(new Set<Id>(idAssinaturas));
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+
+        for (Asset ativo : ativos) {
+            ativo.Data_Validade_Fim__c = ativo.SBQQ__CurrentSubscription__r.SBQQ__EndDate__c;
+            ativosParaAtualizar.add(ativo);
+        }
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         if(ativosParaAtualizar.size() > 0 ) assetRepo.atualizar(ativosParaAtualizar);
 
     }

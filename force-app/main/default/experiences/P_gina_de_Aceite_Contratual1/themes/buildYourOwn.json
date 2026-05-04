@@ -1,0 +1,126 @@
+{
+  "activeBrandingSetId" : "51b845b5-d07f-4a2e-88d9-32684b1e2f09",
+  "customCSS" : "html {\n \tbackground-color: #C4C4C4;\n}\n\n.geral {    \n    display: flex;\n    flex-direction: row;\n    background-color: white;\n    border-radius: 9px;    \n    align-items: center;\n    height: 120px;\n    width: 100%;\n}\n\n.siteSeguro {\n    padding: 5px;\n    margin-left: auto;\n    margin-top: auto;\n}\n\nimg {max-width:50%;}",
+  "developerName" : "starter",
+  "id" : "da1ac016-6c1a-4949-8189-b31e55f7a9cf",
+  "label" : "Build Your Own",
+  "layouts" : {
+    "Inner" : "5bb4b876-af9d-44b7-9c48-66693049acce",
+    "Login" : "f0901043-0bd6-44ef-80a7-b2586ba75701",
+    "ServiceNotAvailable" : "25354dff-2326-4cc4-92ea-cb95cec79f24"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "f0901043-0bd6-44ef-80a7-b2586ba75701",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "774121cc-47a0-4a83-af94-07cc37857bf4",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "aaf4424b-8615-4788-b0a5-709dac2dcfd1",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "da75932e-7d89-427f-a959-a01915cf632e",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "isPageWidthFixed" : true
+    },
+    "componentName" : "siteforce:starterBody",
+    "id" : "5bb4b876-af9d-44b7-9c48-66693049acce",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "maxAutoCompleteResults" : 5,
+          "searchLabel" : "Search...",
+          "searchObjects" : [ {
+            "isPublic" : true,
+            "name" : "Account"
+          } ]
+        },
+        "componentName" : "forceCommunity:globalSearchInput",
+        "id" : "dfa7f69c-023b-4761-876d-2e6a1e097df8",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "971bbfb5-98c4-444d-b0b3-dee02a7acfa2",
+      "regionName" : "search",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "accountManagementLabel" : "Account Management",
+          "communityBuilderLabel" : "Experience Builder",
+          "communitySetupLabel" : "Salesforce Setup",
+          "contactSupportLabel" : "Contact Support",
+          "filterName" : "MyCases",
+          "homeLabel" : "Home",
+          "includeContactSupport" : true,
+          "includeMessages" : false,
+          "loginLabel" : "Login",
+          "logoutLabel" : "Logout",
+          "myAccountLabel" : "My Account",
+          "showAccountManagement" : true,
+          "showUserSettings" : true,
+          "userSettingsLabel" : "My Settings",
+          "viewProfileLabel" : "My Profile"
+        },
+        "componentName" : "selfService:userProfileMenu",
+        "id" : "20fab699-b051-419c-b062-dc71422c43d2",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "1624fb80-421b-4f94-ae74-a0bdf73ce935",
+      "regionName" : "profileMenu",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "NavigationMenuEditorRefresh" : "",
+          "hideAppLauncher" : true,
+          "hideHomeText" : true
+        },
+        "componentName" : "forceCommunity:globalNavigation",
+        "id" : "1581c024-1f38-4efa-bffc-951d5674b898",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "32aba173-e942-4c36-a032-d8dff7b8e71e",
+      "regionName" : "navBar",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "25354dff-2326-4cc4-92ea-cb95cec79f24",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "d54ed4cc-7614-4971-9bfd-909741c381be",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "7228d220-c879-4541-94fd-e7161e5dcd59",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

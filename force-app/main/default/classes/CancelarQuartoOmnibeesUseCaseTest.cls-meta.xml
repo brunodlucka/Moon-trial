@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>57.0</apiVersion>
+<<<<<<< HEAD
+=======
+    <packageVersions>
+        <majorNumber>256</majorNumber>
+        <minorNumber>0</minorNumber>
+        <namespace>SBQQ</namespace>
+    </packageVersions>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <status>Active</status>
 </ApexClass>

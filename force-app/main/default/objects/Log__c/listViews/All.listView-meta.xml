@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Conta__c</columns>
+    <columns>Codigo_Resposta__c</columns>
+    <columns>Tipo__c</columns>
+    <columns>Metodo__c</columns>
+    <columns>Endpoint__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>equals</operation>
+        <value>Elisiane Souza</value>
+    </filters>
+    <label>Tudo</label>
+</ListView>

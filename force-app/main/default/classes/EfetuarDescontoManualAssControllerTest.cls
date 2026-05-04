@@ -136,4 +136,8 @@ public with sharing class EfetuarDescontoManualAssControllerTest {
 
         System.assertEquals('falha', outputs.get(0).status, 'Deveria ter retornado falha!');
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65

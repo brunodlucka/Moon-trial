@@ -628,7 +628,11 @@
         </mlSlotClasses>
         <name>BotMel</name>
     </botMlDomain>
+<<<<<<< HEAD
     <botUser>usuario.automacao@viagensmontreal.com.hm</botUser>
+=======
+    <botUser>usuario.automacao@viagensmontreal.com</botUser>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
@@ -643,12 +647,20 @@
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
             <fieldName>MessagingEndUser.ContactId</fieldName>
+<<<<<<< HEAD
             <messageType>WhatsApp</messageType>
+=======
+            <messageType>Facebook</messageType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </contextVariableMappings>
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
             <fieldName>MessagingEndUser.ContactId</fieldName>
+<<<<<<< HEAD
             <messageType>Facebook</messageType>
+=======
+            <messageType>WhatsApp</messageType>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </contextVariableMappings>
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
@@ -668,6 +680,14 @@
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
             <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+<<<<<<< HEAD
+=======
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <messageType>Facebook</messageType>
         </contextVariableMappings>
         <contextVariableMappings>
@@ -675,11 +695,14 @@
             <fieldName>MessagingSession.MessagingEndUserId</fieldName>
             <messageType>EmbeddedMessaging</messageType>
         </contextVariableMappings>
+<<<<<<< HEAD
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
             <fieldName>MessagingSession.MessagingEndUserId</fieldName>
             <messageType>WhatsApp</messageType>
         </contextVariableMappings>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <dataType>Id</dataType>
         <developerName>EndUserId</developerName>
         <label>ID de usuário final</label>
@@ -688,11 +711,14 @@
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
             <fieldName>MessagingSession.Id</fieldName>
+<<<<<<< HEAD
             <messageType>WhatsApp</messageType>
         </contextVariableMappings>
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
             <fieldName>MessagingSession.Id</fieldName>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <messageType>Facebook</messageType>
         </contextVariableMappings>
         <contextVariableMappings>
@@ -700,6 +726,14 @@
             <fieldName>MessagingSession.Id</fieldName>
             <messageType>EmbeddedMessaging</messageType>
         </contextVariableMappings>
+<<<<<<< HEAD
+=======
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <dataType>Id</dataType>
         <developerName>RoutableId</developerName>
         <label>ID roteável</label>

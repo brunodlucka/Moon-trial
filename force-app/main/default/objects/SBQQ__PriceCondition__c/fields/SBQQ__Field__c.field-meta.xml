@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__Field__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Field on Quote Line or Product Option object that is evaluated by this condition.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Escolha um campo no objeto de destino.</inlineHelpText>
+    <label>Field</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Product Code</fullName>
+                <default>false</default>
+                <label>Product Code</label>
+            </value>
+            <value>
+                <fullName>Cliente_deseja_ser_fidelizado__c</fullName>
+                <default>false</default>
+                <label>Cliente_deseja_ser_fidelizado__c</label>
+            </value>
+            <value>
+                <fullName>Cupom__c</fullName>
+                <default>false</default>
+                <label>Cupom__c</label>
+            </value>
+            <value>
+                <fullName>Status_do_cupom__c</fullName>
+                <default>false</default>
+                <label>Status_do_cupom__c</label>
+            </value>
+            <value>
+                <fullName>Forma_de_Pagamento__c</fullName>
+                <default>false</default>
+                <label>Forma_de_Pagamento__c</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

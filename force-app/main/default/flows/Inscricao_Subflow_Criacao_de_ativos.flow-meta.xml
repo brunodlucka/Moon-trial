@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>58.0</apiVersion>
+<<<<<<< HEAD
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <assignments>
         <name>atribuicao_Adicionar_ativos_a_colecao</name>
         <label>Adicionar ativos à coleção</label>
@@ -85,6 +88,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+<<<<<<< HEAD
             <assignToReference>Registro_de_ativo_que_sera_criado.AtivoFuturo__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -92,6 +96,8 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <assignToReference>Colecao_de_registros_de_ativos_que_serao_criados</assignToReference>
             <operator>Add</operator>
             <value>
@@ -276,10 +282,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>03/10/2025 - Junior Zandrowski
 Inclusão da flag AtivoFuturo__c
 
 11/12/2024 - Leonardo Barão
+=======
+    <description>11/12/2024 - Leonardo Barão
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 Atualizando o Valor líquido diária do ativo com base no preço líquido unitário da assinatura.
 
 04/06/2024 - Leonardo Barão
@@ -289,11 +299,14 @@ Considerando os ativos com status &apos;Reservado&apos; na prorrogação da assi
 Este fluxo é acionado por &quot;Inscrição - Flow - Depois Criar e Atualizar&quot; e tem a função de criar ativos sempre que uma assinatura for criada. Caso o cliente já tenha cumprido a carência, os ativos são criados com status &quot;Disponível&quot;. Caso contrário, os ativos são criados com status &quot;Indisponível&quot;. Além disso, caso a assinatura acionadora refira-se a uma renovação, os ativos renovados são prorrogados por mais 12 meses.</description>
     <environments>Default</environments>
     <formulas>
+<<<<<<< HEAD
         <name>AtivoFuturo</name>
         <dataType>Boolean</dataType>
         <expression>ISPICKVAL({!Record.Status__c}, &apos;Futura&apos;)</expression>
     </formulas>
     <formulas>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Nome_do_ativo_que_sera_criado</name>
         <dataType>String</dataType>
         <expression>&quot;Diária - &quot; &amp; {!Record.SBQQ__ProductName__c}</expression>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Para assuntos relacionados a reservas.</description>
+    <label>Reservas e relacionados</label>
+    <mlIntents>
+        <description>Quando o Cliente precisa alterar a data de checkin de uma reserva ja confirmada.</description>
+        <developerName>Alterar_checkin</developerName>
+        <label>Alterar checkin</label>
+    </mlIntents>
+    <mlIntents>
+        <description>Quando Cliente precisa alterar a dara de checkou de uma reserva já confirmada.</description>
+        <developerName>Alterar_checkout</developerName>
+        <label>Alterar checkout</label>
+    </mlIntents>
+    <mlIntents>
+        <description>Informação sobre café da manhã em todas as hospedagens.</description>
+        <developerName>Caf_da_manh</developerName>
+        <label>Café da manhã</label>
+    </mlIntents>
+    <mlIntents>
+        <description>Envio do Calendário e explicação sobre períodos de marcação.</description>
+        <developerName>Calend_rio_de_reservas</developerName>
+        <label>Calendário de reservas</label>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Bom dia manda o.calendário de reservas por favir</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <description>Informação sobre a forma de providenciar cama extra na hospedagem.</description>
+        <developerName>Cama_extra</developerName>
+        <label>Cama extra</label>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Preciso inclui meu filho</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Fiz uma reserva p 03 mas só estão incluídos 02 hospedes</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

@@ -4,7 +4,10 @@
     <defaultValue>false</defaultValue>
     <description>28/06/2023 - Léo Araujo
 Indica se o parcelão das diárias utilizadas foi reconciliado no SAP com o crédito primário.</description>
+<<<<<<< HEAD
     <externalId>false</externalId>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <inlineHelpText>Indica se o parcelão das diárias utilizadas foi reconciliado no SAP com o crédito primário</inlineHelpText>
     <label>Diárias utilizadas reconciliadas</label>
     <trackHistory>false</trackHistory>

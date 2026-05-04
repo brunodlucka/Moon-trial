@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cidades</fullName>
+    <fields>Cidade_Omnibees__c</fields>
+    <fields>Estado_Omnibees__c</fields>
+    <fields>Pais_Omnibees__c</fields>
+    <label>Cidades</label>
+</CompactLayout>

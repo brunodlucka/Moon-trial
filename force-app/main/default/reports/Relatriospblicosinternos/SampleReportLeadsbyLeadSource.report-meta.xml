@@ -32,6 +32,13 @@
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Sample Report: Leads by Lead Source</name>
+<<<<<<< HEAD
+=======
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <reportType>LeadList</reportType>
     <scope>org</scope>
     <showDetails>false</showDetails>

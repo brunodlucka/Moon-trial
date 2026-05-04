@@ -10,6 +10,12 @@
         <connector>
             <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
         </connector>
+<<<<<<< HEAD
+=======
+        <faultConnector>
+            <targetReference>Tela_erro_periodo_nao_faturado</targetReference>
+        </faultConnector>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
@@ -48,7 +54,10 @@
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -114,7 +123,11 @@
         <name>Executar_DowngradeAssinaturaController</name>
         <label>Executar DowngradeAssinaturaController</label>
         <locationX>314</locationX>
+<<<<<<< HEAD
         <locationY>1082</locationY>
+=======
+        <locationY>1190</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <actionName>DowngradeAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -236,7 +249,10 @@
             </value>
         </inputParameters>
         <nameSegment>DowngradeAssinaturaController</nameSegment>
+<<<<<<< HEAD
         <offset>0</offset>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <outputParameters>
             <assignToReference>retornoDowngradeAssinaturaController</assignToReference>
             <name>retorno</name>
@@ -256,7 +272,11 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Tela_Confirmar_downgrade</targetReference>
+=======
+            <targetReference>AtualizandoCampoTipoDeAcao1</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <assignments>
@@ -272,7 +292,11 @@
             </value>
         </assignmentItems>
         <connector>
+<<<<<<< HEAD
             <targetReference>Tela_Confirmar_downgrade</targetReference>
+=======
+            <targetReference>AtualizandoCampoTipoDeAcao2</targetReference>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         </connector>
     </assignments>
     <choices>
@@ -328,7 +352,11 @@
         <name>Downgrade_realizado_com_sucesso</name>
         <label>Downgrade realizado com sucesso?</label>
         <locationX>314</locationX>
+<<<<<<< HEAD
         <locationY>1190</locationY>
+=======
+        <locationY>1298</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <defaultConnector>
             <targetReference>Tela_Erro_Downgrade</targetReference>
         </defaultConnector>
@@ -349,7 +377,14 @@
             <label>Sim</label>
         </rules>
     </decisions>
+<<<<<<< HEAD
     <description>15/12/2025 - Matheus Galvão
+=======
+    <description>03/02/2025 Bruno D Lucka - 
+Ajuste no fluxo para o preenchimento automático de valores no campo &quot;tipo de ação&quot; no objeto caso {US 9128}
+
+15/12/2025 - Matheus Galvão
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 [US 10021] - Remoção das multas no fluxo de downgrade.
 
 21/01/2025 - Leonardo Barão
@@ -457,7 +492,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>AtualizaDescricaoCaso</name>
         <label>Atualiza Descrição do Caso</label>
         <locationX>50</locationX>
+<<<<<<< HEAD
         <locationY>1298</locationY>
+=======
+        <locationY>1406</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <connector>
             <targetReference>Tela_Finalizar</targetReference>
         </connector>
@@ -480,11 +519,68 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+<<<<<<< HEAD
+=======
+    <recordUpdates>
+        <description>Quando a renovação for realizada mantendo as mesmas características da assinatura original, o campo “Tipo de ação” será preenchido com a opção “Manutenção Temporária”, garantindo a correta classificação do processo. um</description>
+        <name>AtualizandoCampoTipoDeAcao1</name>
+        <label>Atualizando campo tipo de ação</label>
+        <locationX>182</locationX>
+        <locationY>890</locationY>
+        <connector>
+            <targetReference>Tela_Confirmar_downgrade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TipoDeAcao__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>TipoDeAcao__c</field>
+            <value>
+                <stringValue>Manutenção Temporaria</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Quando a renovação for realizada mantendo as mesmas características da assinatura original, o campo “Tipo de ação” será preenchido com a opção “Manutenção Definitiva”, garantindo a correta classificação do processo. dois</description>
+        <name>AtualizandoCampoTipoDeAcao2</name>
+        <label>Atualizando campo tipo de ação</label>
+        <locationX>446</locationX>
+        <locationY>890</locationY>
+        <connector>
+            <targetReference>Tela_Confirmar_downgrade</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>TipoDeAcao__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>TipoDeAcao__c</field>
+            <value>
+                <stringValue>Manutenção Definitiva</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <screens>
         <name>Tela_Confirmar_downgrade</name>
         <label>Confirmar downgrade</label>
         <locationX>314</locationX>
+<<<<<<< HEAD
         <locationY>974</locationY>
+=======
+        <locationY>1082</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -651,7 +747,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Erro_Downgrade</name>
         <label>Tela Erro Downgrade</label>
         <locationX>578</locationX>
+<<<<<<< HEAD
         <locationY>1298</locationY>
+=======
+        <locationY>1406</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -664,6 +764,25 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
+<<<<<<< HEAD
+=======
+        <name>Tela_erro_periodo_nao_faturado</name>
+        <label>Tela erro período não faturado</label>
+        <locationX>842</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>MensagemErroPeriodoNaoFaturado</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Não é possível prosseguir pois a assinatura possuí período em aberto ainda não faturado.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
         <locationX>314</locationX>
@@ -695,7 +814,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Finalizar</name>
         <label>Tela Finalizar</label>
         <locationX>50</locationX>
+<<<<<<< HEAD
         <locationY>1406</locationY>
+=======
+        <locationY>1514</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -852,7 +975,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>ErroUpdateCaso</name>
         <label>Erro ao dar Update no Caso</label>
         <locationX>314</locationX>
+<<<<<<< HEAD
         <locationY>1406</locationY>
+=======
+        <locationY>1514</locationY>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>

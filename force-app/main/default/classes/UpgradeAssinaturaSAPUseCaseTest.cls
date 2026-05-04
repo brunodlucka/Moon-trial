@@ -266,7 +266,12 @@ public class UpgradeAssinaturaSAPUseCaseTest {
                                             Valor__c,
                                             DocEntry__c,
                                             TransNum__c,
+<<<<<<< HEAD
                                             ReconNum__c
+=======
+                                            ReconNum__c,
+                                            CiclosUtilizados__c
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                                     FROM Item_de_manutencao__c 
                                     WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.DIARIAS_REDUZIDAS LIMIT 1];
         System.debug('IM Diaria Reduzida::: ' + imDr);
@@ -357,6 +362,14 @@ public class UpgradeAssinaturaSAPUseCaseTest {
         mockCancelIncomingPaymentsSAP.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments(123123)/CancelbyCurrentSystemDate', mockCancelIncomingPaymentsSAP);
 
+<<<<<<< HEAD
+=======
+        StaticResourceCalloutMock mockGetPeriodosVindi = new StaticResourceCalloutMock();
+        mockGetPeriodosVindi.setStaticResource('GetConsultaPeriodosVindi');
+        mockGetPeriodosVindi.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/periods?query=subscription_id%3A585009+AND+billing_at%3C%3D' + String.valueOf(System.today()) + '&sort_by=cycle&sort_order=desc&per_page=1', mockGetPeriodosVindi);
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         String idVindi = [SELECT Id_Assinatura_Vindi__c FROM Account LIMIT 1].Id_Assinatura_Vindi__c;
 
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockPeriodo = new PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-15), 200);

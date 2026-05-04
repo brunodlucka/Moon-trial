@@ -75,6 +75,7 @@
                 <behavior>Readonly</behavior>
                 <field>Cliente_deseja_ser_fidelizado__c</field>
             </layoutItems>
+<<<<<<< HEAD
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
@@ -84,10 +85,13 @@
         <editHeading>true</editHeading>
         <label>Informações de cobrança</label>
         <layoutColumns>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Forma_de_Pagamento__c</field>
             </layoutItems>
+<<<<<<< HEAD
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Recorrencia__c</field>
@@ -100,6 +104,10 @@
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
+=======
+        </layoutColumns>
+        <style>TwoColumnsTopToBottom</style>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     </layoutSections>
     <layoutSections>
         <customLabel>true</customLabel>
@@ -335,6 +343,7 @@
         <relatedList>SBQQ__QuoteLine__c.SBQQ__Quote__c</relatedList>
     </relatedLists>
     <relatedLists>
+<<<<<<< HEAD
         <fields>CONTRACT.CONTRACT_NUMBER</fields>
         <fields>CONTRACT.NAME</fields>
         <fields>SALES.ACCOUNT.NAME</fields>
@@ -350,6 +359,8 @@
         <relatedList>Log__c.Cotacao__c</relatedList>
     </relatedLists>
     <relatedLists>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <excludeButtons>New</excludeButtons>
         <fields>NAME</fields>
         <fields>SBQQ__Template__c</fields>
@@ -362,9 +373,12 @@
         <relatedList>SBQQ__QuoteDocument__c.SBQQ__Quote__c</relatedList>
     </relatedLists>
     <relatedLists>
+<<<<<<< HEAD
         <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <relatedLists>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <relatedList>RelatedNoteList</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>

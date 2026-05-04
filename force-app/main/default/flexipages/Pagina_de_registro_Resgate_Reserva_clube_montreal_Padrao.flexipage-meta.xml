@@ -445,7 +445,11 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+<<<<<<< HEAD
                             <value>CustomButton.Item_de_resgate__c.CriarItemDeResgate</value>
+=======
+                            <value>New</value>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
@@ -725,10 +729,13 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+<<<<<<< HEAD
                     <name>label</name>
                     <value>Tabs</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <name>tabs</name>
                     <value>Facet-6e98a914-f664-4b33-bbb3-cdc213f5e6bd</value>
                 </componentInstanceProperties>

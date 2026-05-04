@@ -1,0 +1,70 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "f4d5bd26-a087-4cfa-af8a-ad65f05d9acc",
+  "label" : "Consultar Faturas",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "4fcb6f2d-763e-4cdf-b947-02791b515d21",
+          "columns" : [ {
+            "UUID" : "36f76e3b-d15a-40b7-ab3c-da49fc594386",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "4fcb6f2d-763e-4cdf-b947-02791b515d21",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "accountId" : "{!CurrentUser.accountId}"
+          },
+          "componentName" : "c:consultaFaturaVindi",
+          "id" : "a0f3ae4a-b7e6-4a90-a034-32b6e9325b8a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "36f76e3b-d15a-40b7-ab3c-da49fc594386",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "429ad0ce-f2d5-48d1-ad89-2fbf9b0a4cd8",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Consultar Faturas"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "558995e4-0176-448d-b3bc-ccdb8c436003",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "67d9ac25-3066-4ca3-a29f-1864aa91958a",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-consultar-faturas"
+}

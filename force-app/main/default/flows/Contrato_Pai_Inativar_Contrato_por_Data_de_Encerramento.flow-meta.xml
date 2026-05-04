@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <description>Inativar Contrato Pai e seus contratos filhos, quando a Data de Encerramento for atualizada e diferente de null no Contrato Pai</description>
+    <interviewLabel>Contrato Pai - Inativar Contrato por Data de Encerramento {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contrato Pai - Subflow - Inativar ContratoPai e Filhos por Data Encerramento</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Atualizar Status do Contrato Pai para Inativo.</description>
+        <name>Atualizar_Contrato_Pai</name>
+        <label>Atualizar Contrato Pai</label>
+        <locationX>176</locationX>
+        <locationY>193</locationY>
+        <connector>
+            <targetReference>Inativar_Contratos_Filhos</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>IdContratoPai</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Inativo</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Contrato_Pai__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Inativar_Contratos_Filhos</name>
+        <label>Inativar Contratos Filhos</label>
+        <locationX>177</locationX>
+        <locationY>337</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contrato_Pai__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>IdContratoPai</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Inativo</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Contract</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Atualizar_Contrato_Pai</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>IdContratoPai</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

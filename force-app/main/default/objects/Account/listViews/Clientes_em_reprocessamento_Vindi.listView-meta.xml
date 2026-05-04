@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Clientes_em_reprocessamento_Vindi</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <columns>Reprocessamento_Vindi__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Reprocessamento_Vindi__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Clientes em reprocessamento Vindi</label>
+</ListView>

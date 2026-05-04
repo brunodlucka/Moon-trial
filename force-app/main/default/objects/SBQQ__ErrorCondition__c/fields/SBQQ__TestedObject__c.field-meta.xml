@@ -3,7 +3,12 @@
     <fullName>SBQQ__TestedObject__c</fullName>
     <deprecated>false</deprecated>
     <description>Object that contains the field being tested by this condition.</description>
+<<<<<<< HEAD
     <inlineHelpText>Specify the object that contains the tested field.</inlineHelpText>
+=======
+    <externalId>false</externalId>
+    <inlineHelpText>Especifique o objeto que contém o campo testado.</inlineHelpText>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <label>Tested Object</label>
     <required>false</required>
     <trackTrending>false</trackTrending>

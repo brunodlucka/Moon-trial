@@ -43,6 +43,13 @@
         <name>units</name>
         <value>h</value>
     </params>
+<<<<<<< HEAD
+=======
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     <reportType>CaseList</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>

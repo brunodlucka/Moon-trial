@@ -49,6 +49,10 @@ public class ReducaoAssinaturaAsyncUseCase {
     }
 
     public class ReducaoAssinaturaAsync {
+<<<<<<< HEAD
+=======
+        
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         ParametrosSAP__mdt codeSAP = ParametrosSAP__mdt.getInstance('Code');
 
         Account conta;
@@ -90,8 +94,12 @@ public class ReducaoAssinaturaAsyncUseCase {
         Integer ciclosRestantes;
         Decimal diariasReduzidas = 0;
 
+<<<<<<< HEAD
         Decimal ciclosPagos;
         Decimal valorPago;
+=======
+        Decimal ciclosUtilizados;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         ParcelinhaSAPCallout.ParcelinhaResponse parcelinhaResponse = new ParcelinhaSAPCallout.ParcelinhaResponse();
         Map<Integer, ParcelaSAPCallout.Parcelinha> mapParcelinhasParaAtualizar = new Map<Integer, ParcelaSAPCallout.Parcelinha>();
@@ -149,19 +157,28 @@ public class ReducaoAssinaturaAsyncUseCase {
             this.itensDeManutencao = new List<Item_de_manutencao__c>();
             this.resgatesDeCredito = new List<Resgate_de_Credito__c>();
 
+<<<<<<< HEAD
             if (temItemDeValoresPagos()) {
                 this.ciclosPagos = this.itemDeManutencaoValoresPagos.CiclosTotais__c;
                 this.valorPago = this.itemDeManutencaoValoresPagos.ValorTotal__c;
 
+=======
+            this.ciclosUtilizados = this.itemDeManutencaoDiariasReduzidas.CiclosUtilizados__c;
+
+            if (temItemDeValoresPagos()) {
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 // preenche carta de credito e resgates de credito
                 if (this.itemDeManutencaoValoresPagos?.CartaDeCredito__c != null) {
                     this.cartaDeCredito = this.cartaDeCreditoRepo.obterPorId(this.itemDeManutencaoValoresPagos.CartaDeCredito__c);
                     this.resgatesDeCredito = this.resgateDeCredRepo.obterResgatesDeCreditoParaReconciliacao(this.itemDeManutencaoValoresPagos.CartaDeCredito__c);
                 }                   
+<<<<<<< HEAD
             } else {
                 Item_de_manutencao__c imVp = this.itemDeManutRepo.obterItemDeManutencaoValoresPagosMaisRecente(this.assinatura.Id);
                 this.ciclosPagos = imVp?.CiclosTotais__c ?? 0;
                 this.valorPago = imVp?.ValorTotal__c ?? 0;
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             }
         }
 
@@ -334,7 +351,11 @@ public class ReducaoAssinaturaAsyncUseCase {
                             this.parcelaUnica = installment;
                         }
                     } else {
+<<<<<<< HEAD
                         if (indexParcelinha >= this.ciclosPagos) {
+=======
+                        if (indexParcelinha >= this.ciclosUtilizados) {
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                             //if (saldoParcelinha > 0 && dataVencParcelinha > Date.today()) {
                             if (saldoParcelinha > 0) {
                                 ParcelaSAPCallout.Parcelinha installment = new ParcelaSAPCallout.Parcelinha();

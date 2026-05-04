@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Disparo de e-mail, comunicando o titular da conta, quando um caso de segundo nível criado por um dependente for finalizado</description>
+        <name>E_mail_para_conta_principal</name>
+        <label>E-mail para conta principal</label>
+        <locationX>314</locationX>
+        <locationY>878</locationY>
+        <actionName>Case.Alerta_de_Email_pra_Conta_Principal_para_Caso_Nivel_2_Encerrado</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Caso.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <description>Caso os emails do dependente e titular forem iguais, um único e-mail será enviado.</description>
+        <name>E_mail_titular_e_dependente</name>
+        <label>E-mail titular e dependente</label>
+        <locationX>578</locationX>
+        <locationY>758</locationY>
+        <actionName>Case.Alerta_de_Email_para_caso_encerrado_nivel_2</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Caso.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <description>E-mail enviado para o dependente responsável pela abertura do caso.</description>
+        <name>Email_para_dependente_da_conta</name>
+        <label>E-mail para dependente da conta</label>
+        <locationX>314</locationX>
+        <locationY>758</locationY>
+        <actionName>Case.Alerta_de_Email_para_caso_encerrado_nivel_2</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>E_mail_para_conta_principal</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Caso.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <actionCalls>
+        <description>E-mail de caso finalizado para contato principal do plano.</description>
+        <name>Titular_Email_de_caso_finalizado</name>
+        <label>Titular E-mail de caso finalizado</label>
+        <locationX>50</locationX>
+        <locationY>638</locationY>
+        <actionName>Case.Alerta_de_Email_para_caso_encerrado_nivel_2</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Caso.Id</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>54.0</apiVersion>
+    <decisions>
+        <description>Verifica se os emails do contato do caso e do conta principal (titular) são diferentes, 
+Se sim o deve ser enviados e-mails de caso finalizado para o conta principal, e para o contato responsável pela abertura da solicitação.</description>
+        <name>Comparar_emails</name>
+        <label>Comparar emails (Titular e Dependentes)</label>
+        <locationX>446</locationX>
+        <locationY>638</locationY>
+        <defaultConnector>
+            <targetReference>E_mail_titular_e_dependente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>E-mails iguais</defaultConnectorLabel>
+        <rules>
+            <name>E_mails_divergentes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Caso.Contact.Email</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Caso.Account.Email__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Email_para_dependente_da_conta</targetReference>
+            </connector>
+            <label>E-mails divergentes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verificar se o caso possui endereço de e-mail preenchido, para envio do e-mail de caso finalizado.</description>
+        <name>verificarEmail</name>
+        <label>Verificar E-mail</label>
+        <locationX>776</locationX>
+        <locationY>398</locationY>
+        <defaultConnectorLabel>E-mail não preenchido</defaultConnectorLabel>
+        <rules>
+            <name>emailPreenchido</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Caso.ContactEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Caso.SuppliedEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>verificarTipodocliente</targetReference>
+            </connector>
+            <label>E-mail preenchido</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verificar o nível do caso, se for um caso de segundo nível sendo finalizado deve ser enviado e-mail de Caso finalizado para o cliente. 
+Obs: Casos de primeiro nível não possuem comunicação configurada neste fluxo.</description>
+        <name>verificarNiveldocaso</name>
+        <label>Verificar Nível do caso</label>
+        <locationX>1073</locationX>
+        <locationY>158</locationY>
+        <defaultConnectorLabel>Primeiro nível de atendimento</defaultConnectorLabel>
+        <rules>
+            <name>segundoNivel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Caso.Assunto__r.Nivel_de_atendimento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2º Nível</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Caso.Status</leftValueReference>
+                <operator>WasSet</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Caso.Assunto__r.Envio_de_email__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Caso.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizado</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterConta</targetReference>
+            </connector>
+            <label>Segundo nível de atendimento</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verifica o tipo do cliente responsável por realizar abertura do caso, diferencia-o entre Titular da conta ou Dependente relacionado.</description>
+        <name>verificarTipodocliente</name>
+        <label>Verificar tipo do cliente</label>
+        <locationX>446</locationX>
+        <locationY>518</locationY>
+        <defaultConnectorLabel>Outros</defaultConnectorLabel>
+        <rules>
+            <name>Titular</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Caso.Contact.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Principal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Titular_Email_de_caso_finalizado</targetReference>
+            </connector>
+            <label>Titular da conta</label>
+        </rules>
+        <rules>
+            <name>Dependente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Caso.Contact.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dependente</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Comparar_emails</targetReference>
+            </connector>
+            <label>Dependente</label>
+        </rules>
+    </decisions>
+    <description>06/05/2022 - Iago da Silva
+Subfluxo criado para refatoração e adequação ao modelo padronizado de Fluxos e Subfluxos.</description>
+    <interviewLabel>Caso - Subflow - Envio da {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Caso - Subflow -  Email Caso de 2 nível finalizado</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Busca a conta vinculada ao caso.</description>
+        <name>obterConta</name>
+        <label>Obter Conta do caso</label>
+        <locationX>776</locationX>
+        <locationY>278</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>verificarEmail</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Caso.Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>947</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>verificarNiveldocaso</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Registro do caso acionador do fluxo.</description>
+        <name>Caso</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+</Flow>

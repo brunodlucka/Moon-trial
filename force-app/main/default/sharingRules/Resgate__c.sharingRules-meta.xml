@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Editar_Cancelamento_gratis</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>31/03/2023 - Alex- regra para permitir salvar edição de data de cancelamento grátis no resgate.</description>
+        <label>Editar Cancelamento gratis</label>
+        <sharedTo>
+            <role>Backoffice</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Reserva Clube Montreal</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

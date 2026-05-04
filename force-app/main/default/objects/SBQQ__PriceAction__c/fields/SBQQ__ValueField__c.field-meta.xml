@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__ValueField__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Name of the field that sources value for this action.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Se o valor que você deseja inserir for calculado em outro campo da Linha de cotação, selecione o campo aqui.</inlineHelpText>
+    <label>Source Field</label>
+    <length>100</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

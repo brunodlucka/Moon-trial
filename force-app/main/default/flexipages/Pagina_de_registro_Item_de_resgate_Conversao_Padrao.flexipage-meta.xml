@@ -835,6 +835,19 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+<<<<<<< HEAD
+=======
+                <fieldItem>Record.Nome_Fantasia__c</fieldItem>
+                <identifier>RecordNome_Fantasia_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                 <fieldItem>Record.CNPJ__c</fieldItem>
                 <identifier>RecordCNPJ_cField2</identifier>
             </fieldInstance>
@@ -1346,10 +1359,13 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+<<<<<<< HEAD
                     <name>label</name>
                     <value>Tabs</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
                     <name>tabs</name>
                     <value>maintabs</value>
                 </componentInstanceProperties>

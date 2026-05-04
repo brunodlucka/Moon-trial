@@ -64,6 +64,22 @@ public class AplicarDescontoAssinaturaUseCaseTest {
         System.assertEquals(500, assinaturaComDesconto.DescontoAdicionalProvisao__c);
     }
 
+<<<<<<< HEAD
+=======
+    @isTest 
+    public static void ativoCanceladoTeste(){
+        Asset ativo = new Asset();
+              ativo.Status = AssetPickListsValues.CANCELADO;
+
+        SBQQ__Subscription__c assinatura = obterPrimeiraAssinatura();
+
+        Test.startTest();
+            AplicarDescontoAssinaturaUseCase.AplicarDescontoAssinatura aplicarDesconto = new AplicarDescontoAssinaturaUseCase.AplicarDescontoAssinatura(assinatura.Id);
+            Boolean teste = aplicarDesconto.ativoCancelado(ativo);
+        Test.stopTest();
+    }
+
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     private static Case obterPrimeiroCaso() {
         return [SELECT Id, Assunto__c FROM Case LIMIT 1];
     }

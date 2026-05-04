@@ -69,16 +69,23 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
             Administracao_Hotelaria__c hotelNovo = new Administracao_Hotelaria__c();
             hotelNovo.Id                      = hotel.Id;
             hotelNovo.Amenidades__c           = amenidades;
+<<<<<<< HEAD
             hotelNovo.AmenidadesSimplificadas__c = simplificarAmenidades(amenidades);
             hotelNovo.Email_hotel_Omnibees__c = email;
             hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
             hotelNovo.Rede_do_hotel_Omnibees__c = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
+=======
+            hotelNovo.Email_hotel_Omnibees__c = email;
+            hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
+            hotelNovo.Rede_do_hotel_Omnibees__c       = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
             hotelNovo.URLsDeImagens__c        = JSON.serialize(urlsDeImagens);
             listaHoteisAtualizar.add(hotelNovo);
         }
 
     }
 
+<<<<<<< HEAD
     private String simplificarAmenidades(String amenidadesJSON){
 
         if(String.isEmpty(amenidadesJSON)) return null;
@@ -112,6 +119,8 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
 
     }
 
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     private String obterEmailHotel(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent) {
         String emailHotel ='';
         if(temEmail(hotelDescriptiveContent)){

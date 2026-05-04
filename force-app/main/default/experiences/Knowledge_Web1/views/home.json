@@ -1,0 +1,137 @@
+{
+  "appPageId" : "1d3d249a-1265-499e-9ccb-f000b80b20ce",
+  "componentName" : "siteforce:sldsTwoCol84SidebarFeaturedLayout",
+  "dataProviders" : [ ],
+  "id" : "7195f63c-1246-46f5-9b72-8d48c6eaf2db",
+  "label" : "Home",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "bannerText" : "Escolha a jornada desejada para acessar os artigos disponíveis ou utilize a barra de pesquisa acima.",
+        "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "pageType" : "",
+        "showSubTopics" : true,
+        "title" : "Jornadas",
+        "uniqueNameOrId" : ""
+      },
+      "componentName" : "forceCommunity:headline",
+      "id" : "e681d2f1-0b5b-4491-a43e-3ca169f6348e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ca8a1ace-75a4-4ed3-bfbe-73847dcf7667",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "maxWidth" : 100,
+        "overlayColor" : "rgb(163, 154, 154)",
+        "overlayHoverColor" : "rgba(255, 0, 17, 0.66)",
+        "radius" : 12,
+        "showTitle" : false,
+        "textAlignment" : "center",
+        "textBgColor" : "rgba(255, 255, 255, 0)",
+        "textBgHoverColor" : "rgba(3, 3, 3, 0)",
+        "textColor" : "",
+        "textHoverColor" : "",
+        "textPosition" : "center center",
+        "title" : "Jornadas"
+      },
+      "componentName" : "forceTopic:featuredTopics",
+      "id" : "d05c7d4f-4c68-4aad-a82b-924265c0508d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "aadac11f-0353-47f1-a68d-38438a4cf41d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "217f4cb8-c6ba-4e32-b6e5-69c20dc39528",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfArticles" : 5,
+        "showTitle" : false,
+        "title" : "Top Articles",
+        "topicList" : [ ]
+      },
+      "componentName" : "forceCommunity:topArticleList",
+      "id" : "08dc5691-4b33-47f4-8d25-7b9a106e0d67",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "50cc24be-f9d7-443e-ad36-a6a87e2813a5",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  }, {
+    "id" : "7ad6bc05-dedd-42fd-ba23-02ea28364318",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "bd2fa65d-5e03-4b67-82ac-0fdac92b6cf2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e5fd172c-bcab-4c2f-ac34-7178b5c28594",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfArticles" : 3,
+        "showTitle" : true,
+        "title" : "Principais artigos por jornada",
+        "topicList" : [ {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H4OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H5OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H6OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H7OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H8OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001H9OAI"
+        }, {
+          "isPublic" : false,
+          "name" : "0TOHa00000001HAOAY"
+        }, {
+          "isPublic" : true,
+          "name" : "0TOHa00000001HBOAY"
+        } ]
+      },
+      "componentName" : "forceCommunity:topArticleList",
+      "id" : "375c04c3-31c7-44bf-b7e7-392dfb4dd2ee",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f1c7a6a5-883e-4fe3-b83f-a37e7b0f7e8e",
+    "regionName" : "featured",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

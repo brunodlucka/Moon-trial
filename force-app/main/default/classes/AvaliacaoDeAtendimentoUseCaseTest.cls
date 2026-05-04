@@ -81,14 +81,21 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
         Integer notaDoAtendimento = 10;
         Integer probabilidadeDeIndicacao = 9;
+<<<<<<< HEAD
         String solicitacaoAtendida = 'Sim';
+=======
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
 
         sessaoMsg.Conta__c = conta.Id;
         sessaoMsg.Protocolo__c = protocolo.Id;
         update sessaoMsg;
 
         Test.startTest();
+<<<<<<< HEAD
         new AvaliacaoDeAtendimentoUseCase(sessaoMsg.Id, notaDoAtendimento, probabilidadeDeIndicacao, solicitacaoAtendida).executar();
+=======
+        new AvaliacaoDeAtendimentoUseCase(sessaoMsg.Id, notaDoAtendimento, probabilidadeDeIndicacao).executar();
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         Test.stopTest();
 
         SurveyTaker__c surveyTaker = obterSurveyTaker();
@@ -102,7 +109,11 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
         List<Survey_Question__c> questions = obterSurveyQuestion();
 
         List<SurveyQuestionResponse__c> responses = obterSurveyQuestionResponse();
+<<<<<<< HEAD
         System.assertEquals(3, responses.size(), 'Deveria ter criado 3 respostas.');
+=======
+        System.assertEquals(2, responses.size(), 'Deveria ter criado 2 respostas.');
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
     }    
 
     @isTest

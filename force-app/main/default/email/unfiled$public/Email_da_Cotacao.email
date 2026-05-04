@@ -1,0 +1,24 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></div><font style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial"><span style="font-size: 12pt;">Olá&nbsp;</span></font><span style="background-color: rgb(255, 255, 255);"><font face="arial">{!Account.Name}<span style="font-size: 12pt;">. Tudo bem?</span></font></span></font><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="Arial, sans-serif" style=""><span style="background-color: rgb(255, 255, 255);"><br></span></font></div><div style=""><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="mso-ascii-font-family:Calibri;mso-hansi-font-family:
+Calibri;mso-bidi-font-family:Calibri;color:#222222;background:white"><font face="Arial, sans-serif">Obrigado
+pelo interesse em nossos planos de assinatura&nbsp;Montreal Viagens. Conforme
+conversamos em nosso último contato, segue em <b>anexo</b> o orçamento
+personalizado para que seu sonho de viajar todo ano se torne realidade. <o:p></o:p></font></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt; text-align: justify;"><span style="color: rgb(34, 34, 34); background: white;"><o:p><font face="Arial, sans-serif">&nbsp;</font></o:p></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt; text-align: justify;"><span style="color: rgb(34, 34, 34); background: white;"><font face="Arial, sans-serif">Caso tenha alguma dúvida sobre seu
+orçamento, entre em contato comigo por telefone ou <a href="https://api.whatsapp.com/send?1=pt_BR&amp;phone=5561996863311">WhatsApp</a> que terei o maior
+prazer te atender novamente.<o:p></o:p></font></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><o:p><font face="Arial, sans-serif">&nbsp;</font></o:p></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><font face="Arial, sans-serif">E aí, vamos realizar a viagem do seu sonho?<o:p></o:p></font></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><o:p><font face="Arial, sans-serif">&nbsp;</font></o:p></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><font face="Arial, sans-serif" style="">Obrigado,</font></span></p><p style="margin: 0cm 0cm 7.5pt;"><font face="arial" style=""><span style="background-color: rgb(255, 255, 255);">{!Opportunity.Proprietario_da_Oportunidade__c}</span></font></p><font face="Arial, sans-serif" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="background-color: rgb(255, 255, 255);"></span></font></div>]]></td>
+</tr>
+</table>

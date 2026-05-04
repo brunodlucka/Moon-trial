@@ -86,7 +86,11 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
+<<<<<<< HEAD
         <comment>Action override created by Lightning App Builder during activation.</comment>
+=======
+        <comment>Action override updated by Lightning App Builder during activation.</comment>
+>>>>>>> 31aab542f05467d4304fd6b9ed6dfc35ecc10e65
         <content>Pagina_de_registro_Ativo_Padrao</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -94,11 +98,14 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <type>Default</type>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Pagina_de_registro_Ativo_Padrao</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <formFactor>Small</formFactor>
         <type>Default</type>
     </actionOverrides>
     <compactLayoutAssignment>Layout_Compacto_Ativo_Padr_o</compactLayoutAssignment>
@@ -112,8 +119,8 @@
         <customTabListAdditionalFields>CONTACT.NAME</customTabListAdditionalFields>
         <customTabListAdditionalFields>PRODUCT2.NAME</customTabListAdditionalFields>
         <excludedStandardButtons>OpenListInQuip</excludedStandardButtons>
-        <excludedStandardButtons>New</excludedStandardButtons>
         <excludedStandardButtons>NewFromDocument</excludedStandardButtons>
+        <excludedStandardButtons>New</excludedStandardButtons>
         <lookupDialogsAdditionalFields>ASSET.NAME</lookupDialogsAdditionalFields>
         <lookupDialogsAdditionalFields>ASSET.SERIAL_NUMBER</lookupDialogsAdditionalFields>
         <lookupDialogsAdditionalFields>ASSET.INSTALL_DATE</lookupDialogsAdditionalFields>

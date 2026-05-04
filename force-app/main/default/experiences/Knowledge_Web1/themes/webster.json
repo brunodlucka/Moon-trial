@@ -1,0 +1,482 @@
+{
+  "activeBrandingSetId" : "9ba3bdf3-5a85-4690-9c7b-a1f2628ac40a",
+  "customCSS" : ".footer-distributed {\n  background-color: rgba(192, 192, 192, 0.1);\n  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.70);\n  box-sizing: border-box;\n  width: 100%;\n  text-align: left;\n  font: bold 12px sans-serif;\n\n  padding: 55px 50px;\n  margin-top: 80px;\n}\n\n.footer-distributed .footer-left,\n.footer-distributed .footer-center,\n.footer-distributed .footer-right {\n  display: inline-block;\n  vertical-align: top;\n}\n\n/* Footer left */\n\n.footer-distributed .footer-left {\n  width: 40%;\n}\n\n/* The company logo */\n\n.footer-distributed h3 {\n  color: #C0C0C0;\n  font: normal 36px \"Cookie\", cursive;\n  margin: 0;\n}\n\n.footer-distributed h3 span {\n  color: #5383d3;\n}\n\n/* Footer links */\n\n.footer-distributed .footer-links {\n  color: #000;\n  margin: 20px 0 12px;\n  padding: 0;\n}\n\n.footer-distributed .footer-links a {\n  display: inline-block;\n  line-height: 1.8;\n  text-decoration: none;\n  color: inherit;\n}\n\n.footer-distributed .footer-company-name {\n  color: #000;\n  font-size: 10px;\n  font-weight: normal;\n  margin: 0;\n}\n\n/* Footer Center */\n\n.footer-distributed .footer-center {\n  width: 35%;\n}\n\n.footer-distributed .footer-center i {\n  background-color: #C0C0C0;\n  color: #ffffff;\n  font-size: 25px;\n  width: 38px;\n  height: 38px;\n  border-radius: 50%;\n  text-align: center;\n  line-height: 42px;\n  margin: 10px 15px;\n  vertical-align: middle;\n}\n\n.footer-distributed .footer-center i.fa-envelope {\n  font-size: 17px;\n  line-height: 38px;\n}\n\n.footer-distributed .footer-center p {\n  display: inline-block;\n  color: #ffffff;\n  vertical-align: middle;\n  margin: 0;\n}\n\n.footer-distributed .footer-center p span {\n  display: block;\n  font-weight: normal;\n  font-size: 14px;\n  line-height: 2;\n}\n\n.footer-distributed .footer-center p a {\n  color: #5383d3;\n  text-decoration: none;\n}\n\n\n/* Footer Right */\n\n.footer-distributed .footer-right {\n  width: 20%;\n}\n\n.footer-distributed .footer-company-about {\n  line-height: 20px;\n  color: #92999f;\n  font-size: 13px;\n  font-weight: normal;\n  margin: 0;\n}\n\n.footer-distributed .footer-company-about span {\n  display: block;\n  color: #ffffff;\n  font-size: 14px;\n  font-weight: bold;\n  margin-bottom: 20px;\n}\n\n.footer-distributed .footer-icons {\n  margin-top: 25px;\n}\n\n.footer-distributed .footer-icons a {\n  display: inline-block;\n  width: 35px;\n  height: 35px;\n  cursor: pointer;\n  background-color: #33383b;\n  border-radius: 2px;\n\n  font-size: 20px;\n  color: #ffffff;\n  text-align: center;\n  line-height: 35px;\n\n  margin-right: 3px;\n  margin-bottom: 5px;\n}\n\n/* If you don't want the footer to be responsive, remove these media queries */\n\n@media (max-width: 880px) {\n  .footer-distributed {\n    font: bold 14px sans-serif;\n  }\n\n  .footer-distributed .footer-left,\n  .footer-distributed .footer-center,\n  .footer-distributed .footer-right {\n    display: block;\n    width: 100%;\n    margin-bottom: 40px;\n    text-align: center;\n  }\n\n  .footer-distributed .footer-center i {\n    margin-left: 0;\n  }\n}\n\n.topicLabel {\n\tfont-size: 25px !important;\n}",
+  "developerName" : "webster",
+  "id" : "239c324c-341b-4af3-a311-793cad487f26",
+  "label" : "Webster",
+  "layouts" : {
+    "Home" : "f608a692-0903-4b56-ae61-f5c3a3ddd0e6",
+    "Inner" : "ba530512-8f02-4036-83d0-7d9ee975fd56",
+    "Login" : "37c7b8b6-fdbb-4d17-addf-6119679ee6dc",
+    "ServiceNotAvailable" : "7cc7eb7c-bc08-422a-920c-d862b5dc2ec6"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "37c7b8b6-fdbb-4d17-addf-6119679ee6dc",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "1c840e5b-c14e-4066-ab19-b9887de7a715",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "ae50d69c-6147-483c-8c24-c8c34e30d0c9",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "64565a66-6ee2-46f1-9f23-eb417b8199c8",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1285,
+      "headerBgColor" : "rgba(28, 22, 28, 0.9)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "ba530512-8f02-4036-83d0-7d9ee975fd56",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: #281f23 url(/sfsites/c/file-asset/Montreal_33?v=1) center center /cover",
+          "backgroundOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "borderBottomColor" : "rgba(0, 0, 0, 0.5)",
+          "centerAlignLogo" : false,
+          "collapseNavMenu" : false,
+          "containHeader" : true,
+          "containHeaderWidth" : 1514,
+          "dropdownBackgroundColor" : "#FFFFFF",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "#F0F0F0",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "headerHeight" : 24,
+          "linkActiveBorderColor" : "",
+          "linkColor" : "#FFFFFF",
+          "linkHoverColor" : "rgba(255, 255, 255, 0.95)",
+          "linkTextShadowColor" : "rgba(0, 0, 0, 0.95)",
+          "logoWidth" : 221,
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNavMenuOnLeft" : true,
+          "showNotifications" : true,
+          "showProfileMenu" : true,
+          "showSearch" : true
+        },
+        "componentName" : "forceCommunity:themeHeaderCompact",
+        "id" : "d4b56d7f-a282-4374-9944-6a1c3e43f022",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(240, 240, 240, 0)",
+              "buttonBorderRadius" : 14,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "customizableUserProfileMenuEditor" : "Default_User_Profile_Menu2",
+              "menuStyleSettings" : "{\"selectedMenuStyleSetting\":\"iconOnly\",\"selectedIconSetting\":\"userAvatar\",\"includeCompanyName\":false,\"selectedTextOrientationSetting\":\"right\"}"
+            },
+            "componentName" : "forceCommunity:customizableUserProfileMenu",
+            "id" : "9f68331d-a1f5-4ac1-985f-f4cdf4b149ed",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "364f60a4-c2ed-417e-9d14-1d541b82ee39",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "#FFFFFF",
+              "borderRadius" : 12,
+              "borderStyle" : "outline",
+              "buttonColor" : "rgba(255, 19, 0, 0.99)",
+              "buttonHoverColor" : "rgba(252, 0, 0, 0.59)",
+              "crossObjectTypeaheadApiNames" : [ {
+                "isPublic" : true,
+                "name" : "FeedItem"
+              } ],
+              "iconColor" : "rgb(251, 251, 251)",
+              "placeholderText" : "Faça uma pergunta",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 5,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearch",
+            "id" : "771034ec-b5d2-4a5e-b48d-bab8ee5cd315",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "33999e60-3788-44db-b8a7-947f43eb8716",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "left",
+              "navItemThreshold" : 9,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "b32e81c6-54a7-4414-bd51-629b87935735",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "90c5c6ae-78d6-4030-85c6-e490c4c5b2f8",
+          "regionName" : "nav",
+          "type" : "region"
+        }, {
+          "id" : "4a2ff113-2a95-422e-9105-718f3e862e27",
+          "regionName" : "cartIcon",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "d03df0e1-d8e3-44df-87eb-e40a67c1cabc",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: #281f23",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "captionText" : "",
+          "captionTextColor" : "#FFFFFF",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "contentAlignment" : "center",
+          "contentWidth" : 65,
+          "ctaBtnOneBgColor" : "",
+          "ctaBtnOneBgHoverColor" : "",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 0)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Show Me",
+          "ctaBtnOneTextColor" : "",
+          "ctaBtnOneTextHoverColor" : "",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 25,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 0)",
+          "ctaBtnTwoBgHoverColor" : "#FFFFFF",
+          "ctaBtnTwoBorderColor" : "#FFFFFF",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Learn More",
+          "ctaBtnTwoTextColor" : "#FFFFFF",
+          "ctaBtnTwoTextHoverColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : true,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 150,
+          "heroWidth" : 1440,
+          "showCaption" : false,
+          "showSubtitle" : false,
+          "showTitle" : true,
+          "subtitleText" : "",
+          "subtitleTextColor" : "#FFFFFF",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "titleText" : "What can we help you with?",
+          "titleTextColor" : "#FFFFFF",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "type" : "showSearch"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "4ccbaf6e-dccb-48d0-b11b-a35dfbc7e7a1",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "rgba(0, 0, 0, 0)",
+              "borderRadius" : 25,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : "",
+              "iconColor" : "#FFFFFF",
+              "placeholderText" : "Ask a question...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "publicDropdownBackgroundColor" : "#FFFFFF",
+              "publicDropdownBackgroundHoverColor" : "",
+              "publicDropdownBorderColor" : "#F0F0F0",
+              "publicDropdownTextColor" : "",
+              "publicDropdownTextHoverColor" : "",
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 6,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearchHero",
+            "id" : "eda43922-e54b-42ce-9b83-fe581fc6bc7b",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "cab8c2d7-f3d4-4561-8ba8-fe52ec664fba",
+          "regionName" : "search",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "2599ee4f-a180-402d-960c-dd3be3d97c64",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "id" : "5e6a9ca3-bf11-4db6-9542-43c4904e1498",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1285,
+      "headerBgColor" : "rgba(28, 22, 28, 0.9)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : true,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "f608a692-0903-4b56-ae61-f5c3a3ddd0e6",
+    "label" : "Home",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: rgba(40,31,35,0)",
+          "backgroundOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "borderBottomColor" : "rgba(0, 0, 0, 0)",
+          "centerAlignLogo" : false,
+          "collapseNavMenu" : false,
+          "containHeader" : true,
+          "containHeaderWidth" : 1514,
+          "dropdownBackgroundColor" : "#FFFFFF",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "#F0F0F0",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "headerHeight" : 5,
+          "linkActiveBorderColor" : "",
+          "linkColor" : "#FFFFFF",
+          "linkHoverColor" : "rgba(255, 255, 255, 0.95)",
+          "linkTextShadowColor" : "rgba(0, 0, 0, 0.95)",
+          "logoWidth" : 180,
+          "searchStyle" : "collapsed",
+          "showAppLauncher" : false,
+          "showNavMenuOnLeft" : true,
+          "showNotifications" : false,
+          "showProfileMenu" : true,
+          "showSearch" : false
+        },
+        "componentName" : "forceCommunity:themeHeaderCompact",
+        "id" : "90b3a391-6984-4ae8-b9ab-9cd3e46d09c9",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(240, 240, 240, 0)",
+              "buttonBorderRadius" : 14,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "customizableUserProfileMenuEditor" : "Default_User_Profile_Menu2",
+              "menuStyleSettings" : "{\"selectedMenuStyleSetting\":\"iconOnly\",\"selectedIconSetting\":\"userAvatar\",\"includeCompanyName\":false,\"selectedTextOrientationSetting\":\"right\"}"
+            },
+            "componentName" : "forceCommunity:customizableUserProfileMenu",
+            "id" : "dad4f138-7310-4b4a-b1b6-d9d61159bf7f",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "bf591118-b254-45a5-b4b9-e56a59b84236",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "#FFFFFF",
+              "borderRadius" : 0,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : "",
+              "iconColor" : "rgba(0, 0, 0, 0.8)",
+              "placeholderText" : "Search...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "showSearchButton" : false,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 5,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearch",
+            "id" : "41ca2e72-b495-4bf5-b44c-1214811430ff",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "7696d2ef-9fa6-485a-bd6f-6765707fb23f",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "left",
+              "navItemThreshold" : 4,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "0efd2f45-d5cc-48fc-b935-d75b152b2686",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "7e2da479-8302-42e7-91f6-89a17b83d50d",
+          "regionName" : "nav",
+          "type" : "region"
+        }, {
+          "id" : "8d289c46-aeb3-4238-81ca-65bc796f7896",
+          "regionName" : "cartIcon",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "28b599f6-aa8a-4c13-a8d6-b462b3339dd1",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: #281f23 url(/sfsites/c/file-asset/Montreal_32?v=1) center center /cover",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "captionText" : "",
+          "captionTextColor" : "#FFFFFF",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "contentAlignment" : "center",
+          "contentWidth" : 67,
+          "ctaBtnOneBgColor" : "",
+          "ctaBtnOneBgHoverColor" : "",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 0)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Show Me",
+          "ctaBtnOneTextColor" : "",
+          "ctaBtnOneTextHoverColor" : "",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 25,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 0)",
+          "ctaBtnTwoBgHoverColor" : "#FFFFFF",
+          "ctaBtnTwoBorderColor" : "#FFFFFF",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Learn More",
+          "ctaBtnTwoTextColor" : "#FFFFFF",
+          "ctaBtnTwoTextHoverColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : true,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 140,
+          "heroWidth" : 1440,
+          "showCaption" : false,
+          "showSubtitle" : false,
+          "showTitle" : true,
+          "subtitleText" : "",
+          "subtitleTextColor" : "#FFFFFF",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "titleText" : "Como podemos te ajudar?",
+          "titleTextColor" : "#FFFFFF",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "type" : "showSearch"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "79dd6f02-2931-462a-b5d8-a9d1142b418a",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "rgba(0, 0, 0, 0)",
+              "borderRadius" : 12,
+              "borderStyle" : "outline",
+              "buttonColor" : "rgb(255, 19, 0)",
+              "buttonHoverColor" : "rgba(252, 0, 0, 0.59)",
+              "crossObjectTypeaheadApiNames" : [ {
+                "isPublic" : true,
+                "name" : "FeedItem"
+              } ],
+              "iconColor" : "#FFFFFF",
+              "placeholderText" : "Faça uma pergunta",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "publicDropdownBackgroundColor" : "#FFFFFF",
+              "publicDropdownBackgroundHoverColor" : "",
+              "publicDropdownBorderColor" : "#F0F0F0",
+              "publicDropdownTextColor" : "",
+              "publicDropdownTextHoverColor" : "",
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 6,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearchHero",
+            "id" : "c7974d62-77b0-476e-9ca8-02e068bcbb28",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "cac26c36-1789-44d1-89dc-65834d92730f",
+          "regionName" : "search",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "abab7d37-4f97-47f1-8bc2-7750044d8e40",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "richTextValue" : "<div class=\"footer-distributed\">\n\t<div class=\"footer-left\">\n        <IMG SRC=\"/sfsites/c/resource/1650904377000/LogoMontrealHorizontalSemBorda\" ALT=\"Montreal Viagens\" WIDTH=150 HEIGHT=100>\n\n        <p class=\"footer-links\">\n          MONTREAL - HOTÉIS VIAGENS E TURISMO S.A. <br/>\n\t\t  CNPJ 02.703.809/0001-05.<br/> \n\t\t  SMAS, Área 6580, Trecho 1, <br/>\n          ParkShopping Corporate Torre 1, 3° andar. <br/>\n          Guará, Brasília – DF, CEP 71219-900 <br/>\n          Televendas: 0800 610 2200\n        </p>\n\n        <p class=\"footer-company-name\">Montreal Viagens &copy; 2022</p>\n    </div>\n    </div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "608ca735-0fd8-4b0c-a57e-f3490b59bd08",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "601971e5-4904-4e52-9c83-72ac46482646",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "7cc7eb7c-bc08-422a-920c-d862b5dc2ec6",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "ae44a5c0-a18b-4179-82f6-6852a76594d2",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "64027903-9421-479d-92fb-5fab4ad25cc4",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}
